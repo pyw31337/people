@@ -1,8 +1,8 @@
 {
   "status": "HEALTHY_GENUINE",
-  "last_checked_kst": "2026-11-28T11:24:42.159773+09:00",
-  "total_people_indexed": 103563,
-  "database_storage_mb": 51.62,
+  "last_checked_kst": "2026-11-29T09:57:44.597193+09:00",
+  "total_people_indexed": 103577,
+  "database_storage_mb": 51.63,
   "data_sources": [
     "NewsBoard Wikipedia/Namuwiki Bio DB (79,496)",
     "National Assembly Official Directory & Photos (3,265)",
