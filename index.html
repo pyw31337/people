@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8fafc">
-  <meta name="description" content="이름과 별칭으로 인물을 찾고, 인물의 경력과 관련 작품, 학연·지연을 탐색하는 공개 인물 백과사전입니다.">
-  <meta property="og:title" content="렛츠피플 · 인물 백과사전">
-  <meta property="og:description" content="이름에서 시작해 인물의 경력과 출처까지.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="이름으로 인물을 찾고, 경력·학연·지연·인척 관계를 출처와 함께 탐색하는 렛츠피플 인물 아틀라스입니다.">
+  <meta property="og:title" content="렛츠피플 · 인물 아틀라스">
+  <meta property="og:description" content="관계로 읽는 사람. 경력·학연·지연·인척을 출처와 함께.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://pyw31337.github.io/people/">
   <link rel="icon" href="assets/people.svg" type="image/svg+xml">
@@ -14,51 +14,45 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="css/lets-design-system.css">
   <link rel="stylesheet" href="css/people.css">
-  <title>렛츠피플 · 인물 백과사전</title>
+  <title>렛츠피플 · 인물 아틀라스</title>
   <script type="module" src="js/people-home.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="masthead">
     <div class="shell masthead-inner">
-      <a class="brand" href="./" aria-label="렛츠피플 홈"><img src="assets/people.svg" width="36" height="36" alt=""><span>렛츠피플</span></a>
+      <a class="brand" href="./" aria-label="렛츠피플 홈"><img src="assets/people.svg" width="32" height="32" alt=""><span>렛츠피플</span></a>
       <nav aria-label="주 메뉴">
-        <a href="#search">인물 탐색</a><a href="#fields">분야별 보기</a><a href="#sources">데이터 출처</a>
+        <a href="#atlas" aria-current="page">아틀라스</a><a href="#search">인물 검색</a><a href="#fields">분야별 보기</a><a href="#sources">데이터 출처</a>
       </nav>
     </div>
   </header>
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="home-title">
       <div class="hero-copy">
-        <h1 id="home-title">사람으로 읽는 세상</h1>
-        <p>이름으로 인물을 찾고, 그 사람의 경력과 작품,<br class="desktop-only"> 관련 인물과 자료의 출처까지 살펴보세요.</p>
+        <h1 id="home-title">관계로 읽는 사람</h1>
+        <p id="scope" class="lede">인물의 경력·학연·지연·인척을 출처와 함께 잇습니다.</p>
         <form class="finder" id="search" role="search">
+          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <label class="sr-only" for="query">이름, 별칭, 소속이나 분야 검색</label>
-          <span class="search-icon" aria-hidden="true"></span>
-          <input type="search" id="query" name="q" placeholder="이름, 별칭, 소속 검색" maxlength="120" autocomplete="off">
+          <input type="search" id="query" name="q" placeholder="이름, 별칭, 학교, 출신지 검색" maxlength="120" autocomplete="off">
           <button class="button primary" type="submit">검색</button>
         </form>
-        <p id="scope" class="scope">공개 인물 백과사전</p>
         <div class="sample-links" aria-label="검색 예시">
-          <span>검색 예시</span>
+          <span>예시</span>
           <a href="?q=봉준호#results">봉준호</a><a href="?q=손흥민#results">손흥민</a><a href="?q=Taylor%20Swift#results">Taylor Swift</a>
         </div>
+        <nav class="field-links" id="fields" aria-label="분야별 인물"><div id="category-links" class="pill-track"></div></nav>
       </div>
-      <figure class="hero-art">
-        <a href="person.html?id=wd-Q7186" aria-label="마리 퀴리 프로필">
-          <img src="assets/curie.webp" alt="마리 퀴리의 흑백 초상" fetchpriority="high">
-          <figcaption><strong>마리 퀴리</strong><span>화학자 · 물리학자</span></figcaption>
-        </a>
-      </figure>
-    </section>
-
-    <section class="field-section" id="fields" aria-label="분야별 인물">
-      <div id="category-links" class="field-links"></div>
+      <aside class="watch" aria-labelledby="watch-title">
+        <div class="row-title"><h2 id="watch-title">관심 인물</h2><span id="watch-count" class="quiet"></span></div>
+        <ul id="watch-list" class="watch-list"></ul>
+      </aside>
     </section>
 
     <section id="results" class="section results" aria-labelledby="result-heading" hidden>
-      <div class="section-title">
-        <div><h2 id="result-heading" tabindex="-1">인물 검색 결과</h2><p id="search-status" class="secondary" role="status"></p></div>
+      <div class="row-title">
+        <div><h2 id="result-heading" tabindex="-1">인물 검색 결과</h2><p id="search-status" class="quiet" role="status"></p></div>
         <button class="button subtle" id="clear-search" type="button">검색 초기화</button>
       </div>
       <ul class="result-list" id="matches"></ul>
@@ -66,23 +60,34 @@
     </section>
 
     <div id="discovery">
+      <section id="atlas" class="atlas" aria-labelledby="atlas-title">
+        <div class="atlas-bar">
+          <h2 id="atlas-title" tabindex="-1">관계망</h2>
+          <span id="atlas-meta" class="quiet"></span>
+          <div class="segmented" id="atlas-types" role="group" aria-label="보여 줄 관계 유형"></div>
+        </div>
+        <div class="atlas-body">
+          <div id="atlas-graph" class="atlas-graph" aria-live="polite"><p class="atlas-empty">관계망을 불러오는 중입니다.</p></div>
+          <aside id="atlas-panel" class="atlas-panel" aria-label="선택한 항목" aria-live="polite"></aside>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="featured-heading">
-        <div class="section-title">
-          <div><h2 id="featured-heading">인물 읽기</h2><p class="secondary">과학과 문학의 역사에서 만나보는 인물</p></div>
-          <a href="#search">인물 검색</a>
+        <div class="row-title">
+          <div><h2 id="featured-heading">추천 인물</h2><p class="quiet">과학과 문학의 역사에서 만나는 인물. 이름을 누르면 관계망 중심이 바뀝니다.</p></div>
         </div>
         <div class="features" id="featured"></div>
       </section>
 
-      <section class="section lower-grid" aria-label="관련 작품과 인물 관계 탐색">
+      <section class="section lower-grid" aria-label="관련 작품과 학연·지연 탐색">
         <div>
           <h2>인물과 작품</h2>
-          <p class="secondary">감독과 출연진에서 작품으로 이어지는 기록</p>
-          <ul id="works" class="simple-list"></ul>
+          <p class="quiet">감독과 출연진에서 작품으로 이어지는 기록</p>
+          <ul id="works" class="line-list"></ul>
         </div>
         <div>
-          <h2>학연·지연 탐색</h2>
-          <p class="secondary">같은 학교를 다니거나 같은 지역에서 태어난 인물을 찾아보세요.</p>
+          <h2>학연·지연 모아 보기</h2>
+          <p class="quiet">같은 학교를 다니거나 같은 지역에서 태어난 공개 인물이 많은 순서입니다.</p>
           <button id="open-clusters" class="button subtle" type="button" aria-expanded="false" aria-controls="cluster-list">학연·지연 보기</button>
           <div id="cluster-list" hidden></div>
         </div>
@@ -91,13 +96,13 @@
 
     <section id="sources" class="section sources" aria-labelledby="sources-heading">
       <h2 id="sources-heading">데이터 출처</h2>
-      <p class="secondary" id="publication">공개 데이터의 기준일을 불러오는 중입니다.</p>
-      <p>인물 정보는 위키데이터·위키백과와 기존 인물 원장을 바탕으로 제공합니다. 개별 프로필에서 확인할 수 있는 원문을 연결합니다. 사진은 해당 인물의 출처를 확인할 수 있는 경우에 표시합니다.</p>
-      <p><a href="https://github.com/pyw31337/people/issues/new">정정 요청</a> <span class="separator">·</span> <a href="https://github.com/pyw31337/people">GitHub 저장소</a></p>
+      <p class="quiet" id="publication">공개 데이터의 기준일을 불러오는 중입니다.</p>
+      <p>인물 정보는 위키데이터·위키백과와 기존 인물 원장을 바탕으로 제공하고, 프로필마다 원문을 연결합니다. 사진은 출처와 이용 조건을 확인할 수 있을 때만 표시합니다. 이 공개 배포에는 재산·범죄·체납 같은 비공개 등급 자료가 들어 있지 않습니다.</p>
+      <p><a href="https://github.com/pyw31337/people/issues/new">정정 요청</a> <span class="separator" aria-hidden="true">·</span> <a href="https://github.com/pyw31337/people">GitHub 저장소</a></p>
     </section>
-    <noscript><p>검색과 상세 정보를 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
+    <noscript><p>검색과 관계망을 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
   </main>
-  <footer class="footer"><div class="shell footer-inner"><span>렛츠피플 · 인물 백과사전</span><a href="#main">맨 위로</a></div></footer>
+  <footer class="footer"><div class="shell footer-inner"><span>렛츠피플 · 인물 아틀라스</span><a href="#main">맨 위로</a></div></footer>
   <dialog id="work-dialog" aria-labelledby="work-title"><button type="button" class="button subtle close-dialog">닫기</button><div id="work-content"><h2 id="work-title">작품 정보</h2></div></dialog>
 </body>
 </html>
