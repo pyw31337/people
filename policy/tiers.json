@@ -6,12 +6,21 @@
     "limited": "가공 후 공개: 생년월일은 연도만, 공직자 본인 재산은 총액·연도만",
     "private": "렛츠피플 로그인 전용: 가족별 재산 내역, 고지거부 사유, 체납, 범죄·조직 관련 서술, 비공인 가족, 개인 메모"
   },
-  "private_sources": ["public_wetax_defaulter"],
-  "private_categories": ["defaulter"],
-  "private_id_prefixes": ["defaulter-"],
+  "private_sources": [
+    "public_wetax_defaulter"
+  ],
+  "private_categories": [
+    "defaulter"
+  ],
+  "private_id_prefixes": [
+    "defaulter-"
+  ],
   "private_files": [
     "data/public_defaulters_people_db.json",
     "data/elite_network.json"
   ],
-  "limited_fields": {"birth_date": "year"}
+  "limited_fields": {
+    "birth_date": "year"
+  },
+  "private_files_note": "2026-11-30 비공개 API 이관 확인(960키·3,643건) 후 공개 저장소에서 제거하고 .gitignore에 추가. 과거 커밋에는 남아 있음(docs/PRIVATE_API.md)."
 }
