@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "about": "Disclosure tiers for Let's People. open (P0) and limited (P1) may be published; private (P2) lives only in the Let's People private API (Cloudflare D1, encrypted) and is never committed or sent to NewsBoard.",
+  "tiers": {
+    "open": "공인의 공개 이력: 이름, 직함, 소속, 학력, 출생지, 수상, 위키 링크, 공용 라이선스 사진",
+    "limited": "가공 후 공개: 생년월일은 연도만, 공직자 본인 재산은 총액·연도만",
+    "private": "렛츠피플 로그인 전용: 가족별 재산 내역, 고지거부 사유, 체납, 범죄·조직 관련 서술, 비공인 가족, 개인 메모"
+  },
+  "private_sources": ["public_wetax_defaulter"],
+  "private_categories": ["defaulter"],
+  "private_id_prefixes": ["defaulter-"],
+  "private_files": [
+    "data/public_defaulters_people_db.json",
+    "data/elite_network.json"
+  ],
+  "limited_fields": {"birth_date": "year"}
+}

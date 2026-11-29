@@ -215,3 +215,104 @@ async function openWork(work, trigger) {
     if (request === workRequest) area.replaceChildren(heading, element('p', '작품 정보를 불러오지 못했습니다. 닫고 다시 열어 주세요.'));
   }
 }
+
+/* ── Let's People account (private API) ─────────────────────────────
+   Sign-in is a Let's People-only Google login checked against an allowlist
+   on the private API. The session token lives in this browser only. */
+const SESSION_KEY = 'lets-people.session.v1';
+let sitePromise;
+export function loadSite() {
+  sitePromise ??= getJSON('data/site.json').catch((error) => {
+    sitePromise = undefined;
+    throw error;
+  });
+  return sitePromise;
+}
+async function privateApi() {
+  try {
+    const api = (await loadSite()).private_api;
+    return typeof api === 'string' && api.startsWith('https://') ? api : '';
+  } catch {
+    return '';
+  }
+}
+function readToken() {
+  try { return localStorage.getItem(SESSION_KEY) || ''; } catch { return ''; }
+}
+function writeToken(value) {
+  try {
+    if (value) localStorage.setItem(SESSION_KEY, value);
+    else localStorage.removeItem(SESSION_KEY);
+  } catch { /* private mode: the session lasts for this page only */ }
+}
+let memoryToken = '';
+let loginError = '';
+
+/** Pick up the token or error the API put in the URL fragment after sign-in. */
+export function consumeLoginFragment() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  if (!hash.has('lpt') && !hash.has('lpe')) return;
+  if (hash.get('lpt')) {
+    memoryToken = hash.get('lpt');
+    writeToken(memoryToken);
+  }
+  loginError = hash.get('lpe') || '';
+  history.replaceState(null, '', location.pathname + location.search);
+}
+
+export async function privateFetch(path, init = {}) {
+  const api = await privateApi();
+  const token = memoryToken || readToken();
+  if (!api || !token) return null;
+  const response = await fetch(api + path, { ...init, headers: { ...(init.headers || {}), Authorization: 'Bearer ' + token } });
+  if (response.status === 401) {
+    memoryToken = '';
+    writeToken('');
+    return null;
+  }
+  if (!response.ok) throw new Error('Private API ' + response.status);
+  return response.json();
+}
+
+/** Render the sign-in control into the masthead; resolves to the signed-in email or ''. */
+export async function renderAccount(container, onChange) {
+  const api = await privateApi();
+  if (!container || !api) return '';
+  container.hidden = false;
+  let email = '';
+  try {
+    email = (await privateFetch('/me'))?.email || '';
+  } catch {
+    email = '';
+  }
+  container.replaceChildren();
+  if (email) {
+    const who = element('span', email, 'account-email');
+    const out = element('button', '로그아웃', 'account-button');
+    out.type = 'button';
+    out.addEventListener('click', async () => {
+      try { await privateFetch('/logout', { method: 'POST' }); } catch { /* the token is dropped either way */ }
+      memoryToken = '';
+      writeToken('');
+      renderAccount(container, onChange);
+      onChange?.('');
+    });
+    const badge = element('span', null, 'account-badge');
+    badge.append(icon('lock', 14), '전체 열람');
+    container.append(badge, who, out);
+  } else {
+    const login = element('button', null, 'account-button primary-outline');
+    login.type = 'button';
+    login.append(icon('lock', 16), '로그인');
+    login.addEventListener('click', () => {
+      location.href = api + '/auth/google/start?' + new URLSearchParams({ ret: location.href.split('#')[0] });
+    });
+    container.append(login);
+    if (loginError) {
+      const msg = loginError === 'not_allowed' ? '이 계정은 열람 허용 목록에 없습니다.' : '로그인을 마치지 못했습니다. 다시 시도해 주세요.';
+      container.append(element('span', msg, 'account-error'));
+      loginError = '';
+    }
+  }
+  return email;
+}

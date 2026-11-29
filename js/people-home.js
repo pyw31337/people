@@ -1,6 +1,6 @@
 import {
-  atlasURL, clusterMembers, element, getJSON, icon, link, loadProfile, portrait, profileURL,
-  readWatch, searchURL, toggleWatch, validId, workButton
+  atlasURL, clusterMembers, consumeLoginFragment, element, getJSON, icon, link, loadProfile, loadSite, portrait,
+  profileURL, readWatch, renderAccount, searchURL, toggleWatch, validId, workButton
 } from './people-common.js';
 import { TYPES, relationsOf, renderAtlas } from './people-atlas.js';
 
@@ -375,9 +375,11 @@ clusterButton.addEventListener('click', async () => {
   }
 });
 
+consumeLoginFragment();
 typeToggles();
 restore();
-getJSON('data/site.json').then(showSite).catch(() => {
+renderAccount(byId('account'));
+loadSite().then(showSite).catch(() => {
   byId('publication').textContent = '데이터 기준일을 확인할 수 없습니다.';
   graph.replaceChildren(element('p', '공개 데이터를 불러오지 못했습니다. 새로고침해 주세요.', 'atlas-empty'));
 });

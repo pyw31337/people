@@ -42,6 +42,10 @@ node scripts/smoke_people.cjs
 
 공개 프로필은 `data/profiles/{00..3f}.json`, 별칭 연결은 `data/profile-aliases.json`, 작품 상세는 `data/works/{id}.json`으로 제공합니다. 이미지 파일·권리 정보는 각 인물 프로필에서 원문과 함께 확인할 수 있습니다.
 
+## 로그인 전용 정보
+
+가족별 재산 내역, 체납, 사건 기록, 비공인 가족, 개인 메모 같은 비공개 등급 자료는 이 저장소에 두지 않습니다. 이 자료는 렛츠피플 전용 계정으로 로그인한 허용 사용자에게만 비공개 API를 통해 보입니다. 등급 정의는 `policy/tiers.json`, 설정과 운영 방법은 [비공개 API 운영서](docs/PRIVATE_API.md)에 있습니다. 뉴스보드는 공개 등급 피드 `data/feed/people.public.v1.json`을 함께 씁니다.
+
 ## 출처 및 이용 조건
 
 위키데이터 구조화 데이터의 이용 조건은 [Wikidata 라이선스](https://www.wikidata.org/wiki/Wikidata:Licensing)를 따릅니다. 위키백과 문서와 위키미디어 공용 이미지의 이용 조건은 각 원문·파일 페이지에서 확인하세요. 이 저장소에는 코드 전체의 별도 라이선스가 명시되어 있지 않습니다. 정보의 정정이나 출처 보완이 필요하면 [이슈](https://github.com/pyw31337/people/issues/new)로 알려 주세요.
