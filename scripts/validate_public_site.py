@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 
-from build_public_site import bucket
+from build_public_site import bucket, is_private
 
 
 def verify(root):
@@ -20,6 +20,7 @@ def verify(root):
             check(key not in profiles and bucket(key) == path.stem and key == profile["id"], f"Misplaced or duplicate ID: {key}")
             check("photo_url" not in profile or not any(host in profile["photo_url"] for host in ("placehold.co", "unsplash.com")), f"Unverified photo: {key}")
             check(not ({"assets", "tax", "tax_delinquency", "crime", "criminal_record"} & profile.keys()), f"Sensitive unverified fields: {key}")
+            check(not is_private(key, profile), f"Private-tier profile published: {key}")
             profiles[key] = profile
     meta = read("data/site.json")
     indexed = set()
@@ -53,6 +54,13 @@ def verify(root):
                 "data/profile-aliases.json", "data/observability/latest.json", "data/people_clusters.json"}
     expected.update(f"data/profiles/{i:02x}.json" for i in range(64))
     expected.update(work_paths)
+    feed = read("data/feed/people.public.v1.json")
+    check(feed["contract"] == "people.public.v1" and feed["count"] == len(feed["people"]), "Invalid NewsBoard feed")
+    for row in feed["people"]:
+        check(row["id"] in profiles and "birth_date" not in row and "death_date" not in row, f"Invalid feed row: {row['id']}")
+    if "private_api" in meta:
+        check(meta["private_api"].startswith("https://"), "Private API must use HTTPS")
+    expected.add("data/feed/people.public.v1.json")
     check(public == expected, f"Unexpected publication files: {public ^ expected}")
     print(f"Verified {len(indexed):,} search links, {len(aliases)} aliases and the public file list")
 

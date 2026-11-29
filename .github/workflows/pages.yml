@@ -33,6 +33,8 @@ jobs:
         with:
           node-version: '22'
       - name: Build and validate public files
+        env:
+          PEOPLE_PRIVATE_API: ${{ vars.PEOPLE_PRIVATE_API }}
         run: |
           python3 scripts/build_public_site.py --output _site --commit "$(git rev-parse HEAD)"
           python3 scripts/validate_public_site.py _site

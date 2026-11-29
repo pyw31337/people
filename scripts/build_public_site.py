@@ -29,6 +29,15 @@ TEXT_FIELDS = ("name", "source", "description", "birth_date", "death_date", "cou
                "primary_org", "primary_role", "observed_at")
 LIST_FIELDS = ("educations", "birth_places", "awards", "occupations")
 COMMONS = {"commons.wikimedia.org", "upload.wikimedia.org", "thumb.wikimedia.org"}
+POLICY = json.loads((ROOT / "policy" / "tiers.json").read_text(encoding="utf-8"))
+PRIVATE_SOURCES = set(POLICY["private_sources"])
+PRIVATE_ID_PREFIXES = tuple(POLICY["private_id_prefixes"])
+
+
+def is_private(person_id, row):
+    """Rows whose very existence is private-tier never reach the public build."""
+    return (row.get("source") in PRIVATE_SOURCES or row.get("category") in POLICY["private_categories"]
+            or person_id.startswith(PRIVATE_ID_PREFIXES))
 
 
 def load(p: Path):
@@ -105,6 +114,33 @@ def project(person_id, raw):
     return p
 
 
+FEED_FIELDS = ("name", "category", "category_kr", "description", "country", "primary_org", "primary_role",
+               "educations", "birth_places", "awards", "occupations", "wikipedia_url", "photo_url", "sitelinks")
+
+
+def newsboard_feed(profiles, commit):
+    """Public-tier contract shared with NewsBoard (people.public.v1).
+
+    Only Wikidata-backed profiles; birth dates go out as years (limited tier),
+    family names only as Wikidata records them for public figures.
+    """
+    people = []
+    for pid, p in sorted(profiles.items()):
+        if not pid.startswith("wd-Q") or not p.get("source", "").startswith("wikidata"):
+            continue
+        row = {"id": pid, "qid": pid[3:]}
+        row.update((k, p[k]) for k in FEED_FIELDS if p.get(k))
+        if p.get("birth_date"):
+            row["birth_year"] = p["birth_date"][:4]
+        if p.get("death_date"):
+            row["death_year"] = p["death_date"][:4]
+        if p.get("family"):
+            row["family"] = p["family"]
+        people.append(row)
+    return {"contract": "people.public.v1", "commit": commit, "count": len(people),
+            "tiers": ["open", "limited"], "people": people}
+
+
 def build(output, commit):
     editorial = load(DATA / "editorial_people.json")
     aliases = {}
@@ -128,8 +164,9 @@ def build(output, commit):
     for person_id, item in editorial.items():
         raw_profiles[person_id] = {**raw_profiles.get(person_id, {}), **item}
         raw_profiles[person_id].setdefault("source", "wikidata_editorial")
+    withheld = sum(1 for key, row in raw_profiles.items() if is_private(key, row))
     profiles = {key: project(key, row) for key, row in raw_profiles.items()
-                if key not in aliases and clean(row.get("name"))}
+                if key not in aliases and clean(row.get("name")) and not is_private(key, row)}
 
     for person_id, item in editorial.items():
         profile = profiles[person_id]
@@ -203,7 +240,11 @@ def build(output, commit):
         "featured": [profiles[pid] for pid, entry in editorial.items() if entry.get("featured")],
         "works": [{"id": w["id"], "title": w["title"], "year": w["year"]} for w in works],
     }
+    private_api = external(os.environ.get("PEOPLE_PRIVATE_API", "").rstrip("/"))
+    if private_api:
+        meta["private_api"] = private_api
     emit(output, "data/site.json", meta)
+    emit(output, "data/feed/people.public.v1.json", newsboard_feed(profiles, commit))
     publication = {**observed, "commit": commit}
     publication["counts"] = {**observed["counts"], "public_profiles": len(profiles), "public_works": len(works)}
     publication["stages"] = {**observed.get("stages", {}), "publish": {"status": "artifact_built", "artifact": True}}
@@ -215,7 +256,8 @@ def build(output, commit):
         '<url><loc>https://pyw31337.github.io/people/</loc></url>\n' +
         "".join(f'<url><loc>https://pyw31337.github.io/people/person.html?id={p["id"]}</loc></url>\n'
                 for p in meta["featured"]) + "</urlset>\n", encoding="utf-8")
-    print(f"{len(profiles):,} searchable profiles, {len(aliases)} redirects, {len(works)} sourced works")
+    print(f"{len(profiles):,} searchable profiles, {len(aliases)} redirects, {len(works)} sourced works, "
+          f"{withheld} private-tier rows withheld")
 
 
 def main():
