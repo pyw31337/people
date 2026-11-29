@@ -1,0 +1,105 @@
+// Run: cd worker && npm test  (Node 22+, uses node:sqlite as a D1 stand-in)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import worker from '../src/index.js';
+
+function d1() {
+  const db = new DatabaseSync(':memory:');
+  db.exec(readFileSync(new URL('../schema.sql', import.meta.url), 'utf8'));
+  const stmt = (sql, args = []) => ({
+    bind: (...a) => stmt(sql, a),
+    first: async () => db.prepare(sql).get(...args) ?? null,
+    all: async () => ({ results: db.prepare(sql).all(...args) }),
+    run: async () => { db.prepare(sql).run(...args); return { success: true }; },
+    _exec: () => (/^\s*(select|with)|returning/i.test(sql) ? { results: db.prepare(sql).all(...args) } : (db.prepare(sql).run(...args), { results: [] }))
+  });
+  return { prepare: (sql) => stmt(sql), batch: async (list) => list.map((s) => s._exec()), raw: db };
+}
+
+const SITE = 'https://pyw31337.github.io/people/';
+const key = Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64');
+const env = {
+  DB: d1(), SITE, ORIGINS: 'https://pyw31337.github.io', GOOGLE_CLIENT_ID: 'cid', GOOGLE_CLIENT_SECRET: 'sec',
+  ALLOWED_EMAILS: 'owner@example.com, Spouse@example.com', DATA_KEY: key, INGEST_KEY: 'k'.repeat(40)
+};
+const API = 'https://lets-people-private.example.workers.dev';
+const call = (path, init = {}) => worker.fetch(new Request(API + path, init), env);
+const realFetch = globalThis.fetch;
+let googleEmail = 'owner@example.com';
+globalThis.fetch = async (url, init) => {
+  if (String(url).startsWith('https://oauth2.googleapis.com/token')) {
+    const claims = Buffer.from(JSON.stringify({ aud: 'cid', email: googleEmail, email_verified: true })).toString('base64url');
+    return new Response(JSON.stringify({ id_token: 'h.' + claims + '.s' }));
+  }
+  return realFetch(url, init);
+};
+
+async function login(email) {
+  googleEmail = email;
+  const start = await call('/auth/google/start?ret=' + encodeURIComponent(SITE + 'person.html?id=wd-Q1'));
+  assert.equal(start.status, 302);
+  const state = new URL(start.headers.get('Location')).searchParams.get('state');
+  const back = await call('/auth/google/callback?code=c&state=' + state);
+  return new URLSearchParams(new URL(back.headers.get('Location')).hash.slice(1));
+}
+
+test('health reports configuration without secrets', async () => {
+  const body = await (await call('/health')).json();
+  assert.deepEqual(body, { ok: true, login: true, encryption: true });
+});
+
+test('collectors ingest encrypted facts; readers need an allowed session', async () => {
+  const bearer = { Authorization: 'Bearer ' + env.INGEST_KEY };
+  assert.equal((await call('/ingest', { method: 'POST', body: '{}' })).status, 401);
+  const records = [{ key: 'name:우원식', kind: 'asset', src: '관보', items: [{ rel: '배우자', assets: ['배우자 상가 …'], year: '2026' }] },
+                   { key: 'id:wd-Q1', kind: 'tax', src: '명단', items: [{ amount: '1억' }] }];
+  const res = await (await call('/ingest', { method: 'POST', headers: bearer, body: JSON.stringify({ records }) })).json();
+  assert.deepEqual(res, { ok: true, keys: 2, facts: 2 });
+  // Re-running replaces instead of duplicating.
+  await call('/ingest', { method: 'POST', headers: bearer, body: JSON.stringify({ records }) });
+  const stored = env.DB.raw.prepare('SELECT enc FROM facts').all();
+  assert.equal(stored.length, 2);
+  assert.ok(stored.every((r) => !r.enc.includes('배우자') && !Buffer.from(r.enc, 'base64').toString().includes('배우자')), 'facts are encrypted at rest');
+  assert.equal((await call('/private/person?id=wd-Q1&name=우원식')).status, 401);
+
+  const back = await login('owner@example.com');
+  const token = back.get('lpt');
+  assert.ok(token && token.length >= 40);
+  const auth = { Authorization: 'Bearer ' + token, Origin: 'https://pyw31337.github.io' };
+  const me = await call('/me', { headers: auth });
+  assert.equal(me.headers.get('Access-Control-Allow-Origin'), 'https://pyw31337.github.io');
+  assert.deepEqual(await me.json(), { email: 'owner@example.com' });
+  const person = await (await call('/private/person?id=wd-Q1&name=' + encodeURIComponent('우원식'), { headers: auth })).json();
+  assert.equal(person.facts.asset[0].rel, '배우자');
+  assert.equal(person.facts.asset[0].match, 'name');
+  assert.equal(person.facts.tax[0].match, 'id');
+
+  const save = await call('/private/note?id=wd-Q1', { method: 'PUT', headers: auth, body: JSON.stringify({ text: '메모', tags: ['관심'] }) });
+  assert.equal(save.status, 200);
+  const again = await (await call('/private/person?id=wd-Q1', { headers: auth })).json();
+  assert.equal(again.note.text, '메모');
+
+  env.ALLOWED_EMAILS = 'spouse@example.com';
+  assert.equal((await call('/me', { headers: auth })).status, 401, 'removing an address revokes its session');
+  env.ALLOWED_EMAILS = 'owner@example.com, Spouse@example.com';
+});
+
+test('accounts outside the allowlist cannot sign in', async () => {
+  const back = await login('stranger@example.com');
+  assert.equal(back.get('lpe'), 'not_allowed');
+  assert.equal(back.get('lpt'), null);
+});
+
+test('login only returns to the site', async () => {
+  const start = await call('/auth/google/start?ret=' + encodeURIComponent('https://evil.example/steal'));
+  const state = new URL(start.headers.get('Location')).searchParams.get('state');
+  const row = env.DB.raw.prepare('SELECT ret FROM oauth_state WHERE st=?').get(state);
+  assert.equal(row.ret, SITE);
+});
+
+test('a forged GitHub token is rejected', async () => {
+  const fake = ['eyJhbGciOiJSUzI1NiJ9', Buffer.from(JSON.stringify({ iss: 'https://token.actions.githubusercontent.com', aud: 'lets-people-private', repository: 'pyw31337/people', ref: 'refs/heads/main', exp: 9e9 })).toString('base64url'), 'sig'].join('.');
+  assert.equal((await call('/ingest/status', { headers: { Authorization: 'Bearer ' + fake } })).status, 401);
+});
