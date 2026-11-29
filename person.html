@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f8fafc">
-  <meta name="description" content="렛츠피플 인물 백과사전의 인물 기록과 출처입니다.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="렛츠피플 인물 아틀라스의 인물 기록과 출처입니다.">
   <link rel="icon" href="assets/people.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="css/lets-design-system.css">
@@ -16,18 +16,25 @@
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="masthead">
     <div class="shell masthead-inner">
-      <a class="brand" href="./" aria-label="렛츠피플 홈"><img src="assets/people.svg" width="36" height="36" alt=""><span>렛츠피플</span></a>
+      <a class="brand" href="./" aria-label="렛츠피플 홈"><img src="assets/people.svg" width="32" height="32" alt=""><span>렛츠피플</span></a>
       <nav aria-label="주 메뉴">
-        <a href="index.html#search">인물 탐색</a><a href="index.html#fields">분야별 보기</a><a href="index.html#sources">데이터 출처</a>
+        <a href="index.html#atlas">아틀라스</a><a href="index.html#search">인물 검색</a><a href="index.html#fields">분야별 보기</a><a href="index.html#sources">데이터 출처</a>
       </nav>
     </div>
   </header>
   <main class="shell profile-shell" id="main">
-    <a class="breadcrumb" href="./">렛츠피플</a>
+    <div class="profile-top">
+      <nav class="breadcrumb" aria-label="위치"><a href="./">아틀라스</a><span id="crumb-field"></span><span id="crumb-name" aria-current="page"></span></nav>
+      <div class="segmented" id="scope-toggle" role="group" aria-label="보기 범위" hidden>
+        <button type="button" data-scope="all" aria-pressed="true">전체 보기</button>
+        <button type="button" data-scope="preview" aria-pressed="false">뉴스보드 미리보기</button>
+      </div>
+    </div>
+    <p id="scope-note" class="scope-note" role="status" hidden></p>
     <div id="profile"><h1 class="status-heading">프로필을 불러오는 중입니다</h1></div>
     <noscript><p>프로필을 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
   </main>
-  <footer class="footer"><div class="shell footer-inner"><span>렛츠피플 · 인물 백과사전</span><a href="#main">맨 위로</a></div></footer>
+  <footer class="footer"><div class="shell footer-inner"><span>렛츠피플 · 인물 아틀라스</span><a href="#main">맨 위로</a></div></footer>
   <dialog id="work-dialog" aria-labelledby="work-title"><button type="button" class="button subtle close-dialog">닫기</button><div id="work-content"><h2 id="work-title">작품 정보</h2></div></dialog>
 </body>
 </html>
