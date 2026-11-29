@@ -9,7 +9,8 @@ const SESSION_DAYS = 30;
 const MAX_INGEST = 2_000_000; // bytes per ingest request
 const KINDS = new Set(['asset', 'crime', 'tax', 'family']);
 const OIDC_AUDIENCE = 'lets-people-private';
-const OIDC_REPOSITORY = 'pyw31337/people';
+// Collectors allowed to write private-tier facts: Let's People and NewsBoard, main branch only.
+const OIDC_REPOSITORIES = new Set(['pyw31337/people', 'pyw31337/news']);
 
 const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
@@ -156,14 +157,14 @@ async function trustedCollector(env, req) {
     const head = JSON.parse(dec.decode(b64u(h)));
     const body = JSON.parse(dec.decode(b64u(p)));
     if (body.iss !== 'https://token.actions.githubusercontent.com' || body.aud !== OIDC_AUDIENCE ||
-        body.repository !== OIDC_REPOSITORY || body.ref !== 'refs/heads/main' || !(body.exp * 1000 > now())) return null;
+        !OIDC_REPOSITORIES.has(body.repository) || body.ref !== 'refs/heads/main' || !(body.exp * 1000 > now())) return null;
     if (!jwks || jwks.at < now() - 36e5) {
       jwks = { at: now(), keys: (await (await fetch('https://token.actions.githubusercontent.com/.well-known/jwks')).json()).keys };
     }
     const jwk = jwks.keys.find((k) => k.kid === head.kid);
     if (!jwk || head.alg !== 'RS256') return null;
     const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
-    return (await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(sg), enc.encode(h + '.' + p))) ? 'github' : null;
+    return (await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(sg), enc.encode(h + '.' + p))) ? 'github:' + body.repository : null;
   } catch {
     return null;
   }

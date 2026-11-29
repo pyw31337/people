@@ -50,6 +50,7 @@
    python3 scripts/sync_private_store.py             # 업로드 후 종류별 저장 건수 출력
    ```
    GitHub Actions의 일일 수집도 `PEOPLE_PRIVATE_API` 변수가 있으면 같은 동기화를 합니다. 이때는 비밀키 대신 GitHub OIDC 토큰을 쓰고, main 브랜치에서만 허용됩니다.
+   뉴스보드(`pyw31337/news`)의 `elite-split.yml`도 같은 방식(main 브랜치 OIDC)으로 `elite_network.json`의 비공개 등급을 이 API에 올립니다. 뉴스보드 저장소 Variables에도 `PEOPLE_PRIVATE_API`를 넣으세요.
 8. **사이트 다시 배포**: Pages 워크플로를 다시 돌리면 `data/site.json`에 API 주소가 들어가고, 화면 오른쪽 위에 로그인 버튼이 생깁니다.
 
 ## 공개 저장소에서 비공개 파일 빼기
@@ -76,7 +77,7 @@ git push --force --mirror
 
 남는 사본도 있습니다.
 - GitHub의 PR 참조나 캐시에 남은 사본은 GitHub 지원팀에 요청해야 지워집니다.
-- **뉴스보드도 같은 `elite_network.json`을 data 브랜치와 사이트에 공개하고 있습니다.** 그쪽도 같은 방식으로 정리해야 합니다.
+- 뉴스보드는 사이트에 공개본만 올리고, `elite-split.yml`이 data 브랜치 원본을 공개본으로 바꿉니다(`PEOPLE_PRIVATE_API` 설정 후). data 브랜치의 과거 커밋도 같은 방식의 히스토리 정리가 필요합니다.
 
 ## 접근 관리
 
