@@ -1,0 +1,77 @@
+[
+  {
+    "id": "parasite-2019",
+    "entity": "Q61448040",
+    "title": "기생충",
+    "title_en": "Parasite",
+    "year": 2019,
+    "type": "영화",
+    "source": "칸 영화제",
+    "source_url": "https://www.festival-cannes.com/en/f/gisaengchung/",
+    "credits": [
+      {
+        "id": "wd-Q495980",
+        "name": "봉준호",
+        "role": "감독·각본"
+      },
+      {
+        "id": "wd-Q484400",
+        "name": "송강호",
+        "role": "기택 역"
+      }
+    ]
+  },
+  {
+    "id": "broker-2022",
+    "title": "브로커",
+    "title_en": "Broker",
+    "year": 2022,
+    "type": "영화",
+    "source": "칸 영화제",
+    "source_url": "https://www.festival-cannes.com/en/f/broker/",
+    "credits": [
+      {
+        "id": "wd-Q484400",
+        "name": "송강호",
+        "role": "상현 역"
+      },
+      {
+        "id": "wd-Q20145",
+        "name": "아이유",
+        "role": "소영 역"
+      }
+    ]
+  },
+  {
+    "id": "okja-2017",
+    "title": "옥자",
+    "title_en": "Okja",
+    "year": 2017,
+    "type": "영화",
+    "source": "칸 영화제",
+    "source_url": "https://www.festival-cannes.com/en/f/okja/",
+    "credits": [
+      {
+        "id": "wd-Q495980",
+        "name": "봉준호",
+        "role": "감독·각본"
+      }
+    ]
+  },
+  {
+    "id": "jekyll-and-hyde-2018",
+    "title": "지킬 앤 하이드",
+    "title_en": "Jekyll & Hyde",
+    "year": 2018,
+    "type": "뮤지컬",
+    "source": "플레이DB 공연 기록",
+    "source_url": "https://www.playdb.co.kr/artistdb/Detail_Content_new.asp?ListFlag=&ManNo=4004&TabKind=7&etc=image&iFrmName=iFrmContent&pagesize=20",
+    "credits": [
+      {
+        "id": "wd-Q483011",
+        "name": "조승우",
+        "role": "지킬·하이드 역"
+      }
+    ]
+  }
+]

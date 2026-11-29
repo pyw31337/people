@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -40,14 +41,18 @@ if cluster_path.exists():
         cluster_data = json.loads(cluster_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         cluster_data = {}
-total_records = max(len(records) + med_count, int(cluster_data.get("total_people") or 0))
+with sqlite3.connect(f"file:{ROOT / 'data' / 'people_master.db'}?mode=ro", uri=True) as db:
+    total_records = db.execute("SELECT COUNT(*) FROM people").fetchone()[0]
+collection = json.loads((ROOT / "data" / "collection_health_pulse.json").read_text(encoding="utf-8"))
 prev_records = None
 if out.exists():
     try:
         prev_records = (json.loads(out.read_text(encoding="utf-8")).get("counts") or {}).get("records")
     except (OSError, json.JSONDecodeError):
         pass
-increment = max(0, total_records - int(prev_records)) if isinstance(prev_records, (int, float)) else 0
+increment = collection.get("daily_added_count")
+if not isinstance(increment, int) and isinstance(prev_records, int):
+    increment = total_records - prev_records
 payload = {
     "schema": "lets_observability_v1",
     "run_id": f"people-{now.strftime('%Y%m%dT%H%M%SZ')}",
@@ -55,13 +60,13 @@ payload = {
     "service_id": "people",
     "source": "wikidata_wikipedia_elite_pipeline",
     "stages": {
-        "collect": {"status": "success", "ok": total_records, "artifact": True},
+        "collect": {"status": collection.get("status", "UNMEASURED").lower(), "ok": len(records), "artifact": True},
         "analyze": {
             "status": "observed" if cluster_data else "not_started",
             "ok": int(cluster_data.get("alumni_clusters_total") or 0) + int(cluster_data.get("regional_clusters_total") or 0),
         },
-        "quality": {"status": "success", "quality_issue_count": 0, "detail": "unique verified people & clusters"},
-        "publish": {"status": "success", "artifact": True},
+        "quality": {"status": "observed", "checked": "unique source page IDs", "checked_count": len(records)},
+        "publish": {"status": "pending_pages_deployment"},
     },
     "counts": {
         "records": total_records,
@@ -72,7 +77,7 @@ payload = {
         "regional_clusters": int(cluster_data.get("regional_clusters_total") or 0),
         "increment": increment,
     },
-    "artifacts": {"raw": hashlib.sha256(raw_bytes).hexdigest()},
+    "artifacts": {"raw": hashlib.sha256(raw_bytes + b"\n").hexdigest()},
     "note": "Wikidata global notables, Wikipedia Korean medical/political figures, and elite network clusters.",
 }
 out.parent.mkdir(parents=True, exist_ok=True)
