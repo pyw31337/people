@@ -1,0 +1,445 @@
+{
+  "wd-Q7186": {
+    "name": "마리 퀴리",
+    "category": "science",
+    "aliases": [],
+    "description": "폴란드 태생 프랑스의 화학자 (1867~1934)",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%A7%88%EB%A6%AC_%ED%80%B4%EB%A6%AC",
+    "featured": "curie",
+    "legacy_ids": [
+      "p-86ca5173e68b"
+    ],
+    "photo_credit": {
+      "author": "Henri Manuel",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c1920.jpg"
+    },
+    "photo_url": "assets/curie.webp"
+  },
+  "wd-Q937": {
+    "name": "알베르트 아인슈타인",
+    "category": "science",
+    "aliases": [
+      "Albert Einstein",
+      "알버트 아인슈타인",
+      "아인슈타인"
+    ],
+    "description": "독일과 미국의 물리학자 (1879–1955)",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%95%8C%EB%B2%A0%EB%A5%B4%ED%8A%B8_%EC%95%84%EC%9D%B8%EC%8A%88%ED%83%80%EC%9D%B8",
+    "featured": "einstein",
+    "photo_credit": {
+      "author": "Ferdinand Schmutzer / Adam Cuerden",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Einstein_1921_by_F_Schmutzer_-_restoration.jpg"
+    },
+    "photo_url": "assets/einstein.webp"
+  },
+  "wd-Q692": {
+    "name": "윌리엄 셰익스피어",
+    "category": "culture",
+    "aliases": [
+      "William Shakespeare",
+      "셰익스피어"
+    ],
+    "description": "잉글랜드의 극작가이자 시인",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%9C%8C%EB%A6%AC%EC%97%84_%EC%85%B0%EC%9D%B5%EC%8A%A4%ED%94%BC%EC%96%B4",
+    "featured": "shakespeare",
+    "legacy_ids": [
+      "writer_william_shakespeare"
+    ],
+    "photo_credit": {
+      "author": "Attributed to John Taylor",
+      "license": "Public domain",
+      "url": "https://commons.wikimedia.org/wiki/File:Shakespeare.jpg"
+    },
+    "photo_url": "assets/shakespeare.webp"
+  },
+  "wd-Q495980": {
+    "name": "봉준호",
+    "category": "culture",
+    "aliases": [
+      "Bong Joon-ho",
+      "奉俊昊",
+      "Bong Jun-ho",
+      "Bong Joon Ho"
+    ],
+    "description": "21세기 대한민국의 영화, 애니메이션 감독",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%B4%89%EC%A4%80%ED%98%B8"
+  },
+  "wd-Q439722": {
+    "name": "손흥민",
+    "category": "sports",
+    "aliases": [
+      "Son Heung-min",
+      "Heung-min Son",
+      "Heung-Min Son"
+    ],
+    "description": "대한민국의 남자 축구 선수",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%86%90%ED%9D%A5%EB%AF%BC"
+  },
+  "wd-Q26876": {
+    "name": "테일러 스위프트",
+    "category": "culture",
+    "aliases": [
+      "Taylor Swift",
+      "테일러 앨리슨 스위프트"
+    ],
+    "description": "미국의 싱어송라이터, 배우",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%ED%85%8C%EC%9D%BC%EB%9F%AC_%EC%8A%A4%EC%9C%84%ED%94%84%ED%8A%B8"
+  },
+  "wd-Q12612463": {
+    "name": "이재명",
+    "category": "politics",
+    "aliases": [
+      "Lee Jae Myung",
+      "Lee Jaemyung",
+      "Lee Jaemyeong",
+      "Lee Jae-myeong",
+      "Lee Jae-Myung",
+      "Jaemyung Lee",
+      "Yi, Chae-myŏng",
+      "Lee Jae-myung"
+    ],
+    "description": "대한민국의 제21대 대통령",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9E%AC%EB%AA%85",
+    "legacy_ids": [
+      "p-296f0123af37",
+      "elite-aa95b2fed3d5",
+      "p-6a1b9ba994ed"
+    ]
+  },
+  "wd-Q16090635": {
+    "name": "윤석열",
+    "category": "politics",
+    "aliases": [
+      "Yoon Suk Yeol",
+      "Yun Sŏkyŏl",
+      "Yoon Suk-yeol",
+      "尹錫悅",
+      "Yoon Seok Yeol",
+      "Ambrose Yoon",
+      "Yun Seokyeol"
+    ],
+    "description": "대한민국의 제20대 대통령",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%9C%A4%EC%84%9D%EC%97%B4",
+    "legacy_ids": [
+      "p-eff964d10130"
+    ]
+  },
+  "wd-Q484400": {
+    "name": "송강호",
+    "category": "culture",
+    "aliases": [
+      "Song Kang-ho",
+      "Song Gang-ho",
+      "Song Kangho",
+      "Song Kang Ho",
+      "Song Gangho",
+      "Kangho Song",
+      "Song Kang-Ho"
+    ],
+    "description": "대한민국의 배우",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%86%A1%EA%B0%95%ED%98%B8",
+    "legacy_ids": [
+      "person-song-kangho"
+    ]
+  },
+  "wd-Q317521": {
+    "name": "일론 머스크",
+    "category": "business",
+    "aliases": [
+      "Elon Musk",
+      "엘론 머스크"
+    ],
+    "description": "미국의 사업가 및 발명가",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%9D%BC%EB%A1%A0_%EB%A8%B8%EC%8A%A4%ED%81%AC",
+    "legacy_ids": [
+      "person-elon-musk",
+      "elite-ed7226d76e08",
+      "p-13f1997b2066"
+    ]
+  },
+  "wd-Q305177": {
+    "name": "젠슨 황",
+    "category": "business",
+    "aliases": [
+      "Jensen Huang",
+      "황런쉰",
+      "황인훈",
+      "Jen-hsun Jensen Huang",
+      "Jen-Hsun Huang"
+    ],
+    "description": "대만계 미국인 기업가. 엔비디아의 설립자이자 CEO",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%A0%A0%EC%8A%A8_%ED%99%A9",
+    "legacy_ids": [
+      "person-jensen-huang"
+    ]
+  },
+  "wd-Q717038": {
+    "name": "손정의",
+    "category": "business",
+    "aliases": [
+      "Masayoshi Son",
+      "손 마사요시",
+      "Yasumoto Masayoshi"
+    ],
+    "description": "일본의 기업인",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%86%90_%EB%A7%88%EC%82%AC%EC%9A%94%EC%8B%9C",
+    "legacy_ids": [
+      "person-masayoshi-son"
+    ]
+  },
+  "wd-Q1137062": {
+    "name": "마윈",
+    "category": "business",
+    "aliases": [
+      "Jack Ma",
+      "잭 마",
+      "마운",
+      "Ma Yun",
+      "Mǎ Yún",
+      "Jack Ma Yun",
+      "Teacher Ma Yun"
+    ],
+    "description": "중국 기업인",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9C%88",
+    "legacy_ids": [
+      "person-jack-ma"
+    ]
+  },
+  "wd-Q3022141": {
+    "name": "데미스 허사비스",
+    "category": "science",
+    "aliases": [
+      "Demis Hassabis",
+      "Hassabis",
+      "Sir Demis Hassabis"
+    ],
+    "description": "영국의 컴퓨터 과학자, 인공지능 연구자",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%8D%B0%EB%AF%B8%EC%8A%A4_%ED%97%88%EC%82%AC%EB%B9%84%EC%8A%A4",
+    "legacy_ids": [
+      "person-demis-hassabis"
+    ]
+  },
+  "wd-Q624109": {
+    "name": "이재용",
+    "category": "business",
+    "aliases": [
+      "Lee Jae-yong",
+      "Jay Y. Lee"
+    ],
+    "description": "대한민국의 기업인",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9E%AC%EC%9A%A9",
+    "legacy_ids": [
+      "person-lee-jaeyong"
+    ]
+  },
+  "wd-Q483011": {
+    "name": "조승우",
+    "category": "culture",
+    "aliases": [
+      "Cho Seung-woo",
+      "Jo Seung-woo",
+      "Jo Seung-u"
+    ],
+    "description": "대한민국의 배우",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%8A%B9%EC%9A%B0",
+    "legacy_ids": [
+      "person-cho-seungwoo"
+    ]
+  },
+  "wd-Q20145": {
+    "name": "아이유",
+    "category": "culture",
+    "aliases": [
+      "IU",
+      "이지은",
+      "Lee Ji-eun",
+      "Yi Chi-ŭn",
+      "Lee Jieun",
+      "Jieun Lee",
+      "Lee Jee-eun",
+      "Aiyu"
+    ],
+    "description": "대한민국의 여자 가수이자 여자 배우",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%95%84%EC%9D%B4%EC%9C%A0",
+    "legacy_ids": [
+      "person-iu-lee-jieun",
+      "p-54265e704251"
+    ]
+  },
+  "wd-Q490056": {
+    "name": "옥주현",
+    "category": "culture",
+    "aliases": [
+      "Ock Joo-hyun",
+      "Ock Ju-hyun",
+      "Ok Ju-hyeon",
+      "Ok Chuhyŏn",
+      "Ok Chuhyon",
+      "Oak Joo-hyun"
+    ],
+    "description": "대한민국의 가수이자 뮤지컬 배우",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%98%A5%EC%A3%BC%ED%98%84",
+    "legacy_ids": [
+      "person-ok-joohyun"
+    ]
+  },
+  "wd-Q12589590": {
+    "name": "나영석",
+    "category": "culture",
+    "aliases": [
+      "Na Young-seok",
+      "나영석 (PD)",
+      "羅䁐錫",
+      "나PD",
+      "Na Yeong-seok",
+      "Na PD"
+    ],
+    "description": "대한민국의 방송 프로듀서",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%82%98%EC%98%81%EC%84%9D",
+    "legacy_ids": [
+      "person-na-youngseok"
+    ]
+  },
+  "wd-Q12588343": {
+    "name": "김은숙",
+    "category": "culture",
+    "aliases": [],
+    "description": "위키미디어 동음이의어 문서",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%9D%80%EC%88%99",
+    "legacy_ids": [
+      "person-kim-eunsook"
+    ]
+  },
+  "wd-Q485905": {
+    "name": "유재석",
+    "category": "culture",
+    "aliases": [
+      "Yoo Jae-suk",
+      "MC 날유",
+      "유느님",
+      "유산슬",
+      "메뚜기",
+      "Yoo Jae-seok",
+      "Yu Jae-seok"
+    ],
+    "description": "대한민국의 희극인, 방송인",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%9E%AC%EC%84%9D",
+    "legacy_ids": [
+      "person-yu-jaeseok"
+    ]
+  },
+  "wd-Q3143548": {
+    "name": "황동혁",
+    "category": "culture",
+    "aliases": [
+      "Hwang Dong-hyeok",
+      "Hwang Dong-hyuk",
+      "Dong Hyeuk Hwang"
+    ],
+    "description": "대한민국의 영화 감독이자 시나리오 작가",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%ED%99%A9%EB%8F%99%ED%98%81",
+    "legacy_ids": [
+      "person-hwang-donghyuk"
+    ]
+  },
+  "wd-Q7560602": {
+    "name": "손석희",
+    "category": "culture",
+    "aliases": [
+      "Son Seokhee",
+      "Sohn Suk-hee"
+    ],
+    "description": "대한민국의 언론인",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%86%90%EC%84%9D%ED%9D%AC",
+    "legacy_ids": [
+      "person-son-sukhee"
+    ]
+  },
+  "wd-Q5582": {
+    "name": "빈센트 반 고흐",
+    "category": "culture",
+    "aliases": [
+      "Vincent van Gogh",
+      "반 고흐",
+      "고흐"
+    ],
+    "description": "네덜란드의 후기인상파 화가 (1853–1890)",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%B9%88%EC%84%BC%ED%8A%B8_%EB%B0%98_%EA%B3%A0%ED%9D%90",
+    "legacy_ids": [
+      "artist_vincent_van_gogh"
+    ]
+  },
+  "wd-Q762": {
+    "name": "레오나르도 다 빈치",
+    "category": "culture",
+    "aliases": [
+      "Leonardo da Vinci"
+    ],
+    "description": "이탈리아의 예술가 (1452~1519)",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%A0%88%EC%98%A4%EB%82%98%EB%A5%B4%EB%8F%84_%EB%8B%A4_%EB%B9%88%EC%B9%98",
+    "legacy_ids": [
+      "artist_leonardo_da_vinci"
+    ]
+  },
+  "wd-Q296": {
+    "name": "클로드 모네",
+    "category": "culture",
+    "aliases": [
+      "Claude Monet",
+      "monet claude",
+      "Claude Jean Monet",
+      "Cl. Monet",
+      "monet c.",
+      "claude oscar monet",
+      "C. Monet",
+      "Claude-Oscar Monet",
+      "Oscar Claude Monet",
+      "Klod Mone"
+    ],
+    "description": "프랑스의 화가",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%ED%81%B4%EB%A1%9C%EB%93%9C_%EB%AA%A8%EB%84%A4",
+    "legacy_ids": [
+      "artist_claude_monet"
+    ]
+  },
+  "wd-Q5593": {
+    "name": "파블로 피카소",
+    "category": "culture",
+    "aliases": [
+      "Pablo Picasso",
+      "피카소",
+      "Pablo Diego José Francisco de Paula Juan Nepomuceno Crispín Crispiniano de la Santissima Trinidad Ruiz Blasco Picasso",
+      "Pablo Diego José Francisco de Paula Juan Nepomuceno Crispín Crispiniano de la Santísima Trinidad María de los Remedios Alarcón y Herrera Ruiz Picasso",
+      "Pablo Ruys",
+      "Pablo Diego Jose Francisco de Paula Juan Nepomuceno Crispin Crispiniano de la Santissima Trinidad Ruiz Blasco Picasso",
+      "P. Picasso",
+      "Pablo Ruys Picasso",
+      "Pablo Diego José Francisco de Paula Juan Nepomuceno Cipriano de la Santísima Trinidad Ruiz Picasso",
+      "Pablo Diego José Francisco de Paula Juan Nepomuceno Crispín Cipriano de la Santísima Trinidad María de los Remedios Alarcón y Herrera Ruiz Picasso",
+      "Pablo Ruiz",
+      "Pablo Ruiz y Picasso",
+      "Pablo Ruiz Y Picasso"
+    ],
+    "description": "스페인의 화가 (1881-1973)",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%ED%8C%8C%EB%B8%94%EB%A1%9C_%ED%94%BC%EC%B9%B4%EC%86%8C",
+    "legacy_ids": [
+      "artist_pablo_picasso"
+    ]
+  },
+  "wd-Q5879": {
+    "name": "요한 볼프강 폰 괴테",
+    "category": "culture",
+    "aliases": [
+      "Johann Wolfgang von Goethe",
+      "괴테",
+      "요한 괴테"
+    ],
+    "description": "근대 독일의 작가, 정치인, 과학자",
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%9A%94%ED%95%9C_%EB%B3%BC%ED%94%84%EA%B0%95_%ED%8F%B0_%EA%B4%B4%ED%85%8C",
+    "legacy_ids": [
+      "writer_johann_wolfgang_von_goethe"
+    ]
+  }
+}

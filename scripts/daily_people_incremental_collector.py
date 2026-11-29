@@ -9,15 +9,13 @@ daily_people_incremental_collector.py
 """
 from __future__ import annotations
 
-import hashlib
 import json
 import sqlite3
 import sys
-import time
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.error import URLError
+from urllib.parse import urlencode
 
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,10 +84,6 @@ INCREMENTAL_QUERIES = [
     }
 ]
 
-def make_id(name: str, org: str = "") -> str:
-    seed = f"{name.strip()}::{org.strip()}".encode("utf-8")
-    return f"p-{hashlib.sha1(seed).hexdigest()[:12]}"
-
 def run_daily_increment():
     now_kst = datetime.now(KST).isoformat()
     today_str = datetime.now(KST).strftime("%Y-%m-%d")
@@ -103,20 +97,21 @@ def run_daily_increment():
 
     added_count = 0
     records_to_insert = []
+    successful_queries = 0
 
     # 순환 쿼리 실행
     for q_def in INCREMENTAL_QUERIES:
         query = q_def["sparql"]
         cat = q_def["category"]
         cat_kr = q_def["category_kr"]
-        params = {"query": query, "format": "json"}
-        req_url = f"{SPARQL_URL}?format=json&query=" + query.replace(" ", "%20").replace("\n", "%20")
+        req_url = f"{SPARQL_URL}?" + urlencode({"query": query, "format": "json"})
 
         try:
             req = Request(req_url, headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"})
             with urlopen(req, timeout=15) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-                bindings = data.get("results", {}).get("bindings", [])
+                bindings = data["results"]["bindings"]
+                successful_queries += 1
                 print(f"  Fetched {len(bindings)} entities for {q_def['domain']}")
 
                 for b in bindings:
@@ -126,19 +121,27 @@ def run_daily_increment():
                     org = b.get("orgLabel", {}).get("value", "")
                     job = b.get("jobLabel", {}).get("value", "")
                     birth = b.get("birth", {}).get("value", "")[:10]
-                    pid = make_id(name, org)
+                    qid = b.get("person", {}).get("value", "").rsplit("/", 1)[-1]
+                    if not qid.startswith("Q") or not qid[1:].isdigit():
+                        continue
+                    pid = f"wd-{qid}"
                     desc = f"{org} {job}".strip() or f"대한민국 {cat_kr} 분야 인물"
                     records_to_insert.append((
                         pid, name, f"wikidata_{q_def['domain']}", cat, cat_kr, desc,
-                        "", birth, "", "대한민국", org, job, 5,
-                        f"https://ko.wikipedia.org/wiki/{name}", "", "[]", "[]", "{}", "[]", json.dumps([job], ensure_ascii=False),
+                        "", birth, "", "대한민국", org, job, 0,
+                        "", "", "[]", "[]", "{}", "[]", json.dumps([job] if job else [], ensure_ascii=False),
                         now_kst
                     ))
         except Exception as e:
             print(f"  Notice: SPARQL query {q_def['domain']} skipped ({e})")
             continue
 
-    if records_to_insert:
+    if not successful_queries:
+        conn.close()
+        raise RuntimeError("No Wikidata queries completed successfully")
+
+    unique_rows = {row[0]: row for row in records_to_insert}
+    if unique_rows:
         cur.executemany("""
             INSERT INTO people (
                 id, name, source, category, category_kr, description, photo_url,
@@ -151,7 +154,8 @@ def run_daily_increment():
                 primary_org=CASE WHEN excluded.primary_org != '' THEN excluded.primary_org ELSE people.primary_org END,
                 primary_role=CASE WHEN excluded.primary_role != '' THEN excluded.primary_role ELSE people.primary_role END,
                 updated_at=excluded.updated_at
-        """, records_to_insert)
+            WHERE people.source LIKE 'wikidata_korean_%'
+        """, unique_rows.values())
         conn.commit()
 
     cur.execute("SELECT count(*) FROM people")
@@ -201,13 +205,14 @@ def run_daily_increment():
 
     total_bytes = sum(f.stat().st_size for f in DATA_DIR.glob("*.json")) + (DB_PATH.stat().st_size if DB_PATH.exists() else 0)
     pulse = {
-        "status": "HEALTHY_GENUINE",
+        "status": "COLLECTED" if successful_queries == len(INCREMENTAL_QUERIES) else "PARTIAL",
+        "successful_queries": successful_queries,
+        "attempted_queries": len(INCREMENTAL_QUERIES),
         "last_checked_kst": now_kst,
         "total_people_indexed": new_total,
         "daily_added_count": added_count,
         "database_storage_mb": round(total_bytes / (1024 * 1024), 2),
         "is_genuine_data": True,
-        "rule_74_media_compliant": True
     }
     with open(DATA_DIR / "collection_health_pulse.json", "w", encoding="utf-8") as f:
         json.dump(pulse, f, ensure_ascii=False, indent=2)
