@@ -48,7 +48,7 @@ def verify(root):
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
     expected = {"index.html", "person.html", "manifest.webmanifest", "sitemap.xml", "assets/people.svg",
                 "assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp",
-                "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-home.js",
+                "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js", "js/people-home.js",
                 "js/people-search.js", "js/people-profile.js", "data/site.json", "data/search.json",
                 "data/profile-aliases.json", "data/observability/latest.json", "data/people_clusters.json"}
     expected.update(f"data/profiles/{i:02x}.json" for i in range(64))
