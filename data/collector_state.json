@@ -1,0 +1,73 @@
+{
+  "kr_politicians": {
+    "offset": 1000,
+    "last_run": "2026-11-29T20:24:14.839533+09:00"
+  },
+  "kr_legal": {
+    "offset": 1000,
+    "last_run": "2026-11-29T20:24:20.780157+09:00"
+  },
+  "kr_business": {
+    "offset": 1000,
+    "last_run": "2026-11-29T20:24:26.679792+09:00"
+  },
+  "kr_actors": {
+    "offset": 1500,
+    "last_run": "2026-11-29T20:24:37.773752+09:00"
+  },
+  "kr_music": {
+    "offset": 1500,
+    "last_run": "2026-11-29T20:24:55.080137+09:00"
+  },
+  "_last_run": {
+    "at": "2026-11-29T20:24:10.143530+09:00",
+    "discovered": 4000,
+    "thin_requeued": 134,
+    "written": 4131,
+    "records_before": 103968,
+    "records_after": 107708,
+    "added": 3740,
+    "rich_before": 3314,
+    "rich_after": 7054,
+    "domains": {
+      "kr_politicians": {
+        "seen": 1000,
+        "queued": 932,
+        "offset": 1000,
+        "status": "ok"
+      },
+      "kr_legal": {
+        "seen": 1000,
+        "queued": 697,
+        "offset": 1000,
+        "status": "ok"
+      },
+      "kr_business": {
+        "seen": 1000,
+        "queued": 924,
+        "offset": 1000,
+        "status": "ok"
+      },
+      "kr_actors": {
+        "seen": 1500,
+        "queued": 670,
+        "offset": 1500,
+        "status": "ok"
+      },
+      "kr_music": {
+        "seen": 1500,
+        "queued": 777,
+        "offset": 1500,
+        "status": "ok"
+      }
+    }
+  },
+  "_history": [
+    {
+      "at": "2026-11-29T20:24:10.143530+09:00",
+      "added": 3740,
+      "written": 4131,
+      "records_after": 107708
+    }
+  ]
+}
