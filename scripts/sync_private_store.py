@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Upload private-tier facts to the Let's People private API (never to git).
 
-Sources (all read locally; nothing here is printed except counts):
+Sources (local copies only — not in the public repo since 2026-11-30; keep them in the external
+vault and run this on the Mac mini; nothing here is printed except counts):
 - data/elite_network.json      assembly_families → asset (per family member), curated_families → family,
                                crime_underworld → crime
 - data/public_defaulters_people_db.json  profiles_sample → tax
