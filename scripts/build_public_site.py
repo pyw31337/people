@@ -160,7 +160,7 @@ def build(output, commit):
     for name in ("lets-design-system.css", "people.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
-    for name in ("people-common.js", "people-home.js", "people-search.js", "people-profile.js"):
+    for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js"):
         shutil.copyfile(ROOT / "js" / name, output / "js" / name)
     (output / "assets").mkdir(exist_ok=True)
     for name in ("people.svg", "curie.webp", "einstein.webp", "shakespeare.webp"):
