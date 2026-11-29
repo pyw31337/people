@@ -1,0 +1,94 @@
+# 렛츠피플 비공개 API 운영서
+
+저장소와 사이트는 **공개**로 둡니다. 비공개 등급(가족별 재산 내역, 고지거부 사유, 체납, 사건·조직 서술, 비공인 가족, 개인 메모)은 git에 두지 않습니다. 이 자료는 **렛츠피플 비공개 API**(Cloudflare Worker + D1)에만 AES-256-GCM으로 암호화해 저장합니다. 볼 수 있는 사람은 **렛츠피플 전용 계정**(구글 로그인 + 허용 목록)으로 로그인한 사람뿐입니다.
+
+```
+공개 저장소(코드·공개/제한 등급) ──빌드──▶ GitHub Pages (누구나)
+                                         │  로그인한 허용 계정만
+                                         ▼
+수집기 ──OIDC/키──▶ 비공개 API (Worker) ─▶ D1 (암호화 저장)
+                                         │
+공개 등급 피드 data/feed/people.public.v1.json ──▶ 뉴스보드
+```
+
+등급 정의는 `policy/tiers.json` 한 곳에만 있습니다. 빌드(`scripts/build_public_site.py`)와 검증(`scripts/validate_public_site.py`)은 이 파일을 읽어서 비공개 등급 행을 공개 산출물에서 뺍니다.
+
+## 처음 한 번 설정하기 (맥미니)
+
+1. **D1 만들기**
+   ```sh
+   cd people/worker
+   npx wrangler@4.20.0 login
+   npx wrangler@4.20.0 d1 create lets-people-private      # 출력된 database_id를 적어 둠
+   ```
+2. **구글 OAuth 클라이언트 만들기** (Google Cloud Console → API 및 서비스 → 사용자 인증 정보)
+   - 유형은 "웹 애플리케이션", 승인된 리디렉션 URI는 `https://lets-people-private.<계정 하위도메인>.workers.dev/auth/google/callback`
+   - OAuth 동의 화면은 "외부 · 테스트" 상태로 두고, 테스트 사용자에 허용할 구글 계정만 넣습니다. 그러면 구글 단계에서도 한 번 더 걸러집니다.
+3. **GitHub 저장소 설정** (Settings → Secrets and variables → Actions)
+   - Secrets
+     - `CLOUDFLARE_API_TOKEN`: "Edit Cloudflare Workers" 템플릿에 D1 편집 권한을 더한 토큰
+     - `CLOUDFLARE_ACCOUNT_ID`
+   - Variables
+     - `PEOPLE_D1_ID`: 1번의 database_id
+     - `PEOPLE_PRIVATE_API`: `https://lets-people-private.<하위도메인>.workers.dev`
+4. **배포**: Actions → "Let's People private API" → Run workflow. 스키마를 적용하고 Worker를 배포합니다.
+5. **Worker 비밀값 넣기** (배포가 끝난 뒤, `people/worker`에서)
+   ```sh
+   npx wrangler@4.20.0 secret put GOOGLE_CLIENT_ID
+   npx wrangler@4.20.0 secret put GOOGLE_CLIENT_SECRET
+   npx wrangler@4.20.0 secret put ALLOWED_EMAILS     # 예: me@gmail.com,wife@gmail.com
+   openssl rand -base64 32 | npx wrangler@4.20.0 secret put DATA_KEY
+   openssl rand -hex 32 | tee ~/.lets-people-ingest-key | npx wrangler@4.20.0 secret put INGEST_KEY
+   ```
+   `DATA_KEY`를 잃으면 저장된 비공개 자료를 복호화할 수 없습니다. 비밀번호 관리자와 외장하드 볼트에 함께 보관하세요.
+6. **확인**: `https://lets-people-private.<하위도메인>.workers.dev/health`가 `{"ok":true,"login":true,"encryption":true}`를 돌려주면 됩니다.
+7. **비공개 자료 올리기** (맥미니, 원본이 있는 곳)
+   ```sh
+   export PEOPLE_PRIVATE_API=https://lets-people-private.<하위도메인>.workers.dev
+   export PEOPLE_INGEST_KEY=$(cat ~/.lets-people-ingest-key)
+   python3 scripts/sync_private_store.py --dry-run   # 올릴 건수만 확인
+   python3 scripts/sync_private_store.py             # 업로드 후 종류별 저장 건수 출력
+   ```
+   GitHub Actions의 일일 수집도 `PEOPLE_PRIVATE_API` 변수가 있으면 같은 동기화를 합니다. 이때는 비밀키 대신 GitHub OIDC 토큰을 쓰고, main 브랜치에서만 허용됩니다.
+8. **사이트 다시 배포**: Pages 워크플로를 다시 돌리면 `data/site.json`에 API 주소가 들어가고, 화면 오른쪽 위에 로그인 버튼이 생깁니다.
+
+## 공개 저장소에서 비공개 파일 빼기
+
+7번의 `--status` 출력으로 비공개 자료가 API에 다 들어간 것을 확인한 뒤에 진행합니다.
+
+```sh
+python3 scripts/sync_private_store.py --status
+git rm data/elite_network.json data/public_defaulters_people_db.json
+git commit -m "chore: 비공개 등급 원본을 공개 저장소에서 제거 (비공개 API로 이관 완료)"
+```
+
+이후 원본은 외장하드 볼트(`LETS_DATA_VAULT/services/people/data/`)에만 두고, 바뀔 때마다 맥미니에서 7번을 다시 실행합니다.
+
+**과거 커밋 기록**에도 이 파일들이 남아 있습니다. 완전히 지우려면 히스토리를 다시 써야 합니다.
+- 되돌릴 수 없는 작업입니다.
+- 실행하면 맥미니를 포함한 모든 로컬 사본을 새로 클론해야 합니다.
+
+```sh
+git clone --mirror https://github.com/pyw31337/people.git && cd people.git
+git filter-repo --invert-paths --path data/elite_network.json --path data/public_defaulters_people_db.json
+git push --force --mirror
+```
+
+남는 사본도 있습니다.
+- GitHub의 PR 참조나 캐시에 남은 사본은 GitHub 지원팀에 요청해야 지워집니다.
+- **뉴스보드도 같은 `elite_network.json`을 data 브랜치와 사이트에 공개하고 있습니다.** 그쪽도 같은 방식으로 정리해야 합니다.
+
+## 접근 관리
+
+- **허용 계정 추가·삭제**: `ALLOWED_EMAILS`를 다시 넣습니다. 목록에서 빠진 계정은 기존 세션도 즉시 막힙니다.
+- **감사 기록**: 로그인, 거부된 로그인, 비공개 프로필 열람은 D1 `audit` 테이블에 남습니다.
+  `npx wrangler@4.20.0 d1 execute lets-people-private --remote --command "SELECT * FROM audit ORDER BY at DESC LIMIT 50"`
+- **세션**: 30일 동안 유효하고, 이 브라우저의 localStorage에만 저장됩니다. 로그아웃하면 서버에서도 지웁니다.
+
+## 테스트
+
+```sh
+cd worker && npm test                         # Worker 단위 테스트 (node:sqlite로 D1 대체)
+python3 scripts/build_public_site.py --output _site && python3 scripts/validate_public_site.py _site
+node scripts/smoke_people.cjs                 # 공개 화면 스모크 테스트
+```

@@ -1,0 +1,23 @@
+# Let's People private API. Deployed by .github/workflows/private-api.yml (database_id comes from the
+# PEOPLE_D1_ID repository variable) or by hand: see docs/PRIVATE_API.md.
+name = "lets-people-private"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+# Reach the API only through its workers.dev URL or a custom domain you add; there is no public data on it.
+workers_dev = true
+
+[vars]
+# Pages origin(s) allowed to call the API and to receive the login redirect.
+ORIGINS = "https://pyw31337.github.io,http://127.0.0.1:8000"
+SITE = "https://pyw31337.github.io/people/"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lets-people-private"
+database_id = "REPLACE_WITH_D1_ID"
+
+# Secrets (wrangler secret put …), never in this file:
+#   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET  Google OAuth web client (redirect: <worker>/auth/google/callback)
+#   ALLOWED_EMAILS                          comma-separated Google accounts allowed to sign in
+#   DATA_KEY                                base64 of 32 random bytes (AES-256-GCM for facts and notes)
+#   INGEST_KEY                              optional bearer key for collectors outside GitHub Actions
