@@ -139,7 +139,8 @@ function render(person) {
     ? 'https://pyw31337.github.io/news/person/?' + new URLSearchParams({ id: 'wd:' + person.id.slice(3) }) + '#s-q' : null;
   const seen = new Set();
   for (const [label, url] of [['위키데이터·원천 레코드', person.source_url], ['위키백과', person.wikipedia_url],
-      ['위키인용집 어록', person.wikiquote_url], ['NewsBoard 발언 탐색', newsURL]]) {
+      ['위키인용집 어록', person.wikiquote_url], ['NewsBoard 발언 탐색', newsURL],
+      ...(person.references || []).map(({ title, url }) => [title, url])]) {
     if (!url || seen.has(url)) continue;
     seen.add(url);
     const source = sourceLink(label, url);

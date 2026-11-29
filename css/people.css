@@ -76,7 +76,7 @@ img { display: block; max-inline-size: 100%; }
 .feature { display: grid; grid-template-rows: auto 1fr; color: var(--ink); text-decoration: none; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); }
 .feature:hover h3 { text-decoration: underline; text-underline-offset: .22em; }
 .feature .portrait { aspect-ratio: 1.9; border-radius: 0; }
-.feature .portrait img { object-position: center 40%; }
+.feature .portrait img { object-position: center 28%; }
 .feature-text { padding: var(--space-16) var(--space-20) var(--space-20); }
 .feature-text span { font-size: .88rem; color: var(--accent); font-weight: 700; }
 .feature h3 { margin-block: var(--space-4) var(--space-8); }

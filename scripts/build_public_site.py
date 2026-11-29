@@ -135,7 +135,7 @@ def build(output, commit):
         profile = profiles[person_id]
         profile["aliases"] = item.get("aliases", [])
         profile["source_url"] = "https://www.wikidata.org/wiki/" + person_id.removeprefix("wd-")
-        for key in ("photo_url", "photo_credit"):
+        for key in ("photo_url", "photo_credit", "references"):
             if key in item:
                 profile[key] = item[key]
         # Prefer the curated Wikidata description to legacy job/org classifications.
