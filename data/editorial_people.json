@@ -3,7 +3,7 @@
     "name": "마리 퀴리",
     "category": "science",
     "aliases": [],
-    "description": "폴란드 태생 프랑스의 화학자 (1867~1934)",
+    "description": "방사능을 연구하고 폴로늄과 라듐을 발견한 화학자이자 물리학자. 1903년 노벨 물리학상과 1911년 노벨 화학상을 받았습니다.",
     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%A7%88%EB%A6%AC_%ED%80%B4%EB%A6%AC",
     "featured": "curie",
     "legacy_ids": [
@@ -14,7 +14,33 @@
       "license": "Public domain",
       "url": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c1920.jpg"
     },
-    "photo_url": "assets/curie.webp"
+    "photo_url": "assets/curie.webp",
+    "birth_date": "1867-11-07",
+    "death_date": "1934-07-04",
+    "birth_places": [
+      "바르샤바"
+    ],
+    "occupations": [
+      "화학자",
+      "물리학자"
+    ],
+    "educations": [
+      "파리 대학교"
+    ],
+    "awards": [
+      "1903년 노벨 물리학상",
+      "1911년 노벨 화학상"
+    ],
+    "references": [
+      {
+        "title": "노벨상 공식 기록 · 마리 퀴리",
+        "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/facts/"
+      },
+      {
+        "title": "노벨상 공식 전기",
+        "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/biographical/"
+      }
+    ]
   },
   "wd-Q937": {
     "name": "알베르트 아인슈타인",
