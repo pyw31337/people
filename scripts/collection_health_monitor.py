@@ -34,8 +34,6 @@ def run_health_check():
             print("DB read warning:", e)
 
     # 2. 실제 데이터 파일 크기 계측
-    master_json = DATA / "master_people_dossier_db.json"
-    catalog_json = DATA / "global_people_catalog.json"
     total_bytes = sum(f.stat().st_size for f in DATA.glob("*.json")) + (DB_PATH.stat().st_size if DB_PATH.exists() else 0)
 
     # 3. 실제 이력 관리
@@ -63,21 +61,18 @@ def run_health_check():
         json.dump(history[-30:], f, ensure_ascii=False, indent=2)
 
     # 4. 정직한 헬스 펄스 작성
+    pulse_path = DATA / "collection_health_pulse.json"
+    collection = json.loads(pulse_path.read_text(encoding="utf-8")) if pulse_path.exists() else {}
     pulse = {
-        "status": "HEALTHY_GENUINE" if total_db_count > 10000 else "DEGRADED",
+        "status": collection.get("status", "UNMEASURED"),
+        "successful_queries": collection.get("successful_queries"),
+        "attempted_queries": collection.get("attempted_queries"),
+        "daily_added_count": collection.get("daily_added_count"),
         "last_checked_kst": now.isoformat(),
         "total_people_indexed": total_db_count,
         "database_storage_mb": round(total_bytes / (1024 * 1024), 2),
-        "data_sources": [
-            "NewsBoard Wikipedia/Namuwiki Bio DB (79,496)",
-            "National Assembly Official Directory & Photos (3,265)",
-            "Wikidata SPARQL Global & Korean Entities (21,710)"
-        ],
-        "is_genuine_data": True,
-        "mock_multiplier": 1.0
     }
 
-    pulse_path = DATA / "collection_health_pulse.json"
     with open(pulse_path, "w", encoding="utf-8") as f:
         json.dump(pulse, f, ensure_ascii=False, indent=2)
 
