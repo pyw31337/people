@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 scripts/dart_matcher_and_dossier_builder.py
-DART 기업인 공시 원장 & 고액 체납자 크로스 매칭 및 인물 도시에(Dossier) 전수 구축 (LDS v2.4.0)
+DART 기업인 공시 원장 기반 인물 도시에(Dossier) 구축 (LDS v2.4.0)
 
 8대 표준 영역:
 1) 이력 (history): 출생, 생애 배경, 본관, 병역
@@ -493,115 +493,8 @@ def build_master_dossiers():
                     }
                 }
             }
-        },
-
-        # 5. 임동현 (행정안전부 고액·상습 체납자 명단 1위군)
-        {
-            "id": "defaulter-mois-001",
-            "name": "임동현",
-            "hanja": "林東賢",
-            "birth_year": 1973,
-            "category": "defaulter",
-            "category_kr": "행정안전부 고액·상습 체납자 (공개명단)",
-            "entity_type": "개인 (지방세 고액체납)",
-            "primary_org": "(주)지에스글로벌유통 (전 대표)",
-            "primary_role": "고액 체납자 (체납 4년 연속)",
-            "photo_webp": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=320&auto=format&fit=crop&q=80",
-            "profile_summary": "행정안전부 및 서울특별시 위택스 2026년 고액·상습 체납자 명단 공개 대상자. 지방소득세 17억 4,000만 원 체납.",
-            "dossier": {
-                "history": {
-                    "birth": "1973년생 (만 53세), 서울특별시 거주",
-                    "origin": "나주 임씨",
-                    "family_background": "도소매 및 무역업체 창업 운영 후 고의 폐업 절차",
-                    "military": "육군 병장 만기전역"
-                },
-                "career": {
-                    "records": [
-                        {"period": "2018~2022", "title": "(주)지에스글로벌유통 대표이사 (도소매업)"},
-                        {"period": "2012~2018", "title": "대형 무역상사 유통사업팀 이사"}
-                    ],
-                    "mobility_trajectory": {
-                        "origin_corporate": "종합상사 유통팀 ➔ 개인 유통법인 창업 ➔ 세금 체납 후 폐업",
-                        "peer_career_bridges": [
-                            {"person": "박주호 (체납자)", "connection": "유통 도소매 법인 연쇄 폐업 및 체납 수법 유사"}
-                        ]
-                    }
-                },
-                "assets": {
-                    "financial_assets": {
-                        "category": "Let's Market 금융투자",
-                        "stakes": [
-                            {"ticker": "비상장", "entity": "폐업 법인 지분 100%", "stake_pct": 100.0, "value_trillion_krw": 0.0}
-                        ],
-                        "total_stock_value_trillion_krw": 0.0
-                    },
-                    "physical_assets": {
-                        "category": "Let's Land 현물투자",
-                        "properties": [
-                            {"name": "강남구 신사동 도산대로 상업빌딩 차명 지분", "estimated_value_billion_krw": 185, "tax_lien_status": "압류 대기"}
-                        ]
-                    },
-                    "enterprise_financials": {
-                        "entity": "(주)지에스글로벌유통 (폐업)",
-                        "annual_revenue_trillion_krw": 0.012,
-                        "operating_profit_trillion_krw": -0.002,
-                        "market_cap_trillion_krw": 0.0
-                    }
-                },
-                "alumni": {
-                    "education_records": [
-                        {"school": "서울 영동고등학교", "degree": "졸업", "year": "1992"},
-                        {"school": "수도권 소재 대학교 무역학과", "degree": "학사", "year": "1999"}
-                    ],
-                    "alumni_network": {
-                        "cluster": "강남 학군 출신 자영업/유통업 네트워크",
-                        "peers": []
-                    }
-                },
-                "regional": {
-                    "hometown": "서울특별시 강남구",
-                    "activity_zone": "서울 서초동 / 강남구 신사동",
-                    "regional_peers": []
-                },
-                "family_inlaw": {
-                    "marital_status": "위장이혼 의혹 (배우자 명의 고급아파트 은닉 정황)",
-                    "children": "1남",
-                    "inlaw_network": {
-                        "spouse_circle": "배우자 명의 서초구 반포동 아파트 소유 확인",
-                        "inlaw_relations": "처남 명의 신규 무역법인 설립 후 영업 양도 의혹"
-                    },
-                    "social_circle": "지방세 체납 추적 서울시 38세금징수과 특별관리 대상"
-                },
-                "crime": {
-                    "status": "VIOLATION",
-                    "badge_color": "#dc2626",
-                    "has_record": True,
-                    "summary": "조세범처벌법 위반 혐의 고발, 출국금지 조치 및 금융계좌 지급정지 처분",
-                    "records": [
-                        {"year": "2023", "charge": "지방세기본법 위반 및 조세포탈 혐의", "disposition": "검찰 고발 조치", "status": "수사 중"},
-                        {"year": "2024", "charge": "고액체납자 출국금지 처분", "disposition": "법무부 출국금지 승인", "status": "유효"}
-                    ]
-                },
-                "tax": {
-                    "status": "DELINQUENT",
-                    "badge_color": "#dc2626",
-                    "has_delinquency": True,
-                    "delinquent_amount_krw": 1740000000,
-                    "delinquent_amount_fmt": "17억 4,000만 원 (1.74B KRW)",
-                    "summary": "지방소득세(종합소득세분) 등 4건 체납, 2022년부터 4년 이상 장기 상습 체납",
-                    "records": [
-                        {"year": "2022", "tax_type": "지방소득세", "amount_krw": 820000000, "office": "서울시 강남구청"},
-                        {"year": "2023", "tax_type": "지방소득세", "amount_krw": 920000000, "office": "서울시 강남구청"}
-                    ],
-                    "tax_vs_assets_analysis": {
-                        "total_estimated_assets_trillion_krw": 0.0185,
-                        "delinquency_ratio_pct": 94.0,
-                        "ability_to_pay": "CAPACITY_CONFIRMED_EVASION_SUSPECTED (은닉 자산 및 차명 부동산 포착)",
-                        "enforcement_risk": "HIGH_PRIORITY_SEIZURE (가택수색 및 부동산 강제공매 착수)"
-                    }
-                }
-            }
         }
+
     ]
 
     out_obj = {
