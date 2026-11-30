@@ -45,6 +45,7 @@ jobs:
           PEOPLE_THIN_BUDGET: ${{ github.event.inputs.thin || '1500' }}
         run: |
           cd scripts && python3 -u wikidata_paged_collector.py
+
       - name: Resolve Wikidata QID Korean labels
         run: python3 scripts/resolve_qid_names.py
 
