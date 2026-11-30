@@ -198,7 +198,7 @@ export function renderDetail(container, person, node, onWatch) {
     action.type = 'button';
     action.dataset.work = '1';
     action.append('작품 정보 보기', icon('chevron', 12));
-    action.addEventListener('click', (event) => openWork(node.work, event.currentTarget, container));
+    action.addEventListener('click', (event) => openWork(node.work, event.currentTarget));
   } else if (evidence.url && evidence.internal) {
     action = link(null, evidence.url, 'go');
     action.append(evidence.urlLabel, icon('chevron', 12));
@@ -212,7 +212,7 @@ export function renderDetail(container, person, node, onWatch) {
   if (action) container.append(action);
 }
 
-async function openWork(work, trigger, container) {
+async function openWork(work, trigger) {
   const dialog = document.getElementById('work-dialog');
   const area = document.getElementById('work-content');
   if (!dialog || !area) return;
@@ -242,7 +242,5 @@ async function openWork(work, trigger, container) {
     }
   } catch {
     if (request === workRequest) area.replaceChildren(heading, element('p', '작품 정보를 불러오지 못했습니다. 닫고 다시 열어 주세요.'));
-  } finally {
-    container?.querySelector('[data-work]')?.focus();
   }
 }
