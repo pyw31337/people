@@ -83,7 +83,7 @@ def verify(root):
     expected = {"index.html", "person.html", "manifest.webmanifest", "sitemap.xml", "assets/people.svg",
                 "assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp",
                 "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js",
-                "js/people-home.js", "js/people-search.js", "js/people-profile.js",
+                "js/people-home.js", "js/people-search.js", "js/people-profile.js", "js/people-spotlight.js",
                 "data/site.json", "data/facets.json", "data/browse.json", "data/search/meta.json",
                 "data/profile-aliases.json", "data/observability/latest.json", "data/people_clusters.json"}
     expected.update(f"data/profiles/{i:02x}.json" for i in range(64))
@@ -96,6 +96,36 @@ def verify(root):
     if "private_api" in meta:
         check(meta["private_api"].startswith("https://"), "Private API must use HTTPS")
     expected.add("data/feed/people.public.v1.json")
+
+    # Home spotlight band: every card must name a real, living entry from today's
+    # headlines, and every count must come from counted headlines (never a made-up
+    # score). The file is optional because a build that cannot reach the newsboard
+    # and has no snapshot yet simply omits the band.
+    if "data/spotlight.json" in public:
+        band = read("data/spotlight.json")
+        check(band.get("schema") == 1, "Invalid spotlight schema")
+        news = band.get("news") or {}
+        check(news.get("data_url", "").startswith("https://") and news.get("url", "").startswith("https://"),
+              "Spotlight must cite its news source")
+        check(bool(band.get("leads")), "Spotlight has no lead cards")
+        seen = 0
+        for field in band.get("fields") or []:
+            for card in field.get("people") or []:
+                seen += 1
+                check(bool(card.get("name")) and bool(card.get("why")), f"Spotlight card without a name or reason: {card.get('name')}")
+                check(bool(card.get("why_url")), f"Spotlight card without a source article: {card.get('name')}")
+                check(not card.get("profile_id") or card["profile_id"] in profiles,
+                      f"Spotlight links to an unpublished profile: {card['profile_id']}")
+                check(int(card.get("headlines") or 0) >= 1, f"Spotlight card with no counted headline: {card.get('name')}")
+                check(card.get("category") == field.get("code"), f"Spotlight card filed under the wrong field: {card.get('name')}")
+        for card in band["leads"]:
+            check(not card.get("profile_id") or card["profile_id"] in profiles,
+                  f"Spotlight lead links to an unpublished profile: {card['profile_id']}")
+            check(int(card.get("headlines") or 0) >= 1, f"Spotlight lead with no counted headline: {card.get('name')}")
+        check(seen >= len(band["leads"]), "Spotlight fields are shorter than its lead row")
+        check(int(band.get("people") or 0) >= seen, "Spotlight people count is smaller than what it lists")
+        expected.add("data/spotlight.json")
+
     check(public == expected, f"Unexpected publication files: {public ^ expected}")
     print(f"Verified {len(indexed):,} search links in {len(shards['shards'])} shards, {len(aliases):,} aliases "
           f"and the public file list")

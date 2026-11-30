@@ -25,11 +25,14 @@ import re
 import shutil
 import sqlite3
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
 CATEGORIES = {
     "politics": "정치·행정", "business": "기업·경제", "culture": "문화·예술",
     "science": "과학·연구", "legal": "법조·사법", "medical": "의료·보건",
@@ -487,7 +490,7 @@ def build_facets(profiles):
     }
 
 
-def build(output, commit):
+def build(output, commit, spotlight=True):
     editorial = load(DATA / "editorial_people.json")
     labels = load(DATA / "qid_labels.json") if (DATA / "qid_labels.json").exists() else {}
     aliases = {}
@@ -599,7 +602,7 @@ def build(output, commit):
     for name in ("lets-design-system.css", "people.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
-    for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js"):
+    for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
@@ -681,6 +684,10 @@ def build(output, commit):
     if private_api:
         meta["private_api"] = private_api
     emit(output, "data/site.json", meta)
+    if spotlight:
+        band = refresh_spotlight(profiles)
+        if band:
+            emit(output, "data/spotlight.json", band)
     emit(output, "data/feed/people.public.v1.json", newsboard_feed(profiles, commit))
     publication = {**observed, "commit": commit}
     publication["counts"] = {**observed["counts"], "public_profiles": len(profiles), "public_works": len(works)}
@@ -702,6 +709,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default="_site", type=Path)
     parser.add_argument("--commit", default=os.environ.get("GITHUB_SHA"))
+    parser.add_argument("--no-spotlight", dest="spotlight", action="store_false",
+                        help="skip the live news fetch for the home spotlight band")
     args = parser.parse_args()
     output = args.output.resolve()
     if output == ROOT or output.is_relative_to(DATA) or output in ROOT.parents:
@@ -712,7 +721,7 @@ def main():
     commit = args.commit or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     if not re.fullmatch(r"[a-f0-9]{7,64}", commit):
         parser.error("Expected a Git commit hash")
-    build(output, commit)
+    build(output, commit, spotlight=args.spotlight)
 
 
 if __name__ == "__main__":

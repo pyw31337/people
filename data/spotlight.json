@@ -1,0 +1,1601 @@
+{
+ "schema": 1,
+ "generated_at": "2026-12-01T07:40:06+09:00",
+ "news": {
+  "label": "렛츠뉴스 · 뉴스보드 실시간 수집",
+  "updated_at": "2026-12-01T07:12:47+09:00",
+  "date": "2026-12-01",
+  "headlines": 2103,
+  "issues": 10,
+  "url": "https://pyw31337.github.io/news/",
+  "data_url": "https://pyw31337.github.io/news/data/today.json"
+ },
+ "leads": [
+  {
+   "name": "김정은",
+   "profile_id": "wd-Q56226",
+   "category": "politics",
+   "category_kr": "정치·행정",
+   "role": "조선 제3대 최고지도자, 조선로동당 제3대 총비서",
+   "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Jong-un_and_Vladimir_Putin_%282023-09-13%29_12_%28cropped%29.jpg?width=320",
+   "wikipedia_url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A0%95%EC%9D%80",
+   "why": "김정은, 리설주와 전용열차로 방중…조용원·최선희 수행",
+   "why_url": "https://n.news.naver.com/article/437/0000523231",
+   "press": "JTBC",
+   "at": "2026-12-01T07:08:17+09:00",
+   "headlines": 142,
+   "outlets": 70,
+   "tags": [
+    "전용열차",
+    "리설주",
+    "조용원"
+   ],
+   "issue": "김정은, 리설주와 전용열차로 방중…조용원·최선희 수행",
+   "issue_url": "https://n.news.naver.com/article/437/0000523231",
+   "history": [
+    [
+     "2026-11-16",
+     46.8
+    ],
+    [
+     "2026-11-17",
+     222.3
+    ],
+    [
+     "2026-11-18",
+     49.2
+    ],
+    [
+     "2026-11-19",
+     65.0
+    ],
+    [
+     "2026-11-20",
+     83.0
+    ],
+    [
+     "2026-11-21",
+     39.3
+    ],
+    [
+     "2026-11-22",
+     60.8
+    ],
+    [
+     "2026-11-23",
+     37.3
+    ],
+    [
+     "2026-11-25",
+     74.0
+    ],
+    [
+     "2026-11-26",
+     35.5
+    ],
+    [
+     "2026-11-27",
+     67.1
+    ],
+    [
+     "2026-11-28",
+     133.4
+    ],
+    [
+     "2026-11-30",
+     140.7
+    ],
+    [
+     "2026-12-01",
+     344.4
+    ]
+   ],
+   "external": "",
+   "evidence": [
+    {
+     "title": "김정은, 리설주와 전용열차로 첫 국빈 방중…3일 귀환 전망",
+     "url": "https://www.aseanexpress.co.kr/news/article.html?no=13300",
+     "press": "아세안익스프레스",
+     "at": "2026-12-01T07:08:17+09:00"
+    },
+    {
+     "title": "북한, 김정은 전용열차 출발 보도…리설주 동행",
+     "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008871071&plink=RSSLINK&cooper=GSTAND",
+     "press": "news.sbs.co.kr",
+     "at": "2026-12-01T07:05:19+09:00"
+    },
+    {
+     "title": "[속보] 김정은, 리설주 동반 첫 국빈 방중…시진핑과 6개월 만에 정상회담",
+     "url": "https://www.newsverse.kr/news/articleView.html?idxno=12098",
+     "press": "뉴스버스",
+     "at": "2026-12-01T07:02:04+09:00"
+    },
+    {
+     "title": "北 김정은, 첫 국빈 방중...'핵보유국 지위' 확보 나서나",
+     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBLWno3UmZlaFdKdHB2Y0c4S2wtNWlUSzlWaVVEdGdqNC1wN2EtczgwT0hJSjhkSnFidmJfOWVhYlJUM0tNa1NtUHpDbVJFVVNDajUwYjRiQnRMR1EyYTZQcUdLWkFsZF9FLThR?oc=5",
+     "press": "SPN 서울평양뉴스",
+     "at": "2026-12-01T07:00:00+09:00"
+    }
+   ]
+  },
+  {
+   "name": "남경주",
+   "profile_id": null,
+   "category": "culture",
+   "category_kr": "문화·예술",
+   "role": "대한민국의 뮤지컬배우",
+   "photo_url": "",
+   "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%82%A8%EA%B2%BD%EC%A3%BC",
+   "why": "국민 배심원 모두 '유죄'…'제자 성폭행' 남경주, 징역 1년 6개월(종합)",
+   "why_url": "https://n.news.naver.com/article/421/0009318679",
+   "press": "뉴스1",
+   "at": "2026-12-01T06:54:58+09:00",
+   "headlines": 125,
+   "outlets": 71,
+   "tags": [
+    "제자",
+    "성폭행",
+    "징역"
+   ],
+   "issue": "국민 배심원 모두 '유죄'…'제자 성폭행' 남경주, 징역 1년 6개월(종합)",
+   "issue_url": "https://n.news.naver.com/article/421/0009318679",
+   "history": [
+    [
+     "2026-11-27",
+     501.7
+    ],
+    [
+     "2026-11-28",
+     150.9
+    ],
+    [
+     "2026-11-30",
+     537.1
+    ],
+    [
+     "2026-12-01",
+     734.0
+    ]
+   ],
+   "external": "https://ko.wikipedia.org/wiki/%EB%82%A8%EA%B2%BD%EC%A3%BC",
+   "evidence": [
+    {
+     "title": "\"선처를\" 유준상 탄원서 읽자, '제자 성폭행 혐의' 남경주 입 막고 오열",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1vQzY0OXJfMVpxRFZNZ2lub21wZ0l4a3U4MWgyU0pJS2Noclk2NWRUMkdHOVdjUnVaREdoWmZXLVZCQTloZmgyaGg1anJBR3d0aXc5UEhaQWFvQQ?oc=5",
+     "press": "파이낸셜뉴스",
+     "at": "2026-12-01T06:54:58+09:00"
+    },
+    {
+     "title": "[속보] `제자 성폭행` 남경주 징역 1년6개월…`사과 기회` 준다며 법정구속 안 해",
+     "url": "https://www.busan.com/view/busan/view.php?code=2026120106395066070",
+     "press": "부산일보",
+     "at": "2026-12-01T06:46:38+09:00"
+    },
+    {
+     "title": "‘제자 성폭행 혐의’ 남경주, 1년 6개월…法 “우월적 지위 남용”",
+     "url": "https://www.donga.com/news/Society/article/all/20261201/135119322/2",
+     "press": "동아일보",
+     "at": "2026-12-01T06:40:08+09:00"
+    },
+    {
+     "title": "'제자 성폭행' 남경주 징역 1년 6개월…\"지위 남용\"",
+     "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008870961&plink=RSSLINK&cooper=GSTAND",
+     "press": "SBS 뉴스",
+     "at": "2026-12-01T06:32:53+09:00"
+    }
+   ]
+  },
+  {
+   "name": "조희대",
+   "profile_id": "wd-Q18733656",
+   "category": "legal",
+   "category_kr": "법조·사법",
+   "role": "대한민국 제17대 대법원장",
+   "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
+   "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%A1%B0%ED%9D%AC%EB%8C%80",
+   "why": "여야 ‘법관대표, 조희대 탄핵 반대’에 반응 대조",
+   "why_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1GTURYYmE4QVdpOVhMMzhHeVhreGNWblBwNWxmcGxBN21vVXZTNUdsRkI0OER5SUt6dFlJZGlWNS0waldTay1ET0laclYzTnEzaDJIVHBMY21sSXpxNXR0UWZB?oc=5",
+   "press": "경기신문",
+   "at": "2026-12-01T07:06:21+09:00",
+   "headlines": 113,
+   "outlets": 59,
+   "tags": [
+    "탄핵",
+    "뿌리째",
+    "법관대표회의"
+   ],
+   "issue": "법관대표회의 “재판독립 뿌리째 흔드는 부당한 탄핵 반대”",
+   "issue_url": "https://www.donga.com/news/Society/article/all/20261201/135118911/2",
+   "history": [
+    [
+     "2026-11-17",
+     76.8
+    ],
+    [
+     "2026-11-18",
+     47.2
+    ],
+    [
+     "2026-11-19",
+     2693.8
+    ],
+    [
+     "2026-11-20",
+     914.3
+    ],
+    [
+     "2026-11-21",
+     700.6
+    ],
+    [
+     "2026-11-22",
+     438.1
+    ],
+    [
+     "2026-11-23",
+     426.4
+    ],
+    [
+     "2026-11-24",
+     537.4
+    ],
+    [
+     "2026-11-25",
+     509.2
+    ],
+    [
+     "2026-11-26",
+     76.2
+    ],
+    [
+     "2026-11-27",
+     192.1
+    ],
+    [
+     "2026-11-28",
+     167.7
+    ],
+    [
+     "2026-11-30",
+     2426.2
+    ],
+    [
+     "2026-12-01",
+     908.5
+    ]
+   ],
+   "external": "",
+   "evidence": [
+    {
+     "title": "여야 ‘법관대표, 조희대 탄핵 반대’에 반응 대조",
+     "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1GTURYYmE4QVdpOVhMMzhHeVhreGNWblBwNWxmcGxBN21vVXZTNUdsRkI0OER5SUt6dFlJZGlWNS0waldTay1ET0laclYzTnEzaDJIVHBMY21sSXpxNXR0UWZB?oc=5",
+     "press": "경기신문",
+     "at": "2026-12-01T07:06:21+09:00"
+    },
+    {
+     "title": "[천지일보 이슈종합] 전국법관대표회의 조희대 탄핵 반대·사법권 독립 침해 우려·수능 부정행위 시 응시 제한 10년·한덕수 1심 징역 3년·세종 중학교 흉기 피습·코스피 5…",
+     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE43dFNUVXMxRnNfYXFNV1YxU0ZzbXhXemFTU0ZFLTBZc1pCcWJGS01tdktPUy1PTERfczFfTG9CX0Q4RXpjMUVoakh5UW1sTkgzUTdkdHp5eWNyNEhQWEVlRXVRZTJUMkhtalE?oc=5",
+     "press": "천지일보",
+     "at": "2026-12-01T07:00:00+09:00"
+    },
+    {
+     "title": "법관대표회의 '탄핵 반대'…與 \"국민보다 조희대 선택\" vs 野 \"용기에 박수\"",
+     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5iX3JSUUFyV0xFenplQm1yZjFVN1hIRzB1NUR0Zk9VSzJxMFQ0Y3ROMWpDT29aMnFKWmthQmwxdkJheEVzVzB1VFlrSUhHbmNSa2tnSTZBa0dDcVh5c3VFOWxGSWdrTVZFNFl5UnpzazJjV0s5?oc=5",
+     "press": "조세일보",
+     "at": "2026-12-01T06:53:16+09:00"
+    },
+    {
+     "title": "與, 오늘 의총서 예산안 보고…조희대 탄핵안도 보고 가능성",
+     "url": "https://www.news1.kr/politics/assembly/6370811",
+     "press": "뉴스1",
+     "at": "2026-12-01T06:10:00+09:00"
+    }
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "code": "politics",
+   "kr": "정치·행정",
+   "people": [
+    {
+     "name": "김정은",
+     "profile_id": "wd-Q56226",
+     "category": "politics",
+     "category_kr": "정치·행정",
+     "role": "조선 제3대 최고지도자, 조선로동당 제3대 총비서",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Jong-un_and_Vladimir_Putin_%282023-09-13%29_12_%28cropped%29.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A0%95%EC%9D%80",
+     "why": "김정은, 리설주와 전용열차로 방중…조용원·최선희 수행",
+     "why_url": "https://n.news.naver.com/article/437/0000523231",
+     "press": "JTBC",
+     "at": "2026-12-01T07:08:17+09:00",
+     "headlines": 142,
+     "outlets": 70,
+     "tags": [
+      "전용열차",
+      "리설주",
+      "조용원"
+     ],
+     "issue": "김정은, 리설주와 전용열차로 방중…조용원·최선희 수행",
+     "issue_url": "https://n.news.naver.com/article/437/0000523231",
+     "history": [
+      [
+       "2026-11-16",
+       46.8
+      ],
+      [
+       "2026-11-17",
+       222.3
+      ],
+      [
+       "2026-11-18",
+       49.2
+      ],
+      [
+       "2026-11-19",
+       65.0
+      ],
+      [
+       "2026-11-20",
+       83.0
+      ],
+      [
+       "2026-11-21",
+       39.3
+      ],
+      [
+       "2026-11-22",
+       60.8
+      ],
+      [
+       "2026-11-23",
+       37.3
+      ],
+      [
+       "2026-11-25",
+       74.0
+      ],
+      [
+       "2026-11-26",
+       35.5
+      ],
+      [
+       "2026-11-27",
+       67.1
+      ],
+      [
+       "2026-11-28",
+       133.4
+      ],
+      [
+       "2026-11-30",
+       140.7
+      ],
+      [
+       "2026-12-01",
+       344.4
+      ]
+     ],
+     "external": "",
+     "evidence": [
+      {
+       "title": "김정은, 리설주와 전용열차로 첫 국빈 방중…3일 귀환 전망",
+       "url": "https://www.aseanexpress.co.kr/news/article.html?no=13300",
+       "press": "아세안익스프레스",
+       "at": "2026-12-01T07:08:17+09:00"
+      },
+      {
+       "title": "북한, 김정은 전용열차 출발 보도…리설주 동행",
+       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008871071&plink=RSSLINK&cooper=GSTAND",
+       "press": "news.sbs.co.kr",
+       "at": "2026-12-01T07:05:19+09:00"
+      },
+      {
+       "title": "[속보] 김정은, 리설주 동반 첫 국빈 방중…시진핑과 6개월 만에 정상회담",
+       "url": "https://www.newsverse.kr/news/articleView.html?idxno=12098",
+       "press": "뉴스버스",
+       "at": "2026-12-01T07:02:04+09:00"
+      },
+      {
+       "title": "北 김정은, 첫 국빈 방중...'핵보유국 지위' 확보 나서나",
+       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBLWno3UmZlaFdKdHB2Y0c4S2wtNWlUSzlWaVVEdGdqNC1wN2EtczgwT0hJSjhkSnFidmJfOWVhYlJUM0tNa1NtUHpDbVJFVVNDajUwYjRiQnRMR1EyYTZQcUdLWkFsZF9FLThR?oc=5",
+       "press": "SPN 서울평양뉴스",
+       "at": "2026-12-01T07:00:00+09:00"
+      }
+     ]
+    },
+    {
+     "name": "한덕수",
+     "profile_id": "wd-Q356666",
+     "category": "politics",
+     "category_kr": "정치·행정",
+     "role": "대한민국의 정치인",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prime_Minister_of_South_Korea_HAN_Duck-soo_20240516.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EB%8D%95%EC%88%98",
+     "why": "[천지일보 이슈종합] 전국법관대표회의 조희대 탄핵 반대·사법권 독립 침해 우려·수능 부정행위 시 응시 제한 10년·한덕수 1심 징역 3년·세종 중학교 흉기 피습·코스피 5000선 탈환",
+     "why_url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE43dFNUVXMxRnNfYXFNV1YxU0ZzbXhXemFTU0ZFLTBZc1pCcWJGS01tdktPUy1PTERfczFfTG9CX0Q4RXpjMUVoakh5UW1sTkgzUTdkdHp5eWNyNEhQWEVlRXVRZTJUMkhtalE?oc=5",
+     "press": "천지일보",
+     "at": "2026-12-01T07:00:00+09:00",
+     "headlines": 82,
+     "outlets": 55,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [
+      [
+       "2026-11-17",
+       36.6
+      ],
+      [
+       "2026-11-18",
+       38.8
+      ],
+      [
+       "2026-11-19",
+       2623.2
+      ],
+      [
+       "2026-11-20",
+       117.5
+      ],
+      [
+       "2026-11-21",
+       112.0
+      ],
+      [
+       "2026-11-22",
+       159.1
+      ],
+      [
+       "2026-11-23",
+       116.0
+      ],
+      [
+       "2026-11-24",
+       64.5
+      ],
+      [
+       "2026-11-25",
+       46.4
+      ],
+      [
+       "2026-11-26",
+       121.4
+      ],
+      [
+       "2026-11-27",
+       71.7
+      ],
+      [
+       "2026-11-28",
+       64.3
+      ],
+      [
+       "2026-11-30",
+       189.3
+      ],
+      [
+       "2026-12-01",
+       120.9
+      ]
+     ],
+     "external": "",
+     "evidence": [
+      {
+       "title": "[천지일보 이슈종합] 전국법관대표회의 조희대 탄핵 반대·사법권 독립 침해 우려·수능 부정행위 시 응시 제한 10년·한덕수 1심 징역 3년·세종 중학교 흉기 피습·코스피 5…",
+       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE43dFNUVXMxRnNfYXFNV1YxU0ZzbXhXemFTU0ZFLTBZc1pCcWJGS01tdktPUy1PTERfczFfTG9CX0Q4RXpjMUVoakh5UW1sTkgzUTdkdHp5eWNyNEhQWEVlRXVRZTJUMkhtalE?oc=5",
+       "press": "천지일보",
+       "at": "2026-12-01T07:00:00+09:00"
+      },
+      {
+       "title": "한덕수 1심 징역 3년‥\"내란 극복 못하게\"",
+       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE93OW90b29oS1lGMzJDNkc2bHhTbldaM2hNYnZOd2lmWWJhd3lfeWgzLUs4a2xRQXllZGZVOFA2RktqRUNSUWtvdlZjeS0ycWg5NFB2NGhvUl9TMk9WakctY0tfcVdqSmI2YlFfM1FURXpoOTBqOURZNF930gF6QVVfeXFMUDFKdE4wY1Zxb1ZoY2hfOGNvNktPa0c2aEtpLU4teFc1S3ozS0d2X3padkxpWDZrSk5WcWJHODNOcHNTTFBEM20xMzMxZ25McEh1NUdxdk0wNFRuMjNBU3lkUmEteWNzUlFkRHFQRWl1el9USU1BV2prX1E?oc=5",
+       "press": "MBC 뉴스",
+       "at": "2026-12-01T06:14:13+09:00"
+      },
+      {
+       "title": "[출근길브리핑-12월 1일] 한덕수 1심 징역 3년·李대통령 마약범죄 척결 주문·세종 중학교 흉기 난동·금투협 개인정보 유출·김정은 첫 중국 국빈방문",
+       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE96aHh3VGRKRTVvR0QyQzQ0LW9lVWxxa2JyZGVmVHJoUEU3Sk8tSWY3RXAyV1BkSHItemVIMHZiTzlUTF9hLTlrdF9FNzhOMVh2UXJTQTJBTTRXbThkeThzNkVXaEVhZmJ3Qy1sOVc3Y9IBc0FVX3lxTE96bXpSMWxta09wVFM5RnBYRkdiM2FBV2UzVldsSUZtU2RtUTlvMGpILXYxajJTWWQ1em4ySnliSDhyRkhhVkhreHBiS3BCRFFlWjhwYkdUck8zd0dyWDM4U3RjTzZoTUdVbWdHUVBBNzR4cDg?oc=5",
+       "press": "뉴스웍스",
+       "at": "2026-12-01T06:00:00+09:00"
+      },
+      {
+       "title": "“尹 재판 안 되게 하려고 헌법재판관 임명 안 해” 한덕수, 징역 3년",
+       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1XSW0zcjhXYnM3VHZnazY3eU00dk1mdTZmVlhIdVcyTmhaV1VNNWdJT3dMazJoX2htb3htOFZGWW56T1RDWUZjQkhRdUJnTHRM?oc=5",
+       "press": "문화일보",
+       "at": "2026-12-01T05:46:50+09:00"
+      }
+     ]
+    },
+    {
+     "name": "최선희",
+     "profile_id": null,
+     "category": "politics",
+     "category_kr": "정치·행정",
+     "role": "북한의 외교관, 정치인",
+     "photo_url": "",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%84%A0%ED%9D%AC",
+     "why": "김정은, 리설주와 전용열차로 방중…조용원·최선희 수행",
+     "why_url": "https://n.news.naver.com/article/437/0000523231",
+     "press": "JTBC",
+     "at": "2026-12-01T06:57:00+09:00",
+     "headlines": 24,
+     "outlets": 21,
+     "tags": [
+      "김정은",
+      "전용열차",
+      "리설주"
+     ],
+     "issue": "김정은, 리설주와 전용열차로 방중…조용원·최선희 수행",
+     "issue_url": "https://n.news.naver.com/article/437/0000523231",
+     "history": [],
+     "external": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%84%A0%ED%9D%AC",
+     "evidence": [
+      {
+       "title": "김정은, 부인 리설주와 전용열차로 방중…조용원·최선희 수행",
+       "url": "https://ichannela.com/news/detail/000000562372.do",
+       "press": "채널A",
+       "at": "2026-12-01T06:57:00+09:00"
+      },
+      {
+       "title": "[속보] 김정은, 리설주와 전용열차로 방중…조용원·최선희 등 수행",
+       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFB2RUNJQTZrbS00MkRtN1RGWGlqd2Z4aWdGcE50bXU4U3ZqYTJyMy1xdG82VjR0YlBFbDY0VnVhS3FHU0pOckhpTVVzdHNMNlF4RU4tMGlyNjlrNHRTYmxJeWxfLTVJd1lu?oc=5",
+       "press": "한겨레",
+       "at": "2026-12-01T06:51:00+09:00"
+      },
+      {
+       "title": "[속보] 北 중앙통신 김정은 방중 확인...리설주·최선희 동행",
+       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE94eGlXcWFCRm5rcWJrUlZiMGpFYzJjQ0NLV2FQT3E5cXZiVVdBSzFEYjdyMXFwb2FZWkdMUEp5Rmw5ZVhIZk1nUWlESnlXazJZVThOcVh0YURaQQ?oc=5",
+       "press": "파이낸셜뉴스",
+       "at": "2026-12-01T06:29:47+09:00"
+      },
+      {
+       "title": "[속보]김정은 방중에 배우자 리설주 동행…조용원, 최선희 등 수행",
+       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBkNXJkYngzdWp3MDUyMGJTaDFNZWVGRzF4OWMyWGVnV0l3UWtnYVIxaXBqRFJCMDdob1hTVDJobkREMGdQWGJKdHV3clhHNUNGSzQ1bHJVbUlBWnBvWWFUdGxn?oc=5",
+       "press": "뉴시스",
+       "at": "2026-12-01T06:29:45+09:00"
+      }
+     ]
+    },
+    {
+     "name": "시진핑",
+     "profile_id": "wd-Q15031",
+     "category": "politics",
+     "category_kr": "정치·행정",
+     "role": "중국공산당 제7대 중앙위원회 총서기",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Xi_Jinping_on_August_18%2C_2026_%28cropped%29.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%8B%9C%EC%A7%84%ED%95%91",
+     "why": "[속보] 김정은, 리설주 동반 첫 국빈 방중…시진핑과 6개월 만에 정상회담",
+     "why_url": "https://www.newsverse.kr/news/articleView.html?idxno=12098",
+     "press": "뉴스버스",
+     "at": "2026-12-01T07:02:04+09:00",
+     "headlines": 23,
+     "outlets": 18,
+     "tags": [
+      "김정은",
+      "국빈",
+      "초청"
+     ],
+     "issue": "[뉴스타트] 한 달 만에 다시 중국 가는 김정은...'첫 국빈 방문' 노림수는?",
+     "issue_url": "https://v.daum.net/v/20261201064612437",
+     "history": [],
+     "external": "",
+     "evidence": [
+      {
+       "title": "[속보] 김정은, 리설주 동반 첫 국빈 방중…시진핑과 6개월 만에 정상회담",
+       "url": "https://www.newsverse.kr/news/articleView.html?idxno=12098",
+       "press": "뉴스버스",
+       "at": "2026-12-01T07:02:04+09:00"
+      },
+      {
+       "title": "김정은 전용열차 중국 진입… 첫 국빈 방중·시진핑과 정상회담 예정",
+       "url": "https://www.newscj.com/news/articleView.html?idxno=3453556",
+       "press": "천지일보",
+       "at": "2026-12-01T07:00:00+09:00"
+      },
+      {
+       "title": "“김정은·리설주, 전용열차로 중국행”…44년 만의 北 최고지도자 국빈 방문, 시진핑과 정상회담",
+       "url": "https://www.daily25news.com/news/articleView.html?idxno=9645",
+       "press": "데일리25",
+       "at": "2026-12-01T06:56:59+09:00"
+      },
+      {
+       "title": "[속보] 김정은, 리설주와 中 국빈 방문…시진핑과 정상회담",
+       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5BZ0R4N1pudUhEMDNUOXZQR0JjMTB3TzZiLVV1R1NqSkVHem1HdWswc09yMm85NjBjT0xzNUwyMnV4SW9TckVhVnpLUi1IN2VvaExCRmYtLTctNDhteDJfNXNR?oc=5",
+       "press": "서울신문",
+       "at": "2026-12-01T06:25:36+09:00"
+      }
+     ]
+    },
+    {
+     "name": "윤석열",
+     "profile_id": "wd-Q16090635",
+     "category": "politics",
+     "category_kr": "정치·행정",
+     "role": "대한민국의 제20대 대통령",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/South_Korea_President_Yoon_Suk_Yeol_portrait.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%9C%A4%EC%84%9D%EC%97%B4",
+     "why": "계엄 2년에도 내란 재판 계속…윤석열 항소심 내년 1월 선고 : 정치",
+     "why_url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBrSGgtSGlTRlQ3NHkxSHBtT3dLQzRZVlFoOWpaU2pXVmpLMTJwSGpFUE9wd084eEZRMW1lck9uVXZyTHBhaTRGMk9PQQ?oc=5",
+     "press": "재경일보",
+     "at": "2026-12-01T06:27:00+09:00",
+     "headlines": 20,
+     "outlets": 17,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [
+      [
+       "2026-11-14",
+       121.4
+      ],
+      [
+       "2026-11-15",
+       83.0
+      ],
+      [
+       "2026-11-17",
+       43.1
+      ],
+      [
+       "2026-11-18",
+       165.0
+      ],
+      [
+       "2026-11-19",
+       529.0
+      ],
+      [
+       "2026-11-20",
+       31.9
+      ],
+      [
+       "2026-11-23",
+       69.7
+      ],
+      [
+       "2026-11-24",
+       197.4
+      ],
+      [
+       "2026-11-25",
+       99.6
+      ],
+      [
+       "2026-11-26",
+       191.7
+      ],
+      [
+       "2026-11-27",
+       418.3
+      ],
+      [
+       "2026-11-28",
+       61.5
+      ],
+      [
+       "2026-11-30",
+       255.5
+      ],
+      [
+       "2026-12-01",
+       120.9
+      ]
+     ],
+     "external": "",
+     "evidence": [
+      {
+       "title": "계엄 2년에도 내란 재판 계속…윤석열 항소심 내년 1월 선고 : 정치",
+       "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBrSGgtSGlTRlQ3NHkxSHBtT3dLQzRZVlFoOWpaU2pXVmpLMTJwSGpFUE9wd084eEZRMW1lck9uVXZyTHBhaTRGMk9PQQ?oc=5",
+       "press": "재경일보",
+       "at": "2026-12-01T06:27:00+09:00"
+      },
+      {
+       "title": "'윤석열 검찰' 정조준한 이임성 특검…위헌논란·인력확보 산 넘어야",
+       "url": "https://news.tf.co.kr/read/life/2395216.htm",
+       "press": "더팩트",
+       "at": "2026-12-01T00:00:03+09:00"
+      },
+      {
+       "title": "한덕수, 헌법재판관 임명 거부로 징역 3년…법원 \"윤석열 탄핵·내란 책임 회피 목적\"",
+       "url": "https://www.mediainnews.com/news/articleView.html?idxno=49259",
+       "press": "미디어인뉴스",
+       "at": "2026-11-30T22:45:39+09:00"
+      },
+      {
+       "title": "수사외압 부인 윤석열 \"계엄도 정치 득실 안 따졌는데...\"",
+       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFA1aUVCN1dmMTJBcmphUzg5WjhnR3RoUEJWcnFwYzhkNGY5MlBRMFoycFMtTmlTcDk5VF9FTzZOam9OMExKSEU1dnNNRmFNTFdMOU5zS1FWLXpqaVFfWGFQX3V4T1ZFODdjZFNYU3JUajAzZlVfSEtz0gF0QVVfeXFMUG14NElsVHpJLV83cjFQMFBob1lsOHFkaEVKb2xjUThkaUR4LTdlcXhHT1hwQjdTMUo1bWplcGdvbXlNYVAyb3ZUb1hNMzZ5dDB4SVY0WURXdU9kb29uWmlOZ1BxV0kyYzBQREZONUFlb1JGRDY?oc=5",
+       "press": "OhmyNews",
+       "at": "2026-11-30T18:58:00+09:00"
+      }
+     ]
+    },
+    {
+     "name": "이재명",
+     "profile_id": "wd-Q12612463",
+     "category": "politics",
+     "category_kr": "정치·행정",
+     "role": "대한민국의 제21대 대통령",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Lee_Jae-myung_2025_%28cropped%29.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9E%AC%EB%AA%85",
+     "why": "청와대서 살다살다 이런 일이...?! 이재명 발등에 불 떨어져...왜 / 권현서 리서치J 본부장, 원영섭 변호사 [굿모닝 대한민국]",
+     "why_url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1tcG9nWmo2YnB1cmlkZ2dubE1hVWljR3cwTV9uWWhnZW5qSU1GWkRyM1FTd0RtYUR5d2FhY2VDWHlGWjg3U1BQbHdhY3hjbnlPUWJkQVVza0dlYVd6ZVYxQllEamJKejZtTjlR0gFvQVVfeXFMT2Y4Xy1wd1RjZW5mYnBxZC1EMDY2RHYtZlVRanhnTWNFc0F2aTd3TTdKUExVcmpRQWtZZ094bGxJWXpKWjEwS2VXeC1zTHIyQnBPNl9hWVliMm5VYU9ORzBhVWNjNXJlRUo5Z3M5Tkcw?oc=5",
+     "press": "펜앤마이크",
+     "at": "2026-12-01T06:00:00+09:00",
+     "headlines": 16,
+     "outlets": 13,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [],
+     "external": "",
+     "evidence": [
+      {
+       "title": "청와대서 살다살다 이런 일이...?! 이재명 발등에 불 떨어져...왜 / 권현서 리서치J 본부장, 원영섭 변호사 [굿모닝 대한민국]",
+       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1tcG9nWmo2YnB1cmlkZ2dubE1hVWljR3cwTV9uWWhnZW5qSU1GWkRyM1FTd0RtYUR5d2FhY2VDWHlGWjg3U1BQbHdhY3hjbnlPUWJkQVVza0dlYVd6ZVYxQllEamJKejZtTjlR0gFvQVVfeXFMT2Y4Xy1wd1RjZW5mYnBxZC1EMDY2RHYtZlVRanhnTWNFc0F2aTd3TTdKUExVcmpRQWtZZ094bGxJWXpKWjEwS2VXeC1zTHIyQnBPNl9hWVliMm5VYU9ORzBhVWNjNXJlRUo5Z3M5Tkcw?oc=5",
+       "press": "펜앤마이크",
+       "at": "2026-12-01T06:00:00+09:00"
+      },
+      {
+       "title": "국힘 장동혁 \"이재명 탈옥 막는 길 재판 재개뿐\"",
+       "url": "http://www.ulsanilbo.co.kr/news/articleView.html?idxno=122840",
+       "press": "울산일보",
+       "at": "2026-12-01T00:02:06+09:00"
+      },
+      {
+       "title": "'김민석의 정진상' 강위원 \"'산행' 李 대통령, '이재명' 모습 보여...난국 돌파 자신감, 크게 안심\"[여의도초대석]",
+       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1vOVpwRkN3RHg1a04zeXc1dDByM0NlNnFuS2FEWXNZdEN4MXBLcUxIYUJTRE5SU0V2bFBZcHhjdmJzelU2YkVxanFNcVgySE9OcTQ2dHlmczN1ZUI0NFdZLQ?oc=5",
+       "press": "KBC광주방송",
+       "at": "2026-11-30T18:22:55+09:00"
+      },
+      {
+       "title": "[여론조사] 11월 4주차 이재명 대통령 '긍정평가', \"ARS - 리얼미터 36.3%\" \"전화면접 조사 - 코리아리서치인터내셔널 43.0%, 한국갤럽 41.0%\"",
+       "url": "https://www.everynews.co.kr/news/articleView.html?idxno=48938",
+       "press": "에브리뉴스 EveryNews",
+       "at": "2026-11-30T16:08:16+09:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "business",
+   "kr": "기업·경제",
+   "people": [
+    {
+     "name": "젠슨 황",
+     "profile_id": "wd-Q305177",
+     "category": "business",
+     "category_kr": "기업·경제",
+     "role": "대만계 미국인 기업가. 엔비디아의 설립자이자 CEO",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%A0%A0%EC%8A%A8_%ED%99%A9",
+     "why": "젠슨 황 청문회, 질문은 4명만…정보위는 뺐다",
+     "why_url": "https://www.hankyung.com/article/2026120104047",
+     "press": "한국경제",
+     "at": "2026-12-01T06:43:10+09:00",
+     "headlines": 79,
+     "outlets": 55,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [
+      [
+       "2026-11-17",
+       56.2
+      ],
+      [
+       "2026-11-18",
+       152.8
+      ],
+      [
+       "2026-11-19",
+       31.8
+      ],
+      [
+       "2026-11-20",
+       28.8
+      ],
+      [
+       "2026-11-21",
+       95.4
+      ],
+      [
+       "2026-11-22",
+       65.7
+      ],
+      [
+       "2026-11-23",
+       166.2
+      ],
+      [
+       "2026-11-24",
+       841.8
+      ],
+      [
+       "2026-11-25",
+       329.1
+      ],
+      [
+       "2026-11-26",
+       45.0
+      ],
+      [
+       "2026-11-27",
+       69.9
+      ],
+      [
+       "2026-11-28",
+       132.7
+      ],
+      [
+       "2026-11-30",
+       88.8
+      ],
+      [
+       "2026-12-01",
+       117.2
+      ]
+     ],
+     "external": "",
+     "evidence": [
+      {
+       "title": "젠슨 황 청문회, 질문은 4명만…정보위는 뺐다",
+       "url": "https://www.hankyung.com/article/2026120104047",
+       "press": "한국경제",
+       "at": "2026-12-01T06:43:10+09:00"
+      },
+      {
+       "title": "[월드 프리즘] 미 의회 심판대 서는 젠슨 황…그를 겨눈 ‘3가지 송곳 질문’",
+       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE80cHlrRzZLeEVEXzhLUXBabklWUEpPZzdUVDRLaFBMWHoybV8tUXNyMDJPUWhnWTRHSlZFOVVCWDRHZjVlMTB0ZXJKVURZanJ5S2FCYjljNkVUQjAwNXJ0elhBUXY0b2x6eklySQ?oc=5",
+       "press": "뉴시안",
+       "at": "2026-12-01T06:40:12+09:00"
+      },
+      {
+       "title": "젠슨 황 美하원 비공개 청문회서 정보위 빠진다… 여야 “진실 규명” 공방",
+       "url": "https://biz.chosun.com/international/international_general/2026/12/01/LLG3TJFCFNE3NOYLBYQMMVRQNA/",
+       "press": "Chosunbiz",
+       "at": "2026-12-01T06:39:00+09:00"
+      },
+      {
+       "title": "'청문회' 젠슨 황 운명의 한 주…K반도체, '수출 통제' 강화 여부 촉각",
+       "url": "https://www.news1.kr/industry/general-industry/6371002",
+       "press": "뉴스1",
+       "at": "2026-12-01T06:30:00+09:00"
+      }
+     ]
+    },
+    {
+     "name": "안철수",
+     "profile_id": "wd-Q20995",
+     "category": "business",
+     "category_kr": "기업·경제",
+     "role": "대한민국의 정치인, 의사, 사업가 및 소프트웨어 기업가",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ahn_Cheol-Soo.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%B2%A0%EC%88%98",
+     "why": "안철수 `한동훈, 가처분 대신 `당게 명의도용` 고소·고발해야`",
+     "why_url": "https://www.imaeil.com/page/view/2026113015595098398",
+     "press": "매일신문",
+     "at": "2026-11-30T16:10:53+09:00",
+     "headlines": 11,
+     "outlets": 11,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [],
+     "external": "",
+     "evidence": [
+      {
+       "title": "안철수 `한동훈, 가처분 대신 `당게 명의도용` 고소·고발해야`",
+       "url": "https://www.imaeil.com/page/view/2026113015595098398",
+       "press": "매일신문",
+       "at": "2026-11-30T16:10:53+09:00"
+      },
+      {
+       "title": "안철수 \"한동훈, 왜 당과 싸우나… 당게 '명의 도용자'를 고소하라\"",
+       "url": "https://www.hankookilbo.com/news/article/A2026113013290000469",
+       "press": "한국일보",
+       "at": "2026-11-30T15:40:00+09:00"
+      },
+      {
+       "title": "국힘 경인 중진 안철수·윤상현, ‘한동훈 법적 대응 관련’ 설전",
+       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9RYjlEd2tJQjFKYldYa2lEZHVKeVZoX2pHWGJqV1VxWFZJUXZGaXJfNzd1RVdKdnpjWnlBZEc3VmpGUUZLN1dGRUxSakVYT2MyR3NPemV0dFNsY0Jfcko4MHV3?oc=5",
+       "press": "경기신문",
+       "at": "2026-11-30T15:10:32+09:00"
+      },
+      {
+       "title": "안철수 \"저질 게시물에 당원들 상처\"…국힘 한동훈 징계로 분열",
+       "url": "https://www.hankyung.com/article/202611309025i",
+       "press": "한국경제",
+       "at": "2026-11-30T15:02:17+09:00"
+      }
+     ]
+    },
+    {
+     "name": "김건희",
+     "profile_id": "wd-Q107805133",
+     "category": "business",
+     "category_kr": "기업·경제",
+     "role": "대한민국의 20대 영부인",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Keon-hee_2023.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EA%B1%B4%ED%9D%AC",
+     "why": "윤석열 항소심·김건희 상고심…이번 주 나란히 선고",
+     "why_url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5oT05aZGFBVWV3Wjhwb0J1VS00Y3NhRE5fUHVSREpNX1lhVGh6U3VPUzdFSDAzSzgzTTB0YVJYdlVCb3F6TDl6aEVrdktRNlI2Tm9yLQ?oc=5",
+     "press": "JTBC",
+     "at": "2026-11-30T08:56:00+09:00",
+     "headlines": 4,
+     "outlets": 2,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [],
+     "external": "",
+     "evidence": [
+      {
+       "title": "윤석열 항소심·김건희 상고심…이번 주 나란히 선고",
+       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5oT05aZGFBVWV3Wjhwb0J1VS00Y3NhRE5fUHVSREpNX1lhVGh6U3VPUzdFSDAzSzgzTTB0YVJYdlVCb3F6TDl6aEVrdktRNlI2Tm9yLQ?oc=5",
+       "press": "JTBC",
+       "at": "2026-11-30T08:56:00+09:00"
+      },
+      {
+       "title": "이번 주 계엄 2주년…윤석열·김건희 선고 잇따라",
+       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1zQjhmNXhBZmxTMXlNM0JrUTNGajRYb1MwMlZWeVF2dU1FZkVyWHVOajY5VnNoTUg0Nmw4bVd3cElaSWRQOW9wWmpLSFR3Y0JUN2hnWQ?oc=5",
+       "press": "JTBC",
+       "at": "2026-11-29T11:59:00+09:00"
+      },
+      {
+       "title": "김건희 ‘매관매직’ 12월 3일 대법 선고…윤석열 ‘평양 무인기’ 2심도",
+       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBQNkhpUFBQaWlCT3lLNS1OVWc5QjFlN3ZGQTZtX0xsVnAxT1duSVViN2RrZlNQVjI5d3lFSDl1LVdCWXBCcjdxR2lQVGdUTENUa1Zpd2JrSllQWFdiT0JPMTVtX2tySmxqaDVR?oc=5",
+       "press": "BBS불교방송",
+       "at": "2026-11-29T10:30:19+09:00"
+      },
+      {
+       "title": "김건희 ‘매관매직’ 대법 판단·윤석열 ‘평양 무인기’ 2심…한덕수 ‘헌법재판관 미임명’ 1심도 선고",
+       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBMR2ZLekl0UkJ5WV90R05MdXNJZGwyZlhEOHdMekoyNTdyaEhhUXN0bEpfQ19rMHNiTlJZOGRuRnF5d3hXbHRhWGlJYm54alBfZzd4Rw?oc=5",
+       "press": "JTBC",
+       "at": "2026-11-29T08:59:00+09:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "culture",
+   "kr": "문화·예술",
+   "people": [
+    {
+     "name": "남경주",
+     "profile_id": null,
+     "category": "culture",
+     "category_kr": "문화·예술",
+     "role": "대한민국의 뮤지컬배우",
+     "photo_url": "",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%82%A8%EA%B2%BD%EC%A3%BC",
+     "why": "국민 배심원 모두 '유죄'…'제자 성폭행' 남경주, 징역 1년 6개월(종합)",
+     "why_url": "https://n.news.naver.com/article/421/0009318679",
+     "press": "뉴스1",
+     "at": "2026-12-01T06:54:58+09:00",
+     "headlines": 125,
+     "outlets": 71,
+     "tags": [
+      "제자",
+      "성폭행",
+      "징역"
+     ],
+     "issue": "국민 배심원 모두 '유죄'…'제자 성폭행' 남경주, 징역 1년 6개월(종합)",
+     "issue_url": "https://n.news.naver.com/article/421/0009318679",
+     "history": [
+      [
+       "2026-11-27",
+       501.7
+      ],
+      [
+       "2026-11-28",
+       150.9
+      ],
+      [
+       "2026-11-30",
+       537.1
+      ],
+      [
+       "2026-12-01",
+       734.0
+      ]
+     ],
+     "external": "https://ko.wikipedia.org/wiki/%EB%82%A8%EA%B2%BD%EC%A3%BC",
+     "evidence": [
+      {
+       "title": "\"선처를\" 유준상 탄원서 읽자, '제자 성폭행 혐의' 남경주 입 막고 오열",
+       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1vQzY0OXJfMVpxRFZNZ2lub21wZ0l4a3U4MWgyU0pJS2Noclk2NWRUMkdHOVdjUnVaREdoWmZXLVZCQTloZmgyaGg1anJBR3d0aXc5UEhaQWFvQQ?oc=5",
+       "press": "파이낸셜뉴스",
+       "at": "2026-12-01T06:54:58+09:00"
+      },
+      {
+       "title": "[속보] `제자 성폭행` 남경주 징역 1년6개월…`사과 기회` 준다며 법정구속 안 해",
+       "url": "https://www.busan.com/view/busan/view.php?code=2026120106395066070",
+       "press": "부산일보",
+       "at": "2026-12-01T06:46:38+09:00"
+      },
+      {
+       "title": "‘제자 성폭행 혐의’ 남경주, 1년 6개월…法 “우월적 지위 남용”",
+       "url": "https://www.donga.com/news/Society/article/all/20261201/135119322/2",
+       "press": "동아일보",
+       "at": "2026-12-01T06:40:08+09:00"
+      },
+      {
+       "title": "'제자 성폭행' 남경주 징역 1년 6개월…\"지위 남용\"",
+       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008870961&plink=RSSLINK&cooper=GSTAND",
+       "press": "SBS 뉴스",
+       "at": "2026-12-01T06:32:53+09:00"
+      }
+     ]
+    },
+    {
+     "name": "송승환",
+     "profile_id": "wd-Q12971226",
+     "category": "culture",
+     "category_kr": "문화·예술",
+     "role": "대한민국의 배우, 라디오 DJ, 공연제작자",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Song_Seung-Hwan.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%86%A1%EC%8A%B9%ED%99%98",
+     "why": "‘제자 성폭행 혐의’ 남경주에 징역 5년 구형…유준상·송승환 등 탄원서",
+     "why_url": "https://n.news.naver.com/article/029/0003062006",
+     "press": "디지털타임스",
+     "at": "2026-12-01T06:29:00+09:00",
+     "headlines": 36,
+     "outlets": 32,
+     "tags": [
+      "남경주",
+      "성폭행",
+      "혐의"
+     ],
+     "issue": "‘제자 성폭행 혐의’ 남경주에 징역 5년 구형…유준상·송승환 등 탄원서",
+     "issue_url": "https://n.news.naver.com/article/029/0003062006",
+     "history": [],
+     "external": "",
+     "evidence": [
+      {
+       "title": "유준상·송승환까지 선처 호소했지만..남경주, 혐의부인에도 '징역 5년' 구형 [핫피플]",
+       "url": "https://www.osen.co.kr/article/G1112917094",
+       "press": "OSEN",
+       "at": "2026-12-01T06:29:00+09:00"
+      },
+      {
+       "title": "‘제자 성폭행 혐의’ 남경주, 법정서 눈물…유준상·송승환 등 선처 탄원",
+       "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE9SUUVOOVhBR3pqODYzVkcwaTlrVUR0RDdKMjJPc2tFdXJpUVh5ME5xc0t4YnZkamRzM0Y2MU05dWZhUERrazJz?oc=5",
+       "press": "한국인권신문",
+       "at": "2026-11-30T22:41:00+09:00"
+      },
+      {
+       "title": "공소청, ‘제자 성폭행 혐의’ 남경주에 징역 5년 구형…송승환·유준상 선처 탄원 [종합]",
+       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1vV3U5djliX1lUOW1mUzUzcXhiZTMtRUNISnJ5MUJCUmU1TU4zV0lLWGtqRWZFaVNZWlRrWDA2emFQTWVVT2JhcFJGUXpWM3FFOGJTSFZXZ2k1aUU?oc=5",
+       "press": "일간스포츠",
+       "at": "2026-11-30T20:19:00+09:00"
+      },
+      {
+       "title": "[속보]“위력으로 간음”…‘제자 성폭행 혐의’ 남경주에 징역 5년 구형, 유준상·송승환 등 탄원서",
+       "url": "https://www.twig24.com/news/world/2026/11/30/20261130500354",
+       "press": "www.twig24.com",
+       "at": "2026-11-30T20:12:36+09:00"
+      }
+     ]
+    },
+    {
+     "name": "차승원",
+     "profile_id": "wd-Q490067",
+     "category": "culture",
+     "category_kr": "문화·예술",
+     "role": "대한민국의 모델 출신 배우",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Cha_Seung-won_on_September_24%2C_2012.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%B0%A8%EC%8A%B9%EC%9B%90",
+     "why": "사랑의열매, 배우 차승원 모델로 연말 캠페인 광고 공개",
+     "why_url": "https://www.munhwa.com/article/11635188",
+     "press": "문화일보",
+     "at": "2026-11-30T17:41:52+09:00",
+     "headlines": 16,
+     "outlets": 16,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [],
+     "external": "",
+     "evidence": [
+      {
+       "title": "사랑의열매, 배우 차승원 모델로 연말 캠페인 광고 공개",
+       "url": "https://www.munhwa.com/article/11635188",
+       "press": "문화일보",
+       "at": "2026-11-30T17:41:52+09:00"
+      },
+      {
+       "title": "사랑의열매, 차승원과 연말 나눔 광고…“사진관이 된 사랑의온도탑”",
+       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1yYmNlU2g1QU5tZUhkak5lekhSZzdPaFVKaWY3dUtsbzBQd0JFaXhHdkNMa2s0VmQzY3d4WGVidC1jZjI0VGdtcUI5TWN6UldaMVRINlBIUzM3SFNFOWkyaWI0T1V5NW9PTTBF?oc=5",
+       "press": "서울문화투데이",
+       "at": "2026-11-30T15:57:09+09:00"
+      },
+      {
+       "title": "사랑의열매, 차승원 출연 ‘희망2027나눔캠페인’ 광고 12월 1일 공개",
+       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9Ld3A2bnZPcUI2RzR0WElyMGUzcHdRQjNpYlNKaHNxZFlwMGtqbVZvSUpuUHh5MHpPNUJuUWUteHJkY3gtLVhNY3FNSGI3ZUZYVlA4aDY3TdIBXEFVX3lxTE1oN0UyaXRRT3kzaWktT2t0YVd2T2hyelRWcjFkNnZTRERoU2N4OWtnR2ZLTWdIRFBVdk50M0FaVndOSVh3Rnc4Z0FtUnhBUlZabVluQURwLVZxTjdE?oc=5",
+       "press": "기독일보",
+       "at": "2026-11-30T15:29:54+09:00"
+      },
+      {
+       "title": "사랑의열매, 배우 차승원 모델 연말 캠페인 광고 공개",
+       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9XSFh0SS1XNEkxVmlObzEzZVBlT2t2eVQxSGdKQXVIWG5SUWJHMFRBZVdJZmxxSUpVTmFkaGNBb1RVUnFGQW51WlpiVzV3WXRWb1RfNjNSV3BvbVpMczh3Q1Rwd20?oc=5",
+       "press": "서울경제TV",
+       "at": "2026-11-30T14:02:07+09:00"
+      }
+     ]
+    },
+    {
+     "name": "정세랑",
+     "profile_id": "wd-Q16176210",
+     "category": "culture",
+     "category_kr": "문화·예술",
+     "role": "대한민국의 소설가",
+     "photo_url": "",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%84%B8%EB%9E%91",
+     "why": "창작의 무대 넓힌 예술가들...정세랑·송승환, 제75회 서울시 문화상 수상",
+     "why_url": "https://www.nc.press/news/articleView.html?idxno=632273",
+     "press": "뉴스컬처",
+     "at": "2026-11-30T17:20:15+09:00",
+     "headlines": 8,
+     "outlets": 8,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [],
+     "external": "",
+     "evidence": [
+      {
+       "title": "창작의 무대 넓힌 예술가들...정세랑·송승환, 제75회 서울시 문화상 수상",
+       "url": "https://www.nc.press/news/articleView.html?idxno=632273",
+       "press": "뉴스컬처",
+       "at": "2026-11-30T17:20:15+09:00"
+      },
+      {
+       "title": "서울시, 제75회 문화상 수상자 선정… 정세랑·송승환 등",
+       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBwblVwZ1FXaF85T1lNR20za0MxSHJJMWFuNU5VLUNuT2ZZMWZ2ZHUxNEVLYVZlYWZKWnNzV0htc0U2RjNkLUlYRm5reWNpR04wcU9XemxUX25DQmJvYnBzdDhEQ2V6YTJaUFE?oc=5",
+       "press": "천지일보",
+       "at": "2026-11-30T13:52:03+09:00"
+      },
+      {
+       "title": "서울시 문화상에 소설가 정세랑·예술감독 송승환 등 개인 9명과 단체 2곳",
+       "url": "https://www.donga.com/news/Society/article/all/20261130/135114036/1",
+       "press": "동아일보",
+       "at": "2026-11-30T11:52:00+09:00"
+      },
+      {
+       "title": "정세랑·송승환·김대진, 제75회 서울시 문화상 수상 : 문화",
+       "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9mX1F6SFVFLTFjbTNhamZieXRzU1g3azFLUXlPVUs4Q0FvVTNyOXM5VklSakRiRmtQZUpBOGtUUjZVUEVhZzNiOVgxWQ?oc=5",
+       "press": "재경일보",
+       "at": "2026-11-30T11:47:06+09:00"
+      }
+     ]
+    },
+    {
+     "name": "김병만",
+     "profile_id": "wd-Q624201",
+     "category": "culture",
+     "category_kr": "문화·예술",
+     "role": "대한민국의 희극인",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/120620_%EA%B9%80%EB%B3%91%EB%A7%8C.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%B3%91%EB%A7%8C",
+     "why": "'9세 연하♥' 김병만, 재혼 뒤에는 母 있었다..\"아들 좀 살려달라\" [남겨서][★밤TV]",
+     "why_url": "https://www.starnewskorea.com/broadcast-show/2026/12/01/2026120100242938077",
+     "press": "스타뉴스",
+     "at": "2026-12-01T06:51:00+09:00",
+     "headlines": 7,
+     "outlets": 4,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [],
+     "external": "",
+     "evidence": [
+      {
+       "title": "'9세 연하♥' 김병만, 재혼 뒤에는 母 있었다..\"아들 좀 살려달라\" [남겨서][★밤TV]",
+       "url": "https://www.starnewskorea.com/broadcast-show/2026/12/01/2026120100242938077",
+       "press": "스타뉴스",
+       "at": "2026-12-01T06:51:00+09:00"
+      },
+      {
+       "title": "김병만 “45살 차이나는 딸, 나랑 오래 살려면 술 끊으라고” (남겨서 뭐하게)",
+       "url": "https://m.newsen.com/news_view.php?uid=202612010645011710",
+       "press": "뉴스엔",
+       "at": "2026-12-01T06:46:26+09:00"
+      },
+      {
+       "title": "‘재혼’ 김병만 “현 아내, 母 권유로 다시 만나”",
+       "url": "https://www.donga.com/news/Entertainment/article/all/20261201/135119264/1",
+       "press": "동아일보",
+       "at": "2026-12-01T05:44:29+09:00"
+      },
+      {
+       "title": "김병만, 뉴질랜드 45만평 땅 보유?…\"2억원에 100년 임대\"",
+       "url": "https://www.mt.co.kr/entertainment/2026/11/30/2026113017570410933",
+       "press": "머니투데이",
+       "at": "2026-12-01T05:23:35+09:00"
+      }
+     ]
+    },
+    {
+     "name": "김어준",
+     "profile_id": "wd-Q12587958",
+     "category": "culture",
+     "category_kr": "문화·예술",
+     "role": "대한민국의 언론인",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EC%96%B4%EC%A4%80_%EB%B2%99%EC%BB%A41.png?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%96%B4%EC%A4%80",
+     "why": "김어준 찾은 뒤 김민석 면전서 \"사망선고\"…석·청 갈등 '격화'",
+     "why_url": "https://www.newstomato.com/ReadNews.aspx?no=1322431",
+     "press": "뉴스토마토",
+     "at": "2026-11-30T17:58:01+09:00",
+     "headlines": 2,
+     "outlets": 2,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [],
+     "external": "",
+     "evidence": [
+      {
+       "title": "김어준 찾은 뒤 김민석 면전서 \"사망선고\"…석·청 갈등 '격화'",
+       "url": "https://www.newstomato.com/ReadNews.aspx?no=1322431",
+       "press": "뉴스토마토",
+       "at": "2026-11-30T17:58:01+09:00"
+      },
+      {
+       "title": "'중징계' 최민희, 김어준 방송서 \"정치적 사망 선고\" … 김민석 면전서 \"정청래 지지 후회 안 해\"",
+       "url": "https://www.newdaily.co.kr/site/data/html/2026/11/30/2026113050106.html",
+       "press": "뉴데일리",
+       "at": "2026-11-30T10:11:00+09:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "sports",
+   "kr": "스포츠",
+   "people": [
+    {
+     "name": "손흥민",
+     "profile_id": "wd-Q439722",
+     "category": "sports",
+     "category_kr": "스포츠",
+     "role": "대한민국의 남자 축구 선수",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/BFA_2023_-2_Heung-Min_Son_%28cropped%29.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%86%90%ED%9D%A5%EB%AF%BC",
+     "why": "'존재감 없다→완벽 부활' 손흥민, MLS 공식 '180도 돌변' 극찬 세례 우수수... \"LAFC 위기에서 구했다\"",
+     "why_url": "https://www.mt.co.kr/sports/2026/11/30/2026113017105611801",
+     "press": "머니투데이",
+     "at": "2026-11-30T17:55:35+09:00",
+     "headlines": 2,
+     "outlets": 2,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [],
+     "external": "",
+     "evidence": [
+      {
+       "title": "'존재감 없다→완벽 부활' 손흥민, MLS 공식 '180도 돌변' 극찬 세례 우수수... \"LAFC 위기에서 구했다\"",
+       "url": "https://www.mt.co.kr/sports/2026/11/30/2026113017105611801",
+       "press": "머니투데이",
+       "at": "2026-11-30T17:55:35+09:00"
+      },
+      {
+       "title": "'성수동 집 30억 차익'…손흥민 다음 선택은 '400억 펜트하우스' [집코노미-핫!부동산]",
+       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qdDFRU3RuZ2g1WVNpZkJxaUthMWdQUkVOcnVOakktdHd3UWdyamVCZGNGNnpZeXdRaWZ4ZmJGMG9seXBrVGpjb0N0U1BtMExGbVNCYzhTaVdWQQ?oc=5",
+       "press": "한국경제",
+       "at": "2026-11-29T19:32:23+09:00"
+      }
+     ]
+    },
+    {
+     "name": "양현준",
+     "profile_id": "wd-Q113127167",
+     "category": "sports",
+     "category_kr": "스포츠",
+     "role": "대한민국의 남자 축구 선수",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Celtic-20240722-062_%28cropped%29.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%96%91%ED%98%84%EC%A4%80",
+     "why": "눈 찢기 인종차별 당한 양현준, 감독은 “정말 역겨운 일”",
+     "why_url": "https://news.kbs.co.kr/news/view.do?ncd=8726521",
+     "press": "KBS 뉴스",
+     "at": "2026-11-30T21:50:00+09:00",
+     "headlines": 1,
+     "outlets": 1,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [],
+     "external": "",
+     "evidence": [
+      {
+       "title": "눈 찢기 인종차별 당한 양현준, 감독은 “정말 역겨운 일”",
+       "url": "https://news.kbs.co.kr/news/view.do?ncd=8726521",
+       "press": "KBS 뉴스",
+       "at": "2026-11-30T21:50:00+09:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "legal",
+   "kr": "법조·사법",
+   "people": [
+    {
+     "name": "조희대",
+     "profile_id": "wd-Q18733656",
+     "category": "legal",
+     "category_kr": "법조·사법",
+     "role": "대한민국 제17대 대법원장",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Heede_in_his_17th_Chief_Justice_inauguration_ceremony.png?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%A1%B0%ED%9D%AC%EB%8C%80",
+     "why": "여야 ‘법관대표, 조희대 탄핵 반대’에 반응 대조",
+     "why_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1GTURYYmE4QVdpOVhMMzhHeVhreGNWblBwNWxmcGxBN21vVXZTNUdsRkI0OER5SUt6dFlJZGlWNS0waldTay1ET0laclYzTnEzaDJIVHBMY21sSXpxNXR0UWZB?oc=5",
+     "press": "경기신문",
+     "at": "2026-12-01T07:06:21+09:00",
+     "headlines": 113,
+     "outlets": 59,
+     "tags": [
+      "탄핵",
+      "뿌리째",
+      "법관대표회의"
+     ],
+     "issue": "법관대표회의 “재판독립 뿌리째 흔드는 부당한 탄핵 반대”",
+     "issue_url": "https://www.donga.com/news/Society/article/all/20261201/135118911/2",
+     "history": [
+      [
+       "2026-11-17",
+       76.8
+      ],
+      [
+       "2026-11-18",
+       47.2
+      ],
+      [
+       "2026-11-19",
+       2693.8
+      ],
+      [
+       "2026-11-20",
+       914.3
+      ],
+      [
+       "2026-11-21",
+       700.6
+      ],
+      [
+       "2026-11-22",
+       438.1
+      ],
+      [
+       "2026-11-23",
+       426.4
+      ],
+      [
+       "2026-11-24",
+       537.4
+      ],
+      [
+       "2026-11-25",
+       509.2
+      ],
+      [
+       "2026-11-26",
+       76.2
+      ],
+      [
+       "2026-11-27",
+       192.1
+      ],
+      [
+       "2026-11-28",
+       167.7
+      ],
+      [
+       "2026-11-30",
+       2426.2
+      ],
+      [
+       "2026-12-01",
+       908.5
+      ]
+     ],
+     "external": "",
+     "evidence": [
+      {
+       "title": "여야 ‘법관대표, 조희대 탄핵 반대’에 반응 대조",
+       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1GTURYYmE4QVdpOVhMMzhHeVhreGNWblBwNWxmcGxBN21vVXZTNUdsRkI0OER5SUt6dFlJZGlWNS0waldTay1ET0laclYzTnEzaDJIVHBMY21sSXpxNXR0UWZB?oc=5",
+       "press": "경기신문",
+       "at": "2026-12-01T07:06:21+09:00"
+      },
+      {
+       "title": "[천지일보 이슈종합] 전국법관대표회의 조희대 탄핵 반대·사법권 독립 침해 우려·수능 부정행위 시 응시 제한 10년·한덕수 1심 징역 3년·세종 중학교 흉기 피습·코스피 5…",
+       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE43dFNUVXMxRnNfYXFNV1YxU0ZzbXhXemFTU0ZFLTBZc1pCcWJGS01tdktPUy1PTERfczFfTG9CX0Q4RXpjMUVoakh5UW1sTkgzUTdkdHp5eWNyNEhQWEVlRXVRZTJUMkhtalE?oc=5",
+       "press": "천지일보",
+       "at": "2026-12-01T07:00:00+09:00"
+      },
+      {
+       "title": "법관대표회의 '탄핵 반대'…與 \"국민보다 조희대 선택\" vs 野 \"용기에 박수\"",
+       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5iX3JSUUFyV0xFenplQm1yZjFVN1hIRzB1NUR0Zk9VSzJxMFQ0Y3ROMWpDT29aMnFKWmthQmwxdkJheEVzVzB1VFlrSUhHbmNSa2tnSTZBa0dDcVh5c3VFOWxGSWdrTVZFNFl5UnpzazJjV0s5?oc=5",
+       "press": "조세일보",
+       "at": "2026-12-01T06:53:16+09:00"
+      },
+      {
+       "title": "與, 오늘 의총서 예산안 보고…조희대 탄핵안도 보고 가능성",
+       "url": "https://www.news1.kr/politics/assembly/6370811",
+       "press": "뉴스1",
+       "at": "2026-12-01T06:10:00+09:00"
+      }
+     ]
+    },
+    {
+     "name": "한동훈",
+     "profile_id": "wd-Q97199071",
+     "category": "legal",
+     "category_kr": "법조·사법",
+     "role": "대한민국의 검사 출신 정치인",
+     "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Han_Dong-hoon_2022.jpg?width=320",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EB%8F%99%ED%9B%88",
+     "why": "[동그라미 만평] 귀환을 꿈꾸는 한동훈의 반격",
+     "why_url": "https://news.google.com/rss/articles/CBMickFVX3lxTE40OV95dTlTeXAySTcyQjctZ1NYSFYxWnY5ckRIdE1CSkZ3b08yN3A0YVlWQVNUajV4T0F1SEhiTDFYclVyUl9LeHU0UHVwU3VnZG45X2N3bWR2YkdQMnBPUlZNak5yd0J6Q2hoZDhuOHZDUQ?oc=5",
+     "press": "굿모닝충청",
+     "at": "2026-12-01T05:00:00+09:00",
+     "headlines": 87,
+     "outlets": 47,
+     "tags": [],
+     "issue": "",
+     "issue_url": "",
+     "history": [
+      [
+       "2026-11-17",
+       176.7
+      ],
+      [
+       "2026-11-18",
+       172.8
+      ],
+      [
+       "2026-11-19",
+       65.8
+      ],
+      [
+       "2026-11-20",
+       848.2
+      ],
+      [
+       "2026-11-21",
+       259.6
+      ],
+      [
+       "2026-11-22",
+       195.8
+      ],
+      [
+       "2026-11-23",
+       103.8
+      ],
+      [
+       "2026-11-24",
+       187.4
+      ],
+      [
+       "2026-11-25",
+       85.7
+      ],
+      [
+       "2026-11-26",
+       42.3
+      ],
+      [
+       "2026-11-27",
+       701.1
+      ],
+      [
+       "2026-11-28",
+       136.7
+      ],
+      [
+       "2026-11-30",
+       291.2
+      ],
+      [
+       "2026-12-01",
+       161.8
+      ]
+     ],
+     "external": "",
+     "evidence": [
+      {
+       "title": "[동그라미 만평] 귀환을 꿈꾸는 한동훈의 반격",
+       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE40OV95dTlTeXAySTcyQjctZ1NYSFYxWnY5ckRIdE1CSkZ3b08yN3A0YVlWQVNUajV4T0F1SEhiTDFYclVyUl9LeHU0UHVwU3VnZG45X2N3bWR2YkdQMnBPUlZNak5yd0J6Q2hoZDhuOHZDUQ?oc=5",
+       "press": "굿모닝충청",
+       "at": "2026-12-01T05:00:00+09:00"
+      },
+      {
+       "title": "국힘, 오늘 의총서 '조작 징계' 의혹 격론 전망…한동훈 이번 주 가처분 예고",
+       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4xVmFyRF92N3VFYmZLaUhpNlZUVWhRd2FNSE1Ubm1FUUkydmtHNS1yS2gxSGVUN3k3VkFMUEJXSldlVmtaRzVkdm0tVU4wWE9qcG1mWlh4eEVuTnl5MHc1NdIBeEFVX3lxTE9CZ2JZbkVaVXRvLTNUWjEtZ2NmbWxlampoWG4zblBZbW9MMTZlX0pJMEJoNkpLLUliYnlvSFh5N1dWZVROXzNFMGhuTWJWbEhYWUFWWVpUYlhPMXJfdUpYcWZqX3FGVDVTYnY5Z25qdHpIazVpa0tEaQ?oc=5",
+       "press": "뉴시스",
+       "at": "2026-12-01T05:00:00+09:00"
+      },
+      {
+       "title": "한동훈 \"법원에 제명 무효 소송 제기, 효력 정지 가처분 신청\"",
+       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOdThudVp4VVljNUdQNjRPcUhMcVBKTl9MQ25MRWJlUWI4RjV2bDh2QzJLNkpGYVdWb3g0cHN5X3pWd1lPSGxwY3ZXSG9mMnBhZGx2aVRMR1hRNTZWSlRJTTlxd1gyUXpkRXdQZ3hmRUtkQ2RPNUxtLVRFMGdTR00tSXJEM1Vadw?oc=5",
+       "press": "조선일보",
+       "at": "2026-12-01T03:10:08+09:00"
+      },
+      {
+       "title": "같은 제주도민인데 재산권 보상은 다르다?…한동훈 의원, 행정시 재정 여건 따른 차별 개선 촉구",
+       "url": "https://www.newsnjeju.com/news/articleView.html?idxno=305810",
+       "press": "뉴스N제주",
+       "at": "2026-12-01T00:47:12+09:00"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "code": "public",
+   "kr": "사회·공공",
+   "people": [
+    {
+     "name": "리설주",
+     "profile_id": null,
+     "category": "public",
+     "category_kr": "사회·공공",
+     "role": "김정은의 배우자",
+     "photo_url": "",
+     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%A6%AC%EC%84%A4%EC%A3%BC",
+     "why": "김정은, 리설주와 전용열차로 방중…조용원·최선희 수행",
+     "why_url": "https://n.news.naver.com/article/437/0000523231",
+     "press": "JTBC",
+     "at": "2026-12-01T07:08:17+09:00",
+     "headlines": 44,
+     "outlets": 38,
+     "tags": [
+      "김정은",
+      "전용열차",
+      "조용원"
+     ],
+     "issue": "김정은, 리설주와 전용열차로 방중…조용원·최선희 수행",
+     "issue_url": "https://n.news.naver.com/article/437/0000523231",
+     "history": [],
+     "external": "https://ko.wikipedia.org/wiki/%EB%A6%AC%EC%84%A4%EC%A3%BC",
+     "evidence": [
+      {
+       "title": "김정은, 리설주와 전용열차로 첫 국빈 방중…3일 귀환 전망",
+       "url": "https://www.aseanexpress.co.kr/news/article.html?no=13300",
+       "press": "아세안익스프레스",
+       "at": "2026-12-01T07:08:17+09:00"
+      },
+      {
+       "title": "북한, 김정은 전용열차 출발 보도…리설주 동행",
+       "url": "https://news.sbs.co.kr/news/endPage.do?news_id=N1008871071&plink=RSSLINK&cooper=GSTAND",
+       "press": "news.sbs.co.kr",
+       "at": "2026-12-01T07:05:19+09:00"
+      },
+      {
+       "title": "[속보] 김정은, 리설주 동반 첫 국빈 방중…시진핑과 6개월 만에 정상회담",
+       "url": "https://www.newsverse.kr/news/articleView.html?idxno=12098",
+       "press": "뉴스버스",
+       "at": "2026-12-01T07:02:04+09:00"
+      },
+      {
+       "title": "김정은, 부인 리설주와 전용열차로 방중…조용원·최선희 수행",
+       "url": "https://ichannela.com/news/detail/000000562372.do",
+       "press": "채널A",
+       "at": "2026-12-01T06:57:00+09:00"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "people": 37,
+ "note": "오늘 수집된 기사 제목에서 이름이 실제로 확인된 인물만 담았습니다. 표시된 건수는 그 제목들에서 센 값이고, 오늘 보도가 없는 분야는 비워 둡니다."
+}
