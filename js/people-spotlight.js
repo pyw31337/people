@@ -90,12 +90,16 @@ function goLabel(person) {
   return go;
 }
 
-function leadCard(person) {
-  const card = anchorFor(person, 'lead ' + 'c-' + (person.category || 'public'));
+function leadCard(person, index) {
+  // Rank 01 opens the band as a large editorial feature; 02 and 03 stack beside it
+  // as a compact news brief. Same data, deliberately different weight.
+  const feature = index === 0;
+  const card = anchorFor(person, (feature ? 'lead lead-feature ' : 'lead lead-brief ') + 'c-' + (person.category || 'public'));
   const photo = element('span', null, 'lead-photo');
   photo.append(portrait(person), element('span', person.category_kr || '인물', 'fieldchip'));
 
   const body = element('span', null, 'lead-body');
+  body.append(element('span', String(index + 1).padStart(2, '0'), 'lead-rank'));
   const head = element('span', null, 'lead-head');
   head.append(element('b', person.name), element('span', person.role || '', 'role'));
   const why = element('span', null, 'why');
@@ -104,7 +108,7 @@ function leadCard(person) {
 
   if ((person.tags || []).length) {
     const tags = element('span', null, 'tags');
-    tags.replaceChildren(...person.tags.slice(0, 3).map((tag) => element('span', '# ' + tag, 'tag')));
+    tags.replaceChildren(...person.tags.slice(0, feature ? 4 : 2).map((tag) => element('span', '# ' + tag, 'tag')));
     body.append(tags);
   }
 
@@ -122,7 +126,7 @@ function leadCard(person) {
   return li;
 }
 
-function stripCard(person) {
+function stripCard(person, index) {
   const card = anchorFor(person, 'mini ' + 'c-' + (person.category || 'public'));
   const copy = element('span', null, 'mini-copy');
   copy.append(element('b', person.name), element('span', person.role || '', 'role'));
@@ -131,7 +135,7 @@ function stripCard(person) {
   meta.append(element('b', count(person.headlines)), '건 · ', count(person.outlets), '곳');
   if (person.press) meta.append(' · ' + person.press);
   copy.append(meta);
-  card.append(portrait(person), copy);
+  card.append(element('span', String(index + 1).padStart(2, '0'), 'ord'), copy);
   const li = element('li', null, 'mini-item');
   li.append(card);
   return li;
