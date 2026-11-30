@@ -8,7 +8,8 @@
 - 공개 작품은 출처가 연결된 영화·공연입니다. 작품 자료는 [공개 작품 목록](data/editorial_works.json)에서 관리합니다. 제작비와 손익분기점은 이 목록의 제공 항목에 포함되지 않습니다.
 - 인물 ID는 위키데이터 식별자가 있으면 `wd-Q…`를 사용합니다. 기존 카드 ID의 전환은 `data/editorial_people.json`에서 관리합니다. 외부 서비스는 `person.html?id=…`로 링크할 수 있습니다.
 - 배포 커밋과 수집 기록 기준일은 [사이트 하단](https://pyw31337.github.io/people/#sources)과 `data/site.json`에서 확인할 수 있습니다.
-- 홈과 프로필은 LDS 간격 토큰과 Pretendard를 공유합니다. 디자인 지침은 [LDS 문서](docs/LETS_DESIGN_SYSTEM.md)와 [Impeccable](https://github.com/pbakaus/impeccable/blob/main/skill/reference/craft-floor.md)을 참고합니다.
+- 홈은 인물 디렉터리(검색·분야/출생지/학교 필터·리스트/사진 전환·정렬), 인물 페이지는 밝은 라이트 테마의 관계 지도(경력·학연·지연·인척·작품 노드 → 근거·원문)입니다. 두 화면 모두 LDS 간격 토큰과 Pretendard를 공유합니다. 디자인 지침은 [LDS 문서](docs/LETS_DESIGN_SYSTEM.md)와 [Impeccable](https://github.com/pbakaus/impeccable/blob/main/skill/reference/craft-floor.md)을 참고합니다.
+- 검색 인덱스는 `data/search/meta.json` + 이름 첫 글자 그룹별 샤드 13개로 나뉩니다. 검색은 해당 그룹 샤드만 먼저 내려받고 나머지는 뒤이어 받습니다. 첫 화면 목록은 `data/browse.json`(추천 600명), 필터 선택지는 `data/facets.json`입니다.
 
 ## 로컬 실행
 
@@ -35,6 +36,16 @@ npm install --no-save --package-lock=false playwright@1.56.1
 npx playwright install chromium
 node scripts/smoke_people.cjs
 ```
+
+## 데이터 정합성
+
+공개 빌드는 다음 단계를 거쳐 원장의 결함을 걷어냅니다. 단계별 결과 건수는 `data/site.json`의 `counts`에 남습니다.
+
+1. **이름 정규화** — `name`이 `wd:Q…` 같은 식별자로 저장된 레코드는 `data/qid_labels.json`(위키데이터 한국어 라벨, `scripts/resolve_qid_names.py`로 생성)으로 이름을 복원하고, 복원할 수 없거나 `pol:…` 같은 내부 식별자인 레코드는 공개하지 않습니다.
+2. **동명 중복 병합** — 이름과 생년이 같은 레코드(생년이 없으면 기록된 소속·설명이 같은 레코드)를 대표 1건으로 합치고, 합쳐진 ID는 `data/profile-aliases.json`의 리다이렉트로 남깁니다.
+3. **분야 재분류** — 직업·직책·설명 키워드로 공개 8분야를 다시 판정합니다(대통령·국회의원 등 공직 표현 우선, 동점이면 먼저 언급된 분야).
+4. **필드 검증** — 출생지에 섞여 들어온 날짜·병원·학교 문자열과 형식이 깨진 날짜를 버립니다.
+5. **검색 인덱스** — 사진 URL과 화면에 필요한 필드만 담아 13개 샤드로 나눕니다.
 
 ## 수집과 배포
 

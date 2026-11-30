@@ -4,38 +4,56 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="렛츠피플 인물 아틀라스의 인물 기록과 출처입니다.">
+  <meta name="description" content="렛츠피플 인물 기록: 경력·학연·지연·인척·작품 관계를 근거와 원문으로 확인합니다.">
   <link rel="icon" href="assets/people.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://pyw31337.github.io/people/">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="css/lets-design-system.css">
   <link rel="stylesheet" href="css/people.css">
   <title>인물 프로필 · 렛츠피플</title>
   <script type="module" src="js/people-profile.js"></script>
+  <script>
+    window.__errors = [];
+    addEventListener('error', (event) => window.__errors.push(String(event.message)));
+    addEventListener('unhandledrejection', (event) => window.__errors.push('rejection: ' + String(event.reason)));
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="brand" href="./" aria-label="렛츠피플 홈"><img src="assets/people.svg" width="32" height="32" alt=""><span>렛츠피플</span></a>
-      <nav aria-label="주 메뉴">
-        <a href="index.html#atlas">아틀라스</a><a href="index.html#search">인물 검색</a><a href="index.html#fields">분야별 보기</a><a href="index.html#sources">데이터 출처</a>
-      </nav>
-      <div id="account" class="account" hidden></div>
-    </div>
-  </header>
-  <main class="shell profile-shell" id="main">
-    <div class="profile-top">
-      <nav class="breadcrumb" aria-label="위치"><a href="./">아틀라스</a><span id="crumb-field"></span><span id="crumb-name" aria-current="page"></span></nav>
-      <div class="segmented" id="scope-toggle" role="group" aria-label="보기 범위" hidden>
-        <button type="button" data-scope="all" aria-pressed="true">전체 보기</button>
-        <button type="button" data-scope="preview" aria-pressed="false">뉴스보드 미리보기</button>
+    <div class="wrap head-in">
+      <a class="brand" href="./" aria-label="렛츠피플 홈">
+        <img src="assets/people.svg" width="30" height="30" alt=""><span class="t">렛츠피플</span>
+      </a>
+      <form class="searchbox" id="search" role="search" autocomplete="off">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="query">인물 검색</label>
+        <input type="search" id="query" name="q" placeholder="다른 인물 찾기" maxlength="120" autocomplete="off">
+        <button class="clear" id="clear-query" type="button" aria-label="검색어 지우기">✕</button>
+      </form>
+      <div class="head-right">
+        <nav class="head-nav" aria-label="주 메뉴">
+          <a href="index.html">인물 찾기</a>
+          <a href="index.html#sources">데이터 출처</a>
+        </nav>
+        <div id="account" class="account" hidden></div>
       </div>
     </div>
-    <p id="scope-note" class="scope-note" role="status" hidden></p>
+  </header>
+
+  <main class="wrap profile-shell" id="main">
+    <nav class="breadcrumb" aria-label="위치">
+      <a href="index.html">인물 찾기</a><span class="sep" aria-hidden="true">›</span>
+      <span id="crumb-field"></span><span class="sep" aria-hidden="true">›</span>
+      <span id="crumb-name" aria-current="page"></span>
+    </nav>
     <div id="profile"><h1 class="status-heading">프로필을 불러오는 중입니다</h1></div>
     <noscript><p>프로필을 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
   </main>
-  <footer class="footer"><div class="shell footer-inner"><span>렛츠피플 · 인물 아틀라스</span><a href="#main">맨 위로</a></div></footer>
-  <dialog id="work-dialog" aria-labelledby="work-title"><button type="button" class="button subtle close-dialog">닫기</button><div id="work-content"><h2 id="work-title">작품 정보</h2></div></dialog>
+  <footer class="foot"><div class="wrap foot-in"><span><b>렛츠피플</b> 인물 아틀라스 · 공개 등급 자료만 표시합니다.</span><a href="#main">맨 위로</a></div></footer>
+  <dialog id="work-dialog" aria-labelledby="work-title">
+    <button type="button" class="button subtle close-dialog">닫기</button>
+    <div id="work-content"><h2 id="work-title">작품 정보</h2></div>
+  </dialog>
 </body>
 </html>

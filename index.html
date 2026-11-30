@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="이름으로 인물을 찾고, 경력·학연·지연·인척 관계를 출처와 함께 탐색하는 렛츠피플 인물 아틀라스입니다.">
-  <meta property="og:title" content="렛츠피플 · 인물 아틀라스">
-  <meta property="og:description" content="관계로 읽는 사람. 경력·학연·지연·인척을 출처와 함께.">
+  <meta name="description" content="이름·분야·출생지·학교로 공개 인물을 찾고, 경력·학연·지연·인척·작품 관계를 출처와 함께 확인하는 렛츠피플 인물 디렉터리입니다.">
+  <meta property="og:title" content="렛츠피플 · 인물 찾기">
+  <meta property="og:description" content="관계로 읽는 사람. 이름으로 찾고 관계로 확인합니다.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://pyw31337.github.io/people/">
   <link rel="icon" href="assets/people.svg" type="image/svg+xml">
@@ -14,112 +14,119 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="css/lets-design-system.css">
   <link rel="stylesheet" href="css/people.css">
-  <title>렛츠피플 · 인물 아틀라스</title>
+  <title>렛츠피플 · 인물 찾기</title>
   <script type="module" src="js/people-home.js"></script>
+  <script>
+    window.__errors = [];
+    addEventListener('error', (event) => window.__errors.push(String(event.message)));
+    addEventListener('unhandledrejection', (event) => window.__errors.push('rejection: ' + String(event.reason)));
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="masthead">
-    <div class="shell masthead-inner">
-      <a class="brand" href="./" aria-label="렛츠피플 홈"><img src="assets/people.svg" width="32" height="32" alt=""><span>렛츠피플</span></a>
-      <nav aria-label="주 메뉴">
-        <a href="#trending-radar">화제의 인물</a><a href="#atlas" aria-current="page">아틀라스</a><a href="#search">인물 검색</a><a href="#fields">분야별 보기</a><a href="#sources">데이터 출처</a>
-      </nav>
-      <div id="account" class="account" hidden></div>
+    <div class="wrap head-in">
+      <a class="brand" href="./" aria-label="렛츠피플 홈">
+        <img src="assets/people.svg" width="30" height="30" alt=""><span class="t">렛츠피플</span>
+      </a>
+      <form class="searchbox" id="search" role="search" autocomplete="off">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="query">이름, 별칭, 학교, 출생지 검색</label>
+        <input type="search" id="query" name="q" placeholder="이름, 학교, 출생지" maxlength="120" autocomplete="off">
+        <button class="clear" id="clear-query" type="button" aria-label="검색어 지우기">✕</button>
+      </form>
+      <div class="head-right">
+        <button class="filter-open" id="filter-open" type="button" aria-expanded="false" aria-controls="sheet">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+          <span class="txt">필터</span><span class="count" id="filter-count" hidden>0</span>
+        </button>
+        <nav class="head-nav" aria-label="주 메뉴">
+          <a href="index.html" aria-current="page">인물 찾기</a>
+          <a href="#sources">데이터 출처</a>
+        </nav>
+        <div id="account" class="account" hidden></div>
+      </div>
     </div>
   </header>
-  <main id="main" class="shell">
-    <section class="hero" aria-labelledby="home-title">
-      <div class="hero-copy">
-        <h1 id="home-title">관계로 읽는 사람</h1>
-        <p id="scope" class="lede">인물의 경력·학연·지연·인척을 출처와 함께 잇습니다.</p>
-        <form class="finder" id="search" role="search">
-          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <label class="sr-only" for="query">이름, 별칭, 소속이나 분야 검색</label>
-          <input type="search" id="query" name="q" placeholder="이름, 별칭, 학교, 출신지 검색" maxlength="120" autocomplete="off">
-          <button class="button primary" type="submit">검색</button>
-        </form>
-        <div class="sample-links" aria-label="검색 예시">
-          <span>예시</span>
-          <a href="?q=봉준호#results">봉준호</a><a href="?q=손흥민#results">손흥민</a><a href="?q=Taylor%20Swift#results">Taylor Swift</a>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>인물 찾기</h1>
+        <p id="scope" class="num">공개 인물을 불러오는 중입니다.</p>
+      </div>
+      <div class="head-tools">
+        <div class="viewtoggle" role="group" aria-label="보기 방식">
+          <button type="button" data-view="list" aria-pressed="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>리스트</span>
+          </button>
+          <button type="button" data-view="grid" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg><span>사진</span>
+          </button>
         </div>
-        <nav class="field-links" id="fields" aria-label="분야별 인물"><div id="category-links" class="pill-track"></div></nav>
-      </div>
-      <aside class="watch" aria-labelledby="watch-title">
-        <div class="row-title"><h2 id="watch-title">관심 인물</h2><span id="watch-count" class="quiet"></span></div>
-        <ul id="watch-list" class="watch-list"></ul>
-      </aside>
-    </section>
-
-    <section id="results" class="section results" aria-labelledby="result-heading" hidden>
-      <div class="row-title">
-        <div><h2 id="result-heading" tabindex="-1">인물 검색 결과</h2><p id="search-status" class="quiet" role="status"></p></div>
-        <button class="button subtle" id="clear-search" type="button">검색 초기화</button>
-      </div>
-      <ul class="result-list" id="matches"></ul>
-      <button class="button subtle more" id="more" type="button" hidden>결과 더 보기</button>
-    </section>
-
-    <div id="discovery">
-      <section id="trending-radar" class="section trending-radar" aria-labelledby="trending-title">
-        <div class="row-title trending-header">
-          <div class="trending-title-wrap">
-            <div class="live-badge"><span class="live-dot" aria-hidden="true"></span><span class="live-text">LIVE RADAR</span></div>
-            <h2 id="trending-title">실시간 화제의 인물 레이더</h2>
-            <p class="quiet">지금 대중과 미디어에서 가장 주목받는 인물과 키워드 검색량 추이 분석</p>
-          </div>
-          <div class="trending-meta-badge">
-            <span class="badge-time">기준: <time id="trending-updated-time">실시간 갱신</time></span>
+        <div class="sortwrap">
+          <button class="sortbtn" id="sort-btn" type="button" aria-expanded="false" aria-haspopup="true">추천순
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="sortmenu" id="sort-menu" role="menu">
+            <button role="menuitemradio" type="button" data-sort="rank" aria-checked="true">추천순</button>
+            <button role="menuitemradio" type="button" data-sort="name" aria-checked="false">이름 가나다순</button>
+            <button role="menuitemradio" type="button" data-sort="photo" aria-checked="false">사진 있는 인물 먼저</button>
           </div>
         </div>
-        <div id="trending-container" class="trending-container" aria-live="polite">
-          <p class="quiet">실시간 트렌드 인물 데이터를 불러오는 중입니다.</p>
-        </div>
-      </section>
+      </div>
+    </div>
 
-      <section id="atlas" class="atlas" aria-labelledby="atlas-title">
-        <div class="atlas-bar">
-          <h2 id="atlas-title" tabindex="-1">관계망</h2>
-          <span id="atlas-meta" class="quiet"></span>
-          <div class="segmented" id="atlas-types" role="group" aria-label="보여 줄 관계 유형"></div>
-        </div>
-        <div class="atlas-body">
-          <div id="atlas-graph" class="atlas-graph" aria-live="polite"><p class="atlas-empty">관계망을 불러오는 중입니다.</p></div>
-          <aside id="atlas-panel" class="atlas-panel" aria-label="선택한 항목" aria-live="polite"></aside>
-        </div>
-      </section>
+    <div class="layout">
+      <aside class="rail" id="rail" aria-label="필터"></aside>
 
-      <section class="section" aria-labelledby="featured-heading">
-        <div class="row-title">
-          <div><h2 id="featured-heading">추천 인물</h2><p class="quiet">과학과 문학의 역사에서 만나는 인물. 이름을 누르면 관계망 중심이 바뀝니다.</p></div>
+      <section class="results" id="results" data-view="list" aria-labelledby="result-heading">
+        <div class="results-head">
+          <p id="result-heading" tabindex="-1"><span id="count-line" class="num">목록을 불러오는 중입니다</span><span id="count-note"></span></p>
+          <p class="src">출처 · 위키데이터 · 위키백과</p>
         </div>
-        <div class="features" id="featured"></div>
-      </section>
+        <div class="activefilters" id="active-filters"></div>
 
-      <section class="section lower-grid" aria-label="관련 작품과 학연·지연 탐색">
-        <div>
-          <h2>인물과 작품</h2>
-          <p class="quiet">감독과 출연진에서 작품으로 이어지는 기록</p>
-          <ul id="works" class="line-list"></ul>
+        <div class="picks" id="picks" hidden>
+          <div class="picks-head"><b>편집픽</b><span>집계 순위가 아니라 편집자가 고른 인물입니다 · 관계 지도로 열립니다</span></div>
+          <ul id="picks-list"></ul>
         </div>
-        <div>
-          <h2>학연·지연 모아 보기</h2>
-          <p class="quiet">같은 학교를 다니거나 같은 지역에서 태어난 공개 인물이 많은 순서입니다.</p>
-          <button id="open-clusters" class="button subtle" type="button" aria-expanded="false" aria-controls="cluster-list">학연·지연 보기</button>
-          <div id="cluster-list" hidden></div>
+
+        <div class="cols" aria-hidden="true">
+          <span></span><span>인물</span><span>분야</span><span>학력·소속</span><span>출생지</span><span></span>
         </div>
+
+        <ul class="list" id="list" aria-label="인물 목록"></ul>
+        <p class="load-note" id="load-note" hidden></p>
+        <div class="empty" id="empty" hidden><b>조건에 맞는 인물이 없습니다</b>필터를 하나 줄이거나 다른 이름으로 찾아보세요.</div>
+        <div class="more"><button id="more" type="button" hidden>다음 인물 보기</button></div>
       </section>
     </div>
 
-    <section id="sources" class="section sources" aria-labelledby="sources-heading">
-      <h2 id="sources-heading">데이터 출처</h2>
-      <p class="quiet" id="publication">공개 데이터의 기준일을 불러오는 중입니다.</p>
-      <p>인물 정보는 위키데이터·위키백과와 기존 인물 원장을 바탕으로 제공하고, 프로필마다 원문을 연결합니다. 사진은 출처와 이용 조건을 확인할 수 있을 때만 표시합니다. 이 공개 배포에는 재산·범죄·체납 같은 비공개 등급 자료가 들어 있지 않습니다.</p>
-      <p><a href="https://github.com/pyw31337/people/issues/new">정정 요청</a> <span class="separator" aria-hidden="true">·</span> <a href="https://github.com/pyw31337/people">GitHub 저장소</a></p>
+    <section id="sources" class="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">데이터 출처와 기준</h2>
+      <p id="publication">공개 데이터의 기준일을 불러오는 중입니다.</p>
+      <p>인물 정보는 위키데이터·위키백과와 기존 인물 원장을 바탕으로 하며, 경력·학연·지연·인척·작품의 근거를 프로필마다 원문과 함께 표시합니다. 사진은 출처와 이용 조건을 확인한 경우에만 보여 줍니다. 이 공개 배포에는 재산·범죄·체납 같은 비공개 등급 자료가 들어 있지 않습니다.</p>
+      <p><a href="https://github.com/pyw31337/people/issues/new">정정 요청</a> · <a href="https://github.com/pyw31337/people">GitHub 저장소</a></p>
     </section>
-    <noscript><p>검색과 관계망을 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
+    <noscript><p>검색과 목록을 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
   </main>
-  <footer class="footer"><div class="shell footer-inner"><span>렛츠피플 · 인물 아틀라스</span><a href="#main">맨 위로</a></div></footer>
-  <dialog id="work-dialog" aria-labelledby="work-title"><button type="button" class="button subtle close-dialog">닫기</button><div id="work-content"><h2 id="work-title">작품 정보</h2></div></dialog>
+
+  <footer class="foot"><div class="wrap foot-in"><span><b>렛츠피플</b> 인물 디렉터리 · 공개 등급 자료만 표시합니다.</span><a href="#main">맨 위로</a></div></footer>
+
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="scrim" data-close></div>
+    <div class="panel">
+      <div class="grip"></div>
+      <div class="sheet-head"><b id="sheet-title">필터</b><button type="button" data-close aria-label="닫기">✕</button></div>
+      <div class="sheet-body" id="sheet-body"></div>
+      <div class="apply"><button type="button" id="apply-filters">결과 보기</button></div>
+    </div>
+  </div>
+
+  <dialog id="work-dialog" aria-labelledby="work-title">
+    <button type="button" class="button subtle close-dialog">닫기</button>
+    <div id="work-content"><h2 id="work-title">작품 정보</h2></div>
+  </dialog>
 </body>
 </html>
