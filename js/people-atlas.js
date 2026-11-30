@@ -126,13 +126,6 @@ export function renderAtlas(root, person, state, onSelect) {
     return button;
   };
 
-  for (const node of shown) {
-    const button = nodeButton(node);
-    button.style.left = node.x + '%';
-    button.style.top = node.y + '%';
-    canvas.append(button);
-  }
-
   const center = element('button', null, 'center-node');
   center.type = 'button';
   center.setAttribute('aria-pressed', String(!state.selected));
@@ -148,6 +141,14 @@ export function renderAtlas(root, person, state, onSelect) {
   center.append(ring, element('b', person.name), element('span', [person.category_kr, (person.birth_places || [])[0]].filter(Boolean).join(' · ')));
   center.addEventListener('click', () => onSelect(''));
   canvas.append(center);
+
+  for (const node of shown) {
+    const button = nodeButton(node);
+    button.style.left = node.x + '%';
+    button.style.top = node.y + '%';
+    canvas.append(button);
+  }
+
 
   root.replaceChildren(canvas);
   return { nodes: visible, hidden: Math.max(visible.length - MAX_NODES, 0) };

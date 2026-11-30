@@ -588,14 +588,21 @@ def build(output, commit):
     for work in works:
         work["credits"] = [{**credit, "id": aliases.get(credit["id"], credit["id"])} for credit in work["credits"]]
 
-    for name in ("index.html", "person.html", "manifest.webmanifest"):
-        shutil.copyfile(ROOT / name, output / name)
+    # GitHub Pages caches assets for ten minutes; versioning every asset URL with
+    # the commit keeps a fresh HTML document from pairing with stale scripts.
+    version = commit[:12]
+    for name in ("index.html", "person.html"):
+        text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
+        (output / name).write_text(text, encoding="utf-8")
+    shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
     (output / "css").mkdir(exist_ok=True)
     for name in ("lets-design-system.css", "people.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js"):
-        shutil.copyfile(ROOT / "js" / name, output / "js" / name)
+        text = (ROOT / "js" / name).read_text(encoding="utf-8")
+        text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
+        (output / "js" / name).write_text(text, encoding="utf-8")
     (output / "assets").mkdir(exist_ok=True)
     for name in ("people.svg", "curie.webp", "einstein.webp", "shakespeare.webp"):
         shutil.copyfile(ROOT / "assets" / name, output / "assets" / name)
