@@ -131,12 +131,16 @@ export function renderAtlas(root, person, state, onSelect) {
   center.setAttribute('aria-pressed', String(!state.selected));
   center.setAttribute('aria-label', person.name + ' 중심으로');
   const ring = element('span', null, 'ring');
-  ring.append(element('span', monogram(person.name)));
   if (person.photo_url) {
     const img = element('img');
     img.src = person.photo_url; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-    img.addEventListener('error', () => img.remove(), { once: true });
+    img.addEventListener('error', () => {
+      img.remove();
+      ring.append(element('span', monogram(person.name)));
+    }, { once: true });
     ring.append(img);
+  } else {
+    ring.append(element('span', monogram(person.name)));
   }
   center.append(ring, element('b', person.name), element('span', [person.category_kr, (person.birth_places || [])[0]].filter(Boolean).join(' · ')));
   center.addEventListener('click', () => onSelect(''));
