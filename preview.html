@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>렛츠피플 미리보기</title>
+<style>
+  body { margin: 0; background: #e8ecf2; font: 13px/1.4 system-ui, sans-serif; color: #0b1220; }
+  .row { display: flex; gap: 18px; padding: 16px; align-items: flex-start; }
+  .pane { display: grid; gap: 6px; }
+  .pane h2 { margin: 0; font-size: 12px; font-weight: 800; color: #5c6780; letter-spacing: .04em; }
+  iframe { border: 0; background: #fff; box-shadow: 0 4px 18px rgba(11,18,32,.16); }
+</style>
+</head>
+<body>
+<div class="row">
+  <div class="pane"><h2 id="label-m">390 × 900</h2><iframe id="m" width="390" height="900" title="mobile"></iframe></div>
+  <div class="pane"><h2 id="label-d">1280 × 900</h2><iframe id="d" width="1280" height="900" title="desktop"></iframe></div>
+</div>
+<script>
+  const path = new URLSearchParams(location.search).get('path') || '';
+  const url = 'https://pyw31337.github.io/people/' + path;
+  document.getElementById('m').src = url;
+  document.getElementById('d').src = url;
+</script>
+</body>
+</html>

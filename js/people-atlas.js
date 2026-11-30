@@ -146,8 +146,6 @@ export function renderAtlas(root, person, state, onSelect) {
     ring.append(img);
   }
   center.append(ring, element('b', person.name), element('span', [person.category_kr, (person.birth_places || [])[0]].filter(Boolean).join(' · ')));
-  const total = relationsOf(person).length;
-  center.append(element('span', total + '개 관계', 'badge'));
   center.addEventListener('click', () => onSelect(''));
   canvas.append(center);
 
