@@ -306,10 +306,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .canvas svg.edges line { stroke-width: 1.4; opacity: .42; }
 .canvas svg.edges line.on { stroke-width: 2.4; opacity: .95; }
 .center-node { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 210px; display: grid; justify-items: center; gap: 10px; text-align: center; z-index: 2; }
-.center-node .ring { position: relative; width: 104px; height: 104px; border-radius: 50%; overflow: hidden; background: var(--tint, #eef0f4); color: var(--tone, #33405a); display: grid; place-items: center; font-size: 38px; font-weight: 900; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line), 0 16px 36px -18px rgba(11, 18, 32, .5); }
+.center-node .ring { position: relative; width: 100px; height: 100px; margin-bottom: 2px; border-radius: 50%; overflow: hidden; background: var(--tint, #eef0f4); color: var(--tone, #33405a); display: grid; place-items: center; font-size: 38px; font-weight: 900; border: 2px solid #fff; box-shadow: 0 0 0 1px var(--line), 0 16px 36px -18px rgba(11, 18, 32, .5); }
 .center-node .ring img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
-.center-node b { font-size: 19px; font-weight: 900; letter-spacing: -.03em; line-height: 1.15; }
-.center-node span { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.center-node b { font-size: 19px; font-weight: 900; letter-spacing: -.03em; line-height: 1.2; background: #fff; padding: 1px 7px; border-radius: 7px; position: relative; z-index: 2; }
+.center-node > span:not(.ring) { font-size: 11.5px; color: var(--muted); line-height: 1.5; background: #fff; padding: 0 6px; border-radius: 6px; position: relative; z-index: 2; }
 .center-node .badge { font-size: 10.5px; font-weight: 800; color: #7c4a03; background: #fef3c7; border: 1px solid #fde68a; padding: 1px 8px; border-radius: 999px; }
 .node { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 8px; min-height: 44px; max-width: 200px; padding: 6px 11px 6px 7px; border-radius: 11px; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 18px -14px rgba(11, 18, 32, .5); text-align: left; z-index: 3; transition: transform .16s, box-shadow .16s, border-color .16s; }
 .node:hover { transform: translate(-50%, -50%) scale(1.04); border-color: currentColor; z-index: 4; }
