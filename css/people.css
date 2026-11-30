@@ -205,6 +205,9 @@ a.lead-brief .why { -webkit-line-clamp: 2; font-size: 12.5px; line-height: 1.55;
 a.lead-brief .tags { display: none; }
 a.lead-brief .lead-foot { padding-top: 5px; margin-top: 1px; border-top: 0; }
 a.lead-brief .lead-foot .press { display: none; }
+/* the brief keeps the heat as a bare line — a filled area at 60px wide reads as a tinted block */
+a.lead-brief .spark-area { display: none; }
+a.lead-brief .spark { height: 24px; max-width: 200px; }
 .why { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ── field tabs + ranked field list ─────────────────────── */
