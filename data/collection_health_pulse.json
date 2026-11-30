@@ -2,8 +2,8 @@
   "status": "COLLECTED",
   "successful_queries": 3,
   "attempted_queries": 3,
-  "daily_added_count": 152,
-  "last_checked_kst": "2026-11-29T20:25:07.446799+09:00",
-  "total_people_indexed": 107708,
-  "database_storage_mb": 54.36
+  "daily_added_count": 3,
+  "last_checked_kst": "2026-11-30T10:45:23.106342+09:00",
+  "total_people_indexed": 111549,
+  "database_storage_mb": 48.56
 }

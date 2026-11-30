@@ -20,44 +20,50 @@
     "last_run": "2026-11-29T20:24:55.080137+09:00"
   },
   "_last_run": {
-    "at": "2026-11-29T20:24:10.143530+09:00",
+    "at": "2026-11-30T10:43:13.676808+09:00",
     "discovered": 4000,
-    "thin_requeued": 134,
-    "written": 4131,
-    "records_before": 103968,
-    "records_after": 107708,
-    "added": 3740,
-    "rich_before": 3314,
-    "rich_after": 7054,
+    "thin_requeued": 33,
+    "written": 4033,
+    "records_before": 107703,
+    "records_after": 111549,
+    "added": 3846,
+    "rich_before": 7054,
+    "rich_after": 10900,
     "domains": {
-      "kr_politicians": {
+      "kr_film_tv": {
         "seen": 1000,
-        "queued": 932,
+        "queued": 590,
         "offset": 1000,
         "status": "ok"
       },
-      "kr_legal": {
+      "kr_writers": {
         "seen": 1000,
-        "queued": 697,
+        "queued": 694,
         "offset": 1000,
         "status": "ok"
       },
-      "kr_business": {
+      "kr_sports": {
         "seen": 1000,
-        "queued": 924,
+        "queued": 591,
         "offset": 1000,
         "status": "ok"
       },
-      "kr_actors": {
-        "seen": 1500,
-        "queued": 670,
-        "offset": 1500,
+      "kr_science": {
+        "seen": 1000,
+        "queued": 893,
+        "offset": 1000,
         "status": "ok"
       },
-      "kr_music": {
-        "seen": 1500,
-        "queued": 777,
-        "offset": 1500,
+      "kr_medical": {
+        "seen": 843,
+        "queued": 797,
+        "offset": 0,
+        "status": "ok"
+      },
+      "kr_media": {
+        "seen": 865,
+        "queued": 435,
+        "offset": 0,
         "status": "ok"
       }
     }
@@ -68,6 +74,38 @@
       "added": 3740,
       "written": 4131,
       "records_after": 107708
+    },
+    {
+      "at": "2026-11-30T10:43:13.676808+09:00",
+      "added": 3846,
+      "written": 4033,
+      "records_after": 111549
     }
-  ]
+  ],
+  "kr_film_tv": {
+    "offset": 1000,
+    "last_run": "2026-11-30T10:43:21.984795+09:00"
+  },
+  "kr_writers": {
+    "offset": 1000,
+    "last_run": "2026-11-30T10:43:28.721697+09:00"
+  },
+  "kr_sports": {
+    "offset": 1000,
+    "last_run": "2026-11-30T10:44:41.115558+09:00"
+  },
+  "kr_science": {
+    "offset": 1000,
+    "last_run": "2026-11-30T10:44:50.276394+09:00"
+  },
+  "kr_medical": {
+    "offset": 0,
+    "completed_cycles": 1,
+    "last_run": "2026-11-30T10:44:58.320516+09:00"
+  },
+  "kr_media": {
+    "offset": 0,
+    "completed_cycles": 1,
+    "last_run": "2026-11-30T10:45:06.104613+09:00"
+  }
 }
