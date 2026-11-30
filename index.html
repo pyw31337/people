@@ -23,7 +23,7 @@
     <div class="shell masthead-inner">
       <a class="brand" href="./" aria-label="렛츠피플 홈"><img src="assets/people.svg" width="32" height="32" alt=""><span>렛츠피플</span></a>
       <nav aria-label="주 메뉴">
-        <a href="#atlas" aria-current="page">아틀라스</a><a href="#search">인물 검색</a><a href="#fields">분야별 보기</a><a href="#sources">데이터 출처</a>
+        <a href="#trending-radar">화제의 인물</a><a href="#atlas" aria-current="page">아틀라스</a><a href="#search">인물 검색</a><a href="#fields">분야별 보기</a><a href="#sources">데이터 출처</a>
       </nav>
       <div id="account" class="account" hidden></div>
     </div>
@@ -61,6 +61,22 @@
     </section>
 
     <div id="discovery">
+      <section id="trending-radar" class="section trending-radar" aria-labelledby="trending-title">
+        <div class="row-title trending-header">
+          <div class="trending-title-wrap">
+            <div class="live-badge"><span class="live-dot" aria-hidden="true"></span><span class="live-text">LIVE RADAR</span></div>
+            <h2 id="trending-title">실시간 화제의 인물 레이더</h2>
+            <p class="quiet">지금 대중과 미디어에서 가장 주목받는 인물과 키워드 검색량 추이 분석</p>
+          </div>
+          <div class="trending-meta-badge">
+            <span class="badge-time">기준: <time id="trending-updated-time">실시간 갱신</time></span>
+          </div>
+        </div>
+        <div id="trending-container" class="trending-container" aria-live="polite">
+          <p class="quiet">실시간 트렌드 인물 데이터를 불러오는 중입니다.</p>
+        </div>
+      </section>
+
       <section id="atlas" class="atlas" aria-labelledby="atlas-title">
         <div class="atlas-bar">
           <h2 id="atlas-title" tabindex="-1">관계망</h2>

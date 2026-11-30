@@ -232,12 +232,15 @@ def build(output, commit):
     emit(output, "data/people_clusters.json", public_clusters)
     observed = load(DATA / "observability" / "latest.json")
     checked = load(DATA / "collection_health_pulse.json")
+    trending = load(DATA / "trending_people.json") if (DATA / "trending_people.json").exists() else []
+    emit(output, "data/trending_people.json", trending)
     meta = {
         "schema": 1, "commit": commit, "observed_at": observed.get("observed_at") or checked["last_checked_kst"],
         "counts": {"profiles": len(profiles), "legacy_shard_records": existing_shard_count,
                    "source_records": checked["total_people_indexed"], "works": len(works)},
         "categories": CATEGORIES,
         "featured": [profiles[pid] for pid, entry in editorial.items() if entry.get("featured")],
+        "trending": trending,
         "works": [{"id": w["id"], "title": w["title"], "year": w["year"]} for w in works],
     }
     private_api = external(os.environ.get("PEOPLE_PRIVATE_API", "").rstrip("/"))
