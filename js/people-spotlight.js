@@ -73,7 +73,7 @@ function spark(history) {
 
 function anchorFor(person, className) {
   const internal = Boolean(person.profile_id);
-  const href = internal ? atlasURL(person.profile_id) : (person.external || person.why_url || '');
+  const href = internal ? atlasURL(person.profile_id) : (person.why_url || person.external || '');
   const node = link(null, href, className);
   node.setAttribute('aria-label', `${person.name} ${person.category_kr || ''} ${internal ? '관계 지도 열기' : '관련 기사 열기'}`
     .replace(/\s+/g, ' ').trim());
@@ -99,7 +99,7 @@ function leadCard(person) {
   const head = element('span', null, 'lead-head');
   head.append(element('b', person.name), element('span', person.role || '', 'role'));
   const why = element('span', null, 'why');
-  why.append(element('i', '왜 지금', 'why-tag'), document.createTextNode(person.why || ''));
+  why.append(element('i', '왜 지금', 'why-tag'), document.createTextNode(' ' + (person.why || '')));
   body.append(head, why);
 
   if ((person.tags || []).length) {
