@@ -65,7 +65,7 @@ CATEGORY_KEYWORDS = {
                  "원내대표", "비서실장", "선거", "행정부", "국무위원", "통일부", "국방부", "청와대"),
     "sports": ("선수", "축구", "야구", "농구", "배구", "골프", "테니스", "피겨", "스케이팅", "수영",
                "육상", "복싱", "격투", "씨름", "양궁", "펜싱", "배드민턴", "탁구", "핸드볼", "올림픽",
-               "스포츠", "감독", "코치", "메달리스트"),
+               "스포츠", "코치", "메달리스트", "역도", "체조", "사격", "유도", "태권도"),
     "medical": ("의사", "의학자", "의학", "간호", "치과", "약사", "한의사", "병원", "의료", "외과",
                 "내과", "소아과", "정신과"),
     "legal": ("변호사", "판사", "검사", "법조", "법학", "법무", "법원", "헌법재판관"),
@@ -79,10 +79,19 @@ CATEGORY_KEYWORDS = {
                 "건축가", "디자이너", "만화가", "애니메이션", "언론인", "아나운서", "기자", "방송"),
 }
 CATEGORY_PRECEDENCE = ("politics", "legal", "medical", "sports", "science", "business", "culture")
+# Words that name a field on their own; a generic word of the same length does not decide it.
+STRONG_WORDS = {
+    "대통령", "국회의원", "총리", "장관", "정치인", "정당", "시장", "도지사", "의원",
+    "기업인", "기업가", "창업", "회장", "ceo",
+    "배우", "가수", "감독", "작가", "화가", "소설가", "음악가", "시인",
+    "선수", "축구", "야구", "피겨", "골프", "테니스",
+    "물리학자", "화학자", "수학자", "과학자", "철학자",
+    "변호사", "판사", "검사", "의사",
+}
 # A public office in the record decides the field before any occupation keyword does.
 OFFICE_WORDS = ("대통령", "국회의원", "국무총리", "총리", "총통", "수상", "주석", "부통령", "장관", "차관",
                 "도의원", "시의원", "구의원", "군의원", "시장", "도지사", "군수", "구청장", "당대표",
-                "원내대표", "국무위원", "황제", "국왕")
+                "원내대표", "국무위원", "황제", "국왕", "여왕", "왕위")
 
 
 def is_private(person_id, row):
@@ -158,16 +167,19 @@ def classify(profile) -> str:
     office = " ".join(filter(None, [profile.get("primary_role", ""), profile.get("description", "")]))
     if any(word in office for word in OFFICE_WORDS):
         return "politics"
-    text = " ".join(filter(None, [
-        profile.get("description", ""), profile.get("primary_role", ""), profile.get("primary_org", ""),
-        *profile.get("occupations", []),
-    ])).lower()
+    description = (profile.get("description") or "").lower()
+    rest = " ".join(filter(None, [profile.get("primary_role", ""), profile.get("primary_org", ""),
+                                  *profile.get("occupations", [])])).lower()
+    text = description + " " + rest
     scores = {}
     for category, words in CATEGORY_KEYWORDS.items():
         score = 0
         for word in words:
-            if word.lower() in text:
-                score += 2 if len(word) >= 4 else 1
+            weight = 3 if word.lower().rstrip() in STRONG_WORDS else (2 if len(word) >= 4 else 1)
+            if word.lower() in description:
+                score += weight * 3
+            elif word.lower() in rest:
+                score += weight
         if score:
             scores[category] = score
     if not scores:
@@ -182,6 +194,28 @@ def classify(profile) -> str:
         hits = [text.find(word.lower()) for word in CATEGORY_KEYWORDS[category] if word.lower() in text]
         return min(hits) if hits else len(text)
     return min(tied, key=first_index)
+
+
+def word_category(word):
+    """Field of a single occupation word, or None when the word alone is ambiguous."""
+    text = clean(word).lower()
+    if not text:
+        return None
+    best, best_score = None, 0
+    for category, words in CATEGORY_KEYWORDS.items():
+        score = sum(3 if term in STRONG_WORDS else (2 if len(term) >= 4 else 1) for term in words if term in text)
+        if score > best_score:
+            best, best_score = category, score
+    return best
+
+
+def filter_occupations(profile):
+    """Free-text occupation lists sometimes carry a namesake's job; keep the ones that fit the field."""
+    occupations = profile.get("occupations") or []
+    if not occupations:
+        return
+    keep = [word for word in occupations if word_category(word) in (None, profile["category"], "public")]
+    profile["occupations"] = keep[:8]
 
 
 def project(person_id, raw):
@@ -231,7 +265,8 @@ def project(person_id, raw):
                     seen.add(value)
                     out.append(value)
                 if key == "educations":
-                    out = [v for v in out if not DATE.match(v) and len(v) <= 60]
+                    out = [v for v in out if not DATE.match(v) and len(v) <= 60
+                           and not re.fullmatch(r"School \d+", v, re.I)]
                 elif key == "birth_places":
                     out = [v for v in (valid_place(v) for v in out) if v]
                 if out:
@@ -361,6 +396,7 @@ def dedupe(profiles, editorial_ids):
             for other in members[1:]:
                 merge_into(rep, other)
                 aliases[other["id"]] = rep["id"]
+            filter_occupations(rep)
             merged[rep["id"]] = rep
     return merged, aliases
 
@@ -502,10 +538,14 @@ def build(output, commit):
 
     withheld = sum(1 for key, row in raw_profiles.items() if is_private(key, row))
     profiles = {key: project(key, row) for key, row in raw_profiles.items()
-                if key not in aliases and clean(row.get("name")) and not is_private(key, row)}
+                if key not in aliases and clean(row.get("name")) and not is_private(key, row)
+                and "동음이의" not in (row.get("description") or "")
+                and "disambiguation" not in (row.get("description") or "").lower()}
 
     for person_id, item in editorial.items():
-        profile = profiles[person_id]
+        profile = profiles.get(person_id)
+        if not profile:
+            continue
         profile["aliases"] = item.get("aliases", [])
         profile["source_url"] = "https://www.wikidata.org/wiki/" + person_id.removeprefix("wd-")
         for key in ("photo_url", "photo_credit", "references"):
@@ -523,6 +563,7 @@ def build(output, commit):
             raise ValueError(f"Missing work source: {work['id']}")
         work_id = work["id"]
         emit(output, f"data/works/{work_id}.json", work)
+        work["credits"] = [credit for credit in work["credits"] if credit["id"] in profiles]
         for credit in work["credits"]:
             profiles[credit["id"]].setdefault("works", []).append(
                 {"id": work_id, "title": work["title"], "role": credit["role"]})
@@ -625,7 +666,7 @@ def build(output, commit):
                    "with_photo": facets["photos"], "renamed_from_qid": renamed, "unlabeled_withheld": unlabeled,
                    "merged_duplicates": len(merged_aliases)},
         "categories": CATEGORIES,
-        "featured": [profiles[pid] for pid, entry in editorial.items() if entry.get("featured")],
+        "featured": [profiles[pid] for pid, entry in editorial.items() if entry.get("featured") and pid in profiles],
         "picks": picks,
         "works": [{"id": w["id"], "title": w["title"], "year": w["year"]} for w in works],
     }
