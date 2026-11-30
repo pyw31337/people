@@ -33,6 +33,24 @@ async function check() {
     assert.equal(await page.locator('select').count(), 0, 'no OS native select controls');
     assert.equal(await page.locator('#scope').textContent().then((text) => /\d/.test(text)), true, 'scope shows the published count');
 
+    /* ── portal spotlight band (built from today's real headlines) ── */
+    await page.locator('#spot[data-state="ready"]').waitFor();
+    assert.equal(await page.locator('#spot-leads .lead').count(), 3, 'spotlight shows three lead cards');
+    assert.ok(await page.locator('#spot-tabs .tab').count() >= 2, 'spotlight groups people by field');
+    assert.ok(await page.locator('#spot-panels .panel:not([hidden]) .mini').count() >= 1, 'the open field lists people');
+    const why = await page.locator('#spot-leads .why').first().innerText();
+    assert.ok(why.length > 12, 'every lead card says why it is hot: ' + why);
+    const leadHrefs = await page.locator('#spot-leads .lead').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
+    assert.ok(leadHrefs.every((href) => /^(person\.html\?id=|https:\/\/)/.test(href)), 'lead cards go to a profile or the source article');
+    const order = await page.evaluate(() => document.querySelector('#spot').compareDocumentPosition(document.querySelector('#results')) & Node.DOCUMENT_POSITION_FOLLOWING);
+    assert.ok(order, 'the spotlight sits above the directory');
+    const secondTab = page.locator('#spot-tabs .tab').nth(1);
+    await secondTab.click();
+    assert.equal(await secondTab.getAttribute('aria-selected'), 'true');
+    assert.equal(await page.locator('#spot-panels .panel').nth(0).isVisible(), false, 'only the chosen field is open');
+    assert.equal(await page.locator('#spot-panels .panel').nth(1).isVisible(), true);
+    await page.locator('#spot-tabs .tab').first().click();
+
     for (const width of [320, 390, 740, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       assert.equal(await noOverflow(page), true, 'home horizontal overflow at ' + width);
@@ -44,6 +62,11 @@ async function check() {
     await page.setViewportSize({ width: 390, height: 844 });
     const head = await page.locator('.masthead').boundingBox();
     assert.ok(head.height <= 72, 'masthead is a single line on mobile: ' + head.height);
+    assert.equal(await page.locator('#spot').isVisible(), true, 'the spotlight band stays on phones');
+    const spotTab = await page.locator('#spot-tabs .tab').first().boundingBox();
+    assert.ok(spotTab.height >= 44, 'field tabs are tappable (44px): ' + spotTab.height);
+    const leadWidth = await page.locator('#spot-leads .lead').first().boundingBox();
+    assert.ok(leadWidth.width <= 390 - 32, 'lead cards never exceed the phone column');
 
     // Search, shard-first loading.
     await page.setViewportSize({ width: 1280, height: 900 });

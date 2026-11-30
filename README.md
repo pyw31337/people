@@ -9,6 +9,7 @@
 - 인물 ID는 위키데이터 식별자가 있으면 `wd-Q…`를 사용합니다. 기존 카드 ID의 전환은 `data/editorial_people.json`에서 관리합니다. 외부 서비스는 `person.html?id=…`로 링크할 수 있습니다.
 - 배포 커밋과 수집 기록 기준일은 [사이트 하단](https://pyw31337.github.io/people/#sources)과 `data/site.json`에서 확인할 수 있습니다.
 - 홈은 인물 디렉터리(검색·분야/출생지/학교 필터·리스트/사진 전환·정렬), 인물 페이지는 밝은 라이트 테마의 관계 지도(경력·학연·지연·인척·작품 노드 → 근거·원문)입니다. 두 화면 모두 LDS 간격 토큰과 Pretendard를 공유합니다. 디자인 지침은 [LDS 문서](docs/LETS_DESIGN_SYSTEM.md)와 [Impeccable](https://github.com/pbakaus/impeccable/blob/main/skill/reference/craft-floor.md)을 참고합니다.
+- 홈 맨 위의 ‘오늘의 스포트라이트 · 지금 핫한 인물’은 [렛츠뉴스 뉴스보드](https://pyw31337.github.io/news/)의 오늘 수집분(`news/data/today.json`)에서 이름이 실제로 확인된 인물만 보여 줍니다. 빌드할 때 `scripts/update_portal_spotlight.py`가 뉴스보드를 읽어 `data/spotlight.json`을 만들고(뉴스보드에 닿지 못하면 저장된 스냅샷으로 대체), 카드의 ‘왜 지금’은 그 인물이 오늘 실제로 보도된 기사 제목, 건수는 그 제목을 센 값입니다. 순위를 만들기 위한 점수는 쓰지 않습니다.
 - 검색 인덱스는 `data/search/meta.json` + 이름 첫 글자 그룹별 샤드 13개로 나뉩니다. 검색은 해당 그룹 샤드만 먼저 내려받고 나머지는 뒤이어 받습니다. 첫 화면 목록은 `data/browse.json`(추천 600명), 필터 선택지는 `data/facets.json`입니다.
 
 ## 로컬 실행

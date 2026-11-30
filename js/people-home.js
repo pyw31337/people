@@ -3,6 +3,7 @@ import {
   monogram, normalize, profileURL, readWatch, removeWatch, renderAccount, toggleWatch
 } from './people-common.js';
 import { ROW, SearchIndex, matches, score } from './people-search.js';
+import { renderSpotlight } from './people-spotlight.js';
 
 const byId = (id) => document.getElementById(id);
 const PAGE = 48;
@@ -50,6 +51,7 @@ async function init() {
   consumeLoginFragment();
   renderAccount(byId('account'));
   bindChrome();
+  renderSpotlight();  // the portal band loads on its own, after the directory is interactive
   restoreFromURL();
   try {
     const [siteData, facetsData, browseData] = await Promise.all([
