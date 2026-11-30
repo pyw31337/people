@@ -70,15 +70,6 @@ function hero(person) {
   copy.append(h1);
   if (person.description) copy.append(element('p', person.description, 'lede'));
 
-  const facts = element('dl', null, 'fact-grid');
-  const birth = person.birth_date ? person.birth_date + (person.death_date ? ' – ' + person.death_date : '') : '';
-  facts.append(
-    factBox('출생', birth),
-    factBox('출생지', (person.birth_places || []).join(', ')),
-    factBox('학력', (person.educations || []).slice(0, 2).join(', ')),
-    factBox('직업', (person.occupations || []).slice(0, 3).join(', ') || person.primary_role)
-  );
-
   const actions = element('div', null, 'who-actions');
   const watched = readWatch().some((row) => row.id === person.id);
   const watch = element('button', null, 'btn primary');
@@ -96,8 +87,9 @@ function hero(person) {
   const sources = link(null, '#sources', 'btn');
   sources.append('출처 보기');
   actions.append(watch, category, sources);
+  copy.append(actions);
 
-  card.append(figure, copy, facts, actions);
+  card.append(figure, copy);
 
   const atlasCard = element('section', null, 'atlas-card');
   atlasCard.id = 'atlas';
@@ -136,6 +128,21 @@ function hero(person) {
 
   wrap.append(card, atlasCard);
   return wrap;
+}
+
+function factBand(person) {
+  // A full-width key/value band under the hero: one ruled line above four
+  // labelled values, no boxes. Long role lists get a whole column to breathe in.
+  const facts = element('dl', null, 'fact-grid');
+  facts.setAttribute('aria-label', '기본 정보');
+  const birth = person.birth_date ? person.birth_date + (person.death_date ? ' – ' + person.death_date : '') : '';
+  facts.append(
+    factBox('출생', birth),
+    factBox('출생지', (person.birth_places || []).join(', ')),
+    factBox('학력', (person.educations || []).slice(0, 2).join(', ')),
+    factBox('직업', (person.occupations || []).slice(0, 3).join(', ') || person.primary_role)
+  );
+  return facts;
 }
 
 function selectedNode() {
@@ -389,7 +396,7 @@ function render(next) {
   if (crumb) crumb.textContent = person.name;
 
   const holder = element('div');
-  holder.append(hero(person), stats(person), renderSections(person));
+  holder.append(hero(person), factBand(person), stats(person), renderSections(person));
   area.replaceChildren(holder);
   drawAtlas();
   if (location.hash) {
