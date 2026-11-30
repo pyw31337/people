@@ -50,17 +50,22 @@ async function check() {
     const search = page.getByRole('searchbox');
     const shardRequests = () => requests.filter((path) => /\/data\/search\/(?!meta)/.test(path));
     await search.fill('봉준호');
-    await page.locator('#list .row .nm', { hasText: '봉준호' }).first().waitFor();
+    await page.waitForFunction(() => {
+      const first = document.querySelector('#list .row .nm');
+      const note = document.querySelector('#count-note');
+      return first && first.textContent === '봉준호' && note && note.textContent.includes('표시 중');
+    });
     assert.equal(await page.locator('#list .row .nm').first().textContent(), '봉준호');
     assert.ok(shardRequests().length >= 1, 'search downloads a shard');
     assert.ok(shardRequests().length <= 13, 'search uses sharded files');
     assert.equal(requests.some((path) => /\/data\/search\.json$/.test(path)), false);
 
     await search.fill('Taylor Swift');
-    await page.locator('#list .row .nm', { hasText: '테일러 스위프트' }).first().waitFor();
+    await page.waitForFunction(() => document.querySelector('#list .row .nm')?.textContent === '테일러 스위프트');
 
     await page.locator('#clear-query').click();
     await page.locator('#count-note', { hasText: '추천 목록' }).waitFor();
+    await page.waitForFunction(() => document.querySelector('#list .row') !== null);
 
     // Category filter.
     await page.locator('#rail .check input[value="culture"]').check();
