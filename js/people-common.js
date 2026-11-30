@@ -15,12 +15,22 @@ export function profileURL(id) {
   return 'person.html?' + new URLSearchParams({ id });
 }
 
+/** The relation atlas lives inside the person page (light canvas), anchored at #atlas. */
 export function atlasURL(id) {
-  return 'index.html?' + new URLSearchParams({ focus: id }) + '#atlas';
+  return profileURL(id) + '#atlas';
+}
+
+export function directoryURL(params = {}) {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value !== '' && value != null && value !== false) query.set(key, value === true ? '1' : String(value));
+  }
+  const search = query.toString();
+  return 'index.html' + (search ? '?' + search : '') + '#list';
 }
 
 export function searchURL(value) {
-  return 'index.html?' + new URLSearchParams({ q: value }) + '#results';
+  return directoryURL({ q: value });
 }
 
 export function sourceLink(label, url, className) {
@@ -38,6 +48,14 @@ export function bucket(id) {
   return (Array.from(id).reduce((acc, char) => acc + char.codePointAt(0), 0) % 64).toString(16).padStart(2, '0');
 }
 
+export const categoryClass = (code) => 'c-' + (code || 'public');
+
+export const monogram = (name) => Array.from((name || '?').trim())[0] || '?';
+
+export function normalize(value) {
+  return String(value || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim();
+}
+
 /* Stroke icons drawn on a 24px grid (LDS: no emoji or glyph icons). */
 const ICONS = {
   search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
@@ -49,7 +67,8 @@ const ICONS = {
   person: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.4-3.9 4.2-5.8 7.5-5.8s6.1 1.9 7.5 5.8"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
   minus: '<path d="M5 12h14"/>',
-  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'
+  target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>'
 };
 
 export function icon(name, size = 18) {
@@ -65,7 +84,7 @@ export function icon(name, size = 18) {
 
 export function portrait(profile, className = 'portrait') {
   const frame = element('div', null, className);
-  const initial = element('span', Array.from(profile.name || '?')[0]);
+  const initial = element('span', monogram(profile.name));
   initial.setAttribute('aria-hidden', 'true');
   frame.append(initial);
   if (profile.photo_url) {
@@ -162,6 +181,13 @@ export function toggleWatch(person) {
     /* Storage can be unavailable (private mode); the button still reflects this page view. */
   }
   return index < 0;
+}
+export function removeWatch(id) {
+  const rows = readWatch().filter((row) => row.id !== id);
+  try {
+    localStorage.setItem(WATCH_KEY, JSON.stringify(rows));
+  } catch { /* ignore */ }
+  return rows;
 }
 
 export function workButton(work) {

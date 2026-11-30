@@ -1,597 +1,668 @@
 import {
-  atlasURL, clusterMembers, consumeLoginFragment, element, getJSON, icon, link, loadProfile, loadSite, portrait,
-  profileURL, readWatch, renderAccount, searchURL, toggleWatch, validId, workButton
+  atlasURL, categoryClass, consumeLoginFragment, element, getJSON, icon, link, loadSite,
+  monogram, normalize, profileURL, readWatch, removeWatch, renderAccount, toggleWatch
 } from './people-common.js';
-import { TYPES, relationsOf, renderAtlas } from './people-atlas.js';
+import { ROW, SearchIndex, matches, score } from './people-search.js';
 
 const byId = (id) => document.getElementById(id);
+const PAGE = 48;
+
+const state = {
+  q: '', categories: new Set(), birth: '', edu: '', photo: false,
+  sort: 'rank', view: 'list', page: 1
+};
+
+let site = null;
+let facets = null;
+let browse = [];
+let index = null;
+let indexStarted = false;
+let indexLoading = false;
+let loadToken = 0;
+
 const query = byId('query');
 const form = byId('search');
 const results = byId('results');
-const heading = byId('result-heading');
-const status = byId('search-status');
-const matches = byId('matches');
+const list = byId('list');
+const countLine = byId('count-line');
+const countNote = byId('count-note');
 const more = byId('more');
-const categories = byId('category-links');
-const pageSize = 24;
-let site;
-let worker;
-let sequence = 0;
-let selected = '';
-let offset = 0;
-let timer;
+const empty = byId('empty');
+const loadNote = byId('load-note');
+const picks = byId('picks');
+const activeFilters = byId('active-filters');
+const rail = byId('rail');
+const sheetBody = byId('sheet-body');
+const sheet = byId('sheet');
 
-/* ── 검색 ─────────────────────────────────────────── */
+/* ── start ────────────────────────────────────────────── */
 
-function navigate(q, category, focus = true) {
-  const params = new URLSearchParams();
-  if (q) params.set('q', q);
-  if (category) params.set('category', category);
-  const suffix = params.size ? '?' + params + '#results' : location.pathname;
-  if (suffix !== location.search + location.hash) history.pushState(null, '', suffix);
-  update(q, category, focus);
-}
-
-function update(q, category, focus, syncInput = true) {
-  if (syncInput) query.value = q;
-  selected = category;
-  const active = Boolean(q || category);
-  document.body.classList.toggle('is-searching', active);
-  results.hidden = !active;
-  byId('discovery').hidden = active;
-  heading.textContent = category && site?.categories[category] ? site.categories[category] + ' 인물' : '인물 검색 결과';
-  for (const item of categories.children) {
-    if (item.dataset.category === category) item.setAttribute('aria-current', 'true');
-    else item.removeAttribute('aria-current');
-  }
-  offset = 0;
-  matches.replaceChildren();
-  more.hidden = true;
-  if (active) {
-    runSearch();
-    if (focus) heading.focus();
-  } else {
-    sequence++;
-    if (focus) query.focus();
-  }
-}
-
-function resultRow(person) {
-  const li = element('li', null, 'result-row');
-  const copy = element('div');
-  const data = site?.featured.find((item) => item.id === person.id) || person;
-  copy.append(link(person.name, profileURL(person.id), 'result-name'));
-  const category = site?.categories[person.category];
-  copy.append(element('p', [category, person.context].filter(Boolean).join(' · '), 'quiet'));
-  const atlas = link(null, atlasURL(person.id), 'result-atlas');
-  atlas.append('관계망', icon('arrow', 16));
-  atlas.setAttribute('aria-label', person.name + ' 관계망 보기');
-  li.append(portrait(data), copy, atlas);
-  return li;
-}
-
-function runSearch() {
-  if (!worker) {
-    worker = new Worker(new URL('./people-search.js', import.meta.url), { type: 'module' });
-    worker.addEventListener('error', () => {
-      worker.terminate();
-      worker = null;
-      status.textContent = '검색을 시작하지 못했습니다. 다시 검색해 주세요.';
-      more.disabled = false;
-    });
-    worker.addEventListener('message', ({ data }) => {
-      if (data.id !== sequence) return;
-      more.disabled = false;
-      if (data.error) {
-        status.textContent = '검색 목록을 불러오지 못했습니다. 다시 검색해 주세요.';
-        return;
-      }
-      if (data.offset === 0) matches.replaceChildren();
-      for (const person of data.items) matches.append(resultRow(person));
-      offset = data.offset + data.items.length;
-      more.hidden = offset >= data.total;
-      status.textContent = data.total ? '검색 결과 ' + data.total.toLocaleString('ko-KR') + '명' : '검색 결과가 없습니다. 다른 이름이나 별칭을 입력해 보세요.';
-    });
-  }
-  status.textContent = offset ? '다음 결과를 불러오는 중입니다.' : '공개 인물 목록을 검색하는 중입니다.';
-  more.disabled = true;
-  worker.postMessage({ id: ++sequence, query: query.value.trim(), category: selected, categoryLabels: site?.categories || {}, offset, size: pageSize });
-}
-
-function restore(focus = false) {
+function redirectFocus() {
   const params = new URLSearchParams(location.search);
-  update((params.get('q') || '').slice(0, 120), params.get('category') || '', focus);
-  const target = params.get('focus');
-  if (validId(target) && target !== atlas.id) focusPerson(target, false);
+  const focus = params.get('focus');
+  if (!focus || !/^[a-zA-Z0-9_-]{1,90}$/.test(focus)) return false;
+  location.replace('person.html?' + new URLSearchParams({ id: focus }) + '#atlas');
+  return true;
 }
 
-function localLinks(event) {
-  const a = event.target.closest('a');
-  if (!a || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  const url = new URL(a.href);
-  if (url.pathname !== location.pathname && !url.pathname.endsWith('/index.html')) return;
-  const target = url.searchParams.get('focus');
-  event.preventDefault();
-  if (target) {
-    if (results.hidden === false) navigate('', '', false);
-    history.pushState(null, '', '?' + new URLSearchParams({ focus: target }) + '#atlas');
-    focusPerson(target, true);
-    return;
-  }
-  const category = url.searchParams.get('category') || '';
-  navigate(url.searchParams.get('q') || (category ? query.value.trim() : ''), category, true);
-}
-
-/* ── 관계망 ───────────────────────────────────────── */
-
-const atlas = { id: '', person: null, selected: '', types: new Set(Object.keys(TYPES)), request: 0 };
-const graph = byId('atlas-graph');
-const panel = byId('atlas-panel');
-
-function typeToggles() {
-  const group = byId('atlas-types');
-  group.replaceChildren();
-  for (const [key, { label }] of Object.entries(TYPES)) {
-    const button = element('button', label, 'chip t-' + key);
-    button.type = 'button';
-    button.setAttribute('aria-pressed', String(atlas.types.has(key)));
-    button.addEventListener('click', () => {
-      if (atlas.types.has(key) && atlas.types.size > 1) atlas.types.delete(key);
-      else atlas.types.add(key);
-      if (atlas.selected && !atlas.types.has(atlas.selected.split(':')[0])) atlas.selected = '';
-      typeToggles();
-      drawAtlas();
-    });
-    group.append(button);
-  }
-}
-
-function drawAtlas() {
-  const person = atlas.person;
-  if (!person) return;
-  const { nodes, hidden } = renderAtlas(graph, person, atlas, (key) => {
-    atlas.selected = key;
-    drawAtlas();
-  });
-  const total = relationsOf(person).length;
-  byId('atlas-meta').textContent = '공개 관계 ' + total + '개' + (hidden ? ' · 그래프에는 ' + (nodes.length - hidden) + '개만 표시' : '');
-  drawPanel(nodes.find((n) => n.key === atlas.selected));
-}
-
-function factList(rows) {
-  const dl = element('dl', null, 'panel-facts');
-  for (const [label, value] of rows) {
-    if (!value) continue;
-    dl.append(element('dt', label), element('dd', value));
-  }
-  return dl;
-}
-
-function drawPanel(node) {
-  const person = atlas.person;
-  const request = ++atlas.request;
-  if (!node) {
-    const head = element('div', null, 'panel-head');
-    const names = element('div');
-    names.append(element('strong', person.name, 'panel-name'), element('span', person.description || person.category_kr || '', 'quiet'));
-    head.append(portrait(person, 'portrait portrait-md'), names);
-    const watched = readWatch().some((row) => row.id === atlas.id);
-    const watch = element('button', watched ? '관심 인물 해제' : '관심 인물 추가', 'button subtle');
-    watch.type = 'button';
-    watch.setAttribute('aria-pressed', String(watched));
-    watch.addEventListener('click', () => {
-      toggleWatch({ id: atlas.id, ...person });
-      drawWatch();
-      drawPanel();
-    });
-    const open = link(null, profileURL(atlas.id), 'button primary wide');
-    open.append('전체 프로필 열기', icon('arrow', 16));
-    const actions = element('div', null, 'panel-actions');
-    actions.append(open, watch);
-    panel.replaceChildren(head, factList([
-      ['출생', person.birth_date], ['출생지', person.birth_places?.join(', ')], ['학력', person.educations?.slice(0, 2).join(', ')],
-      ['직업', person.occupations?.slice(0, 3).join(', ')], ['소속', person.primary_org]
-    ]), actions);
-    return;
-  }
-
-  const head = element('div', null, 'panel-head');
-  const mark = element('span', Array.from(node.label)[0], 'node-mark large t-' + node.type);
-  mark.setAttribute('aria-hidden', 'true');
-  const names = element('div');
-  names.append(element('strong', node.label, 'panel-name'), element('span', TYPES[node.type].label + ' · ' + node.sub, 'quiet'));
-  head.append(mark, names);
-  const relation = element('div', null, 'panel-relation');
-  relation.append(element('span', person.name + '과(와)의 관계', 'quiet'), element('strong', TYPES[node.type].label + ' · ' + node.sub),
-    element('span', '근거 · ' + (person.source?.startsWith('wikidata') ? '위키데이터' : '인물 원장') + ' 프로필 기록', 'quiet'));
-  const body = element('div', null, 'panel-body');
-  panel.replaceChildren(head, relation, body);
-
-  if (node.cluster) {
-    body.append(element('p', '같은 ' + (node.cluster === 'school' ? '학교' : '출생지') + '의 공개 인물을 찾는 중입니다.', 'quiet'));
-    clusterMembers(node.cluster, [node.label], atlas.id).then(({ members, total }) => {
-      if (request !== atlas.request) return;
-      body.replaceChildren();
-      if (!members.length) {
-        body.append(element('p', '모아 둔 목록에는 아직 같은 ' + (node.cluster === 'school' ? '학교' : '출생지') + ' 인물이 없습니다.', 'quiet'));
-      } else {
-        body.append(element('h3', '같은 ' + (node.cluster === 'school' ? '학교' : '출생지') + ' 인물 ' + Math.max(total - 1, members.length).toLocaleString('ko-KR') + '명'));
-        const list = element('ul', null, 'member-list');
-        for (const member of members.slice(0, 8)) {
-          const li = element('li');
-          li.append(link(member.name, profileURL(member.id)));
-          const center = link(null, atlasURL(member.id), 'member-center');
-          center.setAttribute('aria-label', member.name + '을(를) 관계망 중심으로');
-          center.append(icon('target', 16), '중심으로');
-          li.append(center);
-          list.append(li);
-        }
-        body.append(list);
-      }
-      body.append(link(node.label + ' 검색하기', searchURL(node.label), 'panel-more'));
-    }).catch(() => {
-      if (request === atlas.request) body.replaceChildren(element('p', '관련 인물을 불러오지 못했습니다. 다른 항목을 눌렀다가 다시 눌러 주세요.'));
-    });
-  } else if (node.work) {
-    body.append(workButton(node.work));
-  } else {
-    if (node.type === 'family') body.append(element('p', '이름이 같은 다른 인물이 있을 수 있어 프로필을 자동으로 연결하지 않습니다.', 'quiet'));
-    body.append(link(node.label + ' 검색하기', searchURL(node.label), 'panel-more'));
-  }
-}
-
-async function focusPerson(id, moveFocus) {
-  const request = ++atlas.request;
+async function init() {
+  if (redirectFocus()) return;
+  consumeLoginFragment();
+  renderAccount(byId('account'));
+  bindChrome();
+  restoreFromURL();
   try {
-    const found = await loadProfile(id);
-    if (request !== atlas.request) return;
-    if (!found) {
-      graph.replaceChildren(element('p', '이 인물을 찾을 수 없습니다. 검색에서 다시 골라 주세요.', 'atlas-empty'));
-      return;
-    }
-    atlas.id = found.id;
-    atlas.person = found.profile;
-    atlas.selected = '';
-    byId('atlas-title').textContent = found.profile.name + '의 관계';
-    drawAtlas();
-    if (moveFocus) {
-      byId('atlas').scrollIntoView({ block: 'start' });
-      byId('atlas-title').focus({ preventScroll: true });
-    }
+    const [siteData, facetsData, browseData] = await Promise.all([
+      loadSite(), getJSON('data/facets.json'), getJSON('data/browse.json')
+    ]);
+    site = siteData;
+    facets = facetsData;
+    browse = browseData;
+    showScope();
+    renderFilters();
+    renderPicks();
+    render();
   } catch {
-    if (request === atlas.request) graph.replaceChildren(element('p', '관계망을 불러오지 못했습니다. 새로고침해 주세요.', 'atlas-empty'));
+    countLine.textContent = '목록을 불러오지 못했습니다';
+    countNote.textContent = '';
+    list.replaceChildren();
+    load(loadNote, '데이터를 불러오지 못했습니다. 새로고침해 주세요.');
   }
 }
 
-function drawWatch() {
-  const list = byId('watch-list');
-  const rows = readWatch();
-  byId('watch-count').textContent = rows.length ? rows.length + '명' : '';
-  list.replaceChildren();
-  const source = rows.length ? rows : (site?.featured || []).map((p) => ({ id: p.id, name: p.name, note: p.description, featured: true }));
-  if (!rows.length) list.append(element('li', '프로필에서 관심 인물로 추가하면 여기에 모입니다. 우선 추천 인물부터 둘러보세요.', 'watch-empty'));
-  for (const row of source.slice(0, 6)) {
-    const li = element('li');
-    const a = link(null, atlasURL(row.id), 'watch-row');
-    const copy = element('span', null, 'watch-copy');
-    copy.append(element('strong', row.name), element('span', (row.note || '').slice(0, 40), 'quiet'));
-    a.append(portrait({ name: row.name, photo_url: site?.featured.find((p) => p.id === row.id)?.photo_url }, 'portrait portrait-sm'), copy, icon('chevron', 16));
-    li.append(a);
-    list.append(li);
-  }
+function load(node, text) {
+  if (!node) return;
+  node.textContent = text || '';
+  node.hidden = !text;
 }
 
-/* ── 실시간 핫 인물 레이더 (Trending Radar) ─────────────── */
-
-let trendingList = [];
-let activeTrendingIdx = 0;
-
-function createSparklineSVG(points, width = 480, height = 110, color = '#2563eb') {
-  if (!points || points.length < 2) return '';
-  const min = Math.min(...points);
-  const max = Math.max(...points);
-  const range = max - min || 1;
-  const padTop = 15;
-  const padBottom = 22;
-  const chartHeight = height - padTop - padBottom;
-  
-  const stepX = width / (points.length - 1);
-  const coords = points.map((val, idx) => ({
-    x: idx * stepX,
-    y: padTop + (1 - (val - min) / range) * chartHeight,
-    val
-  }));
-
-  let peakIdx = 0;
-  coords.forEach((c, i) => { if (c.val > coords[peakIdx].val) peakIdx = i; });
-  const peak = coords[peakIdx];
-
-  let d = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
-  for (let i = 0; i < coords.length - 1; i++) {
-    const curr = coords[i];
-    const next = coords[i + 1];
-    const cpX1 = curr.x + (next.x - curr.x) / 2;
-    const cpY1 = curr.y;
-    const cpX2 = curr.x + (next.x - curr.x) / 2;
-    const cpY2 = next.y;
-    d += ` C ${cpX1.toFixed(1)} ${cpY1.toFixed(1)}, ${cpX2.toFixed(1)} ${cpY2.toFixed(1)}, ${next.x.toFixed(1)} ${next.y.toFixed(1)}`;
-  }
-
-  const areaD = `${d} V ${height - 5} H 0 Z`;
-  const gradId = 'spark-grad-' + Math.random().toString(36).substring(2, 8);
-
-  return `
-    <svg viewBox="0 0 ${width} ${height}" class="sparkline-svg" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="${color}" stop-opacity="0.28" />
-          <stop offset="100%" stop-color="${color}" stop-opacity="0.0" />
-        </linearGradient>
-      </defs>
-      <path d="${areaD}" fill="url(#${gradId})" />
-      <path d="${d}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
-      <circle cx="${peak.x.toFixed(1)}" cy="${peak.y.toFixed(1)}" r="4.5" fill="${color}" stroke="#ffffff" stroke-width="2" />
-    </svg>
-  `;
+function showScope() {
+  const total = facets?.total ?? site?.counts?.profiles ?? 0;
+  const date = site?.observed_at ? new Date(site.observed_at) : null;
+  const stamp = date && Number.isFinite(date.valueOf())
+    ? new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeZone: 'Asia/Seoul' }).format(date) : '';
+  const scope = byId('scope');
+  scope.replaceChildren();
+  scope.append('이름이 확인된 공개 인물 ', element('b', total.toLocaleString('ko-KR')), '명');
+  if (stamp) scope.append(' · ' + stamp + ' 기준');
+  const publication = byId('publication');
+  const counts = site?.counts || {};
+  publication.textContent = [
+    stamp ? '데이터 기준 ' + stamp : '',
+    counts.source_records ? `원장 ${Number(counts.source_records).toLocaleString('ko-KR')}건` : '',
+    counts.merged_duplicates ? `동명 중복 ${Number(counts.merged_duplicates).toLocaleString('ko-KR')}건 병합` : '',
+    counts.renamed_from_qid ? `식별자로 저장된 이름 ${Number(counts.renamed_from_qid).toLocaleString('ko-KR')}건 복원` : '',
+    counts.unlabeled_withheld ? `이름 미확인 ${Number(counts.unlabeled_withheld).toLocaleString('ko-KR')}건 비공개` : ''
+  ].filter(Boolean).join(' · ');
 }
 
-function createMiniSparklineSVG(points, width = 76, height = 24, color = '#2563eb') {
-  if (!points || points.length < 2) return '';
-  const min = Math.min(...points);
-  const max = Math.max(...points);
-  const range = max - min || 1;
-  const stepX = width / (points.length - 1);
-  let d = `M 0 ${(1 - (points[0] - min) / range) * (height - 6) + 3}`;
-  for (let i = 1; i < points.length; i++) {
-    d += ` L ${(i * stepX).toFixed(1)} ${((1 - (points[i] - min) / range) * (height - 6) + 3).toFixed(1)}`;
-  }
-  return `<svg viewBox="0 0 ${width} ${height}" class="mini-sparkline" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" /></svg>`;
-}
+/* ── filters ──────────────────────────────────────────── */
 
-function renderTrending(data) {
-  trendingList = data && data.length ? data : [];
-  const container = byId('trending-container');
-  if (!container || !trendingList.length) return;
-
-  const timeEl = byId('trending-updated-time');
-  if (timeEl) {
-    const now = new Date();
-    timeEl.textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 기준 실시간 집계`;
-  }
-
-  const grid = element('div', null, 'trending-grid');
-  const listCol = element('div', null, 'trending-rank-col');
-  const spotlightCol = element('div', null, 'trending-spotlight-col');
-
-  function updateSpotlight(person) {
-    spotlightCol.replaceChildren();
-
-    const card = element('article', null, 'spotlight-card');
-
-    // Head
-    const head = element('div', null, 'spotlight-head');
-    const port = portrait(person, 'portrait portrait-lg');
-    const info = element('div', null, 'spotlight-info');
-
-    const metaRow = element('div', null, 'spotlight-meta-row');
-    const rankBadge = element('span', `실시간 #${person.rank}위`, `rank-pill rank-pill-${person.rank}`);
-    const catBadge = element('span', person.category_kr || '화제의 인물', 'category-pill');
-    const scoreBadge = element('span', `🔥 트렌드 ${person.trend_score}점 (${person.change_rate} ▲)`, 'score-pill');
-    metaRow.append(rankBadge, catBadge, scoreBadge);
-
-    const name = element('h3', person.name, 'spotlight-name');
-    const role = element('p', person.role, 'spotlight-role quiet');
-    info.append(metaRow, name, role);
-    head.append(port, info);
-
-    // Why Hot Box
-    const whyHotBox = element('div', null, 'why-hot-box');
-    const whyHotTitle = element('div', null, 'why-hot-title');
-    whyHotTitle.append(icon('target', 16), element('strong', '왜 지금 가장 핫한가?'));
-    const whyHotDesc = element('p', person.why_hot, 'why-hot-desc');
-    whyHotBox.append(whyHotTitle, whyHotDesc);
-
-    // Sparkline Section
-    const sparkBox = element('div', null, 'sparkline-box');
-    const sparkHeader = element('div', null, 'sparkline-header');
-    const sparkTitle = element('h4', '최근 30일 검색량 및 화제성 추이 (KST)');
-    const peakBadge = element('span', `최고 모멘텀: ${person.peak_event}`, 'peak-event-pill');
-    sparkHeader.append(sparkTitle, peakBadge);
-
-    const chartWrap = element('div', null, 'sparkline-chart-wrap');
-    chartWrap.innerHTML = createSparklineSVG(person.sparkline, 480, 100, '#2563eb');
-
-    const axisRow = element('div', null, 'sparkline-axis-row quiet');
-    axisRow.append(element('span', '30일 전'), element('span', '15일 전'), element('span', '오늘 (최고점)'));
-    sparkBox.append(sparkHeader, chartWrap, axisRow);
-
-    // Metrics Row
-    const metricsGrid = element('div', null, 'metrics-grid');
-    if (person.metrics) {
-      const m1 = element('div', null, 'metric-item');
-      m1.append(element('span', '주간 뉴스 언급량', 'quiet'), element('strong', person.metrics.news_mentions));
-      const m2 = element('div', null, 'metric-item');
-      m2.append(element('span', '월간 키워드 검색량', 'quiet'), element('strong', person.metrics.search_volume));
-      const m3 = element('div', null, 'metric-item');
-      m3.append(element('span', '아틀라스 연결 관계', 'quiet'), element('strong', person.metrics.rel_count));
-      metricsGrid.append(m1, m2, m3);
-    }
-
-    // Tags Row
-    const tagsWrap = element('div', null, 'spotlight-tags');
-    if (person.tags && person.tags.length) {
-      tagsWrap.append(element('span', '화제 키워드: ', 'quiet'));
-      for (const t of person.tags) {
-        const tagLink = link(t, searchURL(t.replace('#', '')), 'tag-pill');
-        tagLink.addEventListener('click', (e) => {
-          e.preventDefault();
-          navigate(t.replace('#', ''), '');
-        });
-        tagsWrap.append(tagLink);
-      }
-    }
-
-    // Action Buttons Row
-    const actionsRow = element('div', null, 'spotlight-actions');
-    const atlasBtn = element('button', null, 'button primary');
-    atlasBtn.type = 'button';
-    atlasBtn.append('인물 아틀라스 관계망 펼치기', icon('arrow', 16));
-    atlasBtn.addEventListener('click', () => {
-      focusPerson(person.id, true);
-    });
-
-    const profileBtn = link('상세 프로필 보기', profileURL(person.id), 'button subtle');
-    actionsRow.append(atlasBtn, profileBtn);
-
-    card.append(head, whyHotBox, sparkBox, metricsGrid, tagsWrap, actionsRow);
-    spotlightCol.append(card);
-  }
-
-  // Build Left List
-  const rankList = element('ul', null, 'trending-rank-list');
-  trendingList.forEach((person, idx) => {
-    const li = element('li');
-    const btn = element('button', null, `trending-rank-btn ${idx === activeTrendingIdx ? 'is-active' : ''}`);
-    btn.type = 'button';
-    btn.setAttribute('aria-pressed', String(idx === activeTrendingIdx));
-
-    const rankNum = element('span', String(person.rank), `rank-num rank-num-${person.rank}`);
-    const thumb = portrait(person, 'portrait portrait-sm');
-
-    const copy = element('div', null, 'rank-copy');
-    const topRow = element('div', null, 'rank-copy-top');
-    topRow.append(element('strong', person.name), element('span', person.trend_score + '점', 'trend-pts'));
-    const bottomRow = element('div', null, 'rank-copy-bottom quiet');
-    bottomRow.append(element('span', person.role.split('·')[0].trim()));
-    copy.append(topRow, bottomRow);
-
-    const miniChart = element('div', null, 'rank-mini-chart');
-    miniChart.innerHTML = createMiniSparklineSVG(person.sparkline, 68, 22, idx === 0 ? '#e11d48' : '#2563eb');
-
-    btn.append(rankNum, thumb, copy, miniChart);
-
-    btn.addEventListener('click', () => {
-      activeTrendingIdx = idx;
-      rankList.querySelectorAll('.trending-rank-btn').forEach((b, i) => {
-        b.classList.toggle('is-active', i === idx);
-        b.setAttribute('aria-pressed', String(i === idx));
-      });
-      updateSpotlight(person);
-    });
-
-    li.append(btn);
-    rankList.append(li);
-  });
-
-  listCol.append(rankList);
-  grid.append(listCol, spotlightCol);
-  container.replaceChildren(grid);
-
-  if (trendingList[activeTrendingIdx]) {
-    updateSpotlight(trendingList[activeTrendingIdx]);
-  }
-}
-
-/* ── 사이트 메타 ─────────────────────────────────── */
-
-function featuredCard(p) {
-  const node = link(null, atlasURL(p.id), 'feature');
-  const copy = element('div', null, 'feature-text');
-  copy.append(element('span', site.categories[p.category], 'feature-field'), element('h3', p.name), element('p', p.description, 'quiet'));
-  node.append(portrait(p), copy);
+function checkOption(input, label, count) {
+  const node = element('label', null, 'check');
+  input.type = 'checkbox';
+  input.value = label.value;
+  input.dataset.filter = label.filter;
+  input.checked = label.checked;
+  const box = element('span', null, 'box');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('width', '11'); svg.setAttribute('height', '11');
+  svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor'); svg.setAttribute('stroke-width', '3.4');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.innerHTML = '<path d="m5 12 4 4 10-10"/>';
+  box.append(svg);
+  node.append(input, box, document.createTextNode(label.text));
+  if (count != null) node.append(element('span', String(count), 'c'));
   return node;
 }
 
-function showSite(meta) {
-  site = meta;
-  const scope = byId('scope');
-  scope.replaceChildren('공개 프로필 ');
-  scope.append(element('strong', site.counts.profiles.toLocaleString('ko-KR') + '명'), '의 경력·학연·지연·인척을 출처와 함께 잇습니다. 원장 전체는 ',
-    element('strong', site.counts.source_records.toLocaleString('ko-KR') + '명'), '입니다.');
-  for (const [key, name] of Object.entries(site.categories)) {
-    const a = link(name, '?category=' + key + '#results', 'pill');
-    a.dataset.category = key;
-    categories.append(a);
-  }
-  byId('featured').replaceChildren(...site.featured.map(featuredCard));
-  renderTrending(site.trending);
-  for (const work of site.works) {
-    const li = element('li');
-    li.append(workButton(work), ' · ' + work.year);
-    byId('works').append(li);
-  }
-  const date = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeZone: 'Asia/Seoul' }).format(new Date(site.observed_at));
-  const publication = byId('publication');
-  publication.replaceChildren('수집 기록 기준일 ' + date + ' · 공개 작품 ' + site.counts.works + '편 · 배포 ');
-  publication.append(link(site.commit.slice(0, 7), 'https://github.com/pyw31337/people/commit/' + site.commit));
-  drawWatch();
-  if (!atlas.id) {
-    const best = [...site.featured].sort((a, b) => relationsOf(b).length - relationsOf(a).length)[0];
-    if (best) focusPerson(best.id, false);
-  }
-  if (!results.hidden) update(query.value, selected, false);
+function chipButton(value, label, pressed, count, attr) {
+  const button = element('button', null, 'chip');
+  button.type = 'button';
+  button.setAttribute(attr, value);
+  button.setAttribute('aria-pressed', String(pressed));
+  button.append(label);
+  if (count != null) button.append(element('span', String(count), 'c'));
+  return button;
 }
 
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  clearTimeout(timer);
-  navigate(query.value.trim(), selected);
-});
-function scheduleSearch(event) {
-  if (event.isComposing) return;
-  clearTimeout(timer);
-  timer = setTimeout(() => {
-    const q = query.value.trim();
-    const params = new URLSearchParams();
-    if (q) params.set('q', q);
-    if (selected) params.set('category', selected);
-    history.replaceState(null, '', params.size ? '?' + params : location.pathname);
-    update(q, selected, false, false);
-  }, 180);
-}
-query.addEventListener('input', scheduleSearch);
-query.addEventListener('compositionend', scheduleSearch);
-for (const area of [categories, document.querySelector('.sample-links'), matches, byId('featured'), byId('watch-list'), panel]) {
-  area.addEventListener('click', localLinks);
-}
-byId('clear-search').addEventListener('click', () => navigate('', ''));
-more.addEventListener('click', runSearch);
-window.addEventListener('popstate', () => restore());
+function filterMarkup() {
+  const wrap = document.createDocumentFragment();
+  const total = facets?.total ?? 0;
 
-const clusterButton = byId('open-clusters');
-const clusterList = byId('cluster-list');
-clusterButton.addEventListener('click', async () => {
-  clusterList.hidden = !clusterList.hidden;
-  clusterButton.setAttribute('aria-expanded', String(!clusterList.hidden));
-  if (clusterList.hidden || clusterList.dataset.ready || clusterList.dataset.loading) return;
-  clusterList.dataset.loading = 'true';
-  clusterList.textContent = '클러스터를 불러오는 중입니다.';
-  try {
-    const data = await getJSON('data/people_clusters.json');
-    clusterList.replaceChildren();
-    for (const [title, group] of [['학교', data.alumni_clusters], ['출생 지역', data.regional_clusters]]) {
-      const list = element('ul', null, 'line-list');
-      for (const row of group.slice(0, 5)) {
-        const li = element('li');
-        li.append(link(row.cluster, '?q=' + encodeURIComponent(row.cluster) + '#results'), ' · ' + row.count.toLocaleString('ko-KR') + '명');
-        list.append(li);
-      }
-      clusterList.append(element('h3', title), list);
+  const categoryGroup = element('div', null, 'fgroup');
+  const categoryHead = element('h2');
+  categoryHead.append('분야');
+  const reset = element('button', '초기화', 'reset-all');
+  reset.type = 'button';
+  categoryHead.append(reset);
+  categoryGroup.append(categoryHead);
+  for (const item of facets?.categories || []) {
+    const input = document.createElement('input');
+    categoryGroup.append(checkOption(input, {
+      value: item.code, filter: 'category', text: item.kr, checked: state.categories.has(item.code)
+    }, item.count.toLocaleString('ko-KR')));
+  }
+  wrap.append(categoryGroup);
+
+  const birthGroup = element('div', null, 'fgroup');
+  birthGroup.append(element('h2', '출생지'));
+  const birthChips = element('div', null, 'chips');
+  for (const item of (facets?.birthplaces || []).slice(0, 8)) {
+    birthChips.append(chipButton(item.name, item.name, state.birth === item.name, item.count.toLocaleString('ko-KR'), 'data-birth'));
+  }
+  birthGroup.append(birthChips);
+  wrap.append(birthGroup);
+
+  const schoolGroup = element('div', null, 'fgroup');
+  schoolGroup.append(element('h2', '학교'));
+  const schoolChips = element('div', null, 'chips');
+  for (const item of (facets?.schools || []).slice(0, 6)) {
+    const label = item.name.replace(/대학교$/, '대').replace(/고등학교$/, '고');
+    schoolChips.append(chipButton(item.name, label, state.edu === item.name, item.count.toLocaleString('ko-KR'), 'data-edu'));
+  }
+  schoolGroup.append(schoolChips);
+  wrap.append(schoolGroup);
+
+  const displayGroup = element('div', null, 'fgroup');
+  displayGroup.append(element('h2', '표시'));
+  const photoLabel = element('label', null, 'switch');
+  const photoInput = document.createElement('input');
+  photoInput.type = 'checkbox';
+  photoInput.checked = state.photo;
+  photoInput.dataset.filter = 'photo';
+  photoLabel.append(photoInput, element('span', null, 'tr'), document.createTextNode('사진 있는 인물만'));
+  displayGroup.append(photoLabel);
+  const photos = facets?.photos || 0;
+  displayGroup.append(element('p', `사진 보유 ${photos.toLocaleString('ko-KR')}명(${total ? Math.round(photos / total * 1000) / 10 : 0}%). 사진이 없으면 이름 첫 글자를 표시합니다.`, 'rail-note'));
+  wrap.append(displayGroup);
+
+  const watchGroup = element('div', null, 'fgroup');
+  const watchHead = element('h2');
+  const rows = readWatch();
+  watchHead.append('관심 인물');
+  if (rows.length) watchHead.append(element('span', rows.length + '명', 'c'));
+  watchGroup.append(watchHead);
+  const watchList = element('ul', null, 'watch-list');
+  if (!rows.length) {
+    watchGroup.append(element('p', '목록이나 프로필에서 ☆를 누르면 여기에 모입니다. 이 브라우저에만 저장됩니다.', 'rail-note'));
+  } else {
+    for (const row of rows) {
+      const li = element('li');
+      const wrapRow = element('div', null, 'watch-row');
+      const open = link(null, profileURL(row.id), 'nm');
+      open.append(row.name);
+      const remove = element('button', null, 'x');
+      remove.type = 'button';
+      remove.dataset.removeWatch = row.id;
+      remove.setAttribute('aria-label', row.name + ' 관심 인물에서 빼기');
+      remove.append(icon('close', 14));
+      wrapRow.append(open, remove);
+      li.append(wrapRow);
+      watchList.append(li);
     }
-    clusterList.addEventListener('click', localLinks);
-    clusterList.dataset.ready = 'true';
-  } catch {
-    clusterList.textContent = '클러스터를 불러오지 못했습니다. 접었다가 다시 열어 주세요.';
-  } finally {
-    delete clusterList.dataset.loading;
+    watchGroup.append(watchList);
   }
-});
+  wrap.append(watchGroup);
+  return wrap;
+}
 
-consumeLoginFragment();
-typeToggles();
-restore();
-renderAccount(byId('account'));
-loadSite().then(showSite).catch(() => {
-  byId('publication').textContent = '데이터 기준일을 확인할 수 없습니다.';
-  graph.replaceChildren(element('p', '공개 데이터를 불러오지 못했습니다. 새로고침해 주세요.', 'atlas-empty'));
-});
+function renderFilters() {
+  rail.replaceChildren(filterMarkup());
+  sheetBody.replaceChildren(filterMarkup());
+  paintFilterBadge();
+}
+
+function paintFilterBadge() {
+  const badge = byId('filter-count');
+  const count = state.categories.size + (state.birth ? 1 : 0) + (state.edu ? 1 : 0) + (state.photo ? 1 : 0);
+  badge.textContent = String(count);
+  badge.hidden = count === 0;
+}
+
+function onFilterChange(event) {
+  const target = event.target;
+  if (target.matches('input[data-filter="category"]')) {
+    if (target.checked) state.categories.add(target.value);
+    else state.categories.delete(target.value);
+  } else if (target.matches('input[data-filter="photo"]')) {
+    state.photo = target.checked;
+  } else return;
+  state.page = 1;
+  renderFilters();
+  syncURL();
+  render();
+}
+
+function onFilterClick(event) {
+  const reset = event.target.closest('.reset-all');
+  if (reset) { resetFilters(); return; }
+  const birth = event.target.closest('[data-birth]');
+  if (birth) {
+    state.birth = state.birth === birth.dataset.birth ? '' : birth.dataset.birth;
+    state.page = 1; renderFilters(); syncURL(); render(); return;
+  }
+  const edu = event.target.closest('[data-edu]');
+  if (edu) {
+    state.edu = state.edu === edu.dataset.edu ? '' : edu.dataset.edu;
+    state.page = 1; renderFilters(); syncURL(); render(); return;
+  }
+  const removeWatchButton = event.target.closest('[data-remove-watch]');
+  if (removeWatchButton) {
+    removeWatch(removeWatchButton.dataset.removeWatch);
+    renderFilters(); render(); return;
+  }
+  const remove = event.target.closest('[data-rm]');
+  if (remove) {
+    const kind = remove.dataset.rm;
+    if (kind === 'birth') state.birth = '';
+    else if (kind === 'edu') state.edu = '';
+    else if (kind === 'photo') state.photo = false;
+    else if (kind.startsWith('cat:')) state.categories.delete(kind.slice(4));
+    state.page = 1; renderFilters(); syncURL(); render(); return;
+  }
+  if (event.target.closest('.reset-inline')) { resetFilters(); }
+}
+
+function resetFilters() {
+  state.categories.clear();
+  state.birth = '';
+  state.edu = '';
+  state.photo = false;
+  state.page = 1;
+  renderFilters();
+  syncURL();
+  render();
+}
+
+/* ── picks ────────────────────────────────────────────── */
+
+function renderPicks() {
+  const items = site?.picks || [];
+  if (!items.length) return;
+  const holder = byId('picks-list');
+  holder.replaceChildren();
+  for (const person of items) {
+    const li = element('li');
+    const a = link(null, atlasURL(person.id), 'pick');
+    const frame = element('span', null, 'ph');
+    frame.append(monogram(person.name));
+    if (person.photo_url) {
+      const img = element('img');
+      img.src = person.photo_url; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+      img.addEventListener('error', () => img.remove(), { once: true });
+      frame.append(img);
+    }
+    const copy = element('span', null, 't');
+    copy.append(element('b', person.name), element('span', [person.category_kr, person.role].filter(Boolean).join(' · ')));
+    a.append(frame, copy);
+    li.append(a);
+    holder.append(li);
+  }
+}
+
+/* ── list ─────────────────────────────────────────────── */
+
+function rowFromBrowse(item) {
+  return {
+    id: item.id, name: item.name, category: item.category, category_kr: item.category_kr,
+    role: item.role, edu: item.edu, birth: item.birth, photo: item.photo_url, rank: item.rank
+  };
+}
+
+function rowFromIndex(row) {
+  return {
+    id: row[ROW.ID], name: row[ROW.NAME], category: row[ROW.CATEGORY], category_kr: site?.categories?.[row[ROW.CATEGORY]] || '',
+    role: row[ROW.ROLE], edu: row[ROW.EDU], birth: row[ROW.BIRTH], photo: row[ROW.PHOTO], rank: row[ROW.RANK]
+  };
+}
+
+function searching() {
+  return Boolean(state.q || state.categories.size || state.birth || state.edu || state.photo || state.sort !== 'rank');
+}
+
+function render() {
+  picks.hidden = searching() || state.page !== 1;
+  const visible = renderList();
+  byId('empty').hidden = visible === null || visible !== 0;
+  renderActiveFilters();
+  paintFilterBadge();
+}
+
+function renderList() {
+  if (!searching()) return renderBrowseList();
+  return renderSearchList();
+}
+
+function sortRows(rows, ranked) {
+  const ordered = [...rows];
+  if (state.sort === 'name') {
+    ordered.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+  } else if (state.sort === 'photo') {
+    ordered.sort((a, b) => (b.photo ? 1 : 0) - (a.photo ? 1 : 0) || b.score - a.score || b.rank - a.rank);
+  } else {
+    ordered.sort((a, b) => (b.score || 0) - (a.score || 0) || b.rank - a.rank || a.name.localeCompare(b.name, 'ko'));
+  }
+  return ordered;
+}
+
+function renderBrowseList() {
+  const rows = browse.map(rowFromBrowse);
+  const ordered = sortRows(rows);
+  const shown = ordered.slice(0, state.page * PAGE);
+  renderRows(shown);
+  const total = facets?.total ?? ordered.length;
+  countLine.textContent = shown.length.toLocaleString('ko-KR') + '명';
+  countNote.textContent = `추천 목록 ${ordered.length.toLocaleString('ko-KR')}명 중 · 전체 ${total.toLocaleString('ko-KR')}명`;
+  const left = ordered.length - shown.length;
+  more.hidden = left <= 0;
+  more.textContent = `다음 인물 보기 (${Math.min(PAGE, Math.max(left, 0))}명)`;
+  load(loadNote, left <= 0 ? '추천 목록을 모두 봤습니다. 이름이나 분야·출생지·학교로 전체 인물을 찾아보세요.' : '');
+  return shown.length;
+}
+
+function renderSearchList() {
+  if (!index) {
+    startIndex();
+    countLine.textContent = '검색 준비 중';
+    countNote.textContent = '';
+    list.replaceChildren();
+    more.hidden = true;
+    load(loadNote, '검색 목록을 불러오고 있습니다.');
+    return null;
+  }
+  const text = normalize(state.q);
+  const rows = [];
+  for (const row of index.rows) {
+    const hit = matches(row, state, text);
+    if (!hit) continue;
+    const item = rowFromIndex(row);
+    item.score = text ? hit : 0;
+    rows.push(item);
+  }
+  const ordered = sortRows(rows);
+  const shown = ordered.slice(0, state.page * PAGE);
+  renderRows(shown);
+  const total = facets?.total ?? index.total;
+  countLine.textContent = ordered.length.toLocaleString('ko-KR') + '명';
+  countNote.textContent = `표시 중 · 전체 ${total.toLocaleString('ko-KR')}명`;
+  more.hidden = ordered.length <= shown.length;
+  more.textContent = `다음 인물 보기 (${Math.min(PAGE, Math.max(ordered.length - shown.length, 0))}명)`;
+  if (index.complete) load(loadNote, ordered.length ? '' : '');
+  else {
+    const loaded = index.loadedCount;
+    const keys = index.keys.length;
+    load(loadNote, `전체 목록을 불러오는 중입니다 (${loaded}/${keys}). 결과가 늘어날 수 있습니다.`);
+  }
+  return shown.length;
+}
+
+function renderRows(items) {
+  const fragment = document.createDocumentFragment();
+  const watched = new Set(readWatch().map((row) => row.id));
+  for (const item of items) fragment.append(renderRow(item, watched));
+  list.replaceChildren(fragment);
+}
+
+function renderRow(item, watched) {
+  const li = element('li', null, 'row ' + categoryClass(item.category));
+  const photo = link(null, profileURL(item.id), 'photo');
+  photo.setAttribute('aria-hidden', 'true');
+  photo.tabIndex = -1;
+  photo.append(element('span', monogram(item.name)));
+  if (item.photo) {
+    const img = element('img');
+    img.src = item.photo; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    img.addEventListener('error', () => img.remove(), { once: true });
+    photo.append(img);
+  }
+  const who = element('div', null, 'who');
+  const name = link(item.name, profileURL(item.id), 'nm');
+  who.append(name);
+  if (item.role) who.append(element('span', item.role, 'role'));
+  const category = element('span', item.category_kr || '인물', 'cat');
+  const edu = element('span', item.edu || '학력 미등록', 'meta edu' + (item.edu ? '' : ' na'));
+  const birth = element('span', item.birth || '출생지 미등록', 'meta birth' + (item.birth ? '' : ' na'));
+  const act = element('div', null, 'act');
+  const atlas = link(null, atlasURL(item.id), 'go');
+  atlas.setAttribute('aria-label', item.name + ' 관계 지도 보기');
+  atlas.append(document.createTextNode('관계 '), element('span', '지도', 'lbl'), icon('chevron', 12));
+  const star = element('button', null, 'star');
+  star.type = 'button';
+  star.dataset.watch = item.id;
+  const on = watched.has(item.id);
+  star.setAttribute('aria-pressed', String(on));
+  star.setAttribute('aria-label', item.name + (on ? ' 관심 인물 해제' : ' 관심 인물 추가'));
+  star.append(icon('star', 17));
+  star.addEventListener('click', () => {
+    const now = toggleWatch({ id: item.id, name: item.name, description: item.role });
+    star.setAttribute('aria-pressed', String(now));
+    star.setAttribute('aria-label', item.name + (now ? ' 관심 인물 해제' : ' 관심 인물 추가'));
+    renderFilters();
+  });
+  act.append(atlas, star);
+  li.append(photo, who, category, edu, birth, act);
+  return li;
+}
+
+function renderActiveFilters() {
+  const chips = [];
+  for (const code of state.categories) {
+    const chip = element('span', null, 'af');
+    chip.append(site?.categories?.[code] || code, removeButton('cat:' + code, (site?.categories?.[code] || code) + ' 해제'));
+    chips.push(chip);
+  }
+  if (state.birth) {
+    const chip = element('span', null, 'af');
+    chip.append('출생지 ' + state.birth, removeButton('birth', '출생지 해제'));
+    chips.push(chip);
+  }
+  if (state.edu) {
+    const chip = element('span', null, 'af');
+    chip.append('학교 ' + state.edu, removeButton('edu', '학교 해제'));
+    chips.push(chip);
+  }
+  if (state.photo) {
+    const chip = element('span', null, 'af');
+    chip.append('사진 있음', removeButton('photo', '사진 필터 해제'));
+    chips.push(chip);
+  }
+  if (chips.length) {
+    const reset = element('button', '모두 지우기', 'reset');
+    reset.type = 'button';
+    reset.addEventListener('click', resetFilters);
+    chips.push(reset);
+  }
+  activeFilters.replaceChildren(...chips);
+}
+
+function removeButton(kind, label) {
+  const button = element('button', null);
+  button.type = 'button';
+  button.dataset.rm = kind;
+  button.setAttribute('aria-label', label);
+  button.append('✕');
+  return button;
+}
+
+/* ── index loading ────────────────────────────────────── */
+
+const startIndex = () => {
+  if (indexStarted) return;
+  indexStarted = true;
+  index = new SearchIndex();
+  index.init()
+    .then(() => {
+      if (indexLoading) return;
+      indexLoading = true;
+      const token = ++loadToken;
+      return index.loadFor(state.q, () => {
+        if (token === loadToken) render();
+      }).finally(() => {
+        indexLoading = false;
+        if (token === loadToken) render();
+      });
+    })
+    .catch(() => {
+      index = null;
+      indexStarted = false;
+      load(loadNote, '검색 목록을 불러오지 못했습니다. 새로고침해 주세요.');
+    });
+};
+
+/* ── url ──────────────────────────────────────────────── */
+
+function syncURL(push = false) {
+  const params = new URLSearchParams();
+  if (state.q) params.set('q', state.q);
+  if (state.categories.size) params.set('category', [...state.categories].join(','));
+  if (state.birth) params.set('birth', state.birth);
+  if (state.edu) params.set('edu', state.edu);
+  if (state.photo) params.set('photo', '1');
+  if (state.sort !== 'rank') params.set('sort', state.sort);
+  if (state.view !== 'list') params.set('view', state.view);
+  const url = location.pathname + (params.toString() ? '?' + params.toString() : '') + location.hash;
+  if (push) history.pushState(null, '', url);
+  else history.replaceState(null, '', url);
+}
+
+function restoreFromURL() {
+  const params = new URLSearchParams(location.search);
+  state.q = (params.get('q') || '').slice(0, 120);
+  query.value = state.q;
+  form.classList.toggle('has-value', Boolean(state.q));
+  state.categories = new Set((params.get('category') || '').split(',').filter(Boolean));
+  state.birth = params.get('birth') || '';
+  state.edu = params.get('edu') || '';
+  state.photo = params.get('photo') === '1';
+  state.sort = ['rank', 'name', 'photo'].includes(params.get('sort')) ? params.get('sort') : 'rank';
+  state.view = params.get('view') === 'grid' ? 'grid' : 'list';
+  results.dataset.view = state.view;
+  for (const button of document.querySelectorAll('.viewtoggle button')) {
+    button.setAttribute('aria-pressed', String(button.dataset.view === state.view));
+  }
+  paintSort();
+}
+
+/* ── chrome events ────────────────────────────────────── */
+
+function paintSort() {
+  const label = { rank: '추천순', name: '이름 가나다순', photo: '사진 있는 인물 먼저' }[state.sort];
+  const button = byId('sort-btn');
+  button.firstChild.textContent = label + ' ';
+  for (const item of byId('sort-menu').querySelectorAll('button')) {
+    item.setAttribute('aria-checked', String(item.dataset.sort === state.sort));
+  }
+}
+
+function bindChrome() {
+  let timer;
+  let composing = false;
+  const schedule = () => {
+    if (composing) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      state.q = query.value.trim().slice(0, 120);
+      form.classList.toggle('has-value', Boolean(query.value));
+      state.page = 1;
+      syncURL();
+      render();
+    }, 160);
+  };
+  query.addEventListener('compositionstart', () => { composing = true; });
+  query.addEventListener('compositionend', () => { composing = false; schedule(); });
+  query.addEventListener('input', schedule);
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    clearTimeout(timer);
+    state.q = query.value.trim().slice(0, 120);
+    state.page = 1;
+    syncURL(true);
+    render();
+    byId('result-heading').focus();
+  });
+  byId('clear-query').addEventListener('click', () => {
+    query.value = '';
+    state.q = '';
+    form.classList.remove('has-value');
+    state.page = 1;
+    syncURL();
+    render();
+    query.focus();
+  });
+
+  document.querySelector('.viewtoggle').addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-view]');
+    if (!button) return;
+    state.view = button.dataset.view;
+    results.dataset.view = state.view;
+    for (const item of document.querySelectorAll('.viewtoggle button')) {
+      item.setAttribute('aria-pressed', String(item === button));
+    }
+    syncURL();
+  });
+
+  const sortButton = byId('sort-btn');
+  const sortMenu = byId('sort-menu');
+  const closeSort = () => {
+    sortMenu.classList.remove('open');
+    sortButton.setAttribute('aria-expanded', 'false');
+  };
+  sortButton.addEventListener('click', () => {
+    const open = sortMenu.classList.toggle('open');
+    sortButton.setAttribute('aria-expanded', String(open));
+  });
+  sortMenu.addEventListener('click', (event) => {
+    const button = event.target.closest('button[data-sort]');
+    if (!button) return;
+    state.sort = button.dataset.sort;
+    state.page = 1;
+    paintSort();
+    closeSort();
+    syncURL();
+    render();
+  });
+  document.addEventListener('click', (event) => {
+    if (!sortMenu.contains(event.target) && !sortButton.contains(event.target)) closeSort();
+  });
+
+  rail.addEventListener('change', onFilterChange);
+  rail.addEventListener('click', onFilterClick);
+  sheetBody.addEventListener('change', onFilterChange);
+  sheetBody.addEventListener('click', onFilterClick);
+  activeFilters.addEventListener('click', onFilterClick);
+
+  more.addEventListener('click', () => { state.page += 1; render(); });
+
+  const openSheet = () => {
+    sheet.classList.add('open');
+    byId('filter-open').setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    sheet.querySelector('.sheet-head button')?.focus();
+  };
+  const closeSheet = () => {
+    sheet.classList.remove('open');
+    byId('filter-open').setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  };
+  byId('filter-open').addEventListener('click', openSheet);
+  byId('apply-filters').addEventListener('click', closeSheet);
+  sheet.addEventListener('click', (event) => {
+    if (event.target.hasAttribute('data-close')) closeSheet();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    closeSort();
+    closeSheet();
+  });
+
+  window.addEventListener('popstate', () => {
+    restoreFromURL();
+    state.page = 1;
+    renderFilters();
+    render();
+  });
+}
+
+init();

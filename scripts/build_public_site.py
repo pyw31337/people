@@ -1,4 +1,20 @@
-"""Build the public GitHub Pages artifact from an explicit list of inputs."""
+"""Build the public GitHub Pages artifact from an explicit list of inputs.
+
+Data-quality stages run here so the published site only carries records that
+survive them:
+
+* name normalisation - legacy rows that stored a Wikidata ID in `name` take the
+  Korean label resolved by `scripts/resolve_qid_names.py`; rows still unnamed are
+  withheld instead of publishing `wd:Q…`.
+* duplicate merge - same name (and birth year when known) collapse into one
+  representative record; every merged ID becomes a redirect alias.
+* category repair - the published 8-field taxonomy is derived from occupation,
+  role, award and description keywords instead of the legacy source bucket.
+* field validation - dates, hospitals and schools that were written into
+  `birth_places`, and malformed dates, are dropped.
+* search index - sharded by the first character group so a search downloads one
+  shard, with the photo URL and display fields the result row needs.
+"""
 from __future__ import annotations
 
 import argparse
@@ -32,6 +48,41 @@ COMMONS = {"commons.wikimedia.org", "upload.wikimedia.org", "thumb.wikimedia.org
 POLICY = json.loads((ROOT / "policy" / "tiers.json").read_text(encoding="utf-8"))
 PRIVATE_SOURCES = set(POLICY["private_sources"])
 PRIVATE_ID_PREFIXES = tuple(POLICY["private_id_prefixes"])
+
+QID_NAME = re.compile(r"^(?:wd:)?(Q\d+)$")
+IDENTIFIER_NAME = re.compile(r"^[A-Za-z]{2,6}:\S+$")
+YEAR_PAREN = re.compile(r"\s*\(\s*(?:1[5-9]\d{2}|20\d{2})\s*년?\s*\)$")
+DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
+YEAR = re.compile(r"\b(1[5-9]\d{2}|20\d{2})\b")
+PLACE_NOISE = re.compile(r"(병원|의료원|요양원|Hospital|Medical\s*Center|Clinic|대학교|고등학교|중학교|초등학교|"
+                         r"University|College|School|출생|태어|본관)", re.I)
+DESC_NOISE = re.compile(r"\s*[|·]\s*(?:None|미상|없음)\s*", re.I)
+
+# Occupation / role keywords → published field. Longer, specific words carry more weight.
+CATEGORY_KEYWORDS = {
+    "politics": ("대통령", "국회의원", "국무총리", "총리", "장관", "차관", "정치인", "정치가", "정당",
+                 "도지사", "시장", "군수", "구청장", "의원", "외교관", "대사", "공무원", "당대표",
+                 "원내대표", "비서실장", "선거", "행정부", "국무위원", "통일부", "국방부", "청와대"),
+    "sports": ("선수", "축구", "야구", "농구", "배구", "골프", "테니스", "피겨", "스케이팅", "수영",
+               "육상", "복싱", "격투", "씨름", "양궁", "펜싱", "배드민턴", "탁구", "핸드볼", "올림픽",
+               "스포츠", "감독", "코치", "메달리스트"),
+    "medical": ("의사", "의학자", "의학", "간호", "치과", "약사", "한의사", "병원", "의료", "외과",
+                "내과", "소아과", "정신과"),
+    "legal": ("변호사", "판사", "검사", "법조", "법학", "법무", "법원", "헌법재판관"),
+    "science": ("물리학", "화학", "수학", "천문", "생물학", "과학자", "연구원", "공학자", "철학자",
+                "경제학자", "노벨상", "발명가", "의공학", "통계학", "생물학자", "지질학"),
+    "business": ("기업인", "기업가", "CEO", "회장", "사장", "창업", "경영", "투자가", "억만장자",
+                 "금융", "은행", "재벌", "사업가", "기업", "벤처", "부호", "경제인"),
+    "culture": ("배우", "가수", "감독", "작가", "소설가", "시인", "화가", "음악가", "연주", "작곡",
+                "방송인", "MC", "희극", "코미디언", "모델", "아이돌", "영화", "연출", "무용", "성악",
+                "래퍼", "프로듀서", "PD", "예술", "밴드", "싱어송라이터", "조각가", "사진작가",
+                "건축가", "디자이너", "만화가", "애니메이션", "언론인", "아나운서", "기자", "방송"),
+}
+CATEGORY_PRECEDENCE = ("politics", "legal", "medical", "sports", "science", "business", "culture")
+# A public office in the record decides the field before any occupation keyword does.
+OFFICE_WORDS = ("대통령", "국회의원", "국무총리", "총리", "총통", "수상", "주석", "부통령", "장관", "차관",
+                "도의원", "시의원", "구의원", "군의원", "시장", "도지사", "군수", "구청장", "당대표",
+                "원내대표", "국무위원", "황제", "국왕")
 
 
 def is_private(person_id, row):
@@ -77,23 +128,87 @@ def rows_from_db():
             yield profile
 
 
+# ── field repair ─────────────────────────────────────────────────────────────
+
+def clean_description(value) -> str:
+    text = clean(value).split(" | ", 1)[0]
+    text = DESC_NOISE.sub(" ", text)
+    text = re.sub(r"\s+", " ", text).strip(" ·|-")
+    return text[:180]
+
+
+def valid_date(value) -> str:
+    text = clean(value)
+    return text if DATE.match(text) else ""
+
+
+def valid_place(value) -> str:
+    text = clean(value)
+    if not text or len(text) > 48:
+        return ""
+    if DATE.match(text) or YEAR.fullmatch(text) or re.search(r"\d{4}[-.년]", text):
+        return ""
+    if PLACE_NOISE.search(text):
+        return ""
+    return text
+
+
+def classify(profile) -> str:
+    """Pick a published field from occupation/role/award/description keywords."""
+    office = " ".join(filter(None, [profile.get("primary_role", ""), profile.get("description", "")]))
+    if any(word in office for word in OFFICE_WORDS):
+        return "politics"
+    text = " ".join(filter(None, [
+        profile.get("description", ""), profile.get("primary_role", ""), profile.get("primary_org", ""),
+        *profile.get("occupations", []),
+    ])).lower()
+    scores = {}
+    for category, words in CATEGORY_KEYWORDS.items():
+        score = 0
+        for word in words:
+            if word.lower() in text:
+                score += 2 if len(word) >= 4 else 1
+        if score:
+            scores[category] = score
+    if not scores:
+        legacy = CATEGORY_MAP.get(profile.get("category"), profile.get("category"))
+        return legacy if legacy in CATEGORIES else "public"
+    best = max(scores.values())
+    tied = [category for category, score in scores.items() if score == best]
+    if len(tied) == 1:
+        return tied[0]
+    # A tie goes to the field whose keyword is named first in the record itself.
+    def first_index(category):
+        hits = [text.find(word.lower()) for word in CATEGORY_KEYWORDS[category] if word.lower() in text]
+        return min(hits) if hits else len(text)
+    return min(tied, key=first_index)
+
+
 def project(person_id, raw):
     category = CATEGORY_MAP.get(raw.get("category"), raw.get("category"))
     p = {"id": person_id, "category": category if category in CATEGORIES else "public"}
     p["category_kr"] = CATEGORIES[p["category"]]
     p.update((key, value) for key in TEXT_FIELDS if (value := clean(raw.get(key))))
+    p["description"] = clean_description(p.get("description"))
+    if not p["description"]:
+        p.pop("description", None)
     wikidata = person_id.startswith("wd-Q") and p.get("source", "").startswith("wikidata")
     if not wikidata:
         # Legacy imports often use default country and biography snippets as structured facts.
         p.pop("country", None)
         p.pop("birth_date", None)
         p.pop("death_date", None)
-    if " | " in p.get("description", ""):
-        p["description"] = p["description"].split(" | ", 1)[0]
+    for key in ("birth_date", "death_date"):
+        if key in p:
+            value = valid_date(p[key])
+            if value:
+                p[key] = value
+            else:
+                p.pop(key)
     for key in ("wikipedia_url", "wikiquote_url"):
         family = "wikipedia.org" if key == "wikipedia_url" else "wikiquote.org"
         url = external(raw.get(key))
-        if url and urlsplit(url).hostname.endswith("." + family):
+        if url and urlsplit(url).hostname.endswith("." + family) and "/wiki/wd:" not in url:
             p[key] = url
     if wikidata:
         p["source_url"] = "https://www.wikidata.org/wiki/" + person_id.removeprefix("wd-")
@@ -103,14 +218,30 @@ def project(person_id, raw):
             p["sitelinks"] = total
     elif p.get("source") == "wikipedia_medical" and p.get("wikipedia_url"):
         p["source_url"] = p["wikipedia_url"]
+    elif qid := QID_NAME.match(p.get("name", "")):
+        p["source_url"] = "https://www.wikidata.org/wiki/" + qid.group(1)
     for key in LIST_FIELDS:
         if items := raw.get(key):
             if isinstance(items, list):
-                p[key] = list(dict.fromkeys(x for i in items if (x := clean(i)) and x not in {"None", "미상"}))
+                seen, out = set(), []
+                for item in items:
+                    value = clean(item)
+                    if not value or value in {"None", "미상"} or value in seen:
+                        continue
+                    seen.add(value)
+                    out.append(value)
+                if key == "educations":
+                    out = [v for v in out if not DATE.match(v) and len(v) <= 60]
+                elif key == "birth_places":
+                    out = [v for v in (valid_place(v) for v in out) if v]
+                if out:
+                    p[key] = out[:8]
     if wikidata and isinstance(family := raw.get("family"), dict):
         p["family"] = {key: [item for i in family[key] if (item := clean(i))]
                        for key in ("father", "mother", "spouse")
-                       if isinstance(family.get(key), list)}
+                       if isinstance(family.get(key), list) and any(family[key])}
+        if not p["family"]:
+            p.pop("family", None)
     return p
 
 
@@ -141,8 +272,188 @@ def newsboard_feed(profiles, commit):
             "tiers": ["open", "limited"], "people": people}
 
 
+# ── duplicate merge ──────────────────────────────────────────────────────────
+
+MERGE_FIELDS = ("educations", "birth_places", "awards", "occupations")
+SOURCE_PRIORITY = {"wikidata_sparql": 5, "wikidata_editorial": 6, "wikipedia_medical": 4,
+                   "wikidata_korean_jurists": 3, "wikidata_korean_culture_creators": 3,
+                   "newsboard_people_bio": 2, "elite_network": 1}
+
+
+def merge_score(p, editorial_ids):
+    score = SOURCE_PRIORITY.get(p.get("source", ""), 0) * 100
+    score += min(p.get("sitelinks", 0), 300)
+    score += 400 if p.get("photo_url") else 0
+    score += 300 if p["id"].startswith("wd-Q") else 0
+    score += 150 if p["id"] in editorial_ids else 0
+    score += 40 * min(len(p.get("educations", [])), 3) + 20 * min(len(p.get("awards", [])), 4)
+    score += len(p.get("description", "")) // 20
+    return score
+
+
+def merge_into(base, extra):
+    """Fill gaps in `base` from a duplicate record."""
+    for key, value in extra.items():
+        if key in {"id", "category", "category_kr"}:
+            continue
+        if key in {"educations", "birth_places", "awards"}:
+            merged = list(dict.fromkeys([*base.get(key, []), *value]))
+            if merged:
+                base[key] = merged[:8]
+        elif key in {"occupations", "primary_role", "primary_org", "country"}:
+            # Free-text occupations from a low-quality duplicate can belong to a namesake;
+            # the representative record wins unless it has none.
+            if not base.get(key):
+                base[key] = value
+        elif key == "family":
+            family = {k: list(v) for k, v in base.get("family", {}).items()}
+            for rel, names in value.items():
+                family[rel] = list(dict.fromkeys([*family.get(rel, []), *names]))
+            base["family"] = family
+        elif key == "works":
+            works = {w["id"]: w for w in base.get("works", [])}
+            for work in value:
+                works.setdefault(work["id"], work)
+            base["works"] = list(works.values())
+        elif key == "aliases":
+            base["aliases"] = list(dict.fromkeys([*base.get("aliases", []), *value]))
+        elif key == "sitelinks":
+            base[key] = max(base.get(key, 0), value)
+        elif key in {"references", "photo_credit"}:
+            continue
+        elif not base.get(key):
+            base[key] = value
+
+
+def dedupe(profiles, editorial_ids):
+    """Collapse same-name records; returns (profiles, aliases)."""
+    by_name = collections.defaultdict(list)
+    for person in profiles.values():
+        by_name[person["name"]].append(person)
+    merged = {}
+    aliases = {}
+    for name, group in by_name.items():
+        years = {p["birth_date"][:4] for p in group if p.get("birth_date")}
+        clusters = collections.defaultdict(list)
+        if not years:
+            # No birth dates to tell homonyms apart: cluster by the role they are recorded with.
+            for person in group:
+                signature = (clean(person.get("primary_org", ""))[:30],
+                             clean_description(person.get("description", ""))[:40])
+                clusters[signature].append(person)
+        elif len(years) == 1:
+            clusters["*"] = group
+        else:
+            for person in group:
+                year = (person.get("birth_date") or "")[:4]
+                clusters[year or "*"].append(person)
+            blanks = clusters.pop("*", [])
+            if blanks:
+                if clusters:
+                    max(clusters.values(), key=len).extend(blanks)
+                else:
+                    clusters["*"] = blanks
+        for key, members in clusters.items():
+            members.sort(key=lambda p: merge_score(p, editorial_ids), reverse=True)
+            rep = dict(members[0])
+            rep["category"] = classify(rep)
+            rep["category_kr"] = CATEGORIES[rep["category"]]
+            for other in members[1:]:
+                merge_into(rep, other)
+                aliases[other["id"]] = rep["id"]
+            merged[rep["id"]] = rep
+    return merged, aliases
+
+
+# ── search index ─────────────────────────────────────────────────────────────
+
+CHOSUNG = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"
+CHOSUNG_SHARD = {0: "h0", 1: "h0", 2: "h1", 3: "h1", 4: "h1", 5: "h2", 6: "h2", 7: "h3",
+                 8: "h3", 9: "h4", 10: "h4", 11: "h5", 12: "h6", 13: "h6", 14: "h6",
+                 15: "h7", 16: "h7", 17: "h7", 18: "h7"}
+
+
+def shard_key(name: str) -> str:
+    if not name:
+        return "etc"
+    first = name[0]
+    code = ord(first)
+    if 0xAC00 <= code <= 0xD7A3:
+        return CHOSUNG_SHARD[(code - 0xAC00) // 588]
+    if "a" <= first.lower() <= "i":
+        return "l0"
+    if "j" <= first.lower() <= "r":
+        return "l1"
+    if "s" <= first.lower() <= "z":
+        return "l2"
+    if first.isdigit():
+        return "num"
+    return "etc"
+
+
+def short(value, limit):
+    text = clean(value)
+    return text[:limit]
+
+
+def search_row(p, editorial_ids):
+    role = short(p.get("description", ""), 64)
+    edu = short((p.get("educations") or [""])[0], 22)
+    birth = short((p.get("birth_places") or [""])[0], 16)
+    rank = (min(p.get("sitelinks", 0), 400) * 2 + (2000 if p["id"] in editorial_ids else 0)
+            + (300 if p.get("photo_url") else 0) + 40 * min(len(p.get("educations", [])), 3)
+            + 20 * min(len(p.get("awards", [])), 4) + (60 if p.get("occupations") else 0))
+    return [p["id"], p["name"], p["category"], (p.get("aliases") or [])[:3], role, edu, birth, rank,
+            p.get("photo_url", "")]
+
+
+def browse_row(p, rank):
+    return {"id": p["id"], "name": p["name"], "category": p["category"], "category_kr": p["category_kr"],
+            "role": short(p.get("description", ""), 72), "edu": short((p.get("educations") or [""])[0], 24),
+            "birth": short((p.get("birth_places") or [""])[0], 18), "photo_url": p.get("photo_url", ""),
+            "rank": rank, "relations": relations_count(p)}
+
+
+def relations_count(p):
+    total = len(p.get("educations", [])) + len(p.get("birth_places", [])) + len(p.get("awards", []))
+    total += sum(len(v) for v in p.get("family", {}).values()) + len(p.get("works", []))
+    total += 1 if p.get("primary_org") else 0
+    return total
+
+
+def place_label(value):
+    text = clean(value)
+    for suffix in ("특별자치시", "특별자치도", "특별시", "광역시", "도"):
+        if text.endswith(suffix) and len(text) > len(suffix):
+            return text[: -len(suffix)]
+    return text
+
+
+def build_facets(profiles):
+    categories = collections.Counter(p["category"] for p in profiles.values())
+    places = collections.Counter()
+    schools = collections.Counter()
+    for p in profiles.values():
+        for place in p.get("birth_places", [])[:1]:
+            label = place_label(place)
+            if 1 < len(label) <= 12:
+                places[label] += 1
+        for school in p.get("educations", [])[:1]:
+            if 2 < len(school) <= 30:
+                schools[school] += 1
+    return {
+        "total": len(profiles),
+        "photos": sum(1 for p in profiles.values() if p.get("photo_url")),
+        "categories": [{"code": code, "kr": CATEGORIES[code], "count": categories.get(code, 0)}
+                       for code in CATEGORIES],
+        "birthplaces": [{"name": name, "count": count} for name, count in places.most_common(12)],
+        "schools": [{"name": name, "count": count} for name, count in schools.most_common(10)],
+    }
+
+
 def build(output, commit):
     editorial = load(DATA / "editorial_people.json")
+    labels = load(DATA / "qid_labels.json") if (DATA / "qid_labels.json").exists() else {}
     aliases = {}
     for person_id, item in editorial.items():
         for legacy in item.get("legacy_ids", []):
@@ -164,6 +475,31 @@ def build(output, commit):
     for person_id, item in editorial.items():
         raw_profiles[person_id] = {**raw_profiles.get(person_id, {}), **item}
         raw_profiles[person_id].setdefault("source", "wikidata_editorial")
+
+    # Name normalisation: a bare QID in `name` becomes its Korean label, otherwise withheld.
+    renamed = unlabeled = 0
+    for row in raw_profiles.values():
+        name = clean(row.get("name"))
+        match = QID_NAME.match(name)
+        if match:
+            label = labels.get(match.group(1), {}).get("name")
+            if label:
+                row["name"] = clean(label)
+                renamed += 1
+            else:
+                row.pop("name", None)
+                unlabeled += 1
+            continue
+        if IDENTIFIER_NAME.match(name):
+            row.pop("name", None)
+            unlabeled += 1
+            continue
+        if ":" in name or name.endswith("/"):
+            row.pop("name", None)
+            unlabeled += 1
+            continue
+        row["name"] = YEAR_PAREN.sub("", name)
+
     withheld = sum(1 for key, row in raw_profiles.items() if is_private(key, row))
     profiles = {key: project(key, row) for key, row in raw_profiles.items()
                 if key not in aliases and clean(row.get("name")) and not is_private(key, row)}
@@ -191,6 +527,26 @@ def build(output, commit):
             profiles[credit["id"]].setdefault("works", []).append(
                 {"id": work_id, "title": work["title"], "role": credit["role"]})
 
+    profiles, merged_aliases = dedupe(profiles, set(editorial))
+    aliases.update(merged_aliases)
+    # A curated legacy ID can point at a record that dedupe merged into another
+    # representative: follow the chain and keep only redirects that resolve.
+    for legacy in list(aliases):
+        target, seen = aliases[legacy], {legacy}
+        while target in aliases and target not in seen:
+            seen.add(target)
+            target = aliases[target]
+        if target in profiles and legacy not in profiles:
+            aliases[legacy] = target
+        else:
+            del aliases[legacy]
+    # Works credits that point at a merged duplicate follow the alias.
+    for profile in profiles.values():
+        if profile.get("works"):
+            profile["works"] = [w for w in profile["works"] if w["id"] in {x["id"] for x in works}]
+    for work in works:
+        work["credits"] = [{**credit, "id": aliases.get(credit["id"], credit["id"])} for credit in work["credits"]]
+
     for name in ("index.html", "person.html", "manifest.webmanifest"):
         shutil.copyfile(ROOT / name, output / name)
     (output / "css").mkdir(exist_ok=True)
@@ -203,19 +559,40 @@ def build(output, commit):
     for name in ("people.svg", "curie.webp", "einstein.webp", "shakespeare.webp"):
         shutil.copyfile(ROOT / "assets" / name, output / "assets" / name)
 
+    editorial_ids = set(editorial)
+    search_shards = collections.defaultdict(list)
+    for person in sorted(profiles.values(), key=lambda p: p["name"]):
+        search_shards[shard_key(person["name"])].append(search_row(person, editorial_ids))
+    for key, rows in search_shards.items():
+        rows.sort(key=lambda row: (-row[7], row[1]))
+        emit(output, f"data/search/{key}.json", rows)
+    emit(output, "data/search/meta.json", {
+        "total": len(profiles),
+        "shards": [{"key": key, "count": len(rows)} for key, rows in sorted(search_shards.items())],
+    })
+
     grouped = collections.defaultdict(dict)
-    search = []
     for person_id, p in sorted(profiles.items()):
         grouped[bucket(person_id)][person_id] = p
-        context = " ".join(dict.fromkeys(v for v in (
-            p.get("primary_org"), p.get("primary_role"), *p.get("educations", []),
-            *p.get("birth_places", []), p.get("country"), p.get("description")) if v))
-        rank = min(500, p.get("sitelinks", 0)) + (1000 if person_id in editorial else 0)
-        search.append([person_id, p["name"], p["category"], p.get("aliases") or [], context, rank])
     for shard, rows in sorted(grouped.items()):
         emit(output, f"data/profiles/{shard}.json", {"profiles": rows})
-    emit(output, "data/search.json", search)
-    emit(output, "data/profile-aliases.json", aliases)
+    emit(output, "data/profile-aliases.json", dict(sorted(aliases.items())))
+
+    facets = build_facets(profiles)
+    emit(output, "data/facets.json", facets)
+
+    ranked = sorted(profiles.values(), key=lambda p: search_row(p, editorial_ids)[7], reverse=True)
+    per_category = collections.Counter()
+    browse = []
+    for person in ranked:
+        if len(browse) >= 600:
+            break
+        if per_category[person["category"]] >= 120:
+            continue
+        per_category[person["category"]] += 1
+        browse.append(browse_row(person, search_row(person, editorial_ids)[7]))
+    emit(output, "data/browse.json", browse)
+
     clusters = load(DATA / "people_clusters.json")
     public_clusters = {key: clusters[key] for key in ("generated_at", "alumni_clusters_total", "regional_clusters_total")}
     public_clusters["total_people"] = len(profiles)
@@ -227,20 +604,29 @@ def build(output, commit):
                 person_id = aliases.get(member["id"], member["id"])
                 if person := profiles.get(person_id):
                     linked[person_id] = {"id": person_id, "name": person["name"]}
-            public_clusters[key].append({"cluster": cluster["cluster"], "count": cluster["count"],
-                                         "members": list(linked.values())})
+            if linked:
+                public_clusters[key].append({"cluster": cluster["cluster"], "count": cluster["count"],
+                                             "members": list(linked.values())})
     emit(output, "data/people_clusters.json", public_clusters)
+
     observed = load(DATA / "observability" / "latest.json")
     checked = load(DATA / "collection_health_pulse.json")
-    trending = load(DATA / "trending_people.json") if (DATA / "trending_people.json").exists() else []
-    emit(output, "data/trending_people.json", trending)
+    picks = []
+    for person_id, item in editorial.items():
+        person = profiles.get(person_id)
+        if person and len(picks) < 6:
+            role = " · ".join(person.get("occupations", [])[:2]) or short(person.get("description", ""), 40)
+            picks.append({"id": person_id, "name": person["name"], "category_kr": person["category_kr"], "role": role,
+                          "photo_url": person.get("photo_url", "")})
     meta = {
-        "schema": 1, "commit": commit, "observed_at": observed.get("observed_at") or checked["last_checked_kst"],
+        "schema": 2, "commit": commit, "observed_at": observed.get("observed_at") or checked["last_checked_kst"],
         "counts": {"profiles": len(profiles), "legacy_shard_records": existing_shard_count,
-                   "source_records": checked["total_people_indexed"], "works": len(works)},
+                   "source_records": checked["total_people_indexed"], "works": len(works),
+                   "with_photo": facets["photos"], "renamed_from_qid": renamed, "unlabeled_withheld": unlabeled,
+                   "merged_duplicates": len(merged_aliases)},
         "categories": CATEGORIES,
         "featured": [profiles[pid] for pid, entry in editorial.items() if entry.get("featured")],
-        "trending": trending,
+        "picks": picks,
         "works": [{"id": w["id"], "title": w["title"], "year": w["year"]} for w in works],
     }
     private_api = external(os.environ.get("PEOPLE_PRIVATE_API", "").rstrip("/"))
@@ -259,7 +645,8 @@ def build(output, commit):
         '<url><loc>https://pyw31337.github.io/people/</loc></url>\n' +
         "".join(f'<url><loc>https://pyw31337.github.io/people/person.html?id={p["id"]}</loc></url>\n'
                 for p in meta["featured"]) + "</urlset>\n", encoding="utf-8")
-    print(f"{len(profiles):,} searchable profiles, {len(aliases)} redirects, {len(works)} sourced works, "
+    print(f"{len(profiles):,} searchable profiles ({renamed:,} names recovered, {unlabeled:,} unlabeled withheld, "
+          f"{len(merged_aliases):,} duplicates merged), {len(aliases)} redirects, {len(works)} sourced works, "
           f"{withheld} private-tier rows withheld")
 
 

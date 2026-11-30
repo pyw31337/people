@@ -1,9 +1,12 @@
 """Validate profile referential integrity and the public output boundary."""
 import json
+import re
 import sys
 from pathlib import Path
 
 from build_public_site import bucket, is_private
+
+QID_NAME = re.compile(r"^(?:wd:)?Q\d+$")
 
 
 def verify(root):
@@ -21,14 +24,38 @@ def verify(root):
             check("photo_url" not in profile or not any(host in profile["photo_url"] for host in ("placehold.co", "unsplash.com")), f"Unverified photo: {key}")
             check(not ({"assets", "tax", "tax_delinquency", "crime", "criminal_record"} & profile.keys()), f"Sensitive unverified fields: {key}")
             check(not is_private(key, profile), f"Private-tier profile published: {key}")
+            check(bool(profile.get("name")) and not QID_NAME.match(profile["name"]), f"Unresolved name published: {key}")
+            for place in profile.get("birth_places", []):
+                check(not re.search(r"(병원|Hospital|대학교|고등학교|출생)", place), f"Invalid birth place: {key} {place}")
             profiles[key] = profile
+
     meta = read("data/site.json")
+    shards = read("data/search/meta.json")
     indexed = set()
-    for pid, name, category, *_ in read("data/search.json"):
-        check(pid not in indexed and pid in profiles, f"Missing or duplicate detail link: {pid}")
-        check(profiles[pid]["name"] == name and profiles[pid]["category"] == category, f"Inconsistent search row: {pid}")
-        indexed.add(pid)
-    check(len(indexed) == len(profiles) == meta["counts"]["profiles"], "Published count differs from the search index")
+    listed = 0
+    for shard in shards["shards"]:
+        rows = read(f"data/search/{shard['key']}.json")
+        check(len(rows) == shard["count"], f"Shard count mismatch: {shard['key']}")
+        for row in rows:
+            pid, name, category = row[0], row[1], row[2]
+            check(pid not in indexed and pid in profiles, f"Missing or duplicate detail link: {pid}")
+            check(profiles[pid]["name"] == name and profiles[pid]["category"] == category, f"Inconsistent search row: {pid}")
+            check(len(row) == 9, f"Search row shape: {pid}")
+            indexed.add(pid)
+            listed += 1
+    check(len(indexed) == len(profiles) == meta["counts"]["profiles"] == shards["total"] == listed,
+          "Published count differs from the search index")
+
+    facets = read("data/facets.json")
+    check(facets["total"] == len(profiles), "Facet total differs from the profile count")
+    check(sum(item["count"] for item in facets["categories"]) == len(profiles), "Category counts do not add up")
+    check(facets["photos"] == sum(1 for p in profiles.values() if p.get("photo_url")), "Photo count mismatch")
+
+    browse = read("data/browse.json")
+    check(0 < len(browse) <= 600, "Browse list size")
+    for row in browse:
+        check(row["id"] in profiles and row["name"] == profiles[row["id"]]["name"], f"Invalid browse row: {row['id']}")
+
     aliases = read("data/profile-aliases.json")
     for legacy, pid in aliases.items():
         check(pid in profiles and legacy not in profiles, f"Invalid legacy ID redirect: {legacy}")
@@ -36,6 +63,8 @@ def verify(root):
         photo = row.get("photo_url", "")
         valid_photo = photo.startswith("https://") or (photo and (root / photo).is_file())
         check(row["id"] in profiles and valid_photo, f"Featured item unavailable: {row['id']}")
+    for row in meta["picks"]:
+        check(row["id"] in profiles, f"Pick unavailable: {row['id']}")
     clusters = read("data/people_clusters.json")
     for group in ("alumni_clusters", "regional_clusters"):
         for cluster in clusters[group]:
@@ -46,16 +75,19 @@ def verify(root):
         path = "data/works/" + work["id"] + ".json"
         work_paths.add(path)
         for row in read(path)["credits"]:
-            check(any(w["id"] == work["id"] for w in profiles[row["id"]]["works"]), f"Credit mismatch: {row['id']}")
+            check(row["id"] in profiles, f"Work credit without profile: {row['id']}")
+            check(any(w["id"] == work["id"] for w in profiles[row["id"]].get("works", [])), f"Credit mismatch: {row['id']}")
     check(len(work_paths) == meta["counts"]["works"], "Published work count mismatch")
+
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
     expected = {"index.html", "person.html", "manifest.webmanifest", "sitemap.xml", "assets/people.svg",
                 "assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp",
-                "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js", "js/people-home.js",
-                "js/people-search.js", "js/people-profile.js", "data/site.json", "data/search.json",
-                "data/profile-aliases.json", "data/observability/latest.json", "data/people_clusters.json",
-                "data/trending_people.json"}
+                "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js",
+                "js/people-home.js", "js/people-search.js", "js/people-profile.js",
+                "data/site.json", "data/facets.json", "data/browse.json", "data/search/meta.json",
+                "data/profile-aliases.json", "data/observability/latest.json", "data/people_clusters.json"}
     expected.update(f"data/profiles/{i:02x}.json" for i in range(64))
+    expected.update(f"data/search/{shard['key']}.json" for shard in shards["shards"])
     expected.update(work_paths)
     feed = read("data/feed/people.public.v1.json")
     check(feed["contract"] == "people.public.v1" and feed["count"] == len(feed["people"]), "Invalid NewsBoard feed")
@@ -65,7 +97,8 @@ def verify(root):
         check(meta["private_api"].startswith("https://"), "Private API must use HTTPS")
     expected.add("data/feed/people.public.v1.json")
     check(public == expected, f"Unexpected publication files: {public ^ expected}")
-    print(f"Verified {len(indexed):,} search links, {len(aliases)} aliases and the public file list")
+    print(f"Verified {len(indexed):,} search links in {len(shards['shards'])} shards, {len(aliases):,} aliases "
+          f"and the public file list")
 
 
 if __name__ == "__main__":

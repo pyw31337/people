@@ -7,83 +7,142 @@ const base = 'http://127.0.0.1:8765/';
 const server = spawn('python3', ['-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', root], { stdio: 'ignore' });
 const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
-async function check() {
-  for (let i = 0; i < 50; i++) {
-    if (await fetch(base).then((response) => response.ok).catch(() => false)) break;
+async function waitForServer() {
+  for (let i = 0; i < 60; i++) {
+    if (await fetch(base).then((response) => response.ok).catch(() => false)) return;
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
+  throw new Error('static server did not start');
+}
 
+async function check() {
+  await waitForServer();
   const browser = await chromium.launch({ executablePath: process.env.PEOPLE_CHROME });
   const errors = [];
   try {
-    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     page.on('pageerror', (error) => errors.push(error.message));
     const requests = [];
     page.on('request', (request) => requests.push(new URL(request.url()).pathname));
+
+    /* ── directory home ─────────────────────────────── */
     await page.goto(base);
-    await page.locator('#featured .feature').first().waitFor();
-    await page.locator('#atlas-graph .atlas-node').first().waitFor({ state: 'attached' });
-    assert.equal(requests.some((path) => /\/data\/(search|people_clusters)\.json$/.test(path)), false, 'home must not load the search index or clusters up front');
-    for (const width of [320, 390, 740, 1440]) {
+    await page.locator('#list .row').first().waitFor();
+    assert.equal(requests.some((path) => /\/data\/search\.json$/.test(path)), false, 'home must not load the old single search index');
+    assert.ok(await page.locator('#list .row').count() >= 20, 'list is pre-filled on first paint');
+    assert.equal(await page.locator('select').count(), 0, 'no OS native select controls');
+    assert.equal(await page.locator('#scope').textContent().then((text) => /\d/.test(text)), true, 'scope shows the published count');
+
+    for (const width of [320, 390, 740, 1280]) {
       await page.setViewportSize({ width, height: 900 });
-      assert.equal(await noOverflow(page), true, 'horizontal overflow at ' + width);
+      assert.equal(await noOverflow(page), true, 'home horizontal overflow at ' + width);
       assert.equal(await page.locator('#query').isVisible(), true);
+      assert.equal(await page.locator('#list .row').first().isVisible(), true, 'rows visible at ' + width);
     }
 
-    // Atlas: pick a school node, see cluster members, then recenter through a member.
-    await page.setViewportSize({ width: 1440, height: 1000 });
-    const schoolNode = page.locator('.atlas-canvas .atlas-node.t-school').first();
+    // Mobile header is one line.
+    await page.setViewportSize({ width: 390, height: 844 });
+    const head = await page.locator('.masthead').boundingBox();
+    assert.ok(head.height <= 72, 'masthead is a single line on mobile: ' + head.height);
+
+    // Search, shard-first loading.
+    await page.setViewportSize({ width: 1280, height: 900 });
+    const search = page.getByRole('searchbox');
+    const shardRequests = () => requests.filter((path) => /\/data\/search\/(?!meta)/.test(path));
+    await search.fill('봉준호');
+    await page.locator('#list .row .nm', { hasText: '봉준호' }).first().waitFor();
+    assert.equal(await page.locator('#list .row .nm').first().textContent(), '봉준호');
+    assert.ok(shardRequests().length >= 1, 'search downloads a shard');
+    assert.ok(shardRequests().length <= 13, 'search uses sharded files');
+    assert.equal(requests.some((path) => /\/data\/search\.json$/.test(path)), false);
+
+    await search.fill('Taylor Swift');
+    await page.locator('#list .row .nm', { hasText: '테일러 스위프트' }).first().waitFor();
+
+    await page.locator('#clear-query').click();
+    await page.locator('#count-note', { hasText: '추천 목록' }).waitFor();
+
+    // Category filter.
+    await page.locator('#rail .check input[value="culture"]').check();
+    await page.locator('#active-filters .af', { hasText: '문화·예술' }).waitFor();
+    await page.waitForFunction(() => document.querySelectorAll('#list .row .cat').length > 0 &&
+      [...document.querySelectorAll('#list .row .cat')].every((node) => node.textContent === '문화·예술'));
+    assert.ok(await page.locator('#list .row').count() > 5);
+
+    // Birthplace chip filter.
+    await page.locator('#rail [data-birth]').first().click();
+    await page.locator('#active-filters .af').nth(1).waitFor();
+    await page.locator('#active-filters .reset').click();
+    await page.locator('#active-filters .af').first().waitFor({ state: 'detached' });
+
+    // Sort popover and grid view.
+    await page.locator('#sort-btn').click();
+    await page.locator('#sort-menu button[data-sort="name"]').click();
+    assert.equal(await page.locator('#sort-menu button[data-sort="name"]').getAttribute('aria-checked'), 'true');
+    await page.locator('.viewtoggle button[data-view="grid"]').click();
+    assert.equal(await page.locator('#results').getAttribute('data-view'), 'grid');
+    await page.locator('.viewtoggle button[data-view="list"]').click();
+
+    // Watchlist star.
+    const star = page.locator('#list .row .star').first();
+    await star.click();
+    assert.equal(await star.getAttribute('aria-pressed'), 'true');
+    await page.locator('#rail .watch-row').first().waitFor();
+
+    /* ── profile + light atlas ──────────────────────── */
+    await page.goto(base + 'person.html?id=wd-Q495980');
+    await page.locator('h1', { hasText: '봉준호' }).waitFor();
+    await page.locator('#atlas .node').first().waitFor();
+    assert.ok(await page.locator('#atlas .node').count() >= 3, 'atlas renders relation nodes');
+    const schoolNode = page.locator('#atlas .node.t-school').first();
     await schoolNode.click();
-    await page.locator('#atlas-panel .panel-relation').waitFor();
+    await page.locator('#atlas .atlas-detail .rel', { hasText: '근거' }).waitFor();
+    await page.locator('#atlas .atlas-detail a.go', { hasText: '같은 학교 인물' }).waitFor();
     assert.equal(await schoolNode.getAttribute('aria-pressed'), 'true');
-    const careerToggle = page.locator('#atlas-types button', { hasText: '경력' });
+
+    const careerToggle = page.locator('#atlas-types button[data-type="career"]');
     await careerToggle.click();
     assert.equal(await careerToggle.getAttribute('aria-pressed'), 'false');
-    assert.equal(await page.locator('.atlas-canvas .atlas-node.t-career').count(), 0);
+    assert.equal(await page.locator('#atlas .node.t-career').count(), 0);
     await careerToggle.click();
-    await page.locator('#featured .feature').nth(1).click();
-    await page.waitForFunction(() => new URLSearchParams(location.search).get('focus') === 'wd-Q937');
-    await page.locator('#atlas-title', { hasText: '알베르트 아인슈타인' }).waitFor();
 
-    await page.setViewportSize({ width: 390, height: 844 });
-    assert.ok((await page.locator('#query').boundingBox()).y < 420);
-    const search = page.getByRole('searchbox');
-    for (const [query, target] of [['봉준호', '봉준호'], ['손흥민', '손흥민'], ['Taylor Swift', '테일러 스위프트'], ['이재명', '이재명'], ['윤석열', '윤석열']]) {
-      await search.fill(query);
-      await page.locator('#search').getByRole('button', { name: '검색', exact: true }).click();
-      const first = page.locator('#matches .result-name').first();
-      await first.waitFor();
-      assert.equal(await first.textContent(), target);
-    }
-    await page.getByRole('button', { name: '검색 초기화' }).click();
-    await page.getByRole('link', { name: '문화·예술', exact: true }).click();
-    await page.locator('#matches .result-name').first().waitFor();
-    assert.equal(await page.locator('#matches li').count(), 24);
-    await page.getByRole('button', { name: '결과 더 보기' }).click();
-    await page.locator('#matches li').nth(47).waitFor();
-    await page.getByRole('button', { name: '검색 초기화' }).click();
-    const opener = page.getByRole('button', { name: '기생충', exact: true }).first();
-    await opener.click();
-    await page.getByRole('link', { name: '칸 영화제 작품 원문' }).waitFor();
+    // No public "재산·범죄·체납 미확인" rows on the profile.
+    const text = await page.locator('#profile').innerText();
+    assert.equal(/재산 미확인|범죄 미확인|체납 미확인/.test(text), false, 'no unverified trait rows');
+
+    // Work dialog.
+    const workButton = page.getByRole('button', { name: '기생충', exact: true }).first();
+    await workButton.click();
+    await page.locator('#work-dialog').waitFor({ state: 'visible' });
+    await page.getByRole('link', { name: /칸 영화제 작품 원문/ }).waitFor();
     await page.keyboard.press('Escape');
     await page.locator('#work-dialog').waitFor({ state: 'hidden' });
-    assert.equal(await opener.evaluate((node) => node === document.activeElement), true);
 
-    for (const [id, expected] of [['person-song-kangho', '송강호'], ['person-elon-musk', '일론 머스크'], ['wd-Q7186', '마리 퀴리']]) {
-      await page.goto(base + 'person.html?id=' + id);
-      await page.locator('h1', { hasText: expected }).waitFor();
-      await page.getByText('이 프로필에서 공개 원문으로 확인된 재산·범죄·체납 정보는 미확인 상태입니다.').waitFor();
-      for (const width of [320, 390, 1440]) {
-        await page.setViewportSize({ width, height: 900 });
-        assert.equal(await noOverflow(page), true, id + ' horizontal overflow at ' + width);
-      }
-      await page.setViewportSize({ width: 390, height: 844 });
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.equal(await noOverflow(page), true, 'profile horizontal overflow at ' + width);
     }
-    // Scope toggle: preview shows the birth year only.
-    await page.getByRole('button', { name: '뉴스보드 미리보기' }).click();
-    await page.locator('.hero-facts dd', { hasText: /^1867년$/ }).waitFor();
-    await page.getByRole('button', { name: '전체 보기' }).click();
-    await page.locator('.hero-facts dd', { hasText: '1867-11-07' }).waitFor();
+
+    // Mobile atlas is a readable list, not a clipped canvas.
+    await page.setViewportSize({ width: 390, height: 844 });
+    const nodeBoxes = await page.locator('#atlas .canvas .node').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().width));
+    assert.ok(nodeBoxes.every((width) => width > 250), 'mobile relation rows use the column width');
+
+    // Legacy duplicate ID redirects to the canonical profile.
+    await page.goto(base + 'person.html?id=p-b3c8b9544a8e');
+    await page.locator('h1', { hasText: '문재인' }).waitFor();
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('id') === 'wd-Q21001');
+
+    // Legacy atlas deep link lands on the right person (D5).
+    await page.goto(base + '?focus=wd-Q937#atlas');
+    await page.waitForURL(/person\.html\?id=wd-Q937/);
+    await page.locator('h1', { hasText: '알베르트 아인슈타인' }).waitFor();
+    assert.equal(await page.locator('#atlas').count(), 1);
+
+    // Unknown person shows a way back instead of a broken page.
+    await page.goto(base + 'person.html?id=wd-Q000000000');
+    await page.getByRole('heading', { name: '인물을 찾을 수 없습니다' }).waitFor();
+
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();
