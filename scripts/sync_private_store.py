@@ -5,7 +5,6 @@ Sources (local copies only — not in the public repo since 2026-11-30; keep the
 vault and run this on the Mac mini; nothing here is printed except counts):
 - data/elite_network.json      assembly_families → asset (per family member), curated_families → family,
                                crime_underworld → crime
-- data/public_defaulters_people_db.json  profiles_sample → tax
 
 Auth: GitHub Actions OIDC (audience ``lets-people-private``, main branch only) or the
 ``PEOPLE_INGEST_KEY`` environment variable for runs on the Mac mini.
@@ -70,15 +69,6 @@ def records() -> list[dict]:
         if isinstance(row, dict) and row.get("name"):
             item = {k: row.get(k) for k in ("category", "faction", "role", "summary", "birth", "death") if row.get(k)}
             out.append({"key": "name:" + str(row["name"]).strip(), "kind": "crime", "src": "사건·조직 원장 (검증 필요)", "items": [item]})
-
-    defaulters = load("public_defaulters_people_db.json") or {}
-    for row in defaulters.get("profiles_sample") or []:
-        if isinstance(row, dict) and row.get("id"):
-            item = {k: row.get(k) for k in ("name", "entity_type", "age", "occupation", "jurisdiction", "category_kr",
-                                            "delinquent_item", "delinquent_amount_fmt", "overdue_period", "due_date")
-                    if row.get(k) not in (None, "")}
-            out.append({"key": "id:" + row["id"], "kind": "tax",
-                        "src": "고액·상습 체납 명단 표본 (" + str(defaulters.get("notice_date") or "") + ", 검증 필요)", "items": [item]})
 
     # One record per (key, kind): merge duplicates so a replace never drops half of them.
     merged: dict[tuple[str, str], dict] = {}
