@@ -281,6 +281,217 @@ function drawWatch() {
   }
 }
 
+/* ── 실시간 핫 인물 레이더 (Trending Radar) ─────────────── */
+
+let trendingList = [];
+let activeTrendingIdx = 0;
+
+function createSparklineSVG(points, width = 480, height = 110, color = '#2563eb') {
+  if (!points || points.length < 2) return '';
+  const min = Math.min(...points);
+  const max = Math.max(...points);
+  const range = max - min || 1;
+  const padTop = 15;
+  const padBottom = 22;
+  const chartHeight = height - padTop - padBottom;
+  
+  const stepX = width / (points.length - 1);
+  const coords = points.map((val, idx) => ({
+    x: idx * stepX,
+    y: padTop + (1 - (val - min) / range) * chartHeight,
+    val
+  }));
+
+  let peakIdx = 0;
+  coords.forEach((c, i) => { if (c.val > coords[peakIdx].val) peakIdx = i; });
+  const peak = coords[peakIdx];
+
+  let d = `M ${coords[0].x.toFixed(1)} ${coords[0].y.toFixed(1)}`;
+  for (let i = 0; i < coords.length - 1; i++) {
+    const curr = coords[i];
+    const next = coords[i + 1];
+    const cpX1 = curr.x + (next.x - curr.x) / 2;
+    const cpY1 = curr.y;
+    const cpX2 = curr.x + (next.x - curr.x) / 2;
+    const cpY2 = next.y;
+    d += ` C ${cpX1.toFixed(1)} ${cpY1.toFixed(1)}, ${cpX2.toFixed(1)} ${cpY2.toFixed(1)}, ${next.x.toFixed(1)} ${next.y.toFixed(1)}`;
+  }
+
+  const areaD = `${d} V ${height - 5} H 0 Z`;
+  const gradId = 'spark-grad-' + Math.random().toString(36).substring(2, 8);
+
+  return `
+    <svg viewBox="0 0 ${width} ${height}" class="sparkline-svg" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="${gradId}" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="${color}" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="${color}" stop-opacity="0.0" />
+        </linearGradient>
+      </defs>
+      <path d="${areaD}" fill="url(#${gradId})" />
+      <path d="${d}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+      <circle cx="${peak.x.toFixed(1)}" cy="${peak.y.toFixed(1)}" r="4.5" fill="${color}" stroke="#ffffff" stroke-width="2" />
+    </svg>
+  `;
+}
+
+function createMiniSparklineSVG(points, width = 76, height = 24, color = '#2563eb') {
+  if (!points || points.length < 2) return '';
+  const min = Math.min(...points);
+  const max = Math.max(...points);
+  const range = max - min || 1;
+  const stepX = width / (points.length - 1);
+  let d = `M 0 ${(1 - (points[0] - min) / range) * (height - 6) + 3}`;
+  for (let i = 1; i < points.length; i++) {
+    d += ` L ${(i * stepX).toFixed(1)} ${((1 - (points[i] - min) / range) * (height - 6) + 3).toFixed(1)}`;
+  }
+  return `<svg viewBox="0 0 ${width} ${height}" class="mini-sparkline" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" /></svg>`;
+}
+
+function renderTrending(data) {
+  trendingList = data && data.length ? data : [];
+  const container = byId('trending-container');
+  if (!container || !trendingList.length) return;
+
+  const timeEl = byId('trending-updated-time');
+  if (timeEl) {
+    const now = new Date();
+    timeEl.textContent = `${now.getMonth() + 1}월 ${now.getDate()}일 기준 실시간 집계`;
+  }
+
+  const grid = element('div', null, 'trending-grid');
+  const listCol = element('div', null, 'trending-rank-col');
+  const spotlightCol = element('div', null, 'trending-spotlight-col');
+
+  function updateSpotlight(person) {
+    spotlightCol.replaceChildren();
+
+    const card = element('article', null, 'spotlight-card');
+
+    // Head
+    const head = element('div', null, 'spotlight-head');
+    const port = portrait(person, 'portrait portrait-lg');
+    const info = element('div', null, 'spotlight-info');
+
+    const metaRow = element('div', null, 'spotlight-meta-row');
+    const rankBadge = element('span', `실시간 #${person.rank}위`, `rank-pill rank-pill-${person.rank}`);
+    const catBadge = element('span', person.category_kr || '화제의 인물', 'category-pill');
+    const scoreBadge = element('span', `🔥 트렌드 ${person.trend_score}점 (${person.change_rate} ▲)`, 'score-pill');
+    metaRow.append(rankBadge, catBadge, scoreBadge);
+
+    const name = element('h3', person.name, 'spotlight-name');
+    const role = element('p', person.role, 'spotlight-role quiet');
+    info.append(metaRow, name, role);
+    head.append(port, info);
+
+    // Why Hot Box
+    const whyHotBox = element('div', null, 'why-hot-box');
+    const whyHotTitle = element('div', null, 'why-hot-title');
+    whyHotTitle.append(icon('target', 16), element('strong', '왜 지금 가장 핫한가?'));
+    const whyHotDesc = element('p', person.why_hot, 'why-hot-desc');
+    whyHotBox.append(whyHotTitle, whyHotDesc);
+
+    // Sparkline Section
+    const sparkBox = element('div', null, 'sparkline-box');
+    const sparkHeader = element('div', null, 'sparkline-header');
+    const sparkTitle = element('h4', '최근 30일 검색량 및 화제성 추이 (KST)');
+    const peakBadge = element('span', `최고 모멘텀: ${person.peak_event}`, 'peak-event-pill');
+    sparkHeader.append(sparkTitle, peakBadge);
+
+    const chartWrap = element('div', null, 'sparkline-chart-wrap');
+    chartWrap.innerHTML = createSparklineSVG(person.sparkline, 480, 100, '#2563eb');
+
+    const axisRow = element('div', null, 'sparkline-axis-row quiet');
+    axisRow.append(element('span', '30일 전'), element('span', '15일 전'), element('span', '오늘 (최고점)'));
+    sparkBox.append(sparkHeader, chartWrap, axisRow);
+
+    // Metrics Row
+    const metricsGrid = element('div', null, 'metrics-grid');
+    if (person.metrics) {
+      const m1 = element('div', null, 'metric-item');
+      m1.append(element('span', '주간 뉴스 언급량', 'quiet'), element('strong', person.metrics.news_mentions));
+      const m2 = element('div', null, 'metric-item');
+      m2.append(element('span', '월간 키워드 검색량', 'quiet'), element('strong', person.metrics.search_volume));
+      const m3 = element('div', null, 'metric-item');
+      m3.append(element('span', '아틀라스 연결 관계', 'quiet'), element('strong', person.metrics.rel_count));
+      metricsGrid.append(m1, m2, m3);
+    }
+
+    // Tags Row
+    const tagsWrap = element('div', null, 'spotlight-tags');
+    if (person.tags && person.tags.length) {
+      tagsWrap.append(element('span', '화제 키워드: ', 'quiet'));
+      for (const t of person.tags) {
+        const tagLink = link(t, searchURL(t.replace('#', '')), 'tag-pill');
+        tagLink.addEventListener('click', (e) => {
+          e.preventDefault();
+          navigate(t.replace('#', ''), '');
+        });
+        tagsWrap.append(tagLink);
+      }
+    }
+
+    // Action Buttons Row
+    const actionsRow = element('div', null, 'spotlight-actions');
+    const atlasBtn = element('button', null, 'button primary');
+    atlasBtn.type = 'button';
+    atlasBtn.append('인물 아틀라스 관계망 펼치기', icon('arrow', 16));
+    atlasBtn.addEventListener('click', () => {
+      focusPerson(person.id, true);
+    });
+
+    const profileBtn = link('상세 프로필 보기', profileURL(person.id), 'button subtle');
+    actionsRow.append(atlasBtn, profileBtn);
+
+    card.append(head, whyHotBox, sparkBox, metricsGrid, tagsWrap, actionsRow);
+    spotlightCol.append(card);
+  }
+
+  // Build Left List
+  const rankList = element('ul', null, 'trending-rank-list');
+  trendingList.forEach((person, idx) => {
+    const li = element('li');
+    const btn = element('button', null, `trending-rank-btn ${idx === activeTrendingIdx ? 'is-active' : ''}`);
+    btn.type = 'button';
+    btn.setAttribute('aria-pressed', String(idx === activeTrendingIdx));
+
+    const rankNum = element('span', String(person.rank), `rank-num rank-num-${person.rank}`);
+    const thumb = portrait(person, 'portrait portrait-sm');
+
+    const copy = element('div', null, 'rank-copy');
+    const topRow = element('div', null, 'rank-copy-top');
+    topRow.append(element('strong', person.name), element('span', person.trend_score + '점', 'trend-pts'));
+    const bottomRow = element('div', null, 'rank-copy-bottom quiet');
+    bottomRow.append(element('span', person.role.split('·')[0].trim()));
+    copy.append(topRow, bottomRow);
+
+    const miniChart = element('div', null, 'rank-mini-chart');
+    miniChart.innerHTML = createMiniSparklineSVG(person.sparkline, 68, 22, idx === 0 ? '#e11d48' : '#2563eb');
+
+    btn.append(rankNum, thumb, copy, miniChart);
+
+    btn.addEventListener('click', () => {
+      activeTrendingIdx = idx;
+      rankList.querySelectorAll('.trending-rank-btn').forEach((b, i) => {
+        b.classList.toggle('is-active', i === idx);
+        b.setAttribute('aria-pressed', String(i === idx));
+      });
+      updateSpotlight(person);
+    });
+
+    li.append(btn);
+    rankList.append(li);
+  });
+
+  listCol.append(rankList);
+  grid.append(listCol, spotlightCol);
+  container.replaceChildren(grid);
+
+  if (trendingList[activeTrendingIdx]) {
+    updateSpotlight(trendingList[activeTrendingIdx]);
+  }
+}
+
 /* ── 사이트 메타 ─────────────────────────────────── */
 
 function featuredCard(p) {
@@ -303,6 +514,7 @@ function showSite(meta) {
     categories.append(a);
   }
   byId('featured').replaceChildren(...site.featured.map(featuredCard));
+  renderTrending(site.trending);
   for (const work of site.works) {
     const li = element('li');
     li.append(workButton(work), ' · ' + work.year);

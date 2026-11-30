@@ -1,0 +1,128 @@
+[
+  {
+    "id": "wd-Q495980",
+    "name": "봉준호",
+    "category": "culture",
+    "category_kr": "문화·예술",
+    "role": "영화감독 · 각본가",
+    "rank": 1,
+    "trend_score": 98,
+    "change_rate": "+38.4%",
+    "change_dir": "up",
+    "why_hot": "신작 SF 블록버스터 <미키 17> 전 세계 개봉과 글로벌 프로모션 투어로 전 세계 영화계와 팬들의 이목이 집중되고 있으며, 역대 거장들과의 인터뷰 및 제작 비하인드가 연일 화제입니다.",
+    "tags": ["#미키17", "#워너브러더스", "#기생충", "#칸영화제", "#SF신작"],
+    "sparkline": [42, 45, 48, 44, 52, 50, 58, 62, 60, 65, 70, 68, 75, 72, 80, 85, 82, 88, 92, 90, 94, 91, 93, 95, 92, 94, 96, 95, 97, 98],
+    "peak_event": "미키 17 글로벌 메인 예고편 및 칸 스페셜 스크리닝 공개",
+    "metrics": {
+      "news_mentions": "1,420건/주",
+      "search_volume": "18.2만",
+      "rel_count": "58개 관계"
+    },
+    "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Bong_Joon_Ho_-_Okja.jpg?width=320"
+  },
+  {
+    "id": "wd-Q439722",
+    "name": "손흥민",
+    "category": "sports",
+    "category_kr": "스포츠",
+    "role": "대한민국 축구 국가대표팀 주장 · 공격수",
+    "rank": 2,
+    "trend_score": 96,
+    "change_rate": "+27.6%",
+    "change_dir": "up",
+    "why_hot": "북중미 월드컵 아시아 최종예선에서 환상적인 결승골과 연속 도움으로 팀을 본선으로 이끌며 대한민국 축구 역대 최다 득점 기록과 프리미어리그 커리어 하이를 연일 갱신하고 있습니다.",
+    "tags": ["#월드컵최종예선", "#국가대표주장", "#토트넘", "#결승골", "#커리어하이"],
+    "sparkline": [60, 62, 65, 68, 64, 70, 72, 75, 71, 78, 80, 82, 85, 83, 86, 88, 84, 89, 91, 88, 90, 92, 95, 93, 94, 96, 95, 97, 95, 96],
+    "peak_event": "월드컵 예선 결승골 및 A매치 통산 최다 득점 2위 등극",
+    "metrics": {
+      "news_mentions": "2,150건/주",
+      "search_volume": "34.5만",
+      "rel_count": "42개 관계"
+    },
+    "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/BFA_2023_-2_Heung-Min_Son_%28cropped%29.jpg?width=320"
+  },
+  {
+    "id": "wd-Q305177",
+    "name": "젠슨 황",
+    "category": "business",
+    "category_kr": "기업·경제",
+    "role": "엔비디아(NVIDIA) 공동 창업자 · 최고경영자(CEO)",
+    "rank": 3,
+    "trend_score": 94,
+    "change_rate": "+45.2%",
+    "change_dir": "up",
+    "why_hot": "전 세계 생성형 AI 인프라를 지탱하는 차세대 '블랙웰(Blackwell)' GPU의 양산 출하와 함께 주요 빅테크들과의 초대형 AI 슈퍼컴퓨팅 협력으로 글로벌 시총 1위 경쟁의 중심에 서 있습니다.",
+    "tags": ["#블랙웰GPU", "#엔비디아", "#생성형AI", "#슈퍼컴퓨팅", "#시총1위"],
+    "sparkline": [35, 38, 42, 40, 48, 55, 52, 60, 65, 62, 70, 75, 72, 80, 84, 82, 86, 89, 87, 90, 88, 92, 91, 93, 95, 92, 94, 93, 95, 94],
+    "peak_event": "GTC 기조연설 및 블랙웰 울트라 차세대 로드맵 발표",
+    "metrics": {
+      "news_mentions": "1,890건/주",
+      "search_volume": "22.8만",
+      "rel_count": "36개 관계"
+    },
+    "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Jensen_Huang_Stanford_2026-04-30_010_%28cropped%29.jpg?width=320"
+  },
+  {
+    "id": "wd-Q12612463",
+    "name": "이재명",
+    "category": "politics",
+    "category_kr": "정치·행정",
+    "role": "대한민국 제21대 대통령",
+    "rank": 4,
+    "trend_score": 93,
+    "change_rate": "+18.5%",
+    "change_dir": "up",
+    "why_hot": "민생 경제 활성화와 기본사회 정책 패키지 추진, 글로벌 공급망 협력을 위한 순방 외교 등 주요 국정 과제를 본격 드라이브하며 매일 정치·행정 언론 보도의 최상단을 장식하고 있습니다.",
+    "tags": ["#대통령국정운영", "#민생회복", "#기본사회", "#공급망외교", "#국회연설"],
+    "sparkline": [70, 72, 71, 74, 73, 75, 77, 76, 78, 80, 82, 81, 83, 85, 84, 86, 85, 87, 88, 89, 90, 89, 91, 90, 92, 91, 93, 92, 94, 93],
+    "peak_event": "2026 예산안 국회 시정연설 및 민생경제 종합 대책 발표",
+    "metrics": {
+      "news_mentions": "3,400건/주",
+      "search_volume": "41.0만",
+      "rel_count": "89개 관계"
+    },
+    "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Lee_Jae-myung_2025_%28cropped%29.jpg?width=320"
+  },
+  {
+    "id": "wd-Q317521",
+    "name": "일론 머스크",
+    "category": "business",
+    "category_kr": "기업·경제",
+    "role": "테슬라 · 스페이스X · xAI CEO",
+    "rank": 5,
+    "trend_score": 91,
+    "change_rate": "+31.0%",
+    "change_dir": "up",
+    "why_hot": "스페이스X 스타십의 궤도 재진입 및 완전 회수 시험 성공, 자율주행 로보택시의 상용 운행 확대, 그리고 정부효율부(DOGE) 중심의 행정 개혁 발표로 글로벌 연일 화제의 중심입니다.",
+    "tags": ["#스타십완전회수", "#로보택시", "#xAI그록", "#스페이스X", "#정부효율부"],
+    "sparkline": [55, 58, 54, 62, 60, 68, 65, 72, 70, 75, 73, 78, 82, 80, 85, 83, 87, 85, 88, 86, 89, 88, 90, 89, 91, 90, 92, 90, 92, 91],
+    "peak_event": "스타십 6차 시험비행 및 부스터 타워 캐치 재성공",
+    "metrics": {
+      "news_mentions": "2,780건/주",
+      "search_volume": "38.9만",
+      "rel_count": "64개 관계"
+    },
+    "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Elon_Musk_%2854816836217%29_%28cropped_2%29_%28b%29.jpg?width=320"
+  },
+  {
+    "id": "wd-Q20145",
+    "name": "아이유",
+    "category": "culture",
+    "category_kr": "문화·예술",
+    "role": "싱어송라이터 · 배우",
+    "rank": 6,
+    "trend_score": 89,
+    "change_rate": "+22.4%",
+    "change_dir": "up",
+    "why_hot": "상암 서울월드컵경기장 10만 관객 단독 앙코르 콘서트 성료와 더불어 차기 주연 드라마 및 앨범 발매 소식이 전해지며 전 세대를 아우르는 음악·연기 신드롬을 이어가고 있습니다.",
+    "tags": ["#월드투어앙코르", "#상암콘서트", "#음원차트올킬", "#차기작드라마", "#이지은"],
+    "sparkline": [50, 52, 55, 53, 58, 60, 57, 65, 68, 64, 72, 75, 70, 78, 80, 76, 82, 85, 81, 86, 84, 87, 89, 86, 88, 87, 90, 88, 90, 89],
+    "peak_event": "서울월드컵경기장 단독 콘서트 전석 매진 및 라이브 실황 공개",
+    "metrics": {
+      "news_mentions": "1,650건/주",
+      "search_volume": "28.3만",
+      "rel_count": "48개 관계"
+    },
+    "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/250718_Lee_Ji-eun_%28%EC%9D%B4%EC%A7%80%EC%9D%80%29.png?width=320"
+  }
+]

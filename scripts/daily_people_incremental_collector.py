@@ -9,6 +9,7 @@ daily_people_incremental_collector.py
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sqlite3
 import sys
@@ -19,8 +20,7 @@ from urllib.parse import urlencode
 
 KST = timezone(timedelta(hours=9))
 ROOT = Path(__file__).resolve().parents[1]
-DATA_DIR = ROOT / "data"
-DB_PATH = DATA_DIR / "people_master.db"
+VAULT_DATA_DIR = Path("/Volumes/My Passport for Mac/LETS_DATA_VAULT/services/people/data")
 
 sys.path.insert(0, str(ROOT / "scripts"))
 try:
@@ -84,12 +84,18 @@ INCREMENTAL_QUERIES = [
     }
 ]
 
-def run_daily_increment():
+def run_daily_increment(shard_mod: int = 1, shard_val: int = 0, direct_vault: bool = False):
     now_kst = datetime.now(KST).isoformat()
     today_str = datetime.now(KST).strftime("%Y-%m-%d")
-    print(f"[{now_kst}] 렛츠피플 일일 점진적 실데이터 수집 시작...")
+    
+    target_data_dir = VAULT_DATA_DIR if (direct_vault and VAULT_DATA_DIR.exists()) else (ROOT / "data")
+    target_db_path = target_data_dir / "people_master.db"
+    
+    shard_info = f" (Shard: %{shard_mod} == {shard_val})" if shard_mod > 1 else ""
+    vault_info = " [Direct Vault Storage]" if direct_vault else ""
+    print(f"[{now_kst}] 렛츠피플 일일 점진적 실데이터 수집 시작...{shard_info}{vault_info}")
 
-    conn = sqlite3.connect(DB_PATH)
+    conn = sqlite3.connect(target_db_path)
     cur = conn.cursor()
 
     cur.execute("SELECT count(*) FROM people")
@@ -118,12 +124,18 @@ def run_daily_increment():
                     name = b.get("personLabel", {}).get("value", "")
                     if not name or name.startswith("Q") and name[1:].isdigit():
                         continue
-                    org = b.get("orgLabel", {}).get("value", "")
-                    job = b.get("jobLabel", {}).get("value", "")
-                    birth = b.get("birth", {}).get("value", "")[:10]
                     qid = b.get("person", {}).get("value", "").rsplit("/", 1)[-1]
                     if not qid.startswith("Q") or not qid[1:].isdigit():
                         continue
+                    
+                    # 듀얼 노드 분산 샤딩 필터링: QID 정수 기반 홀수/짝수 분할
+                    qid_num = int(qid[1:])
+                    if shard_mod > 1 and (qid_num % shard_mod) != shard_val:
+                        continue
+
+                    org = b.get("orgLabel", {}).get("value", "")
+                    job = b.get("jobLabel", {}).get("value", "")
+                    birth = b.get("birth", {}).get("value", "")[:10]
                     pid = f"wd-{qid}"
                     desc = f"{org} {job}".strip() or f"대한민국 {cat_kr} 분야 인물"
                     records_to_insert.append((
@@ -173,7 +185,7 @@ def run_daily_increment():
         "wikipedia_url": r[9], "significance_score": r[10]
     } for r in cur.fetchall()]
 
-    with open(DATA_DIR / "master_people_dossier_db.json", "w", encoding="utf-8") as f:
+    with open(target_data_dir / "master_people_dossier_db.json", "w", encoding="utf-8") as f:
         json.dump({
             "schema_version": "3.1.0",
             "last_synced": now_kst,
@@ -185,7 +197,7 @@ def run_daily_increment():
     conn.close()
 
     # 실제 이력 및 헬스 펄스 업데이트
-    history_path = DATA_DIR / "collection_history_log.json"
+    history_path = target_data_dir / "collection_history_log.json"
     history = []
     if history_path.exists():
         try:
@@ -203,7 +215,7 @@ def run_daily_increment():
     with open(history_path, "w", encoding="utf-8") as f:
         json.dump(history[-60:], f, ensure_ascii=False, indent=2)
 
-    total_bytes = sum(f.stat().st_size for f in DATA_DIR.glob("*.json")) + (DB_PATH.stat().st_size if DB_PATH.exists() else 0)
+    total_bytes = sum(f.stat().st_size for f in target_data_dir.glob("*.json")) + (target_db_path.stat().st_size if target_db_path.exists() else 0)
     pulse = {
         "status": "COLLECTED" if successful_queries == len(INCREMENTAL_QUERIES) else "PARTIAL",
         "successful_queries": successful_queries,
@@ -214,10 +226,18 @@ def run_daily_increment():
         "database_storage_mb": round(total_bytes / (1024 * 1024), 2),
         "is_genuine_data": True,
     }
-    with open(DATA_DIR / "collection_health_pulse.json", "w", encoding="utf-8") as f:
+    with open(target_data_dir / "collection_health_pulse.json", "w", encoding="utf-8") as f:
         json.dump(pulse, f, ensure_ascii=False, indent=2)
 
     print(f"[{now_kst}] 렛츠피플 일일 증분 완료: 신규 +{added_count}명 인덱싱 (총 {new_total:,}명, {pulse['database_storage_mb']} MB)")
 
+def main():
+    parser = argparse.ArgumentParser(description="Let's People Incremental Collector with Sharding")
+    parser.add_argument("--shard-mod", type=int, default=1, help="Shard modulus (e.g. 2 for dual-node)")
+    parser.add_argument("--shard-val", type=int, default=0, help="Shard remainder value (0 for even, 1 for odd)")
+    parser.add_argument("--direct-vault", action="store_true", help="Store directly into external vault")
+    args = parser.parse_args()
+    run_daily_increment(shard_mod=args.shard_mod, shard_val=args.shard_val, direct_vault=args.direct_vault)
+
 if __name__ == "__main__":
-    run_daily_increment()
+    main()

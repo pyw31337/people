@@ -33,7 +33,9 @@ def verify(root):
     for legacy, pid in aliases.items():
         check(pid in profiles and legacy not in profiles, f"Invalid legacy ID redirect: {legacy}")
     for row in meta["featured"]:
-        check(row["id"] in profiles and (root / row["photo_url"]).is_file(), f"Featured item unavailable: {row['id']}")
+        photo = row.get("photo_url", "")
+        valid_photo = photo.startswith("https://") or (photo and (root / photo).is_file())
+        check(row["id"] in profiles and valid_photo, f"Featured item unavailable: {row['id']}")
     clusters = read("data/people_clusters.json")
     for group in ("alumni_clusters", "regional_clusters"):
         for cluster in clusters[group]:
@@ -51,7 +53,8 @@ def verify(root):
                 "assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp",
                 "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js", "js/people-home.js",
                 "js/people-search.js", "js/people-profile.js", "data/site.json", "data/search.json",
-                "data/profile-aliases.json", "data/observability/latest.json", "data/people_clusters.json"}
+                "data/profile-aliases.json", "data/observability/latest.json", "data/people_clusters.json",
+                "data/trending_people.json"}
     expected.update(f"data/profiles/{i:02x}.json" for i in range(64))
     expected.update(work_paths)
     feed = read("data/feed/people.public.v1.json")
