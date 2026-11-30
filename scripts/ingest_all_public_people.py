@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 scripts/ingest_all_public_people.py
-공공 데이터(의료인 156명, 고액체납자 프로필)를 렛츠피플 people_master.db에 정식 통합 적재하는 파이프라인
+공공 데이터(의료인 156명)를 렛츠피플 people_master.db에 정식 통합 적재하는 파이프라인
 - RULE #75 진정 실데이터 준수 (실제 수집된 공공 엔티티만 DB 병합)
-- 카테고리 태깅: medical (의료·보건), defaulter (사회·공공)
+- 카테고리 태깅: medical (의료·보건)
 - 멱등성 유지 (ON CONFLICT DO UPDATE)
 """
 from __future__ import annotations
@@ -56,33 +56,6 @@ def ingest_public_datasets():
                 """, (p_id, name, cat_kr, desc, photo, cat_kr, wiki_url, now_kst))
                 added_count += 1
 
-    # 2. 고액 체납자 공공 프로필 병합
-    defaulters_file = DATA / "public_defaulters_people_db.json"
-    if defaulters_file.exists():
-        with open(defaulters_file, "r", encoding="utf-8") as f:
-            def_data = json.load(f)
-            sample_profiles = def_data.get("profiles_sample", [])
-            for p in sample_profiles:
-                p_id = p.get("id", f"def_{abs(hash(p['name'])) % 1000000}")
-                name = p["name"]
-                cat_kr = p.get("category_kr", "지방세 체납")
-                desc = f"{p.get('jurisdiction', '')} {p.get('tax_item', '')} 체납액: {p.get('delinquent_amount_fmt', '')} (연령: {p.get('age', '')})"
-                cur.execute("""
-                    INSERT INTO people (
-                        id, name, source, category, category_kr, description,
-                        primary_org, primary_role, updated_at
-                    )
-                    VALUES (?, ?, 'public_wetax_defaulter', 'defaulter', ?, ?, ?, '고액체납 명단공개 대상자', ?)
-                    ON CONFLICT(id) DO UPDATE SET
-                        name=excluded.name,
-                        category=excluded.category,
-                        category_kr=excluded.category_kr,
-                        description=excluded.description,
-                        primary_org=excluded.primary_org,
-                        primary_role=excluded.primary_role,
-                        updated_at=excluded.updated_at
-                """, (p_id, name, cat_kr, desc, p.get("jurisdiction", ""), now_kst))
-                added_count += 1
 
     conn.commit()
 
