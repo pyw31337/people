@@ -191,7 +191,7 @@ function memberChips(target, kind, names, who) {
       return;
     }
     const list = element('ul', null, 'people-list members');
-    for (const member of members.slice(0, 10)) {
+    for (const member of members.slice(0, 8)) {
       const li = element('li');
       const copy = element('span', null, 'people-copy');
       copy.append(link(member.name, profileURL(member.id)), element('span', member.role || '', 'quiet'));
