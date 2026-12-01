@@ -1,5 +1,5 @@
 import {
-  atlasURL, categoryClass, consumeLoginFragment, element, getJSON, icon, link, loadSite,
+  atlasURL, avatar, categoryClass, consumeLoginFragment, element, getJSON, icon, link, loadSite,
   monogram, normalize, profileURL, readWatch, removeWatch, renderAccount, toggleWatch
 } from './people-common.js';
 import { ROW, SearchIndex, matches, score } from './people-search.js';
@@ -194,7 +194,7 @@ function filterMarkup() {
       const li = element('li');
       const wrapRow = element('div', null, 'watch-row');
       const open = link(null, profileURL(row.id), 'nm');
-      open.append(row.name);
+      open.append(avatar(row.name, row.photo), element('span', row.name, 'nmtext'));
       const remove = element('button', null, 'x');
       remove.type = 'button';
       remove.dataset.removeWatch = row.id;
@@ -438,7 +438,7 @@ function renderRow(item, watched) {
   star.setAttribute('aria-label', item.name + (on ? ' 관심 인물 해제' : ' 관심 인물 추가'));
   star.append(icon('star', 17));
   star.addEventListener('click', () => {
-    const now = toggleWatch({ id: item.id, name: item.name, description: item.role });
+    const now = toggleWatch({ id: item.id, name: item.name, description: item.role, photo: item.photo });
     star.setAttribute('aria-pressed', String(now));
     star.setAttribute('aria-label', item.name + (now ? ' 관심 인물 해제' : ' 관심 인물 추가'));
     renderFilters();

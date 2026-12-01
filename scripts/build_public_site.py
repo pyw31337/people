@@ -565,7 +565,6 @@ def build(output, commit, spotlight=True):
         if not external(work.get("source_url")):
             raise ValueError(f"Missing work source: {work['id']}")
         work_id = work["id"]
-        emit(output, f"data/works/{work_id}.json", work)
         work["credits"] = [credit for credit in work["credits"] if credit["id"] in profiles]
         for credit in work["credits"]:
             profiles[credit["id"]].setdefault("works", []).append(
@@ -589,7 +588,14 @@ def build(output, commit, spotlight=True):
         if profile.get("works"):
             profile["works"] = [w for w in profile["works"] if w["id"] in {x["id"] for x in works}]
     for work in works:
-        work["credits"] = [{**credit, "id": aliases.get(credit["id"], credit["id"])} for credit in work["credits"]]
+        # Each credit carries its person's portrait so the dialog can show a face
+        # beside every name, the same badge the rest of the site uses.
+        credits = []
+        for credit in work["credits"]:
+            pid = aliases.get(credit["id"], credit["id"])
+            credits.append({**credit, "id": pid, "photo": profiles.get(pid, {}).get("photo_url", "")})
+        work["credits"] = credits
+        emit(output, f"data/works/{work['id']}.json", work)
 
     # GitHub Pages caches assets for ten minutes; versioning every asset URL with
     # the commit keeps a fresh HTML document from pairing with stale scripts.

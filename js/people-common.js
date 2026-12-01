@@ -82,21 +82,26 @@ export function icon(name, size = 18) {
   return svg;
 }
 
-export function portrait(profile, className = 'portrait') {
-  const frame = element('div', null, className);
-  const initial = element('span', monogram(profile.name));
-  initial.setAttribute('aria-hidden', 'true');
-  frame.append(initial);
-  if (profile.photo_url) {
+/* Every place a person is named shows this badge beside the name: the photo when
+   the collection has one, otherwise the name's first letter as a monogram. */
+export function avatar(name, photoURL, className = 'avatar') {
+  const frame = element('span', null, className);
+  frame.setAttribute('aria-hidden', 'true');
+  frame.append(element('span', monogram(name), 'ini'));
+  if (photoURL) {
     const img = element('img');
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
     img.addEventListener('error', () => img.remove(), { once: true });
-    img.src = profile.photo_url;
+    img.src = photoURL;
     frame.append(img);
   }
   return frame;
+}
+
+export function portrait(profile, className = 'portrait') {
+  return avatar(profile.name, profile.photo_url, className);
 }
 
 export async function getJSON(path) {
@@ -174,7 +179,10 @@ export function toggleWatch(person) {
   const rows = readWatch();
   const index = rows.findIndex((row) => row.id === person.id);
   if (index >= 0) rows.splice(index, 1);
-  else rows.unshift({ id: person.id, name: person.name, note: person.description || person.category_kr || '' });
+  else rows.unshift({
+    id: person.id, name: person.name, note: person.description || person.category_kr || '',
+    photo: person.photo || person.photo_url || ''
+  });
   try {
     localStorage.setItem(WATCH_KEY, JSON.stringify(rows));
   } catch {
@@ -193,41 +201,44 @@ export function removeWatch(id) {
 export function workButton(work) {
   const button = element('button', work.title, 'text-button');
   button.type = 'button';
-  button.addEventListener('click', () => openWork(work, button));
+  button.addEventListener('click', () => openWorkDialog(work, button));
   return button;
 }
 
-const dialog = document.getElementById('work-dialog');
+const workDialog = document.getElementById('work-dialog');
 let workTrigger;
 let workRequest = 0;
-if (dialog) {
-  dialog.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => workTrigger?.focus());
-  dialog.addEventListener('click', (event) => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
+if (workDialog) {
+  workDialog.querySelector('.close-dialog').addEventListener('click', () => workDialog.close());
+  workDialog.addEventListener('close', () => workTrigger?.focus());
+  workDialog.addEventListener('click', (event) => {
+    if (event.target !== workDialog) return;
+    const rect = workDialog.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
-      dialog.close();
+      workDialog.close();
     }
   });
 }
 
-async function openWork(work, trigger) {
+export async function openWorkDialog(work, trigger) {
+  const dialog = document.getElementById('work-dialog');
+  const area = document.getElementById('work-content');
+  if (!dialog || !area) return;
   workTrigger = trigger;
   const request = ++workRequest;
-  const area = document.getElementById('work-content');
   const heading = element('h2', work.title);
   heading.id = 'work-title';
   area.replaceChildren(heading, element('p', '작품 정보를 불러오는 중입니다.', 'quiet'));
   if (!dialog.open) dialog.showModal();
+  trigger?.blur();
 
   try {
     const data = await getJSON('data/works/' + encodeURIComponent(work.id) + '.json');
     if (request !== workRequest || !dialog.open) return;
-    const credits = element('ul', null, 'line-list');
+    const credits = element('ul', null, 'line-list credits');
     for (const credit of data.credits) {
       const item = element('li');
-      item.append(link(credit.name, profileURL(credit.id)), ' · ' + credit.role);
+      item.append(avatar(credit.name, credit.photo), link(credit.name, profileURL(credit.id)), element('span', credit.role, 'quiet'));
       credits.append(item);
     }
     area.replaceChildren(heading, element('p', data.type + ' · ' + data.year + ' · ' + data.title_en, 'quiet'), credits);

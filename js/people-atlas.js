@@ -1,5 +1,5 @@
 import {
-  element, directoryURL, icon, link, monogram, readWatch, searchURL, sourceLink, toggleWatch
+  element, directoryURL, icon, link, monogram, openWorkDialog, readWatch, searchURL, toggleWatch
 } from './people-common.js';
 
 /* Relation types follow the LDS people ontology words. */
@@ -85,8 +85,6 @@ export function evidenceOf(node, person) {
   };
 }
 
-let workRequest = 0;
-
 /** Render the radial graph. Phones show the same nodes as a vertical list (CSS). */
 export function renderAtlas(root, person, state, onSelect) {
   const visible = relationsOf(person).filter((node) => state.types.has(node.type));
@@ -117,7 +115,7 @@ export function renderAtlas(root, person, state, onSelect) {
     button.type = 'button';
     button.setAttribute('aria-pressed', String(state.selected === node.key));
     button.dataset.key = node.key;
-    const mark = element('span', TYPES[node.type].mark, 'dot');
+    const mark = element('span', node.type === 'family' ? monogram(node.label) : TYPES[node.type].mark, 'dot' + (node.type === 'family' ? ' mono' : ''));
     mark.setAttribute('aria-hidden', 'true');
     const copy = element('span', null, 't');
     copy.append(element('b', node.label), element('span', TYPES[node.type].label + ' · ' + node.sub));
@@ -152,8 +150,6 @@ export function renderAtlas(root, person, state, onSelect) {
     button.style.top = node.y + '%';
     canvas.append(button);
   }
-
-
   root.replaceChildren(canvas);
   return { nodes: visible, hidden: Math.max(visible.length - MAX_NODES, 0) };
 }
@@ -185,8 +181,8 @@ export function renderDetail(container, person, node, onWatch) {
 
   const type = TYPES[node.type];
   const head = element('div', null, 'dh t-' + node.type);
-  const mark = element('span', null, 'k');
-  mark.append(type.mark);
+  const mark = element('span', node.type === 'family' ? monogram(node.label) : type.mark, 'k' + (node.type === 'family' ? ' mono' : ''));
+  mark.setAttribute('aria-hidden', 'true');
   const copy = element('span', null, 'txtb');
   copy.append(element('b', node.label), element('span', type.label + ' · ' + node.sub));
   head.append(mark, copy);
@@ -201,7 +197,7 @@ export function renderDetail(container, person, node, onWatch) {
     action.type = 'button';
     action.dataset.work = '1';
     action.append('작품 정보 보기', icon('chevron', 12));
-    action.addEventListener('click', (event) => openWork(node.work, event.currentTarget));
+    action.addEventListener('click', (event) => openWorkDialog(node.work, event.currentTarget));
   } else if (evidence.url && evidence.internal) {
     action = link(null, evidence.url, 'go');
     action.append(evidence.urlLabel, icon('chevron', 12));
@@ -213,37 +209,4 @@ export function renderDetail(container, person, node, onWatch) {
   }
   container.append(head, text);
   if (action) container.append(action);
-}
-
-async function openWork(work, trigger) {
-  const dialog = document.getElementById('work-dialog');
-  const area = document.getElementById('work-content');
-  if (!dialog || !area) return;
-  const request = ++workRequest;
-  const heading = element('h2', work.title);
-  heading.id = 'work-title';
-  area.replaceChildren(heading, element('p', '작품 정보를 불러오는 중입니다.', 'quiet'));
-  if (!dialog.open) dialog.showModal();
-  trigger?.blur();
-  try {
-    const response = await fetch('data/works/' + encodeURIComponent(work.id) + '.json');
-    if (!response.ok) throw new Error('work');
-    const data = await response.json();
-    if (request !== workRequest) return;
-    const credits = element('ul', null, 'line-list');
-    for (const credit of data.credits) {
-      const item = element('li');
-      item.append(link(credit.name, 'person.html?' + new URLSearchParams({ id: credit.id })), ' · ' + credit.role);
-      credits.append(item);
-    }
-    area.replaceChildren(heading, element('p', data.type + ' · ' + data.year + ' · ' + data.title_en, 'quiet'), credits);
-    const source = sourceLink(data.source + ' 작품 원문', data.source_url);
-    if (source) {
-      const p = element('p');
-      p.append(source);
-      area.append(p);
-    }
-  } catch {
-    if (request === workRequest) area.replaceChildren(heading, element('p', '작품 정보를 불러오지 못했습니다. 닫고 다시 열어 주세요.'));
-  }
 }

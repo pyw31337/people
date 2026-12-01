@@ -1,7 +1,7 @@
 /* The portal band on the directory home: today's most-reported people.
    Everything here is drawn from data/spotlight.json, which the build fills from
    the newsboard's live collection — no client-side ranking of its own. */
-import { atlasURL, element, getJSON, icon, link, monogram } from './people-common.js';
+import { atlasURL, avatar, element, getJSON, icon, link, monogram } from './people-common.js';
 
 const count = (value) => Number(value || 0).toLocaleString('ko-KR');
 
@@ -129,13 +129,15 @@ function leadCard(person, index) {
 function stripCard(person, index) {
   const card = anchorFor(person, 'mini ' + 'c-' + (person.category || 'public'));
   const copy = element('span', null, 'mini-copy');
-  copy.append(element('b', person.name), element('span', person.role || '', 'role'));
+  const top = element('span', null, 'mini-top');
+  top.append(element('span', String(index + 1).padStart(2, '0'), 'ord'), element('b', person.name));
+  copy.append(top, element('span', person.role || '', 'role'));
   copy.append(element('span', person.why || '', 'mini-why'));
   const meta = element('span', null, 'mini-meta');
   meta.append(element('b', count(person.headlines)), '건 · ', count(person.outlets), '곳');
   if (person.press) meta.append(' · ' + person.press);
   copy.append(meta);
-  card.append(element('span', String(index + 1).padStart(2, '0'), 'ord'), copy);
+  card.append(avatar(person.name, person.photo_url), copy);
   const li = element('li', null, 'mini-item');
   li.append(card);
   return li;

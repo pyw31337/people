@@ -1,5 +1,5 @@
 import {
-  categoryClass, clusterMembers, consumeLoginFragment, directoryURL, element, icon, link,
+  avatar, categoryClass, clusterMembers, consumeLoginFragment, directoryURL, element, icon, link,
   loadProfile, monogram, portrait, privateFetch, profileURL, readWatch, renderAccount, searchURL, sourceLink,
   toggleWatch, validId, workButton
 } from './people-common.js';
@@ -190,10 +190,12 @@ function memberChips(target, kind, names, who) {
         kind === 'school' ? directoryURL({ edu: names[0] }) : directoryURL({ birth: names[0] }), 'inline-link'));
       return;
     }
-    const list = element('ul', null, 'chip-list');
-    for (const member of members.slice(0, 12)) {
+    const list = element('ul', null, 'people-list members');
+    for (const member of members.slice(0, 10)) {
       const li = element('li');
-      li.append(link(member.name, profileURL(member.id)));
+      const copy = element('span', null, 'people-copy');
+      copy.append(link(member.name, profileURL(member.id)), element('span', member.role || '', 'quiet'));
+      li.append(avatar(member.name, member.photo, 'portrait'), copy);
       list.append(li);
     }
     const note = element('p', null, 'quiet');
