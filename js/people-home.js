@@ -288,17 +288,9 @@ function renderPicks() {
   for (const person of items) {
     const li = element('li');
     const a = link(null, atlasURL(person.id), 'pick');
-    const frame = element('span', null, 'ph');
-    frame.append(monogram(person.name));
-    if (person.photo_url) {
-      const img = element('img');
-      img.src = person.photo_url; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-      img.addEventListener('error', () => img.remove(), { once: true });
-      frame.append(img);
-    }
     const copy = element('span', null, 't');
     copy.append(element('b', person.name), element('span', [person.category_kr, person.role].filter(Boolean).join(' · ')));
-    a.append(frame, copy);
+    a.append(avatar(person.name, person.photo_url, 'ph'), copy);
     li.append(a);
     holder.append(li);
   }
