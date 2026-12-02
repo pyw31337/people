@@ -1,7 +1,7 @@
 {
   "schema_version": "3.1.0",
-  "last_synced": "2026-12-03T00:53:13.262895+09:00",
-  "total_catalog_size": 127076,
+  "last_synced": "2026-12-03T06:22:59.177203+09:00",
+  "total_catalog_size": 114591,
   "featured_dossiers_count": 500,
   "dossiers": [
     {
@@ -1325,7 +1325,7 @@
       "bio_summary": "대한민국의 남성주의 운동가",
       "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sungjaegi2013.png?width=320",
       "birth_date": "1967-09-11",
-      "primary_org": "",
+      "primary_org": "무소속",
       "primary_role": "인권운동가, 기업가",
       "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%84%B1%EC%9E%AC%EA%B8%B0_%28%ED%99%9C%EB%8F%99%EA%B0%80%29",
       "significance_score": 185
@@ -3483,7 +3483,7 @@
       "bio_summary": "조선민주주의인민공화국의 지도자 (1940–2011)",
       "photo_url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Jong_il_Portrait-2.jpg?width=320",
       "birth_date": "1941-02-16",
-      "primary_org": "",
+      "primary_org": "국민의힘",
       "primary_role": "군인, 영화 프로듀서",
       "wikipedia_url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A0%95%EC%9D%BC",
       "significance_score": 136

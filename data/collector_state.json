@@ -4,8 +4,8 @@
     "last_run": "2026-12-03T00:57:52.900754+09:00"
   },
   "kr_legal": {
-    "offset": 0,
-    "last_run": "2026-12-03T00:53:31.008738+09:00",
+    "offset": 500,
+    "last_run": "2026-12-03T06:23:25.575199+09:00",
     "completed_cycles": 3
   },
   "kr_business": {
@@ -22,92 +22,20 @@
     "last_run": "2026-12-03T00:53:54.600011+09:00"
   },
   "_last_run": {
-    "at": "2026-12-03T00:53:19.536922+09:00",
-    "discovered": 3757,
-    "thin_requeued": 8,
-    "written": 3752,
-    "records_before": 127076,
-    "records_after": 130507,
-    "added": 3431,
-    "rich_before": 26427,
+    "at": "2026-12-03T06:23:21.251925+09:00",
+    "discovered": 50,
+    "thin_requeued": 10,
+    "written": 60,
+    "records_before": 114591,
+    "records_after": 114591,
+    "added": 0,
+    "rich_before": 29858,
     "rich_after": 29858,
     "domains": {
       "kr_legal": {
-        "seen": 1350,
-        "queued": 164,
-        "offset": 0,
-        "status": "ok"
-      },
-      "kr_business": {
-        "seen": 1226,
-        "queued": 5,
-        "offset": 0,
-        "status": "ok"
-      },
-      "kr_actors": {
-        "seen": 1000,
-        "queued": 825,
-        "offset": 7000,
-        "status": "ok"
-      },
-      "kr_music": {
-        "seen": 1000,
-        "queued": 965,
-        "offset": 5500,
-        "status": "ok"
-      },
-      "kr_film_tv": {
-        "seen": 2011,
-        "queued": 23,
-        "offset": 0,
-        "status": "ok"
-      },
-      "kr_writers": {
-        "seen": 1612,
-        "queued": 48,
-        "offset": 0,
-        "status": "ok"
-      },
-      "kr_sports": {
-        "seen": 1500,
-        "queued": 597,
-        "offset": 4000,
-        "status": "ok"
-      },
-      "kr_science": {
-        "seen": 3391,
-        "queued": 84,
-        "offset": 0,
-        "status": "ok"
-      },
-      "kr_medical": {
-        "seen": 847,
-        "queued": 3,
-        "offset": 0,
-        "status": "ok"
-      },
-      "kr_media": {
-        "seen": 865,
-        "queued": 1,
-        "offset": 0,
-        "status": "ok"
-      },
-      "kr_any": {
-        "seen": 688,
-        "queued": 67,
-        "offset": 0,
-        "status": "ok"
-      },
-      "global_notables": {
-        "seen": 0,
-        "queued": 0,
-        "offset": 0,
-        "status": "error: The read operation timed out"
-      },
-      "kr_politicians": {
-        "seen": 1000,
-        "queued": 975,
-        "offset": 5500,
+        "seen": 500,
+        "queued": 50,
+        "offset": 500,
         "status": "ok"
       }
     }
@@ -154,6 +82,12 @@
       "added": 3431,
       "written": 3752,
       "records_after": 130507
+    },
+    {
+      "at": "2026-12-03T06:23:21.251925+09:00",
+      "added": 0,
+      "written": 60,
+      "records_after": 114591
     }
   ],
   "kr_film_tv": {
