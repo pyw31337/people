@@ -733,6 +733,12 @@ dialog#work-dialog .close-dialog { position: absolute; top: 12px; right: 12px; m
   .btn.primary { padding: 0 13px; }
 }
 @media (max-width: 380px) {
+  /* 320px: the portrait beside the copy squeezed the description to ~136px a line.
+     Put the portrait above the name instead of shrinking it. */
+  .who-card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "photo" "copy"; gap: 14px; }
+  .who-photo { aspect-ratio: 1 / 1; max-width: 176px; }
+  .who-copy h1 { font-size: clamp(27px, 9.5vw, 33px); }
+  .who-copy .lede { font-size: 14.5px; line-height: 1.7; }
   .results[data-view="grid"] .list { grid-template-columns: minmax(0, 1fr); }
   .row { grid-template-columns: 46px minmax(0, 1fr) auto; gap: 0 10px; }
   .row .photo { width: 46px; height: 46px; }
