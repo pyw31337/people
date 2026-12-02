@@ -656,6 +656,8 @@ dialog#work-dialog .close-dialog { position: absolute; top: 12px; right: 12px; m
   .lead-item:nth-child(1) { border-top: 0; }
   .lead-item:nth-child(n+2) { border-top: 1px solid var(--line-2); }
   a.lead-feature { grid-template-columns: minmax(0, 1fr); row-gap: 14px; }
+  a.lead .lead-body, .mini-copy, .row .who { grid-template-columns: minmax(0, 1fr); }
+  .lead-head b, a.lead-feature .role, .lead-foot .press, .tags .tag, .row .nm { overflow-wrap: anywhere; }
   .lead-photo { aspect-ratio: 4 / 3; }
   a.lead-feature .lead-head b { font-size: clamp(26px, 8vw, 32px); }
   a.lead-feature .lead-photo { aspect-ratio: 16 / 10; }

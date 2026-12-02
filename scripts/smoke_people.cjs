@@ -51,9 +51,28 @@ async function check() {
     assert.equal(await page.locator('#spot-panels .panel').nth(1).isVisible(), true);
     await page.locator('#spot-tabs .tab').first().click();
 
+    // A long source attribution must stay inside the article column on narrow screens.
+    await page.setViewportSize({ width: 320, height: 900 });
+    const briefRole = page.locator('#spot-leads .lead-brief .role').first();
+    const originalRole = await briefRole.textContent();
+    await briefRole.evaluate((node) => { node.textContent = 'VeryLongSourceAttribution'.repeat(8); });
+    assert.ok(await briefRole.evaluate((node) => node.getBoundingClientRect().right <= innerWidth),
+      'brief attribution must stay inside the 320px page');
+    await briefRole.evaluate((node, text) => { node.textContent = text; }, originalRole);
+
     for (const width of [320, 390, 740, 1280]) {
       await page.setViewportSize({ width, height: 900 });
-      assert.equal(await noOverflow(page), true, 'home horizontal overflow at ' + width);
+      if (!(await noOverflow(page))) {
+        const details = await page.evaluate(() => ({
+          scrollWidth: document.documentElement.scrollWidth,
+          elements: [...document.querySelectorAll('body *')].filter((node) => {
+            const bounds = node.getBoundingClientRect();
+            return bounds.width > 0 && bounds.right > innerWidth + 0.5 &&
+              !node.closest('.tabs, .picks ul');
+          }).slice(0, 12).map((node) => [node.tagName, node.id, node.getAttribute('class')]),
+        }));
+        assert.fail('home horizontal overflow at ' + width + ' ' + JSON.stringify(details));
+      }
       assert.equal(await page.locator('#query').isVisible(), true);
       assert.equal(await page.locator('#list .row').first().isVisible(), true, 'rows visible at ' + width);
     }
