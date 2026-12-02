@@ -35,6 +35,18 @@ jobs:
         with:
           python-version: '3.11'
 
+      - name: Restore the ledger from the data release
+        # people_master.db is not in git (100 MB file limit, ~3 MB growth a day);
+        # the rolling `data-ledger` release carries it between runs. Starting a run
+        # without it would look like an empty ledger, so a failed download is fatal.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download data-ledger --pattern people_master.db --dir data --clobber \
+            || { echo "::error::could not download people_master.db from the data-ledger release"; exit 1; }
+          test -s data/people_master.db
+          echo "ledger restored: $(( $(stat -c %s data/people_master.db) / 1048576 )) MB"
+
       - name: Collect source evidence
         run: |
           python3 scripts/daily_people_incremental_collector.py
@@ -80,6 +92,18 @@ jobs:
           if [ "$size" -gt 62914560 ]; then
             echo "::warning::people_master.db is over 60 MB; the 90 MB stop is about $(( (94371840 - size) / 1048576 )) MB away. Move the database to R2 or shrink the committed payload."
           fi
+
+      - name: Publish the ledger as a release asset
+        # Upload before the commit: a stale asset must never meet newer shards, or
+        # the next export would drop the shards' newest rows.
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view data-ledger >/dev/null 2>&1 || gh release create data-ledger \
+            --title "people_master.db (rolling)" \
+            --notes "운영 원장(people_master.db)을 git 이력이 아니라 릴리스 자산으로 보관합니다."
+          gh release upload data-ledger data/people_master.db --clobber
 
       - name: Commit & Push Incremental Data
         if: github.ref == 'refs/heads/main'
