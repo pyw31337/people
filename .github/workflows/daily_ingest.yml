@@ -56,6 +56,13 @@ jobs:
         run: |
           python3 scripts/compact_people_db.py --vacuum auto --no-export
 
+      - name: Backfill portraits from Wikipedia lead images
+        # New rows rarely carry P18 but their article often has a lead portrait.
+        # Runs before the export step so the same run publishes the new photos.
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python3 scripts/backfill_photos.py --limit 800 --apply
+
       - name: Paged Wikidata discovery and enrichment
         env:
           PEOPLE_QID_BUDGET: ${{ github.event.inputs.budget || '4000' }}
