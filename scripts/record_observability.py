@@ -53,6 +53,8 @@ if out.exists():
 increment = collection.get("daily_added_count")
 if not isinstance(increment, int) and isinstance(prev_records, int):
     increment = total_records - prev_records
+query_status = str(collection.get("status") or "UNMEASURED").upper()
+collect_status = {"COLLECTED": "success", "PARTIAL": "degraded"}.get(query_status, "unknown")
 payload = {
     "schema": "lets_observability_v1",
     "run_id": f"people-{now.strftime('%Y%m%dT%H%M%SZ')}",
@@ -60,12 +62,15 @@ payload = {
     "service_id": "people",
     "source": "wikidata_wikipedia_elite_pipeline",
     "stages": {
-        "collect": {"status": collection.get("status", "UNMEASURED").lower(), "ok": len(records), "artifact": True},
+        "collect": {
+            "status": collect_status, "ok": len(records), "artifact": True,
+            "query_status": query_status,
+        },
         "analyze": {
             "status": "observed" if cluster_data else "not_started",
             "ok": int(cluster_data.get("alumni_clusters_total") or 0) + int(cluster_data.get("regional_clusters_total") or 0),
         },
-        "quality": {"status": "observed", "checked": "unique source page IDs", "checked_count": len(records)},
+        "quality": {"status": "success", "checked": "unique source page IDs", "checked_count": len(records)},
         "publish": {"status": "pending_pages_deployment"},
     },
     "counts": {
