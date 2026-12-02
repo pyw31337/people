@@ -129,7 +129,17 @@ def external(url, hosts=None):
 
 
 def rows_from_db():
-    with sqlite3.connect(f"file:{DATA / 'people_master.db'}?mode=ro", uri=True) as db:
+    """Newest enrichment per Wikidata row, when the ledger is present.
+
+    The ledger is kept as the `data-ledger` release asset rather than a git blob
+    (GitHub refuses files over 100 MB and the file grows every day). A build
+    without it still works from the committed profile shards.
+    """
+    path = DATA / "people_master.db"
+    if not path.exists():
+        print("note: people_master.db is absent; building from the committed shards only")
+        return
+    with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as db:
         db.row_factory = sqlite3.Row
         for row in db.execute("SELECT * FROM people WHERE id LIKE 'wd-Q%' AND source LIKE 'wikidata_%'"):
             profile = dict(row)
