@@ -39,6 +39,11 @@ jobs:
         run: |
           python3 scripts/daily_people_incremental_collector.py
 
+      - name: Merge legacy QID duplicates and compact the ledger
+        continue-on-error: true
+        run: |
+          python3 scripts/compact_people_db.py --vacuum auto --no-export
+
       - name: Paged Wikidata discovery and enrichment
         env:
           PEOPLE_QID_BUDGET: ${{ github.event.inputs.budget || '4000' }}
@@ -47,6 +52,10 @@ jobs:
           cd scripts && python3 -u wikidata_paged_collector.py
 
       - name: Resolve Wikidata QID Korean labels
+        # A Wikidata outage must not throw away the day's collection: the script
+        # keeps the cache, warns, and exits 0; the step timeout bounds a hang.
+        continue-on-error: true
+        timeout-minutes: 20
         run: python3 scripts/resolve_qid_names.py
 
       - name: Private-tier facts to the private API (not git)
@@ -63,10 +72,13 @@ jobs:
       - name: Check database size
         run: |
           size=$(stat -c %s data/people_master.db)
-          echo "people_master.db: $((size / 1048576)) MB"
+          echo "people_master.db: $((size / 1048576)) MB ($size bytes)"
           if [ "$size" -gt 94371840 ]; then
-            echo "::error::people_master.db is over 90 MB; GitHub rejects files over 100 MB. Move the database to R2 before collecting more."
+            echo "::error::people_master.db is over 90 MB; GitHub rejects files over 100 MB. Move the database out of git before collecting more."
             exit 1
+          fi
+          if [ "$size" -gt 62914560 ]; then
+            echo "::warning::people_master.db is over 60 MB; the 90 MB stop is about $(( (94371840 - size) / 1048576 )) MB away. Move the database to R2 or shrink the committed payload."
           fi
 
       - name: Commit & Push Incremental Data
