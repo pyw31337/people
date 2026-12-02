@@ -493,12 +493,20 @@ def build_facets(profiles):
 def build(output, commit, spotlight=True):
     editorial = load(DATA / "editorial_people.json")
     labels = load(DATA / "qid_labels.json") if (DATA / "qid_labels.json").exists() else {}
+    redirects = (load(DATA / "profile-redirects.json")
+                 if (DATA / "profile-redirects.json").exists() else {})
     aliases = {}
     for person_id, item in editorial.items():
         for legacy in item.get("legacy_ids", []):
             if legacy in aliases or legacy in editorial:
                 raise ValueError(f"Duplicate alias: {legacy}")
             aliases[legacy] = person_id
+    # Legacy IDs removed from the ledger by scripts/compact_people_db.py: an old
+    # person.html?id=p-… link follows the recorded twin instead of 404ing.
+    for legacy, target in redirects.items():
+        if legacy in editorial:
+            raise ValueError(f"Redirect points at an editorial record: {legacy}")
+        aliases.setdefault(legacy, target)
 
     raw_profiles = {}
     for path in sorted((DATA / "profiles").glob("*.json")):
@@ -680,7 +688,7 @@ def build(output, commit, spotlight=True):
         "counts": {"profiles": len(profiles), "legacy_shard_records": existing_shard_count,
                    "source_records": checked["total_people_indexed"], "works": len(works),
                    "with_photo": facets["photos"], "renamed_from_qid": renamed, "unlabeled_withheld": unlabeled,
-                   "merged_duplicates": len(merged_aliases)},
+                   "merged_duplicates": len(merged_aliases), "legacy_redirects": len(redirects)},
         "categories": CATEGORIES,
         "featured": [profiles[pid] for pid, entry in editorial.items() if entry.get("featured") and pid in profiles],
         "picks": picks,
@@ -707,7 +715,8 @@ def build(output, commit, spotlight=True):
         "".join(f'<url><loc>https://pyw31337.github.io/people/person.html?id={p["id"]}</loc></url>\n'
                 for p in meta["featured"]) + "</urlset>\n", encoding="utf-8")
     print(f"{len(profiles):,} searchable profiles ({renamed:,} names recovered, {unlabeled:,} unlabeled withheld, "
-          f"{len(merged_aliases):,} duplicates merged), {len(aliases)} redirects, {len(works)} sourced works, "
+          f"{len(merged_aliases):,} duplicates merged), {len(aliases)} redirects "
+          f"({len(redirects)} from the legacy ledger), {len(works)} sourced works, "
           f"{withheld} private-tier rows withheld")
 
 
