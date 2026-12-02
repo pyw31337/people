@@ -32,6 +32,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Restore the ledger for the build
+        # Optional: without it the build uses the committed shards and still publishes.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download data-ledger --pattern people_master.db --dir data --clobber
       - name: Build and validate public files
         env:
           PEOPLE_PRIVATE_API: ${{ vars.PEOPLE_PRIVATE_API }}
