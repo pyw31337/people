@@ -1,6 +1,6 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-03T06:23:21.251925+09:00",
+  "generated_at": "2026-12-03T06:31:31.497929+09:00",
   "total_people": 114591,
   "with_photo_count": 9682,
   "with_wikiquote_count": 1548,
@@ -18,8 +18,8 @@
     "political": 20120,
     "sports": 1806,
     "science": 2615,
-    "legal": 2163,
-    "business": 1029,
+    "legal": 2161,
+    "business": 1031,
     "academic": 189,
     "medical": 156
   },
@@ -138,7 +138,7 @@
           "id": "wd-Q12587076",
           "name": "김기현 (1959년)",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "국민의힘",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Gi-hyeon_2014-07-01.jpg?width=320"
         },
@@ -432,7 +432,7 @@
           "id": "wd-Q494239",
           "name": "오세훈",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "숙명여자대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Oh_Se-Hoon.jpg?width=320"
         }
@@ -462,7 +462,7 @@
           "id": "wd-Q12596659",
           "name": "박범계",
           "category": "politics_policy",
-          "role": "정치인, 판사",
+          "role": "변호사",
           "org": "더불어민주당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Beom-gye_ministerial_portrait.png?width=320"
         },
@@ -858,7 +858,7 @@
           "id": "wd-Q12612463",
           "name": "이재명",
           "category": "politics_policy",
-          "role": "변호사, 정치인",
+          "role": "변호사",
           "org": "청와대",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Lee_Jae-myung_2025_%28cropped%29.jpg?width=320"
         },
@@ -1112,7 +1112,7 @@
           "id": "wd-Q12612934",
           "name": "이춘석",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "더불어민주당",
           "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/LEECHUNSUK.jpg/500px-LEECHUNSUK.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
@@ -1160,7 +1160,7 @@
           "id": "wd-Q11274387",
           "name": "추미애",
           "category": "politics_policy",
-          "role": "정치인, 판사",
+          "role": "변호사",
           "org": "한양대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Choo_Mi-ae%27s_Portrait_%282026.5%29.png?width=320"
         },
@@ -1224,7 +1224,7 @@
           "id": "wd-Q490406",
           "name": "나홍진",
           "category": "showrunners_pds",
-          "role": "영화 감독, 각본가",
+          "role": "영화 감독",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Na_Hong-jin_at_the_2026_Cannes_Film_Festival_%28cropped%29.jpg?width=320"
         },
@@ -1698,7 +1698,7 @@
           "id": "wd-Q485905",
           "name": "유재석",
           "category": "culture",
-          "role": "TV 사회자, 배우",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoo_Jae-suk.jpg?width=320"
         },
@@ -1960,7 +1960,7 @@
           "id": "wd-Q4352214",
           "name": "정홍원",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Hong-won_small.jpg?width=320"
         },
@@ -2388,7 +2388,7 @@
           "id": "wd-Q489475",
           "name": "유지태",
           "category": "showrunners_pds",
-          "role": "배우, 영화 배우",
+          "role": "영화 감독",
           "org": "건국대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoo_Ji-tae_at_LAKFF_2026-1.jpg?width=320"
         },
@@ -3172,7 +3172,7 @@
           "id": "wd-Q490406",
           "name": "나홍진",
           "category": "showrunners_pds",
-          "role": "영화 감독, 각본가",
+          "role": "영화 감독",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Na_Hong-jin_at_the_2026_Cannes_Film_Festival_%28cropped%29.jpg?width=320"
         },
@@ -5328,7 +5328,7 @@
           "id": "wd-Q488894",
           "name": "강재섭",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "한나라당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kang_Jae-seop.jpg?width=320"
         },
@@ -5612,7 +5612,7 @@
           "id": "wd-Q494239",
           "name": "오세훈",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "숙명여자대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Oh_Se-Hoon.jpg?width=320"
         },
@@ -6016,7 +6016,7 @@
           "id": "wd-Q486416",
           "name": "백선엽",
           "category": "politics_policy",
-          "role": "군인, 정치인",
+          "role": "작가",
           "org": "국방대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/ROKA_GEN_PAIK.jpg?width=320"
         },
@@ -6960,7 +6960,7 @@
           "id": "wd-Q7497189",
           "name": "신기하",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "새정치국민회의",
           "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Flight_801747-3.png/500px-Flight_801747-3.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
@@ -7380,7 +7380,7 @@
           "id": "wd-Q11266541",
           "name": "이인제",
           "category": "politics_policy",
-          "role": "정치인, 판사",
+          "role": "변호사",
           "org": "자유선진당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2006%EB%85%84_11%EC%9B%94_9%EC%9D%BC_%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%9B%90_%EC%9D%B4%EC%9D%B8%EC%A0%9C_%28cropped%29.jpg?width=320"
         },
@@ -11182,7 +11182,7 @@
           "id": "wd-Q489475",
           "name": "유지태",
           "category": "showrunners_pds",
-          "role": "배우, 영화 배우",
+          "role": "영화 감독",
           "org": "건국대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoo_Ji-tae_at_LAKFF_2026-1.jpg?width=320"
         },
@@ -11808,7 +11808,7 @@
           "id": "wd-Q12584394",
           "name": "고재필",
           "category": "politics_policy",
-          "role": "언론인, 정치인",
+          "role": "변호사",
           "org": "단국대학교",
           "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/%EA%B3%A0%EC%9E%AC%ED%95%84_1976.jpg/500px-%EA%B3%A0%EC%9E%AC%ED%95%84_1976.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
@@ -12022,7 +12022,7 @@
           "id": "wd-Q489475",
           "name": "유지태",
           "category": "showrunners_pds",
-          "role": "배우, 영화 배우",
+          "role": "영화 감독",
           "org": "건국대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoo_Ji-tae_at_LAKFF_2026-1.jpg?width=320"
         },
@@ -12236,7 +12236,7 @@
           "id": "wd-Q489485",
           "name": "조갑제",
           "category": "writers_screenplay",
-          "role": "언론인, 작가",
+          "role": "작가",
           "org": "숭실대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A1%B0%EA%B0%91%EC%A0%9C.jpg?width=320"
         },
@@ -14194,7 +14194,7 @@
           "id": "wd-Q4936066",
           "name": "권일",
           "category": "politics_policy",
-          "role": "변호사, 정치인",
+          "role": "변호사",
           "org": "유신정우회",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Korea-Photo-News-6.png?width=320"
         },
@@ -14264,7 +14264,7 @@
           "id": "wd-Q12611638",
           "name": "이상민",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "더불어민주당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%EC%83%81%EB%AF%BC_20220128.jpg?width=320"
         },
@@ -16538,7 +16538,7 @@
           "id": "wd-Q483179",
           "name": "박중훈",
           "category": "showrunners_pds",
-          "role": "영화 배우, 배우",
+          "role": "영화 감독",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%B0%95%EC%A4%91%ED%9B%88_KBSView_02.png?width=320"
         },
@@ -18836,7 +18836,7 @@
           "id": "wd-Q623646",
           "name": "신건",
           "category": "politics_policy",
-          "role": "변호사, 정치인",
+          "role": "변호사",
           "org": "무소속",
           "photo": ""
         },
@@ -19566,7 +19566,7 @@
           "id": "wd-Q12587175",
           "name": "김도언",
           "category": "politics_policy",
-          "role": "정치인, 검사",
+          "role": "변호사",
           "org": "신한국당",
           "photo": ""
         },
@@ -19788,7 +19788,7 @@
           "id": "wd-Q12597136",
           "name": "박주선",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "조선대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/HD_%28%EA%B4%91%EC%A3%BCMBC%EB%89%B4%EC%8A%A4%29_%EB%B0%95%EC%A3%BC%EC%84%A0%2C_%EB%B0%B0%EA%B8%B0%EC%9A%B4_%EC%97%87%EA%B0%88%EB%A6%B0_%ED%95%AD%EC%86%8C%EC%8B%AC_%ED%8C%90%EA%B2%B0_%28%EB%B0%95%EC%A3%BC%EC%84%A0%29.jpg?width=320"
         },
@@ -25380,7 +25380,7 @@
           "id": "wd-Q12612463",
           "name": "이재명",
           "category": "politics_policy",
-          "role": "변호사, 정치인",
+          "role": "변호사",
           "org": "청와대",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Lee_Jae-myung_2025_%28cropped%29.jpg?width=320"
         },
@@ -25444,7 +25444,7 @@
           "id": "wd-Q12609690",
           "name": "유기준",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "통일민주당",
           "photo": ""
         },
@@ -27868,7 +27868,7 @@
           "id": "wd-Q16080034",
           "name": "강인숙",
           "category": "science_nobel",
-          "role": "문학 평론가, 대학 교수",
+          "role": "대학 교수",
           "org": "건국대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B0%95%EC%9D%B8%EC%88%99_%EC%9E%91%EA%B0%80.jpg?width=320"
         },
@@ -29204,7 +29204,7 @@
           "id": "wd-Q486028",
           "name": "이상",
           "category": "writers_screenplay",
-          "role": "작가, 시인",
+          "role": "작가",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Leesang.jpg?width=320"
         },
@@ -29370,7 +29370,7 @@
           "id": "wd-Q8325594",
           "name": "윤병세",
           "category": "politics_policy",
-          "role": "외교관, 정치인",
+          "role": "변호사",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yun_Byung-se.jpg?width=320"
         },
@@ -35742,7 +35742,7 @@
           "id": "wd-Q6362340",
           "name": "강용석",
           "category": "politics_policy",
-          "role": "변호사, 정치인",
+          "role": "변호사",
           "org": "건국대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kang_Yong-suk.png?width=320"
         },
@@ -38896,7 +38896,7 @@
           "id": "wd-Q483089",
           "name": "박소희",
           "category": "writers_screenplay",
-          "role": "소설가, 작가",
+          "role": "작가",
           "org": "",
           "photo": ""
         },
@@ -42786,7 +42786,7 @@
           "id": "wd-Q483316",
           "name": "김완섭",
           "category": "writers_screenplay",
-          "role": "작가, 언론인",
+          "role": "작가",
           "org": "",
           "photo": ""
         },
@@ -47250,7 +47250,7 @@
           "id": "wd-Q485905",
           "name": "유재석",
           "category": "culture",
-          "role": "TV 사회자, 배우",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoo_Jae-suk.jpg?width=320"
         },
@@ -47400,7 +47400,7 @@
           "id": "wd-Q12612008",
           "name": "이언주",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "더불어민주당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%EC%96%B8%EC%A3%BC_20231011.jpg?width=320"
         },
@@ -48320,7 +48320,7 @@
           "id": "wd-Q12611638",
           "name": "이상민",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "더불어민주당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%EC%83%81%EB%AF%BC_20220128.jpg?width=320"
         },
@@ -48454,7 +48454,7 @@
           "id": "wd-Q12587076",
           "name": "김기현 (1959년)",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "국민의힘",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Gi-hyeon_2014-07-01.jpg?width=320"
         },
@@ -53898,7 +53898,7 @@
           "id": "wd-Q485773",
           "name": "류덕환",
           "category": "showrunners_pds",
-          "role": "영화 배우, 배우",
+          "role": "영화 감독",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/190408_%EB%A5%98%EB%8D%95%ED%99%98.jpg?width=320"
         },
@@ -54150,7 +54150,7 @@
           "id": "wd-Q12612463",
           "name": "이재명",
           "category": "politics_policy",
-          "role": "변호사, 정치인",
+          "role": "변호사",
           "org": "청와대",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Lee_Jae-myung_2025_%28cropped%29.jpg?width=320"
         },
@@ -56742,7 +56742,7 @@
           "id": "wd-Q11266541",
           "name": "이인제",
           "category": "politics_policy",
-          "role": "정치인, 판사",
+          "role": "변호사",
           "org": "자유선진당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2006%EB%85%84_11%EC%9B%94_9%EC%9D%BC_%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%9B%90_%EC%9D%B4%EC%9D%B8%EC%A0%9C_%28cropped%29.jpg?width=320"
         },
@@ -60616,7 +60616,7 @@
           "id": "wd-Q483089",
           "name": "박소희",
           "category": "writers_screenplay",
-          "role": "소설가, 작가",
+          "role": "작가",
           "org": "",
           "photo": ""
         },
@@ -62840,7 +62840,7 @@
           "id": "wd-Q488894",
           "name": "강재섭",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "한나라당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kang_Jae-seop.jpg?width=320"
         },
@@ -64524,7 +64524,7 @@
           "id": "wd-Q485293",
           "name": "장효희",
           "category": "writers_screenplay",
-          "role": "목사, 작가",
+          "role": "작가",
           "org": "",
           "photo": ""
         },
@@ -67936,7 +67936,7 @@
           "id": "wd-Q12584394",
           "name": "고재필",
           "category": "politics_policy",
-          "role": "언론인, 정치인",
+          "role": "변호사",
           "org": "단국대학교",
           "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/%EA%B3%A0%EC%9E%AC%ED%95%84_1976.jpg/500px-%EA%B3%A0%EC%9E%AC%ED%95%84_1976.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
@@ -74188,7 +74188,7 @@
           "id": "wd-Q12609690",
           "name": "유기준",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "통일민주당",
           "photo": ""
         },
@@ -74644,7 +74644,7 @@
           "id": "wd-Q12605582",
           "name": "안대희",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "광주대학교",
           "photo": ""
         },
@@ -76974,7 +76974,7 @@
           "id": "wd-Q7497189",
           "name": "신기하",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "새정치국민회의",
           "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Flight_801747-3.png/500px-Flight_801747-3.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
@@ -84738,7 +84738,7 @@
           "id": "wd-Q494239",
           "name": "오세훈",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "숙명여자대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Oh_Se-Hoon.jpg?width=320"
         },
@@ -85028,7 +85028,7 @@
           "id": "wd-Q4352214",
           "name": "정홍원",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Hong-won_small.jpg?width=320"
         },
@@ -89194,7 +89194,7 @@
           "id": "wd-Q12596659",
           "name": "박범계",
           "category": "politics_policy",
-          "role": "정치인, 판사",
+          "role": "변호사",
           "org": "더불어민주당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Beom-gye_ministerial_portrait.png?width=320"
         },
@@ -89328,7 +89328,7 @@
           "id": "wd-Q6409366",
           "name": "김승규 (1944년)",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "숭실대학교",
           "photo": ""
         },

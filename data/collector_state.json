@@ -9,8 +9,8 @@
     "completed_cycles": 3
   },
   "kr_business": {
-    "offset": 0,
-    "last_run": "2026-12-03T00:53:40.756812+09:00",
+    "offset": 1000,
+    "last_run": "2026-12-03T06:31:41.442838+09:00",
     "completed_cycles": 3
   },
   "kr_actors": {
@@ -22,20 +22,20 @@
     "last_run": "2026-12-03T00:53:54.600011+09:00"
   },
   "_last_run": {
-    "at": "2026-12-03T06:23:21.251925+09:00",
-    "discovered": 50,
-    "thin_requeued": 10,
-    "written": 60,
+    "at": "2026-12-03T06:31:31.497929+09:00",
+    "discovered": 5,
+    "thin_requeued": 0,
+    "written": 2,
     "records_before": 114591,
     "records_after": 114591,
     "added": 0,
     "rich_before": 29858,
     "rich_after": 29858,
     "domains": {
-      "kr_legal": {
-        "seen": 500,
-        "queued": 50,
-        "offset": 500,
+      "kr_business": {
+        "seen": 1000,
+        "queued": 5,
+        "offset": 1000,
         "status": "ok"
       }
     }
@@ -87,6 +87,12 @@
       "at": "2026-12-03T06:23:21.251925+09:00",
       "added": 0,
       "written": 60,
+      "records_after": 114591
+    },
+    {
+      "at": "2026-12-03T06:31:31.497929+09:00",
+      "added": 0,
+      "written": 2,
       "records_after": 114591
     }
   ],
