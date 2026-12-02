@@ -1,6 +1,6 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-03T06:16:33.919870+09:00",
+  "generated_at": "2026-12-03T06:23:21.251925+09:00",
   "total_people": 114591,
   "with_photo_count": 9682,
   "with_wikiquote_count": 1548,
@@ -90,7 +90,7 @@
           "id": "wd-Q494036",
           "name": "고은",
           "category": "writers_screenplay",
-          "role": "시인, 작가",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Un_Cracow_Poland_October23_2009_Fot_Mariusz_Kubik_06.jpg?width=320"
         },
@@ -130,7 +130,7 @@
           "id": "wd-Q12588496",
           "name": "김재원 (1964년)",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "영남대학교",
           "photo": ""
         },
@@ -272,8 +272,8 @@
           "id": "wd-Q495875",
           "name": "한병철",
           "category": "writers_screenplay",
-          "role": "작가, 철학자",
-          "org": "베를린 예술대학교, Karlsruhe University of Arts and Design",
+          "role": "대학 교수",
+          "org": "Karlsruhe University of Arts and Design",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2015_Byung-Chul_Han_%28cropped%292.jpg?width=320"
         },
         {
@@ -1842,7 +1842,7 @@
           "id": "wd-Q12625844",
           "name": "황선미",
           "category": "writers_screenplay",
-          "role": "작가, 대학 교수",
+          "role": "대학 교수",
           "org": "서울예술대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hwang_seon-mi_A01.jpg?width=320"
         },
@@ -2134,7 +2134,7 @@
           "id": "wd-Q13452254",
           "name": "김광수 (교수)",
           "category": "science",
-          "role": "생물학자, 연구원",
+          "role": "연구원",
           "org": "하버드 대학교",
           "photo": ""
         },
@@ -2324,7 +2324,7 @@
           "id": "wd-Q494036",
           "name": "고은",
           "category": "writers_screenplay",
-          "role": "시인, 작가",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Un_Cracow_Poland_October23_2009_Fot_Mariusz_Kubik_06.jpg?width=320"
         },
@@ -3948,7 +3948,7 @@
           "id": "wd-Q2052583",
           "name": "박완수",
           "category": "politics_policy",
-          "role": "대학 교수, 정치인",
+          "role": "대학 교수",
           "org": "동의대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Wan-su_%2853237197353%29.jpg?width=320"
         },
@@ -4092,7 +4092,7 @@
           "id": "wd-Q12612159",
           "name": "이용삼",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "통합민주당",
           "photo": ""
         },
@@ -5106,7 +5106,7 @@
           "id": "wd-Q799712",
           "name": "배병우",
           "category": "science_nobel",
-          "role": "사진가, 대학 교수",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -8418,8 +8418,8 @@
           "id": "wd-Q8057843",
           "name": "장영태",
           "category": "science",
-          "role": "화학자, 연구원",
-          "org": "싱가포르 국립 대학, National University of Singapore Faculty of Science",
+          "role": "연구원",
+          "org": "National University of Singapore Faculty of Science",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Young-Tae_Chang_%EC%9E%A5%EC%98%81%ED%83%9C.jpg?width=320"
         },
         {
@@ -10082,7 +10082,7 @@
           "id": "wd-Q12587073",
           "name": "김기춘",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "숭실대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EA%B8%B0%EC%B6%98.jpg?width=320"
         },
@@ -10208,7 +10208,7 @@
           "id": "wd-Q2598021",
           "name": "황준묵",
           "category": "science_nobel",
-          "role": "수학자, 대학 교수",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hwang_Jun-muk.jpg?width=320"
         },
@@ -10216,7 +10216,7 @@
           "id": "wd-Q2536660",
           "name": "김위찬",
           "category": "science_nobel",
-          "role": "경제학자, 대학 교수",
+          "role": "대학 교수",
           "org": "미시간 대학교",
           "photo": ""
         },
@@ -11072,7 +11072,7 @@
           "id": "wd-Q12608110",
           "name": "오탄",
           "category": "politics_policy",
-          "role": "정치인, 판사",
+          "role": "변호사",
           "org": "민주당",
           "photo": ""
         },
@@ -11412,7 +11412,7 @@
           "id": "wd-Q11271937",
           "name": "주요섭",
           "category": "writers_screenplay",
-          "role": "작가, 시인",
+          "role": "대학 교수",
           "org": "경희대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A3%BC%EC%9A%94%EC%84%AD_%EC%9E%91%EA%B0%80.jpg?width=320"
         },
@@ -13188,7 +13188,7 @@
           "id": "wd-Q12596709",
           "name": "박상원",
           "category": "culture",
-          "role": "배우, 영화 배우",
+          "role": "대학 교수",
           "org": "서울예술대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Sang-Won.jpg?width=320"
         },
@@ -13226,7 +13226,7 @@
           "id": "wd-Q2536660",
           "name": "김위찬",
           "category": "science_nobel",
-          "role": "경제학자, 대학 교수",
+          "role": "대학 교수",
           "org": "미시간 대학교",
           "photo": ""
         },
@@ -13908,7 +13908,7 @@
           "id": "wd-Q493100",
           "name": "김기덕",
           "category": "showrunners_pds",
-          "role": "영화 감독, 대학 교수",
+          "role": "대학 교수",
           "org": "서울예술대학교",
           "photo": ""
         },
@@ -13956,7 +13956,7 @@
           "id": "wd-Q12611406",
           "name": "이문구",
           "category": "writers_screenplay",
-          "role": "작가, 산문가",
+          "role": "대학 교수",
           "org": "경기대학교",
           "photo": ""
         },
@@ -14534,7 +14534,7 @@
           "id": "wd-Q12610835",
           "name": "이강국",
           "category": "legal",
-          "role": "판사, 변호사",
+          "role": "변호사",
           "org": "대한민국 대법원 / 헌법재판소",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Kang-kook_official_CCK_portrait.png?width=320"
         },
@@ -15572,8 +15572,8 @@
           "id": "wd-Q11266650",
           "name": "이종원",
           "category": "science_nobel",
-          "role": "정치학자, 역사가",
-          "org": "도호쿠 대학, 릿쿄 대학",
+          "role": "대학 교수",
+          "org": "릿쿄 대학",
           "photo": ""
         },
         {
@@ -16008,8 +16008,8 @@
           "id": "wd-Q6450012",
           "name": "곽경섭",
           "category": "science_nobel",
-          "role": "학자, 전기공학자",
-          "org": "Hughes Communications, 인하대학교",
+          "role": "대학 교수",
+          "org": "인하대학교",
           "photo": ""
         },
         {
@@ -16998,7 +16998,7 @@
           "id": "wd-Q7137660",
           "name": "박범신",
           "category": "writers_screenplay",
-          "role": "작가, 산문가",
+          "role": "대학 교수",
           "org": "상명대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/PakBumShinWiki.jpg?width=320"
         },
@@ -17228,7 +17228,7 @@
           "id": "wd-Q1794921",
           "name": "연광철",
           "category": "culture",
-          "role": "오페라 가수, 대학 교수",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -18338,7 +18338,7 @@
           "id": "wd-Q12590113",
           "name": "남흥우",
           "category": "culture",
-          "role": "화가, 법학자",
+          "role": "변호사",
           "org": "",
           "photo": ""
         },
@@ -20920,7 +20920,7 @@
           "id": "wd-Q7632850",
           "name": "채수찬",
           "category": "politics_policy",
-          "role": "경제학자, 정치인",
+          "role": "대학 교수",
           "org": "라이스 대학교",
           "photo": ""
         },
@@ -20936,7 +20936,7 @@
           "id": "wd-Q12625846",
           "name": "황선혜",
           "category": "science_nobel",
-          "role": "대학 교수, 문학자",
+          "role": "대학 교수",
           "org": "숙명여자대학교",
           "photo": ""
         },
@@ -21498,7 +21498,7 @@
           "id": "wd-Q12611126",
           "name": "이기호 (소설가)",
           "category": "writers_screenplay",
-          "role": "소설가, 작가",
+          "role": "대학 교수",
           "org": "광주대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%EA%B8%B0%ED%98%B8_%EC%9E%91%EA%B0%80.jpg?width=320"
         },
@@ -22338,8 +22338,8 @@
           "id": "wd-Q1363894",
           "name": "이호왕",
           "category": "medical_professionals",
-          "role": "바이러스학자, 대학 교수",
-          "org": "서울대학교, 고려대학교",
+          "role": "대학 교수",
+          "org": "고려대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%ED%98%B8%EC%99%95_%EB%B0%95%EC%82%AC.jpg?width=320"
         },
         {
@@ -25262,7 +25262,7 @@
           "id": "wd-Q12611087",
           "name": "이기문 (1953년)",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "새정치국민회의",
           "photo": ""
         },
@@ -26664,8 +26664,8 @@
           "id": "wd-Q6864935",
           "name": "김민형",
           "category": "science_nobel",
-          "role": "수학자, 대학 교수",
-          "org": "매사추세츠 공과대학교, 유니버시티 칼리지 런던",
+          "role": "대학 교수",
+          "org": "헤리엇 와트 대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EB%AF%BC%ED%98%95_%EA%B5%90%EC%88%98.jpg?width=320"
         },
         {
@@ -27836,8 +27836,8 @@
           "id": "wd-Q12587345",
           "name": "김명자",
           "category": "politics_policy",
-          "role": "정치인, 과학자",
-          "org": "서울대학교, 숙명여자대학교",
+          "role": "과학자",
+          "org": "숙명여자대학교",
           "photo": ""
         },
         {
@@ -29972,7 +29972,7 @@
           "id": "wd-Q12604585",
           "name": "신직수",
           "category": "legal",
-          "role": "군인, 변호사",
+          "role": "변호사",
           "org": "",
           "photo": ""
         },
@@ -30762,7 +30762,7 @@
           "id": "wd-Q6362166",
           "name": "신강근",
           "category": "science_nobel",
-          "role": "과학자, 대학 교수",
+          "role": "대학 교수",
           "org": "미시간 대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KangShinImg.gif?width=320"
         },
@@ -30786,7 +30786,7 @@
           "id": "wd-Q12596662",
           "name": "박병대",
           "category": "legal",
-          "role": "판사, 변호사",
+          "role": "변호사",
           "org": "고려대학교",
           "photo": ""
         },
@@ -31742,7 +31742,7 @@
           "id": "wd-Q12596992",
           "name": "박은수 (1956년)",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "통합민주당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Eunsoo.jpg?width=320"
         },
@@ -32800,8 +32800,8 @@
           "id": "wd-Q11487592",
           "name": "장용철",
           "category": "science",
-          "role": "학자, 연구원",
-          "org": "무로란 공업대학, 센트럴 플로리다 대학교",
+          "role": "연구원",
+          "org": "무로란 공업대학",
           "photo": ""
         },
         {
@@ -34496,7 +34496,7 @@
           "id": "wd-Q12625508",
           "name": "홍창선",
           "category": "politics_policy",
-          "role": "정치인, 과학자",
+          "role": "과학자",
           "org": "한국과학기술원",
           "photo": ""
         },
@@ -35048,8 +35048,8 @@
           "id": "wd-Q15995240",
           "name": "김성호",
           "category": "science_nobel",
-          "role": "crystallographer, biophysicist",
-          "org": "매사추세츠 공과대학교, 캘리포니아 대학교 버클리",
+          "role": "대학 교수",
+          "org": "캘리포니아 대학교 버클리",
           "photo": ""
         },
         {
@@ -35560,7 +35560,7 @@
           "id": "wd-Q7137660",
           "name": "박범신",
           "category": "writers_screenplay",
-          "role": "작가, 산문가",
+          "role": "대학 교수",
           "org": "상명대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/PakBumShinWiki.jpg?width=320"
         },
@@ -35766,7 +35766,7 @@
           "id": "wd-Q12584306",
           "name": "고승덕",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "동국대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B3%A0%EC%8A%B9%EB%8D%95.jpg?width=320"
         },
@@ -35774,7 +35774,7 @@
           "id": "wd-Q12610866",
           "name": "이건개",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "자유민주연합",
           "photo": ""
         },
@@ -35782,7 +35782,7 @@
           "id": "wd-Q11285292",
           "name": "함병춘",
           "category": "writers_screenplay",
-          "role": "외교관, legal counselor",
+          "role": "대학 교수",
           "org": "연세대학교",
           "photo": ""
         },
@@ -37064,7 +37064,7 @@
           "id": "wd-Q15133394",
           "name": "한수산",
           "category": "writers_screenplay",
-          "role": "작가, 시인",
+          "role": "대학 교수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%ED%95%9C%EC%88%98%EC%82%B0_%EC%9E%91%EA%B0%80.jpg?width=320"
         },
@@ -37498,7 +37498,7 @@
           "id": "wd-Q12604464",
           "name": "신영철 (1954년)",
           "category": "legal",
-          "role": "학자, 변호사",
+          "role": "변호사",
           "org": "대한민국 대법원 / 헌법재판소",
           "photo": ""
         },
@@ -38378,8 +38378,8 @@
           "id": "wd-Q5962488",
           "name": "신현송",
           "category": "science_nobel",
-          "role": "경제학자, 대학 교수",
-          "org": "프린스턴 대학교, 사우샘프턴 대학교",
+          "role": "대학 교수",
+          "org": "런던 정치경제대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hyun_Song_Shin%2C_deputy_del_Banco_de_Pagos_Internacionales_-_D%C3%ADa_2_-_3era_reuni%C3%B3n_de_ministros_de_Finanzas_y_Presidentes_de_Bancos_Centrales_%28cropped%29.jpg?width=320"
         },
         {
@@ -38480,8 +38480,8 @@
           "id": "wd-Q6450012",
           "name": "곽경섭",
           "category": "science_nobel",
-          "role": "학자, 전기공학자",
-          "org": "Hughes Communications, 인하대학교",
+          "role": "대학 교수",
+          "org": "인하대학교",
           "photo": ""
         },
         {
@@ -40694,7 +40694,7 @@
           "id": "wd-Q12587213",
           "name": "김동성 (1971년)",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "무소속",
           "photo": ""
         },
@@ -43006,8 +43006,8 @@
           "id": "wd-Q12601620",
           "name": "석주선",
           "category": "science_nobel",
-          "role": "folklorist, 대학 교수",
-          "org": "동덕여자대학교, 단국대학교",
+          "role": "대학 교수",
+          "org": "세종대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%84%9D%EC%A3%BC%EC%84%A0_%EC%84%A0%EC%83%9D.jpg?width=320"
         },
         {
@@ -43460,7 +43460,7 @@
           "id": "wd-Q12604585",
           "name": "신직수",
           "category": "legal",
-          "role": "군인, 변호사",
+          "role": "변호사",
           "org": "",
           "photo": ""
         },
@@ -43734,8 +43734,8 @@
           "id": "wd-Q12587345",
           "name": "김명자",
           "category": "politics_policy",
-          "role": "정치인, 과학자",
-          "org": "서울대학교, 숙명여자대학교",
+          "role": "과학자",
+          "org": "숙명여자대학교",
           "photo": ""
         },
         {
@@ -46416,7 +46416,7 @@
           "id": "wd-Q12604928",
           "name": "심종석",
           "category": "legal",
-          "role": "판사, 변호사",
+          "role": "변호사",
           "org": "민주당",
           "photo": ""
         },
@@ -48494,7 +48494,7 @@
           "id": "wd-Q12615962",
           "name": "정일영 (1926년)",
           "category": "politics_policy",
-          "role": "정치인, 정치학자",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -49666,7 +49666,7 @@
           "id": "wd-Q488339",
           "name": "유시민",
           "category": "politics_policy",
-          "role": "정치인, 언론인",
+          "role": "대학 교수",
           "org": "열린우리당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/160824_Rhyu_Si-min.png?width=320"
         },
@@ -49714,7 +49714,7 @@
           "id": "wd-Q12622520",
           "name": "하일지",
           "category": "writers_screenplay",
-          "role": "작가, 시인",
+          "role": "대학 교수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ha%C3%AFlji.jpg?width=320"
         },
@@ -52226,7 +52226,7 @@
           "id": "wd-Q12611406",
           "name": "이문구",
           "category": "writers_screenplay",
-          "role": "작가, 산문가",
+          "role": "대학 교수",
           "org": "경기대학교",
           "photo": ""
         },
@@ -53326,7 +53326,7 @@
           "id": "wd-Q494036",
           "name": "고은",
           "category": "writers_screenplay",
-          "role": "시인, 작가",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ko_Un_Cracow_Poland_October23_2009_Fot_Mariusz_Kubik_06.jpg?width=320"
         },
@@ -54444,7 +54444,7 @@
           "id": "wd-Q12587073",
           "name": "김기춘",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "숭실대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EA%B8%B0%EC%B6%98.jpg?width=320"
         },
@@ -54500,7 +54500,7 @@
           "id": "wd-Q10856200",
           "name": "노성일",
           "category": "medical_professionals",
-          "role": "과학자, 산부인과 의사",
+          "role": "과학자",
           "org": "미즈메디 병원",
           "photo": ""
         },
@@ -54912,7 +54912,7 @@
           "id": "wd-Q1794921",
           "name": "연광철",
           "category": "culture",
-          "role": "오페라 가수, 대학 교수",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -55094,8 +55094,8 @@
           "id": "wd-Q12587345",
           "name": "김명자",
           "category": "politics_policy",
-          "role": "정치인, 과학자",
-          "org": "서울대학교, 숙명여자대학교",
+          "role": "과학자",
+          "org": "숙명여자대학교",
           "photo": ""
         },
         {
@@ -55554,7 +55554,7 @@
           "id": "wd-Q11269471",
           "name": "전상국",
           "category": "writers_screenplay",
-          "role": "작가, 대학 교수",
+          "role": "대학 교수",
           "org": "",
           "photo": ""
         },
@@ -55846,7 +55846,7 @@
           "id": "wd-Q799712",
           "name": "배병우",
           "category": "science_nobel",
-          "role": "사진가, 대학 교수",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -55918,7 +55918,7 @@
           "id": "wd-Q533532",
           "name": "유지연",
           "category": "science_nobel",
-          "role": "대학 교수, 피아노 연주자",
+          "role": "대학 교수",
           "org": "Hochschule für Musik Carl Maria von Weber",
           "photo": ""
         },
@@ -56188,7 +56188,7 @@
           "id": "wd-Q12604464",
           "name": "신영철 (1954년)",
           "category": "legal",
-          "role": "학자, 변호사",
+          "role": "변호사",
           "org": "대한민국 대법원 / 헌법재판소",
           "photo": ""
         },
@@ -56196,7 +56196,7 @@
           "id": "wd-Q12604928",
           "name": "심종석",
           "category": "legal",
-          "role": "판사, 변호사",
+          "role": "변호사",
           "org": "민주당",
           "photo": ""
         }
@@ -56552,7 +56552,7 @@
           "id": "wd-Q12611126",
           "name": "이기호 (소설가)",
           "category": "writers_screenplay",
-          "role": "소설가, 작가",
+          "role": "대학 교수",
           "org": "광주대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%EA%B8%B0%ED%98%B8_%EC%9E%91%EA%B0%80.jpg?width=320"
         },
@@ -56726,7 +56726,7 @@
           "id": "wd-Q7137660",
           "name": "박범신",
           "category": "writers_screenplay",
-          "role": "작가, 산문가",
+          "role": "대학 교수",
           "org": "상명대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/PakBumShinWiki.jpg?width=320"
         },
@@ -56750,7 +56750,7 @@
           "id": "wd-Q9909864",
           "name": "나희덕",
           "category": "writers_screenplay",
-          "role": "시인, 작가",
+          "role": "대학 교수",
           "org": "조선대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%82%98%ED%9D%AC%EB%8D%95_2025.jpg?width=320"
         },
@@ -58318,7 +58318,7 @@
           "id": "wd-Q6409347",
           "name": "김성곤",
           "category": "broadcasters_mcs",
-          "role": "평론가, 언론인",
+          "role": "대학 교수",
           "org": "조지 워싱턴 대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2014_%ED%95%9C%EA%B5%AD%EB%AC%B8%ED%95%99%EB%B2%88%EC%97%AD%EC%9B%90%EC%9E%A5_%EA%B9%80%EC%84%B1%EA%B3%A4.jpg?width=320"
         },
@@ -59286,8 +59286,8 @@
           "id": "wd-Q11631224",
           "name": "허만원",
           "category": "science_nobel",
-          "role": "철학자, 대학 교수",
-          "org": "리쓰메이칸 대학, 도쿄 도립 대학",
+          "role": "대학 교수",
+          "org": "도쿄 도립 대학",
           "photo": ""
         }
       ]
@@ -60204,7 +60204,7 @@
           "id": "wd-Q15292737",
           "name": "오탁번",
           "category": "writers_screenplay",
-          "role": "시인, 소설가",
+          "role": "대학 교수",
           "org": "고려대학교",
           "photo": ""
         },
@@ -60338,7 +60338,7 @@
           "id": "wd-Q2052583",
           "name": "박완수",
           "category": "politics_policy",
-          "role": "대학 교수, 정치인",
+          "role": "대학 교수",
           "org": "동의대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Wan-su_%2853237197353%29.jpg?width=320"
         },
@@ -62658,7 +62658,7 @@
           "id": "wd-Q12587853",
           "name": "김수용",
           "category": "showrunners_pds",
-          "role": "영화 감독, 영화 프로듀서",
+          "role": "대학 교수",
           "org": "서울예술대학교",
           "photo": ""
         },
@@ -62784,7 +62784,7 @@
           "id": "wd-Q12588496",
           "name": "김재원 (1964년)",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "영남대학교",
           "photo": ""
         },
@@ -64366,7 +64366,7 @@
           "id": "wd-Q11266309",
           "name": "이어령",
           "category": "writers_screenplay",
-          "role": "작가, 문학 평론가",
+          "role": "대학 교수",
           "org": "배재대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_O-young_%28cropped%29_%28cropped%29.jpg?width=320"
         },
@@ -64486,8 +64486,8 @@
           "id": "wd-Q12613065",
           "name": "이항녕",
           "category": "science_nobel",
-          "role": "대학 교수, 법학자",
-          "org": "동아대학교, 고려대학교",
+          "role": "대학 교수",
+          "org": "동아대학교",
           "photo": ""
         },
         {
@@ -64532,7 +64532,7 @@
           "id": "wd-Q5071680",
           "name": "장욱진",
           "category": "culture",
-          "role": "화가, 대학 교수",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -67044,7 +67044,7 @@
           "id": "wd-Q1710185",
           "name": "박춘호",
           "category": "science_nobel",
-          "role": "법학자, 대학 교수",
+          "role": "판사",
           "org": "더불어민주당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Choon-ho.jpg?width=320"
         },
@@ -68354,8 +68354,8 @@
           "id": "wd-Q15995240",
           "name": "김성호",
           "category": "science_nobel",
-          "role": "crystallographer, biophysicist",
-          "org": "매사추세츠 공과대학교, 캘리포니아 대학교 버클리",
+          "role": "대학 교수",
+          "org": "캘리포니아 대학교 버클리",
           "photo": ""
         },
         {
@@ -70720,7 +70720,7 @@
           "id": "wd-Q12594301",
           "name": "류우익",
           "category": "politics_policy",
-          "role": "대학 교수, 외교관",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yu_Woo-ik-FIG_1999.jpg?width=320"
         },
@@ -71674,7 +71674,7 @@
           "id": "wd-Q6513480",
           "name": "이동하",
           "category": "writers_screenplay",
-          "role": "소설가, 산문가",
+          "role": "대학 교수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/LeeDongHaWiki.jpg?width=320"
         },
@@ -74636,7 +74636,7 @@
           "id": "wd-Q12595696",
           "name": "문덕수",
           "category": "writers_screenplay",
-          "role": "작가, 대학 교수",
+          "role": "대학 교수",
           "org": "홍익대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%AC%B8%EB%8D%95%EC%88%98_%EC%8B%9C%EC%9D%B8.jpg?width=320"
         },
@@ -76518,7 +76518,7 @@
           "id": "wd-Q12607906",
           "name": "오세영",
           "category": "writers_screenplay",
-          "role": "시인, 대학 교수",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Oh_Sae-Young.JPG?width=320"
         },
@@ -77186,7 +77186,7 @@
           "id": "wd-Q498290",
           "name": "이승우",
           "category": "writers_screenplay",
-          "role": "작가, 언어학자",
+          "role": "대학 교수",
           "org": "조선대학교",
           "photo": ""
         },
@@ -84354,7 +84354,7 @@
           "id": "wd-Q12612387",
           "name": "이인기",
           "category": "politics_policy",
-          "role": "정치인, 변호사",
+          "role": "변호사",
           "org": "무소속",
           "photo": ""
         },
@@ -85296,7 +85296,7 @@
           "id": "wd-Q12608110",
           "name": "오탄",
           "category": "politics_policy",
-          "role": "정치인, 판사",
+          "role": "변호사",
           "org": "민주당",
           "photo": ""
         },

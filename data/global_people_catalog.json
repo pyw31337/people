@@ -1,6 +1,6 @@
 {
   "schema": "lets_people_global_catalog_v1",
-  "last_updated": "2026-12-03T06:16:33.919870+09:00",
+  "last_updated": "2026-12-03T06:23:21.251925+09:00",
   "source": "Wikidata SPARQL + wbgetentities + Elite Network + Medical DB",
   "total_indexed_people": 114591,
   "with_photo_count": 9682,
