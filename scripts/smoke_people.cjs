@@ -229,8 +229,7 @@ async function check() {
     await page.getByRole('button', {name: '관심 인물 추가', exact: true}).first().click();
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(base);
-    await page.locator('#rail .watch-updates summary').waitFor();
-    assert.match(await page.locator('#rail .watch-updates summary').textContent(), /미확인/);
+    await page.locator('#rail .watch-updates summary', {hasText: '미확인'}).waitFor();
 
     // Legacy duplicate ID redirects to the canonical profile.
     await page.goto(base + 'person.html?id=p-b3c8b9544a8e');
