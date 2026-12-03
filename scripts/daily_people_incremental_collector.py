@@ -237,6 +237,10 @@ def main():
     parser.add_argument("--shard-val", type=int, default=0, help="Shard remainder value (0 for even, 1 for odd)")
     parser.add_argument("--direct-vault", action="store_true", help="Store directly into external vault")
     args = parser.parse_args()
+    if args.direct_vault and (ROOT / "data" / "ledger.json").exists():
+        from people_ledger import mirror
+        mirror(latest=True)
+        return
     run_daily_increment(shard_mod=args.shard_mod, shard_val=args.shard_val, direct_vault=args.direct_vault)
 
 if __name__ == "__main__":

@@ -22,6 +22,7 @@ MANIFEST = DATA / "ledger.json"
 LEDGER = DATA / "people_master.db"
 VAULT_ROOT = Path("/Volumes/My Passport for Mac/LETS_DATA_VAULT")
 WRANGLER = ["npx", "--yes", "wrangler@4.170.0"]
+LATEST = "https://raw.githubusercontent.com/pyw31337/people/main/data/ledger.json"
 
 
 def digest(path):
@@ -97,7 +98,7 @@ def transfer(verb, key, path):
 
 def replace_file(source, target):
     target.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as stream:
+    with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".people-ledger-", delete=False) as stream:
         temporary = Path(stream.name)
         try:
             with source.open("rb") as original:
@@ -109,15 +110,22 @@ def replace_file(source, target):
             temporary.unlink(missing_ok=True)
 
 
-def get_manifest():
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    if not re.fullmatch(r"[a-f0-9]{64}", manifest["sha256"]):
-        raise ValueError("Invalid ledger digest")
+def get_manifest(latest=False):
+    if latest:
+        req = Request(LATEST, headers={"User-Agent": "LetsPeopleLedger/1.0", "Cache-Control": "no-cache"})
+        with urlopen(req, timeout=20) as response:
+            manifest = json.load(response)
+    else:
+        manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    for field in ("sha256", "evidence_sha256"):
+        if field in manifest and not re.fullmatch(r"[a-f0-9]{64}", manifest[field]):
+            raise ValueError(f"Invalid {field}")
+    if not manifest.get("sha256") or not manifest.get("records") or not manifest.get("bytes"):
+        raise ValueError("Incomplete ledger manifest")
     return manifest
 
 
-def restore(destination, staging_root):
-    manifest = get_manifest()
+def restore(destination, staging_root, manifest):
     with tempfile.TemporaryDirectory(dir=staging_root) as directory:
         temporary = Path(directory) / "people_master.db"
         transfer("get", f"ledger/{manifest['sha256']}.db", temporary)
@@ -141,10 +149,12 @@ def publish():
         if digest(downloaded) != sha:
             raise ValueError("Uploaded ledger failed digest verification")
     raw = DATA / "raw" / "wikipedia_south_korean_politicians.json"
+    manifest = {"sha256": sha, "bytes": LEDGER.stat().st_size, "records": records}
     if raw.is_file():
-        transfer("put", f"evidence/{digest(raw)}.json", raw)
-    MANIFEST.write_text(json.dumps({"sha256": sha, "bytes": LEDGER.stat().st_size, "records": records}, indent=2) + "\n",
-                        encoding="utf-8")
+        raw_sha = digest(raw)
+        transfer("put", f"evidence/{raw_sha}.json", raw)
+        manifest["evidence_sha256"] = raw_sha
+    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(f"Verified ledger snapshot: {records:,} records")
 
 
@@ -165,29 +175,50 @@ def probe():
     print("Verified the ingestion workflow can write a new R2 object and restore it")
 
 
-def mirror():
+def mirror(latest=False):
     if not VAULT_ROOT.is_dir():
         raise SystemExit(f"External vault is unavailable: {VAULT_ROOT}")
+    data = VAULT_ROOT / "services" / "people" / "data"
     staging = VAULT_ROOT / "backups"
     staging.mkdir(exist_ok=True)
-    destination = VAULT_ROOT / "services" / "people" / "data" / LEDGER.name
-    serve = VAULT_ROOT / "manifests" / "people-ledger.json"
-    restore(destination, staging)
-    replace_file(MANIFEST, serve)
+    manifest_path = VAULT_ROOT / "manifests" / "people-ledger.json"
+    manifest = get_manifest(latest)
+    destination = data / LEDGER.name
+    if not destination.is_file() or digest(destination) != manifest["sha256"]:
+        restore(destination, staging, manifest)
+    if evidence := manifest.get("evidence_sha256"):
+        raw = data / "raw" / "wikipedia_south_korean_politicians.json"
+        if not raw.is_file() or digest(raw) != evidence:
+            with tempfile.TemporaryDirectory(dir=staging) as directory:
+                original = Path(directory) / raw.name
+                transfer("get", f"evidence/{evidence}.json", original)
+                if digest(original) != evidence:
+                    raise ValueError("The source evidence does not match its manifest")
+                replace_file(original, raw)
+
+    payload = json.dumps(manifest, indent=2) + "\n"
+    if not manifest_path.exists() or manifest_path.read_text(encoding="utf-8") != payload:
+        with tempfile.TemporaryDirectory(dir=staging) as directory:
+            temp = Path(directory) / manifest_path.name
+            temp.write_text(payload, encoding="utf-8")
+            replace_file(temp, manifest_path)
+    print(f"External vault verified: {manifest['records']:,} records")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("restore", "publish", "mirror", "probe"))
-    action = parser.parse_args().action
+    parser.add_argument("--latest", action="store_true", help="read the current production manifest when mirroring")
+    args = parser.parse_args()
+    action = args.action
     if action == "mirror":
-        mirror()
+        mirror(latest=args.latest)
     elif action == "probe":
         probe()
     elif action == "publish":
         publish()
     else:
-        restore(LEDGER, None)
+        restore(LEDGER, None, get_manifest())
 
 
 if __name__ == "__main__":
