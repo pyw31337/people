@@ -90,7 +90,32 @@
       "Bong Joon Ho"
     ],
     "description": "21세기 대한민국의 영화, 애니메이션 감독",
-    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%B4%89%EC%A4%80%ED%98%B8"
+    "wikipedia_url": "https://ko.wikipedia.org/wiki/%EB%B4%89%EC%A4%80%ED%98%B8",
+    "field_evidence": [
+      {
+        "field": "educations",
+        "value": "연세대학교",
+        "publisher": "칸 감독주간",
+        "url": "https://www.quinzaine-cineastes.fr/fr/film/host-the",
+        "kind": "institution",
+        "checked_at": "2026-12-03"
+      },
+      {
+        "field": "educations",
+        "value": "한국영화아카데미",
+        "publisher": "칸 영화제",
+        "url": "https://www.festival-cannes.com/en/p/joon-ho-bong-2/",
+        "kind": "institution",
+        "checked_at": "2026-12-03"
+      },
+      {
+        "field": "description",
+        "publisher": "칸 영화제",
+        "url": "https://www.festival-cannes.com/en/p/joon-ho-bong-2/",
+        "kind": "institution",
+        "checked_at": "2026-12-03"
+      }
+    ]
   },
   "wd-Q439722": {
     "name": "손흥민",
@@ -168,6 +193,15 @@
     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%86%A1%EA%B0%95%ED%98%B8",
     "legacy_ids": [
       "person-song-kangho"
+    ],
+    "field_evidence": [
+      {
+        "field": "description",
+        "publisher": "칸 영화제",
+        "url": "https://www.festival-cannes.com/en/p/kang-ho-song-3/",
+        "kind": "institution",
+        "checked_at": "2026-12-03"
+      }
     ]
   },
   "wd-Q317521": {
@@ -456,6 +490,73 @@
     "wikipedia_url": "https://ko.wikipedia.org/wiki/%EC%9A%94%ED%95%9C_%EB%B3%BC%ED%94%84%EA%B0%95_%ED%8F%B0_%EA%B4%B4%ED%85%8C",
     "legacy_ids": [
       "writer_johann_wolfgang_von_goethe"
+    ]
+  },
+  "wd-Q16090388": {
+    "name": "우원식",
+    "category": "politics",
+    "description": "대한민국의 정치인",
+    "aliases": [
+      "Woo Won-shik",
+      "Woo Won Shik"
+    ],
+    "activities": [
+      {
+        "id": "assembly-2210078",
+        "date": "2025-04-24",
+        "term": "제22대 국회",
+        "title": "산불피해지원대책 특별위원회 구성의 건",
+        "role": "국회의장 제의",
+        "status": "가결",
+        "record_id": "2210078",
+        "publisher": "국회사무처",
+        "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do%3Bjsessionid%3Do4ve-WydUv3ZfE9CHWRjvAjTMi04SZxrXYKzVFYJQkuglaLa0jmX%21-817418908?id=54598&type=view",
+        "checked_at": "2026-12-03"
+      }
+    ]
+  },
+  "wd-Q28699707": {
+    "name": "김민재",
+    "category": "sports",
+    "description": "대한민국의 축구 선수",
+    "aliases": [
+      "Minjae Kim",
+      "Kim Min-jae"
+    ],
+    "primary_org": "FC 바이에른 뮌헨",
+    "primary_role": "수비수",
+    "field_evidence": [
+      {
+        "field": "birth_date",
+        "publisher": "FC 바이에른 뮌헨",
+        "url": "https://fcbayern.com/en/teams/first-team/minjae-kim",
+        "kind": "institution",
+        "checked_at": "2026-12-03"
+      },
+      {
+        "field": "primary_org",
+        "publisher": "FC 바이에른 뮌헨",
+        "url": "https://fcbayern.com/en/teams/first-team/minjae-kim",
+        "kind": "institution",
+        "checked_at": "2026-12-03",
+        "period": "2023년 합류",
+        "start_year": 2023,
+        "end_year": 2026
+      },
+      {
+        "field": "primary_role",
+        "publisher": "FC 바이에른 뮌헨",
+        "url": "https://fcbayern.com/en/teams/first-team/minjae-kim",
+        "kind": "institution",
+        "checked_at": "2026-12-03"
+      },
+      {
+        "field": "description",
+        "publisher": "FC 바이에른 뮌헨",
+        "url": "https://fcbayern.com/en/teams/first-team/minjae-kim",
+        "kind": "institution",
+        "checked_at": "2026-12-03"
+      }
     ]
   }
 }

@@ -9,7 +9,8 @@ _site-preview/
 data/elite_network.json
 data/public_defaulters_people_db.json
 
-# 운영 원장(SQLite)은 git이 아니라 data-ledger 릴리스 자산으로 보관한다.
-# 하루 3MB씩 커져 GitHub의 100MB 파일 제한에 걸리고, 커밋마다 45MB blob이 쌓인다.
-# daily_ingest.yml이 실행 시작에 내려받고 커밋 전에 다시 올린다.
-data/people_master.db
+# 운영 원장과 원천 응답은 비공개 R2 및 외장 볼트에서 관리한다.
+data/people_master.db*
+data/raw/
+
+.wrangler/

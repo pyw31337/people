@@ -1,12 +1,12 @@
 import {
-  element, directoryURL, icon, link, monogram, openWorkDialog, readWatch, searchURL, toggleWatch
+  element, directoryURL, evidenceBlock, evidenceFor, icon, link, monogram, openWorkDialog, readWatch, searchURL, toggleWatch
 } from './people-common.js';
 
 /* Relation types follow the LDS people ontology words. */
 export const TYPES = {
   career: { label: '경력', rel: '소속·수상', mark: '경' },
-  school: { label: '학연', rel: '학력', mark: '학' },
-  region: { label: '지연', rel: '출생지', mark: '지' },
+  school: { label: '학교', rel: '학력', mark: '학' },
+  region: { label: '출생지', rel: '출생지', mark: '지' },
   family: { label: '인척', rel: '가족', mark: '인' },
   work: { label: '작품', rel: '관련 작품', mark: '작' }
 };
@@ -22,12 +22,12 @@ export function relationsOf(person) {
       nodes.push({ key: type + ':' + label, type, label, sub, ...extra });
     }
   };
-  if (person.primary_org) add('career', person.primary_org, person.primary_role || '소속');
-  for (const award of (person.awards || []).slice(0, 4)) add('career', award, '수상');
-  for (const school of (person.educations || []).slice(0, 3)) add('school', school, '학력');
-  for (const place of (person.birth_places || []).slice(0, 2)) add('region', place, '출생지');
+  if (person.primary_org) add('career', person.primary_org, person.primary_role || '소속', { field: 'primary_org' });
+  for (const award of (person.awards || []).slice(0, 4)) add('career', award, '수상', { field: 'awards' });
+  for (const school of (person.educations || []).slice(0, 3)) add('school', school, '같은 학교 기록', { field: 'educations' });
+  for (const place of (person.birth_places || []).slice(0, 2)) add('region', place, '같은 출생지 기록', { field: 'birth_places' });
   for (const [key, label] of Object.entries(FAMILY)) {
-    for (const name of person.family?.[key] || []) add('family', name, label);
+    for (const name of person.family?.[key] || []) add('family', name, label, { field: key });
   }
   for (const work of person.works || []) add('work', work.title, work.role, { work });
   return nodes;
@@ -52,37 +52,12 @@ function layout(nodes) {
   });
 }
 
-/** Evidence lines for one relation node, with the public source it comes from. */
-export function evidenceOf(node, person) {
-  const wikidata = person.source_url;
-  if (node.type === 'career') {
-    return {
-      source: '위키데이터 ' + (node.sub === '수상' ? '수상 기록' : '소속·직업 기록'),
-      url: wikidata, urlLabel: '위키데이터 원문'
-    };
-  }
-  if (node.type === 'school') {
-    return {
-      source: '위키데이터 학력(P69)', url: directoryURL({ edu: node.label }),
-      urlLabel: '같은 학교 인물 찾기', internal: true
-    };
-  }
-  if (node.type === 'region') {
-    return {
-      source: '위키데이터 출생지(P19)', url: directoryURL({ birth: node.label }),
-      urlLabel: '같은 지역 인물 찾기', internal: true
-    };
-  }
-  if (node.type === 'family') {
-    return {
-      source: '위키데이터 가족 관계(P22·P25·P26)', url: searchURL(node.label),
-      urlLabel: '같은 이름 인물 찾기', internal: true
-    };
-  }
-  return {
-    source: '작품 크레딧 · ' + (person.name + ' ' + node.sub), url: wikidata,
-    urlLabel: '위키데이터 원문'
-  };
+function exploreRelation(node) {
+  if (node.type === 'school') return ['같은 학교 인물 찾기', directoryURL({ edu: node.label })];
+  if (node.type === 'region') return ['같은 출생지 인물 찾기', directoryURL({ birth: node.label })];
+  if (node.type === 'family') return ['같은 이름 인물 찾기', searchURL(node.label)];
+  if (node.field === 'primary_org') return ['같은 소속 인물 찾기', directoryURL({ org: node.label })];
+  return [];
 }
 
 /** Render the radial graph. Phones show the same nodes as a vertical list (CSS). */
@@ -187,26 +162,26 @@ export function renderDetail(container, person, node, onWatch) {
   copy.append(element('b', node.label), element('span', type.label + ' · ' + node.sub));
   head.append(mark, copy);
 
-  const evidence = evidenceOf(node, person);
-  const text = element('p', null, 'rel');
-  text.append('근거 · ', element('b', evidence.source));
+  const records = node.work ? [{
+    publisher: node.work.source, url: node.work.source_url, kind: 'institution'
+  }] : evidenceFor(person, node.field, node.label);
+  const text = element('div', null, 'rel');
+  text.append(evidenceBlock(person, type.label, node.label, records));
+  container.append(head, text);
 
-  let action;
   if (node.work) {
-    action = element('button', null, 'go');
+    const action = element('button', null, 'go');
     action.type = 'button';
     action.dataset.work = '1';
     action.append('작품 정보 보기', icon('chevron', 12));
     action.addEventListener('click', (event) => openWorkDialog(node.work, event.currentTarget));
-  } else if (evidence.url && evidence.internal) {
-    action = link(null, evidence.url, 'go');
-    action.append(evidence.urlLabel, icon('chevron', 12));
-  } else if (evidence.url && evidence.url.startsWith('https://')) {
-    action = link(null, evidence.url, 'go');
-    action.target = '_blank';
-    action.rel = 'noopener';
-    action.append(evidence.urlLabel, icon('external', 13));
+    container.append(action);
+  } else {
+    const [label, url] = exploreRelation(node);
+    if (url) {
+      const action = link(null, url, 'go');
+      action.append(label, icon('chevron', 12));
+      container.append(action);
+    }
   }
-  container.append(head, text);
-  if (action) container.append(action);
 }

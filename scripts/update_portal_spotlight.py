@@ -210,7 +210,7 @@ class Lookup:
 
     def __init__(self, people):
         self.by_id: dict[str, dict] = {}
-        self.by_wiki: dict[str, dict] = {}
+        self.by_wiki: dict[str, list[dict]] = collections.defaultdict(list)
         self.by_name: dict[str, list[dict]] = collections.defaultdict(list)
         self.bigrams: dict[str, list[str]] = collections.defaultdict(list)
         self._keys: set[str] = set()
@@ -236,7 +236,7 @@ class Lookup:
             self.by_id[person_id] = entry
             title = wiki_title(entry["wikipedia_url"])
             if title and entry["person"]:
-                self.by_wiki.setdefault(title, entry)
+                self.by_wiki[title].append(entry)
             self.by_name[name].append(entry)
             if entry["person"] and title and len(name) >= 3:
                 key = name[:2]
@@ -247,8 +247,14 @@ class Lookup:
 
     def exact(self, title: str) -> dict | None:
         """The person whose Wikipedia article is exactly this title."""
-        entry = self.by_wiki.get(SPACE.sub(" ", title or "").strip())
-        return entry if entry and entry["person"] else None
+        key = SPACE.sub(" ", title or "").strip()
+        matches = self.by_wiki.get(key, [])
+        if len(matches) != 1:
+            return None
+        entry = matches[0]
+        if key == entry["name"] and len(self.by_name[key]) > 1:
+            return None
+        return entry
 
     def named(self, name: str, fields: set[str] | None = None) -> list[dict]:
         """People whose article title is exactly this name (never a same-named stranger)."""
@@ -597,6 +603,7 @@ def assemble(cards: list[dict], today: dict, updated: dt.datetime, now: dt.datet
         "leads": [strip_card(card) for card in leads],
         "fields": fields,
         "people": len(public),
+        "ranking": {"headlines": 1, "outlets": 2},
         "note": (
             "오늘 수집된 기사 제목에서 이름이 실제로 확인된 인물만 담았습니다. "
             "표시된 건수는 그 제목들에서 센 값이고, 오늘 보도가 없는 분야는 비워 둡니다."
@@ -622,9 +629,17 @@ def usable(snapshot: dict | None, profiles: dict) -> dict | None:
         return None
     snapshot = json.loads(json.dumps(snapshot))
 
+    names = collections.Counter(person["name"] for person in profiles.values())
+
     def keep(card):
         person_id = card.get("profile_id")
-        return not person_id or person_id in profiles
+        if not person_id:
+            return True
+        profile = profiles.get(person_id)
+        if not profile or profile["name"] != card.get("name"):
+            return False
+        # Snapshot aliases were resolved before the current identity checks.
+        return names[profile["name"]] == 1
 
     snapshot["leads"] = [card for card in snapshot.get("leads") or [] if keep(card)][:LEADS]
     fields = []

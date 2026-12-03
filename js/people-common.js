@@ -353,3 +353,68 @@ export async function renderAccount(container, onChange) {
   }
   return email;
 }
+
+const PROPERTY = {
+  birth_date: 'P569', birth_places: 'P19', educations: 'P69', occupations: 'P106',
+  primary_org: 'P108', awards: 'P166', father: 'P22', mother: 'P25', spouse: 'P26'
+};
+
+const SOURCE_KIND = {
+  institution: '기관 기록', self: '본인 등록', secondary: '2차 자료', original: '수집 원천'
+};
+
+export function evidenceFor(person, field, value) {
+  const verified = (person.field_evidence || []).filter((item) => item.field === field && (!item.value || item.value === value));
+  if (verified.length) return verified;
+  const url = person.source_url || person.wikipedia_url;
+  if (!url) return [];
+  const wikidata = url.startsWith('https://www.wikidata.org/wiki/');
+  const property = wikidata && person.source === 'wikidata_sparql' && PROPERTY[field];
+  return [{
+    url: property ? url + '#' + property : url,
+    publisher: wikidata ? '위키데이터' : '수집 원천 문서',
+    kind: wikidata || url.includes('wikipedia.org') ? 'secondary' : 'original',
+    observed_at: person.observed_at
+  }];
+}
+
+export function correctionLink(person, field, value = '') {
+  const url = new URL('https://github.com/pyw31337/people/issues/new');
+  url.search = new URLSearchParams({
+    title: '[정보 정정] ' + person.name + ' · ' + field,
+    body: [
+      '공개 인물 ID ' + person.id,
+      '프로필 ' + canonicalProfileURL(person),
+      '항목 ' + field,
+      value ? '현재 표시 ' + value : '',
+      '', '수정할 내용', '', '공개 원문 링크'
+    ].join('\n')
+  }).toString();
+  return link('정정 요청', url.href, 'correction-link');
+}
+
+export function canonicalProfileURL(person) {
+  const base = document.querySelector('meta[name=people-site-root]')?.content || 'https://pyw31337.github.io/people/';
+  return new URL(person.static_profile ? 'person/' + person.id + '/' : profileURL(person.id), base).href;
+}
+
+export function evidenceBlock(person, label, value, records) {
+  const details = element('details', null, 'field-evidence');
+  details.append(element('summary', records.length ? '근거' : '근거 미등록'));
+  const list = element('ul', null, 'line-list');
+  for (const entry of records) {
+    const item = element('li');
+    const source = sourceLink(entry.publisher + ' 원문', entry.url);
+    if (source) item.append(source);
+    const metadata = [
+      SOURCE_KIND[entry.kind], entry.period,
+      entry.checked_at && '확인일 ' + entry.checked_at,
+      !entry.checked_at && entry.observed_at && '수집일 ' + String(entry.observed_at).slice(0, 10)
+    ].filter(Boolean);
+    if (metadata.length) item.append(element('span', metadata.join(' · '), 'quiet'));
+    list.append(item);
+  }
+  if (records.length) details.append(list);
+  details.append(correctionLink(person, label, value));
+  return details;
+}

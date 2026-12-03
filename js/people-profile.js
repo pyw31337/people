@@ -1,5 +1,6 @@
 import {
-  avatar, categoryClass, clusterMembers, consumeLoginFragment, directoryURL, element, icon, link,
+  avatar, canonicalProfileURL, categoryClass, clusterMembers, consumeLoginFragment, correctionLink,
+  directoryURL, element, evidenceBlock, evidenceFor, icon, link,
   loadProfile, monogram, portrait, privateFetch, profileURL, readWatch, renderAccount, searchURL, sourceLink,
   toggleWatch, validId, workButton
 } from './people-common.js';
@@ -7,7 +8,7 @@ import { TYPES, relationsOf, renderAtlas, renderDetail } from './people-atlas.js
 
 const area = document.getElementById('profile');
 const params = new URLSearchParams(location.search);
-let lookup = params.get('id') || params.get('focus') || '';
+let lookup = document.body.dataset.profileId || params.get('id') || params.get('focus') || '';
 // Legacy links use "wd:Q123" (or a bare QID); profile IDs use "wd-Q123".
 if (/^(?:wd:)?Q\d+$/.test(lookup)) lookup = 'wd-' + lookup.replace(/^wd:/, '');
 let person = null;
@@ -27,19 +28,22 @@ function section(id, title, lede) {
   return node;
 }
 
-function chips(items, href) {
-  const list = element('ul', null, 'chip-list');
-  for (const item of items) {
-    const li = element('li');
-    li.append(href ? link(item, href(item)) : element('span', item, 'chip-static'));
-    list.append(li);
+function factItems(person, field, label, values, href) {
+  const list = element('ul', null, 'fact-list');
+  for (const value of values) {
+    const item = element('li');
+    item.append(href ? link(value, href(value), 'inline-link') : element('span', value),
+      evidenceBlock(person, label, value, evidenceFor(person, field, value)));
+    list.append(item);
   }
   return list;
 }
 
 function factBox(label, value) {
   const box = element('div', null, 'fact-box');
-  box.append(element('dt', label), element('dd', value || '미등록', value ? '' : 'na'));
+  box.append(element('dt', label));
+  const data = element('dd', value || '미등록', value ? '' : 'na');
+  box.append(data);
   return box;
 }
 
@@ -84,9 +88,20 @@ function hero(person) {
   });
   const category = link(null, directoryURL({ category: person.category }), 'btn');
   category.append(person.category_kr + ' 인물', icon('chevron', 13));
-  const sources = link(null, '#sources', 'btn');
+  const sources = link(null, location.pathname + location.search + '#s-sources', 'btn');
   sources.append('출처 보기');
-  actions.append(watch, category, sources);
+  const share = element('button', '주소 복사', 'btn');
+  share.type = 'button';
+  share.addEventListener('click', async () => {
+    const address = canonicalProfileURL(person);
+    try {
+      await navigator.clipboard.writeText(address);
+      share.textContent = '주소 복사됨';
+    } catch {
+      window.prompt('프로필 주소를 복사하세요.', address);
+    }
+  });
+  actions.append(watch, category, sources, share);
   copy.append(actions);
 
   card.append(figure, copy);
@@ -100,7 +115,7 @@ function hero(person) {
   const relations = element('span', null, 'cb');
   relations.id = 'atlas-meta';
   const source = element('span', null, 'cb');
-  source.append('근거 · 위키데이터');
+  source.append('노드별 근거');
   const types = element('div', null, 'types');
   types.id = 'atlas-types';
   types.setAttribute('role', 'group');
@@ -135,13 +150,17 @@ function factBand(person) {
   // labelled values, no boxes. Long role lists get a whole column to breathe in.
   const facts = element('dl', null, 'fact-grid');
   facts.setAttribute('aria-label', '기본 정보');
-  const birth = person.birth_date ? person.birth_date + (person.death_date ? ' – ' + person.death_date : '') : '';
+  const birth = (person.birth_date || '').slice(0, 4);
   facts.append(
     factBox('출생', birth),
     factBox('출생지', (person.birth_places || []).join(', ')),
     factBox('학력', (person.educations || []).slice(0, 2).join(', ')),
     factBox('직업', (person.occupations || []).slice(0, 3).join(', ') || person.primary_role)
   );
+  if (birth) {
+    facts.firstElementChild.querySelector('dd').append(
+      evidenceBlock(person, '출생연도', birth, evidenceFor(person, 'birth_date', birth)));
+  }
   return facts;
 }
 
@@ -199,8 +218,8 @@ function memberChips(target, kind, names, who) {
       list.append(li);
     }
     const note = element('p', null, 'quiet');
-    note.append('같은 ' + (kind === 'school' ? '학교' : '지역') + ' 공개 인물 ' + total.toLocaleString('ko-KR') + '명 · 근거 위키데이터 ' +
-      (kind === 'school' ? 'P69(학력)' : 'P19(출생지)'));
+    const group = kind === 'school' ? '학교 기록' : '출생지 기록';
+    note.append(group + '이 같은 공개 인물 ' + total.toLocaleString('ko-KR') + '명');
     status.replaceWith(list, note);
   }).catch(() => {
     status.textContent = '관련 인물을 불러오지 못했습니다. 새로고침해 주세요.';
@@ -213,6 +232,8 @@ function renderSections(person) {
 
   const bio = section('s-bio', '이력');
   bio.append(element('p', person.description || '공개 원문으로 확인된 소개 문장이 아직 없습니다.', 'prose'));
+  if (person.description) bio.append(evidenceBlock(person, '인물 소개', person.description,
+    evidenceFor(person, 'description', person.description)));
   const life = [
     person.birth_date && person.birth_date + ' 출생',
     person.death_date && person.death_date + ' 사망',
@@ -223,17 +244,22 @@ function renderSections(person) {
 
   const career = section('s-career', '경력', '직업, 소속과 수상 기록');
   const rows = element('dl', null, 'detail-list');
-  for (const [label, value] of [['소속', person.primary_org], ['직책·역할', person.primary_role]]) {
-    if (value) rows.append(element('dt', label), element('dd', value));
+  for (const [field, label] of [['primary_org', '소속'], ['primary_role', '직책·역할']]) {
+    const value = person[field];
+    if (value) {
+      const item = element('dd', value);
+      item.append(evidenceBlock(person, label, value, evidenceFor(person, field, value)));
+      rows.append(element('dt', label), item);
+    }
   }
   if (rows.children.length) career.append(rows);
   if (person.occupations?.length) {
     career.append(element('h3', '직업'));
-    career.append(chips(person.occupations));
+    career.append(factItems(person, 'occupations', '직업', person.occupations));
   }
   if (person.awards?.length) {
     career.append(element('h3', '수상·서훈'));
-    career.append(chips(person.awards));
+    career.append(factItems(person, 'awards', '수상·서훈', person.awards));
   }
   if (career.children.length === 2) career.append(element('p', '공개 원문으로 확인된 경력 기록이 아직 없습니다.', 'quiet'));
 
@@ -241,33 +267,37 @@ function renderSections(person) {
   const workList = element('ul', null, 'line-list');
   for (const work of person.works || []) {
     const li = element('li');
-    li.append(workButton(work), ' · ' + work.role);
+    li.append(workButton(work), ' · ' + [work.year, work.role].filter(Boolean).join(' · '));
+    li.append(evidenceBlock(person, '작품 크레딧', work.title, [{
+      publisher: work.source, url: work.source_url, kind: 'institution'
+    }]));
     workList.append(li);
   }
   if (workList.children.length) works.append(workList);
   else works.append(element('p', '연결된 작품 크레딧이 없습니다.', 'quiet'));
 
-  const school = section('s-school', '학연');
+  const school = section('s-school', '학교 기록', '같은 학교에 등록된 이력으로 연결합니다. 재학 기간은 원문에서 확인할 수 있습니다.');
   if (person.educations?.length) {
-    school.append(chips(person.educations, (name) => directoryURL({ edu: name })));
+    school.append(factItems(person, 'educations', '학력', person.educations, (name) => directoryURL({ edu: name })));
     memberChips(school, 'school', person.educations, person);
   } else school.append(element('p', '학력 기록이 없습니다.', 'quiet'));
 
-  const region = section('s-region', '지연');
+  const region = section('s-region', '출생지 기록', '공개 기록에 기재된 출생지를 기준으로 연결합니다.');
   if (person.birth_places?.length) {
-    region.append(chips(person.birth_places, (name) => directoryURL({ birth: name })));
+    region.append(factItems(person, 'birth_places', '출생지', person.birth_places, (name) => directoryURL({ birth: name })));
     memberChips(region, 'region', person.birth_places, person);
   } else region.append(element('p', '출생지 기록이 없습니다.', 'quiet'));
 
   const family = section('s-family', '인척');
   const relatives = Object.entries({ father: '부', mother: '모', spouse: '배우자' })
-    .flatMap(([key, label]) => (person.family?.[key] || []).map((name) => ({ label, name })));
+    .flatMap(([key, label]) => (person.family?.[key] || []).map((name) => ({ field: key, label, name })));
   if (relatives.length) {
     const list = element('ul', null, 'people-list');
-    for (const { label, name } of relatives) {
+    for (const { field, label, name } of relatives) {
       const li = element('li');
       const copy = element('span', null, 'people-copy');
-      copy.append(link(name, searchURL(name)), element('span', label, 'quiet'));
+      copy.append(link(name, searchURL(name)), element('span', label, 'quiet'),
+        evidenceBlock(person, label, name, evidenceFor(person, field, name)));
       li.append(portrait({ name }), copy);
       list.append(li);
     }
@@ -301,14 +331,28 @@ function renderSections(person) {
   if (person.observed_at) {
     const date = new Date(person.observed_at);
     if (Number.isFinite(date.valueOf())) {
-      meta.push('확인일 · ' + new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeZone: 'Asia/Seoul' }).format(date));
+      meta.push('수집일 · ' + new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeZone: 'Asia/Seoul' }).format(date));
     }
   }
   if (meta.length) sources.append(element('p', meta.join(' · '), 'quiet'));
-  sources.append(link('정보 정정 요청', 'https://github.com/pyw31337/people/issues/new', 'source-link'));
+  sources.append(correctionLink(person, '프로필'));
   sources.append(element('p', '공개 배포에는 재산·범죄·체납 같은 비공개 등급 자료가 포함되지 않습니다.', 'quiet'));
 
-  sections.push(bio, career, works, school, region, family, sources);
+  sections.push(bio, career);
+  if (person.activities?.length) {
+    const activity = section('s-activity', '의정활동');
+    const list = element('ul', null, 'fact-list');
+    for (const row of [...person.activities].sort((a, b) => b.date.localeCompare(a.date))) {
+      const item = element('li');
+      item.append(element('strong', row.title),
+        element('span', [row.term, row.date, row.role, row.status, row.record_id && '의안 ' + row.record_id].filter(Boolean).join(' · '), 'quiet'),
+        evidenceBlock(person, '의정활동', row.title, [{ ...row, kind: 'institution' }]));
+      list.append(item);
+    }
+    activity.append(list);
+    sections.push(activity);
+  }
+  sections.push(works, school, region, family, sources);
 
   if (privateData?.facts) {
     sections.push(privateSection(person));
@@ -318,9 +362,10 @@ function renderSections(person) {
   nav.setAttribute('aria-label', '프로필 목차');
   const links = [['이력', 's-bio'], ['경력', 's-career'], ['작품', 's-works'], ['학연', 's-school'],
     ['지연', 's-region'], ['인척', 's-family'], ['관계 지도', 'atlas'], ['출처', 's-sources']];
+  if (person.activities?.length) links.splice(2, 0, ['의정활동', 's-activity']);
   if (privateData?.facts) links.push(['비공개 원장', 's-private']);
   for (const [label, id] of links) {
-    const a = link(label, '#' + id);
+    const a = link(label, location.pathname + location.search + '#' + id);
     a.addEventListener('click', (event) => {
       event.preventDefault();
       const target = document.getElementById(id);
@@ -392,9 +437,14 @@ function render(next) {
   document.title = person.name + ' · 렛츠피플';
   const description = document.querySelector('meta[name=description]');
   if (description) description.content = person.description || person.name + '의 인물 기록';
+  const canonical = canonicalProfileURL(person);
+  document.querySelector('link[rel=canonical]')?.setAttribute('href', canonical);
+  for (const [key, value] of [['title', document.title], ['description', description?.content], ['url', canonical]]) {
+    document.querySelector('meta[property="og:' + key + '"]')?.setAttribute('content', value || '');
+  }
   const field = document.getElementById('crumb-field');
   const crumb = document.getElementById('crumb-name');
-  if (field) field.append(link(person.category_kr || '인물', directoryURL({ category: person.category })));
+  if (field) field.replaceChildren(link(person.category_kr || '인물', directoryURL({ category: person.category })));
   if (crumb) crumb.textContent = person.name;
 
   const holder = element('div');
