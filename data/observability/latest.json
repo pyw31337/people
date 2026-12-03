@@ -32,7 +32,9 @@
     "with_photo": 9684,
     "alumni_clusters": 4506,
     "regional_clusters": 10033,
-    "increment": 0
+    "increment": 25,
+    "records_before": 114591,
+    "initial_queries_added": 0
   },
   "artifacts": {
     "raw": "310436d68f101ef8669ee701805b0352cde824ea1e49f2b6de486fe8f5b0ddb6"

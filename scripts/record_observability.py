@@ -51,9 +51,7 @@ if out.exists():
     except (OSError, json.JSONDecodeError):
         pass
 prev_records = (previous.get("counts") or {}).get("records")
-increment = collection.get("daily_added_count")
-if not isinstance(increment, int) and isinstance(prev_records, int):
-    increment = total_records - prev_records
+increment = total_records - prev_records if isinstance(prev_records, int) else None
 query_status = str(collection.get("status") or "UNMEASURED").upper()
 collect_status = {"COLLECTED": "success", "PARTIAL": "degraded"}.get(query_status, "unknown")
 payload = {
@@ -84,7 +82,9 @@ payload = {
         "with_photo": int(cluster_data.get("with_photo_count") or 0),
         "alumni_clusters": int(cluster_data.get("alumni_clusters_total") or 0),
         "regional_clusters": int(cluster_data.get("regional_clusters_total") or 0),
+        "records_before": prev_records,
         "increment": increment,
+        "initial_queries_added": collection.get("daily_added_count"),
     },
     "artifacts": {"raw": hashlib.sha256(raw_bytes + b"\n").hexdigest()},
     "note": "Wikidata global notables, Wikipedia Korean medical/political figures, and elite network clusters.",
