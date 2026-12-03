@@ -114,7 +114,7 @@ def run_daily_increment(shard_mod: int = 1, shard_val: int = 0, direct_vault: bo
 
         try:
             req = Request(req_url, headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"})
-            with urlopen(req, timeout=15) as resp:
+            with urlopen(req, timeout=60) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
                 bindings = data["results"]["bindings"]
                 successful_queries += 1
