@@ -1,76 +1,57 @@
 {
   "schema": "letspeople.openalex_identifiers.v1",
-  "generated_at": "2026-12-03T09:38:00.813180+09:00",
-  "source": "api.openalex.org/authors",
+  "generated_at": "2026-12-03T10:00:26.736858+09:00",
+  "source": "api.openalex.org/authors + wikidata_profiles",
   "counts": {
-    "queried": 12,
-    "matched": 12,
-    "with_orcid": 8
+    "queried": 37,
+    "matched": 35,
+    "with_orcid": 15,
+    "new_batch_size": 25,
+    "new_batch_matched": 23,
+    "total_citations_indexed": 2629999
   },
   "items": [
     {
-      "id": "wd-Q305177",
-      "name_ko": "젠슨 황",
-      "name_en": "Jensen Huang",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q305177",
+      "id": "wd-Q212082",
+      "name_ko": "요슈아 벤지오",
+      "name_en": "Yoshua Bengio",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q212082",
       "openalex": {
-        "openalex_id": "https://openalex.org/A5084155917",
-        "orcid": null,
-        "display_name": "Jensen Huang",
-        "works_count": 4,
-        "cited_by_count": 3,
+        "openalex_id": "https://openalex.org/A5086198262",
+        "orcid": "https://orcid.org/0000-0002-9322-3515",
+        "display_name": "Yoshua Bengio",
+        "works_count": 1441,
+        "cited_by_count": 763809,
         "affiliations": [
           {
-            "institution": "Nvidia (United States)",
-            "ror": "https://ror.org/03jdj4y14",
+            "institution": "Canadian Institute for Advanced Research",
+            "ror": "https://ror.org/01sdtdd95",
+            "country": "CA",
+            "years_range": "2013~2026"
+          },
+          {
+            "institution": "University of Southern California",
+            "ror": "https://ror.org/03taz7m60",
             "country": "US",
-            "years_range": "2022~2026"
-          }
-        ],
-        "verify_method": "openalex_name_plus_org"
-      }
-    },
-    {
-      "id": "wd-Q132543",
-      "name_ko": "데미스 하사비스",
-      "name_en": "Demis Hassabis",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q132543",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5005349213",
-        "orcid": "https://orcid.org/0000-0003-2812-9917",
-        "display_name": "Demis Hassabis",
-        "works_count": 169,
-        "cited_by_count": 301435,
-        "affiliations": [
-          {
-            "institution": "Korea Institute for Advanced Study",
-            "ror": "https://ror.org/041hz9568",
-            "country": "KR",
-            "years_range": "2026~2026"
+            "years_range": "2016~2016"
           },
           {
-            "institution": "Google (United States)",
-            "ror": "https://ror.org/00njsd438",
+            "institution": "Jagiellonian University",
+            "ror": "https://ror.org/03bqmcz70",
+            "country": "PL",
+            "years_range": "2018~2018"
+          },
+          {
+            "institution": "AT&T (United States)",
+            "ror": "https://ror.org/02bbd5539",
             "country": "US",
-            "years_range": "2016~2026"
+            "years_range": "1993~2014"
           },
           {
-            "institution": "Wellcome Centre for Human Neuroimaging",
-            "ror": "https://ror.org/02704qw51",
-            "country": "GB",
-            "years_range": "2007~2012"
-          },
-          {
-            "institution": "Yonsei University",
-            "ror": "https://ror.org/01wjejq96",
-            "country": "KR",
-            "years_range": "2026~2026"
-          },
-          {
-            "institution": "Brown University",
-            "ror": "https://ror.org/05gq02987",
+            "institution": "Microsoft (United States)",
+            "ror": "https://ror.org/00d0nc645",
             "country": "US",
-            "years_range": "2026~2026"
+            "years_range": "2013~2026"
           }
         ],
         "verify_method": "openalex_name_plus_org"
@@ -123,52 +104,6 @@
       }
     },
     {
-      "id": "wd-Q212082",
-      "name_ko": "요슈아 벤지오",
-      "name_en": "Yoshua Bengio",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q212082",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5086198262",
-        "orcid": "https://orcid.org/0000-0002-9322-3515",
-        "display_name": "Yoshua Bengio",
-        "works_count": 1441,
-        "cited_by_count": 763809,
-        "affiliations": [
-          {
-            "institution": "Canadian Institute for Advanced Research",
-            "ror": "https://ror.org/01sdtdd95",
-            "country": "CA",
-            "years_range": "2013~2026"
-          },
-          {
-            "institution": "University of Southern California",
-            "ror": "https://ror.org/03taz7m60",
-            "country": "US",
-            "years_range": "2016~2016"
-          },
-          {
-            "institution": "Jagiellonian University",
-            "ror": "https://ror.org/03bqmcz70",
-            "country": "PL",
-            "years_range": "2018~2018"
-          },
-          {
-            "institution": "AT&T (United States)",
-            "ror": "https://ror.org/02bbd5539",
-            "country": "US",
-            "years_range": "1993~2014"
-          },
-          {
-            "institution": "Microsoft (United States)",
-            "ror": "https://ror.org/00d0nc645",
-            "country": "US",
-            "years_range": "2013~2026"
-          }
-        ],
-        "verify_method": "openalex_name_plus_org"
-      }
-    },
-    {
       "id": "wd-Q298483",
       "name_ko": "얀 르쿤",
       "name_en": "Yann LeCun",
@@ -215,199 +150,46 @@
       }
     },
     {
-      "id": "wd-Q1120089",
-      "name_ko": "이국종",
-      "name_en": "Lee Guk-jong",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q1120089",
+      "id": "wd-Q132543",
+      "name_ko": "데미스 하사비스",
+      "name_en": "Demis Hassabis",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q132543",
       "openalex": {
-        "openalex_id": "https://openalex.org/A5087077344",
-        "orcid": null,
-        "display_name": "Jong-Guk Lee",
-        "works_count": 3,
-        "cited_by_count": 17,
-        "affiliations": [],
-        "verify_method": "openalex_name_plus_org"
-      }
-    },
-    {
-      "id": "wd-Q16172706",
-      "name_ko": "김빛내리",
-      "name_en": "V. Narry Kim",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q16172706",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5043554497",
-        "orcid": "https://orcid.org/0000-0002-3213-4965",
-        "display_name": "V. Narry Kim",
-        "works_count": 124,
-        "cited_by_count": 50359,
-        "affiliations": [
-          {
-            "institution": "University of Seoul",
-            "ror": "https://ror.org/05en5nh73",
-            "country": "KR",
-            "years_range": "2012~2012"
-          },
-          {
-            "institution": "Howard Hughes Medical Institute",
-            "ror": "https://ror.org/006w34k90",
-            "country": "US",
-            "years_range": "2001~2001"
-          },
-          {
-            "institution": "Ewha Womans University",
-            "ror": "https://ror.org/053fp5c05",
-            "country": "KR",
-            "years_range": "2012~2014"
-          },
-          {
-            "institution": "Seoul National University",
-            "ror": "https://ror.org/04h9pn542",
-            "country": "KR",
-            "years_range": "2002~2026"
-          },
-          {
-            "institution": "Korea Advanced Institute of Science and Technology",
-            "ror": "https://ror.org/05apxxy63",
-            "country": "KR",
-            "years_range": "2012~2020"
-          }
-        ],
-        "verify_method": "openalex_name_plus_org"
-      }
-    },
-    {
-      "id": "wd-Q104124854",
-      "name_ko": "허준이",
-      "name_en": "June Huh",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q104124854",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5077920540",
-        "orcid": "https://orcid.org/0009-0003-9731-6190",
-        "display_name": "June Huh",
-        "works_count": 40,
-        "cited_by_count": 2522,
+        "openalex_id": "https://openalex.org/A5005349213",
+        "orcid": "https://orcid.org/0000-0003-2812-9917",
+        "display_name": "Demis Hassabis",
+        "works_count": 169,
+        "cited_by_count": 301435,
         "affiliations": [
           {
             "institution": "Korea Institute for Advanced Study",
             "ror": "https://ror.org/041hz9568",
             "country": "KR",
-            "years_range": "2017~2026"
+            "years_range": "2026~2026"
           },
           {
-            "institution": "University of Illinois Urbana-Champaign",
-            "ror": "https://ror.org/047426m28",
+            "institution": "Google (United States)",
+            "ror": "https://ror.org/00njsd438",
             "country": "US",
-            "years_range": "2012~2012"
+            "years_range": "2016~2026"
           },
           {
-            "institution": "Princeton University",
-            "ror": "https://ror.org/00hx57361",
-            "country": "US",
-            "years_range": "2015~2026"
-          },
-          {
-            "institution": "University of Michigan",
-            "ror": "https://ror.org/00jmfr291",
-            "country": "US",
-            "years_range": "2012~2015"
-          },
-          {
-            "institution": "Institute for Advanced Study",
-            "ror": "https://ror.org/00f809463",
-            "country": "US",
-            "years_range": "2015~2020"
-          }
-        ],
-        "verify_method": "openalex_name_plus_org"
-      }
-    },
-    {
-      "id": "wd-Q262739",
-      "name_ko": "카탈린 카리코",
-      "name_en": "Katalin Kariko",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q262739",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5030598859",
-        "orcid": "https://orcid.org/0000-0002-1864-3851",
-        "display_name": "Katalin Karikó",
-        "works_count": 153,
-        "cited_by_count": 28801,
-        "affiliations": [
-          {
-            "institution": "Pennsylvania State University",
-            "ror": "https://ror.org/04p491231",
-            "country": "US",
-            "years_range": "2010~2010"
-          },
-          {
-            "institution": "Cleveland Clinic",
-            "ror": "https://ror.org/03xjacd83",
-            "country": "US",
-            "years_range": "2011~2011"
-          },
-          {
-            "institution": "United States Department of Veterans Affairs",
-            "ror": "https://ror.org/05rsv9s98",
-            "country": "US",
-            "years_range": "1998~1998"
-          },
-          {
-            "institution": "University of Bonn",
-            "ror": "https://ror.org/041nas322",
-            "country": "DE",
-            "years_range": "2011~2011"
-          },
-          {
-            "institution": "University of Kentucky",
-            "ror": "https://ror.org/02k3smh20",
-            "country": "US",
-            "years_range": "1989~1989"
-          }
-        ],
-        "verify_method": "openalex_name_plus_org"
-      }
-    },
-    {
-      "id": "wd-Q173746",
-      "name_ko": "팀 버너스리",
-      "name_en": "Tim Berners-Lee",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q173746",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5025908133",
-        "orcid": "https://orcid.org/0000-0003-1279-3709",
-        "display_name": "Tim Berners‐Lee",
-        "works_count": 204,
-        "cited_by_count": 46362,
-        "affiliations": [
-          {
-            "institution": "University of California, Irvine",
-            "ror": "https://ror.org/04gyf1771",
-            "country": "US",
-            "years_range": "1996~1996"
-          },
-          {
-            "institution": "University of Oxford",
-            "ror": "https://ror.org/052gg0110",
+            "institution": "Wellcome Centre for Human Neuroimaging",
+            "ror": "https://ror.org/02704qw51",
             "country": "GB",
-            "years_range": "2020~2025"
+            "years_range": "2007~2012"
           },
           {
-            "institution": "World Wide Web Consortium",
-            "ror": "https://ror.org/0059y1582",
+            "institution": "Yonsei University",
+            "ror": "https://ror.org/01wjejq96",
+            "country": "KR",
+            "years_range": "2026~2026"
+          },
+          {
+            "institution": "Brown University",
+            "ror": "https://ror.org/05gq02987",
             "country": "US",
-            "years_range": "1996~2017"
-          },
-          {
-            "institution": "National Institute for Subatomic Physics",
-            "ror": "https://ror.org/00f9tz983",
-            "country": "NL",
-            "years_range": "1994~1994"
-          },
-          {
-            "institution": "Xerox (United States)",
-            "ror": "https://ror.org/03jwzwq24",
-            "country": "US",
-            "years_range": "1994~1998"
+            "years_range": "2026~2026"
           }
         ],
         "verify_method": "openalex_name_plus_org"
@@ -460,6 +242,420 @@
       }
     },
     {
+      "id": "wd-Q34969",
+      "name_ko": "벤저민 프랭클린",
+      "name_en": "Benjamin Franklin",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q34969",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5033617328",
+        "orcid": "https://orcid.org/0000-0002-6205-9994",
+        "display_name": "Benjamin F. Voight",
+        "works_count": 435,
+        "cited_by_count": 82563,
+        "affiliations": [
+          {
+            "institution": "Broad Institute",
+            "ror": "https://ror.org/05a0ya142",
+            "country": "US",
+            "years_range": "2007~2023"
+          },
+          {
+            "institution": "University of Geneva",
+            "ror": "https://ror.org/01swzsf04",
+            "country": "CH",
+            "years_range": "2012~2012"
+          },
+          {
+            "institution": "University of Southern California",
+            "ror": "https://ror.org/03taz7m60",
+            "country": "US",
+            "years_range": "2012~2012"
+          },
+          {
+            "institution": "University of Hawaiʻi at Mānoa",
+            "ror": "https://ror.org/01wspgy28",
+            "country": "US",
+            "years_range": "2012~2012"
+          },
+          {
+            "institution": "Brigham and Women's Hospital",
+            "ror": "https://ror.org/04b6nzv94",
+            "country": "US",
+            "years_range": "2012~2012"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q16172706",
+      "name_ko": "김빛내리",
+      "name_en": "V. Narry Kim",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q16172706",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5043554497",
+        "orcid": "https://orcid.org/0000-0002-3213-4965",
+        "display_name": "V. Narry Kim",
+        "works_count": 124,
+        "cited_by_count": 50359,
+        "affiliations": [
+          {
+            "institution": "University of Seoul",
+            "ror": "https://ror.org/05en5nh73",
+            "country": "KR",
+            "years_range": "2012~2012"
+          },
+          {
+            "institution": "Howard Hughes Medical Institute",
+            "ror": "https://ror.org/006w34k90",
+            "country": "US",
+            "years_range": "2001~2001"
+          },
+          {
+            "institution": "Ewha Womans University",
+            "ror": "https://ror.org/053fp5c05",
+            "country": "KR",
+            "years_range": "2012~2014"
+          },
+          {
+            "institution": "Seoul National University",
+            "ror": "https://ror.org/04h9pn542",
+            "country": "KR",
+            "years_range": "2002~2026"
+          },
+          {
+            "institution": "Korea Advanced Institute of Science and Technology",
+            "ror": "https://ror.org/05apxxy63",
+            "country": "KR",
+            "years_range": "2012~2020"
+          }
+        ],
+        "verify_method": "openalex_name_plus_org"
+      }
+    },
+    {
+      "id": "wd-Q173746",
+      "name_ko": "팀 버너스리",
+      "name_en": "Tim Berners-Lee",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q173746",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5025908133",
+        "orcid": "https://orcid.org/0000-0003-1279-3709",
+        "display_name": "Tim Berners‐Lee",
+        "works_count": 204,
+        "cited_by_count": 46362,
+        "affiliations": [
+          {
+            "institution": "University of California, Irvine",
+            "ror": "https://ror.org/04gyf1771",
+            "country": "US",
+            "years_range": "1996~1996"
+          },
+          {
+            "institution": "University of Oxford",
+            "ror": "https://ror.org/052gg0110",
+            "country": "GB",
+            "years_range": "2020~2025"
+          },
+          {
+            "institution": "World Wide Web Consortium",
+            "ror": "https://ror.org/0059y1582",
+            "country": "US",
+            "years_range": "1996~2017"
+          },
+          {
+            "institution": "National Institute for Subatomic Physics",
+            "ror": "https://ror.org/00f9tz983",
+            "country": "NL",
+            "years_range": "1994~1994"
+          },
+          {
+            "institution": "Xerox (United States)",
+            "ror": "https://ror.org/03jwzwq24",
+            "country": "US",
+            "years_range": "1994~1998"
+          }
+        ],
+        "verify_method": "openalex_name_plus_org"
+      }
+    },
+    {
+      "id": "wd-Q262739",
+      "name_ko": "카탈린 카리코",
+      "name_en": "Katalin Kariko",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q262739",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5030598859",
+        "orcid": "https://orcid.org/0000-0002-1864-3851",
+        "display_name": "Katalin Karikó",
+        "works_count": 153,
+        "cited_by_count": 28801,
+        "affiliations": [
+          {
+            "institution": "Pennsylvania State University",
+            "ror": "https://ror.org/04p491231",
+            "country": "US",
+            "years_range": "2010~2010"
+          },
+          {
+            "institution": "Cleveland Clinic",
+            "ror": "https://ror.org/03xjacd83",
+            "country": "US",
+            "years_range": "2011~2011"
+          },
+          {
+            "institution": "United States Department of Veterans Affairs",
+            "ror": "https://ror.org/05rsv9s98",
+            "country": "US",
+            "years_range": "1998~1998"
+          },
+          {
+            "institution": "University of Bonn",
+            "ror": "https://ror.org/041nas322",
+            "country": "DE",
+            "years_range": "2011~2011"
+          },
+          {
+            "institution": "University of Kentucky",
+            "ror": "https://ror.org/02k3smh20",
+            "country": "US",
+            "years_range": "1989~1989"
+          }
+        ],
+        "verify_method": "openalex_name_plus_org"
+      }
+    },
+    {
+      "id": "wd-Q9317",
+      "name_ko": "존 메이너드 케인스",
+      "name_en": "John Maynard Keynes",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q9317",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5109045060",
+        "orcid": null,
+        "display_name": "John Maynard Keynes",
+        "works_count": 1244,
+        "cited_by_count": 26463,
+        "affiliations": [
+          {
+            "institution": "Université du Québec à Chicoutimi",
+            "ror": "https://ror.org/00y3hzd62",
+            "country": "CA",
+            "years_range": "2002~2002"
+          },
+          {
+            "institution": "King's College London",
+            "ror": "https://ror.org/0220mzb33",
+            "country": "GB",
+            "years_range": "2007~2007"
+          },
+          {
+            "institution": "University of Cambridge",
+            "ror": "https://ror.org/013meh722",
+            "country": "GB",
+            "years_range": "1937~2019"
+          },
+          {
+            "institution": "Cégep de Chicoutimi",
+            "ror": "https://ror.org/03kzn3e44",
+            "country": "CA",
+            "years_range": "2002~2002"
+          },
+          {
+            "institution": "ETH Zurich",
+            "ror": "https://ror.org/05a28rw58",
+            "country": "CH",
+            "years_range": "1978~1978"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q9387",
+      "name_ko": "막스 베버",
+      "name_en": "Max Weber",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q9387",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5108348115",
+        "orcid": "https://orcid.org/0009-0000-7874-581X",
+        "display_name": "Max Weber",
+        "works_count": 763,
+        "cited_by_count": 23711,
+        "affiliations": [
+          {
+            "institution": "The New School",
+            "ror": "https://ror.org/02tvcev59",
+            "country": "US",
+            "years_range": "1974~1974"
+          },
+          {
+            "institution": "Université du Québec à Chicoutimi",
+            "ror": "https://ror.org/00y3hzd62",
+            "country": "CA",
+            "years_range": "2002~2002"
+          },
+          {
+            "institution": "Goethe University Frankfurt",
+            "ror": "https://ror.org/04cvxnb49",
+            "country": "DE",
+            "years_range": "2016~2016"
+          },
+          {
+            "institution": "Universidade Federal do Rio de Janeiro",
+            "ror": "https://ror.org/03490as77",
+            "country": "BR",
+            "years_range": "2000~2000"
+          },
+          {
+            "institution": "Presses Universitaires de France",
+            "ror": "https://ror.org/04drdn069",
+            "country": "FR",
+            "years_range": "2014~2014"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q22670",
+      "name_ko": "프리드리히 실러",
+      "name_en": "Friedrich Schiller",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q22670",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5055455193",
+        "orcid": "https://orcid.org/0000-0002-2139-5182",
+        "display_name": "Igal Brener",
+        "works_count": 811,
+        "cited_by_count": 22402,
+        "affiliations": [
+          {
+            "institution": "AT&T (United States)",
+            "ror": "https://ror.org/02bbd5539",
+            "country": "US",
+            "years_range": "1990~1996"
+          },
+          {
+            "institution": "Centre National de la Recherche Scientifique",
+            "ror": "https://ror.org/02feahw73",
+            "country": "FR",
+            "years_range": "2015~2015"
+          },
+          {
+            "institution": "Alcatel Lucent (Germany)",
+            "ror": "https://ror.org/00c5mwp75",
+            "country": "DE",
+            "years_range": "1999~1999"
+          },
+          {
+            "institution": "Office of Scientific and Technical Information",
+            "ror": "https://ror.org/031478740",
+            "country": "US",
+            "years_range": "2010~2010"
+          },
+          {
+            "institution": "Université de Bordeaux",
+            "ror": "https://ror.org/057qpr032",
+            "country": "FR",
+            "years_range": "2015~2015"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q9061",
+      "name_ko": "카를 마르크스",
+      "name_en": "Karl Marx",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q9061",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5111412543",
+        "orcid": null,
+        "display_name": "Karl Heinrich Marx",
+        "works_count": 1577,
+        "cited_by_count": 18927,
+        "affiliations": [
+          {
+            "institution": "Université du Québec à Chicoutimi",
+            "ror": "https://ror.org/00y3hzd62",
+            "country": "CA",
+            "years_range": "2002~2007"
+          },
+          {
+            "institution": "Qingdao University",
+            "ror": "https://ror.org/021cj6z65",
+            "country": "CN",
+            "years_range": "2018~2018"
+          },
+          {
+            "institution": "Central University of Ecuador",
+            "ror": "https://ror.org/010n0x685",
+            "country": "EC",
+            "years_range": "2018~2018"
+          },
+          {
+            "institution": "Copenhagen Business School",
+            "ror": "https://ror.org/04sppb023",
+            "country": "DK",
+            "years_range": "1970~2012"
+          },
+          {
+            "institution": "Cégep de Chicoutimi",
+            "ror": "https://ror.org/03kzn3e44",
+            "country": "CA",
+            "years_range": "2002~2003"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q33760",
+      "name_ko": "버트런드 러셀",
+      "name_en": "Bertrand Russell",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q33760",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5042564856",
+        "orcid": null,
+        "display_name": "Bertrand Russell",
+        "works_count": 1995,
+        "cited_by_count": 18404,
+        "affiliations": [
+          {
+            "institution": "Universidad Industrial de Santander",
+            "ror": "https://ror.org/00xc1d948",
+            "country": "CO",
+            "years_range": "2015~2015"
+          },
+          {
+            "institution": "Royal Society",
+            "ror": "https://ror.org/03wnrjx87",
+            "country": "GB",
+            "years_range": "1960~1960"
+          },
+          {
+            "institution": "Universidade Federal de Sergipe",
+            "ror": "https://ror.org/028ka0n85",
+            "country": "BR",
+            "years_range": "2018~2018"
+          },
+          {
+            "institution": "University of Cambridge",
+            "ror": "https://ror.org/013meh722",
+            "country": "GB",
+            "years_range": "1913~1913"
+          },
+          {
+            "institution": "Brown University",
+            "ror": "https://ror.org/05gq02987",
+            "country": "US",
+            "years_range": "2006~2006"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
       "id": "wd-Q7186",
       "name_ko": "마리 퀴리",
       "name_en": "Marie Curie",
@@ -504,6 +700,654 @@
         ],
         "verify_method": "openalex_top_cited"
       }
+    },
+    {
+      "id": "wd-Q9353",
+      "name_ko": "존 로크",
+      "name_en": "John Locke",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q9353",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5076354759",
+        "orcid": "https://orcid.org/0000-0003-4998-3127",
+        "display_name": "John Locke",
+        "works_count": 2094,
+        "cited_by_count": 17027,
+        "affiliations": [
+          {
+            "institution": "Universidad de Guadalajara",
+            "ror": "https://ror.org/043xj7k26",
+            "country": "MX",
+            "years_range": "2015~2015"
+          },
+          {
+            "institution": "University of California System",
+            "ror": "https://ror.org/00pjdza24",
+            "country": "US",
+            "years_range": "2017~2017"
+          },
+          {
+            "institution": "Nicolaus Copernicus University",
+            "ror": "https://ror.org/0102mm775",
+            "country": "PL",
+            "years_range": "2018~2018"
+          },
+          {
+            "institution": "University of Calabria",
+            "ror": "https://ror.org/02rc97e94",
+            "country": "IT",
+            "years_range": "2019~2019"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q34787",
+      "name_ko": "프리드리히 엥겔스",
+      "name_en": "Friedrich Engels",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q34787",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5108138045",
+        "orcid": null,
+        "display_name": "Friedrich Engels",
+        "works_count": 1026,
+        "cited_by_count": 9569,
+        "affiliations": [
+          {
+            "institution": "Université du Québec à Chicoutimi",
+            "ror": "https://ror.org/00y3hzd62",
+            "country": "CA",
+            "years_range": "2002~2008"
+          },
+          {
+            "institution": "Cégep de Chicoutimi",
+            "ror": "https://ror.org/03kzn3e44",
+            "country": "CA",
+            "years_range": "2002~2003"
+          },
+          {
+            "institution": "Forschungsanstalt für Waldökologie und Forstwirtschaft Rheinland-Pfalz",
+            "ror": "https://ror.org/006zfjs50",
+            "country": "DE",
+            "years_range": "2014~2014"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q9123",
+      "name_ko": "어니스트 러더퍼드",
+      "name_en": "Ernest Rutherford",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q9123",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5113946075",
+        "orcid": null,
+        "display_name": "E. Rutherford",
+        "works_count": 330,
+        "cited_by_count": 9379,
+        "affiliations": [
+          {
+            "institution": "Bernice P. Bishop Museum",
+            "ror": "https://ror.org/04m60en37",
+            "country": "US",
+            "years_range": "1913~1913"
+          },
+          {
+            "institution": "University of Liverpool",
+            "ror": "https://ror.org/04xs57h96",
+            "country": "GB",
+            "years_range": "1916~1916"
+          },
+          {
+            "institution": "University of Cambridge",
+            "ror": "https://ror.org/013meh722",
+            "country": "GB",
+            "years_range": "1899~1933"
+          },
+          {
+            "institution": "Franklin Institute",
+            "ror": "https://ror.org/057seh071",
+            "country": "US",
+            "years_range": "1924~1924"
+          },
+          {
+            "institution": "University of Manchester",
+            "ror": "https://ror.org/027m9bs27",
+            "country": "GB",
+            "years_range": "1907~1919"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q8011",
+      "name_ko": "이븐 시나",
+      "name_en": "Avicenna",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q8011",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5031193069",
+        "orcid": "https://orcid.org/0000-0003-4539-048X",
+        "display_name": "Mohammad Reza Abbaszadegan",
+        "works_count": 283,
+        "cited_by_count": 5266,
+        "affiliations": [
+          {
+            "institution": "Translational Genomics Research Institute",
+            "ror": "https://ror.org/02hfpnk21",
+            "country": "US",
+            "years_range": "2013~2013"
+          },
+          {
+            "institution": "University of Arizona",
+            "ror": "https://ror.org/03m2x1q45",
+            "country": "US",
+            "years_range": "1994~1996"
+          },
+          {
+            "institution": "Mashhad University of Medical Sciences",
+            "ror": "https://ror.org/04sfka033",
+            "country": "IR",
+            "years_range": "2003~2026"
+          },
+          {
+            "institution": "Islamic Azad University, Mashhad",
+            "ror": "https://ror.org/00bvysh61",
+            "country": "IR",
+            "years_range": "2021~2021"
+          },
+          {
+            "institution": "Iranian Academy of Medical Sciences",
+            "ror": "https://ror.org/011jgwj89",
+            "country": "IR",
+            "years_range": "2006~2006"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q37388",
+      "name_ko": "프랜시스 베이컨",
+      "name_en": "Francis Bacon",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q37388",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5079914046",
+        "orcid": null,
+        "display_name": "Francis Bacon",
+        "works_count": 845,
+        "cited_by_count": 3999,
+        "affiliations": [
+          {
+            "institution": "Scripps Institution of Oceanography",
+            "ror": "https://ror.org/04v7hvq31",
+            "country": "US",
+            "years_range": "1994~1994"
+          },
+          {
+            "institution": "University of Cambridge",
+            "ror": "https://ror.org/013meh722",
+            "country": "GB",
+            "years_range": "1960~1960"
+          },
+          {
+            "institution": "National Radio Astronomy Observatory",
+            "ror": "https://ror.org/04m24yn62",
+            "country": "US",
+            "years_range": "2021~2021"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q619",
+      "name_ko": "니콜라우스 코페르니쿠스",
+      "name_en": "Nicolaus Copernicus",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q619",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5088248317",
+        "orcid": "https://orcid.org/0000-0001-7305-0242",
+        "display_name": "Alina Borkowska",
+        "works_count": 238,
+        "cited_by_count": 3312,
+        "affiliations": [
+          {
+            "institution": "Poznan University of Medical Sciences",
+            "ror": "https://ror.org/02zbb2597",
+            "country": "PL",
+            "years_range": "1998~2003"
+          },
+          {
+            "institution": "Nicolaus Copernicus University",
+            "ror": "https://ror.org/0102mm775",
+            "country": "PL",
+            "years_range": "2005~2026"
+          },
+          {
+            "institution": "University of Bydgoszcz",
+            "ror": "https://ror.org/01c4qa656",
+            "country": "PL",
+            "years_range": "2001~2003"
+          },
+          {
+            "institution": "Antoni Jurasz University Hospital",
+            "ror": "https://ror.org/029zxzd20",
+            "country": "PL",
+            "years_range": "2023~2023"
+          },
+          {
+            "institution": "Mazovian University in Płock",
+            "ror": "https://ror.org/0266k9652",
+            "country": "PL",
+            "years_range": "2025~2026"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q1399",
+      "name_ko": "니콜로 마키아벨리",
+      "name_en": "Niccolò Machiavelli",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1399",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5031756636",
+        "orcid": null,
+        "display_name": "Niccolò Machiavelli",
+        "works_count": 405,
+        "cited_by_count": 3079,
+        "affiliations": [
+          {
+            "institution": "Universidade Federal de Santa Catarina",
+            "ror": "https://ror.org/041akq887",
+            "country": "BR",
+            "years_range": "2012~2012"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q5879",
+      "name_ko": "요한 볼프강 폰 괴테",
+      "name_en": "Johann Wolfgang von Goethe",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q5879",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5061613330",
+        "orcid": null,
+        "display_name": "Johann Wolfgang von Gœthe",
+        "works_count": 1788,
+        "cited_by_count": 2858,
+        "affiliations": [],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q34670",
+      "name_ko": "알베르 카뮈",
+      "name_en": "Albert Camus",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q34670",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5080489883",
+        "orcid": null,
+        "display_name": "Albert Camus",
+        "works_count": 333,
+        "cited_by_count": 2673,
+        "affiliations": [
+          {
+            "institution": "College of the Holy Cross",
+            "ror": "https://ror.org/05dwp6855",
+            "country": "US",
+            "years_range": "2005~2005"
+          },
+          {
+            "institution": "University of Rhode Island",
+            "ror": "https://ror.org/013ckk937",
+            "country": "US",
+            "years_range": "2009~2009"
+          },
+          {
+            "institution": "CHU Dijon Bourgogne",
+            "ror": "https://ror.org/0377z4z10",
+            "country": "FR",
+            "years_range": "2021~2021"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q307",
+      "name_ko": "갈릴레오 갈릴레이",
+      "name_en": "Galileo Galilei",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q307",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5064805638",
+        "orcid": null,
+        "display_name": "Galileo Galilei",
+        "works_count": 211,
+        "cited_by_count": 2533,
+        "affiliations": [
+          {
+            "institution": "University of Illinois Urbana-Champaign",
+            "ror": "https://ror.org/047426m28",
+            "country": "US",
+            "years_range": "1961~1961"
+          },
+          {
+            "institution": "University of Illinois System",
+            "ror": "https://ror.org/05e94g991",
+            "country": "US",
+            "years_range": "1961~1961"
+          },
+          {
+            "institution": "University of Cincinnati",
+            "ror": "https://ror.org/01e3m7079",
+            "country": "US",
+            "years_range": "1966~1966"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q104124854",
+      "name_ko": "허준이",
+      "name_en": "June Huh",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q104124854",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5077920540",
+        "orcid": "https://orcid.org/0009-0003-9731-6190",
+        "display_name": "June Huh",
+        "works_count": 40,
+        "cited_by_count": 2522,
+        "affiliations": [
+          {
+            "institution": "Korea Institute for Advanced Study",
+            "ror": "https://ror.org/041hz9568",
+            "country": "KR",
+            "years_range": "2017~2026"
+          },
+          {
+            "institution": "University of Illinois Urbana-Champaign",
+            "ror": "https://ror.org/047426m28",
+            "country": "US",
+            "years_range": "2012~2012"
+          },
+          {
+            "institution": "Princeton University",
+            "ror": "https://ror.org/00hx57361",
+            "country": "US",
+            "years_range": "2015~2026"
+          },
+          {
+            "institution": "University of Michigan",
+            "ror": "https://ror.org/00jmfr291",
+            "country": "US",
+            "years_range": "2012~2015"
+          },
+          {
+            "institution": "Institute for Advanced Study",
+            "ror": "https://ror.org/00f809463",
+            "country": "US",
+            "years_range": "2015~2020"
+          }
+        ],
+        "verify_method": "openalex_name_plus_org"
+      }
+    },
+    {
+      "id": "wd-Q7604",
+      "name_ko": "레온하르트 오일러",
+      "name_en": "Leonhard Euler",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q7604",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5077357206",
+        "orcid": null,
+        "display_name": "Leonhard Euler",
+        "works_count": 439,
+        "cited_by_count": 1891,
+        "affiliations": [
+          {
+            "institution": "Karlsruhe Institute of Technology",
+            "ror": "https://ror.org/04t3en479",
+            "country": "DE",
+            "years_range": "1983~1983"
+          },
+          {
+            "institution": "Dartmouth College",
+            "ror": "https://ror.org/049s0rh22",
+            "country": "US",
+            "years_range": "2006~2006"
+          },
+          {
+            "institution": "University of Iowa",
+            "ror": "https://ror.org/036jqmy94",
+            "country": "US",
+            "years_range": "1966~1966"
+          },
+          {
+            "institution": "University of Freiburg",
+            "ror": "https://ror.org/0245cg223",
+            "country": "DE",
+            "years_range": "1963~1963"
+          },
+          {
+            "institution": "University of Toronto",
+            "ror": "https://ror.org/03dbr7087",
+            "country": "CA",
+            "years_range": "2007~2008"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q5264",
+      "name_ko": "히포크라테스",
+      "name_en": "Hippocrates",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q5264",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5077980587",
+        "orcid": "https://orcid.org/0000-0002-8940-8218",
+        "display_name": "Hippocrates Moschouris",
+        "works_count": 95,
+        "cited_by_count": 1617,
+        "affiliations": [
+          {
+            "institution": "St Thomas' Hospital",
+            "ror": "https://ror.org/054gk2851",
+            "country": "GB",
+            "years_range": "2012~2012"
+          },
+          {
+            "institution": "Democritus University of Thrace",
+            "ror": "https://ror.org/03bfqnx40",
+            "country": "GR",
+            "years_range": "2025~2026"
+          },
+          {
+            "institution": "Multimedia University",
+            "ror": "https://ror.org/04zrbnc33",
+            "country": "MY",
+            "years_range": "2012~2012"
+          },
+          {
+            "institution": "Guy's and St Thomas' NHS Foundation Trust",
+            "ror": "https://ror.org/00j161312",
+            "country": "GB",
+            "years_range": "2012~2012"
+          },
+          {
+            "institution": "National and Kapodistrian University of Athens",
+            "ror": "https://ror.org/04gnjpq42",
+            "country": "GR",
+            "years_range": "2009~2016"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q35610",
+      "name_ko": "아서 코넌 도일",
+      "name_en": "Arthur Conan Doyle",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q35610",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5041683242",
+        "orcid": null,
+        "display_name": "Arthur Conan Doyle",
+        "works_count": 1019,
+        "cited_by_count": 1314,
+        "affiliations": [
+          {
+            "institution": "Universidad de Granada",
+            "ror": "https://ror.org/04njjy449",
+            "country": "ES",
+            "years_range": "2022~2022"
+          },
+          {
+            "institution": "Schlumberger (United States)",
+            "ror": "https://ror.org/009m79n22",
+            "country": "US",
+            "years_range": "2023~2023"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q5679",
+      "name_ko": "바이런 경",
+      "name_en": "Lord Byron",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q5679",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5108920060",
+        "orcid": null,
+        "display_name": "George Gordon Byron",
+        "works_count": 732,
+        "cited_by_count": 743,
+        "affiliations": [],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q5809",
+      "name_ko": "체 게바라",
+      "name_en": "Che Guevara",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q5809",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5051537324",
+        "orcid": null,
+        "display_name": "Ernesto Ché Guevara",
+        "works_count": 24,
+        "cited_by_count": 527,
+        "affiliations": [
+          {
+            "institution": "University of El Salvador",
+            "ror": "https://ror.org/03sbpft28",
+            "country": "SV",
+            "years_range": "1965~1965"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q5685",
+      "name_ko": "안톤 체호프",
+      "name_en": "Anton Chekhov",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q5685",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5038227141",
+        "orcid": null,
+        "display_name": "Антон Павлович Чехов",
+        "works_count": 441,
+        "cited_by_count": 453,
+        "affiliations": [
+          {
+            "institution": "Russian University of Transport",
+            "ror": "https://ror.org/05gba0366",
+            "country": "RU",
+            "years_range": "2021~2021"
+          },
+          {
+            "institution": "University of Luhansk",
+            "ror": "https://ror.org/040wb2y55",
+            "country": "UA",
+            "years_range": "2024~2024"
+          }
+        ],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q23810",
+      "name_ko": "알프레드 노벨",
+      "name_en": "Alfred Nobel",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q23810",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5034993991",
+        "orcid": null,
+        "display_name": "Alfred Nobel Drive",
+        "works_count": 2,
+        "cited_by_count": 46,
+        "affiliations": [],
+        "verify_method": "openalex_top_cited"
+      }
+    },
+    {
+      "id": "wd-Q1120089",
+      "name_ko": "이국종",
+      "name_en": "Lee Guk-jong",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1120089",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5087077344",
+        "orcid": null,
+        "display_name": "Jong-Guk Lee",
+        "works_count": 3,
+        "cited_by_count": 17,
+        "affiliations": [],
+        "verify_method": "openalex_name_plus_org"
+      }
+    },
+    {
+      "id": "wd-Q305177",
+      "name_ko": "젠슨 황",
+      "name_en": "Jensen Huang",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q305177",
+      "openalex": {
+        "openalex_id": "https://openalex.org/A5084155917",
+        "orcid": null,
+        "display_name": "Jensen Huang",
+        "works_count": 4,
+        "cited_by_count": 3,
+        "affiliations": [
+          {
+            "institution": "Nvidia (United States)",
+            "ror": "https://ror.org/03jdj4y14",
+            "country": "US",
+            "years_range": "2022~2026"
+          }
+        ],
+        "verify_method": "openalex_name_plus_org"
+      }
+    },
+    {
+      "id": "wd-Q1043",
+      "name_ko": "칼 폰 린네",
+      "name_en": "칼 폰 린네",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q1043",
+      "openalex": null
+    },
+    {
+      "id": "wd-Q5208",
+      "name_ko": "황셴판",
+      "name_en": "Huang Xianfan",
+      "wikidata_url": "https://www.wikidata.org/wiki/Q5208",
+      "openalex": null
     }
   ]
 }
