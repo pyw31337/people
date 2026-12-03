@@ -93,7 +93,11 @@ def transfer(verb, key, path):
         worker_transfer(verb, key, path, origin)
         return
     bucket = os.environ.get("PEOPLE_LEDGER_BUCKET", "lets-people-ledger")
-    subprocess.run([*WRANGLER, "r2", "object", verb, f"{bucket}/{key}", "--remote", "--file", str(path)], check=True)
+    environment = os.environ.copy()
+    if not shutil.which("npx"):
+        environment["PATH"] = os.pathsep.join(("/opt/homebrew/bin", "/usr/local/bin", os.defpath))
+    subprocess.run([*WRANGLER, "r2", "object", verb, f"{bucket}/{key}", "--remote", "--file", str(path)],
+                   env=environment, check=True)
 
 
 def replace_file(source, target):
