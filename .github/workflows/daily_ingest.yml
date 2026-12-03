@@ -109,6 +109,11 @@ jobs:
         timeout-minutes: 20
         run: python3 scripts/resolve_qid_names.py
 
+      - name: Statement sources for politicians and film people
+        continue-on-error: true
+        timeout-minutes: 20
+        run: python3 scripts/collect_statement_evidence.py --limit 1500
+
       - name: Enrich researcher identifiers
         run: python3 scripts/enrich_openalex_identifiers.py --limit 25 || true
 
