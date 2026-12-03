@@ -5,6 +5,8 @@ import sys
 from pathlib import Path
 from xml.etree import ElementTree
 
+# (이름, 출생연도)가 같아도 서로 다른 인물 — 다시 합쳐지면 배포를 멈춘다.
+KNOWN_NAMESAKES = [("wd-Q28699707", "wd-Q20444960")]  # 김민재: 축구 선수 / 배우
 from build_public_site import CANONICAL_QID, EXACT_BUCKETS, SITE_URL, bucket, exact_bucket, external, is_private, search_text
 
 QID_NAME = re.compile(r"^(?:wd:)?Q\d+$")
@@ -65,6 +67,9 @@ def verify(root):
     aliases = read("data/profile-aliases.json")
     for legacy, pid in aliases.items():
         check(not CANONICAL_QID.fullmatch(legacy) and pid in profiles and legacy not in profiles, f"Invalid legacy ID redirect: {legacy}")
+    # Namesakes once merged by name + birth year; each must keep its own profile and address.
+    for group in KNOWN_NAMESAKES:
+        check(all(pid in profiles and pid not in aliases for pid in group), f"Namesakes merged: {group}")
     for row in meta["featured"]:
         photo = row.get("photo_url", "")
         valid_photo = photo.startswith("https://") or (photo and (root / photo).is_file())
