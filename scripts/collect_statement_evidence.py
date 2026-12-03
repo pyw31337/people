@@ -40,8 +40,11 @@ TARGET_OCCUPATIONS = {"정치인", "영화 감독", "영화 배우", "배우", "
 TARGET_WORDS = ("국회의원", "정치인", "영화 감독", "영화감독", "영화 배우", "영화배우", "배우", "각본가")
 # 기관이 직접 낸 기록으로 보는 주소(정부·국회·선관위·대학·학교·공공기관)
 INSTITUTION_SUFFIXES = (".go.kr", ".gov", ".ac.kr", ".edu", ".or.kr", ".mil.kr", ".assembly.go.kr")
-INSTITUTION_HOSTS = {"www.assembly.go.kr", "assembly.go.kr", "info.nec.go.kr", "www.nec.go.kr", "www.kofic.or.kr",
-                     "www.kmdb.or.kr", "www.koreafilm.or.kr", "www.festival-cannes.com", "www.oscars.org"}
+# 시상·영화 기관의 공식 주소(www. 는 떼고 비교)
+INSTITUTION_HOSTS = {"assembly.go.kr", "info.nec.go.kr", "nec.go.kr", "kofic.or.kr", "kmdb.or.kr", "koreafilm.or.kr",
+                     "festival-cannes.com", "oscars.org", "europeanfilmacademy.org", "grammy.com", "emmys.com",
+                     "goldenglobes.com", "bafta.org", "berlinale.de", "labiennale.org", "nobelprize.org", "biff.kr",
+                     "baeksangartsawards.com", "blueawards.co.kr"}
 RECHECK_DAYS = 30
 
 
@@ -120,7 +123,7 @@ def snak_date(snak: dict) -> str:
 
 
 def kind_of(url: str) -> str:
-    host = (urlsplit(url).hostname or "").lower()
+    host = (urlsplit(url).hostname or "").lower().removeprefix("www.")
     return "institution" if host in INSTITUTION_HOSTS or host.endswith(INSTITUTION_SUFFIXES) else "secondary"
 
 
