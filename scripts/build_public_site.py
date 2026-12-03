@@ -666,6 +666,25 @@ def build(output, commit, spotlight=True):
                     raise ValueError(f"Invalid editorial source for {person_id}: {key}")
                 profile[key] = entries
 
+    # Statement-level sources collected from Wikidata references (scripts/collect_statement_evidence.py):
+    # an original https document per education, birthplace, award, employer or occupation.
+    statement_path = DATA / "evidence" / "statements.json"
+    statements = load(statement_path).get("evidence", {}) if statement_path.exists() else {}
+    for pid, entries in statements.items():
+        profile = profiles.get(pid)
+        if not profile:
+            continue
+        current = profile.setdefault("field_evidence", [])
+        # One document per field is enough: curated entries (added first) win over collected ones.
+        seen = {(entry.get("field"), entry.get("url")) for entry in current}
+        for entry in entries:
+            key = (entry.get("field"), entry.get("url"))
+            if key not in seen and external(entry.get("url")) and entry.get("publisher") and entry.get("value"):
+                current.append(entry)
+                seen.add(key)
+        if not current:
+            profile.pop("field_evidence")
+
     merged_aliases = resolve_legacy_records(profiles, raw_profiles)
     aliases.update(merged_aliases)
     for pid in merged_aliases:
@@ -805,6 +824,8 @@ def build(output, commit, spotlight=True):
                    "merged_duplicates": len(merged_aliases), "legacy_redirects": len(redirects),
                    "institutional_facts": sum(entry["kind"] == "institution" for profile in profiles.values()
                                                 for entry in profile.get("field_evidence", [])),
+                   "statement_sources": sum(1 for profile in profiles.values()
+                                            for entry in profile.get("field_evidence", []) if entry.get("observed_at")),
                    "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
                    "indexable_profiles": len(static_urls)},
         "categories": CATEGORIES,
