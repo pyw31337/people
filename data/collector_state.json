@@ -14,28 +14,28 @@
     "completed_cycles": 3
   },
   "kr_actors": {
-    "offset": 7000,
-    "last_run": "2026-12-03T00:53:47.345002+09:00"
+    "offset": 7500,
+    "last_run": "2026-12-03T13:20:30.448790+09:00"
   },
   "kr_music": {
     "offset": 5500,
     "last_run": "2026-12-03T00:53:54.600011+09:00"
   },
   "_last_run": {
-    "at": "2026-12-03T06:31:31.497929+09:00",
-    "discovered": 5,
-    "thin_requeued": 0,
-    "written": 2,
+    "at": "2026-12-03T13:20:27.377922+09:00",
+    "discovered": 25,
+    "thin_requeued": 5,
+    "written": 30,
     "records_before": 114591,
-    "records_after": 114591,
-    "added": 0,
+    "records_after": 114616,
+    "added": 25,
     "rich_before": 29858,
-    "rich_after": 29858,
+    "rich_after": 29883,
     "domains": {
-      "kr_business": {
-        "seen": 1000,
-        "queued": 5,
-        "offset": 1000,
+      "kr_actors": {
+        "seen": 500,
+        "queued": 25,
+        "offset": 7500,
         "status": "ok"
       }
     }
@@ -94,6 +94,12 @@
       "added": 0,
       "written": 2,
       "records_after": 114591
+    },
+    {
+      "at": "2026-12-03T13:20:27.377922+09:00",
+      "added": 25,
+      "written": 30,
+      "records_after": 114616
     }
   ],
   "kr_film_tv": {
