@@ -52,7 +52,10 @@ def worker_transfer(verb, key, path, origin):
     url = origin.rstrip("/") + "/ledger/" + key
 
     def send(method, tail="", data=None):
-        request = Request(url + tail, method=method, data=data, headers={"Authorization": "Bearer " + token})
+        request = Request(url + tail, method=method, data=data, headers={
+            "Authorization": "Bearer " + token,
+            "User-Agent": "LetsPeopleLedger/1.0 (GitHub Actions; https://github.com/pyw31337/people)",
+        })
         return urlopen(request, timeout=180)
 
     if verb == "get":
