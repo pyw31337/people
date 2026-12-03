@@ -11,7 +11,10 @@ import shutil
 import sqlite3
 import subprocess
 import tempfile
+from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlencode, urlsplit, urlunsplit, parse_qsl
+from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -34,7 +37,57 @@ def inspect(path):
         return db.execute("SELECT count(*) FROM people").fetchone()[0]
 
 
+def github_token():
+    request_url = urlsplit(os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"])
+    query = urlencode([*parse_qsl(request_url.query), ("audience", "lets-people-ledger")])
+    request = Request(urlunsplit(request_url._replace(query=query)), headers={
+        "Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"],
+    })
+    with urlopen(request, timeout=20) as response:
+        return json.load(response)["value"]
+
+
+def worker_transfer(verb, key, path, origin):
+    token = github_token()
+    url = origin.rstrip("/") + "/ledger/" + key
+
+    def send(method, tail="", data=None):
+        request = Request(url + tail, method=method, data=data, headers={"Authorization": "Bearer " + token})
+        return urlopen(request, timeout=180)
+
+    if verb == "get":
+        with send("GET") as response, path.open("wb") as target:
+            shutil.copyfileobj(response, target)
+        return
+    part_size = 32 * 1024**2
+    with path.open("rb") as source:
+        if path.stat().st_size <= part_size * 2:
+            with send("PUT", data=source.read()):
+                return
+        with send("POST", "?uploads") as response:
+            upload = "?" + urlencode({"uploadId": json.load(response)["uploadId"]})
+        try:
+            parts = []
+            while chunk := source.read(part_size):
+                with send("PUT", upload + "&part=" + str(len(parts) + 1), data=chunk) as response:
+                    parts.append(json.load(response))
+            with send("POST", upload, data=json.dumps(parts).encode()):
+                pass
+        except Exception:
+            try:
+                with send("DELETE", upload):
+                    pass
+            except OSError:
+                pass
+            raise
+
+
 def transfer(verb, key, path):
+    if (origin := os.environ.get("PEOPLE_LEDGER_ORIGIN")) and os.environ.get("ACTIONS_ID_TOKEN_REQUEST_URL"):
+        if urlsplit(origin).scheme != "https":
+            raise ValueError("The ledger API requires HTTPS")
+        worker_transfer(verb, key, path, origin)
+        return
     bucket = os.environ.get("PEOPLE_LEDGER_BUCKET", "lets-people-ledger")
     subprocess.run([*WRANGLER, "r2", "object", verb, f"{bucket}/{key}", "--remote", "--file", str(path)], check=True)
 
@@ -92,6 +145,23 @@ def publish():
     print(f"Verified ledger snapshot: {records:,} records")
 
 
+def probe():
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "verified.json"
+        path.write_text(json.dumps({
+            "checked_at": datetime.now(timezone.utc).isoformat(),
+            "ledger_sha256": digest(LEDGER),
+            "records": inspect(LEDGER),
+        }), encoding="utf-8")
+        sha = digest(path)
+        key = f"evidence/{sha}.json"
+        transfer("put", key, path)
+        transfer("get", key, path)
+        if digest(path) != sha:
+            raise ValueError("R2 verification record was not returned intact")
+    print("Verified the ingestion workflow can write a new R2 object and restore it")
+
+
 def mirror():
     if not VAULT_ROOT.is_dir():
         raise SystemExit(f"External vault is unavailable: {VAULT_ROOT}")
@@ -105,10 +175,12 @@ def mirror():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("restore", "publish", "mirror"))
+    parser.add_argument("action", choices=("restore", "publish", "mirror", "probe"))
     action = parser.parse_args().action
     if action == "mirror":
         mirror()
+    elif action == "probe":
+        probe()
     elif action == "publish":
         publish()
     else:

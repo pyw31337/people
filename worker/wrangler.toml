@@ -16,6 +16,10 @@ binding = "DB"
 database_name = "lets-people-private"
 database_id = "REPLACE_WITH_D1_ID"
 
+[[r2_buckets]]
+binding = "LEDGER"
+bucket_name = "lets-people-ledger"
+
 # Secrets (wrangler secret put …), never in this file:
 #   GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET  Google OAuth web client (redirect: <worker>/auth/google/callback)
 #   ALLOWED_EMAILS                          comma-separated Google accounts allowed to sign in

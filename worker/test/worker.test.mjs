@@ -100,6 +100,45 @@ test('login only returns to the site', async () => {
 });
 
 test('a forged GitHub token is rejected', async () => {
-  const fake = ['eyJhbGciOiJSUzI1NiJ9', Buffer.from(JSON.stringify({ iss: 'https://token.actions.githubusercontent.com', aud: 'lets-people-private', repository: 'pyw31337/people', ref: 'refs/heads/main', exp: 9e9 })).toString('base64url'), 'sig'].join('.');
+  const fake = [Buffer.from(JSON.stringify({ alg: 'none' })).toString('base64url'), Buffer.from(JSON.stringify({ iss: 'https://token.actions.githubusercontent.com', aud: 'lets-people-private', repository: 'pyw31337/people', ref: 'refs/heads/main', exp: 9e9 })).toString('base64url'), 'sig'].join('.');
   assert.equal((await call('/ingest/status', { headers: { Authorization: 'Bearer ' + fake } })).status, 401);
+});
+
+test('only the main ingestion workflow can read the private ledger', async () => {
+  const path = '/ledger/ledger/' + 'a'.repeat(64) + '.db';
+  assert.equal((await call(path)).status, 401);
+  assert.equal((await call(path, { headers: { Authorization: 'Bearer ' + env.INGEST_KEY } })).status, 401);
+
+  const keys = await crypto.subtle.generateKey({
+    name: 'RSASSA-PKCS1-v1_5', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256'
+  }, true, ['sign', 'verify']);
+  const publicKey = await crypto.subtle.exportKey('jwk', keys.publicKey);
+  const fakeNetwork = globalThis.fetch;
+  globalThis.fetch = async () => Response.json({ keys: [{ ...publicKey, kid: 'test-ledger' }] });
+  env.LEDGER = { get: async () => ({ body: 'private test ledger' }) };
+  const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url');
+  const claims = {
+    iss: 'https://token.actions.githubusercontent.com', aud: 'lets-people-ledger', repository: 'pyw31337/people',
+    ref: 'refs/heads/main', workflow_ref: 'pyw31337/people/.github/workflows/daily_ingest.yml@refs/heads/main',
+    exp: Math.floor(Date.now() / 1000) + 360
+  };
+  async function headers(overrides) {
+    const unsigned = encode({ alg: 'RS256', kid: 'test-ledger' }) + '.' + encode({ ...claims, ...overrides });
+    const signature = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', keys.privateKey, Buffer.from(unsigned));
+    return { Authorization: 'Bearer ' + unsigned + '.' + Buffer.from(signature).toString('base64url') };
+  }
+  try {
+    assert.equal((await call(path, { headers: await headers({ aud: 'lets-people-private' }) })).status, 401);
+    assert.equal((await call(path, { headers: await headers({ workflow_ref: 'another-workflow' }) })).status, 401);
+    const valid = await headers({});
+    const tampered = valid.Authorization.split('.').slice(0, 2).join('.') + '.forsig';
+    assert.equal((await call(path, { headers: { Authorization: tampered } })).status, 401);
+    const result = await call(path, { headers: valid });
+    assert.equal(result.status, 200);
+    assert.equal(result.headers.get('Cache-Control'), 'private, no-store');
+    assert.equal(await result.text(), 'private test ledger');
+  } finally {
+    globalThis.fetch = fakeNetwork;
+    delete env.LEDGER;
+  }
 });

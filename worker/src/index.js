@@ -148,26 +148,85 @@ async function who(env, req) {
 /* ── Collectors (GitHub Actions OIDC or INGEST_KEY) ─────── */
 
 let jwks;
-async function trustedCollector(env, req) {
-  const t = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
-  if (!t) return null;
-  if (env.INGEST_KEY && t.length >= 32 && (await sha(t)) === (await sha(env.INGEST_KEY))) return 'key';
+async function trustedGitHub(token, audience, allowedClaims) {
   try {
-    const [h, p, sg] = t.split('.');
+    if (token.length > 8192 || !/^[\w-]+\.[\w-]+\.[\w-]+$/.test(token)) return null;
+    const [h, p, sg] = token.split('.');
     const head = JSON.parse(dec.decode(b64u(h)));
     const body = JSON.parse(dec.decode(b64u(p)));
-    if (body.iss !== 'https://token.actions.githubusercontent.com' || body.aud !== OIDC_AUDIENCE ||
-        !OIDC_REPOSITORIES.has(body.repository) || body.ref !== 'refs/heads/main' || !(body.exp * 1000 > now())) return null;
-    if (!jwks || jwks.at < now() - 36e5) {
-      jwks = { at: now(), keys: (await (await fetch('https://token.actions.githubusercontent.com/.well-known/jwks')).json()).keys };
+    if (head.alg !== 'RS256' || body.iss !== 'https://token.actions.githubusercontent.com' ||
+        body.aud !== audience || body.ref !== 'refs/heads/main' || !(body.exp * 1000 > now()) ||
+        !allowedClaims(body)) return null;
+    if (!jwks || jwks.at < now() - 36e5 || (jwks.at < now() - 60e3 && !jwks.keys.some((key) => key.kid === head.kid))) {
+      const response = await fetch('https://token.actions.githubusercontent.com/.well-known/jwks');
+      if (!response.ok) return null;
+      jwks = { at: now(), keys: (await response.json()).keys };
     }
-    const jwk = jwks.keys.find((k) => k.kid === head.kid);
-    if (!jwk || head.alg !== 'RS256') return null;
+    const jwk = jwks.keys.find((key) => key.kid === head.kid);
+    if (!jwk) return null;
     const key = await crypto.subtle.importKey('jwk', jwk, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['verify']);
     return (await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64u(sg), enc.encode(h + '.' + p))) ? 'github:' + body.repository : null;
   } catch {
     return null;
   }
+}
+
+async function trustedCollector(env, req) {
+  const t = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  if (!t) return null;
+  if (env.INGEST_KEY && t.length >= 32 && (await sha(t)) === (await sha(env.INGEST_KEY))) return 'key';
+  return trustedGitHub(t, OIDC_AUDIENCE, (body) => OIDC_REPOSITORIES.has(body.repository));
+}
+
+async function ledger(env, req, url) {
+  const token = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
+  const actor = token && await trustedGitHub(token, 'lets-people-ledger', (body) =>
+    body.repository === 'pyw31337/people' &&
+    body.workflow_ref === 'pyw31337/people/.github/workflows/daily_ingest.yml@refs/heads/main');
+  if (!actor) return new Response(null, { status: 401 });
+  if (!env.LEDGER) return new Response(null, { status: 503 });
+
+  const key = url.pathname.slice('/ledger/'.length);
+  const expected = /^(?:ledger\/([a-f0-9]{64})\.db|evidence\/([a-f0-9]{64})\.json)$/.exec(key);
+  if (!expected) return new Response(null, { status: 404 });
+  const headers = { 'Cache-Control': 'private, no-store' };
+  const uploadId = url.searchParams.get('uploadId');
+  const multipart = expected[1] && (uploadId || url.searchParams.has('uploads'));
+  if (multipart && req.method === 'POST' && !uploadId) {
+    const upload = await env.LEDGER.createMultipartUpload(key);
+    return Response.json({ uploadId: upload.uploadId }, { headers });
+  }
+  if (multipart && uploadId) {
+    const upload = env.LEDGER.resumeMultipartUpload(key, uploadId);
+    if (req.method === 'PUT' && req.body) {
+      const part = Number(url.searchParams.get('part'));
+      if (!Number.isInteger(part) || part < 1 || part > 10000) return new Response(null, { status: 400 });
+      return Response.json(await upload.uploadPart(part, req.body), { headers });
+    }
+    if (req.method === 'POST') {
+      const parts = await req.json();
+      if (!Array.isArray(parts) || !parts.length || parts.length > 10000 ||
+          parts.some((part, index) => part?.partNumber !== index + 1 || typeof part.etag !== 'string')) {
+        return new Response(null, { status: 400 });
+      }
+      await upload.complete(parts);
+      return new Response(null, { status: 204, headers });
+    }
+    if (req.method === 'DELETE') {
+      await upload.abort();
+      return new Response(null, { status: 204, headers });
+    }
+  }
+  if (req.method === 'GET') {
+    const object = await env.LEDGER.get(key);
+    return new Response(object?.body || null, { status: object ? 200 : 404, headers });
+  }
+  if (req.method === 'PUT' && req.body) {
+    const sha256 = expected[1] || expected[2];
+    const result = await env.LEDGER.put(key, req.body, { sha256, onlyIf: { etagDoesNotMatch: '*' } });
+    return new Response(null, { status: result ? 201 : 204, headers });
+  }
+  return new Response(null, { status: 405, headers });
 }
 
 // Body: { replace: true|false, records: [{ key, kind, src, items: [ ... ] }] }
@@ -243,6 +302,9 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     const p = url.pathname;
+    if (p.startsWith('/ledger/')) {
+      try { return await ledger(env, req, url); } catch { return new Response(null, { status: 502 }); }
+    }
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(env, req) });
     try {
       if (p === '/' || p === '/health') {
