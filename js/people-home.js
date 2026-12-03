@@ -1,25 +1,90 @@
 import {
   atlasURL, avatar, categoryClass, consumeLoginFragment, element, getJSON, icon, link, loadSite,
-  monogram, normalize, profileURL, readWatch, removeWatch, renderAccount, toggleWatch
+  monogram, profileURL, readWatch, removeWatch, renderAccount, sourceLink, toggleWatch
 } from './people-common.js';
-import { ROW, SearchIndex, matches, score } from './people-search.js';
+import { ROW, SearchIndex } from './people-search.js';
 import { renderSpotlight } from './people-spotlight.js';
 
 const byId = (id) => document.getElementById(id);
 const PAGE = 48;
 
 const state = {
-  q: '', categories: new Set(), birth: '', edu: '', photo: false,
+  q: '', categories: new Set(), birth: '', edu: '', org: '', orgYear: '', photo: false, details: false,
   sort: 'rank', view: 'list', page: 1
 };
 
 let site = null;
 let facets = null;
 let browse = [];
-let index = null;
-let indexStarted = false;
-let indexLoading = false;
+const index = new SearchIndex();
+let searchKey = '';
+let searchResult = null;
 let loadToken = 0;
+let recentUpdates = {};
+const UPDATE_KEY = 'lets-people.updates.v1';
+
+function updateArchive() {
+  try {
+    const rows = JSON.parse(localStorage.getItem(UPDATE_KEY) || '{}');
+    return rows && typeof rows === 'object' ? rows : {};
+  } catch {
+    return {};
+  }
+}
+
+async function loadUpdates() {
+  try {
+    recentUpdates = await getJSON('data/updates.json');
+    renderFilters();
+  } catch {
+    /* Cached interest history remains available. */
+  }
+}
+
+function watchUpdates(watched) {
+  const archive = updateArchive();
+  for (const { id } of watched) {
+    const saved = Array.isArray(archive[id]) ? archive[id] : [];
+    const unique = new Map(saved.map((item) => [item.url, item]));
+    for (const item of recentUpdates[id] || []) {
+      unique.set(item.url, { ...item, read: Boolean(unique.get(item.url)?.read) });
+    }
+    archive[id] = [...unique.values()].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 12);
+  }
+  const retained = Object.fromEntries(watched.map(({ id }) => [id, archive[id]]));
+  try { localStorage.setItem(UPDATE_KEY, JSON.stringify(retained)); } catch { /* storage unavailable */ }
+  return retained;
+}
+
+function appendUpdates(group, watched) {
+  const archive = watchUpdates(watched);
+  const entries = watched.flatMap(({id, name}) => (archive[id] || []).map((item) => ({id, name, item})))
+    .sort((a, b) => Number(a.item.read) - Number(b.item.read) || String(b.item.date).localeCompare(String(a.item.date)));
+  const unseen = entries.filter(({ item }) => !item.read).length;
+  const panel = element('details', null, 'watch-updates');
+  panel.append(element('summary', unseen ? '업데이트 · 미확인 ' + unseen + '건' : '관심 인물 업데이트'));
+  if (!entries.length) panel.append(element('p', '아직 연결된 공식 기록과 최근 보도가 없습니다.', 'rail-note'));
+  const list = element('ul', null, 'line-list');
+  for (const { id, name, item } of entries.slice(0, 16)) {
+    const anchor = sourceLink(item.title, item.url);
+    if (!anchor) continue;
+    const entry = element('li');
+    anchor.target = '_blank';
+    anchor.rel = 'noopener';
+    anchor.addEventListener('click', () => {
+      if (item.read) return;
+      item.read = true;
+      const left = entries.filter(({ item }) => !item.read).length;
+      panel.querySelector('summary').textContent = left ? '업데이트 · 미확인 ' + left + '건' : '관심 인물 업데이트';
+      archive[id].find((record) => record.url === item.url).read = true;
+      try { localStorage.setItem(UPDATE_KEY, JSON.stringify(archive)); } catch { /* storage unavailable */ }
+    });
+    entry.append(element('span', [name, item.type, item.source, String(item.date || '').slice(0, 10)].filter(Boolean).join(' · '), 'quiet'), anchor);
+    list.append(entry);
+  }
+  panel.append(list);
+  group.append(panel);
+}
 
 const query = byId('query');
 const form = byId('search');
@@ -61,6 +126,7 @@ async function init() {
     facets = facetsData;
     browse = browseData;
     showScope();
+    loadUpdates();
     renderFilters();
     renderPicks();
     render();
@@ -92,7 +158,7 @@ function showScope() {
   publication.textContent = [
     stamp ? '데이터 기준 ' + stamp : '',
     counts.source_records ? `원장 ${Number(counts.source_records).toLocaleString('ko-KR')}건` : '',
-    counts.merged_duplicates ? `동명 중복 ${Number(counts.merged_duplicates).toLocaleString('ko-KR')}건 병합` : '',
+    counts.merged_duplicates ? `식별 근거가 확인된 연결 ${Number(counts.merged_duplicates).toLocaleString('ko-KR')}건` : '',
     counts.renamed_from_qid ? `식별자로 저장된 이름 ${Number(counts.renamed_from_qid).toLocaleString('ko-KR')}건 복원` : '',
     counts.unlabeled_withheld ? `이름 미확인 ${Number(counts.unlabeled_withheld).toLocaleString('ko-KR')}건 비공개` : ''
   ].filter(Boolean).join(' · ');
@@ -167,6 +233,35 @@ function filterMarkup() {
   schoolGroup.append(schoolChips);
   wrap.append(schoolGroup);
 
+  const orgGroup = element('form', null, 'fgroup org-filter');
+  orgGroup.append(element('h2', '소속 기관'));
+  const org = element('input');
+  org.type = 'search';
+  org.value = state.org;
+  org.maxLength = 120;
+  org.setAttribute('aria-label', '소속 기관');
+  const year = element('input');
+  year.type = 'text';
+  year.inputMode = 'numeric';
+  year.pattern = '[0-9]{4}';
+  year.maxLength = 4;
+  year.placeholder = '재직 연도';
+  year.setAttribute('aria-label', '재직 연도 확인된 기록');
+  year.value = state.orgYear;
+  const apply = element('button', '적용', 'btn');
+  apply.type = 'submit';
+  orgGroup.append(org, year, apply);
+  orgGroup.addEventListener('submit', (event) => {
+    event.preventDefault();
+    state.org = org.value.trim();
+    state.orgYear = year.value;
+    state.page = 1;
+    renderFilters();
+    syncURL();
+    render();
+  });
+  wrap.append(orgGroup);
+
   const displayGroup = element('div', null, 'fgroup');
   displayGroup.append(element('h2', '표시'));
   const photoLabel = element('label', null, 'switch');
@@ -205,6 +300,7 @@ function filterMarkup() {
       watchList.append(li);
     }
     watchGroup.append(watchList);
+    appendUpdates(watchGroup, rows);
   }
   wrap.append(watchGroup);
   return wrap;
@@ -218,7 +314,7 @@ function renderFilters() {
 
 function paintFilterBadge() {
   const badge = byId('filter-count');
-  const count = state.categories.size + (state.birth ? 1 : 0) + (state.edu ? 1 : 0) + (state.photo ? 1 : 0);
+  const count = state.categories.size + (state.birth ? 1 : 0) + (state.edu ? 1 : 0) + (state.org || state.orgYear ? 1 : 0) + (state.photo ? 1 : 0);
   badge.textContent = String(count);
   badge.hidden = count === 0;
 }
@@ -260,6 +356,7 @@ function onFilterClick(event) {
     const kind = remove.dataset.rm;
     if (kind === 'birth') state.birth = '';
     else if (kind === 'edu') state.edu = '';
+    else if (kind === 'org') { state.org = ''; state.orgYear = ''; }
     else if (kind === 'photo') state.photo = false;
     else if (kind.startsWith('cat:')) state.categories.delete(kind.slice(4));
     state.page = 1; renderFilters(); syncURL(); render(); return;
@@ -271,6 +368,9 @@ function resetFilters() {
   state.categories.clear();
   state.birth = '';
   state.edu = '';
+  state.org = '';
+  state.orgYear = '';
+  state.details = false;
   state.photo = false;
   state.page = 1;
   renderFilters();
@@ -301,19 +401,19 @@ function renderPicks() {
 function rowFromBrowse(item) {
   return {
     id: item.id, name: item.name, category: item.category, category_kr: item.category_kr,
-    role: item.role, edu: item.edu, birth: item.birth, photo: item.photo_url, rank: item.rank
+    role: item.role, edu: item.edu, birth: item.birth, photo: item.photo_url, rank: item.rank, year: item.year, org: item.org
   };
 }
 
 function rowFromIndex(row) {
   return {
     id: row[ROW.ID], name: row[ROW.NAME], category: row[ROW.CATEGORY], category_kr: site?.categories?.[row[ROW.CATEGORY]] || '',
-    role: row[ROW.ROLE], edu: row[ROW.EDU], birth: row[ROW.BIRTH], photo: row[ROW.PHOTO], rank: row[ROW.RANK]
+    role: row[ROW.ROLE], edu: row[ROW.EDU], birth: row[ROW.BIRTH], photo: row[ROW.PHOTO], rank: row[ROW.RANK], year: row[ROW.YEAR], org: row[ROW.ORG]
   };
 }
 
 function searching() {
-  return Boolean(state.q || state.categories.size || state.birth || state.edu || state.photo || state.sort !== 'rank');
+  return Boolean(state.q || state.categories.size || state.birth || state.edu || state.org || state.orgYear || state.photo || state.sort !== 'rank');
 }
 
 function render() {
@@ -357,39 +457,58 @@ function renderBrowseList() {
 }
 
 function renderSearchList() {
-  if (!index) {
-    startIndex();
-    countLine.textContent = '검색 준비 중';
+  const options = { ...state, categories: new Set(state.categories) };
+  const key = JSON.stringify([state.q, [...state.categories].sort(), state.birth, state.edu, state.org, state.orgYear, state.photo, state.details]);
+  if (key !== searchKey) {
+    searchKey = key;
+    searchResult = null;
+    const token = ++loadToken;
+    index.search(options, (items, canExpand, partial) => {
+      if (token !== loadToken) return;
+      searchResult = { items, canExpand, partial };
+      render();
+    }, () => token !== loadToken).catch(() => {
+      if (token !== loadToken) return;
+      searchResult = { items: searchResult?.items || [], error: true };
+      render();
+    });
+  }
+  if (!searchResult) {
+    countLine.textContent = '검색 중';
     countNote.textContent = '';
     list.replaceChildren();
     more.hidden = true;
     load(loadNote, '검색 목록을 불러오고 있습니다.');
     return null;
   }
-  const text = normalize(state.q);
-  const rows = [];
-  for (const row of index.rows) {
-    const hit = matches(row, state, text);
-    if (!hit) continue;
-    const item = rowFromIndex(row);
-    item.score = text ? hit : 0;
-    rows.push(item);
-  }
+  const rows = searchResult.items.map(({row, points}) => ({ ...rowFromIndex(row), score: Number(points) }));
   const ordered = sortRows(rows);
   const shown = ordered.slice(0, state.page * PAGE);
   renderRows(shown);
-  const total = facets?.total ?? index.total;
+  const total = facets?.total ?? index.meta?.total ?? 0;
   countLine.textContent = ordered.length.toLocaleString('ko-KR') + '명';
   countNote.textContent = `표시 중 · 전체 ${total.toLocaleString('ko-KR')}명`;
   more.hidden = ordered.length <= shown.length;
   more.textContent = `다음 인물 보기 (${Math.min(PAGE, Math.max(ordered.length - shown.length, 0))}명)`;
-  if (index.complete) load(loadNote, ordered.length ? '' : '');
-  else {
-    const loaded = index.loadedCount;
-    const keys = index.keys.length;
-    load(loadNote, `전체 목록을 불러오는 중입니다 (${loaded}/${keys}). 결과가 늘어날 수 있습니다.`);
+  load(loadNote, '');
+  if (searchResult.error || searchResult.canExpand) {
+    const button = element('button', searchResult.error ? '검색 다시 시도' : '유사 이름·학력·경력까지 검색', 'btn');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      if (searchResult.error) searchKey = '';
+      else {
+        state.details = true;
+        state.page = 1;
+        syncURL();
+      }
+      render();
+    });
+    loadNote.replaceChildren(button);
+    loadNote.hidden = false;
+  } else if (searchResult.partial) {
+    load(loadNote, '학력·출생지·경력도 검색하는 중입니다.');
   }
-  return shown.length;
+  return searchResult.error && !shown.length ? null : shown.length;
 }
 
 function renderRows(items) {
@@ -414,7 +533,8 @@ function renderRow(item, watched) {
   const who = element('div', null, 'who');
   const name = link(item.name, profileURL(item.id), 'nm');
   who.append(name);
-  if (item.role) who.append(element('span', item.role, 'role'));
+  const identity = [item.role, item.org, item.year && item.year + '년생'].filter(Boolean);
+  if (identity.length) who.append(element('span', [...new Set(identity)].join(' · '), 'role'));
   const category = element('span', item.category_kr || '인물', 'cat');
   const edu = element('span', item.edu || '학력 미등록', 'meta edu' + (item.edu ? '' : ' na'));
   const birth = element('span', item.birth || '출생지 미등록', 'meta birth' + (item.birth ? '' : ' na'));
@@ -457,6 +577,12 @@ function renderActiveFilters() {
     chip.append('학교 ' + state.edu, removeButton('edu', '학교 해제'));
     chips.push(chip);
   }
+  if (state.org || state.orgYear) {
+    const chip = element('span', null, 'af');
+    chip.append([state.org && '소속 ' + state.org, state.orgYear && state.orgYear + '년 재직 기록'].filter(Boolean).join(' · '),
+      removeButton('org', '소속 기관과 재직 연도 해제'));
+    chips.push(chip);
+  }
   if (state.photo) {
     const chip = element('span', null, 'af');
     chip.append('사진 있음', removeButton('photo', '사진 필터 해제'));
@@ -480,31 +606,6 @@ function removeButton(kind, label) {
   return button;
 }
 
-/* ── index loading ────────────────────────────────────── */
-
-const startIndex = () => {
-  if (indexStarted) return;
-  indexStarted = true;
-  index = new SearchIndex();
-  index.init()
-    .then(() => {
-      if (indexLoading) return;
-      indexLoading = true;
-      const token = ++loadToken;
-      return index.loadFor(state.q, () => {
-        if (token === loadToken) render();
-      }).finally(() => {
-        indexLoading = false;
-        if (token === loadToken) render();
-      });
-    })
-    .catch(() => {
-      index = null;
-      indexStarted = false;
-      load(loadNote, '검색 목록을 불러오지 못했습니다. 새로고침해 주세요.');
-    });
-};
-
 /* ── url ──────────────────────────────────────────────── */
 
 function syncURL(push = false) {
@@ -513,6 +614,9 @@ function syncURL(push = false) {
   if (state.categories.size) params.set('category', [...state.categories].join(','));
   if (state.birth) params.set('birth', state.birth);
   if (state.edu) params.set('edu', state.edu);
+  if (state.org) params.set('org', state.org);
+  if (state.orgYear) params.set('orgYear', state.orgYear);
+  if (state.q && state.details) params.set('scope', 'details');
   if (state.photo) params.set('photo', '1');
   if (state.sort !== 'rank') params.set('sort', state.sort);
   if (state.view !== 'list') params.set('view', state.view);
@@ -528,7 +632,10 @@ function restoreFromURL() {
   form.classList.toggle('has-value', Boolean(state.q));
   state.categories = new Set((params.get('category') || '').split(',').filter(Boolean));
   state.birth = params.get('birth') || '';
-  state.edu = params.get('edu') || '';
+  state.edu = (params.get('edu') || '').slice(0, 120);
+  state.org = (params.get('org') || '').slice(0, 120);
+  state.orgYear = /^\d{4}$/.test(params.get('orgYear') || '') ? params.get('orgYear') : '';
+  state.details = params.get('scope') === 'details';
   state.photo = params.get('photo') === '1';
   state.sort = ['rank', 'name', 'photo'].includes(params.get('sort')) ? params.get('sort') : 'rank';
   state.view = params.get('view') === 'grid' ? 'grid' : 'list';
@@ -558,11 +665,12 @@ function bindChrome() {
     clearTimeout(timer);
     timer = setTimeout(() => {
       state.q = query.value.trim().slice(0, 120);
+      state.details = false;
       form.classList.toggle('has-value', Boolean(query.value));
       state.page = 1;
       syncURL();
       render();
-    }, 160);
+    }, 70);
   };
   query.addEventListener('compositionstart', () => { composing = true; });
   query.addEventListener('compositionend', () => { composing = false; schedule(); });
@@ -571,6 +679,7 @@ function bindChrome() {
     event.preventDefault();
     clearTimeout(timer);
     state.q = query.value.trim().slice(0, 120);
+    state.details = false;
     state.page = 1;
     syncURL(true);
     render();
@@ -579,6 +688,7 @@ function bindChrome() {
   byId('clear-query').addEventListener('click', () => {
     query.value = '';
     state.q = '';
+    state.details = false;
     form.classList.remove('has-value');
     state.page = 1;
     syncURL();

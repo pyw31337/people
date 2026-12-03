@@ -761,3 +761,19 @@ dialog#work-dialog .close-dialog { position: absolute; top: 12px; right: 12px; m
 @media (prefers-reduced-motion: reduce) {
   * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* Record provenance and directory filters */
+.org-filter { display: flex; flex-wrap: wrap; gap: 6px; }
+.org-filter h2 { flex-basis: 100%; }
+.org-filter input { width: 0; min-width: 76px; flex: 1; padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; }
+.fact-list { display: grid; gap: 10px; padding: 0; list-style: none; }
+.fact-list > li, .field-evidence li { display: grid; gap: 4px; overflow-wrap: anywhere; }
+.field-evidence { margin-block: 4px; font-size: 12px; font-weight: 500; color: var(--muted); }
+.field-evidence summary { min-height: 28px; cursor: pointer; padding-block: 4px; }
+.field-evidence .line-list { margin-block: 4px; }
+.field-evidence a, .correction-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.field-evidence .quiet { display: block; }
+.watch-updates { margin-top: 8px; overflow-wrap: anywhere; }
+.watch-updates summary { padding-block: 8px; cursor: pointer; }
+.watch-updates .line-list li { display: grid; gap: 3px; padding-block: 5px; }
+.watch-updates a { text-decoration: underline; text-underline-offset: 3px; }

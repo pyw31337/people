@@ -44,12 +44,13 @@ if cluster_path.exists():
 with sqlite3.connect(f"file:{ROOT / 'data' / 'people_master.db'}?mode=ro", uri=True) as db:
     total_records = db.execute("SELECT COUNT(*) FROM people").fetchone()[0]
 collection = json.loads((ROOT / "data" / "collection_health_pulse.json").read_text(encoding="utf-8"))
-prev_records = None
+previous = {}
 if out.exists():
     try:
-        prev_records = (json.loads(out.read_text(encoding="utf-8")).get("counts") or {}).get("records")
+        previous = json.loads(out.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError):
         pass
+prev_records = (previous.get("counts") or {}).get("records")
 increment = collection.get("daily_added_count")
 if not isinstance(increment, int) and isinstance(prev_records, int):
     increment = total_records - prev_records
@@ -63,6 +64,9 @@ payload = {
     "source": "wikidata_wikipedia_elite_pipeline",
     "stages": {
         "collect": {
+            "last_success_at": (collection.get("last_checked_kst") if collect_status == "success"
+                                else (previous.get("stages", {}).get("collect") or {}).get("last_success_at")
+                                or (previous.get("observed_at") if previous.get("stages", {}).get("collect", {}).get("status") == "success" else None)),
             "status": collect_status, "ok": len(records), "artifact": True,
             "query_status": query_status,
         },

@@ -203,20 +203,30 @@ export async function renderSpotlight() {
   }
   if (!data || !Array.isArray(data.leads) || !data.leads.length) return null;
   const news = data.news || {};
-
+  const collected = new Date(news.updated_at || news.date || '');
+  const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' });
+  const dated = Number.isFinite(collected.valueOf());
+  const now = new Date();
+  const fresh = dated && !data.stale && dateKey.format(collected) === dateKey.format(now);
   const meta = root.querySelector('#spot-meta');
   const lines = [];
+  root.querySelector('#spot-heading').textContent = fresh ? '지금 핫한 인물' : '최근 보도 인물';
+  const kicker = root.querySelector('#spot-kicker');
+  if (kicker && !fresh) kicker.textContent = '스포트라이트 보관본';
   if (news.headlines) {
     const counted = element('span', null, 'counted');
-    counted.append('오늘 헤드라인 ', element('b', count(news.headlines)), '건에서 이름이 확인된 ',
+    counted.append(fresh ? '오늘 헤드라인 ' : '수집분 헤드라인 ', element('b', count(news.headlines)), '건에서 이름이 확인된 ',
       element('b', count(data.people) + '명'));
     lines.push(counted);
   }
-  const when = element('span', null, 'when');
-  if (news.updated_at) when.append(element('b', stamp(news.updated_at)), ' 수집');
-  else if (news.date) when.append(element('b', news.date), ' 수집');
-  if (data.stale) when.append(element('span', ' · 실시간 연결이 끊겨 마지막 갱신본을 보여줍니다', 'stale'));
-  if (when.childNodes.length) lines.push(when);
+  if (dated) {
+    const hours = Math.max(0, Math.floor((now - collected) / 3600000));
+    const elapsed = hours >= 24 ? Math.floor(hours / 24) + '일 전' : hours ? hours + '시간 전' : '1시간 이내';
+    const when = element('span', null, 'when');
+    when.append(element('b', stamp(news.updated_at || news.date)), ' 수집 · ' + elapsed);
+    if (data.stale) when.append(element('span', ' · 마지막 저장본', 'stale'));
+    lines.push(when);
+  }
   meta.replaceChildren(...lines);
 
   root.querySelector('#spot-leads').replaceChildren(...data.leads.map(leadCard));
@@ -232,9 +242,8 @@ export async function renderSpotlight() {
   const home = news.url || 'https://pyw31337.github.io/news/';
   const out = document.createDocumentFragment();
   out.append(element('span',
-    '‘왜 지금’에 적힌 문장은 그 인물이 오늘 실제로 보도된 기사 제목이고, 건수는 그 제목들을 센 값입니다. ' +
-    '분야별로는 보도가 많은 순서로 최대 6명까지 싣고, 오늘 이름이 확인되지 않은 분야는 비워 둡니다. ' +
-    '순위를 만들기 위한 점수는 쓰지 않습니다.', 'note-text'));
+    '‘왜 지금’은 수집된 기사 제목입니다. 분야별 목록은 헤드라인 수에 매체 수의 두 배를 더한 값으로 정렬합니다. ' +
+    '대표 카드에는 서로 다른 분야와 이슈를 우선 표시합니다.', 'note-text'));
   const source = link(news.label || '렛츠뉴스', home, 'note-link');
   source.target = '_blank';
   source.rel = 'noopener';

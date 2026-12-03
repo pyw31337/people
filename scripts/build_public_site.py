@@ -6,8 +6,8 @@ survive them:
 * name normalisation - legacy rows that stored a Wikidata ID in `name` take the
   Korean label resolved by `scripts/resolve_qid_names.py`; rows still unnamed are
   withheld instead of publishing `wd:Q…`.
-* duplicate merge - same name (and birth year when known) collapse into one
-  representative record; every merged ID becomes a redirect alias.
+* identity - legacy IDs redirect only when a shared source identifies one person.
+  Distinct Wikidata IDs stay separate.
 * category repair - the published 8-field taxonomy is derived from occupation,
   role, award and description keywords instead of the legacy source bucket.
 * field validation - dates, hospitals and schools that were written into
@@ -26,11 +26,15 @@ import shutil
 import sqlite3
 import subprocess
 import sys
+import unicodedata
+from datetime import datetime, timezone
+from html import escape
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+SITE_URL = "https://pyw31337.github.io/people/"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
 CATEGORIES = {
@@ -129,15 +133,10 @@ def external(url, hosts=None):
 
 
 def rows_from_db():
-    """Newest enrichment per Wikidata row, when the ledger is present.
-
-    The ledger is kept as the `data-ledger` release asset rather than a git blob
-    (GitHub refuses files over 100 MB and the file grows every day). A build
-    without it still works from the committed profile shards.
-    """
+    """Read local enrichment when a verified ledger was restored for development."""
     path = DATA / "people_master.db"
-    if not path.exists():
-        print("note: people_master.db is absent; building from the committed shards only")
+    if os.environ.get("PEOPLE_BUILD_FROM_SHARDS") == "1" or not path.exists():
+        print("note: building from the committed profile shards")
         return
     with sqlite3.connect(f"file:{path}?mode=ro", uri=True) as db:
         db.row_factory = sqlite3.Row
@@ -249,7 +248,7 @@ def project(person_id, raw):
         if key in p:
             value = valid_date(p[key])
             if value:
-                p[key] = value
+                p[key] = value[:4] if key == "birth_date" else value
             else:
                 p.pop(key)
     for key in ("wikipedia_url", "wikiquote_url"):
@@ -323,95 +322,41 @@ def newsboard_feed(profiles, commit):
 # ── duplicate merge ──────────────────────────────────────────────────────────
 
 MERGE_FIELDS = ("educations", "birth_places", "awards", "occupations")
-SOURCE_PRIORITY = {"wikidata_sparql": 5, "wikidata_editorial": 6, "wikipedia_medical": 4,
-                   "wikidata_korean_jurists": 3, "wikidata_korean_culture_creators": 3,
-                   "newsboard_people_bio": 2, "elite_network": 1}
+PERSON_ID = re.compile(r"^[A-Za-z0-9_-]{1,90}$")
+CANONICAL_QID = re.compile(r"^wd-Q[1-9]\d*$")
 
 
-def merge_score(p, editorial_ids):
-    score = SOURCE_PRIORITY.get(p.get("source", ""), 0) * 100
-    score += min(p.get("sitelinks", 0), 300)
-    score += 400 if p.get("photo_url") else 0
-    score += 300 if p["id"].startswith("wd-Q") else 0
-    score += 150 if p["id"] in editorial_ids else 0
-    score += 40 * min(len(p.get("educations", [])), 3) + 20 * min(len(p.get("awards", [])), 4)
-    score += len(p.get("description", "")) // 20
-    return score
+def wikipedia_article(url):
+    if not url:
+        return None
+    parts = urlsplit(url)
+    if not parts.hostname or not parts.path.startswith("/wiki/"):
+        return None
+    title = unicodedata.normalize("NFC", unquote(parts.path[6:])).replace("_", " ")
+    return parts.hostname, title
 
 
-def merge_into(base, extra):
-    """Fill gaps in `base` from a duplicate record."""
-    for key, value in extra.items():
-        if key in {"id", "category", "category_kr"}:
+def resolve_legacy_records(profiles, raw_profiles):
+    """A legacy row can redirect via its explicit QID or one shared article."""
+    by_article = collections.defaultdict(set)
+    for pid, profile in profiles.items():
+        if CANONICAL_QID.fullmatch(pid) and profile.get("wikipedia_url"):
+            by_article[wikipedia_article(profile["wikipedia_url"])].add(pid)
+    redirects = {}
+    for pid, profile in profiles.items():
+        if CANONICAL_QID.fullmatch(pid):
             continue
-        if key in {"educations", "birth_places", "awards"}:
-            merged = list(dict.fromkeys([*base.get(key, []), *value]))
-            if merged:
-                base[key] = merged[:8]
-        elif key in {"occupations", "primary_role", "primary_org", "country"}:
-            # Free-text occupations from a low-quality duplicate can belong to a namesake;
-            # the representative record wins unless it has none.
-            if not base.get(key):
-                base[key] = value
-        elif key == "family":
-            family = {k: list(v) for k, v in base.get("family", {}).items()}
-            for rel, names in value.items():
-                family[rel] = list(dict.fromkeys([*family.get(rel, []), *names]))
-            base["family"] = family
-        elif key == "works":
-            works = {w["id"]: w for w in base.get("works", [])}
-            for work in value:
-                works.setdefault(work["id"], work)
-            base["works"] = list(works.values())
-        elif key == "aliases":
-            base["aliases"] = list(dict.fromkeys([*base.get("aliases", []), *value]))
-        elif key == "sitelinks":
-            base[key] = max(base.get(key, 0), value)
-        elif key in {"references", "photo_credit"}:
+        article = wikipedia_article(profile.get("wikipedia_url"))
+        candidates = by_article.get(article, set()) if article else set()
+        explicit = QID_NAME.fullmatch(raw_profiles[pid].get("source_name", ""))
+        target = "wd-" + explicit.group(1) if explicit else ""
+        if target not in profiles:
+            target = next(iter(candidates)) if len(candidates) == 1 else ""
+        elif candidates and target not in candidates:
             continue
-        elif not base.get(key):
-            base[key] = value
-
-
-def dedupe(profiles, editorial_ids):
-    """Collapse same-name records; returns (profiles, aliases)."""
-    by_name = collections.defaultdict(list)
-    for person in profiles.values():
-        by_name[person["name"]].append(person)
-    merged = {}
-    aliases = {}
-    for name, group in by_name.items():
-        years = {p["birth_date"][:4] for p in group if p.get("birth_date")}
-        clusters = collections.defaultdict(list)
-        if not years:
-            # No birth dates to tell homonyms apart: cluster by the role they are recorded with.
-            for person in group:
-                signature = (clean(person.get("primary_org", ""))[:30],
-                             clean_description(person.get("description", ""))[:40])
-                clusters[signature].append(person)
-        elif len(years) == 1:
-            clusters["*"] = group
-        else:
-            for person in group:
-                year = (person.get("birth_date") or "")[:4]
-                clusters[year or "*"].append(person)
-            blanks = clusters.pop("*", [])
-            if blanks:
-                if clusters:
-                    max(clusters.values(), key=len).extend(blanks)
-                else:
-                    clusters["*"] = blanks
-        for key, members in clusters.items():
-            members.sort(key=lambda p: merge_score(p, editorial_ids), reverse=True)
-            rep = dict(members[0])
-            rep["category"] = classify(rep)
-            rep["category_kr"] = CATEGORIES[rep["category"]]
-            for other in members[1:]:
-                merge_into(rep, other)
-                aliases[other["id"]] = rep["id"]
-            filter_occupations(rep)
-            merged[rep["id"]] = rep
-    return merged, aliases
+        if target:
+            redirects[pid] = target
+    return redirects
 
 
 # ── search index ─────────────────────────────────────────────────────────────
@@ -452,15 +397,75 @@ def search_row(p, editorial_ids):
     rank = (min(p.get("sitelinks", 0), 400) * 2 + (2000 if p["id"] in editorial_ids else 0)
             + (300 if p.get("photo_url") else 0) + 40 * min(len(p.get("educations", [])), 3)
             + 20 * min(len(p.get("awards", [])), 4) + (60 if p.get("occupations") else 0))
-    return [p["id"], p["name"], p["category"], (p.get("aliases") or [])[:3], role, edu, birth, rank,
-            p.get("photo_url", "")]
+    return [p["id"], p["name"], p["category"], (p.get("aliases") or [])[:12], role, edu, birth, rank,
+            p.get("photo_url", ""), (p.get("birth_date") or "")[:4], p.get("primary_org", ""),
+            p.get("educations", []), p.get("birth_places", []), p.get("occupations", []),
+            p.get("primary_role", ""),
+            [[entry["start_year"], entry["end_year"]] for entry in p.get("field_evidence", [])
+             if entry.get("field") == "primary_org" and "start_year" in entry and "end_year" in entry]]
+
+
+def search_text(value):
+    return " ".join(unicodedata.normalize("NFKC", value).lower().split())
+
+
+def route_bucket(gram):
+    return f"{sum(map(ord, gram)) % 16:x}"
+
+
+EXACT_BUCKETS = 256
+
+
+def exact_bucket(value):
+    number = 0
+    for char in value:
+        number = (number * 31 + ord(char)) % EXACT_BUCKETS
+    return f"{number:02x}"
+
+
+def write_exact_search(output, shards):
+    tables = [collections.defaultdict(list) for _ in range(EXACT_BUCKETS)]
+    for rows in shards.values():
+        for row in rows:
+            names = {search_text(name) for name in [row[1], *row[3]]}
+            compact = [*row[:13], [], "", row[15]]
+            for name in names:
+                tables[int(exact_bucket(name), 16)][name].append(compact)
+    for number, table in enumerate(tables):
+        emit(output, f"data/search/exact/{number:02x}.json", table)
+
+
+def search_routes(output, shards):
+    """Map normalized one- and two-character fragments to candidate shards."""
+    routes = collections.defaultdict(dict)
+    categories = collections.defaultdict(int)
+    keys = sorted(shards)
+    for i, key in enumerate(keys):
+        mask = 1 << i
+        for row in shards[key]:
+            categories[row[2]] |= mask
+            fields = (("name", [row[1], *row[3]]),
+                      ("detail", [row[4], row[10], *row[11], *row[12], *row[13], row[14]]))
+            for kind, values in fields:
+                for value in values:
+                    text = search_text(value)
+                    for index, char in enumerate(text):
+                        for gram in (char, text[index:index + 2]):
+                            mapping = routes[(kind, route_bucket(gram))]
+                            mapping[gram] = mapping.get(gram, 0) | mask
+    buckets = {}
+    for (kind, bucket_id), mapping in sorted(routes.items()):
+        emit(output, f"data/search/routes/{kind}-{bucket_id}.json", mapping)
+        buckets.setdefault(kind, []).append(bucket_id)
+    return {"routes": buckets, "categories": categories}
 
 
 def browse_row(p, rank):
     return {"id": p["id"], "name": p["name"], "category": p["category"], "category_kr": p["category_kr"],
             "role": short(p.get("description", ""), 72), "edu": short((p.get("educations") or [""])[0], 24),
             "birth": short((p.get("birth_places") or [""])[0], 18), "photo_url": p.get("photo_url", ""),
-            "rank": rank, "relations": relations_count(p)}
+            "rank": rank, "relations": relations_count(p), "year": (p.get("birth_date") or "")[:4],
+            "org": p.get("primary_org", "")}
 
 
 def relations_count(p):
@@ -500,6 +505,61 @@ def build_facets(profiles):
     }
 
 
+def public_updates(profiles, band):
+    """Recent records tied to confirmed public IDs rather than text matches in the browser."""
+    updates = collections.defaultdict(dict)
+    for pid, profile in profiles.items():
+        for activity in profile.get("activities", []):
+            updates[pid][activity["url"]] = {
+                "title": activity["title"], "url": activity["url"], "date": activity["date"],
+                "source": activity["publisher"], "type": "공식 기록",
+            }
+    for field in (band or {}).get("fields", []):
+        for card in field["people"]:
+            pid = card.get("profile_id")
+            if pid not in profiles:
+                continue
+            for article in card.get("evidence") or []:
+                if url := external(article.get("url")):
+                    updates[pid][url] = {
+                        "title": article["title"], "url": url, "date": article.get("at", ""),
+                        "source": article.get("press") or "렛츠뉴스", "type": "보도",
+                    }
+    return {pid: sorted(entries.values(), key=lambda row: row["date"] or "", reverse=True)[:8]
+            for pid, entries in updates.items()}
+
+
+def write_static_profile(output, template, person):
+    pid = person["id"]
+    relative = f"person/{pid}/"
+    canonical = SITE_URL + relative
+    name = escape(person["name"])
+    title = name + " · 렛츠피플"
+    description = escape(person.get("description") or f"{person['name']}의 공개 인물 기록")
+    template = template.replace('<meta name="robots" content="noindex,follow">', '<meta name="robots" content="index,follow">')
+    template = template.replace("<head>", '<head>\n  <base href="../../">', 1)
+    template = template.replace("<body>", f'<body data-profile-id="{pid}">', 1)
+    template = template.replace('href="#main"', f'href="{relative}#main"')
+    template = template.replace("<title>인물 프로필 · 렛츠피플</title>", f"<title>{title}</title>")
+    template = re.sub(r'<meta name="description" content="[^"]*">', lambda _: f'<meta name="description" content="{description}">', template)
+    template = template.replace('<link rel="canonical">', f'<link rel="canonical" href="{canonical}">')
+    for key, value in (("title", title), ("description", description), ("url", canonical)):
+        template = re.sub(fr'<meta property="og:{key}" content="[^"]*">', lambda _: f'<meta property="og:{key}" content="{value}">', template)
+    if photo := person.get("photo_url"):
+        if external(photo) or photo in {"assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp"}:
+            image = escape(photo if external(photo) else SITE_URL + photo)
+            template = template.replace('<meta property="og:type"', f'<meta property="og:image" content="{image}">\n  <meta property="og:type"', 1)
+    source = ""
+    if url := external(person.get("source_url")):
+        source = f'<p><a href="{escape(url)}">원천 인물 기록</a></p>'
+    template = template.replace('<h1 class="status-heading">프로필을 불러오는 중입니다</h1>',
+                                f'<h1 class="status-heading">{name}</h1><p>{description}</p>{source}')
+    path = output / relative / "index.html"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(template, encoding="utf-8")
+    return canonical
+
+
 def build(output, commit, spotlight=True):
     editorial = load(DATA / "editorial_people.json")
     labels = load(DATA / "qid_labels.json") if (DATA / "qid_labels.json").exists() else {}
@@ -508,14 +568,14 @@ def build(output, commit, spotlight=True):
     aliases = {}
     for person_id, item in editorial.items():
         for legacy in item.get("legacy_ids", []):
-            if legacy in aliases or legacy in editorial:
+            if legacy in aliases or legacy in editorial or CANONICAL_QID.fullmatch(legacy):
                 raise ValueError(f"Duplicate alias: {legacy}")
             aliases[legacy] = person_id
     # Legacy IDs removed from the ledger by scripts/compact_people_db.py: an old
     # person.html?id=p-… link follows the recorded twin instead of 404ing.
     for legacy, target in redirects.items():
-        if legacy in editorial:
-            raise ValueError(f"Redirect points at an editorial record: {legacy}")
+        if CANONICAL_QID.fullmatch(legacy) or legacy in editorial:
+            raise ValueError(f"Unexpected canonical ID in the legacy redirect map: {legacy}")
         aliases.setdefault(legacy, target)
 
     raw_profiles = {}
@@ -539,6 +599,7 @@ def build(output, commit, spotlight=True):
         name = clean(row.get("name"))
         match = QID_NAME.match(name)
         if match:
+            row["source_name"] = name
             label = labels.get(match.group(1), {}).get("name")
             if label:
                 row["name"] = clean(label)
@@ -559,22 +620,42 @@ def build(output, commit, spotlight=True):
 
     withheld = sum(1 for key, row in raw_profiles.items() if is_private(key, row))
     profiles = {key: project(key, row) for key, row in raw_profiles.items()
-                if key not in aliases and clean(row.get("name")) and not is_private(key, row)
+                if PERSON_ID.fullmatch(key) and key not in aliases and clean(row.get("name")) and not is_private(key, row)
                 and "동음이의" not in (row.get("description") or "")
                 and "disambiguation" not in (row.get("description") or "").lower()}
+
+    for pid, profile in profiles.items():
+        entry = labels.get(pid.removeprefix("wd-"), {}) if CANONICAL_QID.fullmatch(pid) else {}
+        if (english := clean(entry.get("en"))) and english != profile["name"]:
+            profile["aliases"] = [english]
 
     for person_id, item in editorial.items():
         profile = profiles.get(person_id)
         if not profile:
             continue
-        profile["aliases"] = item.get("aliases", [])
+        profile["aliases"] = list(dict.fromkeys([*item.get("aliases", []), *profile.get("aliases", [])]))
         profile["source_url"] = "https://www.wikidata.org/wiki/" + person_id.removeprefix("wd-")
         for key in ("photo_url", "photo_credit", "references"):
             if key in item:
                 profile[key] = item[key]
-        # Prefer the curated Wikidata description to legacy job/org classifications.
-        profile.pop("primary_role", None)
-        profile.pop("primary_org", None)
+        # Retain sourced curated roles; do not carry a legacy role into a curated record.
+        for key in ("primary_org", "primary_role"):
+            if key not in item:
+                profile.pop(key, None)
+        for key in ("field_evidence", "activities"):
+            if entries := item.get(key):
+                if any(not external(entry.get("url")) or not entry.get("publisher") for entry in entries):
+                    raise ValueError(f"Invalid editorial source for {person_id}: {key}")
+                profile[key] = entries
+
+    merged_aliases = resolve_legacy_records(profiles, raw_profiles)
+    aliases.update(merged_aliases)
+    for pid in merged_aliases:
+        del profiles[pid]
+    for profile in profiles.values():
+        profile["category"] = classify(profile)
+        profile["category_kr"] = CATEGORIES[profile["category"]]
+        filter_occupations(profile)
 
     works = load(DATA / "editorial_works.json")
     if len({work["id"] for work in works}) != len(works):
@@ -583,13 +664,13 @@ def build(output, commit, spotlight=True):
         if not external(work.get("source_url")):
             raise ValueError(f"Missing work source: {work['id']}")
         work_id = work["id"]
+        work["credits"] = [{**credit, "id": aliases.get(credit["id"], credit["id"])} for credit in work["credits"]]
         work["credits"] = [credit for credit in work["credits"] if credit["id"] in profiles]
         for credit in work["credits"]:
             profiles[credit["id"]].setdefault("works", []).append(
-                {"id": work_id, "title": work["title"], "role": credit["role"]})
+                {"id": work_id, "title": work["title"], "role": credit["role"], "year": work["year"],
+                 "source": work["source"], "source_url": credit.get("source_url", work["source_url"])})
 
-    profiles, merged_aliases = dedupe(profiles, set(editorial))
-    aliases.update(merged_aliases)
     # A curated legacy ID can point at a record that dedupe merged into another
     # representative: follow the chain and keep only redirects that resolve.
     for legacy in list(aliases):
@@ -601,10 +682,6 @@ def build(output, commit, spotlight=True):
             aliases[legacy] = target
         else:
             del aliases[legacy]
-    # Works credits that point at a merged duplicate follow the alias.
-    for profile in profiles.values():
-        if profile.get("works"):
-            profile["works"] = [w for w in profile["works"] if w["id"] in {x["id"] for x in works}]
     for work in works:
         # Each credit carries its person's portrait so the dialog can show a face
         # beside every name, the same badge the rest of the site uses.
@@ -621,6 +698,12 @@ def build(output, commit, spotlight=True):
     for name in ("index.html", "person.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
+    template = (output / "person.html").read_text(encoding="utf-8")
+    static_urls = []
+    for pid, person in sorted(profiles.items()):
+        if pid in editorial and person.get("name") and person.get("source_url"):
+            person["static_profile"] = True
+            static_urls.append(write_static_profile(output, template, person))
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
     (output / "css").mkdir(exist_ok=True)
     for name in ("lets-design-system.css", "people.css"):
@@ -641,8 +724,10 @@ def build(output, commit, spotlight=True):
     for key, rows in search_shards.items():
         rows.sort(key=lambda row: (-row[7], row[1]))
         emit(output, f"data/search/{key}.json", rows)
+    write_exact_search(output, search_shards)
     emit(output, "data/search/meta.json", {
         "total": len(profiles),
+        **search_routes(output, search_shards),
         "shards": [{"key": key, "count": len(rows)} for key, rows in sorted(search_shards.items())],
     })
 
@@ -698,7 +783,11 @@ def build(output, commit, spotlight=True):
         "counts": {"profiles": len(profiles), "legacy_shard_records": existing_shard_count,
                    "source_records": checked["total_people_indexed"], "works": len(works),
                    "with_photo": facets["photos"], "renamed_from_qid": renamed, "unlabeled_withheld": unlabeled,
-                   "merged_duplicates": len(merged_aliases), "legacy_redirects": len(redirects)},
+                   "merged_duplicates": len(merged_aliases), "legacy_redirects": len(redirects),
+                   "institutional_facts": sum(entry["kind"] == "institution" for profile in profiles.values()
+                                                for entry in profile.get("field_evidence", [])),
+                   "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
+                   "indexable_profiles": len(static_urls)},
         "categories": CATEGORIES,
         "featured": [profiles[pid] for pid, entry in editorial.items() if entry.get("featured") and pid in profiles],
         "picks": picks,
@@ -708,24 +797,28 @@ def build(output, commit, spotlight=True):
     if private_api:
         meta["private_api"] = private_api
     emit(output, "data/site.json", meta)
+    band = None
     if spotlight:
         band = refresh_spotlight(profiles)
         if band:
             emit(output, "data/spotlight.json", band)
+    emit(output, "data/updates.json", public_updates(profiles, band))
     emit(output, "data/feed/people.public.v1.json", newsboard_feed(profiles, commit))
     publication = {**observed, "commit": commit}
     publication["counts"] = {**observed["counts"], "public_profiles": len(profiles), "public_works": len(works)}
-    publication["stages"] = {**observed.get("stages", {}), "publish": {"status": "artifact_built", "artifact": True}}
+    publish = {"status": "artifact_built", "artifact": True, "built_at": datetime.now(timezone.utc).isoformat()}
+    if run_id := os.environ.get("GITHUB_RUN_ID"):
+        publish["deployment_run"] = f"https://github.com/pyw31337/people/actions/runs/{run_id}"
+    publication["stages"] = {**observed.get("stages", {}), "publish": publish}
     publication["stages"]["quality"] = {"status": "recorded", "detail": "See publication validation in GitHub Actions"}
     emit(output, "data/observability/latest.json", publication)
     (output / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        '<url><loc>https://pyw31337.github.io/people/</loc></url>\n' +
-        "".join(f'<url><loc>https://pyw31337.github.io/people/person.html?id={p["id"]}</loc></url>\n'
-                for p in meta["featured"]) + "</urlset>\n", encoding="utf-8")
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+        "".join(f"<url><loc>{url}</loc></url>\n" for url in [SITE_URL, *static_urls]) + "</urlset>\n",
+        encoding="utf-8")
     print(f"{len(profiles):,} searchable profiles ({renamed:,} names recovered, {unlabeled:,} unlabeled withheld, "
-          f"{len(merged_aliases):,} duplicates merged), {len(aliases)} redirects "
+          f"{len(merged_aliases):,} identity-confirmed aliases), {len(aliases)} redirects "
           f"({len(redirects)} from the legacy ledger), {len(works)} sourced works, "
           f"{withheld} private-tier rows withheld")
 

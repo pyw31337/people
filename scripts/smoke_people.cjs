@@ -1,10 +1,11 @@
 const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
+const { performance } = require('node:perf_hooks');
 const { chromium } = require(process.env.PEOPLE_PLAYWRIGHT || 'playwright');
 
 const root = process.env.PEOPLE_SITE || '_site';
-const base = 'http://127.0.0.1:8765/';
-const server = spawn('python3', ['-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', root], { stdio: 'ignore' });
+const base = process.env.PEOPLE_BASE_URL || 'http://127.0.0.1:8765/';
+const server = !process.env.PEOPLE_BASE_URL && spawn('python3', ['-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', root], { stdio: 'ignore' });
 const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
 async function waitForServer() {
@@ -16,7 +17,7 @@ async function waitForServer() {
 }
 
 async function check() {
-  await waitForServer();
+  if (server) await waitForServer();
   const browser = await chromium.launch({ executablePath: process.env.PEOPLE_CHROME });
   const errors = [];
   try {
@@ -88,9 +89,9 @@ async function check() {
     assert.ok(leadWidth.width <= 390 - 32, 'lead cards never exceed the phone column');
 
     // Search, shard-first loading.
-    await page.setViewportSize({ width: 1280, height: 900 });
-    const search = page.getByRole('searchbox');
-    const shardRequests = () => requests.filter((path) => /\/data\/search\/(?!meta)/.test(path));
+    const search = page.locator('#query');
+    const shardRequests = () => requests.filter((path) => /\/data\/search\/(?:h[0-7]|l[0-2]|etc|num)\.json$/.test(path));
+    const started = performance.now();
     await search.fill('봉준호');
     await page.waitForFunction(() => {
       const first = document.querySelector('#list .row .nm');
@@ -98,16 +99,37 @@ async function check() {
       return first && first.textContent === '봉준호' && note && note.textContent.includes('표시 중');
     });
     assert.equal(await page.locator('#list .row .nm').first().textContent(), '봉준호');
-    assert.ok(shardRequests().length >= 1, 'search downloads a shard');
-    assert.ok(shardRequests().length <= 13, 'search uses sharded files');
+    assert.equal(shardRequests().length, 0, 'exact name search avoids downloading general index shards');
+    assert.equal(requests.filter((path) => /\/data\/search\/exact\//.test(path)).length, 1);
+    const measurement = await page.evaluate(() => performance.getEntriesByType('resource')
+      .filter(({name}) => /\/data\/search\//.test(name)).reduce((sum, row) => sum + row.transferSize, 0));
+    const timing = '390px 이름 검색 첫 결과 ' + Math.round(performance.now() - started) + 'ms, 검색 전송 ' + measurement + '바이트';
+    console.log(timing);
+    if (process.env.GITHUB_STEP_SUMMARY) require('node:fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, '- ' + timing + '\n');
+    await page.setViewportSize({ width: 1280, height: 900 });
     assert.equal(requests.some((path) => /\/data\/search\.json$/.test(path)), false);
 
     await search.fill('Taylor Swift');
     await page.waitForFunction(() => document.querySelector('#list .row .nm')?.textContent === '테일러 스위프트');
 
+    await search.fill('김민재');
+    await page.getByRole('link', {name: '김민재', exact: true}).and(page.locator('a[href*="wd-Q28699707"]')).waitFor();
+    await page.getByRole('link', {name: '김민재', exact: true}).and(page.locator('a[href*="wd-Q20444960"]')).waitFor();
     await page.locator('#clear-query').click();
     await page.locator('#count-note', { hasText: '추천 목록' }).waitFor();
     await page.waitForFunction(() => document.querySelector('#list .row') !== null);
+
+    // A shared organization filter can find the athlete by verified affiliation.
+    await page.locator('#rail .org-filter input[type=search]').fill('FC 바이에른 뮌헨');
+    await page.locator('#rail .org-filter input[inputmode=numeric]').fill('2025');
+    await page.locator('#rail .org-filter button').click();
+    await page.locator('#list a.nm[href*="wd-Q28699707"]').waitFor();
+    const shared = page.url();
+    assert.equal(new URL(shared).searchParams.get('org'), 'FC 바이에른 뮌헨');
+    assert.equal(new URL(shared).searchParams.get('orgYear'), '2025');
+    await page.goto(shared);
+    await page.locator('#list a.nm[href*="wd-Q28699707"]').waitFor();
+    await page.locator('#active-filters .reset').click();
 
     // Category filter.
     await page.locator('#rail .check input[value="culture"]').check();
@@ -175,6 +197,37 @@ async function check() {
     const nodeBoxes = await page.locator('#atlas .canvas .node').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().width));
     assert.ok(nodeBoxes.every((width) => width > 250), 'mobile relation rows use the column width');
 
+    // Both canonical identities survive and the athlete has a field-specific source.
+    await page.goto(base + 'person.html?id=wd-Q28699707');
+    await page.locator('.who-copy .lede', {hasText: '축구 선수'}).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('id'), 'wd-Q28699707');
+    const birthEvidence = page.locator('.fact-box').first().locator('summary');
+    await birthEvidence.click();
+    await page.getByRole('link', {name: 'FC 바이에른 뮌헨 원문'}).first().waitFor();
+    const issue = new URL(await birthEvidence.locator('..').getByRole('link', {name: '정정 요청'}).getAttribute('href'));
+    assert.match(issue.searchParams.get('body'), /wd-Q28699707/);
+
+    await page.goto(base + 'person.html?id=wd-Q20444960');
+    await page.locator('.who-copy .lede', {hasText: '배우'}).waitFor();
+    assert.equal(new URL(page.url()).searchParams.get('id'), 'wd-Q20444960');
+
+    const staticURL = base + 'person/wd-Q495980/';
+    const staticPage = await fetch(staticURL).then((response) => response.text());
+    assert.match(staticPage, /<title>봉준호 · 렛츠피플<\/title>/);
+    await page.goto(staticURL);
+    await page.locator('#atlas .node').first().waitFor();
+    assert.match(await page.locator('link[rel=canonical]').getAttribute('href'), /\/person\/wd-Q495980\/$/);
+
+    await page.goto(base + 'person.html?id=wd-Q16090388');
+    await page.getByRole('heading', {name: '의정활동'}).waitFor();
+    await page.locator('#s-activity summary').click();
+    await page.getByRole('link', {name: '국회사무처 원문'}).waitFor();
+    await page.getByRole('button', {name: '관심 인물 추가', exact: true}).first().click();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(base);
+    await page.locator('#rail .watch-updates summary').waitFor();
+    assert.match(await page.locator('#rail .watch-updates summary').textContent(), /미확인/);
+
     // Legacy duplicate ID redirects to the canonical profile.
     await page.goto(base + 'person.html?id=p-b3c8b9544a8e');
     await page.locator('h1', { hasText: '문재인' }).waitFor();
@@ -199,4 +252,4 @@ async function check() {
 check().catch((error) => {
   console.error(error);
   process.exitCode = 1;
-}).finally(() => server.kill());
+}).finally(() => server && server.kill());

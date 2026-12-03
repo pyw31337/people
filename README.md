@@ -9,8 +9,9 @@
 - 인물 ID는 위키데이터 식별자가 있으면 `wd-Q…`를 사용합니다. 기존 카드 ID의 전환은 `data/editorial_people.json`에서 관리합니다. 외부 서비스는 `person.html?id=…`로 링크할 수 있습니다.
 - 배포 커밋과 수집 기록 기준일은 [사이트 하단](https://pyw31337.github.io/people/#sources)과 `data/site.json`에서 확인할 수 있습니다.
 - 홈은 인물 디렉터리(검색·분야/출생지/학교 필터·리스트/사진 전환·정렬), 인물 페이지는 밝은 라이트 테마의 관계 지도(경력·학연·지연·인척·작품 노드 → 근거·원문)입니다. 두 화면 모두 LDS 간격 토큰과 Pretendard를 공유합니다. 디자인 지침은 [LDS 문서](docs/LETS_DESIGN_SYSTEM.md)와 [Impeccable](https://github.com/pbakaus/impeccable/blob/main/skill/reference/craft-floor.md)을 참고합니다.
-- 홈 맨 위의 ‘오늘의 스포트라이트 · 지금 핫한 인물’은 [렛츠뉴스 뉴스보드](https://pyw31337.github.io/news/)의 오늘 수집분(`news/data/today.json`)에서 이름이 실제로 확인된 인물만 보여 줍니다. 빌드할 때 `scripts/update_portal_spotlight.py`가 뉴스보드를 읽어 `data/spotlight.json`을 만들고(뉴스보드에 닿지 못하면 저장된 스냅샷으로 대체), 카드의 ‘왜 지금’은 그 인물이 오늘 실제로 보도된 기사 제목, 건수는 그 제목을 센 값입니다. 순위를 만들기 위한 점수는 쓰지 않습니다.
-- 검색 인덱스는 `data/search/meta.json` + 이름 첫 글자 그룹별 샤드 13개로 나뉩니다. 검색은 해당 그룹 샤드만 먼저 내려받고 나머지는 뒤이어 받습니다. 첫 화면 목록은 `data/browse.json`(추천 600명), 필터 선택지는 `data/facets.json`입니다.
+- 스포트라이트는 [렛츠뉴스 뉴스보드](https://pyw31337.github.io/news/)의 수집분에서 확인된 기사 제목을 사용합니다. 분야별 정렬 기준은 헤드라인 수 + 매체 수 × 2입니다. 대표 카드에는 서로 다른 분야와 이슈를 우선 표시하며, 저장본에는 수집일과 지난 시간을 표시합니다.
+- 이름과 별칭은 필요한 검색 파일만 내려받습니다. 이름 일치 결과가 없으면 학력·출생지·경력으로 검색하며, 이름 결과 화면에서도 범위를 넓힐 수 있습니다. 분야·학교·출생지·소속 조건은 URL로 공유할 수 있습니다.
+- 편집 검증을 거친 프로필은 `person/<id>/` 주소와 공유 메타데이터를 제공합니다. 프로필의 항목별 근거에서 원문, 자료 종류, 확인일 또는 수집일, 정정 요청을 열 수 있습니다. 관심 인물의 확인된 활동과 보도는 이 브라우저에서 업데이트로 표시합니다.
 
 ## 로컬 실행
 
@@ -43,7 +44,7 @@ node scripts/smoke_people.cjs
 공개 빌드는 다음 단계를 거쳐 원장의 결함을 걷어냅니다. 단계별 결과 건수는 `data/site.json`의 `counts`에 남습니다.
 
 1. **이름 정규화** — `name`이 `wd:Q…` 같은 식별자로 저장된 레코드는 `data/qid_labels.json`(위키데이터 한국어 라벨, `scripts/resolve_qid_names.py`로 생성)으로 이름을 복원하고, 복원할 수 없거나 `pol:…` 같은 내부 식별자인 레코드는 공개하지 않습니다.
-2. **동명 중복 병합** — 이름과 생년이 같은 레코드(생년이 없으면 기록된 소속·설명이 같은 레코드)를 대표 1건으로 합치고, 합쳐진 ID는 `data/profile-aliases.json`의 리다이렉트로 남깁니다. 원장에서 정리한 레거시 중복 ID는 `data/profile-redirects.json`에 남겨 `person.html?id=p-…` 같은 옛 링크가 계속 열립니다.
+2. **인물 식별** — 서로 다른 위키데이터 QID는 각각 유지합니다. 레거시 ID는 명시적 QID, 하나의 동일한 위키백과 문서 또는 편집자가 확인한 연결을 근거로 전환합니다. `data/profile-redirects.json`에는 원장에 기록된 기존 매핑을 유지합니다. 이름과 출생연도가 같아도 병합하지 않습니다.
 3. **분야 재분류** — 직업·직책·설명 키워드로 공개 8분야를 다시 판정합니다(대통령·국회의원 등 공직 표현 우선, 동점이면 먼저 언급된 분야).
 4. **필드 검증** — 출생지에 섞여 들어온 날짜·병원·학교 문자열과 형식이 깨진 날짜를 버립니다.
 5. **검색 인덱스** — 사진 URL과 화면에 필요한 필드만 담아 13개 샤드로 나눕니다.
@@ -52,7 +53,11 @@ node scripts/smoke_people.cjs
 
 일일 수집은 Wikidata를 조회하고 원장과 수집 결과를 갱신합니다. 수집 성공, `main` 갱신 또는 수동 실행 후 Pages가 공개용 파일을 생성합니다. 배포 검증은 검색·프로필 ID 연결, 기존 URL 전환, 작품 크레딧, 키보드 동작과 모바일 레이아웃을 확인합니다. Pages에는 허용 목록을 통과한 `_site`만 올라갑니다. 원본 SQLite, 내부 로그, 예시 데이터는 이 산출물에서 제외됩니다.
 
-운영 원장 `people_master.db`는 저장소에 커밋하지 않고 **`data-ledger` 릴리스 자산**으로 보관합니다. 하루 3MB 안팎으로 커져 GitHub의 100MB 파일 제한과 저장소 비대화를 부르기 때문입니다. 수집 워크플로는 실행을 시작할 때 자산을 내려받고, 커밋 직전에 갱신본을 다시 올립니다(자산을 못 받으면 빈 원장으로 시작하지 않도록 실행을 실패시킵니다). 배포 빌드는 자산이 있으면 원장의 최신 보강값을 쓰고, 없으면 커밋된 프로필 샤드만으로 공개합니다.
+운영 원장 `people_master.db`는 비공개 R2 버킷 `lets-people-ledger`에 저장합니다. `data/ledger.json`은 검증된 원장의 SHA-256, 크기 및 행 수를 기록합니다. 수집기는 이 매니페스트로 불러온 원장을 검사하고 갱신본을 다시 다운로드해 해시를 대조한 뒤 커밋합니다. Pages는 커밋된 인물 샤드로 빌드합니다. 수집 성공 시각은 관측 JSON의 `stages.collect.last_success_at`, 배포 성공 시각은 해당 Pages 실행 요약에서 확인할 수 있습니다.
+
+초기 전환 시 `daily_ingest.yml`을 `ledger_check_only=true`로 실행하고 GitHub Actions에서 원장 다운로드·업로드가 성공하면 저장소 변수 `PEOPLE_LEDGER_R2=enabled`를 설정합니다. Wrangler는 GitHub Actions의 Cloudflare 계정 및 API 토큰을 사용합니다. 별도 토큰이 있으면 `PEOPLE_R2_API_TOKEN`을 사용합니다.
+
+외장 볼트를 연결한 Mac에서 `python3 scripts/people_ledger.py mirror`를 실행하면 로그인된 Wrangler로 최신 매니페스트를 검증해 표준 볼트 경로의 원장을 갱신합니다.
 
 공개 프로필은 `data/profiles/{00..3f}.json`, 별칭 연결은 `data/profile-aliases.json`, 작품 상세는 `data/works/{id}.json`으로 제공합니다. 이미지 파일·권리 정보는 각 인물 프로필에서 원문과 함께 확인할 수 있습니다.
 

@@ -3,8 +3,9 @@ import json
 import re
 import sys
 from pathlib import Path
+from xml.etree import ElementTree
 
-from build_public_site import bucket, is_private
+from build_public_site import CANONICAL_QID, EXACT_BUCKETS, SITE_URL, bucket, exact_bucket, external, is_private, search_text
 
 QID_NAME = re.compile(r"^(?:wd:)?Q\d+$")
 
@@ -27,6 +28,11 @@ def verify(root):
             check(bool(profile.get("name")) and not QID_NAME.match(profile["name"]), f"Unresolved name published: {key}")
             for place in profile.get("birth_places", []):
                 check(not re.search(r"(병원|Hospital|대학교|고등학교|출생)", place), f"Invalid birth place: {key} {place}")
+            if profile.get("birth_date"):
+                check(re.fullmatch(r"\d{4}", profile["birth_date"]), f"Birth year is the public limit: {key}")
+            for field in ("field_evidence", "activities"):
+                for entry in profile.get(field, []):
+                    check(external(entry.get("url")) and entry.get("publisher"), f"Invalid evidence: {key}")
             profiles[key] = profile
 
     meta = read("data/site.json")
@@ -40,7 +46,7 @@ def verify(root):
             pid, name, category = row[0], row[1], row[2]
             check(pid not in indexed and pid in profiles, f"Missing or duplicate detail link: {pid}")
             check(profiles[pid]["name"] == name and profiles[pid]["category"] == category, f"Inconsistent search row: {pid}")
-            check(len(row) == 9, f"Search row shape: {pid}")
+            check(len(row) == 16, f"Search row shape: {pid}")
             indexed.add(pid)
             listed += 1
     check(len(indexed) == len(profiles) == meta["counts"]["profiles"] == shards["total"] == listed,
@@ -58,7 +64,7 @@ def verify(root):
 
     aliases = read("data/profile-aliases.json")
     for legacy, pid in aliases.items():
-        check(pid in profiles and legacy not in profiles, f"Invalid legacy ID redirect: {legacy}")
+        check(not CANONICAL_QID.fullmatch(legacy) and pid in profiles and legacy not in profiles, f"Invalid legacy ID redirect: {legacy}")
     for row in meta["featured"]:
         photo = row.get("photo_url", "")
         valid_photo = photo.startswith("https://") or (photo and (root / photo).is_file())
@@ -88,6 +94,41 @@ def verify(root):
                 "data/profile-aliases.json", "data/observability/latest.json", "data/people_clusters.json"}
     expected.update(f"data/profiles/{i:02x}.json" for i in range(64))
     expected.update(f"data/search/{shard['key']}.json" for shard in shards["shards"])
+    for kind, buckets in shards["routes"].items():
+        check(kind in {"name", "detail"}, f"Unexpected search route type: {kind}")
+        for part in buckets:
+            path = f"data/search/routes/{kind}-{part}.json"
+            expected.add(path)
+            check(all(0 < bits < (1 << len(shards["shards"])) for bits in read(path).values()), f"Invalid route mask: {path}")
+    exact_people = set()
+    for number in range(EXACT_BUCKETS):
+        key = f"{number:02x}"
+        path = f"data/search/exact/{key}.json"
+        expected.add(path)
+        for name, rows in read(path).items():
+            check(exact_bucket(name) == key, f"Misplaced exact name key: {name}")
+            for row in rows:
+                check(row[0] in profiles and name in {search_text(value) for value in [row[1], *row[3]]},
+                      f"Invalid exact name result: {row[0]}")
+                exact_people.add(row[0])
+    check(exact_people == indexed, "Exact index and profile index differ")
+    canonical_urls = {SITE_URL}
+    for pid, profile in profiles.items():
+        if not profile.get("static_profile"):
+            continue
+        path = f"person/{pid}/index.html"
+        expected.add(path)
+        url = SITE_URL + f"person/{pid}/"
+        canonical_urls.add(url)
+        html = (root / path).read_text()
+        check(f'rel="canonical" href="{url}"' in html and f'data-profile-id="{pid}"' in html,
+              f"Invalid static profile: {pid}")
+    sitemap = ElementTree.parse(root / "sitemap.xml")
+    check({entry.text for entry in sitemap.findall(".//{*}loc")} == canonical_urls, "Sitemap and profile URLs differ")
+    expected.add("data/updates.json")
+    for pid, entries in read("data/updates.json").items():
+        check(pid in profiles and bool(entries) and all(external(entry["url"]) for entry in entries),
+              f"Invalid public update: {pid}")
     expected.update(work_paths)
     feed = read("data/feed/people.public.v1.json")
     check(feed["contract"] == "people.public.v1" and feed["count"] == len(feed["people"]), "Invalid NewsBoard feed")
