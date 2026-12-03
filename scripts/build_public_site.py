@@ -529,12 +529,30 @@ def public_updates(profiles, band):
             for pid, entries in updates.items()}
 
 
-def write_static_profile(output, template, person):
+# A profile gets its own indexable address when its record can be checked at the
+# source: a Wikidata item with a Wikipedia article, a portrait and a description,
+# covered by at least this many Wikipedia language editions.
+STATIC_MIN_SITELINKS = 10
+
+
+def deserves_static_page(pid, person, editorial):
+    if not person.get("name") or not person.get("source_url"):
+        return False
+    if pid in editorial:
+        return True
+    return bool(CANONICAL_QID.fullmatch(pid) and person.get("wikipedia_url") and person.get("photo_url")
+                and person.get("description") and person.get("sitelinks", 0) >= STATIC_MIN_SITELINKS)
+
+
+def write_static_profile(output, template, person, namesake=False):
     pid = person["id"]
     relative = f"person/{pid}/"
     canonical = SITE_URL + relative
     name = escape(person["name"])
-    title = name + " · 렛츠피플"
+    # Namesakes share a name, so their titles carry the birth year and role to stay distinguishable.
+    year, role = (person.get("birth_date") or "")[:4], short(person.get("description", ""), 24)
+    hint = ", ".join(filter(None, [year + "년생" if year and year not in role else "", role]))
+    title = (f"{name} ({escape(hint)})" if namesake and hint else name) + " · 렛츠피플"
     description = escape(person.get("description") or f"{person['name']}의 공개 인물 기록")
     template = template.replace('<meta name="robots" content="noindex,follow">', '<meta name="robots" content="index,follow">')
     template = template.replace("<head>", '<head>\n  <base href="../../">', 1)
@@ -700,10 +718,11 @@ def build(output, commit, spotlight=True):
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
     static_urls = []
+    name_count = collections.Counter(person.get("name") for person in profiles.values())
     for pid, person in sorted(profiles.items()):
-        if pid in editorial and person.get("name") and person.get("source_url"):
+        if deserves_static_page(pid, person, editorial):
             person["static_profile"] = True
-            static_urls.append(write_static_profile(output, template, person))
+            static_urls.append(write_static_profile(output, template, person, name_count[person["name"]] > 1))
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
     (output / "css").mkdir(exist_ok=True)
     for name in ("lets-design-system.css", "people.css"):
