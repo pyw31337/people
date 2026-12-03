@@ -510,8 +510,9 @@
         "status": "가결",
         "record_id": "2210078",
         "publisher": "국회사무처",
-        "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do%3Bjsessionid%3Do4ve-WydUv3ZfE9CHWRjvAjTMi04SZxrXYKzVFYJQkuglaLa0jmX%21-817418908?id=54598&type=view",
-        "checked_at": "2026-12-03"
+        "url": "https://record.assembly.go.kr/assembly/viewer/minutes/xml.do?id=54598&type=view",
+        "checked_at": "2026-12-03",
+        "summary": "영남권 산불 피해 지원과 재난·안전관리 대책을 검토하는 특별위원회 구성 안건입니다. 국회의장이 제의했고 본회의에서 재석 209명, 찬성 207명, 기권 2명으로 가결됐습니다."
       }
     ]
   },
