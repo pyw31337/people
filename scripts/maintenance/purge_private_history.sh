@@ -47,7 +47,11 @@ echo "   이력 크기 $before_size → $(du -sh . | cut -f1), main 내용 동�
 echo "4/4 정리된 이력 올리기(강제)"
 git remote add origin "https://github.com/$REPO" 2>/dev/null || true
 # 받은 뒤 누가 main 에 새로 올렸다면 덮어쓰지 않는다
-git push --force-with-lease="main:$remote_main" origin 'refs/heads/*:refs/heads/*' 'refs/tags/*:refs/tags/*'
+git push --force-with-lease="main:$remote_main" origin refs/heads/main:refs/heads/main
+# 나머지 브랜치·태그도 옛 이력을 붙들고 있으면 파일이 남는다 → 정리된 것으로 강제로 바꾼다.
+# (data-ledger 태그는 릴리스 이름표일 뿐이라 가리키는 커밋이 바뀌어도 원장 파일은 그대로다)
+others=$(git for-each-ref --format='%(refname)' refs/heads refs/tags | grep -v '^refs/heads/main$' || true)
+[ -z "$others" ] || git push --force origin $(for r in $others; do printf '%s:%s ' "$r" "$r"; done)
 echo
 echo "완료. 다른 컴퓨터의 people 복사본은 옛 이력이라 이렇게 맞춰 주세요(로컬 변경이 없을 때):"
 echo "  cd ~/Developer/people && git fetch origin && git reset --hard origin/main"
