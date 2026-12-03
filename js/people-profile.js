@@ -226,6 +226,22 @@ function memberChips(target, kind, names, who) {
   });
 }
 
+function openActivity(row) {
+  const dialog = document.getElementById('record-dialog');
+  const content = document.getElementById('record-content');
+  const heading = element('h2', row.title);
+  heading.id = 'record-title';
+  const summary = element('p', row.summary, 'prose');
+  const status = element('p', [row.term, row.date, row.role, row.status, row.record_id && '의안 ' + row.record_id]
+    .filter(Boolean).join(' · '));
+  content.replaceChildren(heading, status);
+  if (row.summary) content.append(summary);
+  const official = sourceLink('국회 회의록 열기', row.url, 'source-link');
+  if (official) content.append(official);
+  content.append(element('p', 'ⓘ ' + row.publisher + ' · 확인일 ' + row.checked_at, 'quiet'));
+  dialog.showModal();
+}
+
 function renderSections(person) {
   const body = element('div', null, 'profile-body');
   const sections = [];
@@ -344,7 +360,10 @@ function renderSections(person) {
     const list = element('ul', null, 'fact-list');
     for (const row of [...person.activities].sort((a, b) => b.date.localeCompare(a.date))) {
       const item = element('li');
-      item.append(element('strong', row.title),
+      const preview = element('button', row.title, 'text-button');
+      preview.type = 'button';
+      preview.addEventListener('click', () => openActivity(row));
+      item.append(preview,
         element('span', [row.term, row.date, row.role, row.status, row.record_id && '의안 ' + row.record_id].filter(Boolean).join(' · '), 'quiet'),
         evidenceBlock(person, '의정활동', row.title, [{ ...row, kind: 'institution' }]));
       list.append(item);

@@ -220,6 +220,10 @@ async function check() {
 
     await page.goto(base + 'person.html?id=wd-Q16090388');
     await page.getByRole('heading', {name: '의정활동'}).waitFor();
+    await page.getByRole('button', {name: '산불피해지원대책 특별위원회 구성의 건'}).click();
+    await page.locator('#record-dialog[open]').getByRole('link', {name: '국회 회의록 열기'}).waitFor();
+    await page.keyboard.press('Escape');
+    await page.locator('#record-dialog').waitFor({state: 'hidden'});
     await page.locator('#s-activity summary').click();
     await page.getByRole('link', {name: '국회사무처 원문'}).waitFor();
     await page.getByRole('button', {name: '관심 인물 추가', exact: true}).first().click();

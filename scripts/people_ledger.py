@@ -22,7 +22,7 @@ MANIFEST = DATA / "ledger.json"
 LEDGER = DATA / "people_master.db"
 VAULT_ROOT = Path("/Volumes/My Passport for Mac/LETS_DATA_VAULT")
 WRANGLER = ["npx", "--yes", "wrangler@4.170.0"]
-LATEST = "https://raw.githubusercontent.com/pyw31337/people/main/data/ledger.json"
+LATEST = "https://api.github.com/repos/pyw31337/people/contents/data/ledger.json?ref=main"
 
 
 def digest(path):
@@ -116,7 +116,11 @@ def replace_file(source, target):
 
 def get_manifest(latest=False):
     if latest:
-        req = Request(LATEST, headers={"User-Agent": "LetsPeopleLedger/1.0", "Cache-Control": "no-cache"})
+        req = Request(LATEST, headers={
+            "User-Agent": "LetsPeopleLedger/1.0",
+            "Accept": "application/vnd.github.raw+json",
+            "Cache-Control": "no-cache",
+        })
         with urlopen(req, timeout=20) as response:
             manifest = json.load(response)
     else:

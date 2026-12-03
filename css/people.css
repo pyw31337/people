@@ -576,10 +576,10 @@ a.mini:hover { background: var(--paper); }
 .retry { margin-top: 10px; }
 
 /* work dialog */
-dialog#work-dialog { border: 0; border-radius: 6px; padding: 24px 26px; max-width: min(560px, 92vw); width: 100%; box-shadow: 0 30px 70px -30px rgba(11, 18, 32, .5); }
-dialog#work-dialog::backdrop { background: rgba(11, 18, 32, .45); }
-dialog#work-dialog h2 { font-size: 22px; font-weight: 900; letter-spacing: -.03em; margin-bottom: 6px; }
-dialog#work-dialog .close-dialog { position: absolute; top: 12px; right: 12px; min-height: 36px; padding: 0 10px; border-radius: 5px; border: 0; background: var(--page); font-size: 12px; font-weight: 750; }
+dialog:is(#work-dialog, #record-dialog) { border: 0; border-radius: 6px; padding: 24px 26px; max-width: min(560px, 92vw); width: 100%; box-shadow: 0 30px 70px -30px rgba(11, 18, 32, .5); }
+dialog:is(#work-dialog, #record-dialog)::backdrop { background: rgba(11, 18, 32, .45); }
+dialog:is(#work-dialog, #record-dialog) h2 { font-size: 22px; font-weight: 900; letter-spacing: -.03em; margin-bottom: 6px; }
+dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top: 12px; right: 12px; min-height: 36px; padding: 0 10px; border-radius: 5px; border: 0; background: var(--page); font-size: 12px; font-weight: 750; }
 
 /* ── responsive ─────────────────────────────────────────── */
 @media (max-width: 1180px) {
@@ -777,3 +777,5 @@ dialog#work-dialog .close-dialog { position: absolute; top: 12px; right: 12px; m
 .watch-updates summary { padding-block: 8px; cursor: pointer; }
 .watch-updates .line-list li { display: grid; gap: 3px; padding-block: 5px; }
 .watch-updates a { text-decoration: underline; text-underline-offset: 3px; }
+
+#record-content { display: grid; gap: 10px; padding-top: 24px; }
