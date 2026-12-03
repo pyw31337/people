@@ -55,7 +55,7 @@ node scripts/smoke_people.cjs
 
 운영 원장 `people_master.db`는 비공개 R2 버킷 `lets-people-ledger`에 저장합니다. `data/ledger.json`은 검증된 원장의 SHA-256, 크기 및 행 수를 기록합니다. 수집기는 이 매니페스트로 불러온 원장을 검사하고 갱신본을 다시 다운로드해 해시를 대조한 뒤 커밋합니다. Pages는 커밋된 인물 샤드로 빌드합니다. 수집 성공 시각은 관측 JSON의 `stages.collect.last_success_at`, 배포 성공 시각은 해당 Pages 실행 요약에서 확인할 수 있습니다.
 
-초기 전환 시 `daily_ingest.yml`을 `ledger_check_only=true`로 실행하고 GitHub Actions에서 원장 다운로드·업로드가 성공하면 저장소 변수 `PEOPLE_LEDGER_R2=enabled`를 설정합니다. Wrangler는 GitHub Actions의 Cloudflare 계정 및 API 토큰을 사용합니다. 별도 토큰이 있으면 `PEOPLE_R2_API_TOKEN`을 사용합니다.
+초기 전환 시 `daily_ingest.yml`을 `ledger_check_only=true`로 실행하고 GitHub Actions에서 원장 다운로드·업로드가 성공하면 저장소 변수 `PEOPLE_LEDGER_R2=enabled`를 설정합니다. GitHub Actions는 기본 브랜치의 지정된 수집 워크플로에 발급되는 단기 OIDC 토큰으로 렛츠피플 Worker의 원장 경로에 접속합니다. 로컬 볼트 복제에는 로그인된 Wrangler를 사용합니다.
 
 외장 볼트를 연결한 Mac에서 `python3 scripts/people_ledger.py mirror`를 실행하면 로그인된 Wrangler로 최신 매니페스트를 검증해 표준 볼트 경로의 원장을 갱신합니다.
 
