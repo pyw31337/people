@@ -81,5 +81,8 @@ check(C.is_target({"occupations": ["영화 감독"]}) and C.is_target({"descript
 due = C.due(["wd-Q1", "wd-Q2", "wd-Q3"], {"wd-Q2": "2026-11-30", "wd-Q3": "2026-10-01"}, 10, date(2026, 12, 3))
 check(due == ["wd-Q1", "wd-Q3"], f"증분: 처음 보는 사람 → 30일 지난 사람 순, 최근 확인은 건너뜀 ({due})")
 
+check(C.kind_of("https://www.oscars.org/x") == C.kind_of("https://oscars.org/x") == "institution"
+      and C.kind_of("https://www.imdb.com/name/nm1") == "secondary", "공식 시상 기관은 기관 기록(www 무관), IMDb 는 2차 자료")
+
 print("\n실패", fails, "건")
 sys.exit(1 if fails else 0)
