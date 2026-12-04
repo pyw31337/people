@@ -119,6 +119,10 @@ def verify(root):
         check(work_file["id"] == work["id"] and work_file["detail_url"] == relative
               and f'data-work-id="{work["id"]}"' in work_html
               and f'rel="canonical" href="{destination}"' in work_html, f"Invalid detail page: {work['id']}")
+        if kobis_code := work_file.get("identifiers", {}).get("kobis"):
+            expected_source = f"https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code={kobis_code}"
+            urls = {work_file["source_url"], *(ref["url"] for ref in work_file.get("references", []))}
+            check(expected_source in urls, f"Invalid KOBIS detail link: {work['id']}")
         for row in work_file["credits"]:
             check(row["id"] in profiles, f"Work credit without profile: {row['id']}")
             check(any(w["id"] == work["id"] for w in profiles[row["id"]].get("works", [])), f"Credit mismatch: {row['id']}")

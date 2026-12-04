@@ -17,7 +17,7 @@ def catalog_works(editorial, snapshot, bridge, profiles, aliases, external):
             if re.fullmatch(r"[0-9]{8}", code) and title:
                 films.setdefault(code, {"id": "kobis-" + code, "title": title, "type": "영화", "year": None,
                                         "source": "영화진흥위원회 KOBIS", "source_url":
-                                        f"https://www.kobis.or.kr/kobis/business/mast/mov/searchMovieDtl.do?code={code}"})
+                                        f"https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code={code}"})
     for code, row in films.items():
         mapping = bridge["works"].get(code, {})
         wid = mapping.get("id", row["id"])
@@ -25,6 +25,7 @@ def catalog_works(editorial, snapshot, bridge, profiles, aliases, external):
             raise ValueError(f"Invalid work ID: {wid}")
         source_ids[code] = wid
         old = works.get(wid)
+        row = {**row, "source_url": f"https://www.kobis.or.kr/kobis/business/mast/mvie/searchMovieDtl.do?code={code}"}
         fields = {k: v for k, v in row.items() if k not in {"checked", "id", "credits", "credited_names"} and v}
         works[wid] = {**fields, **(old or {}), "id": wid, "credits": (old or {}).get("credits", []),
                       "credited_names": row.get("credited_names", [])}

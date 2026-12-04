@@ -1,7 +1,7 @@
 {
   "2026-12-04": {
-    "measured_at": "2026-12-04T13:53:39.759719+09:00",
-    "input_commit": "31c8f4f860ec28b7115bca657e59dffbae105b8b",
+    "measured_at": "2026-12-04T13:56:44.577312+09:00",
+    "input_commit": "9cdb008e63544d3469ea073d7eb11048ae2e0bc2",
     "counts": {
       "profiles": 107638,
       "works": 1012,

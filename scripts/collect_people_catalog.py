@@ -77,7 +77,7 @@ def film(code, row):
     if row.get("movieCd") != code or not (title := text(row.get("movieNm"))):
         raise ValueError("Film code or title mismatch")
     year = date_text(row.get("prdtYear", "")) or ""
-    url = EVIDENCE + "mov/searchMovieDtl.do?code=" + code
+    url = EVIDENCE + "mvie/searchMovieDtl.do?code=" + code
     credited = []
     for rows, default in ((row.get("directors", []), "감독"), (row.get("actors", []), "배우"),
                           (row.get("staffs", []), "제작진")):

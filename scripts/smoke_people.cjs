@@ -61,6 +61,14 @@ async function check() {
       'brief attribution must stay inside the 320px page');
     await briefRole.evaluate((node, text) => { node.textContent = text; }, originalRole);
 
+    // A split spotlight column must also constrain long names at tablet width.
+    await page.setViewportSize({ width: 740, height: 900 });
+    const briefName = page.locator('#spot-leads .lead-brief .lead-head b').last();
+    const originalName = await briefName.textContent();
+    await briefName.evaluate((node) => { node.textContent = 'VeryLongSpotlightName'.repeat(12); });
+    assert.ok(await noOverflow(page), 'long spotlight name must fit the split columns at 740px');
+    await briefName.evaluate((node, text) => { node.textContent = text; }, originalName);
+
     for (const width of [320, 390, 740, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       if (!(await noOverflow(page))) {

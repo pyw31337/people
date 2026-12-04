@@ -167,6 +167,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 a.lead { flex: 1; display: block; min-width: 0; transition: opacity .15s; }
 a.lead:hover { opacity: .92; }
+a.lead .lead-body { grid-template-columns: minmax(0, 1fr); }
+a.lead .lead-head, a.lead .why, a.lead .lead-foot { min-width: 0; overflow-wrap: anywhere; }
 
 /* the feature (rank 01) */
 a.lead-feature { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); align-items: start; column-gap: clamp(18px, 2.2vw, 30px); }
