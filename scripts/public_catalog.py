@@ -30,6 +30,8 @@ def catalog_works(editorial, snapshot, bridge, profiles, aliases, external):
                       "credited_names": row.get("credited_names", [])}
         work = works[wid]
         work["release_date"] = row.get("release_date", "")
+        if work["release_date"]:
+            work["release_source_url"] = row["source_url"]
         work["identifiers"] = {"kobis": code}
         refs = work.setdefault("references", [])
         if row["source_url"] != work["source_url"]:
@@ -81,8 +83,9 @@ def catalog_works(editorial, snapshot, bridge, profiles, aliases, external):
         work["detail_url"] = f"work/{wid}/"
         for credit in work["credits"]:
             profiles[credit["id"]].setdefault("works", []).append({
-                "id": wid, "title": work["title"], "role": credit["role"], "year": work.get("year"),
-                "source": credit.get("source", work["source"]), "source_url": credit.get("source_url", work["source_url"])})
+                "id": wid, "title": work["title"], "role": credit["role"], "year": work.get("year"), "release_date": work.get("release_date", ""),
+                "source": credit.get("source", work["source"]), "source_url": credit.get("source_url", work["source_url"]),
+                "release_source_url": work.get("release_source_url", "")})
     for person in profiles.values():
         if person.get("works"):
             person["works"].sort(key=lambda row: (-(row.get("year") or 0), row["title"]))
@@ -99,6 +102,6 @@ def dart_history(snapshot, bridge, profiles):
                 continue
             history[match["id"]].append({
                 "title": " · ".join((row["company"], row["role"])), "kind": "career", "date": row["basis_date"],
-                "detail": "보고서 결산기준일 재직 기록", "sources": [row["source"],
+                "detail": "공시 결산기준일의 직책", "sources": [row["source"],
                     {"url": match["url"], "publisher": row["company"] + " 이사회", "kind": "institution"}]})
     return history

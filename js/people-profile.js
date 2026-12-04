@@ -59,7 +59,7 @@ function historySection(person) {
     for (const row of selected.slice(0, shown)) {
       const item = element('li');
       const stamp = row.start || row.end ? [row.start || '시작일 미상', row.end || ''].join('–').replace(/–$/, '') : row.date;
-      const label = [historyKinds[row.kind], historyFields[row.field], row.date_role === 'published' ? '게시일' : '', row.primary_quote ? '공식 원문' : row.quote ? '기사 제목 인용' : '']
+      const label = [historyKinds[row.kind], historyFields[row.field], { published: '게시일', domestic_release: '국내 개봉일' }[row.date_role], row.primary_quote ? '공식 원문' : row.quote ? '기사 제목 인용' : '']
         .filter(Boolean).join(' · ');
       item.append(element('span', [stamp, label].join(' · '), 'quiet'), row.work_id ? link(row.title, workURL(row.work_id), 'inline-link') : element('strong', row.title));
       if (row.detail) item.append(element('span', row.detail));

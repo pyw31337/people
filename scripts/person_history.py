@@ -68,8 +68,13 @@ def timeline(profile, reports, curated, researcher, external, speeches=()):
             value, KINDS[field], day, [entry], field=field, **dates)
 
     for work in profile.get("works", []):
-        add(("work", work["id"]), work["title"], "works", str(work["year"]),
-            [{"url": work["source_url"], "publisher": work["source"], "kind": "institution"}], detail=work["role"], work_id=work["id"])
+        release = work.get("release_date")
+        stamp = release if valid_date(release) else str(work["year"])
+        sources = [{"url": work["source_url"], "publisher": work["source"], "kind": "institution"}]
+        if release and work.get("release_source_url"):
+            sources.append({"url": work["release_source_url"], "publisher": "KOBIS 국내 개봉 기록", "kind": "institution"})
+        add(("work", work["id"]), work["title"], "works", stamp, sources,
+            detail=work["role"], work_id=work["id"], date_role="domestic_release" if stamp == release else None)
 
     for activity in profile.get("activities", []):
         add(("activity", activity.get("record_id") or activity["url"]), activity["title"], "activity",
