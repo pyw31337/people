@@ -10,13 +10,13 @@ import json
 import re
 import time
 import unicodedata
-from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from functools import lru_cache
 from urllib.error import HTTPError
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 
+from collect_newsboard_index import OUT as PAGE_INDEX
 from collect_statement_evidence import DATA, select_profiles, targets
 
 NEWS = "https://pyw31337.github.io/news/"
@@ -192,17 +192,20 @@ def main():
     day = datetime.now(timezone(timedelta(hours=9))).date()
     store = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"checked": {}, "records": {}}
     people = targets()
-    catalogue = get(NEWS + "data/p/names.json")
-    if not isinstance(catalogue, dict) or not catalogue:
-        raise ValueError("NewsBoard catalogue is unavailable")
     meta = get(NEWS + "data/p/meta.json")
     if not isinstance(meta, dict) or meta.get("identity_schema") != IDENTITY_SCHEMA:
         raise ValueError("NewsBoard identity metadata is unavailable")
-    names = defaultdict(set)
-    for name, nid in catalogue.items():
-        if isinstance(nid, str) and nid.startswith("wd:Q"):
-            names[nid.replace("wd:", "wd-", 1)].add(normal(name))
-    candidates = {pid: person for pid, person in people.items() if pid in names}
+    # The shared page index includes every published QID, including both people
+    # when a name has multiple owners. Name routing is only a bootstrap fallback.
+    index = json.loads(PAGE_INDEX.read_text(encoding="utf-8")) if PAGE_INDEX.exists() else {}
+    published_ids = index.get("people", {})
+    if not published_ids:
+        catalogue = get(NEWS + "data/p/names.json")
+        if not isinstance(catalogue, dict) or not catalogue:
+            raise ValueError("NewsBoard catalogue is unavailable")
+        published_ids = {nid.replace("wd:", "wd-", 1) for nid in catalogue.values()
+                         if isinstance(nid, str) and nid.startswith("wd:Q")}
+    candidates = {pid: person for pid, person in people.items() if pid in published_ids}
     rechecking = store.get("identity_schema") != IDENTITY_SCHEMA
     if rechecking:
         pending = [pid for pid in store["records"] if pid in people]
