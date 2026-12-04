@@ -351,14 +351,86 @@ def apply_wikidata_facts(profiles, aliases):
     return merged
 
 
+# ── National Assembly roster (scripts/collect_assembly_roster.py) ────────────
+
+ABSORB_FIELDS = ("description", "primary_org", "primary_role", "occupations", "educations", "birth_places", "awards")
+
+
+def load_assembly():
+    members = []
+    folder = DATA / "assembly"
+    for path in sorted(folder.glob("[0-9a-f][0-9a-f].json")) if folder.is_dir() else []:
+        members.extend(load(path).get("members", {}).values())
+    return members
+
+
+def apply_assembly(profiles, aliases, editorial):
+    """Attach the official roster entry to the one profile it can be confirmed as, and fold in the
+    duplicate records of the same member.
+
+    Confirmation rules (anything ambiguous is left alone):
+      * the member's name + birth year match exactly one Wikidata profile, else exactly one NewsBoard-ledger profile;
+      * duplicates (NewsBoard ledger `p-`, legacy `elite-`) are absorbed only when they describe a member of the
+        Assembly (the description says so) and either carry the same birth year, or carry none and the name belongs to
+        exactly one member of the whole roster.
+    Returns (members attached, duplicate profiles absorbed).
+    """
+    members = load_assembly()
+    if not members:
+        return 0, 0
+    name_count = collections.Counter(m["name"] for m in members)
+    by_key, by_name = collections.defaultdict(list), collections.defaultdict(list)
+    for pid, profile in profiles.items():
+        by_key[(profile["name"], (profile.get("birth_date") or "")[:4])].append(pid)
+        by_name[profile["name"]].append(pid)
+    attached = absorbed = 0
+    taken = set()
+    for member in sorted(members, key=lambda m: m["id"]):
+        year, name = member.get("birth_year"), member["name"]
+        if not year:
+            continue
+        candidates = by_key.get((name, year), [])
+        wikidata = [pid for pid in candidates if pid.startswith("wd-Q")]
+        if len(wikidata) > 1:
+            continue
+        target = wikidata[0] if wikidata else next(iter([pid for pid in candidates if pid.startswith("p-")][:1]), None)
+        if not wikidata and len([pid for pid in candidates if pid.startswith("p-")]) != 1:
+            continue
+        if target is None or target in taken or target not in profiles:
+            continue
+        taken.add(target)
+        row = {k: member[k] for k in ("id", "current", "ages", "party", "district", "reelect", "switches", "lead", "passed", "co",
+                                      "votes", "committees", "homepage", "career", "terms") if member.get(k) not in (None, "", [])}
+        profiles[target]["assembly"] = row
+        attached += 1
+        for pid in by_name[name]:
+            if pid == target or pid not in profiles or pid in editorial or not (pid.startswith("p-") or pid.startswith("elite-")):
+                continue
+            old = profiles[pid]
+            if "국회의원" not in (old.get("description") or ""):
+                continue
+            old_year = (old.get("birth_date") or "")[:4]
+            if old_year and old_year != year:
+                continue
+            if not old_year and name_count[name] != 1:
+                continue
+            for field in ABSORB_FIELDS:
+                if old.get(field) and not profiles[target].get(field):
+                    profiles[target][field] = old[field]
+            aliases[pid] = target
+            del profiles[pid]
+            absorbed += 1
+    return attached, absorbed
+
+
 FILL_KEYS = ("photo_url", "birth_date", "educations", "birth_places", "awards", "family", "primary_org",
-             "positions", "party", "relatives", "website", "history", "field_evidence")
+             "positions", "party", "relatives", "website", "history", "field_evidence", "assembly")
 
 
 def info_level(p):
     """Honest label for how much a profile can say: full, basic or thin (name and a line only)."""
     signals = sum(1 for key in ("photo_url", "birth_date", "educations", "birth_places", "awards", "positions",
-                                "party", "relatives", "family", "history", "field_evidence", "website")
+                                "party", "relatives", "family", "history", "field_evidence", "website", "assembly")
                   if p.get(key))
     identified = p["id"].startswith("wd-Q") or bool(p.get("wikipedia_url"))
     if signals >= 6:
@@ -864,6 +936,7 @@ def build(output, commit, spotlight=True):
             profile["category"] = classify(profile)
         profile["category_kr"] = CATEGORIES[profile["category"]]
         filter_occupations(profile)
+    assembly_attached, assembly_absorbed = apply_assembly(profiles, aliases, editorial)
 
     # A curated legacy ID can point at a record that dedupe merged into another
     # representative: follow the chain and keep only redirects that resolve.
@@ -1042,7 +1115,8 @@ def build(output, commit, spotlight=True):
                                             for entry in profile.get("field_evidence", []) if entry.get("observed_at")),
                    "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
                    "indexable_profiles": sum(bool(profile.get("static_profile")) for profile in profiles.values()),
-                   "wikidata_facts_profiles": facts_merged},
+                   "wikidata_facts_profiles": facts_merged, "assembly_profiles": assembly_attached,
+                   "assembly_duplicates_absorbed": assembly_absorbed},
         "coverage": coverage,
         "history": {**history_counts, "by_kind": dict(history_kinds), "by_category": dict(history_categories)},
         "institutional_sources": institution_sources,
