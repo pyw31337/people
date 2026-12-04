@@ -342,8 +342,8 @@ async function check() {
       await page.waitForFunction(() => document.querySelectorAll('#cap-hold-top .cap-hold-row').length > 0);
       await page.fill('#hold-query', '');
     }
-    await page.fill('#cap-query', '삼성');
-    await page.waitForFunction(() => document.querySelectorAll('#cap-list .cap-row').length < 8);
+    await page.fill('#cap-query', '삼성전자');
+    await page.waitForFunction(() => document.querySelectorAll('#cap-list .cap-row').length < 3);
     await page.fill('#cap-query', '');
     await page.locator('#cap-list .cap-people summary').first().click();
     assert.ok(await page.locator('#cap-list .cap-people[open] li').count() >= 5, 'the filing roster opens');
