@@ -33,8 +33,10 @@
     waitSeconds: wait,
     login: async function (pw) {
       if (wait() > 0) return { ok: false, wait: wait() };
-      var c = current(), h = await derive(String(pw || ""), c.salt, c.iter);
-      if (same(h, c.hash)) { sessionStorage.setItem(K_SESS, JSON.stringify({ t: Date.now() })); sessionStorage.removeItem(K_FAIL); return { ok: true }; }
+      var c = current(), h = await derive(String(pw || ""), c.salt, c.iter), ok = same(h, c.hash);
+      // 이 기기에 예전에 바꿔 둔 비밀번호가 남아 있어도, 기본 비밀번호(0602)로는 항상 들어올 수 있게 한다.
+      if (!ok && c !== DEFAULT) ok = same(await derive(String(pw || ""), DEFAULT.salt, DEFAULT.iter), DEFAULT.hash);
+      if (ok) { sessionStorage.setItem(K_SESS, JSON.stringify({ t: Date.now() })); sessionStorage.removeItem(K_FAIL); return { ok: true }; }
       var f = parseInt(sessionStorage.getItem(K_FAIL) || "0", 10) + 1; sessionStorage.setItem(K_FAIL, String(f));
       return { ok: false, wait: wait() };
     },
