@@ -1,6 +1,6 @@
 import {
   avatar, canonicalProfileURL, categoryClass, clusterMembers, consumeLoginFragment, correctionLink,
-  directoryURL, element, evidenceBlock, evidenceFor, icon, link,
+  directoryURL, element, evidenceBlock, evidenceFor, getJSON, icon, link,
   loadProfile, monogram, portrait, privateFetch, profileURL, readWatch, renderAccount, searchURL, sourceLink,
   toggleWatch, validId, workButton
 } from './people-common.js';
@@ -26,6 +26,110 @@ function section(id, title, lede) {
   node.append(head);
   if (lede) node.append(element('p', lede, 'section-lede'));
   return node;
+}
+
+const historyKinds = {
+  career: '경력·학력', works: '작품·수상', activity: '공식 활동', report: '공개 활동 보도',
+  speech: '공식 연설문', quote: '발언 인용', research: '연구'
+};
+const historyFields = {
+  positions: '직책', primary_role: '직책', primary_org: '소속', teams: '소속 팀',
+  occupations: '직업', educations: '학력', degrees: '학위', awards: '수상', notable_works: '작품'
+};
+
+function historySection(person) {
+  const summary = person.history;
+  const block = section('s-timeline', '기록 타임라인',
+    `기록 ${summary.count.toLocaleString('ko-KR')}건 · 출처 주소 ${summary.source_count.toLocaleString('ko-KR')}개`);
+  const controls = element('div', null, 'history-controls');
+  const status = element('p', '', 'quiet');
+  status.setAttribute('role', 'status');
+  const list = element('ol', null, 'fact-list history-list');
+  const more = element('button', '기록 더 보기', 'text-button');
+  more.type = 'button';
+  more.hidden = true;
+  block.append(controls, status, list, more);
+  let records = [];
+  let shown = 12;
+  let kind = 'all';
+
+  function render() {
+    list.replaceChildren();
+    const selected = kind === 'all' ? records : records.filter(row => row.kind === kind);
+    for (const row of selected.slice(0, shown)) {
+      const item = element('li');
+      const stamp = row.start || row.end ? [row.start || '시작일 미상', row.end || ''].join('–').replace(/–$/, '') : row.date;
+      const label = [historyKinds[row.kind], historyFields[row.field], row.primary_quote ? '공식 원문' : row.quote ? '기사 제목 인용' : '']
+        .filter(Boolean).join(' · ');
+      item.append(element('span', [stamp, label].join(' · '), 'quiet'), element('strong', row.title));
+      if (row.detail) item.append(element('span', row.detail));
+      if (row.quote) item.append(element('blockquote', row.quote));
+      const links = element('ul', null, 'history-sources');
+      for (const source of row.sources) {
+        const redirect = new URL(source.url).hostname === 'news.google.com';
+        const a = sourceLink(source.publisher + (redirect ? ' · Google 뉴스 경유' : ''), source.url);
+        if (a) {
+          const li = element('li');
+          li.append(a);
+          links.append(li);
+        }
+      }
+      item.append(links);
+      if (row.cross_checked) item.append(element('span', '두 출처에서 같은 사실 확인', 'quiet'));
+      else if (row.source_domains > 1) item.append(element('span', `출처 도메인 ${row.source_domains}곳`, 'quiet'));
+      list.append(item);
+    }
+    more.hidden = shown >= selected.length;
+    status.textContent = `${selected.length}건 중 ${Math.min(shown, selected.length)}건 표시`;
+  }
+
+  more.addEventListener('click', () => {
+    shown += 12;
+    render();
+  });
+
+  async function load() {
+    status.textContent = '기록을 불러오는 중입니다.';
+    controls.replaceChildren();
+    try {
+      const payload = await getJSON('data/history/' + encodeURIComponent(person.id) + '.json');
+      if (payload.id !== person.id || !Array.isArray(payload.records)) throw new Error('Invalid history');
+      records = payload.records;
+      for (const [key, title] of [['all', '전체'], ...Object.entries(historyKinds)]) {
+        if (key !== 'all' && !records.some(row => row.kind === key)) continue;
+        const control = element('button', title, 'text-button');
+        control.type = 'button';
+        control.setAttribute('aria-pressed', key === kind ? 'true' : 'false');
+        control.addEventListener('click', () => {
+          kind = key;
+          shown = 12;
+          for (const button of controls.children) button.setAttribute('aria-pressed', String(button === control));
+          render();
+        });
+        controls.append(control);
+      }
+      render();
+    } catch {
+      status.textContent = '기록을 불러오지 못했습니다.';
+      const retry = element('button', '다시 시도', 'text-button');
+      retry.type = 'button';
+      retry.addEventListener('click', load, { once: true });
+      controls.append(retry);
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        load();
+      }
+    }, { rootMargin: '200px' });
+    observer.observe(block);
+  } else {
+    load();
+  }
+  return block;
 }
 
 function factItems(person, field, label, values, href) {
@@ -355,6 +459,7 @@ function renderSections(person) {
   sources.append(element('p', '공개 배포에는 재산·범죄·체납 같은 비공개 등급 자료가 포함되지 않습니다.', 'quiet'));
 
   sections.push(bio, career);
+  if (person.history?.count) sections.push(historySection(person));
   if (person.activities?.length) {
     const activity = section('s-activity', '의정활동');
     const list = element('ul', null, 'fact-list');
@@ -382,6 +487,7 @@ function renderSections(person) {
   const links = [['이력', 's-bio'], ['경력', 's-career'], ['작품', 's-works'], ['학연', 's-school'],
     ['지연', 's-region'], ['인척', 's-family'], ['관계 지도', 'atlas'], ['출처', 's-sources']];
   if (person.activities?.length) links.splice(2, 0, ['의정활동', 's-activity']);
+  if (person.history?.count) links.splice(2, 0, ['기록 타임라인', 's-timeline']);
   if (privateData?.facts) links.push(['비공개 원장', 's-private']);
   for (const [label, id] of links) {
     const a = link(label, location.pathname + location.search + '#' + id);

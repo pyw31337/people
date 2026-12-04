@@ -3,11 +3,14 @@ import json
 import re
 import sys
 from pathlib import Path
+from collections import Counter
 from xml.etree import ElementTree
 
 # (이름, 출생연도)가 같아도 서로 다른 인물 — 다시 합쳐지면 배포를 멈춘다.
 KNOWN_NAMESAKES = [("wd-Q28699707", "wd-Q20444960")]  # 김민재: 축구 선수 / 배우
 from build_public_site import CANONICAL_QID, EXACT_BUCKETS, SITE_URL, bucket, exact_bucket, external, is_private, search_text
+
+from person_history import valid_date
 
 QID_NAME = re.compile(r"^(?:wd:)?Q\d+$")
 
@@ -134,6 +137,34 @@ def verify(root):
     for pid, entries in read("data/updates.json").items():
         check(pid in profiles and bool(entries) and all(external(entry["url"]) for entry in entries),
               f"Invalid public update: {pid}")
+    history_counts, history_kinds, history_categories = Counter(), Counter(), Counter()
+    for pid, profile in profiles.items():
+        summary = profile.get("history")
+        if not summary:
+            continue
+        path = f"data/history/{pid}.json"
+        expected.add(path)
+        payload = read(path)
+        records = payload["records"]
+        check(pid == payload["id"] and len(records) == summary["count"] > 0, f"Invalid timeline count: {pid}")
+        counts, urls = Counter(), set()
+        for row in records:
+            check(row["kind"] in {"career", "works", "activity", "report", "quote", "research", "speech"}
+                  and valid_date(row["date"]) and row["title"], f"Invalid timeline record: {pid}")
+            check(row["sources"] and all(external(src.get("url")) and src.get("publisher") for src in row["sources"]),
+                  f"Timeline record without a public source: {pid}")
+            check(row["kind"] != "quote" or row.get("quote"), f"Unattributed quote: {pid}")
+            urls.update(src["url"] for src in row["sources"])
+            counts.update([row["kind"]])
+        multiple = sum(row["source_domains"] > 1 for row in records)
+        cross_checked = sum(bool(row.get("cross_checked")) for row in records)
+        check(all(not row.get("cross_checked") or row["source_domains"] >= 2 for row in records), f"Invalid cross-check: {pid}")
+        check(dict(counts) == summary["kinds"] and len(urls) == summary["source_count"]
+              and multiple == summary["multiple_domains"] and cross_checked == summary["cross_checked"], f"Invalid timeline summary: {pid}")
+        history_counts.update({"people": 1, "records": len(records), "multiple_domains": multiple, "cross_checked": cross_checked})
+        history_categories.update([profile["category"]])
+        history_kinds.update(counts)
+    check(meta["history"] == {**history_counts, "by_kind": dict(history_kinds), "by_category": dict(history_categories)}, "Invalid site timeline totals")
     expected.update(work_paths)
     feed = read("data/feed/people.public.v1.json")
     check(feed["contract"] == "people.public.v1" and feed["count"] == len(feed["people"]), "Invalid NewsBoard feed")

@@ -1,0 +1,364 @@
+{
+  "wd-Q12612463": [
+    {
+      "date": "2025-06-04",
+      "kind": "career",
+      "title": "대한민국 제21대 대통령 취임",
+      "sources": [
+        {
+          "publisher": "청와대 취임사 원문",
+          "url": "https://www.president.go.kr/speeches/Bzz5ajsK",
+          "kind": "institution"
+        },
+        {
+          "publisher": "문화체육관광부 코리아넷",
+          "url": "https://www.korea.net/NewsFocus/policies/view?articleId=272644",
+          "kind": "institution"
+        }
+      ],
+      "cross_checked": true,
+      "statement": [
+        "positions",
+        "Q6296418",
+        "2025-06-04"
+      ]
+    },
+    {
+      "date": "2025-06-04",
+      "kind": "quote",
+      "title": "대한민국 제21대 대통령 취임사",
+      "sources": [
+        {
+          "publisher": "청와대 취임사 원문",
+          "url": "https://www.president.go.kr/speeches/Bzz5ajsK",
+          "kind": "institution"
+        }
+      ],
+      "quote": "여러분이 선택해 주신 대한민국 제21대 대통령 이재명 인사드립니다."
+    },
+    {
+      "date": "2022",
+      "kind": "career",
+      "title": "제21·22대 국회의원",
+      "sources": [
+        {
+          "publisher": "청와대 공식 약력",
+          "url": "https://en.president.go.kr/president",
+          "kind": "institution"
+        }
+      ],
+      "detail": "인천 계양구을 · 2022–2025",
+      "statement": [
+        "positions",
+        "Q14850694",
+        "2022-06-02"
+      ]
+    },
+    {
+      "date": "2018",
+      "kind": "career",
+      "title": "민선 7기 경기도지사",
+      "sources": [
+        {
+          "publisher": "청와대 공식 약력",
+          "url": "https://en.president.go.kr/president",
+          "kind": "institution"
+        }
+      ],
+      "detail": "2018–2021",
+      "statement": [
+        "positions",
+        "Q12583545",
+        "2018-07-01"
+      ]
+    },
+    {
+      "date": "2010",
+      "kind": "career",
+      "title": "민선 5·6기 성남시장",
+      "sources": [
+        {
+          "publisher": "청와대 공식 약력",
+          "url": "https://en.president.go.kr/president",
+          "kind": "institution"
+        }
+      ],
+      "detail": "2010–2018"
+    },
+    {
+      "date": "1989",
+      "kind": "career",
+      "title": "사법연수원 18기 수료",
+      "sources": [
+        {
+          "publisher": "청와대 공식 약력",
+          "url": "https://en.president.go.kr/president",
+          "kind": "institution"
+        }
+      ]
+    },
+    {
+      "date": "1986-02",
+      "kind": "career",
+      "title": "중앙대학교 법학 학사",
+      "sources": [
+        {
+          "publisher": "청와대 공식 약력",
+          "url": "https://en.president.go.kr/president",
+          "kind": "institution"
+        }
+      ]
+    }
+  ],
+  "wd-Q495980": [
+    {
+      "date": "2020-02-09",
+      "kind": "works",
+      "title": "《기생충》 아카데미 감독상 수상",
+      "sources": [
+        {
+          "publisher": "미국 영화예술과학아카데미",
+          "url": "https://www.oscars.org/oscars/ceremonies/2020",
+          "kind": "institution"
+        },
+        {
+          "publisher": "칸 영화제 보도자료",
+          "url": "https://www.festival-cannes.com/en/press/press-releases/parasite-the-2019-palme-d-or-winner-triumphs-at-the-oscars-2020/",
+          "kind": "secondary"
+        }
+      ],
+      "cross_checked": true,
+      "statement": [
+        "awards",
+        "Q103360",
+        "2020-02-10"
+      ]
+    },
+    {
+      "date": "2019",
+      "kind": "works",
+      "title": "《기생충》 칸 영화제 황금종려상 수상",
+      "sources": [
+        {
+          "publisher": "칸 영화제",
+          "url": "https://www.festival-cannes.com/en/f/gisaengchung/",
+          "kind": "institution"
+        },
+        {
+          "publisher": "영화진흥위원회",
+          "url": "https://koreanfilm.or.kr/eng/news/news.jsp?blbdComCd=601006&mode=VIEW&seq=5219",
+          "kind": "secondary"
+        }
+      ],
+      "cross_checked": true,
+      "statement": [
+        "awards",
+        "Q179808",
+        "2019"
+      ]
+    },
+    {
+      "date": "2020-02-09",
+      "kind": "works",
+      "title": "《기생충》 아카데미 작품상 공동 수상",
+      "sources": [
+        {
+          "publisher": "미국 영화예술과학아카데미",
+          "url": "https://www.oscars.org/oscars/ceremonies/2020",
+          "kind": "institution"
+        },
+        {
+          "publisher": "CJ ENM 공식 보도자료",
+          "kind": "institution",
+          "url": "https://cjenm.com/en/news/parasite-rewrites-korea-film-history-and-oscars-history--by-winning-four-academy-awards-best-picture-best-director-best-original-screenplay-and-best-international-feature-film/"
+        }
+      ],
+      "cross_checked": true,
+      "statement": [
+        "awards",
+        "Q102427",
+        "2020-02-10"
+      ]
+    },
+    {
+      "date": "2020-02-09",
+      "kind": "works",
+      "title": "《기생충》 아카데미 각본상 공동 수상",
+      "sources": [
+        {
+          "publisher": "미국 영화예술과학아카데미",
+          "url": "https://www.oscars.org/oscars/ceremonies/2020",
+          "kind": "institution"
+        },
+        {
+          "publisher": "CJ ENM 공식 보도자료",
+          "kind": "institution",
+          "url": "https://cjenm.com/en/news/parasite-rewrites-korea-film-history-and-oscars-history--by-winning-four-academy-awards-best-picture-best-director-best-original-screenplay-and-best-international-feature-film/"
+        }
+      ],
+      "cross_checked": true,
+      "statement": [
+        "awards",
+        "Q41417",
+        "2020-02-10"
+      ]
+    }
+  ],
+  "wd-Q28699707": [
+    {
+      "date": "2023-07-18",
+      "kind": "career",
+      "title": "FC 바이에른 뮌헨 입단",
+      "sources": [
+        {
+          "publisher": "FC 바이에른 공식 선수 기록",
+          "url": "https://fcbayern.com/en/teams/first-team/minjae-kim",
+          "kind": "institution"
+        },
+        {
+          "publisher": "FC 바이에른 영입 발표",
+          "url": "https://fcbayern.com/de/news/2023/07/fc-bayern-verpflichtet-minjae-kim",
+          "kind": "institution"
+        }
+      ],
+      "statement": [
+        "teams",
+        "Q15789",
+        "2023-07-18"
+      ]
+    },
+    {
+      "date": "2023",
+      "kind": "works",
+      "title": "2022–23 세리에 A 우승 및 최우수 수비수",
+      "sources": [
+        {
+          "publisher": "FC 바이에른 공식 선수 기록",
+          "url": "https://fcbayern.com/en/teams/first-team/minjae-kim",
+          "kind": "institution"
+        }
+      ]
+    }
+  ],
+  "wd-Q7186": [
+    {
+      "date": "1911",
+      "kind": "works",
+      "title": "노벨 화학상 수상",
+      "sources": [
+        {
+          "publisher": "노벨상 공식 기록",
+          "url": "https://www.nobelprize.org/prizes/chemistry/1911/marie-curie/facts/",
+          "kind": "institution"
+        }
+      ],
+      "detail": "라듐과 폴로늄의 발견 및 라듐 분리",
+      "statement": [
+        "awards",
+        "Q44585",
+        "1911"
+      ]
+    },
+    {
+      "date": "1903",
+      "kind": "works",
+      "title": "노벨 물리학상 공동 수상",
+      "sources": [
+        {
+          "publisher": "노벨상 공식 기록",
+          "url": "https://www.nobelprize.org/prizes/physics/1903/marie-curie/facts/",
+          "kind": "institution"
+        }
+      ],
+      "detail": "방사선 현상 연구",
+      "statement": [
+        "awards",
+        "Q38104",
+        "1903"
+      ]
+    }
+  ],
+  "wd-Q12615264": [
+    {
+      "date": "2018-11-21",
+      "kind": "career",
+      "title": "인터폴 총재 선출",
+      "detail": "2018–2021",
+      "sources": [
+        {
+          "publisher": "인터폴 총회 발표",
+          "kind": "institution",
+          "url": "https://www.interpol.int/en/News-and-Events/News/2018/INTERPOL-s-General-Assembly-elects-Kim-Jong-Yang-as-new-President"
+        },
+        {
+          "publisher": "인터폴 역대 총재",
+          "kind": "institution",
+          "url": "https://www.interpol.int/en/Who-we-are/Our-history/Former-Presidents"
+        }
+      ]
+    },
+    {
+      "date": "2015",
+      "kind": "career",
+      "title": "인터폴 아시아 담당 부총재",
+      "sources": [
+        {
+          "publisher": "인터폴 총회 발표",
+          "kind": "institution",
+          "url": "https://www.interpol.int/en/News-and-Events/News/2018/INTERPOL-s-General-Assembly-elects-Kim-Jong-Yang-as-new-President"
+        }
+      ]
+    },
+    {
+      "date": "2011",
+      "kind": "career",
+      "title": "인터폴 대한민국 국가중앙사무국장",
+      "detail": "2011–2012",
+      "sources": [
+        {
+          "publisher": "인터폴 총회 발표",
+          "kind": "institution",
+          "url": "https://www.interpol.int/en/News-and-Events/News/2018/INTERPOL-s-General-Assembly-elects-Kim-Jong-Yang-as-new-President"
+        }
+      ]
+    }
+  ],
+  "wd-Q488084": [
+    {
+      "date": "2014-02-22",
+      "kind": "career",
+      "title": "추기경 서임",
+      "sources": [
+        {
+          "publisher": "교황청 약력",
+          "kind": "institution",
+          "url": "https://www.vatican.va/news_services/press/documentazione/documents/cardinali_biografie/cardinali_bio_yeom-soo-jung_a_en.html"
+        }
+      ]
+    },
+    {
+      "date": "2012-05-10",
+      "kind": "career",
+      "title": "천주교 서울대교구장 임명",
+      "sources": [
+        {
+          "publisher": "교황청 약력",
+          "kind": "institution",
+          "url": "https://www.vatican.va/news_services/press/documentazione/documents/cardinali_biografie/cardinali_bio_yeom-soo-jung_a_en.html"
+        }
+      ]
+    },
+    {
+      "date": "1970-12-08",
+      "kind": "career",
+      "title": "사제 서품",
+      "sources": [
+        {
+          "publisher": "교황청 약력",
+          "kind": "institution",
+          "url": "https://www.vatican.va/news_services/press/documentazione/documents/cardinali_biografie/cardinali_bio_yeom-soo-jung_a_en.html"
+        }
+      ]
+    }
+  ]
+}

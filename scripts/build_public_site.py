@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SITE_URL = "https://pyw31337.github.io/people/"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from person_history import evidence_key, timeline
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
 CATEGORIES = {
     "politics": "정치·행정", "business": "기업·경제", "culture": "문화·예술",
@@ -675,10 +676,9 @@ def build(output, commit, spotlight=True):
         if not profile:
             continue
         current = profile.setdefault("field_evidence", [])
-        # One document per field is enough: curated entries (added first) win over collected ones.
-        seen = {(entry.get("field"), entry.get("url")) for entry in current}
+        seen = {evidence_key(entry) for entry in current}
         for entry in entries:
-            key = (entry.get("field"), entry.get("url"))
+            key = evidence_key(entry)
             if key not in seen and external(entry.get("url")) and entry.get("publisher") and entry.get("value"):
                 current.append(entry)
                 seen.add(key)
@@ -728,6 +728,30 @@ def build(output, commit, spotlight=True):
             credits.append({**credit, "id": pid, "photo": profiles.get(pid, {}).get("photo_url", "")})
         work["credits"] = credits
         emit(output, f"data/works/{work['id']}.json", work)
+
+    history_path = DATA / "evidence" / "newsboard_history.json"
+    news_reports = load(history_path).get("records", {}) if history_path.exists() else {}
+    curated_history = load(DATA / "editorial_history.json")
+    speech_path = DATA / "evidence" / "official_speeches.json"
+    speech_board = load(speech_path) if speech_path.exists() else {}
+    researchers = {row["id"]: row for row in load(DATA / "researcher_identifiers.json").get("items", [])}
+    history_counts, history_kinds = collections.Counter(), collections.Counter()
+    history_categories = collections.Counter()
+    for pid, profile in profiles.items():
+        if not (profile.get("field_evidence") or profile.get("works") or profile.get("activities")
+                or pid in news_reports or pid in curated_history or pid in researchers or pid == speech_board.get("id")):
+            continue
+        rows, summary = timeline(profile, news_reports.get(pid, []), curated_history.get(pid, []),
+                                 researchers.get(pid), external,
+                                 speech_board["records"].values() if pid == speech_board.get("id") else ())
+        if not rows:
+            continue
+        profile["history"] = summary
+        emit(output, f"data/history/{pid}.json", {"id": pid, "records": rows})
+        history_counts.update({"people": 1, "records": len(rows), "multiple_domains": summary["multiple_domains"],
+                               "cross_checked": summary["cross_checked"]})
+        history_categories.update([profile["category"]])
+        history_kinds.update(summary["kinds"])
 
     # GitHub Pages caches assets for ten minutes; versioning every asset URL with
     # the commit keeps a fresh HTML document from pairing with stale scripts.
@@ -828,6 +852,7 @@ def build(output, commit, spotlight=True):
                                             for entry in profile.get("field_evidence", []) if entry.get("observed_at")),
                    "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
                    "indexable_profiles": len(static_urls)},
+        "history": {**history_counts, "by_kind": dict(history_kinds), "by_category": dict(history_categories)},
         "categories": CATEGORIES,
         "featured": [profiles[pid] for pid, entry in editorial.items() if entry.get("featured") and pid in profiles],
         "picks": picks,

@@ -109,13 +109,27 @@ jobs:
         timeout-minutes: 20
         run: python3 scripts/resolve_qid_names.py
 
-      - name: Statement sources for politicians and film people
+      - name: Collect statement sources across all categories
         continue-on-error: true
         timeout-minutes: 20
-        run: python3 scripts/collect_statement_evidence.py --limit 1500
+        run: python3 scripts/collect_statement_evidence.py --limit 800
 
-      - name: Enrich researcher identifiers
-        run: python3 scripts/enrich_openalex_identifiers.py --limit 25 || true
+      - name: Collect public NewsBoard history by canonical ID
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python3 scripts/collect_newsboard_history.py --limit 80
+
+      - name: Refresh official speech index
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 scripts/collect_official_speeches.py
+
+      - name: Collect publications by confirmed researcher ID
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python3 scripts/enrich_openalex_identifiers.py --limit 100
 
       - name: Private-tier facts to the private API (not git)
         if: vars.PEOPLE_PRIVATE_API != '' && github.ref == 'refs/heads/main'

@@ -1,2953 +1,665 @@
 {
-  "schema": "letspeople.openalex_identifiers.v1",
-  "generated_at": "2026-12-03T15:02:02.774977+09:00",
-  "source": "api.openalex.org/authors + wikidata_profiles",
-  "counts": {
-    "queried": 87,
-    "matched": 83,
-    "with_orcid": 24,
-    "new_batch_size": 25,
-    "new_batch_matched": 24,
-    "total_citations_indexed": 3483556
+  "checked": {
+    "wd-Q101740": "2026-12-04",
+    "wd-Q10261": "2026-12-04",
+    "wd-Q103591": "2026-12-04",
+    "wd-Q103835": "2026-12-04",
+    "wd-Q104104": "2026-12-04",
+    "wd-Q1043": "2026-12-04",
+    "wd-Q104668": "2026-12-04",
+    "wd-Q104705": "2026-12-04",
+    "wd-Q106399": "2026-12-04",
+    "wd-Q107420": "2026-12-04",
+    "wd-Q107609": "2026-12-04",
+    "wd-Q109588": "2026-12-04",
+    "wd-Q115490": "2026-12-04",
+    "wd-Q11628": "2026-12-04",
+    "wd-Q11753": "2026-12-04",
+    "wd-Q11812": "2026-12-04",
+    "wd-Q122290": "2026-12-04",
+    "wd-Q122366": "2026-12-04",
+    "wd-Q122392": "2026-12-04",
+    "wd-Q122972": "2026-12-04",
+    "wd-Q1230": "2026-12-04",
+    "wd-Q125249": "2026-12-04",
+    "wd-Q1257": "2026-12-04",
+    "wd-Q1259": "2026-12-04",
+    "wd-Q1260": "2026-12-04",
+    "wd-Q126462": "2026-12-04",
+    "wd-Q12688": "2026-12-04",
+    "wd-Q12735": "2026-12-04",
+    "wd-Q127398": "2026-12-04",
+    "wd-Q128538": "2026-12-04",
+    "wd-Q12973": "2026-12-04",
+    "wd-Q12983": "2026-12-04",
+    "wd-Q131018": "2026-12-04",
+    "wd-Q131117": "2026-12-04",
+    "wd-Q131171": "2026-12-04",
+    "wd-Q13133": "2026-12-04",
+    "wd-Q132537": "2026-12-04",
+    "wd-Q133009": "2026-12-04",
+    "wd-Q134942": "2026-12-04",
+    "wd-Q13515": "2026-12-04",
+    "wd-Q137106": "2026-12-04",
+    "wd-Q1399": "2026-12-04",
+    "wd-Q150526": "2026-12-04",
+    "wd-Q150630": "2026-12-04",
+    "wd-Q150989": "2026-12-04",
+    "wd-Q15118973": "2026-12-04",
+    "wd-Q151403": "2026-12-04",
+    "wd-Q151820": "2026-12-04",
+    "wd-Q151911": "2026-12-04",
+    "wd-Q152187": "2026-12-04",
+    "wd-Q152441": "2026-12-04",
+    "wd-Q15257": "2026-12-04",
+    "wd-Q153159": "2026-12-04",
+    "wd-Q153238": "2026-12-04",
+    "wd-Q154014": "2026-12-04",
+    "wd-Q155375": "2026-12-04",
+    "wd-Q155794": "2026-12-04",
+    "wd-Q155824": "2026-12-04",
+    "wd-Q155914": "2026-12-04",
+    "wd-Q156201": "2026-12-04",
+    "wd-Q156379": "2026-12-04",
+    "wd-Q157056": "2026-12-04",
+    "wd-Q157701": "2026-12-04",
+    "wd-Q1589": "2026-12-04",
+    "wd-Q15975": "2026-12-04",
+    "wd-Q16389": "2026-12-04",
+    "wd-Q164004": "2026-12-04",
+    "wd-Q164396": "2026-12-04",
+    "wd-Q16597": "2026-12-04",
+    "wd-Q16628": "2026-12-04",
+    "wd-Q1673706": "2026-12-04",
+    "wd-Q167852": "2026-12-04",
+    "wd-Q168041": "2026-12-04",
+    "wd-Q169234": "2026-12-04",
+    "wd-Q169352": "2026-12-04",
+    "wd-Q170267": "2026-12-04",
+    "wd-Q170512": "2026-12-04",
+    "wd-Q170842": "2026-12-04",
+    "wd-Q171730": "2026-12-04",
+    "wd-Q172140": "2026-12-04",
+    "wd-Q172254": "2026-12-04",
+    "wd-Q17280087": "2026-12-04",
+    "wd-Q172916": "2026-12-04",
+    "wd-Q177681": "2026-12-04",
+    "wd-Q178106": "2026-12-04",
+    "wd-Q178577": "2026-12-04",
+    "wd-Q179759": "2026-12-04",
+    "wd-Q180350": "2026-12-04",
+    "wd-Q180468": "2026-12-04",
+    "wd-Q181383": "2026-12-04",
+    "wd-Q182046": "2026-12-04",
+    "wd-Q182964": "2026-12-04",
+    "wd-Q183246": "2026-12-04",
+    "wd-Q184530": "2026-12-04",
+    "wd-Q184659": "2026-12-04",
+    "wd-Q184945": "2026-12-04",
+    "wd-Q185007": "2026-12-04",
+    "wd-Q185150": "2026-12-04",
+    "wd-Q185832": "2026-12-04",
+    "wd-Q185914": "2026-12-04",
+    "wd-Q186042": "2026-12-04",
+    "wd-Q188803": "2026-12-04",
+    "wd-Q189006": "2026-12-04",
+    "wd-Q189081": "2026-12-04",
+    "wd-Q189488": "2026-12-04",
+    "wd-Q192151": "2026-12-04",
+    "wd-Q192374": "2026-12-04",
+    "wd-Q192651": "2026-12-04",
+    "wd-Q192688": "2026-12-04",
+    "wd-Q192706": "2026-12-04",
+    "wd-Q193116": "2026-12-04",
+    "wd-Q193300": "2026-12-04",
+    "wd-Q193550": "2026-12-04",
+    "wd-Q193635": "2026-12-04",
+    "wd-Q193670": "2026-12-04",
+    "wd-Q19581": "2026-12-04",
+    "wd-Q200101": "2026-12-04",
+    "wd-Q200136": "2026-12-04",
+    "wd-Q202136": "2026-12-04",
+    "wd-Q204733": "2026-12-04",
+    "wd-Q208230": "2026-12-04",
+    "wd-Q208468": "2026-12-04",
+    "wd-Q211787": "2026-12-04",
+    "wd-Q213504": "2026-12-04",
+    "wd-Q214851": "2026-12-04",
+    "wd-Q218311": "2026-12-04",
+    "wd-Q218575": "2026-12-04",
+    "wd-Q22670": "2026-12-04",
+    "wd-Q227897": "2026-12-04",
+    "wd-Q23": "2026-12-04",
+    "wd-Q231402": "2026-12-04",
+    "wd-Q232024": "2026-12-04",
+    "wd-Q232308": "2026-12-04",
+    "wd-Q232876": "2026-12-04",
+    "wd-Q233205": "2026-12-04",
+    "wd-Q233965": "2026-12-04",
+    "wd-Q233976": "2026-12-04",
+    "wd-Q234572": "2026-12-04",
+    "wd-Q234590": "2026-12-04",
+    "wd-Q234888": "2026-12-04",
+    "wd-Q236236": "2026-12-04",
+    "wd-Q237160": "2026-12-04",
+    "wd-Q23810": "2026-12-04",
+    "wd-Q238514": "2026-12-04",
+    "wd-Q2496": "2026-12-04",
+    "wd-Q2518": "2026-12-04",
+    "wd-Q25351": "2026-12-04",
+    "wd-Q2538": "2026-12-04",
+    "wd-Q2563": "2026-12-04",
+    "wd-Q25820": "2026-12-04",
+    "wd-Q2594": "2026-12-04",
+    "wd-Q2757": "2026-12-04",
+    "wd-Q27645": "2026-12-04",
+    "wd-Q302835": "2026-12-04",
+    "wd-Q305177": "2026-12-04",
+    "wd-Q307": "2026-12-04",
+    "wd-Q320": "2026-12-04",
+    "wd-Q33760": "2026-12-04",
+    "wd-Q34091": "2026-12-04",
+    "wd-Q34286": "2026-12-04",
+    "wd-Q34296": "2026-12-04",
+    "wd-Q34448": "2026-12-04",
+    "wd-Q34670": "2026-12-04",
+    "wd-Q34787": "2026-12-04",
+    "wd-Q34969": "2026-12-04",
+    "wd-Q35236": "2026-12-04",
+    "wd-Q35610": "2026-12-04",
+    "wd-Q35648": "2026-12-04",
+    "wd-Q36488": "2026-12-04",
+    "wd-Q37064": "2026-12-04",
+    "wd-Q37103": "2026-12-04",
+    "wd-Q37193": "2026-12-04",
+    "wd-Q37388": "2026-12-04",
+    "wd-Q37621": "2026-12-04",
+    "wd-Q37682": "2026-12-04",
+    "wd-Q38484": "2026-12-04",
+    "wd-Q39246": "2026-12-04",
+    "wd-Q39803": "2026-12-04",
+    "wd-Q39837": "2026-12-04",
+    "wd-Q39978": "2026-12-04",
+    "wd-Q40722": "2026-12-04",
+    "wd-Q40852": "2026-12-04",
+    "wd-Q41239": "2026-12-04",
+    "wd-Q4128": "2026-12-04",
+    "wd-Q41568": "2026-12-04",
+    "wd-Q41914": "2026-12-04",
+    "wd-Q42544": "2026-12-04",
+    "wd-Q43330": "2026-12-04",
+    "wd-Q43689": "2026-12-04",
+    "wd-Q43969": "2026-12-04",
+    "wd-Q440": "2026-12-04",
+    "wd-Q44331": "2026-12-04",
+    "wd-Q44461": "2026-12-04",
+    "wd-Q450317": "2026-12-04",
+    "wd-Q4631": "2026-12-04",
+    "wd-Q47480": "2026-12-04",
+    "wd-Q48246": "2026-12-04",
+    "wd-Q48301": "2026-12-04",
+    "wd-Q483382": "2026-12-04",
+    "wd-Q49325": "2026-12-04",
+    "wd-Q493956": "2026-12-04",
+    "wd-Q50020": "2026-12-04",
+    "wd-Q51008": "2026-12-04",
+    "wd-Q5208": "2026-12-04",
+    "wd-Q5264": "2026-12-04",
+    "wd-Q52920": "2026-12-04",
+    "wd-Q5327": "2026-12-04",
+    "wd-Q53713": "2026-12-04",
+    "wd-Q5679": "2026-12-04",
+    "wd-Q5685": "2026-12-04",
+    "wd-Q57089": "2026-12-04",
+    "wd-Q57100": "2026-12-04",
+    "wd-Q57106": "2026-12-04",
+    "wd-Q57109": "2026-12-04",
+    "wd-Q57128": "2026-12-04",
+    "wd-Q57191": "2026-12-04",
+    "wd-Q57192": "2026-12-04",
+    "wd-Q57258": "2026-12-04",
+    "wd-Q57276": "2026-12-04",
+    "wd-Q57284": "2026-12-04",
+    "wd-Q57321": "2026-12-04",
+    "wd-Q57379": "2026-12-04",
+    "wd-Q57398": "2026-12-04",
+    "wd-Q57436": "2026-12-04",
+    "wd-Q5752": "2026-12-04",
+    "wd-Q57530": "2026-12-04",
+    "wd-Q57625": "2026-12-04",
+    "wd-Q57808": "2026-12-04",
+    "wd-Q5809": "2026-12-04",
+    "wd-Q58198": "2026-12-04",
+    "wd-Q58577": "2026-12-04",
+    "wd-Q58720": "2026-12-04",
+    "wd-Q5879": "2026-12-04",
+    "wd-Q58978": "2026-12-04",
+    "wd-Q59736": "2026-12-04",
+    "wd-Q60024": "2026-12-04",
+    "wd-Q60093": "2026-12-04",
+    "wd-Q60772": "2026-12-04",
+    "wd-Q619": "2026-12-04",
+    "wd-Q6279": "2026-12-04",
+    "wd-Q62891": "2026-12-04",
+    "wd-Q6294": "2026-12-04",
+    "wd-Q66107": "2026-12-04",
+    "wd-Q6694": "2026-12-04",
+    "wd-Q6701": "2026-12-04",
+    "wd-Q70991": "2026-12-04",
+    "wd-Q7177": "2026-12-04",
+    "wd-Q7186": "2026-12-04",
+    "wd-Q72292": "2026-12-04",
+    "wd-Q73058": "2026-12-04",
+    "wd-Q7426": "2026-12-04",
+    "wd-Q7504": "2026-12-04",
+    "wd-Q75784": "2026-12-04",
+    "wd-Q75828": "2026-12-04",
+    "wd-Q75847": "2026-12-04",
+    "wd-Q7604": "2026-12-04",
+    "wd-Q762": "2026-12-04",
+    "wd-Q76359": "2026-12-04",
+    "wd-Q76373": "2026-12-04",
+    "wd-Q76425": "2026-12-04",
+    "wd-Q76432": "2026-12-04",
+    "wd-Q76464": "2026-12-04",
+    "wd-Q76509": "2026-12-04",
+    "wd-Q76586": "2026-12-04",
+    "wd-Q76604": "2026-12-04",
+    "wd-Q76606": "2026-12-04",
+    "wd-Q76614": "2026-12-04",
+    "wd-Q76641": "2026-12-04",
+    "wd-Q77142": "2026-12-04",
+    "wd-Q77148": "2026-12-04",
+    "wd-Q77888": "2026-12-04",
+    "wd-Q78477": "2026-12-04",
+    "wd-Q78478": "2026-12-04",
+    "wd-Q78481": "2026-12-04",
+    "wd-Q78492": "2026-12-04",
+    "wd-Q78496": "2026-12-04",
+    "wd-Q78869": "2026-12-04",
+    "wd-Q8011": "2026-12-04",
+    "wd-Q82083": "2026-12-04",
+    "wd-Q82934": "2026-12-04",
+    "wd-Q83297": "2026-12-04",
+    "wd-Q83326": "2026-12-04",
+    "wd-Q83333": "2026-12-04",
+    "wd-Q83375": "2026-12-04",
+    "wd-Q83428": "2026-12-04",
+    "wd-Q835": "2026-12-04",
+    "wd-Q83557": "2026-12-04",
+    "wd-Q84405": "2026-12-04",
+    "wd-Q84412": "2026-12-04",
+    "wd-Q8573": "2026-12-04",
+    "wd-Q8620": "2026-12-04",
+    "wd-Q8743": "2026-12-04",
+    "wd-Q8778": "2026-12-04",
+    "wd-Q9041": "2026-12-04",
+    "wd-Q9061": "2026-12-04",
+    "wd-Q9095": "2026-12-04",
+    "wd-Q9099": "2026-12-04",
+    "wd-Q9123": "2026-12-04",
+    "wd-Q93128": "2026-12-04",
+    "wd-Q93153": "2026-12-04",
+    "wd-Q9317": "2026-12-04",
+    "wd-Q9353": "2026-12-04",
+    "wd-Q937": "2026-12-04",
+    "wd-Q9387": "2026-12-04",
+    "wd-Q9513": "2026-12-04",
+    "wd-Q997": "2026-12-04"
   },
+  "generated_at": "2026-12-04",
   "items": [
     {
-      "id": "wd-Q212082",
-      "name_ko": "요슈아 벤지오",
-      "name_en": "Yoshua Bengio",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q212082",
+      "id": "wd-Q104104",
+      "name_ko": "안드레 가임",
+      "observed_at": "2026-12-04",
       "openalex": {
-        "openalex_id": "https://openalex.org/A5086198262",
-        "orcid": "https://orcid.org/0000-0002-9322-3515",
-        "display_name": "Yoshua Bengio",
-        "works_count": 1441,
-        "cited_by_count": 763809,
-        "affiliations": [
+        "display_name": "Andre K. Geim",
+        "openalex_id": "https://openalex.org/A5058357018",
+        "orcid": "https://orcid.org/0000-0003-2861-8331",
+        "publications": [
           {
-            "institution": "Canadian Institute for Advanced Research",
-            "ror": "https://ror.org/01sdtdd95",
-            "country": "CA",
-            "years_range": "2013~2026"
+            "date": "2026-11-18",
+            "title": "Flat-band-induced integer doping and phase transition in monolayer graphene",
+            "url": "https://doi.org/10.1038/s41586-026-11254-4"
           },
           {
-            "institution": "University of Southern California",
-            "ror": "https://ror.org/03taz7m60",
-            "country": "US",
-            "years_range": "2016~2016"
+            "date": "2026-11-06",
+            "title": "Momentum-space engineering in van der Waals heterostructures",
+            "url": "https://doi.org/10.48550/arxiv.2611.09285"
           },
           {
-            "institution": "Jagiellonian University",
-            "ror": "https://ror.org/03bqmcz70",
-            "country": "PL",
-            "years_range": "2018~2018"
+            "date": "2026-10-27",
+            "title": "Water at the molecular frontier",
+            "url": "https://doi.org/10.48550/arxiv.2610.37581"
           },
           {
-            "institution": "AT&T (United States)",
-            "ror": "https://ror.org/02bbd5539",
-            "country": "US",
-            "years_range": "1993~2014"
+            "date": "2026-08-17",
+            "title": "Coulomb Screening of Superconductivity in Magic-Angle Graphene",
+            "url": "https://doi.org/10.1103/z9qg-287y"
           },
           {
-            "institution": "Microsoft (United States)",
-            "ror": "https://ror.org/00d0nc645",
-            "country": "US",
-            "years_range": "2013~2026"
+            "date": "2026-08-07",
+            "title": "Simultaneous nanoscale imaging of local conductivity and chemical potential in a quantum Hall isospin ferromagnet",
+            "url": "https://doi.org/10.6084/m9.figshare.32412321"
           }
         ],
-        "verify_method": "openalex_name_plus_org"
+        "verify_method": "wikidata_orcid",
+        "works_count": 554
       }
     },
     {
-      "id": "wd-Q54913",
-      "name_ko": "제프리 힌턴",
-      "name_en": "Geoffrey Hinton",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q54913",
+      "id": "wd-Q107420",
+      "name_ko": "셸던 리 글래쇼",
+      "observed_at": "2026-12-04",
       "openalex": {
-        "openalex_id": "https://openalex.org/A5108093963",
-        "orcid": null,
-        "display_name": "Geoffrey E. Hinton",
-        "works_count": 517,
-        "cited_by_count": 691604,
-        "affiliations": [
+        "display_name": "Sheldon L. Glashow",
+        "openalex_id": "https://openalex.org/A5071631119",
+        "orcid": "https://orcid.org/0000-0002-4796-9666",
+        "publications": [
           {
-            "institution": "Canadian Institute for Advanced Research",
-            "ror": "https://ror.org/01sdtdd95",
-            "country": "CA",
-            "years_range": "1989~2005"
+            "date": "2026-11-01",
+            "title": "The Yang–Mills Model",
+            "url": "https://doi.org/10.1016/j.nuclphysb.2026.117714"
           },
           {
-            "institution": "Boston University",
-            "ror": "https://ror.org/05qwgg493",
-            "country": "US",
-            "years_range": "2010~2010"
+            "date": "2024-10-30",
+            "title": "Charm and the standard model",
+            "url": "https://doi.org/10.1016/j.nuclphysb.2024.116730"
           },
           {
-            "institution": "Goethe University Frankfurt",
-            "ror": "https://ror.org/04cvxnb49",
-            "country": "DE",
-            "years_range": "2011~2011"
+            "date": "2023-11-30",
+            "title": "Steven Weinberg in memoriam",
+            "url": "https://doi.org/10.1016/j.nuclphysb.2023.116412"
           },
           {
-            "institution": "Microsoft (United States)",
-            "ror": "https://ror.org/00d0nc645",
-            "country": "US",
-            "years_range": "2026~2026"
+            "date": "2023-08-10",
+            "title": "Remembrances of Derek William Robinson, June 25, 1935–August 31, 2021",
+            "url": "https://doi.org/10.1090/noti2765"
           },
           {
-            "institution": "Google (United States)",
-            "ror": "https://ror.org/00njsd438",
-            "country": "US",
-            "years_range": "2015~2023"
+            "date": "2022-03-23",
+            "title": "Remembering Stephen Hawking",
+            "url": "https://doi.org/10.37282/991819.22.20"
           }
         ],
-        "verify_method": "openalex_name_plus_org"
+        "verify_method": "wikidata_orcid",
+        "works_count": 383
       }
     },
     {
-      "id": "wd-Q298483",
-      "name_ko": "얀 르쿤",
-      "name_en": "Yann LeCun",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q298483",
+      "id": "wd-Q15118973",
+      "name_ko": "아지즈 산자르",
+      "observed_at": "2026-12-04",
       "openalex": {
-        "openalex_id": "https://openalex.org/A5001226970",
-        "orcid": "https://orcid.org/0000-0002-1992-2684",
-        "display_name": "Yann LeCun",
-        "works_count": 524,
-        "cited_by_count": 370351,
-        "affiliations": [
+        "display_name": "Aziz Sancar",
+        "openalex_id": "https://openalex.org/A5016678671",
+        "orcid": "https://orcid.org/0000-0001-6469-4900",
+        "publications": [
           {
-            "institution": "NEC (Japan)",
-            "ror": "https://ror.org/04jndar25",
-            "country": "JP",
-            "years_range": "2002~2002"
+            "date": "2026-11-12",
+            "title": "Chronotherapy at a Crossroads: Restoring Rigor and Trust in Circadian Medicine",
+            "url": "https://doi.org/10.1177/07487304261503004"
           },
           {
-            "institution": "AT&T (United States)",
-            "ror": "https://ror.org/02bbd5539",
-            "country": "US",
-            "years_range": "1989~2012"
+            "date": "2026-11-11",
+            "title": "Evolutionary trajectory of 5-ethynyl-2’-deoxyuridine resistance in HeLa cells reveals a non-linear transition from acute replication stress to transcriptomic desensitization",
+            "url": "https://doi.org/10.1186/s12935-026-04509-7"
           },
           {
-            "institution": "Centre National de la Recherche Scientifique",
-            "ror": "https://ror.org/02feahw73",
-            "country": "FR",
-            "years_range": "2024~2026"
+            "date": "2026-05-19",
+            "title": "A new perspective on ATR's role in translesion synthesis",
+            "url": "https://doi.org/10.1101/gad.353773.126"
           },
           {
-            "institution": "National Bureau of Economic Research",
-            "ror": "https://ror.org/04grmx538",
-            "country": "US",
-            "years_range": "2010~2010"
+            "date": "2026-04-30",
+            "title": "The NER–STING Axis: When DNA Repair Becomes Immune Signaling A Perspective for the Turkish Journal of Immunology",
+            "url": "https://doi.org/10.36519/tji.2026.1101"
           },
           {
-            "institution": "Bar-Ilan University",
-            "ror": "https://ror.org/03kgsv495",
-            "country": "IL",
-            "years_range": "1991~1991"
+            "date": "2026-04-10",
+            "title": "Circadian Controlled Transcription in Brain and Peripheral Organs of Juvenile and Adult Mice",
+            "url": "https://doi.org/10.3390/ijms27083408"
           }
         ],
-        "verify_method": "openalex_name_plus_org"
+        "verify_method": "wikidata_orcid",
+        "works_count": 550
       }
     },
     {
-      "id": "wd-Q132543",
-      "name_ko": "데미스 하사비스",
-      "name_en": "Demis Hassabis",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q132543",
+      "id": "wd-Q17280087",
+      "name_ko": "에마뉘엘 샤르팡티에",
+      "observed_at": "2026-12-04",
       "openalex": {
-        "openalex_id": "https://openalex.org/A5005349213",
-        "orcid": "https://orcid.org/0000-0003-2812-9917",
-        "display_name": "Demis Hassabis",
-        "works_count": 169,
-        "cited_by_count": 301435,
-        "affiliations": [
+        "display_name": "Emmanuelle Charpentier",
+        "openalex_id": "https://openalex.org/A5074743574",
+        "orcid": "https://orcid.org/0000-0002-0254-0778",
+        "publications": [
           {
-            "institution": "Korea Institute for Advanced Study",
-            "ror": "https://ror.org/041hz9568",
-            "country": "KR",
-            "years_range": "2026~2026"
+            "date": "2026-08-20",
+            "title": "The cost-benefit trade-off of peritrichous flagellation in bacteria",
+            "url": "https://doi.org/10.64898/2026.08.20.746045"
           },
           {
-            "institution": "Google (United States)",
-            "ror": "https://ror.org/00njsd438",
-            "country": "US",
-            "years_range": "2016~2026"
+            "date": "2026-08-20",
+            "title": "Analysis data and source datasets for \"Biosynthetic costs and dispersal benefits of flagellar investment in Salmonella\"",
+            "url": "https://doi.org/10.5281/zenodo.21952758"
           },
           {
-            "institution": "Wellcome Centre for Human Neuroimaging",
-            "ror": "https://ror.org/02704qw51",
-            "country": "GB",
-            "years_range": "2007~2012"
+            "date": "2026-08-15",
+            "title": "Reproducible analyses and figures for \"Biosynthetic costs and dispersal benefits of flagellar investment in Salmonella\"",
+            "url": "https://doi.org/10.5281/zenodo.21950613"
           },
           {
-            "institution": "Yonsei University",
-            "ror": "https://ror.org/01wjejq96",
-            "country": "KR",
-            "years_range": "2026~2026"
+            "date": "2026-06-02",
+            "title": "Stress-induced ribosome degradation in Bacillus subtilis is mediated by the RNase Y-specificity complex",
+            "url": "https://doi.org/10.1038/s41467-026-73310-x"
           },
           {
-            "institution": "Brown University",
-            "ror": "https://ror.org/05gq02987",
-            "country": "US",
-            "years_range": "2026~2026"
+            "date": "2026-04-15",
+            "title": "Microbiota-induced fatty acid synthesis facilitates intestinal infection and immune-mediated damage in Drosophila",
+            "url": "https://doi.org/10.64898/2026.04.14.718535"
           }
         ],
-        "verify_method": "openalex_name_plus_org"
+        "verify_method": "wikidata_orcid",
+        "works_count": 138
       }
     },
     {
-      "id": "wd-Q125249",
-      "name_ko": "윌리엄 제임스",
-      "name_en": "William James",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q125249",
+      "id": "wd-Q200136",
+      "name_ko": "린다 B. 벅",
+      "observed_at": "2026-12-04",
       "openalex": {
-        "openalex_id": "https://openalex.org/A5105297342",
-        "orcid": null,
-        "display_name": "William James Kent",
-        "works_count": 174,
-        "cited_by_count": 185677,
-        "affiliations": [
+        "display_name": "Linda B. Buck",
+        "openalex_id": "https://openalex.org/A5041469934",
+        "orcid": "https://orcid.org/0000-0001-6735-8961",
+        "publications": [
           {
-            "institution": "University of Copenhagen",
-            "ror": "https://ror.org/035b05819",
-            "country": "DK",
-            "years_range": "2007~2007"
+            "date": "2026-01-27",
+            "title": "Olfactory inputs to appetite neurons in the hypothalamus",
+            "url": "https://doi.org/10.1073/pnas.2524926123"
           },
           {
-            "institution": "Texas Biomedical Research Institute",
-            "ror": "https://ror.org/00wbskb04",
-            "country": "US",
-            "years_range": "2007~2007"
+            "date": "2022-05-24",
+            "title": "Odor blocking of stress hormone responses",
+            "url": "https://doi.org/10.1038/s41598-022-12663-x"
           },
           {
-            "institution": "Commonwealth Scientific and Industrial Research Organisation",
-            "ror": "https://ror.org/03qn8fb07",
-            "country": "AU",
-            "years_range": "2017~2017"
+            "date": "2020-04-01",
+            "title": "SUN-LB55 Connect-seq to Superimpose Molecular on Anatomical Neural Circuit Maps",
+            "url": "https://doi.org/10.1210/jendso/bvaa046.2259"
           },
           {
-            "institution": "European Bioinformatics Institute",
-            "ror": "https://ror.org/02catss52",
-            "country": "GB",
-            "years_range": "2003~2012"
+            "date": "2020-03-18",
+            "title": "A psychological stressor conveyed by appetite-linked neurons",
+            "url": "https://doi.org/10.1126/sciadv.aay5366"
           },
           {
-            "institution": "Pennsylvania State University",
-            "ror": "https://ror.org/04p491231",
-            "country": "US",
-            "years_range": "2002~2012"
+            "date": "2020-02-07",
+            "title": "Connect-seq to superimpose molecular on anatomical neural circuit maps",
+            "url": "https://doi.org/10.1073/pnas.1912176117"
           }
         ],
-        "verify_method": "openalex_top_cited"
+        "verify_method": "wikidata_orcid",
+        "works_count": 86
       }
     },
     {
-      "id": "wd-Q8778",
-      "name_ko": "갈레노스",
-      "name_en": "Galen",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q8778",
+      "id": "wd-Q202136",
+      "name_ko": "배리 마셜",
+      "observed_at": "2026-12-04",
       "openalex": {
-        "openalex_id": "https://openalex.org/A5041457895",
-        "orcid": "https://orcid.org/0000-0002-0837-5961",
-        "display_name": "Galen Dean Stucky",
-        "works_count": 950,
-        "cited_by_count": 127128,
-        "affiliations": [
+        "display_name": "Barry James Marshall",
+        "openalex_id": "https://openalex.org/A5058569055",
+        "orcid": "https://orcid.org/0000-0003-4853-5015",
+        "publications": [
           {
-            "institution": "Université Paris-Sud",
-            "ror": "https://ror.org/028rypz17",
-            "country": "FR",
-            "years_range": "2004~2004"
+            "date": "2026-10-21",
+            "title": "Helicobacter pylori Infection — Advances, Challenges, and the Road Ahead",
+            "url": "https://doi.org/10.1056/nejmra2414530"
           },
           {
-            "institution": "University of California, Riverside",
-            "ror": "https://ror.org/03nawhv43",
-            "country": "US",
-            "years_range": "2000~2000"
+            "date": "2026-09-01",
+            "title": "Current Helicobacter pylori Diagnostics: Established Methods, Resistance Testing, and Emerging Approaches",
+            "url": "https://doi.org/10.1002/jgh3.70461"
           },
           {
-            "institution": "University of Vermont",
-            "ror": "https://ror.org/0155zta11",
-            "country": "US",
-            "years_range": "2001~2001"
+            "date": "2026-08-07",
+            "title": "Development and Validation of an Interpretable Machine Learning Model for Staging Helicobacter pylori–Initiated Intestinal-Type Gastric Cancer in the Correa Cascade: Cross-Sectional Study",
+            "url": "https://doi.org/10.2196/94837"
           },
           {
-            "institution": "Goethe University Frankfurt",
-            "ror": "https://ror.org/04cvxnb49",
-            "country": "DE",
-            "years_range": "1997~1999"
+            "date": "2026-07-22",
+            "title": "Helicobacter pylori Vacuolating Cytotoxin A: Structure, Biological Functions, Genetic Polymorphisms, and Therapeutic Perspectives",
+            "url": "https://doi.org/10.3390/biom16071068"
           },
           {
-            "institution": "University of Geneva",
-            "ror": "https://ror.org/01swzsf04",
-            "country": "CH",
-            "years_range": "2001~2001"
+            "date": "2026-06-09",
+            "title": "Risk prediction of Helicobacter pylori strains across Correa’s cascade via intelligent analysis of genome-wide SNPs",
+            "url": "https://doi.org/10.1073/pnas.2603926123"
           }
         ],
-        "verify_method": "openalex_top_cited"
+        "verify_method": "wikidata_orcid",
+        "works_count": 335
       }
     },
     {
-      "id": "wd-Q83333",
-      "name_ko": "제임스 D. 왓슨",
-      "name_en": "James Watson",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q83333",
+      "id": "wd-Q233205",
+      "name_ko": "아론 치에하노베르",
+      "observed_at": "2026-12-04",
       "openalex": {
-        "openalex_id": "https://openalex.org/A5106485564",
-        "orcid": "https://orcid.org/0000-0003-2141-3413",
-        "display_name": "Ian James Watson",
-        "works_count": 1622,
-        "cited_by_count": 118842,
-        "affiliations": [
+        "display_name": "Aaron J. Ciechanover",
+        "openalex_id": "https://openalex.org/A5087180436",
+        "orcid": "https://orcid.org/0000-0001-9184-8944",
+        "publications": [
           {
-            "institution": "University of California, Riverside",
-            "ror": "https://ror.org/03nawhv43",
-            "country": "US",
-            "years_range": "2023~2023"
+            "date": "2026-07-10",
+            "title": "Regulation of the 26S Proteasome: From Homeostasis to Stress and Disease",
+            "url": "https://doi.org/10.3390/cells15141247"
           },
           {
-            "institution": "University of Geneva",
-            "ror": "https://ror.org/01swzsf04",
-            "country": "CH",
-            "years_range": "2014~2014"
+            "date": "2026-05-30",
+            "title": "The landscape of the ubiquitin-proteasome system in cancer",
+            "url": "https://doi.org/10.1038/s41418-026-01779-6"
           },
           {
-            "institution": "University of Seoul",
-            "ror": "https://ror.org/05en5nh73",
-            "country": "KR",
-            "years_range": "2019~2026"
+            "date": "2026-04-22",
+            "title": "Sera from Phylogenetically Related Alligators, Crocodiles and Domestic Chickens Exhibit Comparable Anti-Cancer Activity",
+            "url": "https://doi.org/10.3390/cells15090749"
           },
           {
-            "institution": "The University of Sydney",
-            "ror": "https://ror.org/0384j8v12",
-            "country": "AU",
-            "years_range": "2012~2022"
+            "date": "2026-04-03",
+            "title": "Abstract 4091: KPC1 regulates mesenchymal reprogramming in metastatic melanoma through ubiquitin-dependent degradation of ZEB1",
+            "url": "https://doi.org/10.1158/1538-7445.am2026-4091"
           },
           {
-            "institution": "Australian Nuclear Science and Technology Organisation",
-            "ror": "https://ror.org/05j7fep28",
-            "country": "AU",
-            "years_range": "2009~2010"
+            "date": "2026-02-12",
+            "title": "Precise Mapping of the Proteasome Interaction Region (PIR) of p62/SQSTM1: Decoupling Condensate Formation from Proteasome Recruitment",
+            "url": "https://doi.org/10.3390/cells15040335"
           }
         ],
-        "verify_method": "openalex_top_cited"
+        "verify_method": "wikidata_orcid",
+        "works_count": 438
       }
     },
     {
-      "id": "wd-Q937",
-      "name_ko": "알베르트 아인슈타인",
-      "name_en": "Albert Einstein",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q937",
+      "id": "wd-Q493956",
+      "name_ko": "앤드리아 M. 게즈",
+      "observed_at": "2026-12-04",
       "openalex": {
-        "openalex_id": "https://openalex.org/A5109805546",
-        "orcid": null,
-        "display_name": "Albert Einstein",
-        "works_count": 1379,
-        "cited_by_count": 98055,
-        "affiliations": [
+        "display_name": "A. M. Ghez",
+        "openalex_id": "https://openalex.org/A5077199483",
+        "orcid": "https://orcid.org/0000-0003-3230-5055",
+        "publications": [
           {
-            "institution": "Northwestern University",
-            "ror": "https://ror.org/000e0be47",
-            "country": "US",
-            "years_range": "1950~1950"
+            "date": "2026-11-18",
+            "title": "Multi-epoch imaging observations of the Galactic Center with NIRCam and MIRI",
+            "url": "https://doi.org/10.48550/arxiv.2611.24110"
           },
           {
-            "institution": "Leiden University",
-            "ror": "https://ror.org/027bh9e22",
-            "country": "NL",
-            "years_range": "1920~1920"
+            "date": "2026-10-22",
+            "title": "The Galactic Center Reference Frame: A 30-Year Solution",
+            "url": "https://doi.org/10.13016/m2s8ni-mzoy"
           },
           {
-            "institution": "California Institute of Technology",
-            "ror": "https://ror.org/05dxps055",
-            "country": "US",
-            "years_range": "1931~1931"
+            "date": "2026-09-14",
+            "title": "ISM phases and abundances in the central parsec",
+            "url": "https://doi.org/10.26093/cds/vizier/bc-p0/lcjf"
           },
           {
-            "institution": "University of Minnesota",
-            "ror": "https://ror.org/017zqws13",
-            "country": "US",
-            "years_range": "2005~2005"
+            "date": "2026-09-10",
+            "title": "Absolute Motion of the Infrared Counterpart to Sagittarius A* in the Gaia Celestial Reference Frame 3 and Limits on an Intermediate-mass Black Hole Companion",
+            "url": "https://doi.org/10.3847/1538-4357/ae878c"
           },
           {
-            "institution": "Universidade Federal do Rio Grande do Sul",
-            "ror": "https://ror.org/041yk2d64",
-            "country": "BR",
-            "years_range": "2005~2005"
+            "date": "2026-07-15",
+            "title": "A Kinematic Study of Wolf–Rayet Stars at the Galactic Center. I. Binary Candidates and Constraints on the Binary Fraction",
+            "url": "https://doi.org/10.3847/1538-4357/ae82d6"
           }
         ],
-        "verify_method": "openalex_top_cited"
+        "verify_method": "wikidata_orcid",
+        "works_count": 532
       }
     },
     {
-      "id": "wd-Q34969",
-      "name_ko": "벤저민 프랭클린",
-      "name_en": "Benjamin Franklin",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q34969",
+      "id": "wd-Q7426",
+      "name_ko": "아다 요나스",
+      "observed_at": "2026-12-04",
       "openalex": {
-        "openalex_id": "https://openalex.org/A5033617328",
-        "orcid": "https://orcid.org/0000-0002-6205-9994",
-        "display_name": "Benjamin F. Voight",
-        "works_count": 435,
-        "cited_by_count": 82563,
-        "affiliations": [
+        "display_name": "Ada Yonath",
+        "openalex_id": "https://openalex.org/A5016847667",
+        "orcid": "https://orcid.org/0000-0002-1856-6964",
+        "publications": [
           {
-            "institution": "Broad Institute",
-            "ror": "https://ror.org/05a0ya142",
-            "country": "US",
-            "years_range": "2007~2023"
+            "date": "2026-08-28",
+            "title": "An Epstein-Barr virus-encoded snoRNA directs 2′-O-methylation of human rRNAs to control translation and the viral lytic switch",
+            "url": "https://doi.org/10.1016/j.celrep.2026.117814"
           },
           {
-            "institution": "University of Geneva",
-            "ror": "https://ror.org/01swzsf04",
-            "country": "CH",
-            "years_range": "2012~2012"
+            "date": "2026-07-13",
+            "title": "A small nucleolar RNA dictates the structure and function of translating ribosomes in Leishmania",
+            "url": "https://doi.org/10.1038/s41467-026-75486-8"
           },
           {
-            "institution": "University of Southern California",
-            "ror": "https://ror.org/03taz7m60",
-            "country": "US",
-            "years_range": "2012~2012"
+            "date": "2026-05-04",
+            "title": "A microRNA generated via lysosomal processing of ribosomal RNA suppresses proinflammatory responses",
+            "url": "https://doi.org/10.26508/lsa.202503536"
           },
           {
-            "institution": "University of Hawaiʻi at Mānoa",
-            "ror": "https://ror.org/01wspgy28",
-            "country": "US",
-            "years_range": "2012~2012"
+            "date": "2026-04-29",
+            "title": "Structural and molecular basis of specialized translation mediated by the ribosome mRNA-binding channel",
+            "url": "https://doi.org/10.1038/s41467-026-72263-5"
           },
           {
-            "institution": "Brigham and Women's Hospital",
-            "ror": "https://ror.org/04b6nzv94",
-            "country": "US",
-            "years_range": "2012~2012"
+            "date": "2026-02-19",
+            "title": "Purification of ribosomes from human embryonic stem (hES) cells for high-resolution Cryo-EM structural studies",
+            "url": "https://doi.org/10.3389/fmolb.2026.1778824"
           }
         ],
-        "verify_method": "openalex_top_cited"
+        "verify_method": "wikidata_orcid",
+        "works_count": 341
       }
-    },
-    {
-      "id": "wd-Q39246",
-      "name_ko": "리처드 파인만",
-      "name_en": "Richard Feynman",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q39246",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5037710835",
-        "orcid": null,
-        "display_name": "Richard P. Feynman",
-        "works_count": 432,
-        "cited_by_count": 76694,
-        "affiliations": [
-          {
-            "institution": "California Institute of Technology",
-            "ror": "https://ror.org/05dxps055",
-            "country": "US",
-            "years_range": "1951~2010"
-          },
-          {
-            "institution": "Los Alamos National Laboratory",
-            "ror": "https://ror.org/01e41cf67",
-            "country": "US",
-            "years_range": "1946~1949"
-          },
-          {
-            "institution": "The Aerospace Corporation",
-            "ror": "https://ror.org/01ar9e455",
-            "country": "US",
-            "years_range": "1963~1963"
-          },
-          {
-            "institution": "HRL Laboratories (United States)",
-            "ror": "https://ror.org/05p7te762",
-            "country": "US",
-            "years_range": "1956~1956"
-          },
-          {
-            "institution": "Princeton University",
-            "ror": "https://ror.org/00hx57361",
-            "country": "US",
-            "years_range": "1945~1949"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q47480",
-      "name_ko": "폴 디랙",
-      "name_en": "Paul Dirac",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q47480",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5078382819",
-        "orcid": null,
-        "display_name": "P. A. M. Dirac",
-        "works_count": 294,
-        "cited_by_count": 56415,
-        "affiliations": [
-          {
-            "institution": "Florida State University",
-            "ror": "https://ror.org/05g3dte14",
-            "country": "US",
-            "years_range": "1971~1984"
-          },
-          {
-            "institution": "University of Copenhagen",
-            "ror": "https://ror.org/035b05819",
-            "country": "DK",
-            "years_range": "1988~1988"
-          },
-          {
-            "institution": "University of Miami",
-            "ror": "https://ror.org/02dgjyy92",
-            "country": "US",
-            "years_range": "1973~1974"
-          },
-          {
-            "institution": "Yeshiva University",
-            "ror": "https://ror.org/045x93337",
-            "country": "US",
-            "years_range": "1964~1965"
-          },
-          {
-            "institution": "University of Cambridge",
-            "ror": "https://ror.org/013meh722",
-            "country": "GB",
-            "years_range": "1924~2005"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q58978",
-      "name_ko": "막스 보른",
-      "name_en": "Max Born",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q58978",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5104357209",
-        "orcid": null,
-        "display_name": "Max Born",
-        "works_count": 796,
-        "cited_by_count": 52695,
-        "affiliations": [
-          {
-            "institution": "Wesleyan University",
-            "ror": "https://ror.org/05h7xva58",
-            "country": "US",
-            "years_range": "1963~1963"
-          },
-          {
-            "institution": "California Institute of Technology",
-            "ror": "https://ror.org/05dxps055",
-            "country": "US",
-            "years_range": "1960~1960"
-          },
-          {
-            "institution": "Springer Nature (Germany)",
-            "ror": "https://ror.org/0117jxy09",
-            "country": "DE",
-            "years_range": "1920~1920"
-          },
-          {
-            "institution": "University of Denver",
-            "ror": "https://ror.org/04w7skc03",
-            "country": "US",
-            "years_range": "1988~1988"
-          },
-          {
-            "institution": "Royal Institution of Great Britain",
-            "ror": "https://ror.org/037m83a38",
-            "country": "GB",
-            "years_range": "1942~1942"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q16172706",
-      "name_ko": "김빛내리",
-      "name_en": "V. Narry Kim",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q16172706",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5043554497",
-        "orcid": "https://orcid.org/0000-0002-3213-4965",
-        "display_name": "V. Narry Kim",
-        "works_count": 124,
-        "cited_by_count": 50359,
-        "affiliations": [
-          {
-            "institution": "University of Seoul",
-            "ror": "https://ror.org/05en5nh73",
-            "country": "KR",
-            "years_range": "2012~2012"
-          },
-          {
-            "institution": "Howard Hughes Medical Institute",
-            "ror": "https://ror.org/006w34k90",
-            "country": "US",
-            "years_range": "2001~2001"
-          },
-          {
-            "institution": "Ewha Womans University",
-            "ror": "https://ror.org/053fp5c05",
-            "country": "KR",
-            "years_range": "2012~2014"
-          },
-          {
-            "institution": "Seoul National University",
-            "ror": "https://ror.org/04h9pn542",
-            "country": "KR",
-            "years_range": "2002~2026"
-          },
-          {
-            "institution": "Korea Advanced Institute of Science and Technology",
-            "ror": "https://ror.org/05apxxy63",
-            "country": "KR",
-            "years_range": "2012~2020"
-          }
-        ],
-        "verify_method": "openalex_name_plus_org"
-      }
-    },
-    {
-      "id": "wd-Q173746",
-      "name_ko": "팀 버너스리",
-      "name_en": "Tim Berners-Lee",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q173746",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5025908133",
-        "orcid": "https://orcid.org/0000-0003-1279-3709",
-        "display_name": "Tim Berners‐Lee",
-        "works_count": 204,
-        "cited_by_count": 46362,
-        "affiliations": [
-          {
-            "institution": "University of California, Irvine",
-            "ror": "https://ror.org/04gyf1771",
-            "country": "US",
-            "years_range": "1996~1996"
-          },
-          {
-            "institution": "University of Oxford",
-            "ror": "https://ror.org/052gg0110",
-            "country": "GB",
-            "years_range": "2020~2025"
-          },
-          {
-            "institution": "World Wide Web Consortium",
-            "ror": "https://ror.org/0059y1582",
-            "country": "US",
-            "years_range": "1996~2017"
-          },
-          {
-            "institution": "National Institute for Subatomic Physics",
-            "ror": "https://ror.org/00f9tz983",
-            "country": "NL",
-            "years_range": "1994~1994"
-          },
-          {
-            "institution": "Xerox (United States)",
-            "ror": "https://ror.org/03jwzwq24",
-            "country": "US",
-            "years_range": "1994~1998"
-          }
-        ],
-        "verify_method": "openalex_name_plus_org"
-      }
-    },
-    {
-      "id": "wd-Q48301",
-      "name_ko": "마르틴 하이데거",
-      "name_en": "Martin Heidegger",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q48301",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5101074400",
-        "orcid": null,
-        "display_name": "Martín Heidegger",
-        "works_count": 868,
-        "cited_by_count": 40496,
-        "affiliations": [
-          {
-            "institution": "DePaul University",
-            "ror": "https://ror.org/04xtx5t16",
-            "country": "US",
-            "years_range": "1979~1979"
-          },
-          {
-            "institution": "University of British Columbia",
-            "ror": "https://ror.org/03rmrcq20",
-            "country": "CA",
-            "years_range": "1985~1985"
-          },
-          {
-            "institution": "University of Freiburg",
-            "ror": "https://ror.org/0245cg223",
-            "country": "DE",
-            "years_range": "1988~2020"
-          },
-          {
-            "institution": "Universidad Pontificia Bolivariana",
-            "ror": "https://ror.org/02dxm8k93",
-            "country": "CO",
-            "years_range": "1944~1944"
-          },
-          {
-            "institution": "Loyola University Chicago",
-            "ror": "https://ror.org/04b6x2g63",
-            "country": "US",
-            "years_range": "1979~1979"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q262739",
-      "name_ko": "카탈린 카리코",
-      "name_en": "Katalin Kariko",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q262739",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5030598859",
-        "orcid": "https://orcid.org/0000-0002-1864-3851",
-        "display_name": "Katalin Karikó",
-        "works_count": 153,
-        "cited_by_count": 28801,
-        "affiliations": [
-          {
-            "institution": "Pennsylvania State University",
-            "ror": "https://ror.org/04p491231",
-            "country": "US",
-            "years_range": "2010~2010"
-          },
-          {
-            "institution": "Cleveland Clinic",
-            "ror": "https://ror.org/03xjacd83",
-            "country": "US",
-            "years_range": "2011~2011"
-          },
-          {
-            "institution": "United States Department of Veterans Affairs",
-            "ror": "https://ror.org/05rsv9s98",
-            "country": "US",
-            "years_range": "1998~1998"
-          },
-          {
-            "institution": "University of Bonn",
-            "ror": "https://ror.org/041nas322",
-            "country": "DE",
-            "years_range": "2011~2011"
-          },
-          {
-            "institution": "University of Kentucky",
-            "ror": "https://ror.org/02k3smh20",
-            "country": "US",
-            "years_range": "1989~1989"
-          }
-        ],
-        "verify_method": "openalex_name_plus_org"
-      }
-    },
-    {
-      "id": "wd-Q9317",
-      "name_ko": "존 메이너드 케인스",
-      "name_en": "John Maynard Keynes",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q9317",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5109045060",
-        "orcid": null,
-        "display_name": "John Maynard Keynes",
-        "works_count": 1244,
-        "cited_by_count": 26463,
-        "affiliations": [
-          {
-            "institution": "Université du Québec à Chicoutimi",
-            "ror": "https://ror.org/00y3hzd62",
-            "country": "CA",
-            "years_range": "2002~2002"
-          },
-          {
-            "institution": "King's College London",
-            "ror": "https://ror.org/0220mzb33",
-            "country": "GB",
-            "years_range": "2007~2007"
-          },
-          {
-            "institution": "University of Cambridge",
-            "ror": "https://ror.org/013meh722",
-            "country": "GB",
-            "years_range": "1937~2019"
-          },
-          {
-            "institution": "Cégep de Chicoutimi",
-            "ror": "https://ror.org/03kzn3e44",
-            "country": "CA",
-            "years_range": "2002~2002"
-          },
-          {
-            "institution": "ETH Zurich",
-            "ror": "https://ror.org/05a28rw58",
-            "country": "CH",
-            "years_range": "1978~1978"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q40852",
-      "name_ko": "에드워드 제너",
-      "name_en": "Edward Jenner",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q40852",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5111542938",
-        "orcid": null,
-        "display_name": "Edward J. Carpenter",
-        "works_count": 332,
-        "cited_by_count": 24523,
-        "affiliations": [
-          {
-            "institution": "Organization for Tropical Studies",
-            "ror": "https://ror.org/02x81h069",
-            "country": "CR",
-            "years_range": "1980~1984"
-          },
-          {
-            "institution": "Centre National de la Recherche Scientifique",
-            "ror": "https://ror.org/02feahw73",
-            "country": "FR",
-            "years_range": "2000~2000"
-          },
-          {
-            "institution": "State University of New York",
-            "ror": "https://ror.org/01q1z8k08",
-            "country": "US",
-            "years_range": "1976~1999"
-          },
-          {
-            "institution": "Harvard University",
-            "ror": "https://ror.org/03vek6s52",
-            "country": "US",
-            "years_range": "1978~1978"
-          },
-          {
-            "institution": "North Carolina State University",
-            "ror": "https://ror.org/04tj63d06",
-            "country": "US",
-            "years_range": "1968~1971"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q9387",
-      "name_ko": "막스 베버",
-      "name_en": "Max Weber",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q9387",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5108348115",
-        "orcid": "https://orcid.org/0009-0000-7874-581X",
-        "display_name": "Max Weber",
-        "works_count": 763,
-        "cited_by_count": 23711,
-        "affiliations": [
-          {
-            "institution": "The New School",
-            "ror": "https://ror.org/02tvcev59",
-            "country": "US",
-            "years_range": "1974~1974"
-          },
-          {
-            "institution": "Université du Québec à Chicoutimi",
-            "ror": "https://ror.org/00y3hzd62",
-            "country": "CA",
-            "years_range": "2002~2002"
-          },
-          {
-            "institution": "Goethe University Frankfurt",
-            "ror": "https://ror.org/04cvxnb49",
-            "country": "DE",
-            "years_range": "2016~2016"
-          },
-          {
-            "institution": "Universidade Federal do Rio de Janeiro",
-            "ror": "https://ror.org/03490as77",
-            "country": "BR",
-            "years_range": "2000~2000"
-          },
-          {
-            "institution": "Presses Universitaires de France",
-            "ror": "https://ror.org/04drdn069",
-            "country": "FR",
-            "years_range": "2014~2014"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q43969",
-      "name_ko": "무함마드 유누스",
-      "name_en": "Muhammad Yunus",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q43969",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5103829972",
-        "orcid": null,
-        "display_name": "Muhammad B. Yunus",
-        "works_count": 85,
-        "cited_by_count": 23607,
-        "affiliations": [
-          {
-            "institution": "University of Illinois Urbana-Champaign",
-            "ror": "https://ror.org/047426m28",
-            "country": "US",
-            "years_range": "2007~2007"
-          },
-          {
-            "institution": "Oregon Health & Science University",
-            "ror": "https://ror.org/009avj582",
-            "country": "US",
-            "years_range": "1997~1998"
-          },
-          {
-            "institution": "The University of Texas at San Antonio Health Science Center",
-            "ror": "https://ror.org/02f6dcw23",
-            "country": "US",
-            "years_range": "1997~1998"
-          },
-          {
-            "institution": "Peoria campus of the University of Illinois System",
-            "ror": "https://ror.org/02qrdc062",
-            "country": "US",
-            "years_range": "1981~2013"
-          },
-          {
-            "institution": "Hacettepe University",
-            "ror": "https://ror.org/04kwvgz42",
-            "country": "TR",
-            "years_range": "2002~2002"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q44461",
-      "name_ko": "리처드 도킨스",
-      "name_en": "Richard Dawkins",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q44461",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5004023635",
-        "orcid": null,
-        "display_name": "Richard Dawkins",
-        "works_count": 73,
-        "cited_by_count": 23497,
-        "affiliations": [
-          {
-            "institution": "Houghton Mifflin Harcourt (United States)",
-            "ror": "https://ror.org/00rkkzx80",
-            "country": "US",
-            "years_range": "1998~1998"
-          },
-          {
-            "institution": "University of Oxford",
-            "ror": "https://ror.org/052gg0110",
-            "country": "GB",
-            "years_range": "1966~2000"
-          },
-          {
-            "institution": "University of Chicago",
-            "ror": "https://ror.org/024mw5h28",
-            "country": "US",
-            "years_range": "1976~1976"
-          },
-          {
-            "institution": "New College",
-            "ror": "https://ror.org/05ab3fa41",
-            "country": "GB",
-            "years_range": "1981~1981"
-          },
-          {
-            "institution": "University of California, Berkeley",
-            "ror": "https://ror.org/01an7q238",
-            "country": "US",
-            "years_range": "1968~1968"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q22670",
-      "name_ko": "프리드리히 실러",
-      "name_en": "Friedrich Schiller",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q22670",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5055455193",
-        "orcid": "https://orcid.org/0000-0002-2139-5182",
-        "display_name": "Igal Brener",
-        "works_count": 811,
-        "cited_by_count": 22402,
-        "affiliations": [
-          {
-            "institution": "AT&T (United States)",
-            "ror": "https://ror.org/02bbd5539",
-            "country": "US",
-            "years_range": "1990~1996"
-          },
-          {
-            "institution": "Centre National de la Recherche Scientifique",
-            "ror": "https://ror.org/02feahw73",
-            "country": "FR",
-            "years_range": "2015~2015"
-          },
-          {
-            "institution": "Alcatel Lucent (Germany)",
-            "ror": "https://ror.org/00c5mwp75",
-            "country": "DE",
-            "years_range": "1999~1999"
-          },
-          {
-            "institution": "Office of Scientific and Technical Information",
-            "ror": "https://ror.org/031478740",
-            "country": "US",
-            "years_range": "2010~2010"
-          },
-          {
-            "institution": "Université de Bordeaux",
-            "ror": "https://ror.org/057qpr032",
-            "country": "FR",
-            "years_range": "2015~2015"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q9061",
-      "name_ko": "카를 마르크스",
-      "name_en": "Karl Marx",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q9061",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5111412543",
-        "orcid": null,
-        "display_name": "Karl Heinrich Marx",
-        "works_count": 1577,
-        "cited_by_count": 18927,
-        "affiliations": [
-          {
-            "institution": "Université du Québec à Chicoutimi",
-            "ror": "https://ror.org/00y3hzd62",
-            "country": "CA",
-            "years_range": "2002~2007"
-          },
-          {
-            "institution": "Qingdao University",
-            "ror": "https://ror.org/021cj6z65",
-            "country": "CN",
-            "years_range": "2018~2018"
-          },
-          {
-            "institution": "Central University of Ecuador",
-            "ror": "https://ror.org/010n0x685",
-            "country": "EC",
-            "years_range": "2018~2018"
-          },
-          {
-            "institution": "Copenhagen Business School",
-            "ror": "https://ror.org/04sppb023",
-            "country": "DK",
-            "years_range": "1970~2012"
-          },
-          {
-            "institution": "Cégep de Chicoutimi",
-            "ror": "https://ror.org/03kzn3e44",
-            "country": "CA",
-            "years_range": "2002~2003"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q33760",
-      "name_ko": "버트런드 러셀",
-      "name_en": "Bertrand Russell",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q33760",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5042564856",
-        "orcid": null,
-        "display_name": "Bertrand Russell",
-        "works_count": 1995,
-        "cited_by_count": 18404,
-        "affiliations": [
-          {
-            "institution": "Universidad Industrial de Santander",
-            "ror": "https://ror.org/00xc1d948",
-            "country": "CO",
-            "years_range": "2015~2015"
-          },
-          {
-            "institution": "Royal Society",
-            "ror": "https://ror.org/03wnrjx87",
-            "country": "GB",
-            "years_range": "1960~1960"
-          },
-          {
-            "institution": "Universidade Federal de Sergipe",
-            "ror": "https://ror.org/028ka0n85",
-            "country": "BR",
-            "years_range": "2018~2018"
-          },
-          {
-            "institution": "University of Cambridge",
-            "ror": "https://ror.org/013meh722",
-            "country": "GB",
-            "years_range": "1913~1913"
-          },
-          {
-            "institution": "Brown University",
-            "ror": "https://ror.org/05gq02987",
-            "country": "US",
-            "years_range": "2006~2006"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q7186",
-      "name_ko": "마리 퀴리",
-      "name_en": "Marie Curie",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q7186",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5108445641",
-        "orcid": "https://orcid.org/0000-0003-1337-4012",
-        "display_name": "Albert K. Cohen",
-        "works_count": 248,
-        "cited_by_count": 17925,
-        "affiliations": [
-          {
-            "institution": "Rutgers, The State University of New Jersey",
-            "ror": "https://ror.org/05vt9qd57",
-            "country": "US",
-            "years_range": "1993~1993"
-          },
-          {
-            "institution": "AT&T (United States)",
-            "ror": "https://ror.org/02bbd5539",
-            "country": "US",
-            "years_range": "1993~1993"
-          },
-          {
-            "institution": "Centre National de la Recherche Scientifique",
-            "ror": "https://ror.org/02feahw73",
-            "country": "FR",
-            "years_range": "1999~2024"
-          },
-          {
-            "institution": "EDP Sciences",
-            "ror": "https://ror.org/00b25kb57",
-            "country": "FR",
-            "years_range": "2012~2012"
-          },
-          {
-            "institution": "Max Planck Society",
-            "ror": "https://ror.org/01hhn8329",
-            "country": "DE",
-            "years_range": "2003~2003"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q9095",
-      "name_ko": "제임스 클러크 맥스웰",
-      "name_en": "James Clerk Maxwell",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q9095",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5090241847",
-        "orcid": null,
-        "display_name": "James Clerk Maxwell",
-        "works_count": 444,
-        "cited_by_count": 17519,
-        "affiliations": [
-          {
-            "institution": "King's College London",
-            "ror": "https://ror.org/0220mzb33",
-            "country": "GB",
-            "years_range": "1864~2011"
-          },
-          {
-            "institution": "Durham University",
-            "ror": "https://ror.org/01v29qb04",
-            "country": "GB",
-            "years_range": "2022~2022"
-          },
-          {
-            "institution": "University of Aberdeen",
-            "ror": "https://ror.org/016476m91",
-            "country": "GB",
-            "years_range": "1857~1860"
-          },
-          {
-            "institution": "University of Cambridge",
-            "ror": "https://ror.org/013meh722",
-            "country": "GB",
-            "years_range": "1857~2011"
-          },
-          {
-            "institution": "University of Manchester",
-            "ror": "https://ror.org/027m9bs27",
-            "country": "GB",
-            "years_range": "2022~2022"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q9353",
-      "name_ko": "존 로크",
-      "name_en": "John Locke",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q9353",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5076354759",
-        "orcid": "https://orcid.org/0000-0003-4998-3127",
-        "display_name": "John Locke",
-        "works_count": 2094,
-        "cited_by_count": 17027,
-        "affiliations": [
-          {
-            "institution": "Universidad de Guadalajara",
-            "ror": "https://ror.org/043xj7k26",
-            "country": "MX",
-            "years_range": "2015~2015"
-          },
-          {
-            "institution": "University of California System",
-            "ror": "https://ror.org/00pjdza24",
-            "country": "US",
-            "years_range": "2017~2017"
-          },
-          {
-            "institution": "Nicolaus Copernicus University",
-            "ror": "https://ror.org/0102mm775",
-            "country": "PL",
-            "years_range": "2018~2018"
-          },
-          {
-            "institution": "University of Calabria",
-            "ror": "https://ror.org/02rc97e94",
-            "country": "IT",
-            "years_range": "2019~2019"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q132537",
-      "name_ko": "로버트 오펜하이머",
-      "name_en": "J. Robert Oppenheimer",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q132537",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5112066352",
-        "orcid": null,
-        "display_name": "J. Robert Oppenheimer",
-        "works_count": 185,
-        "cited_by_count": 12936,
-        "affiliations": [
-          {
-            "institution": "California Institute of Technology",
-            "ror": "https://ror.org/05dxps055",
-            "country": "US",
-            "years_range": "1928~1938"
-          },
-          {
-            "institution": "UNESCO",
-            "ror": "https://ror.org/04h4z8k05",
-            "country": "FR",
-            "years_range": "1979~1979"
-          },
-          {
-            "institution": "U.S. National Science Foundation",
-            "ror": "https://ror.org/021nxhr62",
-            "country": "US",
-            "years_range": "1966~1966"
-          },
-          {
-            "institution": "Los Alamos National Laboratory",
-            "ror": "https://ror.org/01e41cf67",
-            "country": "US",
-            "years_range": "1955~1958"
-          },
-          {
-            "institution": "Harvard University",
-            "ror": "https://ror.org/03vek6s52",
-            "country": "US",
-            "years_range": "1927~1927"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q50020",
-      "name_ko": "존 스튜어트 밀",
-      "name_en": "John Stuart Mill",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q50020",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5109807796",
-        "orcid": null,
-        "display_name": "John Stuart Mill",
-        "works_count": 1005,
-        "cited_by_count": 11259,
-        "affiliations": [
-          {
-            "institution": "Université du Québec à Chicoutimi",
-            "ror": "https://ror.org/00y3hzd62",
-            "country": "CA",
-            "years_range": "2002~2002"
-          },
-          {
-            "institution": "University of Sussex",
-            "ror": "https://ror.org/00ayhx656",
-            "country": "GB",
-            "years_range": "2006~2006"
-          },
-          {
-            "institution": "University of St Andrews",
-            "ror": "https://ror.org/02wn5qz54",
-            "country": "GB",
-            "years_range": "1989~1989"
-          },
-          {
-            "institution": "University of Pittsburgh",
-            "ror": "https://ror.org/01an3r305",
-            "country": "US",
-            "years_range": "1992~1992"
-          },
-          {
-            "institution": "Cégep de Chicoutimi",
-            "ror": "https://ror.org/03kzn3e44",
-            "country": "CA",
-            "years_range": "2002~2002"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q9041",
-      "name_ko": "제임스 와트",
-      "name_en": "James Watt",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q9041",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5110875741",
-        "orcid": null,
-        "display_name": "James Watt",
-        "works_count": 109,
-        "cited_by_count": 10696,
-        "affiliations": [
-          {
-            "institution": "Merck & Co., Inc., Rahway, NJ, USA (United States)",
-            "ror": "https://ror.org/02891sr49",
-            "country": "US",
-            "years_range": "2013~2013"
-          },
-          {
-            "institution": "Centers for Disease Control and Prevention",
-            "ror": "https://ror.org/042twtr12",
-            "country": "US",
-            "years_range": "2001~2014"
-          },
-          {
-            "institution": "California Health and Human Services Agency",
-            "ror": "https://ror.org/03q5mqx63",
-            "country": "US",
-            "years_range": "2000~2015"
-          },
-          {
-            "institution": "New York State Department of Health",
-            "ror": "https://ror.org/04hf5kq57",
-            "country": "US",
-            "years_range": "2022~2022"
-          },
-          {
-            "institution": "National Institutes of Health",
-            "ror": "https://ror.org/01cwqze88",
-            "country": "US",
-            "years_range": "1948~1953"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q8573",
-      "name_ko": "쑨원",
-      "name_en": "Sun Yat-sen",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q8573",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5028885585",
-        "orcid": "https://orcid.org/0000-0002-7595-2853",
-        "display_name": "Yong Du",
-        "works_count": 73,
-        "cited_by_count": 10242,
-        "affiliations": [
-          {
-            "institution": "Shandong University",
-            "ror": "https://ror.org/0207yh398",
-            "country": "CN",
-            "years_range": "2016~2019"
-          },
-          {
-            "institution": "Shanghai Jiao Tong University",
-            "ror": "https://ror.org/0220qvk04",
-            "country": "CN",
-            "years_range": "2023~2025"
-          },
-          {
-            "institution": "Chinese Academy of Sciences",
-            "ror": "https://ror.org/034t30j35",
-            "country": "CN",
-            "years_range": "2020~2025"
-          },
-          {
-            "institution": "University of Massachusetts Amherst",
-            "ror": "https://ror.org/0072zz521",
-            "country": "US",
-            "years_range": "2020~2023"
-          },
-          {
-            "institution": "Institute of Theoretical Physics",
-            "ror": "https://ror.org/02xtbq882",
-            "country": "CN",
-            "years_range": "2020~2023"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q37621",
-      "name_ko": "토머스 홉스",
-      "name_en": "Thomas Hobbes",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q37621",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5048608460",
-        "orcid": null,
-        "display_name": "Thomas Hobbes",
-        "works_count": 480,
-        "cited_by_count": 9825,
-        "affiliations": [
-          {
-            "institution": "Universidade Estadual de Campinas (UNICAMP)",
-            "ror": "https://ror.org/04wffgt70",
-            "country": "BR",
-            "years_range": "2018~2018"
-          },
-          {
-            "institution": "Universidad de Guadalajara",
-            "ror": "https://ror.org/043xj7k26",
-            "country": "MX",
-            "years_range": "2015~2015"
-          },
-          {
-            "institution": "Royal Observatory",
-            "ror": "https://ror.org/016kj2436",
-            "country": "GB",
-            "years_range": "1925~1925"
-          },
-          {
-            "institution": "Politico (United States)",
-            "ror": "https://ror.org/0436njg64",
-            "country": "US",
-            "years_range": "2018~2018"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q34787",
-      "name_ko": "프리드리히 엥겔스",
-      "name_en": "Friedrich Engels",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q34787",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5108138045",
-        "orcid": null,
-        "display_name": "Friedrich Engels",
-        "works_count": 1026,
-        "cited_by_count": 9569,
-        "affiliations": [
-          {
-            "institution": "Université du Québec à Chicoutimi",
-            "ror": "https://ror.org/00y3hzd62",
-            "country": "CA",
-            "years_range": "2002~2008"
-          },
-          {
-            "institution": "Cégep de Chicoutimi",
-            "ror": "https://ror.org/03kzn3e44",
-            "country": "CA",
-            "years_range": "2002~2003"
-          },
-          {
-            "institution": "Forschungsanstalt für Waldökologie und Forstwirtschaft Rheinland-Pfalz",
-            "ror": "https://ror.org/006zfjs50",
-            "country": "DE",
-            "years_range": "2014~2014"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q9123",
-      "name_ko": "어니스트 러더퍼드",
-      "name_en": "Ernest Rutherford",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q9123",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5113946075",
-        "orcid": null,
-        "display_name": "E. Rutherford",
-        "works_count": 330,
-        "cited_by_count": 9379,
-        "affiliations": [
-          {
-            "institution": "Bernice P. Bishop Museum",
-            "ror": "https://ror.org/04m60en37",
-            "country": "US",
-            "years_range": "1913~1913"
-          },
-          {
-            "institution": "University of Liverpool",
-            "ror": "https://ror.org/04xs57h96",
-            "country": "GB",
-            "years_range": "1916~1916"
-          },
-          {
-            "institution": "University of Cambridge",
-            "ror": "https://ror.org/013meh722",
-            "country": "GB",
-            "years_range": "1899~1933"
-          },
-          {
-            "institution": "Franklin Institute",
-            "ror": "https://ror.org/057seh071",
-            "country": "US",
-            "years_range": "1924~1924"
-          },
-          {
-            "institution": "University of Manchester",
-            "ror": "https://ror.org/027m9bs27",
-            "country": "GB",
-            "years_range": "1907~1919"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q37064",
-      "name_ko": "알렉산더 플레밍",
-      "name_en": "Alexander Fleming",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q37064",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5108481774",
-        "orcid": null,
-        "display_name": "Alexander Fleming",
-        "works_count": 100,
-        "cited_by_count": 7296,
-        "affiliations": [
-          {
-            "institution": "University of London",
-            "ror": "https://ror.org/04cw6st05",
-            "country": "GB",
-            "years_range": "1939~1953"
-          },
-          {
-            "institution": "United States Food and Drug Administration",
-            "ror": "https://ror.org/034xvzb47",
-            "country": "US",
-            "years_range": "1994~2007"
-          },
-          {
-            "institution": "Center for Drug Evaluation and Research",
-            "ror": "https://ror.org/00yf3tm42",
-            "country": "US",
-            "years_range": "1994~1994"
-          },
-          {
-            "institution": "Royal College of Surgeons of England",
-            "ror": "https://ror.org/02qrg5a24",
-            "country": "GB",
-            "years_range": "1953~1953"
-          },
-          {
-            "institution": "Queen's University",
-            "ror": "https://ror.org/02y72wh86",
-            "country": "CA",
-            "years_range": "1852~1852"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q83375",
-      "name_ko": "엠페도클레스",
-      "name_en": "Empedocles",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q83375",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5058605732",
-        "orcid": null,
-        "display_name": "S. A. Empedocles",
-        "works_count": 25,
-        "cited_by_count": 6606,
-        "affiliations": [
-          {
-            "institution": "Nanosys (United States)",
-            "ror": "https://ror.org/05prpy113",
-            "country": "US",
-            "years_range": "2003~2003"
-          },
-          {
-            "institution": "University of Colorado Boulder",
-            "ror": "https://ror.org/02ttsq026",
-            "country": "US",
-            "years_range": "1991~1993"
-          },
-          {
-            "institution": "Massachusetts Institute of Technology",
-            "ror": "https://ror.org/042nb2s44",
-            "country": "US",
-            "years_range": "1996~2001"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q37103",
-      "name_ko": "플로렌스 나이팅게일",
-      "name_en": "Florence Nightingale",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q37103",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5113108454",
-        "orcid": null,
-        "display_name": "F. Noble David",
-        "works_count": 344,
-        "cited_by_count": 6156,
-        "affiliations": [
-          {
-            "institution": "University of London",
-            "ror": "https://ror.org/04cw6st05",
-            "country": "GB",
-            "years_range": "1957~1957"
-          },
-          {
-            "institution": "National Institutes of Health",
-            "ror": "https://ror.org/01cwqze88",
-            "country": "US",
-            "years_range": "1963~1965"
-          },
-          {
-            "institution": "Office of Naval Research",
-            "ror": "https://ror.org/00rk2pe57",
-            "country": "US",
-            "years_range": "1959~1962"
-          },
-          {
-            "institution": "University of California System",
-            "ror": "https://ror.org/00pjdza24",
-            "country": "US",
-            "years_range": "1959~1959"
-          },
-          {
-            "institution": "United States Navy",
-            "ror": "https://ror.org/03cs53d16",
-            "country": "US",
-            "years_range": "1959~1959"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q8011",
-      "name_ko": "이븐 시나",
-      "name_en": "Avicenna",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q8011",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5031193069",
-        "orcid": "https://orcid.org/0000-0003-4539-048X",
-        "display_name": "Mohammad Reza Abbaszadegan",
-        "works_count": 283,
-        "cited_by_count": 5266,
-        "affiliations": [
-          {
-            "institution": "Translational Genomics Research Institute",
-            "ror": "https://ror.org/02hfpnk21",
-            "country": "US",
-            "years_range": "2013~2013"
-          },
-          {
-            "institution": "University of Arizona",
-            "ror": "https://ror.org/03m2x1q45",
-            "country": "US",
-            "years_range": "1994~1996"
-          },
-          {
-            "institution": "Mashhad University of Medical Sciences",
-            "ror": "https://ror.org/04sfka033",
-            "country": "IR",
-            "years_range": "2003~2026"
-          },
-          {
-            "institution": "Islamic Azad University, Mashhad",
-            "ror": "https://ror.org/00bvysh61",
-            "country": "IR",
-            "years_range": "2021~2021"
-          },
-          {
-            "institution": "Iranian Academy of Medical Sciences",
-            "ror": "https://ror.org/011jgwj89",
-            "country": "IR",
-            "years_range": "2006~2006"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q37193",
-      "name_ko": "로베르트 코흐",
-      "name_en": "Robert Koch",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q37193",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5061679142",
-        "orcid": "https://orcid.org/0000-0002-4853-3573",
-        "display_name": "Robert L. Koch",
-        "works_count": 188,
-        "cited_by_count": 5112,
-        "affiliations": [
-          {
-            "institution": "University of Minnesota",
-            "ror": "https://ror.org/017zqws13",
-            "country": "US",
-            "years_range": "2001~2026"
-          },
-          {
-            "institution": "Minnesota Department of Agriculture",
-            "ror": "https://ror.org/02rxnmn30",
-            "country": "US",
-            "years_range": "2007~2018"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q37388",
-      "name_ko": "프랜시스 베이컨",
-      "name_en": "Francis Bacon",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q37388",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5079914046",
-        "orcid": null,
-        "display_name": "Francis Bacon",
-        "works_count": 845,
-        "cited_by_count": 3999,
-        "affiliations": [
-          {
-            "institution": "Scripps Institution of Oceanography",
-            "ror": "https://ror.org/04v7hvq31",
-            "country": "US",
-            "years_range": "1994~1994"
-          },
-          {
-            "institution": "University of Cambridge",
-            "ror": "https://ror.org/013meh722",
-            "country": "GB",
-            "years_range": "1960~1960"
-          },
-          {
-            "institution": "National Radio Astronomy Observatory",
-            "ror": "https://ror.org/04m24yn62",
-            "country": "US",
-            "years_range": "2021~2021"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q131117",
-      "name_ko": "마리아 몬테소리",
-      "name_en": "Maria Montessori",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q131117",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5065201030",
-        "orcid": "https://orcid.org/0000-0002-9712-0353",
-        "display_name": "María Montessori",
-        "works_count": 388,
-        "cited_by_count": 3901,
-        "affiliations": [
-          {
-            "institution": "Universitas Negeri Padang",
-            "ror": "https://ror.org/04jrfgq66",
-            "country": "ID",
-            "years_range": "2012~2026"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q997",
-      "name_ko": "안드레이 사하로프",
-      "name_en": "Andrei Sakharov",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q997",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5027519896",
-        "orcid": "https://orcid.org/0009-0008-0098-7163",
-        "display_name": "A. D. Sakharov",
-        "works_count": 95,
-        "cited_by_count": 3801,
-        "affiliations": [
-          {
-            "institution": "P.N. Lebedev Physical Institute of the Russian Academy of Sciences",
-            "ror": "https://ror.org/01jkd3546",
-            "country": "RU",
-            "years_range": "1967~1967"
-          },
-          {
-            "institution": "Russian Academy of Sciences",
-            "ror": "https://ror.org/05qrfxd25",
-            "country": "RU",
-            "years_range": "1967~1967"
-          },
-          {
-            "institution": "Academy of Sciences of the Soviet Union",
-            "ror": "https://ror.org/059mhqh10",
-            "country": "RU",
-            "years_range": "1967~1967"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q619",
-      "name_ko": "니콜라우스 코페르니쿠스",
-      "name_en": "Nicolaus Copernicus",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q619",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5088248317",
-        "orcid": "https://orcid.org/0000-0001-7305-0242",
-        "display_name": "Alina Borkowska",
-        "works_count": 238,
-        "cited_by_count": 3312,
-        "affiliations": [
-          {
-            "institution": "Poznan University of Medical Sciences",
-            "ror": "https://ror.org/02zbb2597",
-            "country": "PL",
-            "years_range": "1998~2003"
-          },
-          {
-            "institution": "Nicolaus Copernicus University",
-            "ror": "https://ror.org/0102mm775",
-            "country": "PL",
-            "years_range": "2005~2026"
-          },
-          {
-            "institution": "University of Bydgoszcz",
-            "ror": "https://ror.org/01c4qa656",
-            "country": "PL",
-            "years_range": "2001~2003"
-          },
-          {
-            "institution": "Antoni Jurasz University Hospital",
-            "ror": "https://ror.org/029zxzd20",
-            "country": "PL",
-            "years_range": "2023~2023"
-          },
-          {
-            "institution": "Mazovian University in Płock",
-            "ror": "https://ror.org/0266k9652",
-            "country": "PL",
-            "years_range": "2025~2026"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q6694",
-      "name_ko": "알렉산더 폰 훔볼트",
-      "name_en": "Alexander von Humboldt",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q6694",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5053389314",
-        "orcid": null,
-        "display_name": "Alexander von Humboldt",
-        "works_count": 1233,
-        "cited_by_count": 3099,
-        "affiliations": [
-          {
-            "institution": "Universidade Federal Fluminense",
-            "ror": "https://ror.org/02rjhbb08",
-            "country": "BR",
-            "years_range": "2009~2009"
-          },
-          {
-            "institution": "Berlin-Brandenburg Academy of Sciences and Humanities",
-            "ror": "https://ror.org/05jgq9443",
-            "country": "DE",
-            "years_range": "1829~1829"
-          },
-          {
-            "institution": "Panama Canal Authority",
-            "ror": "https://ror.org/012a4r663",
-            "country": "PA",
-            "years_range": "1822~1822"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q1399",
-      "name_ko": "니콜로 마키아벨리",
-      "name_en": "Niccolò Machiavelli",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q1399",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5031756636",
-        "orcid": null,
-        "display_name": "Niccolò Machiavelli",
-        "works_count": 405,
-        "cited_by_count": 3079,
-        "affiliations": [
-          {
-            "institution": "Universidade Federal de Santa Catarina",
-            "ror": "https://ror.org/041akq887",
-            "country": "BR",
-            "years_range": "2012~2012"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q5879",
-      "name_ko": "요한 볼프강 폰 괴테",
-      "name_en": "Johann Wolfgang von Goethe",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q5879",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5061613330",
-        "orcid": null,
-        "display_name": "Johann Wolfgang von Gœthe",
-        "works_count": 1788,
-        "cited_by_count": 2858,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q34670",
-      "name_ko": "알베르 카뮈",
-      "name_en": "Albert Camus",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q34670",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5080489883",
-        "orcid": null,
-        "display_name": "Albert Camus",
-        "works_count": 333,
-        "cited_by_count": 2673,
-        "affiliations": [
-          {
-            "institution": "College of the Holy Cross",
-            "ror": "https://ror.org/05dwp6855",
-            "country": "US",
-            "years_range": "2005~2005"
-          },
-          {
-            "institution": "University of Rhode Island",
-            "ror": "https://ror.org/013ckk937",
-            "country": "US",
-            "years_range": "2009~2009"
-          },
-          {
-            "institution": "CHU Dijon Bourgogne",
-            "ror": "https://ror.org/0377z4z10",
-            "country": "FR",
-            "years_range": "2021~2021"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q34286",
-      "name_ko": "알렉산더 그레이엄 벨",
-      "name_en": "Alexander Graham Bell",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q34286",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5027246048",
-        "orcid": null,
-        "display_name": "Alexander Graham Bell",
-        "works_count": 225,
-        "cited_by_count": 2551,
-        "affiliations": [
-          {
-            "institution": "Brest Business School",
-            "ror": "https://ror.org/02wtzn374",
-            "country": "FR",
-            "years_range": "1891~1891"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q307",
-      "name_ko": "갈릴레오 갈릴레이",
-      "name_en": "Galileo Galilei",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q307",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5064805638",
-        "orcid": null,
-        "display_name": "Galileo Galilei",
-        "works_count": 211,
-        "cited_by_count": 2533,
-        "affiliations": [
-          {
-            "institution": "University of Illinois Urbana-Champaign",
-            "ror": "https://ror.org/047426m28",
-            "country": "US",
-            "years_range": "1961~1961"
-          },
-          {
-            "institution": "University of Illinois System",
-            "ror": "https://ror.org/05e94g991",
-            "country": "US",
-            "years_range": "1961~1961"
-          },
-          {
-            "institution": "University of Cincinnati",
-            "ror": "https://ror.org/01e3m7079",
-            "country": "US",
-            "years_range": "1966~1966"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q104124854",
-      "name_ko": "허준이",
-      "name_en": "June Huh",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q104124854",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5077920540",
-        "orcid": "https://orcid.org/0009-0003-9731-6190",
-        "display_name": "June Huh",
-        "works_count": 40,
-        "cited_by_count": 2522,
-        "affiliations": [
-          {
-            "institution": "Korea Institute for Advanced Study",
-            "ror": "https://ror.org/041hz9568",
-            "country": "KR",
-            "years_range": "2017~2026"
-          },
-          {
-            "institution": "University of Illinois Urbana-Champaign",
-            "ror": "https://ror.org/047426m28",
-            "country": "US",
-            "years_range": "2012~2012"
-          },
-          {
-            "institution": "Princeton University",
-            "ror": "https://ror.org/00hx57361",
-            "country": "US",
-            "years_range": "2015~2026"
-          },
-          {
-            "institution": "University of Michigan",
-            "ror": "https://ror.org/00jmfr291",
-            "country": "US",
-            "years_range": "2012~2015"
-          },
-          {
-            "institution": "Institute for Advanced Study",
-            "ror": "https://ror.org/00f809463",
-            "country": "US",
-            "years_range": "2015~2020"
-          }
-        ],
-        "verify_method": "openalex_name_plus_org"
-      }
-    },
-    {
-      "id": "wd-Q7604",
-      "name_ko": "레온하르트 오일러",
-      "name_en": "Leonhard Euler",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q7604",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5077357206",
-        "orcid": null,
-        "display_name": "Leonhard Euler",
-        "works_count": 439,
-        "cited_by_count": 1891,
-        "affiliations": [
-          {
-            "institution": "Karlsruhe Institute of Technology",
-            "ror": "https://ror.org/04t3en479",
-            "country": "DE",
-            "years_range": "1983~1983"
-          },
-          {
-            "institution": "Dartmouth College",
-            "ror": "https://ror.org/049s0rh22",
-            "country": "US",
-            "years_range": "2006~2006"
-          },
-          {
-            "institution": "University of Iowa",
-            "ror": "https://ror.org/036jqmy94",
-            "country": "US",
-            "years_range": "1966~1966"
-          },
-          {
-            "institution": "University of Freiburg",
-            "ror": "https://ror.org/0245cg223",
-            "country": "DE",
-            "years_range": "1963~1963"
-          },
-          {
-            "institution": "University of Toronto",
-            "ror": "https://ror.org/03dbr7087",
-            "country": "CA",
-            "years_range": "2007~2008"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q25351",
-      "name_ko": "테오도어 몸젠",
-      "name_en": "Theodor Mommsen",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q25351",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5089927626",
-        "orcid": null,
-        "display_name": "Theodor E. Mommsen",
-        "works_count": 487,
-        "cited_by_count": 1759,
-        "affiliations": [
-          {
-            "institution": "Nanyang Technological University",
-            "ror": "https://ror.org/02e7b5302",
-            "country": "SG",
-            "years_range": "1900~1900"
-          },
-          {
-            "institution": "Princeton University",
-            "ror": "https://ror.org/00hx57361",
-            "country": "US",
-            "years_range": "1951~1954"
-          },
-          {
-            "institution": "Cornell University",
-            "ror": "https://ror.org/05bnh6r87",
-            "country": "US",
-            "years_range": "1956~1956"
-          },
-          {
-            "institution": "Yale University",
-            "ror": "https://ror.org/03v76x132",
-            "country": "US",
-            "years_range": "1941~1941"
-          },
-          {
-            "institution": "New York University",
-            "ror": "https://ror.org/0190ak572",
-            "country": "US",
-            "years_range": "1901~1901"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q5264",
-      "name_ko": "히포크라테스",
-      "name_en": "Hippocrates",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q5264",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5077980587",
-        "orcid": "https://orcid.org/0000-0002-8940-8218",
-        "display_name": "Hippocrates Moschouris",
-        "works_count": 95,
-        "cited_by_count": 1617,
-        "affiliations": [
-          {
-            "institution": "St Thomas' Hospital",
-            "ror": "https://ror.org/054gk2851",
-            "country": "GB",
-            "years_range": "2012~2012"
-          },
-          {
-            "institution": "Democritus University of Thrace",
-            "ror": "https://ror.org/03bfqnx40",
-            "country": "GR",
-            "years_range": "2025~2026"
-          },
-          {
-            "institution": "Multimedia University",
-            "ror": "https://ror.org/04zrbnc33",
-            "country": "MY",
-            "years_range": "2012~2012"
-          },
-          {
-            "institution": "Guy's and St Thomas' NHS Foundation Trust",
-            "ror": "https://ror.org/00j161312",
-            "country": "GB",
-            "years_range": "2012~2012"
-          },
-          {
-            "institution": "National and Kapodistrian University of Athens",
-            "ror": "https://ror.org/04gnjpq42",
-            "country": "GR",
-            "years_range": "2009~2016"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q39803",
-      "name_ko": "마리오 바르가스 요사",
-      "name_en": "Mario Vargas Llosa",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q39803",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5072199998",
-        "orcid": null,
-        "display_name": "Mario Vargas Llosa",
-        "works_count": 460,
-        "cited_by_count": 1609,
-        "affiliations": [
-          {
-            "institution": "Universidade da Coruña",
-            "ror": "https://ror.org/01qckj285",
-            "country": "ES",
-            "years_range": "2019~2019"
-          },
-          {
-            "institution": "Real Academia Española",
-            "ror": "https://ror.org/05t8ffp36",
-            "country": "ES",
-            "years_range": "2012~2012"
-          },
-          {
-            "institution": "Collège de France",
-            "ror": "https://ror.org/04ex24z53",
-            "country": "FR",
-            "years_range": "2019~2019"
-          },
-          {
-            "institution": "National University of San Marcos",
-            "ror": "https://ror.org/006vs7897",
-            "country": "PE",
-            "years_range": "1965~1999"
-          },
-          {
-            "institution": "Princeton University",
-            "ror": "https://ror.org/00hx57361",
-            "country": "US",
-            "years_range": "1993~1993"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q151403",
-      "name_ko": "토머스 칼라일",
-      "name_en": "Thomas Carlyle",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q151403",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5037228977",
-        "orcid": null,
-        "display_name": "Thomas Carlyle",
-        "works_count": 1176,
-        "cited_by_count": 1574,
-        "affiliations": [
-          {
-            "institution": "University of Edinburgh",
-            "ror": "https://ror.org/01nrxwf90",
-            "country": "GB",
-            "years_range": "2000~2019"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q126462",
-      "name_ko": "토머스 페인",
-      "name_en": "Thomas Paine",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q126462",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5041023610",
-        "orcid": null,
-        "display_name": "Thomas Paine",
-        "works_count": 348,
-        "cited_by_count": 1346,
-        "affiliations": [
-          {
-            "institution": "U.S. National Science Foundation",
-            "ror": "https://ror.org/021nxhr62",
-            "country": "US",
-            "years_range": "1908~1908"
-          },
-          {
-            "institution": "Bangor University",
-            "ror": "https://ror.org/006jb1a24",
-            "country": "GB",
-            "years_range": "1986~1986"
-          },
-          {
-            "institution": "University of Oxford",
-            "ror": "https://ror.org/052gg0110",
-            "country": "GB",
-            "years_range": "2020~2022"
-          },
-          {
-            "institution": "Bibliothèque Nationale de France",
-            "ror": "https://ror.org/04v1bf639",
-            "country": "FR",
-            "years_range": "2009~2009"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q35610",
-      "name_ko": "아서 코넌 도일",
-      "name_en": "Arthur Conan Doyle",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q35610",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5041683242",
-        "orcid": null,
-        "display_name": "Arthur Conan Doyle",
-        "works_count": 1019,
-        "cited_by_count": 1314,
-        "affiliations": [
-          {
-            "institution": "Universidad de Granada",
-            "ror": "https://ror.org/04njjy449",
-            "country": "ES",
-            "years_range": "2022~2022"
-          },
-          {
-            "institution": "Schlumberger (United States)",
-            "ror": "https://ror.org/009m79n22",
-            "country": "US",
-            "years_range": "2023~2023"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q49325",
-      "name_ko": "알베르트 슈바이처",
-      "name_en": "Albert Schweitzer",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q49325",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5001554864",
-        "orcid": null,
-        "display_name": "Albert Schweitzer",
-        "works_count": 274,
-        "cited_by_count": 1090,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q82083",
-      "name_ko": "존 키츠",
-      "name_en": "John Keats",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q82083",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5036318004",
-        "orcid": null,
-        "display_name": "John Keats",
-        "works_count": 254,
-        "cited_by_count": 835,
-        "affiliations": [
-          {
-            "institution": "Troy University",
-            "ror": "https://ror.org/029jj9438",
-            "country": "US",
-            "years_range": "2016~2016"
-          },
-          {
-            "institution": "Bangor University",
-            "ror": "https://ror.org/006jb1a24",
-            "country": "GB",
-            "years_range": "1986~1986"
-          },
-          {
-            "institution": "Jouf University",
-            "ror": "https://ror.org/02zsyt821",
-            "country": "SA",
-            "years_range": "2021~2021"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q5679",
-      "name_ko": "바이런 경",
-      "name_en": "Lord Byron",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q5679",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5108920060",
-        "orcid": null,
-        "display_name": "George Gordon Byron",
-        "works_count": 732,
-        "cited_by_count": 743,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q39837",
-      "name_ko": "이븐 루시드",
-      "name_en": "Averroes",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q39837",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5029238823",
-        "orcid": "https://orcid.org/0000-0002-9400-3928",
-        "display_name": "Averroes Fazlur Rahman Piliang",
-        "works_count": 40,
-        "cited_by_count": 678,
-        "affiliations": [
-          {
-            "institution": "Universitas Sumatera Utara",
-            "ror": "https://ror.org/01kknrc90",
-            "country": "ID",
-            "years_range": "2018~2026"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q181383",
-      "name_ko": "마하티르 빈 모하마드",
-      "name_en": "Mahathir Mohamad",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q181383",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5102778891",
-        "orcid": "https://orcid.org/0000-0002-0838-0277",
-        "display_name": "Mahathir bin Mohamad",
-        "works_count": 50,
-        "cited_by_count": 670,
-        "affiliations": [
-          {
-            "institution": "University of Michigan",
-            "ror": "https://ror.org/00jmfr291",
-            "country": "US",
-            "years_range": "1970~1970"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q58720",
-      "name_ko": "미하일 로모노소프",
-      "name_en": "Mikhail Lomonosov",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q58720",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5007644239",
-        "orcid": null,
-        "display_name": "Mikhail Lomonosov",
-        "works_count": 8,
-        "cited_by_count": 663,
-        "affiliations": [
-          {
-            "institution": "Russian Academy of Sciences",
-            "ror": "https://ror.org/05qrfxd25",
-            "country": "RU",
-            "years_range": "1997~1997"
-          },
-          {
-            "institution": "University of Cambridge",
-            "ror": "https://ror.org/013meh722",
-            "country": "GB",
-            "years_range": "2003~2011"
-          },
-          {
-            "institution": "Hutchison/MRC Research Centre",
-            "ror": "https://ror.org/01ajt3179",
-            "country": "GB",
-            "years_range": "2003~2003"
-          },
-          {
-            "institution": "Institute of Gene Biology",
-            "ror": "https://ror.org/01yq9ya27",
-            "country": "RU",
-            "years_range": "1997~1997"
-          },
-          {
-            "institution": "Danish Cancer Society",
-            "ror": "https://ror.org/03ytt7k16",
-            "country": "DK",
-            "years_range": "1998~1998"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q41568",
-      "name_ko": "미셸 드 몽테뉴",
-      "name_en": "Michel de Montaigne",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q41568",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5110711708",
-        "orcid": null,
-        "display_name": "Michel de Montaigne",
-        "works_count": 259,
-        "cited_by_count": 650,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q36488",
-      "name_ko": "굴리엘모 마르코니",
-      "name_en": "Guglielmo Marconi",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q36488",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5019491388",
-        "orcid": "https://orcid.org/0000-0001-8088-9716",
-        "display_name": "D. Pasciuto",
-        "works_count": 71,
-        "cited_by_count": 559,
-        "affiliations": [
-          {
-            "institution": "University of Pisa",
-            "ror": "https://ror.org/03ad39j10",
-            "country": "IT",
-            "years_range": "2015~2023"
-          },
-          {
-            "institution": "National Agency for New Technologies, Energy and Sustainable Economic Development",
-            "ror": "https://ror.org/02an8es95",
-            "country": "IT",
-            "years_range": "2022~2022"
-          },
-          {
-            "institution": "University of Rome Tor Vergata",
-            "ror": "https://ror.org/02p77k626",
-            "country": "IT",
-            "years_range": "2022~2022"
-          },
-          {
-            "institution": "California Institute of Technology",
-            "ror": "https://ror.org/05dxps055",
-            "country": "US",
-            "years_range": "2021~2022"
-          },
-          {
-            "institution": "Fermi National Accelerator Laboratory",
-            "ror": "https://ror.org/020hgte69",
-            "country": "US",
-            "years_range": "2021~2021"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q5809",
-      "name_ko": "체 게바라",
-      "name_en": "Che Guevara",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q5809",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5051537324",
-        "orcid": null,
-        "display_name": "Ernesto Ché Guevara",
-        "works_count": 24,
-        "cited_by_count": 527,
-        "affiliations": [
-          {
-            "institution": "University of El Salvador",
-            "ror": "https://ror.org/03sbpft28",
-            "country": "SV",
-            "years_range": "1965~1965"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q134942",
-      "name_ko": "윌리엄 서머싯 몸",
-      "name_en": "William Somerset Maugham",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q134942",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5066996394",
-        "orcid": null,
-        "display_name": "W. Somerset Maugham",
-        "works_count": 295,
-        "cited_by_count": 470,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q5685",
-      "name_ko": "안톤 체호프",
-      "name_en": "Anton Chekhov",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q5685",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5038227141",
-        "orcid": null,
-        "display_name": "Антон Павлович Чехов",
-        "works_count": 441,
-        "cited_by_count": 453,
-        "affiliations": [
-          {
-            "institution": "Russian University of Transport",
-            "ror": "https://ror.org/05gba0366",
-            "country": "RU",
-            "years_range": "2021~2021"
-          },
-          {
-            "institution": "University of Luhansk",
-            "ror": "https://ror.org/040wb2y55",
-            "country": "UA",
-            "years_range": "2024~2024"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q27645",
-      "name_ko": "미하일 바쿠닌",
-      "name_en": "Mikhail Bakunin",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q27645",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5060190044",
-        "orcid": null,
-        "display_name": "Mikhail Aleksandrovich Bakunin",
-        "works_count": 79,
-        "cited_by_count": 397,
-        "affiliations": [
-          {
-            "institution": "Lomonosov Moscow State University",
-            "ror": "https://ror.org/010pmpe69",
-            "country": "RU",
-            "years_range": "2019~2019"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q131018",
-      "name_ko": "프랑수아 라블레",
-      "name_en": "François Rabelais",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q131018",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5070824371",
-        "orcid": null,
-        "display_name": "François Rabelais",
-        "works_count": 473,
-        "cited_by_count": 181,
-        "affiliations": [
-          {
-            "institution": "University of Toronto",
-            "ror": "https://ror.org/03dbr7087",
-            "country": "CA",
-            "years_range": "1976~1976"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q440",
-      "name_ko": "살바도르 아옌데",
-      "name_en": "Salvador Allende",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q440",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5035669971",
-        "orcid": null,
-        "display_name": "Salvador Allende",
-        "works_count": 19,
-        "cited_by_count": 141,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q70991",
-      "name_ko": "힐데가르트 폰 빙겐",
-      "name_en": "Hildegard of Bingen",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q70991",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5057319972",
-        "orcid": null,
-        "display_name": "Hildegard of Bingen",
-        "works_count": 4,
-        "cited_by_count": 83,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q320",
-      "name_ko": "미첼 바첼레트",
-      "name_en": "Michelle Bachelet",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q320",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5032526895",
-        "orcid": null,
-        "display_name": "Michelle Bachelet",
-        "works_count": 39,
-        "cited_by_count": 70,
-        "affiliations": [
-          {
-            "institution": "United Nations",
-            "ror": "https://ror.org/006kxhp52",
-            "country": "US",
-            "years_range": "2019~2021"
-          },
-          {
-            "institution": "Universidad de Chile",
-            "ror": "https://ror.org/047gc3g35",
-            "country": "CL",
-            "years_range": "2004~2004"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q835",
-      "name_ko": "미하일 불가코프",
-      "name_en": "Mikhail Bulgakov",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q835",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5020823087",
-        "orcid": null,
-        "display_name": "Mikhail Afanasʹevich Bulgakov",
-        "works_count": 63,
-        "cited_by_count": 66,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q11758",
-      "name_ko": "L. L. 자멘호프",
-      "name_en": "L. L. Zamenhof",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q11758",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5008666949",
-        "orcid": null,
-        "display_name": "Lazarus Ludwig Zamenhof",
-        "works_count": 59,
-        "cited_by_count": 56,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q13133",
-      "name_ko": "미셸 오바마",
-      "name_en": "Michelle Obama",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q13133",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5056085271",
-        "orcid": null,
-        "display_name": "Michelle Obama",
-        "works_count": 3,
-        "cited_by_count": 51,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q23810",
-      "name_ko": "알프레드 노벨",
-      "name_en": "Alfred Nobel",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q23810",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5034993991",
-        "orcid": null,
-        "display_name": "Alfred Nobel Drive",
-        "works_count": 2,
-        "cited_by_count": 46,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q1120089",
-      "name_ko": "이국종",
-      "name_en": "Lee Guk-jong",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q1120089",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5087077344",
-        "orcid": null,
-        "display_name": "Jong-Guk Lee",
-        "works_count": 3,
-        "cited_by_count": 17,
-        "affiliations": [],
-        "verify_method": "openalex_name_plus_org"
-      }
-    },
-    {
-      "id": "wd-Q7504",
-      "name_ko": "이렌 졸리오퀴리",
-      "name_en": "Irène Joliot-Curie",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q7504",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5036145844",
-        "orcid": null,
-        "display_name": "Irène Joliot-Curie",
-        "works_count": 26,
-        "cited_by_count": 16,
-        "affiliations": [
-          {
-            "institution": "Sorbonne Université",
-            "ror": "https://ror.org/02en5vm52",
-            "country": "FR",
-            "years_range": "1955~1955"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q39978",
-      "name_ko": "노스트라다무스",
-      "name_en": "Nostradamus",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q39978",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5082398899",
-        "orcid": null,
-        "display_name": "Nostradamus",
-        "works_count": 16,
-        "cited_by_count": 14,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q60772",
-      "name_ko": "우르줄라 폰데어라이엔",
-      "name_en": "Ursula von der Leyen",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q60772",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5069576271",
-        "orcid": null,
-        "display_name": "Ursula von der Leyen",
-        "works_count": 25,
-        "cited_by_count": 6,
-        "affiliations": [
-          {
-            "institution": "European Commission",
-            "ror": "https://ror.org/00k4n6c32",
-            "country": "BE",
-            "years_range": "2021~2021"
-          }
-        ],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q305177",
-      "name_ko": "젠슨 황",
-      "name_en": "Jensen Huang",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q305177",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5084155917",
-        "orcid": null,
-        "display_name": "Jensen Huang",
-        "works_count": 4,
-        "cited_by_count": 3,
-        "affiliations": [
-          {
-            "institution": "Nvidia (United States)",
-            "ror": "https://ror.org/03jdj4y14",
-            "country": "US",
-            "years_range": "2022~2026"
-          }
-        ],
-        "verify_method": "openalex_name_plus_org"
-      }
-    },
-    {
-      "id": "wd-Q1043",
-      "name_ko": "칼 폰 린네",
-      "name_en": "칼 폰 린네",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q1043",
-      "openalex": null
-    },
-    {
-      "id": "wd-Q5208",
-      "name_ko": "황셴판",
-      "name_en": "Huang Xianfan",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q5208",
-      "openalex": null
-    },
-    {
-      "id": "wd-Q15975",
-      "name_ko": "몽테스키외",
-      "name_en": "몽테스키외",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q15975",
-      "openalex": null
-    },
-    {
-      "id": "wd-Q127398",
-      "name_ko": "마이모니데스",
-      "name_en": "Moshe ben Maimon",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q127398",
-      "openalex": {
-        "openalex_id": "https://openalex.org/A5050348790",
-        "orcid": null,
-        "display_name": "Moshe Ben Maimon",
-        "works_count": 1,
-        "cited_by_count": 0,
-        "affiliations": [],
-        "verify_method": "openalex_top_cited"
-      }
-    },
-    {
-      "id": "wd-Q83428",
-      "name_ko": "파라셀수스",
-      "name_en": "파라셀수스",
-      "wikidata_url": "https://www.wikidata.org/wiki/Q83428",
-      "openalex": null
     }
-  ]
+  ],
+  "schema": "letspeople.openalex_identifiers.v2"
 }

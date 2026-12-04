@@ -1,0 +1,206 @@
+#!/usr/bin/env python3
+"""Reuse public NewsBoard history by exact QID, with a bounded refresh queue."""
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import io
+import json
+import re
+import time
+import unicodedata
+from collections import defaultdict
+from datetime import date, datetime, timedelta, timezone
+from functools import lru_cache
+from urllib.error import HTTPError
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.request import Request, urlopen
+
+from collect_statement_evidence import DATA, select_profiles, targets
+
+NEWS = "https://pyw31337.github.io/news/"
+ARCHIVE = "https://raw.githubusercontent.com/pyw31337/news/history/h/p/"
+OUT = DATA / "evidence" / "newsboard_history.json"
+USER_AGENT = "LetsPeopleHistory/1.0 (https://pyw31337.github.io/people/)"
+SENSITIVE = re.compile(r"재산|체납|탈세|성범죄|범죄|혐의|구속|기소|고발|수사|피해자|사고|음주|사생활|배우자|친인척|가족|자택|가정사|마약|병력")
+PUBLIC_EVENT = re.compile(r"취임|퇴임|선출|수상|시상|출간|개봉|공연|출전|발표|위촉|임명|시즌|연설|인터뷰|회담|은퇴|이적")
+SHORT_WORDS = re.compile(r"[\W_]+", re.UNICODE)
+
+def normal(value):
+    return SHORT_WORDS.sub("", unicodedata.normalize("NFKC", value).casefold())
+
+
+def source_url(value):
+    if not isinstance(value, str):
+        return ""
+    try:
+        parts = urlsplit(value)
+        if parts.scheme != "https" or not parts.hostname or parts.username or parts.password:
+            return ""
+    except ValueError:
+        return ""
+    query = urlencode([(key, val) for key, val in parse_qsl(parts.query, keep_blank_values=True)
+                       if not key.lower().startswith("utm_")])
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, query, ""))
+
+
+def date_value(value):
+    text = str(value).strip().replace(".", "-")
+    if not re.fullmatch(r"[0-9]{4}(?:-[0-9]{2}(?:-[0-9]{2})?)?", text):
+        return ""
+    parts = text.split("-")
+    try:
+        date(*map(int, (parts + ["1", "1"])[:3]))
+    except ValueError:
+        return ""
+    return text
+
+
+def get(url, compressed=False):
+    request = Request(url, headers={"User-Agent": USER_AGENT, "Accept": "application/json" if not compressed else "application/gzip"})
+    time.sleep(0.25)
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=20) as response:
+                data = response.read(4_000_001)
+            if len(data) > 4_000_000:
+                raise ValueError("source response exceeds audit limit")
+            if compressed:
+                with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
+                    data = stream.read(8_000_001)
+            if len(data) > (8_000_000 if compressed else 4_000_000):
+                raise ValueError("source response exceeds audit limit")
+            return json.loads(data)
+        except HTTPError as exc:
+            if exc.code == 404:
+                return None
+            if exc.code not in {429, 500, 502, 503, 504} or attempt == 2:
+                raise
+            retry = exc.headers.get("Retry-After", "")
+            if retry.isdecimal() and int(retry) > 30:
+                raise
+            time.sleep(max(int(retry) if retry.isdecimal() else 0, 4 * (attempt + 1)))
+
+
+@lru_cache(maxsize=12)
+def bundle(bucket):
+    return get(NEWS + f"data/p/x/{bucket:03d}.json")
+
+
+def history_rows(archive, name):
+    publishers = archive.get("o") or []
+    groups = {}
+    for row in archive.get("it") or []:
+        if not isinstance(row, list) or len(row) < 6:
+            continue
+        day, title, outlet, category, quote, link = row[:6]
+        if not isinstance(title, str) or not isinstance(outlet, int) or not 0 <= outlet < len(publishers):
+            continue
+        day, url = date_value(day), source_url(link)
+        if len(day) != 10 or not url or SENSITIVE.search(title):
+            continue
+        publisher = publishers[outlet]
+        if not isinstance(publisher, str) or not publisher.strip():
+            continue
+        quote_match = re.search(r'[“"]([^”"]+)[”"]', title)
+        if category == "발언":
+            if not isinstance(quote, str) or not quote_match or SENSITIVE.search(quote):
+                continue
+            # Require the stored quote to match the quoted headline and the person
+            # to be the headline subject. A name mentioned inside a quote is not enough.
+            prefix = title[:quote_match.start()].strip()
+            named_subject = re.fullmatch(re.escape(name) + r"(?:[이가은는]|\s+(?:대통령|대표|장관|의원|감독|선수|배우|교수|시장|지사))?\s*[,，:：·]?\s*", prefix)
+            if not named_subject or normal(quote) != normal(quote_match[1]):
+                continue
+            kind = "quote"
+            fingerprint = normal(quote)
+        elif category in {"활동", "수상"} or (category == "보도" and PUBLIC_EVENT.search(title)):
+            if not re.match(re.escape(name) + r"(?:[이가은는의]\s|[ ,，:：·])", title):
+                continue
+            kind = "report"
+            fingerprint = normal(title)
+        else:
+            continue
+        key = (kind, day, fingerprint)
+        item = groups.setdefault(key, {"kind": kind, "date": day, "title": title[:200], "sources": []})
+        if kind == "quote":
+            item["quote"] = quote[:160]
+        if all(src["url"] != url for src in item["sources"]):
+            item["sources"].append({"publisher": publisher, "url": url, "kind": "secondary"})
+    return list(groups.values())
+
+
+def collect_one(pid, known):
+    nid = pid.replace("wd-", "wd:", 1)
+    number = int.from_bytes(hashlib.sha1(nid.encode()).digest()[:3], "big") % 256
+    record = (bundle(number) or {}).get(nid)
+    if not isinstance(record, dict) or record.get("id") != nid:
+        return None
+    name = record.get("n")
+    if not isinstance(name, str) or normal(name) not in known:
+        return None
+    archive_id = record.get("h")
+    if not isinstance(archive_id, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", archive_id):
+        return []
+    archive = get(ARCHIVE + archive_id + ".json.gz", compressed=True)
+    return history_rows(archive, name) if isinstance(archive, dict) else []
+
+
+def save(store):
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    temp = OUT.with_suffix(".tmp")
+    temp.write_text(json.dumps(store, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
+    temp.replace(OUT)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--limit", type=int, default=80)
+    parser.add_argument("--ids", help="Select comma-separated canonical people IDs")
+    args = parser.parse_args()
+    if args.limit < 1:
+        parser.error("--limit must be positive")
+    day = datetime.now(timezone(timedelta(hours=9))).date()
+    store = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"checked": {}, "records": {}}
+    people = targets()
+    catalogue = get(NEWS + "data/p/names.json")
+    if not isinstance(catalogue, dict) or not catalogue:
+        raise ValueError("NewsBoard catalogue is unavailable")
+    names = defaultdict(set)
+    for name, nid in catalogue.items():
+        if isinstance(nid, str) and nid.startswith("wd:Q"):
+            names[nid.replace("wd:", "wd-", 1)].add(normal(name))
+    candidates = {pid: person for pid, person in people.items() if pid in names}
+    pids = list(dict.fromkeys(args.ids.split(","))) if args.ids else select_profiles(candidates, store["checked"], args.limit, day)
+    if any(pid not in candidates for pid in pids):
+        parser.error("An identifier is absent from both public catalogues")
+    complete = errors = 0
+    for pid in pids:
+        profile = candidates[pid]
+        try:
+            known = {normal(x) for x in [profile.get("name", ""), *profile.get("aliases", [])] if x}
+            rows = collect_one(pid, known & names[pid])
+        except (OSError, ValueError) as error:
+            errors += 1
+            print(f"{pid}: {error}", flush=True)
+            if isinstance(error, HTTPError) and error.code in {403, 429}:
+                break
+            continue
+        store["checked"][pid] = day.isoformat()
+        if rows:
+            store["records"][pid] = rows
+        else:
+            store["records"].pop(pid, None)
+        complete += 1
+        if complete % 10 == 0:
+            save(store)
+    if complete:
+        save(store)
+    print(f"뉴스보드 QID 후보 {len(candidates):,}명 · 확인 {complete:,}명 · 오류 {errors:,}명 · "
+          f"공개 원문 연결 {len(store['records']):,}명, {sum(map(len, store['records'].values())):,}건")
+    return int(bool(errors))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

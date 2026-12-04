@@ -163,6 +163,16 @@ async function check() {
     await page.locator('h1', { hasText: '봉준호' }).waitFor();
     await page.locator('#atlas .node').first().waitFor();
     assert.ok(await page.locator('#atlas .node').count() >= 3, 'atlas renders relation nodes');
+    await page.getByRole('link', { name: '기록 타임라인', exact: true }).click();
+    const timeline = page.locator('#s-timeline');
+    await timeline.getByRole('button', { name: '작품·수상' }).click();
+    const oscar = timeline.locator('.history-list > li', { hasText: '아카데미 감독상' });
+    await oscar.getByRole('link', { name: '미국 영화예술과학아카데미' }).waitFor();
+    assert.equal(await timeline.getByRole('button', { name: '작품·수상' }).getAttribute('aria-pressed'), 'true');
+    assert.ok(await oscar.getByRole('link').count() >= 2);
+    assert.ok(!requests.some(path => path.includes('/data/history/') && !path.endsWith('/wd-Q495980.json')),
+      'only the open profile timeline is fetched');
+
     const schoolNode = page.locator('#atlas .node.t-school').first();
     await schoolNode.click();
     await page.locator('#atlas .atlas-detail .rel', { hasText: '근거' }).waitFor();
