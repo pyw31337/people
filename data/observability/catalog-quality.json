@@ -1,0 +1,20 @@
+{
+  "2026-12-04": {
+    "measured_at": "2026-12-04T10:39:46.298052+09:00",
+    "counts": {
+      "profiles": 107630,
+      "works": 599,
+      "timeline_people": 2895,
+      "timeline_records": 4418,
+      "median_records": 1,
+      "people_with_ten_records": 43,
+      "cross_checked": 5,
+      "films": 213,
+      "filmographies": 24,
+      "executive_records": 642,
+      "linked_executive_records": 2,
+      "linked_work_credits": 733
+    },
+    "previous_date": null
+  }
+}
