@@ -398,7 +398,7 @@ def main() -> int:
     parser.add_argument("--refresh-days", type=int, default=0, help="N일 안에 점검한 기업은 건너뛴다")
     parser.add_argument("--pause", type=float, default=0.12, help="DART 호출 간격(초)")
     parser.add_argument("--price-pause", type=float, default=0.08, help="시세 호출 간격(초)")
-    parser.add_argument("--workers", type=int, default=4, help="동시에 부를 기업 수(1~8)")
+    parser.add_argument("--workers", type=int, default=5, help="동시에 부를 기업 수(1~8)")
     parser.add_argument("--no-price", action="store_true", help="시세를 받지 않고 주식 수·지분율만 저장")
     parser.add_argument("--probe", type=int, default=0, help="앞의 N개 기업 응답 필드 이름만 확인")
     parser.add_argument("--debug", type=int, default=0, help="앞의 N개 기업의 응답 건수와 필드 이름을 출력")
