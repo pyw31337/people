@@ -116,7 +116,9 @@ async function check() {
     await page.locator('#active-filters .reset').click();
     await page.locator('#active-filters .af').first().waitFor({ state: 'detached' });
 
-    // Search, shard-first loading.
+    // Search, shard-first loading. The stem filter above loaded its own shards,
+    // so measure the name search from a clean request log.
+    requests.length = 0;
     await page.setViewportSize({ width: 390, height: 844 });
     const search = page.locator('#query');
     const shardRequests = () => requests.filter((path) => /\/data\/search\/(?:h[0-7]|l[0-2]|etc|num)\.json$/.test(path));
