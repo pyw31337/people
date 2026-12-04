@@ -216,6 +216,16 @@ def run(opt) -> int:
         return 2
     dart = Dart(key, pause=opt.pause)
     corps = listed_corps(key)
+    if opt.debug:
+        # 진단: 상장 대형사 한 곳의 응답 모양을 함께 확인한다(00126380 삼성전자).
+        for probe_code in ("00126380",):
+            for path in ("elestock", "majorstock"):
+                doc = dart.call(path, {"corp_code": probe_code})
+                rows = doc.get("list") or []
+                print(f"probe {path} {probe_code}: status={doc.get('status')} rows={len(rows)}", flush=True)
+                if rows:
+                    print("  fields:", ",".join(sorted(rows[0].keys())), flush=True)
+                    print("  sample:", json.dumps(rows[0], ensure_ascii=False)[:600], flush=True)
     if opt.probe:
         for corp in corps[:opt.probe]:
             for path in ("elestock", "majorstock"):
