@@ -164,17 +164,19 @@ def holdings(doc: dict, kind: str) -> list[dict]:
     rows = []
     for row in doc.get("list") or []:
         name = pick(row, "repror", "repror_nm", "nm")
-        shares = number(pick(row, "isu_shares", "stkqy", "shares", "stkqy_irds"))
-        rate = number(pick(row, "possess_rate", "stkrt", "rate", "possess_rate_irds"))
+        # 소유상황(elestock)은 sp_stock_lmp_cnt·sp_stock_lmp_rate, 대량보유(majorstock)는
+        # stkqy·stkrt 를 쓴다. 문서 판본에 따라 이름이 달라 둘 다 받는다.
+        shares = number(pick(row, "sp_stock_lmp_cnt", "stkqy", "isu_shares"))
+        rate = number(pick(row, "sp_stock_lmp_rate", "stkrt", "possess_rate"))
         if not name or shares <= HOLDER_SHARE_FLOOR:
             continue
         receipt = pick(row, "rcept_no")
         rows.append({
             "name": name,
-            "role": pick(row, "isu_exctv_ofcps", "isu_main_shrholdr", "stkrt_tp", "report_tp"),
+            "role": pick(row, "isu_exctv_ofcps", "isu_main_shrholdr", "report_tp"),
             "shares": int(shares),
             "rate": round(rate, 4),
-            "basis": pick(row, "isu_stlm_dt", "stlm_dt", "rcept_dt") or receipt_date(receipt),
+            "basis": pick(row, "rcept_dt", "isu_stlm_dt", "stlm_dt") or receipt_date(receipt),
             "receipt": receipt,
             "kind": kind,
         })
@@ -386,7 +388,7 @@ def main() -> int:
     parser.add_argument("--price-pause", type=float, default=0.08, help="시세 호출 간격(초)")
     parser.add_argument("--no-price", action="store_true", help="시세를 받지 않고 주식 수·지분율만 저장")
     parser.add_argument("--probe", type=int, default=0, help="앞의 N개 기업 응답 필드 이름만 확인")
-    parser.add_argument("--debug", type=int, default=6, help="앞의 N개 기업의 응답 건수와 필드 이름을 출력")
+    parser.add_argument("--debug", type=int, default=0, help="앞의 N개 기업의 응답 건수와 필드 이름을 출력")
     opt = parser.parse_args()
     return run(opt)
 
