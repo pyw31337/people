@@ -1,0 +1,70 @@
+name: DART Capital Holdings
+
+# 지분 화면(/capital.html)의 주식 보유 수량·지분율·평가액을 채운다.
+# OpenDART 임원·주요주주 소유상황(elestock)과 대량보유(majorstock)를 상장사 전체에 대해
+# 하루 한 번 돌고, 종가는 네이버 금융 공개 시세를 쓴다. 시간 예산에 걸리면 마지막 자리에서
+# 이어 받고, 다음 날 그 지점부터 재개한다.
+
+on:
+  schedule:
+    - cron: '10 21 * * *'   # 한국시간 06:10
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '이번 회차에 점검할 기업 수 (0 = 전체)'
+        default: '0'
+      budget:
+        description: '수집 시간 예산(초)'
+        default: '2400'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: people-capital
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Collect ownership reports and closing prices
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: |
+          python3 scripts/collect_capital_holdings.py \
+            --limit "${{ github.event.inputs.limit || '0' }}" \
+            --budget-seconds "${{ github.event.inputs.budget || '2400' }}"
+      - name: Check the bundle rules
+        run: |
+          python3 tests/test_capital_holdings.py
+          python3 tests/test_identity_guard.py
+      - name: Commit the collected holdings
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- data/capital_holdings.json data/evidence/capital_holdings_state.json data/evidence/dart_corp_codes.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(capital): DART 보유 보고서·종가 수집 $(date -u +'%Y-%m-%d %H:%M')"
+          fi
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            sleep $((attempt * 5))
+            [ "$attempt" = 3 ] && exit 1
+          done
+      - name: Report the totals
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          row = json.loads(Path('data/capital_holdings.json').read_text(encoding='utf-8'))
+          totals = row.get('totals') or {}
+          print(f"보유 보고 기업 {totals.get('companies'):,}곳 · 보유자 {totals.get('holders'):,}명 · "
+                f"평가액 {totals.get('value_krw'):,}원 · 종가 {row.get('price_date')}")
+          PY
