@@ -1204,7 +1204,10 @@ def build(output, commit, spotlight=True):
         if not profile or not fixed or profile.get("name") == fixed:
             continue
         old = str(profile.get("name") or "").strip()
-        alias_list = [str(alias) for alias in profile.get("aliases") or []]
+        raw_aliases = profile.get("aliases")
+        if isinstance(raw_aliases, str):
+            raw_aliases = [raw_aliases] if raw_aliases.strip() else []
+        alias_list = [str(alias) for alias in (raw_aliases or [])]
         # 훼손된 라벨은 검색어로도 남기지 않는다. 옛 이름이 정당한 별칭이었던 경우에만
         # keep_old_alias 로 남긴다.
         if fix.get("keep_old_alias") and old and old not in alias_list and old != fixed:
