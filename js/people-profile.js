@@ -2,7 +2,7 @@ import {
   avatar, canonicalProfileURL, categoryClass, clusterMembers, consumeLoginFragment, correctionLink,
   directoryURL, element, evidenceBlock, evidenceFor, getJSON, icon, link,
   loadProfile, monogram, portrait, privateFetch, profileURL, readWatch, renderAccount, searchURL, sourceLink,
-  toggleWatch, validId, workButton
+  toggleWatch, validId, workButton, workURL
 } from './people-common.js';
 import { TYPES, relationsOf, renderAtlas, renderDetail } from './people-atlas.js';
 
@@ -59,9 +59,9 @@ function historySection(person) {
     for (const row of selected.slice(0, shown)) {
       const item = element('li');
       const stamp = row.start || row.end ? [row.start || '시작일 미상', row.end || ''].join('–').replace(/–$/, '') : row.date;
-      const label = [historyKinds[row.kind], historyFields[row.field], row.primary_quote ? '공식 원문' : row.quote ? '기사 제목 인용' : '']
+      const label = [historyKinds[row.kind], historyFields[row.field], row.date_role === 'published' ? '게시일' : '', row.primary_quote ? '공식 원문' : row.quote ? '기사 제목 인용' : '']
         .filter(Boolean).join(' · ');
-      item.append(element('span', [stamp, label].join(' · '), 'quiet'), element('strong', row.title));
+      item.append(element('span', [stamp, label].join(' · '), 'quiet'), row.work_id ? link(row.title, workURL(row.work_id), 'inline-link') : element('strong', row.title));
       if (row.detail) item.append(element('span', row.detail));
       if (row.quote) item.append(element('blockquote', row.quote));
       const links = element('ul', null, 'history-sources');
@@ -387,7 +387,9 @@ function renderSections(person) {
   const workList = element('ul', null, 'line-list');
   for (const work of person.works || []) {
     const li = element('li');
-    li.append(workButton(work), ' · ' + [work.year, work.role].filter(Boolean).join(' · '));
+    li.append(link(work.title, workURL(work.id), 'inline-link'),
+      ' · ' + [work.year, work.role].filter(Boolean).join(' · '));
+    li.append(workButton({ ...work, buttonLabel: '미리보기' }));
     li.append(evidenceBlock(person, '작품 크레딧', work.title, [{
       publisher: work.source, url: work.source_url, kind: 'institution'
     }]));
@@ -470,6 +472,16 @@ function renderSections(person) {
     }
   }
   if (meta.length) sources.append(element('p', meta.join(' · '), 'quiet'));
+  const query = [person.name, person.primary_role || person.occupations?.[0]].filter(Boolean).join(' ');
+  const searchLinks = element('p');
+  for (const [title, url] of [
+    ['구글 검색', 'https://www.google.com/search?' + new URLSearchParams({ q: query })],
+    ['네이버 뉴스 검색', 'https://search.naver.com/search.naver?' + new URLSearchParams({ where: 'news', query })]
+  ]) {
+    if (searchLinks.childNodes.length) searchLinks.append(' · ');
+    searchLinks.append(sourceLink(title, url));
+  }
+  sources.append(searchLinks);
   sources.append(correctionLink(person, '프로필'));
   sources.append(element('p', '공개 배포에는 재산·범죄·체납 같은 비공개 등급 자료가 포함되지 않습니다.', 'quiet'));
 

@@ -69,7 +69,7 @@ def timeline(profile, reports, curated, researcher, external, speeches=()):
 
     for work in profile.get("works", []):
         add(("work", work["id"]), work["title"], "works", str(work["year"]),
-            [{"url": work["source_url"], "publisher": work["source"], "kind": "institution"}], detail=work["role"])
+            [{"url": work["source_url"], "publisher": work["source"], "kind": "institution"}], detail=work["role"], work_id=work["id"])
 
     for activity in profile.get("activities", []):
         add(("activity", activity.get("record_id") or activity["url"]), activity["title"], "activity",
@@ -97,7 +97,7 @@ def timeline(profile, reports, curated, researcher, external, speeches=()):
     for row in reports:
         if row.get("kind") in {"report", "quote"}:
             add(("news", row["kind"], row["date"], row.get("quote") or row["title"]), row["title"],
-                row["kind"], row["date"], row["sources"], quote=row.get("quote"))
+                row["kind"], row["date"], row["sources"], quote=row.get("quote"), date_role=row.get("date_role"))
 
     author = (researcher or {}).get("openalex") or {}
     if author.get("verify_method") in VERIFY_METHODS and external(author.get("openalex_id")):

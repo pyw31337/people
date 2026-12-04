@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SITE_URL = "https://pyw31337.github.io/people/"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from public_catalog import catalog_works, dart_history
 from person_history import evidence_key, timeline
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
 CATEGORIES = {
@@ -638,6 +639,16 @@ def build(output, commit, spotlight=True):
             elif not clean(raw_profiles[pid].get("name")) or QID_NAME.fullmatch(raw_profiles[pid]["name"]):
                 raw_profiles[pid]["name"] = label
 
+    catalog_path = DATA / "evidence" / "people_catalog.json"
+    catalog_snapshot = load(catalog_path) if catalog_path.exists() else {}
+    catalog_bridge = load(DATA / "catalog_identities.json")
+    for code, row in catalog_snapshot.get("people", {}).items():
+        identity = catalog_bridge["people"].get(code)
+        if identity and identity["name"] == row["name"] and CANONICAL_QID.fullmatch(identity["id"]):
+            raw_profiles.setdefault(identity["id"], {"name": row["name"], "category": "culture",
+                                                    "description": "영화진흥위원회 영화인 기록",
+                                                    "source": "wikidata_institutional"})
+
     # Name normalisation: a bare QID in `name` becomes its Korean label, otherwise withheld.
     renamed = unlabeled = 0
     for row in raw_profiles.values():
@@ -739,20 +750,6 @@ def build(output, commit, spotlight=True):
         profile["category_kr"] = CATEGORIES[profile["category"]]
         filter_occupations(profile)
 
-    works = load(DATA / "editorial_works.json")
-    if len({work["id"] for work in works}) != len(works):
-        raise ValueError("Duplicate work ID")
-    for work in works:
-        if not external(work.get("source_url")):
-            raise ValueError(f"Missing work source: {work['id']}")
-        work_id = work["id"]
-        work["credits"] = [{**credit, "id": aliases.get(credit["id"], credit["id"])} for credit in work["credits"]]
-        work["credits"] = [credit for credit in work["credits"] if credit["id"] in profiles]
-        for credit in work["credits"]:
-            profiles[credit["id"]].setdefault("works", []).append(
-                {"id": work_id, "title": work["title"], "role": credit["role"], "year": work["year"],
-                 "source": work["source"], "source_url": credit.get("source_url", work["source_url"])})
-
     # A curated legacy ID can point at a record that dedupe merged into another
     # representative: follow the chain and keep only redirects that resolve.
     for legacy in list(aliases):
@@ -764,18 +761,23 @@ def build(output, commit, spotlight=True):
             aliases[legacy] = target
         else:
             del aliases[legacy]
+    works = catalog_works(load(DATA / "editorial_works.json"), catalog_snapshot, catalog_bridge, profiles, aliases, external)
+    disclosed = dart_history(catalog_snapshot, catalog_bridge, profiles)
     for work in works:
-        # Each credit carries its person's portrait so the dialog can show a face
-        # beside every name, the same badge the rest of the site uses.
-        credits = []
-        for credit in work["credits"]:
-            pid = aliases.get(credit["id"], credit["id"])
-            credits.append({**credit, "id": pid, "photo": profiles.get(pid, {}).get("photo_url", "")})
-        work["credits"] = credits
         emit(output, f"data/works/{work['id']}.json", work)
+    emit(output, "data/works/catalog.json", [
+        {key: work[key] for key in ("id", "title", "title_en", "year", "type", "detail_url") if key in work}
+        for work in sorted(works, key=lambda row: (-(row.get("year") or 0), row["title"]))
+    ])
 
     history_path = DATA / "evidence" / "newsboard_history.json"
     news_reports = load(history_path).get("records", {}) if history_path.exists() else {}
+    discovery_path = DATA / "evidence" / "catalog_search.json"
+    discovery = load(discovery_path) if discovery_path.exists() else {}
+    for pid, records in discovery.get("records", {}).items():
+        reports = news_reports.setdefault(pid, [])
+        seen = {item["url"] for row in reports for item in row["sources"]}
+        reports.extend(row for url, row in records.items() if url not in seen)
     curated_history = load(DATA / "editorial_history.json")
     speech_path = DATA / "evidence" / "official_speeches.json"
     speech_board = load(speech_path) if speech_path.exists() else {}
@@ -784,11 +786,11 @@ def build(output, commit, spotlight=True):
     history_categories = collections.Counter()
     for pid, profile in profiles.items():
         if not (profile.get("field_evidence") or profile.get("works") or profile.get("activities")
-                or pid in news_reports or pid in curated_history or official_history.get(pid)
+                or pid in news_reports or pid in curated_history or official_history.get(pid) or disclosed.get(pid)
                 or pid in researchers or pid == speech_board.get("id")):
             continue
         rows, summary = timeline(profile, news_reports.get(pid, []),
-                                 [*curated_history.get(pid, []), *official_history.get(pid, [])],
+                                 [*curated_history.get(pid, []), *official_history.get(pid, []), *disclosed.get(pid, [])],
                                  researchers.get(pid), external,
                                  speech_board["records"].values() if pid == speech_board.get("id") else ())
         if not rows:
@@ -803,11 +805,25 @@ def build(output, commit, spotlight=True):
     # GitHub Pages caches assets for ten minutes; versioning every asset URL with
     # the commit keeps a fresh HTML document from pairing with stale scripts.
     version = commit[:12]
-    for name in ("index.html", "person.html"):
+    for name in ("index.html", "person.html", "work.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
     static_urls = []
+    work_template = (output / "work.html").read_text(encoding="utf-8")
+    for work in works:
+        relative = work["detail_url"]
+        canonical = SITE_URL + relative
+        html = work_template.replace("<head>", '<head><base href="../../">', 1)
+        html = html.replace("<body>", f'<body data-work-id="{work["id"]}">')
+        html = html.replace("<title>작품 · 렛츠피플</title>", f"<title>{escape(work['title'])} · 렛츠피플</title>")
+        html = html.replace('<link rel="canonical">', f'<link rel="canonical" href="{canonical}">')
+        html = html.replace('href="#main"', f'href="{relative}#main"', 1)
+        path = output / relative / "index.html"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(html, encoding="utf-8")
+        static_urls.append(canonical)
+    static_urls.append(SITE_URL + "work.html")
     name_count = collections.Counter(person.get("name") for person in profiles.values())
     for pid, person in sorted(profiles.items()):
         if deserves_static_page(pid, person, editorial):
@@ -818,7 +834,7 @@ def build(output, commit, spotlight=True):
     for name in ("lets-design-system.css", "people.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
-    for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js"):
+    for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
@@ -898,18 +914,30 @@ def build(output, commit, spotlight=True):
                    "statement_sources": sum(1 for profile in profiles.values()
                                             for entry in profile.get("field_evidence", []) if entry.get("observed_at")),
                    "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
-                   "indexable_profiles": len(static_urls)},
+                   "indexable_profiles": sum(bool(profile.get("static_profile")) for profile in profiles.values())},
         "history": {**history_counts, "by_kind": dict(history_kinds), "by_category": dict(history_categories)},
         "institutional_sources": institution_sources,
+        "search_collection": discovery.get("checks", {}),
+        "catalog_collection": {
+            "films": len(catalog_snapshot.get("films", {})),
+            "filmographies": len(catalog_snapshot.get("people", {})),
+            "executive_records": sum(len(entry["rows"]) for entry in catalog_snapshot.get("dart", {}).values()),
+            "linked_executive_records": sum(map(len, disclosed.values())),
+            "linked_work_credits": sum(len(work["credits"]) for work in works),
+        },
         "categories": CATEGORIES,
         "featured": [profiles[pid] for pid, entry in editorial.items() if entry.get("featured") and pid in profiles],
         "picks": picks,
-        "works": [{"id": w["id"], "title": w["title"], "year": w["year"]} for w in works],
+        "works": [{"id": w["id"], "title": w["title"], "year": w.get("year")} for w in works],
     }
     private_api = external(os.environ.get("PEOPLE_PRIVATE_API", "").rstrip("/"))
     if private_api:
         meta["private_api"] = private_api
     emit(output, "data/site.json", meta)
+    quality_path = DATA / "observability" / "catalog-quality.json"
+    if quality_path.exists():
+        emit(output, "data/observability/catalog-quality.json", load(quality_path))
+
     band = None
     if spotlight:
         band = refresh_spotlight(profiles)

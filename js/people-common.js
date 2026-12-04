@@ -198,8 +198,12 @@ export function removeWatch(id) {
   return rows;
 }
 
+export function workURL(id) {
+  return 'work/' + encodeURIComponent(id) + '/';
+}
+
 export function workButton(work) {
-  const button = element('button', work.title, 'text-button');
+  const button = element('button', work.buttonLabel || work.title, 'text-button');
   button.type = 'button';
   button.addEventListener('click', () => openWorkDialog(work, button));
   return button;
@@ -241,13 +245,12 @@ export async function openWorkDialog(work, trigger) {
       item.append(avatar(credit.name, credit.photo), link(credit.name, profileURL(credit.id)), element('span', credit.role, 'quiet'));
       credits.append(item);
     }
-    area.replaceChildren(heading, element('p', data.type + ' · ' + data.year + ' · ' + data.title_en, 'quiet'), credits);
+    area.replaceChildren(heading, element('p', [data.type, data.year, data.title_en].filter(Boolean).join(' · '), 'quiet'), credits);
     const source = sourceLink(data.source + ' 작품 원문', data.source_url);
-    if (source) {
-      const p = element('p');
-      p.append(source);
-      area.append(p);
-    }
+    const footer = element('p');
+    footer.append(link('작품 상세페이지', workURL(work.id), 'inline-link'));
+    if (source) footer.append(' · ', source);
+    area.append(footer);
   } catch {
     if (request === workRequest) area.replaceChildren(heading, element('p', '작품 정보를 불러오지 못했습니다. 닫고 다시 열어 주세요.'));
   }

@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main]
   workflow_run:
-    workflows: [24/7 Daily Global People & Photo Ingestion]
+    workflows: [24/7 Daily Global People & Photo Ingestion, Daily People and Works Catalog]
     types: [completed]
     branches: [main]
   workflow_dispatch:

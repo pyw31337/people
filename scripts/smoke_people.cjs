@@ -190,12 +190,21 @@ async function check() {
     assert.equal(/재산 미확인|범죄 미확인|체납 미확인/.test(text), false, 'no unverified trait rows');
 
     // Work dialog.
-    const workButton = page.getByRole('button', { name: '기생충', exact: true }).first();
+    const workButton = page.locator('#s-works li', { hasText: '기생충' }).getByRole('button', { name: '미리보기' }).first();
     await workButton.click();
     await page.locator('#work-dialog').waitFor({ state: 'visible' });
     await page.getByRole('link', { name: /칸 영화제 작품 원문/ }).waitFor();
     await page.keyboard.press('Escape');
     await page.locator('#work-dialog').waitFor({ state: 'hidden' });
+    const filmographyLink = page.locator('#s-works').getByRole('link', { name: '기생충', exact: true });
+    await filmographyLink.click();
+    await page.waitForURL('**/work/parasite-2019/');
+    await page.getByRole('heading', { name: '기생충', exact: true }).waitFor();
+    await page.getByRole('link', { name: '봉준호' }).waitFor();
+    await page.getByRole('link', { name: '칸 영화제 작품 원문' }).waitFor();
+    await page.goBack();
+    await filmographyLink.waitFor();
+
 
     for (const width of [320, 390, 1280]) {
       await page.setViewportSize({ width, height: 900 });

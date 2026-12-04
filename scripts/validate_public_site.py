@@ -87,17 +87,29 @@ def verify(root):
         for cluster in clusters[group]:
             for member in cluster["members"]:
                 check(member["id"] in profiles, f"Invalid related profile: {member['id']}")
-    work_paths = set()
+    work_paths = {"data/works/catalog.json"}
+    work_urls = {SITE_URL + "work.html"}
+    catalog = read("data/works/catalog.json")
+    check({work["id"] for work in catalog} == {work["id"] for work in meta["works"]}, "Work catalog does not match the site")
     for work in meta["works"]:
         path = "data/works/" + work["id"] + ".json"
         work_paths.add(path)
-        for row in read(path)["credits"]:
+        work_file = read(path)
+        relative = f"work/{work['id']}/"
+        destination = SITE_URL + relative
+        work_urls.add(destination)
+        work_paths.add(relative + "index.html")
+        work_html = (root / relative / "index.html").read_text(encoding="utf-8")
+        check(work_file["id"] == work["id"] and work_file["detail_url"] == relative
+              and f'data-work-id="{work["id"]}"' in work_html
+              and f'rel="canonical" href="{destination}"' in work_html, f"Invalid detail page: {work['id']}")
+        for row in work_file["credits"]:
             check(row["id"] in profiles, f"Work credit without profile: {row['id']}")
             check(any(w["id"] == work["id"] for w in profiles[row["id"]].get("works", [])), f"Credit mismatch: {row['id']}")
-    check(len(work_paths) == meta["counts"]["works"], "Published work count mismatch")
+    check(len(catalog) == meta["counts"]["works"], "Published work count mismatch")
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
-    expected = {"index.html", "person.html", "manifest.webmanifest", "sitemap.xml", "assets/people.svg",
+    expected = {"index.html", "person.html", "work.html", "js/people-work.js", "manifest.webmanifest", "sitemap.xml", "assets/people.svg",
                 "assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp",
                 "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js",
                 "js/people-home.js", "js/people-search.js", "js/people-profile.js", "js/people-spotlight.js",
@@ -123,7 +135,7 @@ def verify(root):
                       f"Invalid exact name result: {row[0]}")
                 exact_people.add(row[0])
     check(exact_people == indexed, "Exact index and profile index differ")
-    canonical_urls = {SITE_URL}
+    canonical_urls = {SITE_URL, *work_urls}
     for pid, profile in profiles.items():
         if not profile.get("static_profile"):
             continue
@@ -136,6 +148,8 @@ def verify(root):
               f"Invalid static profile: {pid}")
     sitemap = ElementTree.parse(root / "sitemap.xml")
     check({entry.text for entry in sitemap.findall(".//{*}loc")} == canonical_urls, "Sitemap and profile URLs differ")
+    if "data/observability/catalog-quality.json" in public:
+        expected.add("data/observability/catalog-quality.json")
     expected.add("data/updates.json")
     for pid, entries in read("data/updates.json").items():
         check(pid in profiles and bool(entries) and all(external(entry["url"]) for entry in entries),
@@ -156,6 +170,7 @@ def verify(root):
                   and valid_date(row["date"]) and row["title"], f"Invalid timeline record: {pid}")
             check(row["sources"] and all(external(src.get("url")) and src.get("publisher") for src in row["sources"]),
                   f"Timeline record without a public source: {pid}")
+            check(not row.get("work_id") or SITE_URL + f"work/{row['work_id']}/" in work_urls, f"Broken timeline work link: {pid}")
             check(row["kind"] != "quote" or row.get("quote"), f"Unattributed quote: {pid}")
             urls.update(src["url"] for src in row["sources"])
             counts.update([row["kind"]])

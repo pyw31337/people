@@ -99,14 +99,18 @@ def filmography(code, row):
     if row.get("peopleCd") != code or not text(row.get("peopleNm")):
         raise ValueError("Person code or name mismatch")
     credits = {}
+    titles = {}
     for entry in row.get("filmos", []):
         movie = entry.get("movieCd") or ""
         role = text(entry.get("moviePartNm"))
-        if DIGITS.fullmatch(movie) and role:
-            credits.setdefault(movie, set()).add(role)
+        if DIGITS.fullmatch(movie):
+            if title := text(entry.get("movieNm")):
+                titles[movie] = title
+            if role:
+                credits.setdefault(movie, set()).add(role)
     return {"name": text(row.get("peopleNm")), "name_en": text(row.get("peopleNmEn")),
             "url": EVIDENCE + "peop/searchPeopleDtl.do?code=" + code,
-            "credits": {code: sorted(roles) for code, roles in credits.items()}}
+            "credits": {code: sorted(roles) for code, roles in credits.items()}, "titles": titles}
 
 
 def collect_films(store, bridge, key, day, person_limit, film_limit):
@@ -115,8 +119,10 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
     policy = store.setdefault("film_cursor", {})
     failed = False
     stale = (day - timedelta(days=30)).isoformat()
-    seed_ids = sorted(bridge["people"], key=lambda code: (people.get(code, {}).get("checked", ""), code))
-    for code in [code for code in seed_ids if people.get(code, {}).get("checked", "") < stale][:person_limit]:
+    pending = [code for code in bridge["people"]
+               if "titles" not in people.get(code, {}) or people[code].get("checked", "") < stale]
+    pending.sort(key=lambda code: (code not in people, people.get(code, {}).get("checked", ""), code))
+    for code in pending[:person_limit]:
         try:
             doc = kobis("people/searchPeopleInfo", key, {"peopleCd": code})["peopleInfoResult"]["peopleInfo"]
             person = filmography(code, doc)
@@ -129,7 +135,9 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
             failed = True
             if isinstance(error, HTTPError) and error.code == 429:
                 return False
-    queue = list(dict.fromkeys([*bridge["works"], *(code for row in people.values() for code in row["credits"])]))
+    queue = list(dict.fromkeys([*bridge["works"], *(code for row in people.values()
+                                                 for code in sorted(set(row["credits"]) | set(row.get("titles", {}))))]))
+    discovered = None
     try:
         target = (day - timedelta(days=1)).strftime("%Y%m%d")
         box = kobis("boxoffice/searchDailyBoxOfficeList", key, {"targetDt": target})
@@ -145,7 +153,6 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
     except (OSError, ValueError, KeyError) as error:
         print(f"KOBIS film discovery: {type(error).__name__}", flush=True)
         failed = True
-        discovered = []
         if isinstance(error, HTTPError) and error.code == 429:
             return False
     stale_movies = (day - timedelta(days=365)).isoformat()
@@ -162,7 +169,7 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
             failed = True
             if isinstance(error, HTTPError) and error.code == 429:
                 break
-    if not failed and all(code in movies for code in discovered):
+    if discovered is not None and all(code in movies for code in discovered):
         policy.update({"page": page + 1, "year": release_year} if len(discovered) == 25
                       else {"page": 1, "year": release_year - 1 if release_year > 1900 else day.year})
     save(store)
@@ -218,8 +225,8 @@ def collect_dart(store, key, day, limit):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--film-limit", type=int, default=90)
-    parser.add_argument("--person-limit", type=int, default=15)
+    parser.add_argument("--film-limit", type=int, default=125)
+    parser.add_argument("--person-limit", type=int, default=24)
     parser.add_argument("--dart-limit", type=int, default=20)
     opt = parser.parse_args()
     if min(opt.film_limit, opt.person_limit, opt.dart_limit) < 1:
