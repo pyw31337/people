@@ -41,6 +41,7 @@ jobs:
           python3 tests/test_statement_evidence.py
           python3 tests/test_wikidata_facts.py
           python3 tests/test_profile_info.py
+          python3 tests/test_assembly.py
       - name: Check search, profiles and responsive layout
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1

@@ -160,6 +160,58 @@ function datedList(person, field, label, rows, pick) {
   return list;
 }
 
+/** National Assembly record: terms, party, district, committees, legislative counts and the official career lines. */
+function assemblySection(person) {
+  const row = person.assembly;
+  if (!row) return null;
+  const block = section('s-assembly', '국회 약력', '열린국회정보(국회 공개 자료)에 기록된 의원 정보입니다.');
+  const terms = (row.ages || []).length ? '제' + row.ages.join('·') + '대 국회의원' : '국회의원';
+  const summary = [terms, row.district, row.party, row.reelect, row.current ? '현직' : ''].filter(Boolean).join(' · ');
+  block.append(element('p', summary, 'prose'));
+  const facts = element('dl', null, 'detail-list');
+  const add = (label, value) => { if (value) facts.append(element('dt', label), element('dd', value)); };
+  add('소속 위원회', row.committees);
+  add('당적 변경', row.switches ? row.switches + '회' : '');
+  const counts = [row.lead != null && '대표발의 ' + row.lead.toLocaleString('ko-KR') + '건', row.passed != null && '가결 ' + row.passed.toLocaleString('ko-KR') + '건',
+    row.co != null && '공동발의 ' + row.co.toLocaleString('ko-KR') + '건', row.votes != null && '표결 ' + row.votes.toLocaleString('ko-KR') + '회'].filter(Boolean);
+  add('의정활동', counts.join(' · '));
+  if (facts.children.length) block.append(facts);
+  if (row.terms?.length) {
+    block.append(element('h3', '임기'));
+    const list = element('ul', null, 'fact-list');
+    for (const [age, party, district, kind] of row.terms) {
+      list.append(element('li', ['제' + age + '대', kind, district, party].filter(Boolean).join(' · ')));
+    }
+    block.append(list);
+  }
+  if (row.career?.length) {
+    // The official text marks its own headings with "●" (학력, 경력 …); each heading starts a new list.
+    let list = null;
+    for (const line of row.career) {
+      if (line.startsWith('●')) {
+        block.append(element('h3', line.replace(/^●\s*/, '')));
+        list = null;
+        continue;
+      }
+      if (!list) {
+        if (block.lastElementChild?.tagName !== 'H3') block.append(element('h3', '약력'));
+        list = element('ul', null, 'fact-list assembly-career');
+        block.append(list);
+      }
+      list.append(element('li', line));
+    }
+  }
+  const links = element('p');
+  const official = sourceLink('열린국회정보 국회의원 정보', 'https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439');
+  if (official) links.append(official);
+  if (row.homepage) {
+    const home = sourceLink('의원 홈페이지', row.homepage);
+    if (home) links.append(' · ', home);
+  }
+  block.append(links, correctionLink(person, '국회 약력'));
+  return block;
+}
+
 const RELATIVE_LABELS = { father: '부', mother: '모', spouse: '배우자', sibling: '형제자매', child: '자녀' };
 
 const LEVELS = { full: '정보 충실', basic: '기본 정보', thin: '정보 부족' };
@@ -562,6 +614,8 @@ function renderSections(person) {
   sources.append(element('p', '공개 배포에는 재산·범죄·체납 같은 비공개 등급 자료가 포함되지 않습니다.', 'quiet'));
 
   sections.push(bio, career);
+  const assembly = assemblySection(person);
+  if (assembly) sections.push(assembly);
   if (person.history?.count) sections.push(historySection(person));
   if (person.activities?.length) {
     const activity = section('s-activity', '의정활동');
@@ -591,7 +645,7 @@ function renderSections(person) {
 
   const nav = element('nav', null, 'section-nav');
   nav.setAttribute('aria-label', '프로필 목차');
-  const names = { 's-bio': '이력', 's-career': '경력', 's-timeline': '기록 타임라인', 's-activity': '의정활동',
+  const names = { 's-bio': '이력', 's-career': '경력', 's-assembly': '국회 약력', 's-timeline': '기록 타임라인', 's-activity': '의정활동',
     's-works': '작품', 's-school': '학연', 's-region': '지연', 's-family': '인척', 's-sources': '출처', 's-private': '비공개 원장' };
   const links = sections.filter((node) => names[node.id]).map((node) => [names[node.id], node.id]);
   links.splice(links.findIndex(([, id]) => id === 's-sources'), 0, ['관계 지도', 'atlas']);

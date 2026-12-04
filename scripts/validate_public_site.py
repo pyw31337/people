@@ -49,6 +49,12 @@ def verify(root):
                       f"Invalid position: {key}")
             for row in profile.get("party", []) + profile.get("affiliations", []) + profile.get("teams", []):
                 check(bool(row.get("name") or row.get("org")), f"Invalid dated affiliation: {key}")
+            if "assembly" in profile:
+                row = profile["assembly"]
+                check(isinstance(row.get("id"), str) and all(isinstance(a, int) for a in row.get("ages", [])),
+                      f"Invalid assembly record: {key}")
+                if "homepage" in row:
+                    check(external(row["homepage"]) == row["homepage"], f"Invalid assembly homepage: {key}")
             if "website" in profile:
                 check(external(profile["website"]) == profile["website"], f"Invalid website: {key}")
             profiles[key] = profile
