@@ -21,7 +21,12 @@
     try { var c = JSON.parse(localStorage.getItem(K_HASH) || "null"); if (c && c.salt && c.hash && c.iter) return c; } catch (e) {}
     return DEFAULT;
   }
-  function wait() { var f = parseInt(sessionStorage.getItem(K_FAIL) || "0", 10); return f >= 3 ? Math.min(60, Math.pow(2, f - 2)) : 0; }
+  // 실패 3회부터 잠깐(2·4·8…최대 60초) 쉬게 한다. 마지막 실패 시각 기준으로 시간이 지나면 풀린다(예전엔 시간이 아니라 횟수만 봐서 영구 잠김).
+  function wait() {
+    var f = parseInt(sessionStorage.getItem(K_FAIL) || "0", 10), t = parseInt(sessionStorage.getItem(K_FAIL + "_t") || "0", 10);
+    if (f < 3) return 0;
+    return Math.max(0, Math.ceil((t + Math.min(60, Math.pow(2, f - 2)) * 1000 - Date.now()) / 1000));
+  }
 
   window.LPAuth = {
     supported: !!(window.crypto && crypto.subtle),
@@ -36,8 +41,8 @@
       var c = current(), h = await derive(String(pw || ""), c.salt, c.iter), ok = same(h, c.hash);
       // 이 기기에 예전에 바꿔 둔 비밀번호가 남아 있어도, 기본 비밀번호(0602)로는 항상 들어올 수 있게 한다.
       if (!ok && c !== DEFAULT) ok = same(await derive(String(pw || ""), DEFAULT.salt, DEFAULT.iter), DEFAULT.hash);
-      if (ok) { sessionStorage.setItem(K_SESS, JSON.stringify({ t: Date.now() })); sessionStorage.removeItem(K_FAIL); return { ok: true }; }
-      var f = parseInt(sessionStorage.getItem(K_FAIL) || "0", 10) + 1; sessionStorage.setItem(K_FAIL, String(f));
+      if (ok) { sessionStorage.setItem(K_SESS, JSON.stringify({ t: Date.now() })); sessionStorage.removeItem(K_FAIL); sessionStorage.removeItem(K_FAIL + "_t"); return { ok: true }; }
+      var f = parseInt(sessionStorage.getItem(K_FAIL) || "0", 10) + 1; sessionStorage.setItem(K_FAIL, String(f)); sessionStorage.setItem(K_FAIL + "_t", String(Date.now()));
       return { ok: false, wait: wait() };
     },
     change: async function (oldPw, newPw) {
