@@ -13,6 +13,15 @@ function kstDate(value, style = 'long') {
   return new Intl.DateTimeFormat('ko-KR', { dateStyle: style, timeZone: 'Asia/Seoul' }).format(date);
 }
 
+/* Old shared links pointed at the directory on the home page (/#list, ?q=…#list).
+   The directory now lives at people.html, so those links keep working. */
+function redirectDirectoryHash() {
+  const hash = location.hash.slice(1);
+  if (hash !== 'list' && hash !== 'people') return false;
+  location.replace('people.html' + location.search + '#list');
+  return true;
+}
+
 function redirectFocus() {
   const params = new URLSearchParams(location.search);
   const focus = params.get('focus');
@@ -105,6 +114,7 @@ function paintHero(site) {
 }
 
 async function init() {
+  if (redirectDirectoryHash()) return;
   if (redirectFocus()) return;
   consumeLoginFragment();
   renderAccount(byId('account'));

@@ -292,6 +292,11 @@ async function check() {
     await page.locator('h1', { hasText: '알베르트 아인슈타인' }).waitFor();
     assert.equal(await page.locator('#atlas').count(), 1);
 
+    // An old shared directory link (home + #list) lands on the directory.
+    await page.goto(base + '?q=' + encodeURIComponent('봉준호') + '#list');
+    await page.waitForURL(/people\.html\?q=/);
+    await page.locator('#list .row .nm', { hasText: '봉준호' }).first().waitFor();
+
     // Unknown person shows a way back instead of a broken page.
     await page.goto(base + 'person.html?id=wd-Q000000000');
     await page.getByRole('heading', { name: '인물을 찾을 수 없습니다' }).waitFor();
