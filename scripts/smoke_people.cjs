@@ -66,6 +66,17 @@ async function check() {
       if (!(await noOverflow(page))) {
         const details = await page.evaluate(() => ({
           scrollWidth: document.documentElement.scrollWidth,
+          // enough to reproduce a content-dependent overflow locally: the widest ancestors and the lead text
+          lead: (() => {
+            const body = document.querySelector('a.lead-feature .lead-body');
+            if (!body) return null;
+            const chain = [];
+            for (let node = body; node && node !== document.body; node = node.parentElement) {
+              const box = node.getBoundingClientRect();
+              chain.push([node.tagName, node.getAttribute('class'), Math.round(box.left), Math.round(box.width)]);
+            }
+            return { chain, text: body.innerText.slice(0, 400), html: body.outerHTML.slice(0, 1500) };
+          })(),
           elements: [...document.querySelectorAll('body *')].filter((node) => {
             const bounds = node.getBoundingClientRect();
             return bounds.width > 0 && bounds.right > innerWidth + 0.5 &&
