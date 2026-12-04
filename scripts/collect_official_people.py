@@ -223,7 +223,7 @@ def canada(vault, _mapping):
         ref = source("캐나다 하원", f"https://www.ourcommons.ca/Members/en/{ident}")
         party = row.findtext("CaucusShortName")
         constituency = row.findtext("ConstituencyName")
-        records = [event("career", date, "캐나다 하원 의원 임기 시작", ref, detail=constituency)]
+        records = [event("career", date, "캐나다 하원 의원 당선", ref, detail=constituency)]
         match = known.get(ident) or {}
         confirmed = (match["qid"], match["name_ko"]) if match.get("name") == name and match.get("detail") == constituency else None
         people[ident] = person(name, ref, records, confirmed, category="politics", current_party=party)
