@@ -987,8 +987,8 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 .cap-people summary .quiet { font-size: 11px; font-weight: 600; color: var(--faint); }
 .cap-people ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 18px; padding: 6px 0 4px; }
 .cap-people li { display: grid; gap: 0 8px; min-height: 34px; font-size: 12.5px; }
-.cap-name { display: inline-flex; align-items: center; gap: 7px; min-width: 0; font-weight: 750; }
-.cap-name b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cap-name { display: inline-flex; align-items: center; gap: 7px; min-width: 0; max-width: 100%; font-weight: 750; }
+.cap-name b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cap-name:hover b { color: var(--accent); }
 .cap-people .avatar { --av: 24px; }
 .cap-people li > .quiet { padding-left: 31px; font-size: 10.5px; color: var(--faint); }
@@ -1020,7 +1020,7 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 .cap-hold-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) 156px auto; align-items: center; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line-2); min-width: 0; }
 .cap-hold-rank { align-self: start; padding-top: 8px; font-size: 11.5px; font-weight: 800; color: var(--faint); }
 .cap-hold-copy { display: grid; gap: 2px; min-width: 0; }
-.cap-hold-copy .cap-name { min-width: 0; }
+.cap-hold-copy .cap-name { display: flex; max-width: 100%; min-width: 0; }
 .cap-hold-copy .cap-name b { font-size: 15.5px; font-weight: 850; letter-spacing: -.025em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .cap-hold-copy .avatar { --av: 30px; }
 .cap-hold-org { font-size: 11.5px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
@@ -1032,8 +1032,10 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 .cap-holdline { margin-top: 5px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
 .cap-holds { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line-2); }
 .cap-holds-head { font-size: 11px; font-weight: 800; color: var(--faint); }
-.cap-hold-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line-2); }
-.cap-hold-nums { grid-column: 1 / -1; padding-left: 31px; font-size: 11px; color: var(--muted); }
+.cap-hold-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line-2); min-width: 0; }
+.cap-hold-line .cap-name { display: flex; max-width: 100%; min-width: 0; }
+.cap-hold-line .cap-name b { flex: 1 1 auto; min-width: 0; }
+.cap-hold-nums { grid-column: 1 / -1; padding-left: 31px; font-size: 11px; color: var(--muted); overflow-wrap: anywhere; }
 .cap-hold-line .cap-source { font-size: 10.5px; }
 
 @media (max-width: 1080px) {
