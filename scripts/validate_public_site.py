@@ -38,8 +38,22 @@ def verify(root):
             for field in ("field_evidence", "activities"):
                 for entry in profile.get(field, []):
                     check(external(entry.get("url")) and entry.get("publisher"), f"Invalid evidence: {key}")
+            check(profile.get("info_level") in {"full", "basic", "thin"}, f"Missing info level: {key}")
+            for row in profile.get("positions", []):
+                check(bool(row.get("role")) and all(isinstance(row.get(k, 0), int) for k in ("start", "end")),
+                      f"Invalid position: {key}")
+            for row in profile.get("party", []) + profile.get("affiliations", []) + profile.get("teams", []):
+                check(bool(row.get("name") or row.get("org")), f"Invalid dated affiliation: {key}")
+            if "website" in profile:
+                check(external(profile["website"]) == profile["website"], f"Invalid website: {key}")
             profiles[key] = profile
 
+    for key, profile in profiles.items():
+        for row in profile.get("relatives", []):
+            check(bool(row.get("name")) and row.get("kind") in {"father", "mother", "spouse", "sibling", "child"},
+                  f"Invalid relative: {key}")
+            if "id" in row:
+                check(row["id"] in profiles and row["id"] != key, f"Relative link does not resolve: {key} -> {row['id']}")
     meta = read("data/site.json")
     for name, counts in meta.get("institutional_sources", {}).items():
         check(0 <= counts["published"] <= counts["matched"] <= counts["collected"]

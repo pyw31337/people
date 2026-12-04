@@ -294,8 +294,108 @@ def project(person_id, raw):
     return p
 
 
+# ── Wikidata career facts (scripts/collect_wikidata_facts.py) ────────────────
+
+def span_row(row, key):
+    """[label, start, end(, detail)] -> {key: label, start, end} without empty keys."""
+    out = {key: row[0]}
+    if row[1]:
+        out["start"] = row[1]
+    if row[2]:
+        out["end"] = row[2]
+    return out
+
+
+def apply_wikidata_facts(profiles, aliases):
+    """Merge positions, party, dated affiliations, relatives with IDs, website and notable works."""
+    merged = 0
+    for path in sorted((DATA / "facts").glob("[0-9a-f][0-9a-f].json")) if (DATA / "facts").is_dir() else []:
+        for pid, rec in load(path).get("people", {}).items():
+            profile = profiles.get(pid)
+            if not profile or not rec:
+                continue
+            merged += 1
+            if rec.get("pos"):
+                rows = []
+                for row in rec["pos"]:
+                    item = span_row(row, "role")
+                    if len(row) > 3 and row[3]:
+                        item["detail"] = row[3]
+                    rows.append(item)
+                profile["positions"] = rows
+            if rec.get("party"):
+                profile["party"] = [span_row(row, "name") for row in rec["party"]]
+            if rec.get("emp"):
+                profile["affiliations"] = [span_row(row, "org") for row in rec["emp"]]
+            if rec.get("team"):
+                profile["teams"] = [span_row(row, "name") for row in rec["team"]]
+            periods = {row[0]: [row[1], row[2]] for row in rec.get("edu", []) if row[1] or row[2]}
+            if periods:
+                profile["edu_periods"] = periods
+            if rec.get("rel"):
+                relatives = []
+                for kind, qid, name in rec["rel"]:
+                    target = "wd-" + qid
+                    target = aliases.get(target, target)
+                    row = {"kind": kind, "name": name}
+                    if target in profiles and target != pid:
+                        row["id"] = target
+                    relatives.append(row)
+                profile["relatives"] = relatives
+            if url := external(rec.get("site")):
+                profile["website"] = url
+            if rec.get("mem"):
+                profile["member_of"] = [row[0] for row in rec["mem"]]
+            if rec.get("works"):
+                profile["notable_works"] = [{"title": row[0], **({"year": row[1]} if row[1] else {})} for row in rec["works"]]
+    return merged
+
+
+FILL_KEYS = ("photo_url", "birth_date", "educations", "birth_places", "awards", "family", "primary_org",
+             "positions", "party", "relatives", "website", "history", "field_evidence")
+
+
+def info_level(p):
+    """Honest label for how much a profile can say: full, basic or thin (name and a line only)."""
+    signals = sum(1 for key in ("photo_url", "birth_date", "educations", "birth_places", "awards", "positions",
+                                "party", "relatives", "family", "history", "field_evidence", "website")
+                  if p.get(key))
+    identified = p["id"].startswith("wd-Q") or bool(p.get("wikipedia_url"))
+    if signals >= 6:
+        return "full"
+    if signals <= 1 and not identified:
+        return "thin"
+    return "basic" if signals >= 2 or identified else "thin"
+
+
+def sitelink_band(p):
+    n = p.get("sitelinks", 0)
+    return "40+" if n >= 40 else "10-39" if n >= 10 else "1-9" if n >= 1 else "0"
+
+
+def coverage_report(profiles):
+    """Per-notability-band fill rates, the number the quality work is judged by."""
+    bands = collections.defaultdict(lambda: collections.Counter())
+    for p in profiles.values():
+        band = sitelink_band(p)
+        bands[band]["n"] += 1
+        bands[band]["level_" + p["info_level"]] += 1
+        for key in FILL_KEYS:
+            if p.get(key):
+                bands[band][key] += 1
+    report = {}
+    for band in ("40+", "10-39", "1-9", "0"):
+        counts = bands.get(band, {})
+        n = counts.get("n", 0)
+        report[band] = {"profiles": n, **{key: round(counts.get(key, 0) / n, 3) if n else 0 for key in FILL_KEYS},
+                        **{level: counts.get("level_" + level, 0) for level in ("full", "basic", "thin")}}
+    return report
+
+
 FEED_FIELDS = ("name", "category", "category_kr", "description", "country", "primary_org", "primary_role",
-               "educations", "birth_places", "awards", "occupations", "wikipedia_url", "photo_url", "sitelinks")
+               "educations", "birth_places", "awards", "occupations", "wikipedia_url", "photo_url", "sitelinks",
+               # added 2026-12 (optional for consumers): career facts from Wikidata statements
+               "positions", "party", "affiliations", "website", "info_level")
 
 
 def newsboard_feed(profiles, commit):
@@ -399,6 +499,8 @@ def search_row(p, editorial_ids):
     rank = (min(p.get("sitelinks", 0), 400) * 2 + (2000 if p["id"] in editorial_ids else 0)
             + (300 if p.get("photo_url") else 0) + 40 * min(len(p.get("educations", [])), 3)
             + 20 * min(len(p.get("awards", [])), 4) + (60 if p.get("occupations") else 0))
+    if p.get("info_level") == "thin":
+        rank //= 4          # same match quality: identified profiles first, name-only entries last
     return [p["id"], p["name"], p["category"], (p.get("aliases") or [])[:12], role, edu, birth, rank,
             p.get("photo_url", ""), (p.get("birth_date") or "")[:4], p.get("primary_org", ""),
             p.get("educations", []), p.get("birth_places", []), p.get("occupations", []),
@@ -762,6 +864,10 @@ def build(output, commit, spotlight=True):
             aliases[legacy] = target
         else:
             del aliases[legacy]
+    facts_merged = apply_wikidata_facts(profiles, aliases)
+    for profile in profiles.values():
+        profile["info_level"] = info_level(profile)
+    coverage = coverage_report(profiles)
     works = catalog_works(load(DATA / "editorial_works.json"), catalog_snapshot, catalog_bridge, profiles, aliases, external)
     disclosed = dart_history(catalog_snapshot, catalog_bridge, profiles)
     for work in works:
@@ -915,7 +1021,9 @@ def build(output, commit, spotlight=True):
                    "statement_sources": sum(1 for profile in profiles.values()
                                             for entry in profile.get("field_evidence", []) if entry.get("observed_at")),
                    "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
-                   "indexable_profiles": sum(bool(profile.get("static_profile")) for profile in profiles.values())},
+                   "indexable_profiles": sum(bool(profile.get("static_profile")) for profile in profiles.values()),
+                   "wikidata_facts_profiles": facts_merged},
+        "coverage": coverage,
         "history": {**history_counts, "by_kind": dict(history_kinds), "by_category": dict(history_categories)},
         "institutional_sources": institution_sources,
         "search_collection": discovery.get("checks", {}),
