@@ -191,5 +191,10 @@ jobs:
           fi
           if ! git diff --cached --quiet; then
             git commit -m "chore(auto-ingest): 24/7 daily people update $(date -u +'%Y-%m-%d %H:%M')"
-            git push origin HEAD:main
+            # 수집 중에 main 이 앞서 나갔을 수 있다(수집이 20분 넘게 걸림) — 최신 main 위로 옮겨 다시 시도한다. data/ 만 바꾸므로 충돌 없음.
+            for attempt in 1 2 3; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep $((attempt * 5))
+              [ "$attempt" = 3 ] && exit 1
+            done
           fi
