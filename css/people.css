@@ -1019,7 +1019,7 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 
 /* 지분 보유 — 구분선만 쓰고 상자를 만들지 않는다. */
 .cap-hold-list { display: grid; margin-top: 6px; border-top: 1px solid var(--line); }
-.cap-hold-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) 156px auto; align-items: center; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line-2); min-width: 0; }
+.cap-hold-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) 156px auto; align-items: center; gap: 4px 22px; padding: 12px 0; border-bottom: 1px solid var(--line-2); min-width: 0; }
 .cap-hold-rank { align-self: start; padding-top: 8px; font-size: 11.5px; font-weight: 800; color: var(--faint); }
 .cap-hold-copy { display: grid; gap: 2px; min-width: 0; }
 .cap-hold-copy .cap-name { display: flex; max-width: 100%; min-width: 0; }
@@ -1030,7 +1030,7 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 .cap-rate { font-size: 14px; font-weight: 850; letter-spacing: -.02em; }
 .cap-hold-stats span { font-size: 11px; color: var(--faint); }
 .cap-value { font-size: 14px; font-weight: 850; letter-spacing: -.02em; white-space: nowrap; }
-.cap-hold-row .cap-source { font-size: 10.5px; }
+.cap-hold-row .cap-source { font-size: 10.5px; justify-self: end; min-width: 48px; white-space: nowrap; }
 .cap-holdline { margin-top: 5px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
 .cap-holds { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line-2); }
 .cap-holds-head { font-size: 11px; font-weight: 800; color: var(--faint); }
