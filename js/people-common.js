@@ -26,7 +26,7 @@ export function directoryURL(params = {}) {
     if (value !== '' && value != null && value !== false) query.set(key, value === true ? '1' : String(value));
   }
   const search = query.toString();
-  return 'index.html' + (search ? '?' + search : '') + '#list';
+  return 'people.html' + (search ? '?' + search : '') + '#list';
 }
 
 export function searchURL(value) {

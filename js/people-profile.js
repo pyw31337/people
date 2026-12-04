@@ -339,7 +339,10 @@ function hero(person) {
   types.id = 'atlas-types';
   types.setAttribute('role', 'group');
   types.setAttribute('aria-label', '보여 줄 관계 유형');
+  const nodeCounts = new Map();
+  for (const node of relationsOf(person)) nodeCounts.set(node.type, (nodeCounts.get(node.type) || 0) + 1);
   for (const [key, type] of Object.entries(TYPES)) {
+    if (!nodeCounts.get(key)) continue;
     const button = element('button', null, 'tchip t-' + key);
     button.type = 'button';
     button.dataset.type = key;
@@ -788,7 +791,7 @@ function bindSearch() {
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     const value = input.value.trim().slice(0, 120);
-    location.href = 'index.html' + (value ? '?q=' + encodeURIComponent(value) : '') + '#list';
+    location.href = 'people.html' + (value ? '?q=' + encodeURIComponent(value) : '') + '#list';
   });
   input?.addEventListener('input', () => form.classList.toggle('has-value', Boolean(input.value)));
   document.getElementById('clear-query')?.addEventListener('click', () => {
@@ -808,13 +811,13 @@ async function run() {
     rerender();
   });
   if (!validId(lookup)) {
-    area.replaceChildren(element('h1', '인물을 선택해 주세요', 'status-heading'), link('인물 찾기', 'index.html'));
+    area.replaceChildren(element('h1', '인물을 선택해 주세요', 'status-heading'), link('인물 찾기', 'people.html'));
     return;
   }
   try {
     const found = await loadProfile(lookup);
     if (!found) {
-      area.replaceChildren(element('h1', '인물을 찾을 수 없습니다', 'status-heading'), link('인물 찾기', 'index.html'));
+      area.replaceChildren(element('h1', '인물을 찾을 수 없습니다', 'status-heading'), link('인물 찾기', 'people.html'));
       return;
     }
     if (found.id !== lookup) {

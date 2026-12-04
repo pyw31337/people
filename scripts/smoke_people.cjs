@@ -26,16 +26,21 @@ async function check() {
     const requests = [];
     page.on('request', (request) => requests.push(new URL(request.url()).pathname));
 
-    /* ── directory home ─────────────────────────────── */
+    /* ── today: home (newsroom A + summary D) ───────── */
     await page.goto(base);
-    await page.locator('#list .row').first().waitFor();
-    assert.equal(requests.some((path) => /\/data\/search\.json$/.test(path)), false, 'home must not load the old single search index');
-    assert.ok(await page.locator('#list .row').count() >= 20, 'list is pre-filled on first paint');
-    assert.equal(await page.locator('select').count(), 0, 'no OS native select controls');
-    assert.equal(await page.locator('#scope').textContent().then((text) => /\d/.test(text)), true, 'scope shows the published count');
+    await page.locator('#spot[data-state="ready"]').waitFor();
+    const navLabels = (await page.locator('.sectionnav a').allInnerTexts()).map((text) => text.trim());
+    assert.deepEqual(navLabels, ['오늘', '인물', '관계', '지분'], 'the section bar carries the four menus');
+    assert.equal((await page.locator('.sectionnav a[aria-current="page"]').innerText()).trim(), '오늘');
+    await page.locator('#summary:not([hidden])').waitFor();
+    const siteData = await (await fetch(base + 'data/site.json')).json();
+    assert.equal((await page.locator('#total-people').innerText()).replace(/[^\d]/g, ''), String(siteData.counts.profiles),
+      'the summary total matches data/site.json');
+    assert.ok(await page.locator('#today-stats > div').count() >= 4, 'the summary lists measured figures');
+    assert.ok(await page.locator('#today-schools .stem').count() >= 6, 'school stems are listed');
+    assert.ok(await page.locator('#today-regions .stem').count() >= 6, 'region stems are listed');
 
     /* ── portal spotlight band (built from today's real headlines) ── */
-    await page.locator('#spot[data-state="ready"]').waitFor();
     assert.equal(await page.locator('#spot-leads .lead').count(), 3, 'spotlight shows three lead cards');
     assert.ok(await page.locator('#spot-tabs .tab').count() >= 2, 'spotlight groups people by field');
     assert.ok(await page.locator('#spot-panels .panel:not([hidden]) .mini').count() >= 1, 'the open field lists people');
@@ -43,8 +48,6 @@ async function check() {
     assert.ok(why.length > 12, 'every lead card says why it is hot: ' + why);
     const leadHrefs = await page.locator('#spot-leads .lead').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
     assert.ok(leadHrefs.every((href) => /^(person\.html\?id=|https:\/\/)/.test(href)), 'lead cards go to a profile or the source article');
-    const order = await page.evaluate(() => document.querySelector('#spot').compareDocumentPosition(document.querySelector('#results')) & Node.DOCUMENT_POSITION_FOLLOWING);
-    assert.ok(order, 'the spotlight sits above the directory');
     const secondTab = page.locator('#spot-tabs .tab').nth(1);
     await secondTab.click();
     assert.equal(await secondTab.getAttribute('aria-selected'), 'true');
@@ -74,17 +77,6 @@ async function check() {
       if (!(await noOverflow(page))) {
         const details = await page.evaluate(() => ({
           scrollWidth: document.documentElement.scrollWidth,
-          // enough to reproduce a content-dependent overflow locally: the widest ancestors and the lead text
-          lead: (() => {
-            const body = document.querySelector('a.lead-feature .lead-body');
-            if (!body) return null;
-            const chain = [];
-            for (let node = body; node && node !== document.body; node = node.parentElement) {
-              const box = node.getBoundingClientRect();
-              chain.push([node.tagName, node.getAttribute('class'), Math.round(box.left), Math.round(box.width)]);
-            }
-            return { chain, text: body.innerText.slice(0, 400), html: body.outerHTML.slice(0, 1500) };
-          })(),
           elements: [...document.querySelectorAll('body *')].filter((node) => {
             const bounds = node.getBoundingClientRect();
             return bounds.width > 0 && bounds.right > innerWidth + 0.5 &&
@@ -93,11 +85,10 @@ async function check() {
         }));
         assert.fail('home horizontal overflow at ' + width + ' ' + JSON.stringify(details));
       }
-      assert.equal(await page.locator('#query').isVisible(), true);
-      assert.equal(await page.locator('#list .row').first().isVisible(), true, 'rows visible at ' + width);
+      assert.equal(await page.locator('#today-query').isVisible(), true);
     }
 
-    // Mobile header is one line.
+    // Mobile header is one line and the spotlight stays on phones.
     await page.setViewportSize({ width: 390, height: 844 });
     const head = await page.locator('.masthead').boundingBox();
     assert.ok(head.height <= 72, 'masthead is a single line on mobile: ' + head.height);
@@ -107,7 +98,26 @@ async function check() {
     const leadWidth = await page.locator('#spot-leads .lead').first().boundingBox();
     assert.ok(leadWidth.width <= 390 - 32, 'lead cards never exceed the phone column');
 
+    /* ── people: the directory ──────────────────────── */
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.locator('.sectionnav a[href="people.html"]').click();
+    await page.waitForURL('**/people.html');
+    await page.locator('#list .row').first().waitFor();
+    assert.equal((await page.locator('.sectionnav a[aria-current="page"]').innerText()).trim(), '인물');
+    assert.equal(requests.some((path) => /\/data\/search\.json$/.test(path)), false, 'the directory must not load the old single search index');
+    assert.ok(await page.locator('#list .row').count() >= 20, 'list is pre-filled on first paint');
+    assert.equal(await page.locator('select').count(), 0, 'no OS native select controls');
+    assert.equal(await page.locator('#scope').textContent().then((text) => /\d/.test(text)), true, 'scope shows the published count');
+    assert.ok(await page.locator('#school-clusters .cluster-row').count() >= 6, 'the directory head lists school stems');
+    assert.ok(await page.locator('#region-clusters .cluster-row').count() >= 6, 'the directory head lists region stems');
+    await page.locator('#school-clusters .cluster-name').first().click();
+    await page.locator('#active-filters .af').first().waitFor();
+    assert.ok(new URL(page.url()).searchParams.get('edu'), 'a stem sets the school filter');
+    await page.locator('#active-filters .reset').click();
+    await page.locator('#active-filters .af').first().waitFor({ state: 'detached' });
+
     // Search, shard-first loading.
+    await page.setViewportSize({ width: 390, height: 844 });
     const search = page.locator('#query');
     const shardRequests = () => requests.filter((path) => /\/data\/search\/(?:h[0-7]|l[0-2]|etc|num)\.json$/.test(path));
     const started = performance.now();
@@ -266,7 +276,7 @@ async function check() {
     await page.getByRole('link', {name: '국회사무처 원문'}).waitFor();
     await page.getByRole('button', {name: '관심 인물 추가', exact: true}).first().click();
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(base);
+    await page.goto(base + 'people.html');
     await page.locator('#rail .watch-updates summary', {hasText: '미확인'}).waitFor();
 
     // Legacy duplicate ID redirects to the canonical profile.
@@ -283,6 +293,46 @@ async function check() {
     // Unknown person shows a way back instead of a broken page.
     await page.goto(base + 'person.html?id=wd-Q000000000');
     await page.getByRole('heading', { name: '인물을 찾을 수 없습니다' }).waitFor();
+
+    /* ── relations: walkable atlas ──────────────────── */
+    await page.goto(base + 'relations.html');
+    await page.locator('#atlas .node').first().waitFor();
+    assert.ok(await page.locator('#atlas .node').count() >= 3, 'the atlas opens with relation nodes');
+    assert.ok(await page.locator('#rel-current b').count() === 1, 'the centre person is named');
+    const relSchoolNode = page.locator('#atlas .node.t-school').first();
+    await relSchoolNode.click();
+    await page.locator('#rel-detail .field-evidence').first().waitFor();
+    await page.locator('#rel-detail a', { hasText: '같은 학교 인물 찾기' }).waitFor();
+    assert.equal(await relSchoolNode.getAttribute('aria-pressed'), 'true');
+    assert.ok((await page.locator('#rel-next-count').innerText()).includes('명'), 'the cluster shows how many people it holds');
+    assert.ok(await page.locator('#rel-next li').count() >= 3, 'the next people are listed');
+    const relCareerToggle = page.locator('#rel-types button[data-type="career"]');
+    await relCareerToggle.click();
+    assert.equal(await page.locator('#atlas .node.t-career').count(), 0, 'a type toggle removes those nodes');
+    await relCareerToggle.click();
+    await page.fill('#rel-query', '문재인');
+    await page.locator('#rel-results .rel-result').first().waitFor();
+    await page.locator('#rel-results .rel-result').first().click();
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('id') === 'wd-Q21001');
+    assert.equal((await page.locator('#rel-current b').innerText()).trim(), '문재인');
+
+    /* ── capital: DART filings without invented valuation ── */
+    await page.goto(base + 'capital.html');
+    await page.locator('.cap-row').first().waitFor();
+    assert.ok(await page.locator('.cap-row').count() >= 8, 'companies are listed');
+    assert.ok(await page.locator('#cap-linked .cap-person').count() >= 1, 'identity-matched people are listed');
+    const capNote = await page.locator('#cap-note').innerText();
+    assert.ok(/평가액|지분율/.test(capNote) && /수집하지 않았/.test(capNote), 'the page states holdings and valuation are not collected');
+    assert.equal(await page.locator('#cap-totals .num').first().innerText().then((text) => /\d/.test(text)), true, 'totals are numeric');
+    await page.fill('#cap-query', '삼성');
+    await page.waitForFunction(() => document.querySelectorAll('.cap-row').length < 8);
+    await page.fill('#cap-query', '');
+    await page.locator('.cap-people summary').first().click();
+    assert.ok(await page.locator('.cap-people[open] li').count() >= 5, 'the filing roster opens');
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.equal(await noOverflow(page), true, 'capital horizontal overflow at ' + width);
+    }
 
     assert.deepEqual(errors, []);
     /* ── admin page: locked by default, no script errors, a wrong password is refused, not indexable ── */

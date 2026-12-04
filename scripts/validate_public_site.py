@@ -154,7 +154,9 @@ def verify(root):
 
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
-    expected = {"index.html", "person.html", "work.html", "js/people-work.js", "manifest.webmanifest", "sitemap.xml", "assets/people.svg",
+    expected = {"index.html", "person.html", "work.html", "people.html", "relations.html", "capital.html",
+                "js/people-work.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js",
+                "manifest.webmanifest", "sitemap.xml", "assets/people.svg",
                 "assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp",
                 "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js",
                 "js/people-home.js", "js/people-search.js", "js/people-profile.js", "js/people-spotlight.js",
@@ -191,7 +193,7 @@ def verify(root):
                       f"Invalid exact name result: {row[0]}")
                 exact_people.add(row[0])
     check(exact_people == indexed, "Exact index and profile index differ")
-    canonical_urls = {SITE_URL, *work_urls}
+    canonical_urls = {SITE_URL, *work_urls, *(SITE_URL + name for name in ("people.html", "relations.html", "capital.html"))}
     for pid, profile in profiles.items():
         if not profile.get("static_profile"):
             continue
@@ -276,6 +278,34 @@ def verify(root):
         check(seen >= len(band["leads"]), "Spotlight fields are shorter than its lead row")
         check(int(band.get("people") or 0) >= seen, "Spotlight people count is smaller than what it lists")
         expected.add("data/spotlight.json")
+
+    # 4-menu portal data: today's summary and the DART capital view.
+    today = read("data/today.json")
+    check(today["schema"] == 1 and today["counts"]["profiles"] == len(profiles), "Today summary total mismatch")
+    check(today["counts"]["photos"] == facets["photos"], "Today photo count mismatch")
+    check(today["relations"]["nodes"] >= today["relations"]["people"] > 0, "Relation summary is inconsistent")
+    for kind in ("schools", "regions"):
+        check(bool(today["stems"][kind]), f"Today has no {kind} stems")
+        for stem in today["stems"][kind]:
+            check(bool(stem["name"]) and stem["count"] >= len(stem["members"]) > 0, f"Invalid stem: {stem.get('name')}")
+            for member in stem["members"]:
+                check(member["id"] in profiles and member["name"] == profiles[member["id"]]["name"],
+                      f"Stem member is not a published profile: {member['id']}")
+    capital = read("data/capital.json")
+    check(capital["schema"] == 1 and capital["companies"], "Capital report is empty")
+    check(capital["totals"]["records"] == sum(company["records"] for company in capital["companies"]),
+          "Capital totals do not add up")
+    check(capital["totals"]["companies"] == len(capital["companies"]), "Capital company count mismatch")
+    check(capital["totals"]["linked_people"] == len({row["id"] for row in capital["linked"]}),
+          "Capital linked people mismatch")
+    for row in capital["linked"]:
+        check(row["id"] in profiles and row["source_url"].startswith("https://"), f"Invalid capital link: {row.get('id')}")
+    for company in capital["companies"]:
+        check(bool(company["name"]) and company["records"] >= 1 and company["people"], f"Invalid capital company: {company.get('name')}")
+        for person in company["people"]:
+            check(not person.get("id") or person["id"] in profiles, f"Capital roster links an unpublished profile: {person.get('id')}")
+    check(capital["totals"]["records"] == today["capital"]["records"], "Capital totals disagree between pages")
+    expected.update({"data/today.json", "data/capital.json"})
 
     check(public == expected, f"Unexpected publication files: {public ^ expected}")
     print(f"Verified {len(indexed):,} search links in {len(shards['shards'])} shards, {len(aliases):,} aliases "

@@ -3,7 +3,6 @@ import {
   monogram, profileURL, readWatch, removeWatch, renderAccount, sourceLink, toggleWatch
 } from './people-common.js';
 import { ROW, SearchIndex } from './people-search.js';
-import { renderSpotlight } from './people-spotlight.js';
 
 const byId = (id) => document.getElementById(id);
 const PAGE = 48;
@@ -116,7 +115,6 @@ async function init() {
   consumeLoginFragment();
   renderAccount(byId('account'));
   bindChrome();
-  renderSpotlight();  // the portal band loads on its own, after the directory is interactive
   restoreFromURL();
   try {
     const [siteData, facetsData, browseData] = await Promise.all([
@@ -127,6 +125,7 @@ async function init() {
     browse = browseData;
     showScope();
     loadUpdates();
+    loadStems();
     renderFilters();
     renderPicks();
     render();
@@ -153,6 +152,8 @@ function showScope() {
   scope.replaceChildren();
   scope.append('이름이 확인된 공개 인물 ', element('b', total.toLocaleString('ko-KR')), '명');
   if (stamp) scope.append(' · ' + stamp + ' 기준');
+  const hero = byId('hero-count');
+  if (hero && total) hero.textContent = total.toLocaleString('ko-KR');
   const publication = byId('publication');
   const counts = site?.counts || {};
   const merged = Number(counts.identity_merged || 0) + Number(counts.merged_duplicates || 0);
@@ -311,6 +312,7 @@ function renderFilters() {
   rail.replaceChildren(filterMarkup());
   sheetBody.replaceChildren(filterMarkup());
   paintFilterBadge();
+  renderHeroChips();
 }
 
 function paintFilterBadge() {
@@ -379,7 +381,75 @@ function resetFilters() {
   render();
 }
 
-/* ── picks ────────────────────────────────────────────── */
+/* ── stems: the school and region clusters on the directory head ── */
+
+function stemRow(stem, kind) {
+  const li = element('li', null, 'cluster-row');
+  const button = element('button', null, 'cluster-name');
+  button.type = 'button';
+  button.append(element('b', stem.name), element('span', stem.count.toLocaleString('ko-KR') + '명', 'num'));
+  button.addEventListener('click', () => {
+    if (kind === 'school') state.edu = stem.name;
+    else state.birth = stem.name;
+    state.page = 1;
+    renderFilters();
+    syncURL(true);
+    render();
+    byId('directory')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+  const people = element('span', null, 'cluster-members');
+  for (const member of (stem.members || []).slice(0, 4)) {
+    const anchor = link(null, profileURL(member.id), 'cluster-face');
+    anchor.setAttribute('aria-label', member.name + ' 프로필');
+    anchor.append(avatar(member.name, member.photo, 'avatar'));
+    people.append(anchor);
+  }
+  li.append(button, people);
+  return li;
+}
+
+function renderStems(stems) {
+  const schools = byId('school-clusters');
+  const regions = byId('region-clusters');
+  if (!schools || !regions) return;
+  schools.replaceChildren(...(stems.schools || []).map((stem) => stemRow(stem, 'school')));
+  regions.replaceChildren(...(stems.regions || []).map((stem) => stemRow(stem, 'region')));
+  const total = (value, listed) => (value || 0).toLocaleString('ko-KR') + '줄기' + (listed ? ` · 상위 ${listed.toLocaleString('ko-KR')}개` : '');
+  byId('school-total').textContent = total(stems.school_total, stems.school_listed);
+  byId('region-total').textContent = total(stems.region_total, stems.region_listed);
+  byId('clusters').hidden = !(schools.children.length || regions.children.length);
+}
+
+async function loadStems() {
+  try {
+    renderStems((await getJSON('data/today.json')).stems || {});
+  } catch {
+    /* The stems band is supplementary; the directory still works without it. */
+  }
+}
+
+/* ── hero quick filters ──────────────────────────────── */
+
+function renderHeroChips() {
+  const box = byId('hero-cats');
+  if (!box || !facets) return;
+  box.replaceChildren();
+  for (const item of facets.categories || []) {
+    const button = element('button', null, 'herochip');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(state.categories.has(item.code)));
+    button.append(item.kr, element('span', item.count.toLocaleString('ko-KR'), 'num'));
+    button.addEventListener('click', () => {
+      if (state.categories.has(item.code)) state.categories.delete(item.code);
+      else state.categories.add(item.code);
+      state.page = 1;
+      renderFilters();
+      syncURL();
+      render();
+    });
+    box.append(button);
+  }
+}
 
 function renderPicks() {
   const items = site?.picks || [];

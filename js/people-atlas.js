@@ -8,7 +8,8 @@ export const TYPES = {
   school: { label: '학교', rel: '학력', mark: '학' },
   region: { label: '출생지', rel: '출생지', mark: '지' },
   family: { label: '인척', rel: '가족', mark: '인' },
-  work: { label: '작품', rel: '관련 작품', mark: '작' }
+  work: { label: '작품', rel: '관련 작품', mark: '작' },
+  capital: { label: '공시', rel: '공시 기록', mark: '공' }
 };
 
 const FAMILY = { father: '부', mother: '모', spouse: '배우자' };
@@ -62,7 +63,12 @@ function exploreRelation(node) {
 
 /** Render the radial graph. Phones show the same nodes as a vertical list (CSS). */
 export function renderAtlas(root, person, state, onSelect) {
-  const visible = relationsOf(person).filter((node) => state.types.has(node.type));
+  const extra = state.extraNodes || [];
+  const merged = [...relationsOf(person)];
+  for (const node of extra) {
+    if (!merged.some((item) => item.type === node.type && item.label === node.label)) merged.push(node);
+  }
+  const visible = merged.filter((node) => state.types.has(node.type));
   const shown = layout(visible.slice(0, MAX_NODES));
   const svgNS = 'http://www.w3.org/2000/svg';
 
@@ -162,9 +168,9 @@ export function renderDetail(container, person, node, onWatch) {
   copy.append(element('b', node.label), element('span', type.label + ' · ' + node.sub));
   head.append(mark, copy);
 
-  const records = node.work ? [{
+  const records = node.evidence || (node.work ? [{
     publisher: node.work.source, url: node.work.source_url, kind: 'institution'
-  }] : evidenceFor(person, node.field, node.label);
+  }] : evidenceFor(person, node.field, node.label));
   const text = element('div', null, 'rel');
   text.append(evidenceBlock(person, type.label, node.label, records));
   container.append(head, text);

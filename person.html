@@ -38,19 +38,26 @@
         <button class="clear" id="clear-query" type="button" aria-label="검색어 지우기">✕</button>
       </form>
       <div class="head-right">
-        <nav class="head-nav" aria-label="주 메뉴">
-          <a href="index.html">인물 찾기</a>
-          <a href="index.html#sources">데이터 출처</a>
-          <a href="work.html">작품 찾기</a>
-        </nav>
         <div id="account" class="account" hidden></div>
       </div>
     </div>
   </header>
 
+  <nav class="sectionnav" aria-label="주 메뉴">
+    <div class="wrap sectionnav-in">
+      <div class="navlinks">
+        <a href="./">오늘</a>
+        <a href="people.html">인물</a>
+        <a href="relations.html" aria-current="page">관계</a>
+        <a href="capital.html">지분</a>
+      </div>
+      <span class="navmeta">근거 원문이 붙은 관계 지도</span>
+    </div>
+  </nav>
+
   <main class="wrap profile-shell" id="main">
     <nav class="breadcrumb" aria-label="위치">
-      <a href="index.html">인물 찾기</a><span class="sep" aria-hidden="true">›</span>
+      <a href="people.html">인물 찾기</a><span class="sep" aria-hidden="true">›</span>
       <span id="crumb-field"></span><span class="sep" aria-hidden="true">›</span>
       <span id="crumb-name" aria-current="page"></span>
     </nav>

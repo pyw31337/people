@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="금융감독원 전자공시(DART)에 오른 임원과 기업, 그리고 그 사람들의 프로필을 잇는 렛츠피플 지분 화면입니다.">
+  <meta property="og:title" content="지분 · 렛츠피플">
+  <meta property="og:description" content="지분이 말해주는 사람. DART 공시에 오른 임원과 기업.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://pyw31337.github.io/people/capital.html">
+  <link rel="icon" href="assets/people.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="css/lets-design-system.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/people.css?v=__BUILD__">
+  <title>지분 · 렛츠피플</title>
+  <script type="module" src="js/people-capital.js?v=__BUILD__"></script>
+  <script>
+    window.__errors = [];
+    addEventListener('error', (event) => window.__errors.push(String(event.message)));
+    addEventListener('unhandledrejection', (event) => window.__errors.push('rejection: ' + String(event.reason)));
+  </script>
+</head>
+<body data-page="capital">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="masthead">
+    <div class="wrap head-in">
+      <a class="brand" href="./" aria-label="렛츠피플 홈">
+        <img src="assets/people.svg" width="30" height="30" alt=""><span class="t">렛츠피플</span>
+      </a>
+      <div class="head-right">
+        <div id="account" class="account" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sectionnav" aria-label="주 메뉴">
+    <div class="wrap sectionnav-in">
+      <div class="navlinks">
+        <a href="./">오늘</a>
+        <a href="people.html">인물</a>
+        <a href="relations.html">관계</a>
+        <a href="capital.html" aria-current="page">지분</a>
+      </div>
+      <span class="navmeta">출처 · 금융감독원 전자공시</span>
+    </div>
+  </nav>
+
+  <main id="main" class="wrap">
+    <section class="band hero-band" aria-labelledby="capital-heading">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>지분과 사람</p>
+      <h1 class="hero-title" id="capital-heading">공시가 말해주는 사람</h1>
+      <p class="hero-sub">상장사의 임원 현황 공시에 이름을 올린 사람과 그 회사를 한자리에서 봅니다. 이름이 프로필과 일치하는지 확인된 경우에만 인물 기록으로 연결합니다.</p>
+      <p class="cap-note" id="cap-note">보유 지분율과 평가액은 아직 수집하지 않았습니다. 이 화면은 금융감독원 전자공시(DART)에 적힌 회사·직책·결산기준일만 보여주며, 금액은 표시하지 않습니다.</p>
+    </section>
+
+    <section class="cap-summary" aria-labelledby="cap-summary-heading" hidden id="cap-summary">
+      <h2 id="cap-summary-heading" class="sr-only">공시 요약</h2>
+      <div class="cap-totals" id="cap-totals"></div>
+      <p class="cap-method" id="cap-method"></p>
+    </section>
+
+    <section class="cap-section" aria-labelledby="cap-companies-heading">
+      <div class="band-head">
+        <p class="eyebrow">기업</p>
+        <h2 id="cap-companies-heading">공시에 오른 기업</h2>
+        <p class="band-lede">기업을 열면 공시에 적힌 임원 명단과 DART 원문 링크가 나옵니다. 이름 옆의 인물 표시는 프로필 연결이 확인된 사람만 붙습니다.</p>
+      </div>
+      <div class="cap-tools">
+        <label class="sr-only" for="cap-query">기업·임원 이름 검색</label>
+        <input type="search" id="cap-query" placeholder="기업 또는 임원 이름" maxlength="60" autocomplete="off">
+        <span class="cap-count num" id="cap-count"></span>
+      </div>
+      <div class="cap-list" id="cap-list"><p class="quiet">공시 기록을 불러오는 중입니다.</p></div>
+      <p class="cap-more"><button type="button" id="cap-more" hidden>기업 더 보기</button></p>
+    </section>
+
+    <section class="cap-section" aria-labelledby="cap-linked-heading">
+      <div class="band-head">
+        <p class="eyebrow">프로필 연결</p>
+        <h2 id="cap-linked-heading">공시와 프로필이 일치한 사람</h2>
+        <p class="band-lede">이름·회사·직책·결산기준일이 모두 맞아떨어진 사람만 연결했습니다. 나머지 이름은 확인 전이라 프로필 링크가 없습니다.</p>
+      </div>
+      <ul class="cap-linked" id="cap-linked"></ul>
+    </section>
+
+    <section class="cap-section" aria-labelledby="cap-legal-heading">
+      <div class="band-head">
+        <p class="eyebrow">법조</p>
+        <h2 id="cap-legal-heading">판·검사 경력이 확인된 사람</h2>
+        <p class="band-lede">법조·사법 분야 공개 인물 가운데 판사·검사 경력이 기록된 수입니다. 직위와 재직 기간은 각 프로필의 근거 원문에서 확인할 수 있습니다.</p>
+      </div>
+      <div class="cap-legal" id="cap-legal"></div>
+    </section>
+
+    <section class="cap-section cap-limits" aria-labelledby="cap-limits-heading">
+      <h2 id="cap-limits-heading">수집 범위와 한계</h2>
+      <ul class="cap-limits-list">
+        <li><b>출처</b> 금융감독원 전자공시(DART) 임원 현황 보고서. 각 기업 행의 ‘DART 원문’이 해당 접수번호로 이동합니다.</li>
+        <li><b>기준일</b> 공시에 적힌 결산기준일을 그대로 표시합니다. 오늘 기준의 실시간 지분이 아닙니다.</li>
+        <li><b>연결 기준</b> 이름·회사·직책·기준일이 식별 대장과 모두 일치할 때만 인물 프로필로 연결합니다.</li>
+        <li><b>다음 수집</b> 주식 보유 보고서(지분율)와 평가액, 비상장 지배구조는 아직 수집하지 않았습니다. 수집되면 금액과 계산 기준일을 함께 표시합니다.</li>
+      </ul>
+    </section>
+
+    <section id="sources" class="sources" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">데이터 출처와 기준</h2>
+      <p id="publication">공개 데이터의 기준일을 불러오는 중입니다.</p>
+      <p>기업·직책·결산기준일은 금융감독원 전자공시 원문에서, 인물 정보는 위키데이터·위키백과와 공공 원장에서 가져옵니다. 이 공개 배포에는 재산·범죄·체납 같은 비공개 등급 자료가 들어 있지 않습니다.</p>
+      <p><a href="https://dart.fss.or.kr/" target="_blank" rel="noopener">DART 전자공시</a> · <a href="https://github.com/pyw31337/people/issues/new">정정 요청</a> · <a href="people.html">인물 디렉터리</a></p>
+    </section>
+    <noscript><p>공시 목록을 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
+  </main>
+
+  <footer class="foot"><div class="wrap foot-in"><span><b>렛츠피플</b> 지분과 사람 · 공개 등급 자료만 표시합니다.</span><a href="#main">맨 위로</a></div></footer>
+</body>
+</html>

@@ -939,6 +939,134 @@ def write_static_profile(output, template, person, namesake=False):
     return canonical
 
 
+RELATION_TYPES = ("career", "school", "region", "family", "work")
+
+
+def relation_nodes(profile):
+    """The same node rules as js/people-atlas.js relationsOf, so the numbers match the atlas."""
+    nodes = set()
+    if profile.get("primary_org"):
+        nodes.add(("career", profile["primary_org"]))
+    for award in (profile.get("awards") or [])[:4]:
+        nodes.add(("career", award))
+    for school in (profile.get("educations") or [])[:3]:
+        nodes.add(("school", school))
+    for place in (profile.get("birth_places") or [])[:2]:
+        nodes.add(("region", place))
+    for key in ("father", "mother", "spouse"):
+        for name in (profile.get("family") or {}).get(key) or []:
+            nodes.add(("family", name))
+    for work in profile.get("works") or []:
+        if work.get("title"):
+            nodes.add(("work", work["title"]))
+    return nodes
+
+
+def relation_report(profiles):
+    counts = collections.Counter()
+    people = 0
+    for profile in profiles.values():
+        nodes = relation_nodes(profile)
+        if nodes:
+            people += 1
+            counts.update(kind for kind, _ in nodes)
+    return {"people": people, "nodes": sum(counts.values()),
+            "by_type": {kind: counts[kind] for kind in RELATION_TYPES}}
+
+
+def dart_source_url(row):
+    """DART rows in the snapshot carry the receipt link in `publisher`; accept either field."""
+    source = row.get("source") or {}
+    for value in (source.get("publisher"), source.get("url")):
+        if isinstance(value, str) and value.startswith("https://"):
+            return value
+    return ""
+
+
+def capital_report(snapshot, bridge, profiles, aliases):
+    """DART executive filings as they are collected today.
+
+    An executive is linked to a profile only when name, company, role and basis
+    date all pass the identity bridge; every other name stays plain text.
+    Holding ratio and valuation are not collected, so they are not shown.
+    """
+    verified = {}
+    linked = []
+    for match, row in verified_dart_rows(snapshot, bridge):
+        pid = aliases.get(match["id"], match["id"])
+        person = profiles.get(pid)
+        if not person:
+            continue
+        verified[(row["company"], row["name"], row["role"], row["basis_date"])] = pid
+        url = dart_source_url(row)
+        if url:
+            linked.append({"id": pid, "name": person["name"], "company": row["company"], "role": row["role"],
+                           "basis_date": row["basis_date"], "photo": person.get("photo_url", ""),
+                           "category": person["category"], "category_kr": person["category_kr"], "source_url": url})
+    companies = {}
+    roles = collections.Counter()
+    names = set()
+    records = 0
+    for _, report in sorted(snapshot.get("dart", {}).items()):
+        for row in report["rows"]:
+            company = row["company"]
+            entry = companies.setdefault(company, {"name": company, "records": 0, "latest": "",
+                                                   "roles": collections.Counter(), "people": [], "sources": {}})
+            entry["records"] += 1
+            entry["latest"] = max(entry["latest"], row.get("basis_date") or "")
+            entry["roles"][row["role"]] += 1
+            url = dart_source_url(row)
+            if url:
+                entry["sources"][url] = row.get("basis_date") or ""
+            pid = verified.get((row["company"], row["name"], row["role"], row["basis_date"]))
+            entry["people"].append({"name": row["name"], "role": row["role"],
+                                    "basis_date": row.get("basis_date") or "", **({"id": pid} if pid else {})})
+            roles[row["role"]] += 1
+            names.add(row["name"])
+            records += 1
+    out = []
+    for entry in sorted(companies.values(), key=lambda item: (-item["records"], item["name"])):
+        latest_by_name = {}
+        for person in sorted(entry["people"], key=lambda item: (item["basis_date"], item["role"])):
+            latest_by_name[person["name"]] = person
+        out.append({"name": entry["name"], "records": entry["records"], "latest": entry["latest"],
+                    "people": sorted(latest_by_name.values(), key=lambda item: (-int(item.get("id") is not None), item["name"])),
+                    "roles": [[role, count] for role, count in entry["roles"].most_common(6)],
+                    "sources": [{"url": url, "basis_date": date} for url, date in entry["sources"].items()]})
+    legal = judges = 0
+    for person in profiles.values():
+        if person["category"] != "legal":
+            continue
+        legal += 1
+        text = " ".join([person.get("primary_role") or "", person.get("description") or "", *(person.get("occupations") or [])])
+        if "판사" in text or "검사" in text:
+            judges += 1
+    basis = [entry["latest"] for entry in out if entry["latest"]]
+    return {
+        "schema": 1,
+        "totals": {"companies": len(out), "records": records, "names": len(names),
+                   "linked_people": len({row["id"] for row in linked}), "linked_records": len(linked),
+                   "basis_latest": max(basis) if basis else ""},
+        "companies": out,
+        "linked": sorted(linked, key=lambda row: (row["company"], row["name"])),
+        "roles": [[role, count] for role, count in roles.most_common(10)],
+        "legal": {"profiles": legal, "judges": judges},
+        "method": "금융감독원 전자공시(DART) 임원 현황. 보유 지분율·평가액은 수집 전이라 표시하지 않습니다.",
+    }
+
+
+def stem_index(clusters, profiles, limit=8, member_limit=5):
+    out = []
+    for cluster in sorted(clusters, key=lambda row: -row["count"])[:limit]:
+        members = []
+        for member in cluster["members"][:member_limit]:
+            person = profiles.get(member["id"])
+            if person:
+                members.append({"id": member["id"], "name": person["name"], "photo": person.get("photo_url", "")})
+        out.append({"name": cluster["cluster"], "count": cluster["count"], "members": members})
+    return out
+
+
 def build(output, commit, spotlight=True):
     editorial = load(DATA / "editorial_people.json")
     labels = load(DATA / "qid_labels.json") if (DATA / "qid_labels.json").exists() else {}
@@ -1221,7 +1349,7 @@ def build(output, commit, spotlight=True):
     # GitHub Pages caches assets for ten minutes; versioning every asset URL with
     # the commit keeps a fresh HTML document from pairing with stale scripts.
     version = commit[:12]
-    for name in ("index.html", "person.html", "work.html"):
+    for name in ("index.html", "person.html", "work.html", "people.html", "relations.html", "capital.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
@@ -1240,6 +1368,8 @@ def build(output, commit, spotlight=True):
         path.write_text(html, encoding="utf-8")
         static_urls.append(canonical)
     static_urls.append(SITE_URL + "work.html")
+    for name in ("people.html", "relations.html", "capital.html"):
+        static_urls.append(SITE_URL + name)
     name_count = collections.Counter(person.get("name") for person in profiles.values())
     for pid, person in sorted(profiles.items()):
         if deserves_static_page(pid, person, editorial):
@@ -1250,7 +1380,8 @@ def build(output, commit, spotlight=True):
     for name in ("lets-design-system.css", "people.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
-    for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js"):
+    for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
+                 "people-today.js", "people-relations.js", "people-capital.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
@@ -1316,9 +1447,28 @@ def build(output, commit, spotlight=True):
                 public_clusters[key].append({"cluster": cluster["cluster"], "count": cluster["count"],
                                              "members": list(linked.values())})
     emit(output, "data/people_clusters.json", public_clusters)
+    capital = capital_report(catalog_snapshot, catalog_bridge, profiles, aliases)
+    emit(output, "data/capital.json", capital)
 
     observed = load(DATA / "observability" / "latest.json")
     checked = load(DATA / "collection_health_pulse.json")
+    relation = relation_report(profiles)
+    emit(output, "data/today.json", {
+        "schema": 1, "commit": commit, "generated_at": datetime.now(timezone.utc).isoformat(),
+        "counts": {"profiles": len(profiles), "photos": facets["photos"],
+                   "photo_share": round(facets["photos"] / len(profiles), 4) if profiles else 0,
+                   "merged": len(merged_aliases) + len(identity_redirects),
+                   "source_records": checked["total_people_indexed"]},
+        "stems": {"schools": stem_index(public_clusters["alumni_clusters"], profiles),
+                  "regions": stem_index(public_clusters["regional_clusters"], profiles),
+                  "school_total": clusters.get("alumni_clusters_total") or len(public_clusters["alumni_clusters"]),
+                  "region_total": clusters.get("regional_clusters_total") or len(public_clusters["regional_clusters"]),
+                  "school_listed": len(public_clusters["alumni_clusters"]),
+                  "region_listed": len(public_clusters["regional_clusters"])},
+        "relations": relation,
+        "capital": capital["totals"],
+        "legal": capital["legal"],
+    })
     picks = []
     for person_id, item in editorial.items():
         person = profiles.get(person_id)
@@ -1341,7 +1491,9 @@ def build(output, commit, spotlight=True):
                    "indexable_profiles": sum(bool(profile.get("static_profile")) for profile in profiles.values()),
                    "wikidata_facts_profiles": facts_merged, "assembly_profiles": assembly_attached,
                    "assembly_duplicates_absorbed": assembly_absorbed,
-                   "newsboard_linked": newsboard_linked},
+                   "newsboard_linked": newsboard_linked, "relation_nodes": relation["nodes"],
+                   "relation_people": relation["people"], "capital_companies": capital["totals"]["companies"],
+                   "capital_records": capital["totals"]["records"]},
         "coverage": coverage,
         "history": {**history_counts, "by_kind": dict(history_kinds), "by_category": dict(history_categories)},
         "institutional_sources": institution_sources,
