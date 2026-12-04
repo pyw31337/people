@@ -925,11 +925,15 @@ def build(output, commit, spotlight=True):
             "executive_records": sum(len(entry["rows"]) for entry in catalog_snapshot.get("dart", {}).values()),
             "linked_executive_records": sum(map(len, disclosed.values())),
             "linked_work_credits": sum(len(work["credits"]) for work in works),
+            "profile_filmography_entries": sum(len(set(row.get("credits", {})) | set(row.get("titles", {})))
+                                               for row in catalog_snapshot.get("people", {}).values()),
         },
         "categories": CATEGORIES,
         "featured": [profiles[pid] for pid, entry in editorial.items() if entry.get("featured") and pid in profiles],
         "picks": picks,
-        "works": [{"id": w["id"], "title": w["title"], "year": w.get("year")} for w in works],
+        "works_index": "data/works/catalog.json",
+        "works": [{"id": w["id"], "title": w["title"], "year": w.get("year")}
+                  for w in works if not w["id"].startswith("kobis-")],
     }
     private_api = external(os.environ.get("PEOPLE_PRIVATE_API", "").rstrip("/"))
     if private_api:

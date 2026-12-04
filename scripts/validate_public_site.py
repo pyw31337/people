@@ -90,8 +90,10 @@ def verify(root):
     work_paths = {"data/works/catalog.json"}
     work_urls = {SITE_URL + "work.html"}
     catalog = read("data/works/catalog.json")
-    check({work["id"] for work in catalog} == {work["id"] for work in meta["works"]}, "Work catalog does not match the site")
-    for work in meta["works"]:
+    catalog_ids = {work["id"] for work in catalog}
+    check(len(catalog_ids) == len(catalog) and {work["id"] for work in meta["works"]} <= catalog_ids,
+          "Work catalog does not match the site")
+    for work in catalog:
         path = "data/works/" + work["id"] + ".json"
         work_paths.add(path)
         work_file = read(path)
@@ -107,6 +109,10 @@ def verify(root):
             check(row["id"] in profiles, f"Work credit without profile: {row['id']}")
             check(any(w["id"] == work["id"] for w in profiles[row["id"]].get("works", [])), f"Credit mismatch: {row['id']}")
     check(len(catalog) == meta["counts"]["works"], "Published work count mismatch")
+    for pid, profile in profiles.items():
+        credits = [work["id"] for work in profile.get("works", [])]
+        check(len(credits) == len(set(credits)) and set(credits) <= catalog_ids, f"Broken or duplicate filmography entry: {pid}")
+
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
     expected = {"index.html", "person.html", "work.html", "js/people-work.js", "manifest.webmanifest", "sitemap.xml", "assets/people.svg",
