@@ -55,6 +55,8 @@ def verify(root):
                       f"Invalid assembly record: {key}")
                 if "homepage" in row:
                     check(external(row["homepage"]) == row["homepage"], f"Invalid assembly homepage: {key}")
+            if "newsboard" in profile:
+                check(key.startswith("wd-Q") and isinstance(profile["newsboard"].get("n"), int), f"Invalid NewsBoard summary: {key}")
             if "website" in profile:
                 check(external(profile["website"]) == profile["website"], f"Invalid website: {key}")
             profiles[key] = profile

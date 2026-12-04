@@ -212,6 +212,27 @@ function assemblySection(person) {
   return block;
 }
 
+/** NewsBoard owns the news layer; here only a summary line and deep links (no copied headlines). */
+function newsSection(person) {
+  const row = person.newsboard;
+  if (!row) return null;
+  const root = 'https://pyw31337.github.io/news/person/?' + new URLSearchParams({ id: 'wd:' + person.id.slice(3) });
+  const block = section('s-news', '뉴스보드 연동', '보도·발언·관계의 원본은 뉴스보드이며, 여기에는 요약과 링크만 둡니다.');
+  const summary = row.n
+    ? '뉴스보드가 수집한 보도 ' + row.n.toLocaleString('ko-KR') + '건' + (row.press ? ' · 언론사 ' + row.press.toLocaleString('ko-KR') + '곳' : '') + (row.last ? ' · 최근 ' + row.last : '')
+    : '뉴스보드에 인물 페이지가 있습니다. 수집된 보도는 아직 없습니다.';
+  block.append(element('p', summary, 'prose'));
+  const links = element('p');
+  const entries = [['뉴스보드 인물 페이지', root]];
+  if (row.n) entries.push(['보도·사건사고', root + '#s-news'], ['발언 비교', root + '#s-q']);
+  for (const [label, url] of entries) {
+    if (links.childNodes.length) links.append(' · ');
+    links.append(sourceLink(label, url));
+  }
+  block.append(links);
+  return block;
+}
+
 const RELATIVE_LABELS = { father: '부', mother: '모', spouse: '배우자', sibling: '형제자매', child: '자녀' };
 
 const LEVELS = { full: '정보 충실', basic: '기본 정보', thin: '정보 부족' };
@@ -557,10 +578,10 @@ function renderSections(person) {
   const sources = section('s-sources', '출처');
   const sourceList = element('ol', null, 'source-list');
   const seen = new Set();
-  const newsURL = person.id.startsWith('wd-') && person.wikiquote_url
-    ? 'https://pyw31337.github.io/news/person/?' + new URLSearchParams({ id: 'wd:' + person.id.slice(3) }) + '#s-q' : null;
+  const newsURL = person.newsboard
+    ? 'https://pyw31337.github.io/news/person/?' + new URLSearchParams({ id: 'wd:' + person.id.slice(3) }) : null;
   for (const [label, url] of [['공식 사이트', person.website], ['위키데이터·원천 레코드', person.source_url], ['위키백과', person.wikipedia_url],
-      ['위키인용집 어록', person.wikiquote_url], ['NewsBoard 발언 비교', newsURL],
+      ['위키인용집 어록', person.wikiquote_url], ['NewsBoard 인물 페이지', newsURL],
       ...(person.references || []).map(({ title, url }) => [title, url])]) {
     if (!url || seen.has(url)) continue;
     seen.add(url);
@@ -616,6 +637,7 @@ function renderSections(person) {
   sections.push(bio, career);
   const assembly = assemblySection(person);
   if (assembly) sections.push(assembly);
+  const news = newsSection(person);
   if (person.history?.count) sections.push(historySection(person));
   if (person.activities?.length) {
     const activity = section('s-activity', '의정활동');
@@ -637,6 +659,7 @@ function renderSections(person) {
   if (person.educations?.length) sections.push(school);
   if (person.birth_places?.length) sections.push(region);
   if (relatives.length) sections.push(family);
+  if (news) sections.push(news);
   sections.push(sources);
 
   if (privateData?.facts) {
@@ -645,7 +668,7 @@ function renderSections(person) {
 
   const nav = element('nav', null, 'section-nav');
   nav.setAttribute('aria-label', '프로필 목차');
-  const names = { 's-bio': '이력', 's-career': '경력', 's-assembly': '국회 약력', 's-timeline': '기록 타임라인', 's-activity': '의정활동',
+  const names = { 's-bio': '이력', 's-career': '경력', 's-assembly': '국회 약력', 's-news': '뉴스', 's-timeline': '기록 타임라인', 's-activity': '의정활동',
     's-works': '작품', 's-school': '학연', 's-region': '지연', 's-family': '인척', 's-sources': '출처', 's-private': '비공개 원장' };
   const links = sections.filter((node) => names[node.id]).map((node) => [names[node.id], node.id]);
   links.splice(links.findIndex(([, id]) => id === 's-sources'), 0, ['관계 지도', 'atlas']);
