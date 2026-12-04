@@ -71,6 +71,8 @@ def timeline(profile, reports, curated, researcher, external, speeches=()):
         release = work.get("release_date")
         stamp = release if valid_date(release) else str(work["year"])
         sources = [{"url": work["source_url"], "publisher": work["source"], "kind": "institution"}]
+        if proof := work.get("confirmed_source"):
+            sources.append({"url": proof["url"], "publisher": proof["title"], "kind": "institution"})
         if release and work.get("release_source_url"):
             sources.append({"url": work["release_source_url"], "publisher": "KOBIS 국내 개봉 기록", "kind": "institution"})
         add(("work", work["id"]), work["title"], "works", stamp, sources,

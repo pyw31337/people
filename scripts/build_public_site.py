@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SITE_URL = "https://pyw31337.github.io/people/"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from public_catalog import catalog_works, dart_history
+from public_catalog import catalog_works, dart_history, verified_dart_rows
 from person_history import evidence_key, timeline
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
 CATEGORIES = {
@@ -752,6 +752,18 @@ def build(output, commit, spotlight=True):
                                                     "description": "영화진흥위원회 영화인 기록",
                                                     "source": "wikidata_institutional"})
 
+    external_catalog_path = DATA / "evidence" / "catalog_external_ids.json"
+    if external_catalog_path.exists():
+        catalog_snapshot["external_ids"] = load(external_catalog_path)["works"]
+    for match, row in verified_dart_rows(catalog_snapshot, catalog_bridge):
+        pid = match["id"]
+        raw_profiles.setdefault(pid, {"name": match["name"], "category": "business",
+                                       "description": row["company"] + " 공개 임원 공시",
+                                       "source": "dart_institutional"})
+        candidate = raw_profiles[pid]
+        if not clean(candidate.get("name")) or QID_NAME.fullmatch(candidate["name"]):
+            candidate["name"] = match["name"]
+
     # Name normalisation: a bare QID in `name` becomes its Korean label, otherwise withheld.
     renamed = unlabeled = 0
     for row in raw_profiles.values():
@@ -870,6 +882,14 @@ def build(output, commit, spotlight=True):
     coverage = coverage_report(profiles)
     works = catalog_works(load(DATA / "editorial_works.json"), catalog_snapshot, catalog_bridge, profiles, aliases, external)
     disclosed = dart_history(catalog_snapshot, catalog_bridge, profiles)
+    for pid, records in disclosed.items():
+        profile = profiles[pid]
+        for record in records:
+            refs = profile.setdefault("references", [])
+            for source in record["sources"]:
+                if not any(ref["url"] == source["url"] for ref in refs):
+                    refs.append({"title": source["publisher"], "url": source["url"]})
+        profile.setdefault("source_url", records[0]["sources"][0]["url"])
     for work in works:
         emit(output, f"data/works/{work['id']}.json", work)
     emit(output, "data/works/catalog.json", [
@@ -1029,10 +1049,13 @@ def build(output, commit, spotlight=True):
         "search_collection": discovery.get("checks", {}),
         "catalog_collection": {
             "films": len(catalog_snapshot.get("films", {})),
+            "works_with_imdb_id": sum(bool(work.get("identifiers", {}).get("imdb")) for work in works),
+            "works_with_wikidata_id": sum(bool(work.get("identifiers", {}).get("wikidata")) for work in works),
             "filmographies": sum(not row.get("unresolved") for row in catalog_snapshot.get("people", {}).values()),
             "executive_records": sum(len(entry["rows"]) for entry in catalog_snapshot.get("dart", {}).values()),
             "linked_executive_records": sum(map(len, disclosed.values())),
             "linked_work_credits": sum(len(work["credits"]) for work in works),
+            "cross_checked_work_credits": sum(bool(credit.get("confirmed_source")) for work in works for credit in work["credits"]),
             "profile_filmography_entries": sum(len(set(row.get("credits", {})) | set(row.get("titles", {})))
                                                for row in catalog_snapshot.get("people", {}).values()),
         },

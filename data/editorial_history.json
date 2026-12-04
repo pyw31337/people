@@ -219,13 +219,19 @@
           "publisher": "FC 바이에른 영입 발표",
           "url": "https://fcbayern.com/de/news/2023/07/fc-bayern-verpflichtet-minjae-kim",
           "kind": "institution"
+        },
+        {
+          "publisher": "SSC 나폴리",
+          "url": "https://sscnapoli.it/en/news/kim-ceduto-al-bayern-monaco-a-titolo-definitivo",
+          "kind": "institution"
         }
       ],
       "statement": [
         "teams",
         "Q15789",
         "2023-07-18"
-      ]
+      ],
+      "cross_checked": true
     },
     {
       "date": "2023",
@@ -294,8 +300,14 @@
           "publisher": "인터폴 역대 총재",
           "kind": "institution",
           "url": "https://www.interpol.int/en/Who-we-are/Our-history/Former-Presidents"
+        },
+        {
+          "publisher": "연합뉴스",
+          "url": "https://en.yna.co.kr/view/AEN20181121009900315",
+          "kind": "secondary"
         }
-      ]
+      ],
+      "cross_checked": true
     },
     {
       "date": "2015",
@@ -357,6 +369,107 @@
           "publisher": "교황청 약력",
           "kind": "institution",
           "url": "https://www.vatican.va/news_services/press/documentazione/documents/cardinali_biografie/cardinali_bio_yeom-soo-jung_a_en.html"
+        }
+      ]
+    }
+  ],
+  "wd-Q439722": [
+    {
+      "date": "2022-05-22",
+      "kind": "works",
+      "title": "프리미어리그 2021–22 시즌 공동 득점왕",
+      "detail": "리그 23골 · 모하메드 살라와 공동 수상",
+      "sources": [
+        {
+          "publisher": "프리미어리그",
+          "url": "https://www.premierleague.com/en/news/2626553",
+          "kind": "institution"
+        },
+        {
+          "publisher": "토트넘 홋스퍼",
+          "url": "https://www.tottenhamhotspur.com/news/990843/heung-min-son-makes-history-as-he-joins-our-list-of-golden-boot-winners",
+          "kind": "institution"
+        }
+      ],
+      "cross_checked": true
+    },
+    {
+      "date": "2025-08-06",
+      "kind": "career",
+      "title": "LAFC 입단",
+      "detail": "토트넘 홋스퍼에서 이적",
+      "sources": [
+        {
+          "publisher": "LAFC",
+          "url": "https://www.lafc.com/news/lafc-signs-global-football-icon-son-heung-min",
+          "kind": "institution"
+        },
+        {
+          "publisher": "메이저 리그 사커",
+          "url": "https://www.mlssoccer.com/news/heung-min-son-lafc-sign-south-korea-tottenham-hotspur-icon-transfer-mls",
+          "kind": "institution"
+        }
+      ],
+      "cross_checked": true
+    }
+  ],
+  "wd-Q126974227": [
+    {
+      "date": "2024-08-03",
+      "kind": "works",
+      "title": "파리 올림픽 여자 25m 권총 금메달",
+      "detail": null,
+      "sources": [
+        {
+          "publisher": "국제사격연맹",
+          "url": "https://www.issf-sports.org/news/4422",
+          "kind": "institution"
+        },
+        {
+          "publisher": "연합뉴스",
+          "url": "https://www.yna.co.kr/view/AKR20240803037151007",
+          "kind": "secondary"
+        }
+      ],
+      "cross_checked": true
+    }
+  ],
+  "wd-Q153454": [
+    {
+      "date": "1987",
+      "kind": "activity",
+      "title": "영국 의회 최초의 흑인 여성 하원의원으로 당선",
+      "detail": "해크니 노스·스토크 뉴잉턴",
+      "sources": [
+        {
+          "publisher": "영국 의회 소장자료",
+          "url": "https://heritagecollections.parliament.uk/exhibits/pioneers/",
+          "kind": "institution"
+        },
+        {
+          "publisher": "아일랜드 공영방송 RTÉ 아카이브",
+          "url": "https://www.rte.ie/archives/2017/1205/925207-diane-abbott-first-black-woman-mp/",
+          "kind": "secondary"
+        }
+      ],
+      "cross_checked": true
+    }
+  ],
+  "wd-Q18733656": [
+    {
+      "date": "2023-12-08",
+      "kind": "career",
+      "title": "제17대 대법원장 임명장 수여",
+      "sources": [
+        {
+          "publisher": "대한민국 정책브리핑",
+          "url": "https://www.korea.kr/multi/policyPhotoView.do?bbsKey=59179",
+          "kind": "institution"
+        },
+        {
+          "publisher": "대법원장 공식 약력",
+          "url": "https://sc.scourt.go.kr/supreme/composition/chief/profile/index.html",
+          "kind": "institution"
         }
       ]
     }

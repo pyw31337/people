@@ -12,6 +12,8 @@ import collect_statement_evidence as C  # noqa: E402
 from collect_newsboard_history import history_rows
 from collect_official_people import reviewed_veteran
 from person_history import timeline
+from public_catalog import verified_dart_rows
+from enrich_catalog_ids import resolve
 
 
 def item(q):
@@ -120,6 +122,23 @@ wrong = correct.replace("5814", "9999")
 check(reviewed_veteran(veterans, "2019-08", "김구", "독립운동가", correct)[1][0] == "Q215737"
       and reviewed_veteran(veterans, "2019-08", "김구", "독립운동가", wrong) is None,
       "보훈 명단은 날짜·이름·기관의 원문 번호가 일치하는 경우에만 병합")
+
+def identifier(value):
+    return {"mainsnak": {"datavalue": {"value": value}}}
+
+film_a = {"claims": {"P8921": [identifier("20158485")], "P345": [identifier("tt3967856")]}}
+film_b = {"claims": {"P8921": [identifier("20158485")], "P345": [identifier("tt0000001")]}}
+check(resolve({"20158485"}, {"Q1": film_a}) == {"20158485": {"wikidata": "Q1", "imdb": "tt3967856"}}
+      and resolve({"20158485"}, {"Q1": film_a, "Q2": film_b}) == {},
+      "같은 KOBIS 코드에 복수 작품이 연결되면 보류")
+
+exec_a = {"name": "이재용", "company": "삼성전자", "role": "회장", "basis_date": "2025-12-31"}
+mapping = {"executives": {"00126380:이재용": {"company": "삼성전자", "role": "회장", "from": "2025-12-31"}}}
+reports = {"dart": {"00126380:2025:11011": {"rows": [exec_a, {**exec_a, "role": "이사"},
+                    {**exec_a, "basis_date": "2024-12-31"}]},
+                    "00164973:2025:11011": {"rows": [{**exec_a, "company": "현대해상"}]}}}
+check([record for _, record in verified_dart_rows(reports, mapping)] == [exec_a],
+      "공시 인물은 기업 코드·직책·확인된 기준일이 모두 맞아야 연결")
 
 print("\n실패", fails, "건")
 sys.exit(1 if fails else 0)

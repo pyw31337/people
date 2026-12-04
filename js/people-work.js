@@ -33,9 +33,14 @@ async function showWork(id) {
     if (value) details.append(element('dt', label), element('dd', String(value)));
   }
   if (details.children.length) main.append(details);
-  listSection('렛츠피플 인물', work.credits, row => [
-    link(row.name, profileURL(row.id), 'inline-link'), element('span', ' · ' + row.role, 'quiet')
-  ]);
+  listSection('렛츠피플 인물', work.credits, row => {
+    const credit = [link(row.name, profileURL(row.id), 'inline-link'), element('span', ' · ' + row.role, 'quiet')];
+    if (row.confirmed_source) {
+      const proof = sourceLink(row.confirmed_source.title, row.confirmed_source.url);
+      if (proof) credit.push(' · ', proof);
+    }
+    return credit;
+  });
   listSection('참여 크레딧', work.credited_names || [], row => [
     element('span', row.name), element('span', ' · ' + row.role, 'quiet')
   ]);

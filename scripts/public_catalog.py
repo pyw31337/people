@@ -36,9 +36,14 @@ def catalog_works(editorial, snapshot, bridge, profiles, aliases, external):
         refs = work.setdefault("references", [])
         if row["source_url"] != work["source_url"]:
             refs.append({"title": row["source"], "url": row["source_url"]})
-        if IMDB.fullmatch(mapping.get("imdb", "")):
-            work["identifiers"]["imdb"] = mapping["imdb"]
-            refs.append({"title": "IMDb 작품 페이지", "url": f"https://www.imdb.com/title/{mapping['imdb']}/"})
+        linked = snapshot.get("external_ids", {}).get(code, {})
+        if re.fullmatch(r"Q[1-9][0-9]*", linked.get("wikidata", "")):
+            work["identifiers"]["wikidata"] = linked["wikidata"]
+            refs.append({"title": "위키데이터 작품 식별자", "url": f"https://www.wikidata.org/wiki/{linked['wikidata']}"})
+        imdb = mapping.get("imdb") or linked.get("imdb", "")
+        if IMDB.fullmatch(imdb):
+            work["identifiers"]["imdb"] = imdb
+            refs.append({"title": "IMDb 작품 페이지", "url": f"https://www.imdb.com/title/{imdb}/"})
 
     for code, row in snapshot.get("people", {}).items():
         match = bridge["people"].get(code)
@@ -58,9 +63,12 @@ def catalog_works(editorial, snapshot, bridge, profiles, aliases, external):
             if not (wid := source_ids.get(movie)):
                 continue
             roles = row["credits"].get(movie, [])
-            works[wid]["credits"].append({"id": pid, "name": person["name"],
-                                         "role": " · ".join(roles) or "작품 참여",
-                                         "source_url": row["url"], "source": "영화진흥위원회 KOBIS"})
+            credit = {"id": pid, "name": person["name"], "role": " · ".join(roles) or "작품 참여",
+                      "source_url": row["url"], "source": "영화진흥위원회 KOBIS"}
+            proof = bridge.get("credit_evidence", {}).get(movie, {}).get(pid)
+            if proof and any(proof["role"] in role for role in roles) and external(proof["url"]):
+                credit["confirmed_source"] = {key: proof[key] for key in ("title", "url")}
+            works[wid]["credits"].append(credit)
 
     for wid, work in works.items():
         if not WORK_ID.fullmatch(wid) or not external(work.get("source_url")):
@@ -73,6 +81,10 @@ def catalog_works(editorial, snapshot, bridge, profiles, aliases, external):
             if pid in seen:
                 current = seen[pid]
                 current["role"] = " · ".join(dict.fromkeys((current["role"] + " · " + credit["role"]).split(" · ")))
+                if credit.get("confirmed_source"):
+                    current["confirmed_source"] = credit["confirmed_source"]
+                    current["source_url"] = credit["source_url"]
+                    current["source"] = credit["source"]
             else:
                 seen[pid] = {**credit, "id": pid, "photo": profiles[pid].get("photo_url", "")}
         work["credits"] = list(seen.values())
@@ -85,23 +97,31 @@ def catalog_works(editorial, snapshot, bridge, profiles, aliases, external):
             profiles[credit["id"]].setdefault("works", []).append({
                 "id": wid, "title": work["title"], "role": credit["role"], "year": work.get("year"), "release_date": work.get("release_date", ""),
                 "source": credit.get("source", work["source"]), "source_url": credit.get("source_url", work["source_url"]),
-                "release_source_url": work.get("release_source_url", "")})
+                "release_source_url": work.get("release_source_url", ""),
+                **({"confirmed_source": credit["confirmed_source"]} if "confirmed_source" in credit else {})})
     for person in profiles.values():
         if person.get("works"):
             person["works"].sort(key=lambda row: (-(row.get("year") or 0), row["title"]))
     return list(works.values())
 
 
-def dart_history(snapshot, bridge, profiles):
-    history = defaultdict(list)
+def verified_dart_rows(snapshot, bridge):
     for identity, report in snapshot.get("dart", {}).items():
         corp_code, _, _ = identity.split(":")
         for row in report["rows"]:
             match = bridge.get("executives", {}).get(corp_code + ":" + row["name"])
-            if not match or match["id"] not in profiles or not row["basis_date"] or row["company"] != match["company"]:
-                continue
-            history[match["id"]].append({
-                "title": " · ".join((row["company"], row["role"])), "kind": "career", "date": row["basis_date"],
-                "detail": "공시 결산기준일의 직책", "sources": [row["source"],
-                    {"url": match["url"], "publisher": row["company"] + " 이사회", "kind": "institution"}]})
+            if (match and row["company"] == match["company"] and row["role"] == match["role"]
+                    and row["basis_date"] and row["basis_date"] >= match["from"]):
+                yield match, row
+
+
+def dart_history(snapshot, bridge, profiles):
+    history = defaultdict(list)
+    for match, row in verified_dart_rows(snapshot, bridge):
+        if match["id"] not in profiles:
+            continue
+        history[match["id"]].append({
+            "title": " · ".join((row["company"], row["role"])), "kind": "career", "date": row["basis_date"],
+            "detail": "공시 결산기준일의 직책", "sources": [row["source"],
+                {"url": match["url"], "publisher": row["company"] + " 이사회", "kind": "institution"}]})
     return history

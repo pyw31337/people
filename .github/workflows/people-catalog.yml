@@ -29,6 +29,10 @@ jobs:
           KOBIS_API_KEY: ${{ secrets.KOBIS_API_KEY }}
           OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
         run: python3 scripts/collect_people_catalog.py
+      - name: Verify external work IDs
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python3 scripts/enrich_catalog_ids.py
       - name: Discover reports and verify institutional originals
         continue-on-error: true
         timeout-minutes: 4
@@ -40,7 +44,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for file in data/evidence/people_catalog.json data/evidence/catalog_search.json; do
+          for file in data/evidence/people_catalog.json data/evidence/catalog_search.json data/evidence/catalog_external_ids.json; do
             if test -f "$file"; then git add -- "$file"; fi
           done
           if ! git diff --cached --quiet; then

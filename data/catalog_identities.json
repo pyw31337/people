@@ -218,13 +218,113 @@
   "executives": {
     "00126380:유명희": {
       "id": "wd-Q62396988",
+      "name": "유명희",
       "company": "삼성전자",
-      "url": "https://www.samsung.com/global/ir/governance-csr/board-of-directors/"
+      "url": "https://www.samsung.com/global/ir/governance-csr/board-of-directors/",
+      "role": "이사",
+      "from": "2025-12-31"
     },
     "00126380:허은녕": {
       "id": "wd-Q119377448",
+      "name": "허은녕",
       "company": "삼성전자",
-      "url": "https://www.samsung.com/global/ir/governance-csr/board-of-directors/"
+      "url": "https://www.samsung.com/global/ir/governance-csr/board-of-directors/",
+      "role": "이사",
+      "from": "2025-12-31"
+    },
+    "00126380:전영현": {
+      "id": "wd-Q126022025",
+      "name": "전영현",
+      "company": "삼성전자",
+      "url": "https://www.samsung.com/global/ir/governance-csr/board-of-directors/",
+      "role": "부회장",
+      "from": "2025-12-31"
+    },
+    "00126380:노태문": {
+      "id": "wd-Q101771477",
+      "name": "노태문",
+      "company": "삼성전자",
+      "url": "https://www.samsung.com/global/ir/governance-csr/board-of-directors/",
+      "role": "사장",
+      "from": "2025-12-31"
+    },
+    "00126380:송재혁": {
+      "id": "exec-00126380-jaihyuk-song",
+      "name": "송재혁",
+      "company": "삼성전자",
+      "url": "https://www.samsung.com/global/ir/governance-csr/board-of-directors/",
+      "role": "사장",
+      "from": "2025-12-31"
+    },
+    "00126380:신제윤": {
+      "id": "wd-Q16084301",
+      "name": "신제윤",
+      "company": "삼성전자",
+      "url": "https://www.samsung.com/global/ir/governance-csr/board-of-directors/",
+      "role": "이사",
+      "from": "2025-12-31"
+    },
+    "00126380:김준성": {
+      "id": "exec-00126380-junsung-kim",
+      "name": "김준성",
+      "company": "삼성전자",
+      "url": "https://www.samsung.com/global/ir/governance-csr/board-of-directors/",
+      "role": "이사",
+      "from": "2025-12-31"
+    },
+    "00126380:조혜경": {
+      "id": "wd-Q110117666",
+      "name": "조혜경",
+      "company": "삼성전자",
+      "url": "https://www.samsung.com/global/ir/governance-csr/board-of-directors/",
+      "role": "이사",
+      "from": "2025-12-31"
+    },
+    "00126380:이혁재": {
+      "id": "wd-Q130931714",
+      "name": "이혁재",
+      "company": "삼성전자",
+      "url": "https://www.samsung.com/global/ir/governance-csr/board-of-directors/",
+      "role": "이사",
+      "from": "2025-12-31"
+    }
+  },
+  "credit_evidence": {
+    "20158485": {
+      "wd-Q200534": {
+        "role": "배우",
+        "title": "넷플릭스 공식 출연진",
+        "url": "https://www.netflix.com/title/80091936"
+      },
+      "wd-Q552176": {
+        "role": "배우",
+        "title": "넷플릭스 공식 출연진",
+        "url": "https://www.netflix.com/title/80091936"
+      },
+      "wd-Q495980": {
+        "role": "감독",
+        "title": "넷플릭스 공식 제작 발표",
+        "url": "https://about.netflix.com/en/news/okja-a-netflix-original-film-starring-tilda-swinton-jake-gyllenhaal-and-paul-dano-from-visionary-director-bong-joon-ho-starts-principal-photography-today"
+      }
+    },
+    "20205144": {
+      "wd-Q552176": {
+        "role": "배우",
+        "title": "A24 공식 크레딧",
+        "url": "https://a24films.com/films/minari"
+      }
+    },
+    "20206257": {
+      "wd-Q484400": {
+        "role": "배우",
+        "title": "칸 영화제 공식 크레딧",
+        "url": "https://www.festival-cannes.com/en/f/broker/"
+      },
+      "wd-Q20145": {
+        "role": "배우",
+        "title": "칸 영화제 공식 크레딧",
+        "url": "https://www.festival-cannes.com/en/f/broker/"
+      }
     }
   }
 }
