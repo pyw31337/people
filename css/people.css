@@ -1017,16 +1017,17 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 
 /* 지분 보유 — 구분선만 쓰고 상자를 만들지 않는다. */
 .cap-hold-list { display: grid; margin-top: 6px; border-top: 1px solid var(--line); }
-.cap-hold-row { display: grid; grid-template-columns: 32px minmax(0, 1fr) 168px 112px auto; align-items: center; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line-2); min-width: 0; }
+.cap-hold-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) 156px auto; align-items: center; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line-2); min-width: 0; }
 .cap-hold-rank { align-self: start; padding-top: 8px; font-size: 11.5px; font-weight: 800; color: var(--faint); }
 .cap-hold-copy { display: grid; gap: 2px; min-width: 0; }
-.cap-hold-copy .cap-name b { font-size: 15.5px; font-weight: 850; letter-spacing: -.025em; }
+.cap-hold-copy .cap-name { min-width: 0; }
+.cap-hold-copy .cap-name b { font-size: 15.5px; font-weight: 850; letter-spacing: -.025em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .cap-hold-copy .avatar { --av: 30px; }
 .cap-hold-org { font-size: 11.5px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
-.cap-hold-stats { display: grid; gap: 1px; justify-items: end; text-align: right; }
+.cap-hold-stats { display: grid; gap: 1px; justify-items: end; text-align: right; min-width: 0; }
 .cap-rate { font-size: 14px; font-weight: 850; letter-spacing: -.02em; }
 .cap-hold-stats span { font-size: 11px; color: var(--faint); }
-.cap-value { justify-self: end; font-size: 14px; font-weight: 850; letter-spacing: -.02em; white-space: nowrap; }
+.cap-value { font-size: 14px; font-weight: 850; letter-spacing: -.02em; white-space: nowrap; }
 .cap-hold-row .cap-source { font-size: 10.5px; }
 .cap-holdline { margin-top: 5px; font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
 .cap-holds { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line-2); }
@@ -1061,11 +1062,10 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
   .cap-totals > div:nth-child(odd) { border-left: 0; padding-left: 0; }
   .cap-totals > div:nth-child(even) { border-left: 1px solid var(--line-2); padding-left: 16px; }
   .cap-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "co meta" "src src" "people people"; }
-  .cap-hold-row { grid-template-columns: 26px minmax(0, 1fr) auto; grid-template-areas: "rank copy copy" "rank stats value" "rank src src"; row-gap: 2px; }
+  .cap-hold-row { grid-template-columns: 22px minmax(0, 1fr); grid-template-areas: "rank copy" "rank stats" "rank src"; row-gap: 3px; column-gap: 10px; }
   .cap-hold-rank { grid-area: rank; }
   .cap-hold-copy { grid-area: copy; }
-  .cap-hold-stats { grid-area: stats; justify-items: start; text-align: left; grid-auto-flow: column; gap: 10px; }
-  .cap-value { grid-area: value; }
+  .cap-hold-stats { grid-area: stats; justify-items: start; text-align: left; grid-auto-flow: column; justify-content: start; gap: 12px; }
   .cap-hold-row .cap-source { grid-area: src; justify-self: start; }
   .cap-src { justify-self: start; text-align: left; }
   .cap-people ul { grid-template-columns: minmax(0, 1fr); }

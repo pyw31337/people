@@ -180,8 +180,9 @@ function holderRow(row, index) {
   }
   copy.append(element('span', [row.company, row.role].filter(Boolean).join(' · '), 'cap-hold-org'));
   const nums = element('div', null, 'cap-hold-stats num');
-  nums.append(element('b', rate(row.rate), 'cap-rate'), element('span', shares(row.shares)));
-  item.append(copy, nums, element('b', won(row.value), 'cap-value num'));
+  nums.append(element('b', won(row.value), 'cap-value'), element('b', rate(row.rate), 'cap-rate'),
+    element('span', shares(row.shares)));
+  item.append(copy, nums);
   const source = dartLink(row.receipt, '원문');
   if (source) item.append(source);
   return item;
