@@ -23,7 +23,7 @@ history = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
 now = datetime.now(timezone(timedelta(hours=9)))
 today = now.date().isoformat()
 previous = max((day for day in history if day < today), default="")
-entry = {"measured_at": now.isoformat(), "counts": counts, "previous_date": previous or None}
+entry = {"measured_at": now.isoformat(), "input_commit": meta["commit"], "counts": counts, "previous_date": previous or None}
 if previous:
     entry["change"] = {key: value - history[previous]["counts"][key] for key, value in counts.items()
                        if key in history[previous]["counts"]}

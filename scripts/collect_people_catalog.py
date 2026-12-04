@@ -181,8 +181,9 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
             failed = True
             if isinstance(error, HTTPError) and error.code == 429:
                 return False
-    queue = list(dict.fromkeys([*bridge["works"], *(code for row in people.values()
-                                                 for code in sorted(set(row["credits"]) | set(row.get("titles", {}))))]))
+    filmography_queue = [code for row in people.values()
+                         for code in sorted(set(row["credits"]) | set(row.get("titles", {})))]
+    queue = list(bridge["works"])
     discovered = None
     try:
         target = (day - timedelta(days=1)).strftime("%Y%m%d")
@@ -201,6 +202,7 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
         failed = True
         if isinstance(error, HTTPError) and error.code == 429:
             return False
+    queue.extend(filmography_queue)
     stale_movies = (day - timedelta(days=365)).isoformat()
     due = [code for code in dict.fromkeys(queue) if DIGITS.fullmatch(code)
            and movies.get(code, {}).get("checked", "") < (stale if not movies.get(code, {}).get("release_date") else stale_movies)]
