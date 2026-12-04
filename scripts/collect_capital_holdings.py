@@ -134,6 +134,125 @@ def listed_corps(key: str) -> list[dict]:
     """corpCode.xml(ZIP) → 종목코드가 있는 상장법인 목록."""
     cached = load(CORPS, {})
     today = now().date().isoformat()
+    if cached.get("checked") == today and cached.get("corps"):
+        return cached["corps"]
+    request = urllib.request.Request(DART + "corpCode.xml?" + urllib.parse.urlencode({"crtfc_key": key}),
+                                     headers={"User-Agent": UA})
+    with urllib.request.urlopen(request, timeout=60) as response:
+        raw = response.read(8_000_001)
+    if len(raw) > 8_000_000:
+        raise ValueError("corpCode too large")
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        name = next((item for item in archive.namelist() if item.lower().endswith(".xml")), "")
+        if not name:
+            raise ValueError("corpCode xml missing")
+        tree = ElementTree.fromstring(archive.read(name))
+    corps = []
+    for node in tree.iter("list"):
+        code = (node.findtext("corp_code") or "").strip()
+        stock = (node.findtext("stock_code") or "").strip()
+        name = (node.findtext("corp_name") or "").strip()
+        if re.fullmatch(r"[0-9]{8}", code) and re.fullmatch(r"[0-9A-Z]{6}", stock):
+            corps.append({"corp_code": code, "name": name, "stock_code": stock})
+    if len(corps) < 1000:
+        raise ValueError("listed universe too small: %d" % len(corps))
+    save(CORPS, {"checked": today, "corps": corps})
+    return corps
+
+
+def holdings(doc: dict, kind: str) -> list[dict]:
+    """elestock / majorstock 응답 → 보고자별 보유 기록."""
+    rows = []
+    for row in doc.get("list") or []:
+        name = pick(row, "repror", "repror_nm", "nm")
+        # 소유상황(elestock)은 sp_stock_lmp_cnt·sp_stock_lmp_rate, 대량보유(majorstock)는
+        # stkqy·stkrt 를 쓴다. 문서 판본에 따라 이름이 달라 둘 다 받는다.
+        shares = number(pick(row, "sp_stock_lmp_cnt", "stkqy", "isu_shares"))
+        rate = number(pick(row, "sp_stock_lmp_rate", "stkrt", "possess_rate"))
+        if not name or shares <= HOLDER_SHARE_FLOOR:
+            continue
+        receipt = pick(row, "rcept_no")
+        rows.append({
+            "name": name,
+            "role": pick(row, "isu_exctv_ofcps", "isu_main_shrholdr", "report_tp"),
+            "shares": int(shares),
+            "rate": round(rate, 4),
+            "basis": pick(row, "rcept_dt", "isu_stlm_dt", "stlm_dt") or receipt_date(receipt),
+            "receipt": receipt,
+            "kind": kind,
+        })
+    return rows
+
+
+def latest_per_holder(rows: list[dict]) -> list[dict]:
+    """같은 보고자의 보고 중 접수번호가 가장 큰(최근) 것 = 현재 보유."""
+    latest: dict[str, dict] = {}
+    for row in rows:
+        key = row["name"]
+        if key not in latest or str(row["receipt"]) >= str(latest[key]["receipt"]):
+            latest[key] = row
+    return sorted(latest.values(), key=lambda row: (-row["shares"], row["name"]))
+
+
+def price_of(stock_code: str) -> dict:
+    """네이버 금융 공개 시세 — 마지막 체결가와 그 시각."""
+    url = "https://m.stock.naver.com/api/stock/%s/basic" % urllib.parse.quote(stock_code)
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (LetsPeople)"})
+    for attempt in range(2):
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                doc = json.loads(response.read(200_000))
+            close = number(str(doc.get("closePrice") or "").replace(",", ""))
+            traded = str(doc.get("localTradedAt") or "")[:10]
+            if close > 0:
+                return {"price": close, "date": traded}
+        except (OSError, ValueError, urllib.error.HTTPError):
+            if attempt == 0:
+                time.sleep(2)
+    return {}
+
+
+def run(opt) -> int:
+    key = os.environ.get("OPENDART_API_KEY", "").strip()
+    if not key:
+        print("OPENDART_API_KEY is not set", flush=True)
+        return 2
+    dart = Dart(key, pause=opt.pause)
+    corps = listed_corps(key)
+    if opt.debug:
+        # 진단: 상장 대형사 한 곳의 응답 모양을 함께 확인한다(00126380 삼성전자).
+        for probe_code in ("00126380",):
+            for path in ("elestock", "majorstock"):
+                doc = dart.call(path, {"corp_code": probe_code})
+                rows = doc.get("list") or []
+                print(f"probe {path} {probe_code}: status={doc.get('status')} rows={len(rows)}", flush=True)
+                if rows:
+                    print("  fields:", ",".join(sorted(rows[0].keys())), flush=True)
+                    print("  sample:", json.dumps(rows[0], ensure_ascii=False)[:600], flush=True)
+    if opt.probe:
+        for corp in corps[:opt.probe]:
+            for path in ("elestock", "majorstock"):
+                doc = dart.call(path, {"corp_code": corp["corp_code"]})
+                rows = doc.get("list") or []
+                print(f"{path} {corp['name']}({corp['corp_code']}) status={doc.get('status')} rows={len(rows)}",
+                      flush=True)
+                if rows:
+                    print("  fields:", ",".join(sorted(rows[0].keys())), flush=True)
+                    print("  sample:", json.dumps({k: rows[0][k] for k in list(rows[0])[:12]},
+                                                  ensure_ascii=False)[:700], flush=True)
+        return 0
+
+    state = load(STATE, {"schema": 1, "checked": {}, "prices": {}})
+    checked = state.setdefault("checked", {})
+    prices = state.setdefault("prices", {})
+    previous = load(OUT, {"schema": 1, "companies": {}})
+    companies = previous.get("companies") or {}
+    # 회차마다 앞에서부터 다시 시작하면 예산에 걸렸을 때 뒤쪽 기업이 영원히 밀린다.
+    # 마지막으로 본 자리에서 이어 돌고, 끝까지 가면 처음으로 돌아온다.
+    start_index = int(state.get("cursor") or 0) % max(len(corps), 1)
+    order = corps[start_index:] + corps[:start_index]
+
+    today = now().date().isoformat()
     started = time.time()
     processed = 0
     valued = 0
