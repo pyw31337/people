@@ -29,6 +29,8 @@ import urllib.request
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+import identity_guard
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SNAPSHOT = DATA / "spotlight.json"
@@ -290,6 +292,10 @@ class Lookup:
                     self._keys.add(key)
                     self.bigrams[key] = []
                 self.bigrams[key].append(name)
+        # 같은 이름을 쓰는 공개 인물이 한 명뿐인지 기록한다. 동명이인 교차검증에서
+        # "이 이름은 한 사람뿐"이 하나의 식별 신호가 된다.
+        for entry in self.by_id.values():
+            entry["name_unique"] = len(self.by_name.get(entry["name"], [])) == 1
 
     def exact(self, title: str) -> dict | None:
         """The person whose Wikipedia article is exactly this title."""
@@ -422,11 +428,20 @@ class Desk:
         return not any(any(word in row["title"] for word in COMMEMORATION) for row in rows)
 
     def add(self, entry: dict, heat: float = 0.0, extra_names=(), hint_field: str = "",
-            min_evidence: int = 1) -> None:
+            min_evidence: int = 1, news: tuple[str, dict] | None = None) -> None:
         key = entry["id"] or "ext:" + entry["name"]
         names = self.variants(entry, extra_names)
         rows = self.evidence(names)
         if len(rows) < min_evidence or self.stale(entry, rows):
+            return
+        # 이름이 같다는 것만으로 잇지 않는다. 나이·직업·문서 제목을 교차검증하고,
+        # 명예에 치명적인 기사는 식별 신호가 모자라면 프로필에 붙이지 않는다.
+        news_name, news_wiki = news if news else (entry["name"],
+                                                  {"title": wiki_title(entry.get("wikipedia_url") or "")})
+        verdict = identity_guard.assess(news_name, news_wiki, [row["title"] for row in rows], entry)
+        if verdict["decision"] != "link":
+            verdict["evidence"] = [row["title"] for row in rows[:3]]
+            identity_guard.record_hold(news_name, entry, verdict, source="spotlight")
             return
         card = self.cards.get(key)
         if card and card["_heat"] >= heat:
@@ -547,7 +562,8 @@ def build_spotlight(today: dict, people, now: dt.datetime | None = None) -> dict
             }
             if entry["name"] in lookup.blocked:
                 continue
-        desk.add(entry, float(entity.get("score") or 0), extra_names=[entity.get("name") or ""])
+        desk.add(entry, float(entity.get("score") or 0), extra_names=[entity.get("name") or ""],
+                 news=(str(entity.get("name") or ""), wiki))
         apply_history(desk.cards.get(entry["id"] or "ext:" + entry["name"]), entity)
 
     # 2. People named in today's TOP 10 issues (article title must be their own name).
@@ -559,7 +575,8 @@ def build_spotlight(today: dict, people, now: dt.datetime | None = None) -> dict
             entry = lookup.exact(name)
             if entry is None:
                 continue
-            desk.add(entry, float(issue.get("score") or 0) * 0.4, extra_names=[name])
+            desk.add(entry, float(issue.get("score") or 0) * 0.4, extra_names=[name],
+                     news=(name, {"title": wiki_title(entry.get("wikipedia_url") or "")}))
             apply_history(desk.cards.get(entry["id"]), by_name.get(name))
 
     # 3. Headlines in each section that carry an exact published name of that field.

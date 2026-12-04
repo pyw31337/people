@@ -983,13 +983,47 @@ def dart_source_url(row):
     return ""
 
 
-def capital_report(snapshot, bridge, profiles, aliases):
-    """DART executive filings as they are collected today.
+def capital_holdings_index(holdings):
+    """DART 보유 보고 결과 → 회사명·고유번호로 찾는 색인."""
+    rows = (holdings or {}).get("companies") or {}
+    by_code = {code: row for code, row in rows.items() if isinstance(row, dict)}
+    by_name = {}
+    for row in by_code.values():
+        name = row.get("name") or ""
+        if name:
+            by_name.setdefault(name, row)
+    return by_code, by_name
+
+
+def holder_profile(name, company, corp_code, profiles, people_by_name, bridge):
+    """보유자를 프로필에 잇는 기준 — 이름 + 회사가 함께 확인될 때만.
+
+    보유 보고서에는 직업·생년이 없으므로 이름만으로 잇지 않는다. 회사 IR에서 확인한
+    임원 대장(bridge)에 있거나, 프로필의 주 소속이 그 회사와 같은 경우에만 연결한다.
+    """
+    match = (bridge.get("executives") or {}).get(corp_code + ":" + name)
+    if match and match.get("company") == company and match.get("id") in profiles:
+        return match["id"]
+    candidates = [person for person in people_by_name.get(name, [])
+                  if person.get("id") in profiles and company and person.get("primary_org") == company]
+    ids = {person["id"] for person in candidates}
+    if len(ids) == 1:
+        return candidates[0]["id"]
+    return None
+
+
+def capital_report(snapshot, bridge, profiles, aliases, holdings=None):
+    """DART executive filings plus the holding reports collected from DART.
 
     An executive is linked to a profile only when name, company, role and basis
     date all pass the identity bridge; every other name stays plain text.
-    Holding ratio and valuation are not collected, so they are not shown.
+    Holding ratio and share counts come from the ownership reports; the valuation
+    is shares × last traded price and is labelled as an estimate.
     """
+    hold_by_code, hold_by_name = capital_holdings_index(holdings)
+    people_by_name = collections.defaultdict(list)
+    for person in profiles.values():
+        people_by_name[person["name"]].append(person)
     verified = {}
     linked = []
     for match, row in verified_dart_rows(snapshot, bridge):
@@ -1007,11 +1041,13 @@ def capital_report(snapshot, bridge, profiles, aliases):
     roles = collections.Counter()
     names = set()
     records = 0
-    for _, report in sorted(snapshot.get("dart", {}).items()):
+    for identity, report in sorted(snapshot.get("dart", {}).items()):
+        corp_code = str(identity).split(":")[0]
         for row in report["rows"]:
             company = row["company"]
             entry = companies.setdefault(company, {"name": company, "records": 0, "latest": "",
                                                    "roles": collections.Counter(), "people": [], "sources": {}})
+            entry.setdefault("corp_code", corp_code)
             entry["records"] += 1
             entry["latest"] = max(entry["latest"], row.get("basis_date") or "")
             entry["roles"][row["role"]] += 1
@@ -1029,10 +1065,27 @@ def capital_report(snapshot, bridge, profiles, aliases):
         latest_by_name = {}
         for person in sorted(entry["people"], key=lambda item: (item["basis_date"], item["role"])):
             latest_by_name[person["name"]] = person
+        hold = hold_by_code.get(entry.get("corp_code") or "") or hold_by_name.get(entry["name"]) or {}
+        top = []
+        for holder in (hold.get("top") or [])[:4]:
+            pid = holder_profile(holder["name"], entry["name"], entry.get("corp_code") or "",
+                                 profiles, people_by_name, bridge)
+            person = profiles.get(pid) if pid else None
+            top.append({"name": holder["name"], "role": holder.get("role") or "",
+                        "shares": int(holder.get("shares") or 0), "rate": float(holder.get("rate") or 0),
+                        "value": int(holder.get("value") or 0), "basis": holder.get("basis") or "",
+                        "kind": holder.get("kind") or "", "receipt": holder.get("receipt") or "",
+                        **({"id": pid, "photo": person.get("photo_url", ""),
+                            "category": person["category"], "category_kr": person["category_kr"]}
+                           if person else {})})
         out.append({"name": entry["name"], "records": entry["records"], "latest": entry["latest"],
                     "people": sorted(latest_by_name.values(), key=lambda item: (-int(item.get("id") is not None), item["name"])),
                     "roles": [[role, count] for role, count in entry["roles"].most_common(6)],
-                    "sources": [{"url": url, "basis_date": date} for url, date in entry["sources"].items()]})
+                    "sources": [{"url": url, "basis_date": date} for url, date in entry["sources"].items()],
+                    "corporation": ({"stock_code": hold.get("stock_code") or "", "price": int(hold.get("price") or 0),
+                                     "price_date": hold.get("price_date") or "",
+                                     "holders": int(hold.get("holders") or len(top)), "top": top}
+                                    if top else {})})
     legal = judges = 0
     for person in profiles.values():
         if person["category"] != "legal":
@@ -1042,16 +1095,58 @@ def capital_report(snapshot, bridge, profiles, aliases):
         if "판사" in text or "검사" in text:
             judges += 1
     basis = [entry["latest"] for entry in out if entry["latest"]]
+    # 지분 상위 — 평가액이 큰 보유자부터. 프로필이 확인된 사람은 사진·링크를 붙인다.
+    holders = []
+    holding_companies = []
+    for code, hold in hold_by_code.items():
+        top = []
+        for holder in (hold.get("top") or [])[:4]:
+            pid = holder_profile(holder["name"], hold.get("name") or "", code, profiles, people_by_name, bridge)
+            person = profiles.get(pid) if pid else None
+            row = {"name": holder["name"], "role": holder.get("role") or "",
+                   "shares": int(holder.get("shares") or 0), "rate": float(holder.get("rate") or 0),
+                   "value": int(holder.get("value") or 0), "basis": holder.get("basis") or "",
+                   "kind": holder.get("kind") or "", "receipt": holder.get("receipt") or "",
+                   "company": hold.get("name") or "", "stock_code": hold.get("stock_code") or ""}
+            if person:
+                row.update({"id": pid, "photo": person.get("photo_url", ""),
+                            "category": person["category"], "category_kr": person["category_kr"]})
+            top.append(row)
+            holders.append({**row, "price_date": hold.get("price_date") or ""})
+        if not top:
+            continue
+        holding_companies.append({
+            "code": code, "name": hold.get("name") or "", "stock_code": hold.get("stock_code") or "",
+            "price": int(hold.get("price") or 0), "price_date": hold.get("price_date") or "",
+            "holders": int(hold.get("holders") or len(top)),
+            "max_rate": max(row["rate"] for row in top),
+            "max_value": max(row["value"] for row in top),
+            "top": [{key: row[key] for key in ("name", "role", "shares", "rate", "value", "basis", "receipt", "kind", "id", "photo", "category_kr")
+                    if key in row} for row in top],
+        })
+    holding_companies.sort(key=lambda row: (-row["max_value"], -row["max_rate"], row["name"]))
+    holders.sort(key=lambda row: (-row["value"], -row["shares"], row["name"]))
+    valued = [row for row in holders if row["value"]]
+    total_value = sum(row["value"] for row in valued)
+    holdings_totals = (holdings or {}).get("totals") or {}
     return {
-        "schema": 1,
+        "schema": 2,
         "totals": {"companies": len(out), "records": records, "names": len(names),
                    "linked_people": len({row["id"] for row in linked}), "linked_records": len(linked),
-                   "basis_latest": max(basis) if basis else ""},
+                   "basis_latest": max(basis) if basis else "",
+                   "holding_companies": len(holding_companies),
+                   "holders": sum(int(row.get("holders") or 0) for row in holding_companies),
+                   "valued_holders": len(valued), "value_krw": total_value,
+                   "price_date": (holdings or {}).get("price_date") or "",
+                   "holding_listed": holdings_totals.get("listed") or 0},
         "companies": out,
         "linked": sorted(linked, key=lambda row: (row["company"], row["name"])),
         "roles": [[role, count] for role, count in roles.most_common(10)],
         "legal": {"profiles": legal, "judges": judges},
-        "method": "금융감독원 전자공시(DART) 임원 현황. 보유 지분율·평가액은 수집 전이라 표시하지 않습니다.",
+        "holdings": {"companies": holding_companies, "top": holders[:300],
+                     "method": (holdings or {}).get("method", "")},
+        "method": ("금융감독원 전자공시(DART) 임원 현황과 소유상황·대량보유 보고서. "
+                   "지분율은 보고서의 보유비율, 평가액은 보유주식 수 × 마지막 체결가로 계산한 추정치입니다."),
     }
 
 
@@ -1447,7 +1542,9 @@ def build(output, commit, spotlight=True):
                 public_clusters[key].append({"cluster": cluster["cluster"], "count": cluster["count"],
                                              "members": list(linked.values())})
     emit(output, "data/people_clusters.json", public_clusters)
-    capital = capital_report(catalog_snapshot, catalog_bridge, profiles, aliases)
+    holdings_path = DATA / "capital_holdings.json"
+    capital = capital_report(catalog_snapshot, catalog_bridge, profiles, aliases,
+                             holdings=load(holdings_path) if holdings_path.exists() else {})
     emit(output, "data/capital.json", capital)
 
     observed = load(DATA / "observability" / "latest.json")

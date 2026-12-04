@@ -51,14 +51,39 @@
     <section class="band hero-band" aria-labelledby="capital-heading">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>지분과 사람</p>
       <h1 class="hero-title" id="capital-heading">공시가 말해주는 사람</h1>
-      <p class="hero-sub">상장사의 임원 현황 공시에 이름을 올린 사람과 그 회사를 한자리에서 봅니다. 이름이 프로필과 일치하는지 확인된 경우에만 인물 기록으로 연결합니다.</p>
-      <p class="cap-note" id="cap-note">보유 지분율과 평가액은 아직 수집하지 않았습니다. 이 화면은 금융감독원 전자공시(DART)에 적힌 회사·직책·결산기준일만 보여주며, 금액은 표시하지 않습니다.</p>
+      <p class="hero-sub">상장사의 임원 현황 공시와 주식 보유 보고서에 이름을 올린 사람과 그 회사를 한자리에서 봅니다. 이름이 프로필과 일치하는지 확인된 경우에만 인물 기록으로 연결합니다.</p>
+      <p class="cap-note" id="cap-note">보유 지분율은 금융감독원 전자공시(DART)의 임원·주요주주 소유상황 보고서와 5% 대량보유 보고서에 적힌 값이고, 평가액은 보유주식 수에 마지막 체결가를 곱해 계산한 추정치입니다. 공시된 금액이 아닙니다.</p>
     </section>
 
     <section class="cap-summary" aria-labelledby="cap-summary-heading" hidden id="cap-summary">
       <h2 id="cap-summary-heading" class="sr-only">공시 요약</h2>
       <div class="cap-totals" id="cap-totals"></div>
       <p class="cap-method" id="cap-method"></p>
+    </section>
+
+    <section class="cap-section" aria-labelledby="cap-holdings-heading">
+      <div class="band-head">
+        <p class="eyebrow">지분</p>
+        <h2 id="cap-holdings-heading">주식을 가장 많이 가진 사람</h2>
+        <p class="band-lede">DART 소유상황·대량보유 보고서에 오른 보유자 중 평가액이 큰 순서입니다. 지분율은 보고서의 보유비율, 평가액은 보유주식 수 × 마지막 체결가로 계산한 추정치입니다. 이름·회사가 함께 확인된 사람만 프로필로 연결합니다.</p>
+      </div>
+      <div class="cap-tools">
+        <label class="sr-only" for="hold-query">기업·보유자 이름 검색</label>
+        <input type="search" id="hold-query" placeholder="기업 또는 보유자 이름" maxlength="60" autocomplete="off">
+        <span class="cap-count num" id="hold-count"></span>
+      </div>
+      <ol class="cap-hold-list" id="cap-hold-top"><li class="quiet">지분 기록을 불러오는 중입니다.</li></ol>
+      <p class="cap-more"><button type="button" id="hold-more" hidden>지분 보유자 더 보기</button></p>
+    </section>
+
+    <section class="cap-section" aria-labelledby="cap-hcompanies-heading">
+      <div class="band-head">
+        <p class="eyebrow">기업별</p>
+        <h2 id="cap-hcompanies-heading">기업별 보유 지분</h2>
+        <p class="band-lede">기업을 열면 보고서에 오른 보유자와 지분율·주식 수·평가액이 나옵니다. 종가는 마지막 거래일 기준이고, 보고서 접수일과 다를 수 있습니다.</p>
+      </div>
+      <div class="cap-list" id="cap-hold-companies"><p class="quiet">기업별 지분을 불러오는 중입니다.</p></div>
+      <p class="cap-more"><button type="button" id="hold-co-more" hidden>기업 더 보기</button></p>
     </section>
 
     <section class="cap-section" aria-labelledby="cap-companies-heading">
@@ -97,10 +122,11 @@
     <section class="cap-section cap-limits" aria-labelledby="cap-limits-heading">
       <h2 id="cap-limits-heading">수집 범위와 한계</h2>
       <ul class="cap-limits-list">
-        <li><b>출처</b> 금융감독원 전자공시(DART) 임원 현황 보고서. 각 기업 행의 ‘DART 원문’이 해당 접수번호로 이동합니다.</li>
-        <li><b>기준일</b> 공시에 적힌 결산기준일을 그대로 표시합니다. 오늘 기준의 실시간 지분이 아닙니다.</li>
-        <li><b>연결 기준</b> 이름·회사·직책·기준일이 식별 대장과 모두 일치할 때만 인물 프로필로 연결합니다.</li>
-        <li><b>다음 수집</b> 주식 보유 보고서(지분율)와 평가액, 비상장 지배구조는 아직 수집하지 않았습니다. 수집되면 금액과 계산 기준일을 함께 표시합니다.</li>
+        <li><b>출처</b> 금융감독원 전자공시(DART) 임원 현황 보고서, 임원·주요주주 특정증권등 소유상황보고서, 주식등의 대량보유상황보고서. 각 행의 ‘DART 원문’이 해당 접수번호로 이동합니다.</li>
+        <li><b>기준일</b> 임원 현황은 결산기준일, 보유 보고는 보고서 접수일을 표시합니다. 오늘 기준의 실시간 지분이 아닙니다.</li>
+        <li><b>평가액</b> 보유주식 수 × 마지막 체결가(네이버 금융 공개 시세)로 계산한 추정치입니다. 공시에 적힌 금액이 아니며, 주가가 바뀌면 달라집니다.</li>
+        <li><b>연결 기준</b> 임원 현황은 이름·회사·직책·기준일이 식별 대장과 모두 일치할 때, 보유 보고는 이름과 회사(소속·IR 임원 대장)가 함께 확인될 때만 인물 프로필로 연결합니다.</li>
+        <li><b>다음 수집</b> 비상장 지배구조와 해외 보유분은 아직 수집하지 않았습니다.</li>
       </ul>
     </section>
 

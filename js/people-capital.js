@@ -12,6 +12,41 @@ const PAGE = 12;
 let data = null;
 let filtered = [];
 let shown = PAGE;
+let holders = [];
+let holdShown = PAGE;
+let holdingCompanies = [];
+let companyShown = PAGE;
+
+function won(value) {
+  const amount = Number(value || 0);
+  if (!amount) return '—';
+  if (amount >= 1e12) return (amount / 1e12).toFixed(amount >= 1e13 ? 0 : 1) + '조 원';
+  if (amount >= 1e8) return (amount / 1e8).toFixed(amount >= 1e10 ? 0 : 1) + '억 원';
+  if (amount >= 1e4) return Math.round(amount / 1e4).toLocaleString('ko-KR') + '만 원';
+  return num(amount) + '원';
+}
+
+function shares(value) {
+  const amount = Number(value || 0);
+  if (!amount) return '—';
+  if (amount >= 1e8) return (amount / 1e8).toFixed(1) + '억 주';
+  if (amount >= 1e4) return Math.round(amount / 1e4).toLocaleString('ko-KR') + '만 주';
+  return num(amount) + '주';
+}
+
+function rate(value) {
+  const amount = Number(value || 0);
+  return amount ? amount.toFixed(2) + '%' : '—';
+}
+
+function dartLink(receipt, label) {
+  if (!receipt) return null;
+  const anchor = link(label, 'https://dart.fss.or.kr/dsaf001/main.do?rcpNo=' + receipt, 'cap-source');
+  anchor.target = '_blank';
+  anchor.rel = 'noopener';
+  anchor.append(icon('external', 12));
+  return anchor;
+}
 
 function stamp(value) {
   const date = value ? new Date(value) : null;
@@ -27,6 +62,12 @@ function companyRow(company) {
   const row = element('article', null, 'cap-row');
   const head = element('div', null, 'cap-co');
   head.append(element('h3', company.name), element('p', roleLine(company.roles), 'roleline'));
+  const corp = company.corporation || null;
+  if (corp && corp.holders) {
+    head.append(element('p',
+      `지분 보유 ${num(corp.holders)}명 · 최대 지분율 ${rate(Math.max(...(corp.top || []).map((h) => h.rate), 0))}`,
+      'cap-holdline'));
+  }
   const meta = element('div', null, 'cap-meta num');
   meta.append(element('b', num(company.records) + '건'), element('span', company.latest ? '최근 ' + company.latest : '기준일 미상'));
   const sources = element('div', null, 'cap-src');
@@ -56,6 +97,26 @@ function companyRow(company) {
     list.append(item);
   }
   details.append(summary, list);
+  if (corp && (corp.top || []).length) {
+    const holdBox = element('div', null, 'cap-holds');
+    holdBox.append(element('p', `보유 보고 · 종가 ${corp.price_date || '기준일 미상'}`, 'cap-holds-head'));
+    for (const holder of corp.top) {
+      const line = element('div', null, 'cap-hold-line');
+      if (holder.id) {
+        const anchor = link(null, profileURL(holder.id), 'cap-name');
+        anchor.append(avatar(holder.name, holder.photo, 'avatar'), element('b', holder.name));
+        line.append(anchor);
+      } else {
+        line.append(element('b', holder.name, 'cap-name plain'));
+      }
+      line.append(element('span', [holder.role, rate(holder.rate), shares(holder.shares), won(holder.value)]
+        .filter((value) => value && value !== '—').join(' · '), 'cap-hold-nums'));
+      const source = dartLink(holder.receipt, '원문');
+      if (source) line.append(source);
+      holdBox.append(line);
+    }
+    details.append(holdBox);
+  }
   row.append(head, meta, sources, details);
   return row;
 }
@@ -91,16 +152,106 @@ function paintTotals() {
   };
   box.replaceChildren(
     cell(num(totals.companies) + '곳', '공시 기업', '임원 현황 보고서'),
-    cell(num(totals.records), '공시 기록', '회사·연도·직책 행'),
-    cell(num(totals.names) + '명', '공시에 오른 이름', '동명 포함'),
-    cell(num(totals.linked_people) + '명', '프로필 연결', '신원 일치 ' + num(totals.linked_records) + '건')
+    cell(num(totals.holding_companies) + '곳', '지분 보고 기업', '소유상황·대량보유'),
+    cell(num(totals.holders) + '명', '지분 보유자', '보고서 기준'),
+    cell(won(totals.value_krw), '평가액 합계', totals.price_date ? '종가 ' + totals.price_date + ' 기준' : '종가 기준 추정')
   );
   byId('cap-method').textContent = [
     totals.basis_latest ? `최근 결산기준일 ${totals.basis_latest}` : '',
+    totals.holding_listed ? `상장사 ${num(totals.holding_listed)}곳 점검` : '',
     '직책 분포 ' + (data.roles || []).slice(0, 5).map(([role, count]) => `${role} ${num(count)}`).join(' · '),
     data.method
   ].filter(Boolean).join(' · ');
   byId('cap-summary').hidden = false;
+}
+
+function holderRow(row, index) {
+  const item = element('li', null, 'cap-hold-row');
+  item.append(element('span', String(index + 1).padStart(2, '0'), 'cap-hold-rank num'));
+  const copy = element('div', null, 'cap-hold-copy');
+  if (row.id) {
+    const anchor = link(null, profileURL(row.id), 'cap-name');
+    anchor.append(avatar(row.name, row.photo, 'avatar'), element('b', row.name));
+    copy.append(anchor);
+  } else {
+    copy.append(element('b', row.name, 'cap-name plain'));
+  }
+  copy.append(element('span', [row.company, row.role].filter(Boolean).join(' · '), 'cap-hold-org'));
+  const nums = element('div', null, 'cap-hold-stats num');
+  nums.append(element('b', rate(row.rate), 'cap-rate'), element('span', shares(row.shares)));
+  item.append(copy, nums, element('b', won(row.value), 'cap-value num'));
+  const source = dartLink(row.receipt, '원문');
+  if (source) item.append(source);
+  return item;
+}
+
+function paintHoldings() {
+  const list = byId('cap-hold-top');
+  const rows = holders.slice(0, holdShown);
+  list.replaceChildren(...rows.map(holderRow));
+  if (!rows.length) list.append(element('li', '조건에 맞는 지분 기록이 없습니다.', 'quiet'));
+  byId('hold-count').textContent = `${num(holders.length)}명 · 평가액 ${won(holders.reduce((sum, row) => sum + row.value, 0))}`;
+  const more = byId('hold-more');
+  more.hidden = holders.length <= holdShown;
+  more.textContent = `지분 보유자 더 보기 (${num(Math.max(holders.length - holdShown, 0))}명)`;
+}
+
+function holdingCompanyRow(company) {
+  const row = element('article', null, 'cap-row cap-holdco');
+  const head = element('div', null, 'cap-co');
+  head.append(element('h3', company.name),
+    element('p', [company.stock_code ? '종목 ' + company.stock_code : '',
+      company.price ? '종가 ' + num(company.price) + '원' : ''].filter(Boolean).join(' · '), 'roleline'));
+  const meta = element('div', null, 'cap-meta num');
+  meta.append(element('b', num(company.holders) + '명'), element('span', '최대 ' + rate(company.max_rate)));
+  const sources = element('div', null, 'cap-src');
+  const first = (company.top || []).find((holder) => holder.receipt);
+  const source = first ? dartLink(first.receipt, 'DART 원문' + (company.price_date ? ' · ' + company.price_date : '')) : null;
+  if (source) sources.append(source);
+  const details = element('details', null, 'cap-people');
+  const summary = element('summary');
+  summary.append(`보유자 ${num((company.top || []).length)}명`, element('span', '지분율 · 주식 수 · 평가액', 'quiet'));
+  const list = element('ul');
+  for (const holder of company.top || []) {
+    const item = element('li');
+    if (holder.id) {
+      const anchor = link(null, profileURL(holder.id), 'cap-name');
+      anchor.append(avatar(holder.name, holder.photo, 'avatar'), element('b', holder.name));
+      item.append(anchor);
+    } else {
+      item.append(element('b', holder.name, 'cap-name plain'));
+    }
+    item.append(element('span', [holder.role, rate(holder.rate), shares(holder.shares), won(holder.value)]
+      .filter((value) => value && value !== '—').join(' · '), 'quiet'));
+    list.append(item);
+  }
+  details.append(summary, list);
+  row.append(head, meta, sources, details);
+  return row;
+}
+
+function paintHoldingCompanies() {
+  const list = byId('cap-hold-companies');
+  list.replaceChildren(...holdingCompanies.slice(0, companyShown).map(holdingCompanyRow));
+  if (!holdingCompanies.length) list.append(element('p', '조건에 맞는 기업이 없습니다.', 'quiet'));
+  const more = byId('hold-co-more');
+  more.hidden = holdingCompanies.length <= companyShown;
+  more.textContent = `기업 더 보기 (${num(Math.max(holdingCompanies.length - companyShown, 0))}곳)`;
+}
+
+function applyHoldingFilter() {
+  const query = (byId('hold-query').value || '').trim().toLowerCase();
+  holdShown = PAGE;
+  companyShown = PAGE;
+  const all = (data.holdings || {}).top || [];
+  const allCompanies = (data.holdings || {}).companies || [];
+  holders = !query ? all : all.filter((row) =>
+    (row.name || '').toLowerCase().includes(query) || (row.company || '').toLowerCase().includes(query));
+  holdingCompanies = !query ? allCompanies : allCompanies.filter((row) =>
+    (row.name || '').toLowerCase().includes(query) ||
+    (row.top || []).some((holder) => (holder.name || '').toLowerCase().includes(query)));
+  paintHoldings();
+  paintHoldingCompanies();
 }
 
 function paintLinked() {
@@ -147,8 +298,12 @@ async function init() {
     const [site, capital] = await Promise.all([loadSite(), getJSON('data/capital.json')]);
     data = capital;
     filtered = data.companies;
+    holders = (data.holdings || {}).top || [];
+    holdingCompanies = (data.holdings || {}).companies || [];
     paintTotals();
     paintList();
+    paintHoldings();
+    paintHoldingCompanies();
     paintLinked();
     paintLegal();
     const counts = site?.counts || {};
@@ -158,6 +313,15 @@ async function init() {
       'DART 임원 현황 공시 원문 기준'
     ].filter(Boolean).join(' · ');
     byId('cap-query').addEventListener('input', applyFilter);
+    byId('hold-query').addEventListener('input', applyHoldingFilter);
+    byId('hold-more').addEventListener('click', () => {
+      holdShown += PAGE;
+      paintHoldings();
+    });
+    byId('hold-co-more').addEventListener('click', () => {
+      companyShown += PAGE;
+      paintHoldingCompanies();
+    });
     byId('cap-more').addEventListener('click', () => {
       shown += PAGE;
       paintList();
