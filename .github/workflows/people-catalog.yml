@@ -36,26 +36,32 @@ jobs:
           NAVER_HUB_CLIENT_ID: ${{ secrets.NAVER_HUB_CLIENT_ID }}
           NAVER_HUB_CLIENT_SECRET: ${{ secrets.NAVER_HUB_CLIENT_SECRET }}
         run: python3 scripts/collect_catalog_search.py
+      - name: Stage normalized catalog on the current main branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for file in data/evidence/people_catalog.json data/evidence/catalog_search.json; do
+            if test -f "$file"; then git add -- "$file"; fi
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(data): refresh public people and work catalog"
+          fi
+          git pull --rebase origin main
       - name: Validate the public data and measure daily quality
         env:
           PEOPLE_BUILD_FROM_SHARDS: '1'
         run: |
           output=$(mktemp -d)
-          python3 scripts/build_public_site.py --no-spotlight --output "$output"
+          python3 scripts/build_public_site.py --no-spotlight --output "$output" --commit "$(git rev-parse HEAD)"
           python3 scripts/validate_public_site.py "$output"
           python3 scripts/record_catalog_quality.py "$output"
       - name: Publish normalized catalog changes
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          for file in data/evidence/people_catalog.json data/evidence/catalog_search.json data/observability/catalog-quality.json; do
-            if test -f "$file"; then git add -- "$file"; fi
-          done
+          git add -- data/observability/catalog-quality.json
           if ! git diff --cached --quiet; then
-            git commit -m "chore(data): refresh public people and work catalog"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            git commit -m "chore(data): record daily catalog quality"
           fi
+          git push origin HEAD:main
       - name: Report collection errors
         if: steps.catalog.outcome == 'failure'
         run: echo "::warning::A source returned an error. Completed checkpoints were retained."
