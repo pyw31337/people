@@ -36,7 +36,9 @@ function shares(value) {
 
 function rate(value) {
   const amount = Number(value || 0);
-  return amount ? amount.toFixed(2) + '%' : '—';
+  if (!amount) return '—';
+  if (amount < 0.01) return '0.01% 미만';
+  return amount.toFixed(2) + '%';
 }
 
 function dartLink(receipt, label) {
@@ -154,7 +156,7 @@ function paintTotals() {
     cell(num(totals.companies) + '곳', '공시 기업', '임원 현황 보고서'),
     cell(num(totals.holding_companies) + '곳', '지분 보고 기업', '소유상황·대량보유'),
     cell(num(totals.holders) + '명', '지분 보유자', '보고서 기준'),
-    cell(won(totals.value_krw), '평가액 합계', totals.price_date ? '종가 ' + totals.price_date + ' 기준' : '종가 기준 추정')
+    cell(won(totals.value_krw), '평가액 합계', totals.price_date ? '상위 보유자 · 종가 ' + totals.price_date : '상위 보유자 기준')
   );
   byId('cap-method').textContent = [
     totals.basis_latest ? `최근 결산기준일 ${totals.basis_latest}` : '',
@@ -210,7 +212,7 @@ function holdingCompanyRow(company) {
   if (source) sources.append(source);
   const details = element('details', null, 'cap-people');
   const summary = element('summary');
-  summary.append(`보유자 ${num((company.top || []).length)}명`, element('span', '지분율 · 주식 수 · 평가액', 'quiet'));
+  summary.append(`상위 ${num((company.top || []).length)}명 보기`, element('span', '지분율 · 주식 수 · 평가액', 'quiet'));
   const list = element('ul');
   for (const holder of company.top || []) {
     const item = element('li');
