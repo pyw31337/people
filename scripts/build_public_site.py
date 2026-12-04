@@ -449,8 +449,22 @@ def apply_assembly(profiles, aliases, editorial):
     return attached, absorbed
 
 
+def apply_newsboard(profiles):
+    """Mark profiles that have a NewsBoard person page and carry its coverage summary (count, latest date)."""
+    path = DATA / "newsboard" / "index.json"
+    index = load(path).get("people", {}) if path.exists() else {}
+    linked = 0
+    for pid, row in index.items():
+        profile = profiles.get(pid)
+        if not profile or not isinstance(row.get("n"), int):
+            continue
+        profile["newsboard"] = {k: row[k] for k in ("n", "last", "press") if row.get(k) not in (None, "")}
+        linked += 1
+    return linked
+
+
 FILL_KEYS = ("photo_url", "birth_date", "educations", "birth_places", "awards", "family", "primary_org",
-             "positions", "party", "relatives", "website", "history", "field_evidence", "assembly")
+             "positions", "party", "relatives", "website", "history", "field_evidence", "assembly", "newsboard")
 
 
 def info_level(p):
@@ -1133,6 +1147,7 @@ def build(output, commit, spotlight=True):
         else:
             del aliases[legacy]
     facts_merged = apply_wikidata_facts(profiles, aliases)
+    newsboard_linked = apply_newsboard(profiles)
     for profile in profiles.values():
         profile["info_level"] = info_level(profile)
     coverage = coverage_report(profiles)
@@ -1317,7 +1332,8 @@ def build(output, commit, spotlight=True):
                    "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
                    "indexable_profiles": sum(bool(profile.get("static_profile")) for profile in profiles.values()),
                    "wikidata_facts_profiles": facts_merged, "assembly_profiles": assembly_attached,
-                   "assembly_duplicates_absorbed": assembly_absorbed},
+                   "assembly_duplicates_absorbed": assembly_absorbed,
+                   "newsboard_linked": newsboard_linked},
         "coverage": coverage,
         "history": {**history_counts, "by_kind": dict(history_kinds), "by_category": dict(history_categories)},
         "institutional_sources": institution_sources,

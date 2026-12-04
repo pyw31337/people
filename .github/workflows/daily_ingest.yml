@@ -124,6 +124,11 @@ jobs:
         timeout-minutes: 20
         run: python3 scripts/collect_assembly_roster.py --limit 600
 
+      - name: NewsBoard person-page index and coverage summary
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python3 scripts/collect_newsboard_index.py
+
       - name: Collect public NewsBoard history by canonical ID
         continue-on-error: true
         timeout-minutes: 15
