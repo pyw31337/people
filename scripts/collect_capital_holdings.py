@@ -274,6 +274,15 @@ def run(opt) -> int:
         rows = latest_per_holder(holdings(elestock, "elestock") + holdings(major, "majorstock"))
         checked[code] = today
         processed += 1
+        if opt.debug and processed <= opt.debug:
+            sample = (elestock.get("list") or [None])[0]
+            major_sample = (major.get("list") or [None])[0]
+            print(f"debug {corp['name']}: elestock={len(elestock.get('list') or [])} rows "
+                  f"majorstock={len(major.get('list') or [])} rows kept={len(rows)}", flush=True)
+            if sample:
+                print("  elestock fields:", ",".join(sorted(sample.keys())), flush=True)
+            if major_sample:
+                print("  majorstock fields:", ",".join(sorted(major_sample.keys())), flush=True)
         if not rows:
             companies.pop(code, None)
             continue
@@ -367,6 +376,7 @@ def main() -> int:
     parser.add_argument("--price-pause", type=float, default=0.08, help="시세 호출 간격(초)")
     parser.add_argument("--no-price", action="store_true", help="시세를 받지 않고 주식 수·지분율만 저장")
     parser.add_argument("--probe", type=int, default=0, help="앞의 N개 기업 응답 필드 이름만 확인")
+    parser.add_argument("--debug", type=int, default=6, help="앞의 N개 기업의 응답 건수와 필드 이름을 출력")
     opt = parser.parse_args()
     return run(opt)
 
