@@ -1,0 +1,64 @@
+name: Check OpenDART and KOBIS authentication
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request one sample from each API
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+          KOBIS_API_KEY: ${{ secrets.KOBIS_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          from urllib.error import HTTPError
+          from urllib.parse import urlencode
+          from urllib.request import Request, urlopen
+
+          def check(service, env, endpoint, key_param, params):
+              key = os.environ.get(env, "").strip()
+              if not key:
+                  print(f"{service}: repository secret unavailable", flush=True)
+                  return False
+              request = Request(endpoint + "?" + urlencode({**params, key_param: key}),
+                                headers={"User-Agent": "LetsPeopleCredentialCheck/1.0"})
+              try:
+                  with urlopen(request, timeout=25) as response:
+                      data = json.loads(response.read(2_000_000))
+              except HTTPError as error:
+                  print(f"{service}: HTTP {error.code}", flush=True)
+                  return False
+              except Exception as error:
+                  print(f"{service}: {type(error).__name__}", flush=True)
+                  return False
+              if service == "OpenDART":
+                  code = str(data.get("status", ""))
+                  rows = data.get("list", [])
+                  success = code == "000" and bool(rows)
+              else:
+                  result = data.get("peopleListResult") or {}
+                  code = str((data.get("faultInfo") or {}).get("errorCode", ""))
+                  rows = result.get("peopleList", [])
+                  success = bool(rows)
+              if success:
+                  print(f"{service}: authenticated, {len(rows)} sample rows received", flush=True)
+              else:
+                  safe_code = code if re.fullmatch(r"[0-9]{3,6}", code) else "unknown"
+                  print(f"{service}: no sample rows, API code {safe_code}", flush=True)
+              return success
+
+          dart = check("OpenDART", "OPENDART_API_KEY", "https://opendart.fss.or.kr/api/exctvSttus.json",
+                       "crtfc_key", {"corp_code": "00126380", "bsns_year": "2025", "reprt_code": "11011"})
+          kobis = check("KOBIS", "KOBIS_API_KEY",
+                        "https://www.kobis.or.kr/kobisopenapi/webservice/rest/people/searchPeopleList.json",
+                        "key", {"peopleNm": "봉준호", "itemPerPage": 1})
+          raise SystemExit(0 if dart and kobis else 1)
+          PY
