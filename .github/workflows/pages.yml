@@ -43,6 +43,8 @@ jobs:
           python3 tests/test_profile_info.py
           python3 tests/test_assembly.py
           python3 tests/test_newsboard_index.py
+          python3 tests/test_identity_guard.py
+          python3 tests/test_capital_holdings.py
       - name: Check search, profiles and responsive layout
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1
