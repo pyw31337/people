@@ -25,6 +25,7 @@ OUT = DATA / "evidence" / "newsboard_history.json"
 USER_AGENT = "LetsPeopleHistory/1.0 (https://pyw31337.github.io/people/)"
 SENSITIVE = re.compile(r"재산|체납|탈세|성범죄|범죄|혐의|구속|기소|고발|수사|피해자|사고|음주|사생활|배우자|친인척|가족|자택|가정사|마약|병력")
 PUBLIC_EVENT = re.compile(r"취임|퇴임|선출|수상|시상|출간|개봉|공연|출전|발표|위촉|임명|시즌|연설|인터뷰|회담|은퇴|이적")
+ATTRIBUTION = re.compile(r"^\s*(?:이?라고\s*|라며\s*|고\s*)?(?:말했다|말해|밝혔다|밝혀|덧붙였다|강조했다|강조|주장했다|주장|호소했다|호소|설명했다|설명|지적했다|지적)(?:$|[\s.!?,])")
 SHORT_WORDS = re.compile(r"[\W_]+", re.UNICODE)
 
 def normal(value):
@@ -104,22 +105,22 @@ def history_rows(archive, name):
         if not isinstance(publisher, str) or not publisher.strip():
             continue
         quote_match = re.search(r'[“"]([^”"]+)[”"]', title)
-        if category == "발언":
-            if not isinstance(quote, str) or not quote_match or SENSITIVE.search(quote):
-                continue
-            # Require the stored quote to match the quoted headline and the person
-            # to be the headline subject. A name mentioned inside a quote is not enough.
+        subject = re.match(re.escape(name) + r"(?:[이가은는]\s|[ ,，:：·])", title)
+        if not subject:
+            continue
+        if category == "발언" and quote_match:
             prefix = title[:quote_match.start()].strip()
+            suffix = title[quote_match.end():].strip()
             named_subject = re.fullmatch(re.escape(name) + r"(?:[이가은는]|\s+(?:대통령|대표|장관|의원|감독|선수|배우|교수|시장|지사))?\s*[,，:：·]?\s*", prefix)
-            if not named_subject or normal(quote) != normal(quote_match[1]):
+            if (named_subject and isinstance(quote, str) and not SENSITIVE.search(quote)
+                    and normal(quote) == normal(quote_match[1]) and ATTRIBUTION.match(suffix)):
+                kind, fingerprint = "quote", normal(quote)
+            elif PUBLIC_EVENT.search(suffix) or "발의" in suffix:
+                kind, fingerprint = "report", normal(title)
+            else:
                 continue
-            kind = "quote"
-            fingerprint = normal(quote)
         elif category in {"활동", "수상"} or (category == "보도" and PUBLIC_EVENT.search(title)):
-            if not re.match(re.escape(name) + r"(?:[이가은는의]\s|[ ,，:：·])", title):
-                continue
-            kind = "report"
-            fingerprint = normal(title)
+            kind, fingerprint = "report", normal(title)
         else:
             continue
         key = (kind, day, fingerprint)

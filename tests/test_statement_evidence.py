@@ -83,20 +83,21 @@ check(C.select_profiles(people, {}, 2, date(2026, 12, 3)) == ["wd-Q2", "wd-Q1"],
 check(C.snak_time(when("+2025-06-00T00:00:00Z", 10)) == "2025-06", "월까지만 정밀한 원본은 날짜를 만들지 않음")
 
 archive = {"o": ["신문"], "it": [
-    ["2025-06-04", '이재명 대통령, "내용을 발표했다"', 0, "발언", "내용을 발표했다", "https://newspaper.example/1"],
+    ["2025-06-04", '이재명 대통령, "내용을 발표했다"라고 밝혔다', 0, "발언", "내용을 발표했다", "https://newspaper.example/1"],
     ["2025-06-04", '다른 인물, "이재명 대통령과 만났다"', 0, "발언", "이재명 대통령과 만났다", "https://newspaper.example/2"],
     ["2025-06-04", '다른 인물, 이재명 언급 후 공연 발표', 0, "활동", "", "https://newspaper.example/3"],
+    ["2025-06-04", '이재명, "인공지능 지원" 법안 발의', 0, "발언", "인공지능 지원", "https://newspaper.example/5"],
     ["2025-06-04", '이재명, 가정사 논란 관련 발표', 0, "활동", "", "https://newspaper.example/4"],
 ]}
 news = history_rows(archive, "이재명")
-check(len(news) == 1 and news[0]["kind"] == "quote", "본인이 발언자이고 원문이 연결되는 경우만 발행")
+check([row["kind"] for row in news] == ["quote", "report"], "발언을 나타내는 동사를 확인하고 제목 속 법안 문구는 보도만 발행")
 common = dict(field="positions", value="직책", value_qid="Q9", start_date="2024", publisher="기관")
 profile = {"field_evidence": [{**common, "url": "https://www.example.org/a"},
                              {**common, "url": "https://example.org/b"},
                              {**common, "url": "https://example.edu/c"},
                              {**common, "start_date": "2020", "url": "https://www.example.org/a"}]}
 history, summary = timeline(profile, news, [], None, lambda url: url)
-check(len(history) == 3 and summary["multiple_domains"] == 1 and summary["source_count"] == 4,
+check(len(history) == 4 and summary["multiple_domains"] == 1 and summary["source_count"] == 5,
       "같은 직책·기간의 자료 합치기, 동일 도메인 중복 계산 제외, 다른 임기는 유지")
 due = C.due(["wd-Q1", "wd-Q2", "wd-Q3"], {"wd-Q2": "2026-11-30", "wd-Q3": "2026-10-01"}, 10, date(2026, 12, 3))
 check(due == ["wd-Q1", "wd-Q3"], f"증분: 처음 보는 사람 → 30일 지난 사람 순, 최근 확인은 건너뜀 ({due})")
