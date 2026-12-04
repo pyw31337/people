@@ -3,12 +3,6 @@
     "date": "2026-11-27",
     "actual_added_count": 0,
     "total_accumulated": 103687,
-    "timestamp": "2026-11-27T13:16:18.245652+09:00"
-  },
-  {
-    "date": "2026-11-27",
-    "actual_added_count": 0,
-    "total_accumulated": 103687,
     "timestamp": "2026-11-27T13:18:05.827612+09:00"
   },
   {
@@ -184,5 +178,12 @@
     "actual_added_count": 0,
     "total_accumulated": 114616,
     "timestamp": "2026-12-03T14:54:44.400483+09:00"
+  },
+  {
+    "date": "2026-12-05",
+    "actual_added_count": 0,
+    "total_accumulated": 118121,
+    "timestamp": "2026-12-05T01:41:09.482241+09:00",
+    "storage_mb": 54.9
   }
 ]

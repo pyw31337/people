@@ -1,24 +1,24 @@
 {
   "schema": "lets_people_global_catalog_v1",
-  "last_updated": "2026-12-03T14:54:57.316996+09:00",
+  "last_updated": "2026-12-05T01:42:20.746582+09:00",
   "source": "Wikidata SPARQL + wbgetentities + Elite Network + Medical DB",
-  "total_indexed_people": 117426,
-  "with_photo_count": 9887,
+  "total_indexed_people": 118121,
+  "with_photo_count": 9893,
   "domain_breakdown": {
     "writers_screenplay": 1425,
-    "showrunners_pds": 1909,
-    "culture": 12399,
-    "broadcasters_mcs": 1431,
+    "showrunners_pds": 1912,
+    "culture": 13089,
+    "broadcasters_mcs": 1432,
     "politics_policy": 18210,
     "science_nobel": 676,
     "corporate": 3342,
-    "medical_professionals": 1465,
-    "public": 47558,
+    "medical_professionals": 1466,
+    "public": 47557,
     "political": 20120,
     "sports": 2746,
-    "science": 2617,
-    "legal": 2153,
-    "business": 1030,
+    "science": 2616,
+    "legal": 2156,
+    "business": 1029,
     "academic": 189,
     "medical": 156
   },
@@ -2029,7 +2029,7 @@
       "primary_org": "고대 로마",
       "primary_role": "시인",
       "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Bust_of_Cicero_%281st-cent._BC%29_-_Palazzo_Nuovo_-_Musei_Capitolini_-_Rome_2016.jpg?width=320",
-      "profile_summary": "포르미아에서 사망한 로마의 정치인, 변호사이자 라틴어 작가이다",
+      "profile_summary": "포르미아에서 사망한 로마의 정치인, 변호사이자 라틴어 작가이다",
       "birth_date": "-0106-01-0",
       "death_date": "-0043-12-0",
       "country": "고대 로마",
@@ -8485,7 +8485,7 @@
       "primary_org": "대한민국",
       "primary_role": "공인 인물",
       "photo_webp": "",
-      "profile_summary": "공인 인물 | 2026-11-13: None · 2026-11-13: None · 2026-11-13: None",
+      "profile_summary": "공인 인물",
       "birth_date": "",
       "death_date": "",
       "country": "대한민국",
@@ -11026,7 +11026,7 @@
       "primary_org": "글로벌",
       "primary_role": "약사, 점성가",
       "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Nostradamus_1846.jpg?width=320",
-      "profile_summary": "프랑스의 천문학자, 의사, 예언가",
+      "profile_summary": "프랑스의 천문학자, 의사, 예언가",
       "birth_date": "1503-12-14",
       "death_date": "1566-07-02",
       "country": "",
@@ -15540,7 +15540,7 @@
       "primary_org": "NVIDIA",
       "primary_role": "엔비디아(NVIDIA) 공동 창업자 · CEO",
       "photo_webp": "",
-      "profile_summary": "NVIDIA 엔비디아(NVIDIA) 공동 창업자 · CEO | 1980: None · 1980~1984: None · 1984~1993: None",
+      "profile_summary": "NVIDIA 엔비디아(NVIDIA) 공동 창업자 · CEO | · 1980~ · 1984~",
       "birth_date": "대만 타이난시 출생 후 9세에 미국으로 이주",
       "death_date": "",
       "country": "대한민국",
@@ -24023,7 +24023,7 @@
       "primary_org": "더불어민주당",
       "primary_role": "제22대 국회의원",
       "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원 | 1971-12-11: None · 1992: None · 1992: None",
+      "profile_summary": "더불어민주당 제22대 국회의원",
       "birth_date": "1971-12-11",
       "death_date": "",
       "country": "대한민국",
@@ -24031,9 +24031,7 @@
       "source_url": "https://ko.wikipedia.org/wiki/4T026790",
       "wikiquote_url": "",
       "educations": [],
-      "birth_places": [
-        "1971-12-11"
-      ],
+      "birth_places": [],
       "family": {},
       "awards": []
     },
@@ -24046,7 +24044,7 @@
       "primary_org": "더불어민주당",
       "primary_role": "제22대 국회의원",
       "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원 | 1971-12-11: None · 1992: None · 1992: None",
+      "profile_summary": "더불어민주당 제22대 국회의원",
       "birth_date": "1971-12-11",
       "death_date": "",
       "country": "대한민국",
@@ -24054,9 +24052,7 @@
       "source_url": "https://ko.wikipedia.org/wiki/pol:4T026790",
       "wikiquote_url": "",
       "educations": [],
-      "birth_places": [
-        "1971-12-11"
-      ],
+      "birth_places": [],
       "family": {},
       "awards": []
     },
@@ -24069,7 +24065,7 @@
       "primary_org": "더불어민주당",
       "primary_role": "제22대 국회의원",
       "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원 | 1971-12-11: None · 1992: None · 1992: None",
+      "profile_summary": "더불어민주당 제22대 국회의원",
       "birth_date": "1971-12-11",
       "death_date": "",
       "country": "대한민국",
@@ -24077,9 +24073,7 @@
       "source_url": "https://ko.wikipedia.org/wiki/wd:a4T026790",
       "wikiquote_url": "",
       "educations": [],
-      "birth_places": [
-        "1971-12-11"
-      ],
+      "birth_places": [],
       "family": {},
       "awards": []
     },
@@ -24442,7 +24436,7 @@
       "primary_org": "더불어민주당",
       "primary_role": "제22대 국회의원",
       "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원 | 1971-12-11: None · 1992: None · 1992: None",
+      "profile_summary": "더불어민주당 제22대 국회의원",
       "birth_date": "1971-12-11",
       "death_date": "",
       "country": "대한민국",
@@ -24450,9 +24444,7 @@
       "source_url": "https://ko.wikipedia.org/wiki/임오경",
       "wikiquote_url": "",
       "educations": [],
-      "birth_places": [
-        "1971-12-11"
-      ],
+      "birth_places": [],
       "family": {},
       "awards": []
     },
@@ -30024,7 +30016,7 @@
       "primary_org": "더불어민주당",
       "primary_role": "제22대 국회의원",
       "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원 | 1963-01-10: None · 2018: None · 2018: None",
+      "profile_summary": "더불어민주당 제22대 국회의원",
       "birth_date": "1963-01-10",
       "death_date": "",
       "country": "대한민국",
@@ -30032,9 +30024,7 @@
       "source_url": "https://ko.wikipedia.org/wiki/8FB1535Y",
       "wikiquote_url": "",
       "educations": [],
-      "birth_places": [
-        "1963-01-10"
-      ],
+      "birth_places": [],
       "family": {},
       "awards": []
     },
@@ -30047,7 +30037,7 @@
       "primary_org": "더불어민주당",
       "primary_role": "제22대 국회의원",
       "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원 | 1963-01-10: None · 2018: None · 2018: None",
+      "profile_summary": "더불어민주당 제22대 국회의원",
       "birth_date": "1963-01-10",
       "death_date": "",
       "country": "대한민국",
@@ -30055,9 +30045,7 @@
       "source_url": "https://ko.wikipedia.org/wiki/pol:8FB1535Y",
       "wikiquote_url": "",
       "educations": [],
-      "birth_places": [
-        "1963-01-10"
-      ],
+      "birth_places": [],
       "family": {},
       "awards": []
     },
@@ -30070,7 +30058,7 @@
       "primary_org": "더불어민주당",
       "primary_role": "제22대 국회의원",
       "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원 | 1963-01-10: None · 2018: None · 2018: None",
+      "profile_summary": "더불어민주당 제22대 국회의원",
       "birth_date": "1963-01-10",
       "death_date": "",
       "country": "대한민국",
@@ -30078,9 +30066,7 @@
       "source_url": "https://ko.wikipedia.org/wiki/wd:a8FB1535Y",
       "wikiquote_url": "",
       "educations": [],
-      "birth_places": [
-        "1963-01-10"
-      ],
+      "birth_places": [],
       "family": {},
       "awards": []
     },
@@ -30415,7 +30401,7 @@
       "primary_org": "더불어민주당",
       "primary_role": "제22대 국회의원",
       "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원 | 1963-01-10: None · 2018: None · 2018: None",
+      "profile_summary": "더불어민주당 제22대 국회의원",
       "birth_date": "1963-01-10",
       "death_date": "",
       "country": "대한민국",
@@ -30423,9 +30409,7 @@
       "source_url": "https://ko.wikipedia.org/wiki/어기구",
       "wikiquote_url": "",
       "educations": [],
-      "birth_places": [
-        "1963-01-10"
-      ],
+      "birth_places": [],
       "family": {},
       "awards": []
     },
