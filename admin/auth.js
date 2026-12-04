@@ -7,7 +7,7 @@
  */
 (function () {
   "use strict";
-  var DEFAULT = { salt: "b5b390d56921a3e98dbb696276fc09d0", iter: 150000, hash: "ebe95e9de17de1e0189484fb052f1efd07a2a3e35b28cf91a0931931db37ded1" };
+  var DEFAULT = { salt: "292fe826a09b2b2a7046d00490decc9f", iter: 150000, hash: "06d1c7120657c809225a266be13c5b37113435b1185864431c735e1d638f0a6d" };
   var K_HASH = "lp_admin_pw_v1", K_SESS = "lp_admin_session_v1", K_FAIL = "lp_admin_fail_v1", TTL = 8 * 3600 * 1000;
 
   function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ("0" + b.toString(16)).slice(-2); }).join(""); }
