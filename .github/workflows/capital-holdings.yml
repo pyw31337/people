@@ -15,7 +15,7 @@ on:
         default: '0'
       budget:
         description: '수집 시간 예산(초)'
-        default: '2400'
+        default: '3300'
 
 permissions:
   contents: write
@@ -28,7 +28,7 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 80
+    timeout-minutes: 95
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,7 +40,7 @@ jobs:
         run: |
           python3 scripts/collect_capital_holdings.py \
             --limit "${{ github.event.inputs.limit || '0' }}" \
-            --budget-seconds "${{ github.event.inputs.budget || '2400' }}"
+            --budget-seconds "${{ github.event.inputs.budget || '3300' }}"
       - name: Check the bundle rules
         run: |
           python3 tests/test_capital_holdings.py
