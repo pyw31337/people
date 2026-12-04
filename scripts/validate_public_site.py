@@ -292,7 +292,7 @@ def verify(root):
                 check(member["id"] in profiles and member["name"] == profiles[member["id"]]["name"],
                       f"Stem member is not a published profile: {member['id']}")
     capital = read("data/capital.json")
-    check(capital["schema"] == 1 and capital["companies"], "Capital report is empty")
+    check(capital["schema"] >= 1 and capital["companies"], "Capital report is empty")
     check(capital["totals"]["records"] == sum(company["records"] for company in capital["companies"]),
           "Capital totals do not add up")
     check(capital["totals"]["companies"] == len(capital["companies"]), "Capital company count mismatch")
@@ -300,6 +300,18 @@ def verify(root):
           "Capital linked people mismatch")
     for row in capital["linked"]:
         check(row["id"] in profiles and row["source_url"].startswith("https://"), f"Invalid capital link: {row.get('id')}")
+    holdings = capital.get("holdings") or {}
+    if holdings.get("companies"):
+        for company in holdings["companies"]:
+            check(bool(company["name"]) and company["holders"] >= len(company["top"]) > 0,
+                  f"Invalid holding company: {company.get('name')}")
+            for holder in company["top"]:
+                check(bool(holder["name"]) and holder["shares"] >= 0 and holder["rate"] >= 0,
+                      f"Invalid holder row: {holder.get('name')}")
+                check(bool(holder.get("receipt")) and holder["receipt"].isdigit(),
+                      f"Holding row has no DART receipt: {holder.get('name')}")
+                if holder.get("id"):
+                    check(holder["id"] in profiles, f"Holding profile is not published: {holder['id']}")
     for company in capital["companies"]:
         check(bool(company["name"]) and company["records"] >= 1 and company["people"], f"Invalid capital company: {company.get('name')}")
         for person in company["people"]:
