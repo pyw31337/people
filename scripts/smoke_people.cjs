@@ -323,14 +323,25 @@ async function check() {
     await page.waitForFunction(() => new URLSearchParams(location.search).get('id') === 'wd-Q21001');
     assert.equal((await page.locator('#rel-current b').innerText()).trim(), '문재인');
 
-    /* ── capital: DART filings without invented valuation ── */
+    /* ── capital: DART filings, holding ratios and estimated valuation ── */
     await page.goto(base + 'capital.html');
     await page.locator('.cap-row').first().waitFor();
     assert.ok(await page.locator('.cap-row').count() >= 8, 'companies are listed');
     assert.ok(await page.locator('#cap-linked .cap-person').count() >= 1, 'identity-matched people are listed');
     const capNote = await page.locator('#cap-note').innerText();
-    assert.ok(/평가액|지분율/.test(capNote) && /수집하지 않았/.test(capNote), 'the page states holdings and valuation are not collected');
+    assert.ok(/평가액/.test(capNote) && /추정/.test(capNote), 'the page labels the valuation as an estimate');
+    assert.ok(/지분율/.test(capNote), 'the page explains where the holding ratio comes from');
     assert.equal(await page.locator('#cap-totals .num').first().innerText().then((text) => /\d/.test(text)), true, 'totals are numeric');
+    const holdingRows = await page.locator('#cap-hold-top .cap-hold-row').count();
+    if (holdingRows) {
+      const first = page.locator('#cap-hold-top .cap-hold-row').first();
+      const rateText = await first.locator('.cap-rate').innerText();
+      assert.ok(rateText.includes('%'), 'a holding row shows a share ratio');
+      assert.ok(!/—/.test(await first.locator('.cap-value').innerText()), 'a valued holding row shows an amount');
+      await page.fill('#hold-query', '삼성');
+      await page.waitForFunction(() => document.querySelectorAll('#cap-hold-top .cap-hold-row').length > 0);
+      await page.fill('#hold-query', '');
+    }
     await page.fill('#cap-query', '삼성');
     await page.waitForFunction(() => document.querySelectorAll('.cap-row').length < 8);
     await page.fill('#cap-query', '');
