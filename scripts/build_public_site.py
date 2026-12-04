@@ -60,12 +60,20 @@ PRIVATE_ID_PREFIXES = tuple(POLICY["private_id_prefixes"])
 
 QID_NAME = re.compile(r"^(?:wd:)?(Q\d+)$")
 IDENTIFIER_NAME = re.compile(r"^[A-Za-z]{2,6}:\S+$")
+# The NewsBoard biography export wrote an obfuscated code instead of a name for some
+# assembly members ("3C23171A"); a code is not a name and stays unpublished.
+CODE_NAME = re.compile(r"^(?=.*\d)(?=.*[A-Z])[A-Z0-9]{6,12}$")
 YEAR_PAREN = re.compile(r"\s*\(\s*(?:1[5-9]\d{2}|20\d{2})\s*년?\s*\)$")
 DATE = re.compile(r"^\d{4}(-\d{2}(-\d{2})?)?$")
 YEAR = re.compile(r"\b(1[5-9]\d{2}|20\d{2})\b")
 PLACE_NOISE = re.compile(r"(병원|의료원|요양원|Hospital|Medical\s*Center|Clinic|대학교|고등학교|중학교|초등학교|"
                          r"University|College|School|출생|태어|본관)", re.I)
 DESC_NOISE = re.compile(r"\s*[|·]\s*(?:None|미상|없음)\s*", re.I)
+# "1967-09-13: None · 2018: None" — an event line whose title the source never had.
+DATE_NONE = re.compile(r"(?:1[5-9]\d{2}|20\d{2})(?:[-./]\d{1,2}(?:[-./]\d{1,2})?)?\s*[:：]\s*(?:None|null)", re.I)
+NONE_WORD = re.compile(r"(?:^|[\s·|,/])(?:None|null)(?=$|[\s·|,/.)])", re.I)
+# A whole date sitting in `birth_places`: the value belongs in `birth_date`, never in a place list.
+PLACE_IS_DATE = re.compile(r"^(?:1[5-9]\d{2}|20\d{2})(?:\s*[-./년]\s*\d{1,2}(?:\s*[-./월]\s*\d{1,2}\s*일?)?)?$")
 
 # Occupation / role keywords → published field. Longer, specific words carry more weight.
 CATEGORY_KEYWORDS = {
@@ -154,10 +162,20 @@ def rows_from_db():
 # ── field repair ─────────────────────────────────────────────────────────────
 
 def clean_description(value) -> str:
-    text = clean(value).split(" | ", 1)[0]
+    text = DATE_NONE.sub(" ", clean(value)).split(" | ", 1)[0]
     text = DESC_NOISE.sub(" ", text)
-    text = re.sub(r"\s+", " ", text).strip(" ·|-")
-    return text[:180]
+    text = NONE_WORD.sub(" ", text)
+    text = re.sub(r"\s+", " ", text).strip(" ·|-,;")
+    return "" if text.lower() in {"none", "null", "미상", "없음"} else text[:180]
+
+
+def place_year(value) -> str:
+    """The birth year a date recorded in `birth_places` actually carries."""
+    text = clean(value)
+    if not PLACE_IS_DATE.fullmatch(text):
+        return ""
+    year = int(text[:4])
+    return text[:4] if 1900 <= year <= datetime.now(timezone.utc).year else ""
 
 
 def valid_date(value) -> str:
@@ -232,7 +250,7 @@ def filter_occupations(profile):
     profile["occupations"] = keep[:8]
 
 
-def project(person_id, raw):
+def project(person_id, raw, stats=None):
     category = CATEGORY_MAP.get(raw.get("category"), raw.get("category"))
     p = {"id": person_id, "category": category if category in CATEGORIES else "public"}
     p["category_kr"] = CATEGORIES[p["category"]]
@@ -253,6 +271,14 @@ def project(person_id, raw):
                 p[key] = value[:4] if key == "birth_date" else value
             else:
                 p.pop(key)
+    # A date written into `birth_places` is a real birth date the source misfiled:
+    # move it to the year field (the public limit) instead of dropping it.
+    if "birth_date" not in p:
+        moved = next((year for item in (raw.get("birth_places") or []) if (year := place_year(item))), "")
+        if moved:
+            p["birth_date"] = moved
+            if stats is not None:
+                stats["birth_year_from_places"] += 1
     for key in ("wikipedia_url", "wikiquote_url"):
         family = "wikipedia.org" if key == "wikipedia_url" else "wikiquote.org"
         url = external(raw.get(key))
@@ -282,7 +308,7 @@ def project(person_id, raw):
                     out = [v for v in out if not DATE.match(v) and len(v) <= 60
                            and not re.fullmatch(r"School \d+", v, re.I)]
                 elif key == "birth_places":
-                    out = [v for v in (valid_place(v) for v in out) if v]
+                    out = [v for v in (valid_place(v) for v in out) if v and v.casefold() not in COUNTRY_PLACES]
                 if out:
                     p[key] = out[:8]
     if wikidata and isinstance(family := raw.get("family"), dict):
@@ -438,6 +464,137 @@ def wikipedia_article(url):
     return parts.hostname, title
 
 
+IDENTITY_LIST_FIELDS = ("educations", "birth_places", "awards", "occupations")
+IDENTITY_URL_FIELDS = ("field_evidence", "activities", "references")
+
+
+def filled_fields(profile) -> int:
+    return sum(1 for value in profile.values() if value not in (None, "", [], {}))
+
+
+def merge_identities(profiles, editorial):
+    """Collapse imports that carry the same person under different legacy IDs.
+
+    The NewsBoard biography import and the elite-network import each hashed
+    name plus organisation into their own ID, so one politician can exist as a
+    ``p-…`` row and an ``elite-…`` row with the same name, description and no
+    birth date at all. Two rows are the same person only when the evidence in
+    the record says so:
+
+    * the name matches, and
+    * the recorded birth years are both present and equal, or one is missing;
+    * the recorded description (which holds party, constituency and role) is
+      identical when a birth year cannot separate them;
+    * the organisation fields do not contradict each other.
+
+    Distinct Wikidata items are never merged: two QIDs mean Wikidata already
+    says these are different people. Merged IDs go back out as redirects so an
+    old ``person.html?id=p-…`` link keeps opening the surviving record.
+    """
+    by_name = collections.defaultdict(list)
+    for pid, profile in profiles.items():
+        by_name[profile["name"]].append(pid)
+    parent = {pid: pid for pid in profiles}
+
+    def find(pid):
+        while parent[pid] != pid:
+            parent[pid] = parent[parent[pid]]
+            pid = parent[pid]
+        return pid
+
+    def union(left, right):
+        first, second = find(left), find(right)
+        if first != second:
+            parent[second] = first
+
+    def organisation(profile):
+        org = clean(profile.get("primary_org"))
+        return {org} if org else set()
+
+    def compatible(first, second):
+        if first["name"] != second["name"]:
+            return False
+        left_year = (first.get("birth_date") or "")[:4]
+        right_year = (second.get("birth_date") or "")[:4]
+        if left_year and right_year and left_year != right_year:
+            return False
+        left_org, right_org = organisation(first), organisation(second)
+        if left_org and right_org and left_org != right_org:
+            return False
+        left_desc, right_desc = first.get("description") or "", second.get("description") or ""
+        if left_desc and right_desc:
+            if left_desc == right_desc:
+                return True
+            # A full description names party, constituency and role: same person.
+            # Without it, the same name and birth year alone are not enough —
+            # distinct people share both (see KNOWN_NAMESAKES in the validator).
+            return bool(left_year and right_year and left_year == right_year and left_org and left_org == right_org)
+        return bool(left_desc or right_desc) and bool(left_year and right_year and left_year == right_year)
+
+    index = collections.defaultdict(set)
+    for pid, profile in profiles.items():
+        year = (profile.get("birth_date") or "")[:4]
+        if year:
+            index[("year", profile["name"], year)].add(pid)
+        if profile.get("description"):
+            index[("description", profile["name"], profile["description"])].add(pid)
+    for ids in index.values():
+        ordered = sorted(ids)
+        if len(ordered) < 2:
+            continue
+        for position, left in enumerate(ordered):
+            for right in ordered[position + 1:]:
+                if compatible(profiles[left], profiles[right]):
+                    union(left, right)
+
+    groups = collections.defaultdict(list)
+    for pid in profiles:
+        groups[find(pid)].append(pid)
+    redirects = {}
+    for ids in groups.values():
+        if len(ids) < 2:
+            continue
+        if sum(1 for pid in ids if CANONICAL_QID.fullmatch(pid)) > 1:
+            continue
+        # Keep the row a reader or a source already points at: a curated entry,
+        # then the Wikidata item, then the record that carries the most fields.
+        ids.sort(key=lambda pid: (pid not in editorial, not CANONICAL_QID.fullmatch(pid),
+                                  -filled_fields(profiles[pid]), pid))
+        target = ids[0]
+        base = profiles[target]
+        for pid in ids[1:]:
+            other = profiles.pop(pid)
+            for key, value in other.items():
+                if key in ("id", "category", "category_kr"):
+                    continue
+                if key in IDENTITY_LIST_FIELDS:
+                    merged = [item for item in dict.fromkeys([*(base.get(key) or []), *(value or [])]) if item]
+                    if merged:
+                        base[key] = merged[:8]
+                elif key == "family":
+                    family = dict(base.get("family") or {})
+                    for relation, names in (value or {}).items():
+                        family[relation] = list(dict.fromkeys([*(family.get(relation) or []), *(names or [])]))
+                    if family:
+                        base["family"] = family
+                elif key in IDENTITY_URL_FIELDS:
+                    current = list(base.get(key) or [])
+                    seen = {evidence_key(entry) for entry in current}
+                    for entry in value or []:
+                        if evidence_key(entry) not in seen:
+                            current.append(entry)
+                            seen.add(evidence_key(entry))
+                    if current:
+                        base[key] = current
+                elif key == "sitelinks":
+                    if int(value or 0) > int(base.get("sitelinks") or 0):
+                        base[key] = value
+                elif not base.get(key) and value:
+                    base[key] = value
+            redirects[pid] = target
+    return redirects
+
+
 def resolve_legacy_records(profiles, raw_profiles):
     """A legacy row can redirect via its explicit QID or one shared article."""
     by_article = collections.defaultdict(set)
@@ -579,6 +736,20 @@ def relations_count(p):
     return total
 
 
+# A country is not a birthplace record: legacy imports defaulted to "대한민국".
+COUNTRY_PLACES = {value.casefold() for value in (
+    "대한민국", "한국", "남한", "South Korea", "Korea", "Republic of Korea",
+    "조선민주주의인민공화국", "북한", "North Korea")}
+
+
+def usable_cluster(value) -> bool:
+    """A school or a region, not a date the import wrote into the birthplace field."""
+    text = clean(value)
+    if not text or len(text) > 40 or text.casefold() in COUNTRY_PLACES:
+        return False
+    return not PLACE_IS_DATE.fullmatch(text) and not re.search(r"\b\d{4}[-.]\d{1,2}", text)
+
+
 def place_label(value):
     text = clean(value)
     for suffix in ("특별자치시", "특별자치도", "특별시", "광역시", "도"):
@@ -594,7 +765,7 @@ def build_facets(profiles):
     for p in profiles.values():
         for place in p.get("birth_places", [])[:1]:
             label = place_label(place)
-            if 1 < len(label) <= 12:
+            if 1 < len(label) <= 12 and label.casefold() not in COUNTRY_PLACES:
                 places[label] += 1
         for school in p.get("educations", [])[:1]:
             if 2 < len(school) <= 30:
@@ -783,6 +954,10 @@ def build(output, commit, spotlight=True):
             row.pop("name", None)
             unlabeled += 1
             continue
+        if CODE_NAME.match(name) and not str(row.get("source") or "").startswith("wikidata"):
+            row.pop("name", None)
+            unlabeled += 1
+            continue
         if ":" in name or name.endswith("/"):
             row.pop("name", None)
             unlabeled += 1
@@ -790,7 +965,8 @@ def build(output, commit, spotlight=True):
         row["name"] = YEAR_PAREN.sub("", name)
 
     withheld = sum(1 for key, row in raw_profiles.items() if is_private(key, row))
-    profiles = {key: project(key, row) for key, row in raw_profiles.items()
+    stats = collections.Counter()
+    profiles = {key: project(key, row, stats) for key, row in raw_profiles.items()
                 if PERSON_ID.fullmatch(key) and key not in aliases and clean(row.get("name")) and not is_private(key, row)
                 and "동음이의" not in (row.get("description") or "")
                 and "disambiguation" not in (row.get("description") or "").lower()}
@@ -859,6 +1035,13 @@ def build(output, commit, spotlight=True):
     aliases.update(merged_aliases)
     for pid in merged_aliases:
         del profiles[pid]
+    # Import-level duplicates (same person, different legacy hash ID) collapse here,
+    # after every field repair so the year and description comparisons see clean data.
+    identity_redirects = merge_identities(profiles, editorial)
+    aliases.update(identity_redirects)
+    for legacy, target in identity_redirects.items():
+        if legacy in official_history:
+            official_history[target].extend(official_history.pop(legacy))
     for profile in profiles.values():
         if profile.get("source") != "wikidata_institutional":
             profile["category"] = classify(profile)
@@ -882,6 +1065,9 @@ def build(output, commit, spotlight=True):
     coverage = coverage_report(profiles)
     works = catalog_works(load(DATA / "editorial_works.json"), catalog_snapshot, catalog_bridge, profiles, aliases, external)
     disclosed = dart_history(catalog_snapshot, catalog_bridge, profiles)
+    for legacy, target in identity_redirects.items():
+        if legacy in disclosed:
+            disclosed[target].extend(disclosed.pop(legacy))
     for pid, records in disclosed.items():
         profile = profiles[pid]
         for record in records:
@@ -906,9 +1092,16 @@ def build(output, commit, spotlight=True):
         seen = {item["url"] for row in reports for item in row["sources"]}
         reports.extend(row for url, row in records.items() if url not in seen)
     curated_history = load(DATA / "editorial_history.json")
+    for legacy, target in identity_redirects.items():
+        for board in (news_reports, curated_history):
+            if legacy in board:
+                board.setdefault(target, []).extend(board.pop(legacy))
     speech_path = DATA / "evidence" / "official_speeches.json"
     speech_board = load(speech_path) if speech_path.exists() else {}
     researchers = {row["id"]: row for row in load(DATA / "researcher_identifiers.json").get("items", [])}
+    for legacy, target in identity_redirects.items():
+        if legacy in researchers:
+            researchers.setdefault(target, researchers.pop(legacy))
     history_counts, history_kinds = collections.Counter(), collections.Counter()
     history_categories = collections.Counter()
     for pid, profile in profiles.items():
@@ -988,7 +1181,12 @@ def build(output, commit, spotlight=True):
         grouped[bucket(person_id)][person_id] = p
     for shard, rows in sorted(grouped.items()):
         emit(output, f"data/profiles/{shard}.json", {"profiles": rows})
-    emit(output, "data/profile-aliases.json", dict(sorted(aliases.items())))
+    alias_shards = collections.defaultdict(dict)
+    for legacy, target in aliases.items():
+        alias_shards[bucket(legacy)][legacy] = target
+    for number in range(64):
+        rows = alias_shards.get(f"{number:02x}", {})
+        emit(output, f"data/profile-aliases/{number:02x}.json", dict(sorted(rows.items())))
 
     facets = build_facets(profiles)
     emit(output, "data/facets.json", facets)
@@ -1011,6 +1209,8 @@ def build(output, commit, spotlight=True):
     for key in ("alumni_clusters", "regional_clusters"):
         public_clusters[key] = []
         for cluster in clusters[key]:
+            if not usable_cluster(cluster["cluster"]):
+                continue
             linked = {}
             for member in cluster["members"]:
                 person_id = aliases.get(member["id"], member["id"])
@@ -1035,7 +1235,8 @@ def build(output, commit, spotlight=True):
         "counts": {"profiles": len(profiles), "legacy_shard_records": existing_shard_count,
                    "source_records": checked["total_people_indexed"], "works": len(works),
                    "with_photo": facets["photos"], "renamed_from_qid": renamed, "unlabeled_withheld": unlabeled,
-                   "merged_duplicates": len(merged_aliases), "legacy_redirects": len(redirects),
+                   "merged_duplicates": len(merged_aliases), "identity_merged": len(identity_redirects),
+                   "birth_year_from_places": stats["birth_year_from_places"], "legacy_redirects": len(redirects),
                    "institutional_facts": sum(entry["kind"] == "institution" for profile in profiles.values()
                                                 for entry in profile.get("field_evidence", [])),
                    "statement_sources": sum(1 for profile in profiles.values()
@@ -1104,7 +1305,8 @@ def build(output, commit, spotlight=True):
     emit(output, "data/admin/status.json", status)
     emit(output, "data/admin/history.json", history)
     print(f"{len(profiles):,} searchable profiles ({renamed:,} names recovered, {unlabeled:,} unlabeled withheld, "
-          f"{len(merged_aliases):,} identity-confirmed aliases), {len(aliases)} redirects "
+          f"{len(merged_aliases):,} identity-confirmed aliases, {len(identity_redirects):,} import duplicates merged, "
+          f"{stats['birth_year_from_places']:,} birth years moved out of birth places), {len(aliases)} redirects "
           f"({len(redirects)} from the legacy ledger), {len(works)} sourced works, "
           f"{withheld} private-tier rows withheld")
 

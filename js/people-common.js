@@ -111,9 +111,9 @@ export async function getJSON(path) {
 }
 
 const shards = new Map();
-let aliasPromise;
+const aliasShards = new Map();
 
-/** Resolve a profile ID (following legacy aliases) to { id, profile } or null. */
+/** Resolve a profile ID (following legacy/merged aliases) to { id, profile } or null. */
 export async function loadProfile(lookup) {
   if (!validId(lookup)) return null;
   const shard = async (id) => {
@@ -129,11 +129,13 @@ export async function loadProfile(lookup) {
   let id = lookup;
   let profiles = await shard(id);
   if (!Object.hasOwn(profiles, id)) {
-    aliasPromise ??= getJSON('data/profile-aliases.json').catch((error) => {
-      aliasPromise = undefined;
-      throw error;
-    });
-    const aliases = await aliasPromise;
+    // Merged IDs live in the alias shard of their own hash bucket, so an old
+    // person.html?id=p-… link fetches one small file instead of the whole map.
+    const key = bucket(id);
+    if (!aliasShards.has(key)) {
+      aliasShards.set(key, getJSON('data/profile-aliases/' + key + '.json').catch(() => ({})));
+    }
+    const aliases = await aliasShards.get(key);
     if (!Object.hasOwn(aliases, id)) return null;
     id = aliases[id];
     profiles = await shard(id);

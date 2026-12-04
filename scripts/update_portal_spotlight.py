@@ -114,6 +114,48 @@ DESC_FIELD = (
 SENT_SPLIT = re.compile(r"(?<=[.!?…])\s+")
 SPACE = re.compile(r"\s+")
 
+# Korean particles that legitimately follow a name in a headline. A Hangul syllable
+# that is not one of them means the "name" is only the front of a longer word:
+# 「정계은퇴」 must not turn into a person called 정계은.
+PARTICLES = ("은", "는", "이", "가", "을", "를", "의", "에", "도", "와", "과", "로", "만", "께",
+             "한", "부터", "까지", "처럼", "보다", "에게", "으로", "에서는", "께서")
+# A person who died long ago needs a story about the past to be news today.
+COMMEMORATION = ("기념", "추모", "서거", "별세", "재조명", "탄생", "유작", "특별전", "회고", "조명",
+                 "묘소", "생애", "전시")
+DECEASED_GRACE_YEARS = 5
+BLOCKLIST = ROOT / "data" / "news_name_blocklist.json"
+
+
+def hangul(char: str) -> bool:
+    return bool(char) and "가" <= char <= "힣"
+
+
+def name_mentioned(title: str, name: str) -> bool:
+    """The name appears as a word of the headline, not inside a longer one."""
+    if not name:
+        return False
+    start = 0
+    while True:
+        index = title.find(name, start)
+        if index < 0:
+            return False
+        end = index + len(name)
+        before = title[index - 1] if index else " "
+        after = title[end] if end < len(title) else " "
+        if not hangul(before) and (not hangul(after) or title[end:].startswith(PARTICLES)):
+            return True
+        start = index + 1
+
+
+def load_blocklist() -> set[str]:
+    """Names held back from the band by hand, with a written reason in the file."""
+    try:
+        data = json.loads(BLOCKLIST.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return set()
+    names = data.get("names") if isinstance(data, dict) else None
+    return {SPACE.sub(" ", str(name)).strip() for name in (names or {}) if str(name).strip()}
+
 
 # ── small helpers ───────────────────────────────────────────────
 
@@ -213,11 +255,14 @@ class Lookup:
         self.by_wiki: dict[str, list[dict]] = collections.defaultdict(list)
         self.by_name: dict[str, list[dict]] = collections.defaultdict(list)
         self.bigrams: dict[str, list[str]] = collections.defaultdict(list)
+        self.blocked = load_blocklist()
         self._keys: set[str] = set()
         for person in people:
             person_id = str(person.get("id") or "")
             name = SPACE.sub(" ", str(person.get("name") or "")).strip()
             if not person_id.startswith("wd-Q") or not name or person_id in self.by_id:
+                continue
+            if name in self.blocked:
                 continue
             entry = {
                 "id": person_id,
@@ -228,6 +273,7 @@ class Lookup:
                 "photo_url": person.get("photo_url") or "",
                 "wikipedia_url": person.get("wikipedia_url") or "",
                 "birth_date": person.get("birth_date") or "",
+                "death_date": person.get("death_date") or "",
                 "occupations": list(person.get("occupations") or []),
                 "aliases": [str(alias) for alias in (person.get("aliases") or []) if str(alias).strip()],
                 "sitelinks": int(person.get("sitelinks") or 0),
@@ -273,7 +319,7 @@ class Lookup:
                 continue
             seen_bigrams.add(key)
             for name in self.bigrams[key]:
-                if len(name) <= len(title) and name in title and name not in found:
+                if len(name) <= len(title) and name_mentioned(title, name) and name not in found:
                     found.append(name)
         return found
 
@@ -340,11 +386,13 @@ def issue_index(today: dict) -> dict[str, dict]:
 class Desk:
     """Collects candidate people, then writes one card per person."""
 
-    def __init__(self, lookup: Lookup, corpus: list[dict], issues: dict[str, dict], since: dt.datetime):
+    def __init__(self, lookup: Lookup, corpus: list[dict], issues: dict[str, dict], since: dt.datetime,
+                 now: dt.datetime | None = None):
         self.lookup = lookup
         self.corpus = corpus
         self.issues = issues
         self.since = since
+        self.year = (now or since).year
         self.cards: dict[str, dict] = {}
 
     def variants(self, entry: dict, extra=()) -> list[str]:
@@ -361,17 +409,24 @@ class Desk:
         for item in self.corpus:
             if item["at"] and item["at"] < self.since:
                 continue
-            if any(name in item["title"] for name in names):
+            if any(name_mentioned(item["title"], name) for name in names):
                 rows.append(item)
         rows.sort(key=lambda row: row["at"] or self.since, reverse=True)
         return rows
+
+    def stale(self, entry: dict, rows: list[dict]) -> bool:
+        """A person who died long ago is not "today's person" without a retrospective story."""
+        death = str(entry.get("death_date") or "")[:4]
+        if not death.isdigit() or int(death) >= self.year - DECEASED_GRACE_YEARS:
+            return False
+        return not any(any(word in row["title"] for word in COMMEMORATION) for row in rows)
 
     def add(self, entry: dict, heat: float = 0.0, extra_names=(), hint_field: str = "",
             min_evidence: int = 1) -> None:
         key = entry["id"] or "ext:" + entry["name"]
         names = self.variants(entry, extra_names)
         rows = self.evidence(names)
-        if len(rows) < min_evidence:
+        if len(rows) < min_evidence or self.stale(entry, rows):
             return
         card = self.cards.get(key)
         if card and card["_heat"] >= heat:
@@ -434,8 +489,10 @@ def pick_why(rows: list[dict], names: list[str]) -> dict:
     """The newest headline where the person is the subject (name near the front)."""
     for row in rows:
         title = row["title"]
-        if any(title.find(name) >= 0 and title.find(name) <= 70 for name in names):
-            return row
+        for name in names:
+            index = title.find(name)
+            if 0 <= index <= 70 and name_mentioned(title, name):
+                return row
     return rows[0]
 
 
@@ -464,7 +521,7 @@ def build_spotlight(today: dict, people, now: dt.datetime | None = None) -> dict
     corpus = build_corpus(today)
     issues = issue_index(today)
     by_name = {entity.get("name"): entity for entity in today.get("entities") or []}
-    desk = Desk(lookup, corpus, issues, since)
+    desk = Desk(lookup, corpus, issues, since, now)
 
     # 1. The collection's own entity list. A Wikipedia title that lands on a
     #    published profile identifies the person exactly; without that, the
@@ -488,6 +545,8 @@ def build_spotlight(today: dict, people, now: dt.datetime | None = None) -> dict
                 "wikipedia_url": wiki.get("url") or "", "birth_date": "", "occupations": [],
                 "aliases": [], "sitelinks": 0, "person": True,
             }
+            if entry["name"] in lookup.blocked:
+                continue
         desk.add(entry, float(entity.get("score") or 0), extra_names=[entity.get("name") or ""])
         apply_history(desk.cards.get(entry["id"] or "ext:" + entry["name"]), entity)
 

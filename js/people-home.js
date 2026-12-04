@@ -155,10 +155,11 @@ function showScope() {
   if (stamp) scope.append(' · ' + stamp + ' 기준');
   const publication = byId('publication');
   const counts = site?.counts || {};
+  const merged = Number(counts.identity_merged || 0) + Number(counts.merged_duplicates || 0);
   publication.textContent = [
     stamp ? '데이터 기준 ' + stamp : '',
     counts.source_records ? `원장 ${Number(counts.source_records).toLocaleString('ko-KR')}건` : '',
-    counts.merged_duplicates ? `식별 근거가 확인된 연결 ${Number(counts.merged_duplicates).toLocaleString('ko-KR')}건` : '',
+    merged ? `같은 사람 중복 ${merged.toLocaleString('ko-KR')}건 병합` : '',
     counts.renamed_from_qid ? `식별자로 저장된 이름 ${Number(counts.renamed_from_qid).toLocaleString('ko-KR')}건 복원` : '',
     counts.unlabeled_withheld ? `이름 미확인 ${Number(counts.unlabeled_withheld).toLocaleString('ko-KR')}건 비공개` : ''
   ].filter(Boolean).join(' · ');

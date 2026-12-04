@@ -33,6 +33,11 @@ def verify(root):
             check(bool(profile.get("name")) and not QID_NAME.match(profile["name"]), f"Unresolved name published: {key}")
             for place in profile.get("birth_places", []):
                 check(not re.search(r"(병원|Hospital|대학교|고등학교|출생)", place), f"Invalid birth place: {key} {place}")
+                check(not re.fullmatch(r"\d{4}(?:[-./]\d{1,2}(?:[-./]\d{1,2})?)?", place), f"Birth date left in a place field: {key} {place}")
+            # A source that never had an event title wrote "1967-09-13: None": it must
+            # never reach a public field.
+            for field in ("description", "primary_role", "primary_org"):
+                check("None" not in (profile.get(field) or ""), f"'None' string published: {key} {field}")
             if profile.get("birth_date"):
                 check(re.fullmatch(r"\d{4}", profile["birth_date"]), f"Birth year is the public limit: {key}")
             for field in ("field_evidence", "activities"):
@@ -84,9 +89,17 @@ def verify(root):
     for row in browse:
         check(row["id"] in profiles and row["name"] == profiles[row["id"]]["name"], f"Invalid browse row: {row['id']}")
 
-    aliases = read("data/profile-aliases.json")
-    for legacy, pid in aliases.items():
-        check(not CANONICAL_QID.fullmatch(legacy) and pid in profiles and legacy not in profiles, f"Invalid legacy ID redirect: {legacy}")
+    aliases = {}
+    for number in range(64):
+        shard_key = f"{number:02x}"
+        path = f"data/profile-aliases/{shard_key}.json"
+        check((root / path).is_file(), f"Missing alias shard: {path}")
+        for legacy, pid in read(path).items():
+            check(bucket(legacy) == shard_key, f"Misplaced alias: {legacy}")
+            check(not CANONICAL_QID.fullmatch(legacy) and pid in profiles and legacy not in profiles,
+                  f"Invalid legacy ID redirect: {legacy}")
+            check(legacy not in aliases, f"Duplicate alias across shards: {legacy}")
+            aliases[legacy] = pid
     # Namesakes once merged by name + birth year; each must keep its own profile and address.
     for group in KNOWN_NAMESAKES:
         check(all(pid in profiles and pid not in aliases for pid in group), f"Namesakes merged: {group}")
@@ -138,9 +151,10 @@ def verify(root):
                 "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js",
                 "js/people-home.js", "js/people-search.js", "js/people-profile.js", "js/people-spotlight.js",
                 "data/site.json", "data/facets.json", "data/browse.json", "data/search/meta.json",
-                "data/profile-aliases.json", "data/observability/latest.json", "data/people_clusters.json",
+                "data/observability/latest.json", "data/people_clusters.json",
                 "admin/index.html", "admin/admin.css", "admin/admin.js", "admin/auth.js",
                 "data/admin/status.json", "data/admin/history.json"}
+    expected.update(f"data/profile-aliases/{i:02x}.json" for i in range(64))
     status = read("data/admin/status.json")
     check(status["schema"] == "people_admin_status_v1" and status["totals"]["profiles"] == len(profiles),
           "Admin status disagrees with the published profiles")

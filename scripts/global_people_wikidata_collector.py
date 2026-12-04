@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import time
 from collections import defaultdict
@@ -31,6 +32,34 @@ KST = timezone(timedelta(hours=9))
 SPARQL_ENDPOINT = "https://query.wikidata.org/sparql"
 WD_API = "https://www.wikidata.org/w/api.php"
 UA = "LetsPeopleGlobalCollector/2.0 (https://pyw31337.github.io/people/)"
+
+# Legacy imports wrote event lines without a title ("1967-09-13: None") and put
+# birth dates in the birthplace list. Both are cleaned on export so the shards
+# and the clusters never carry them again.
+_DATE_NONE = re.compile(r"(?:1[5-9]\d{2}|20\d{2})(?:[-./]\d{1,2}(?:[-./]\d{1,2})?)?\s*[:：]\s*(?:None|null)", re.I)
+_NONE_WORD = re.compile(r"(?:^|[\s·|,/])(?:None|null)(?=$|[\s·|,/.)])", re.I)
+_PLACE_DATE = re.compile(r"^(?:1[5-9]\d{2}|20\d{2})(?:\s*[-./년]\s*\d{1,2}(?:\s*[-./월]\s*\d{1,2}\s*일?)?)?$")
+
+
+def export_description(value) -> str:
+    text = _DATE_NONE.sub(" ", str(value or ""))
+    text = _NONE_WORD.sub(" ", text)
+    return re.sub(r"\s+", " ", text).strip(" ·|-,;")[:500]
+
+
+def split_birth_places(values) -> tuple[list[str], str]:
+    """(real places, the birth year a date in the list actually stands for)."""
+    places, year = [], ""
+    for item in values or []:
+        text = " ".join(str(item or "").split())
+        if not text:
+            continue
+        if _PLACE_DATE.fullmatch(text):
+            if 1900 <= int(text[:4]) <= 2100 and not year:
+                year = text[:4]
+            continue
+        places.append(text)
+    return places, year
 
 DOMAIN_QUERIES = [
     {
@@ -367,7 +396,9 @@ def build_clusters_and_exports(conn: sqlite3.Connection, now_iso: str) -> dict:
             edus_j, bps_j, fam_j, awards_j, occs_j,
         ) = row
         edus = json.loads(edus_j or "[]")
-        bps = json.loads(bps_j or "[]")
+        bps, moved_year = split_birth_places(json.loads(bps_j or "[]"))
+        birth = birth or moved_year
+        desc = export_description(desc) or None
         fam = json.loads(fam_j or "{}")
         awards = json.loads(awards_j or "[]")
         occs = json.loads(occs_j or "[]")
@@ -452,6 +483,7 @@ def build_clusters_and_exports(conn: sqlite3.Connection, now_iso: str) -> dict:
             country, org, role, sitelinks, wiki_url, quote_url,
             edus_j, bps_j, fam_j, awards_j, occs_j,
         ) = row
+        bps, moved_year = split_birth_places(json.loads(bps_j or "[]"))
         bucket_key = f"{sum(ord(c) for c in pid) % 64:02x}"
         buckets[bucket_key][pid] = {
             "id": pid,
@@ -459,9 +491,9 @@ def build_clusters_and_exports(conn: sqlite3.Connection, now_iso: str) -> dict:
             "source": source,
             "category": cat,
             "category_kr": cat_kr,
-            "description": desc,
+            "description": export_description(desc) or None,
             "photo_url": photo,
-            "birth_date": birth,
+            "birth_date": birth or moved_year,
             "death_date": death,
             "country": country,
             "primary_org": org,
@@ -470,7 +502,7 @@ def build_clusters_and_exports(conn: sqlite3.Connection, now_iso: str) -> dict:
             "wikipedia_url": wiki_url,
             "wikiquote_url": quote_url,
             "educations": json.loads(edus_j or "[]"),
-            "birth_places": json.loads(bps_j or "[]"),
+            "birth_places": bps,
             "family": json.loads(fam_j or "{}"),
             "awards": json.loads(awards_j or "[]"),
             "occupations": json.loads(occs_j or "[]"),
