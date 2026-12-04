@@ -1071,6 +1071,15 @@ def build(output, commit, spotlight=True):
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"<url><loc>{url}</loc></url>\n" for url in [SITE_URL, *static_urls]) + "</urlset>\n",
         encoding="utf-8")
+    # Admin dashboard (read-only, aggregates only): static files plus the measured status and history.
+    import admin_status
+    admin_status.copy_admin(ROOT, output)
+    status, history = admin_status.build(
+        meta, publication, profiles, commit, output, DATA,
+        spotlight_stale=bool((band or load(DATA / "spotlight.json") or {}).get("stale")),
+        history_url=os.environ.get("PEOPLE_ADMIN_HISTORY_URL"))
+    emit(output, "data/admin/status.json", status)
+    emit(output, "data/admin/history.json", history)
     print(f"{len(profiles):,} searchable profiles ({renamed:,} names recovered, {unlabeled:,} unlabeled withheld, "
           f"{len(merged_aliases):,} identity-confirmed aliases), {len(aliases)} redirects "
           f"({len(redirects)} from the legacy ledger), {len(works)} sourced works, "

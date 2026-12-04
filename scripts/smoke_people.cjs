@@ -266,6 +266,19 @@ async function check() {
     await page.getByRole('heading', { name: '인물을 찾을 수 없습니다' }).waitFor();
 
     assert.deepEqual(errors, []);
+    /* ── admin page: locked by default, no script errors, a wrong password is refused, not indexable ── */
+    const admin = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const adminErrors = [];
+    admin.on('pageerror', (error) => adminErrors.push(error.message));
+    await admin.goto(base + 'admin/');
+    assert.equal(await admin.locator('#gate').isVisible(), true, 'admin starts locked');
+    assert.equal(await admin.locator('#app').isHidden(), true, 'admin dashboard hidden before login');
+    assert.equal(await admin.locator('meta[name=robots]').getAttribute('content').then((v) => /noindex/.test(v)), true, 'admin is not indexable');
+    await admin.fill('#gatePw', 'not-the-password');
+    await admin.click('#gateBtn');
+    await admin.waitForFunction(() => document.querySelector('#gateMsg').textContent.trim().length > 0);
+    assert.equal(await admin.locator('#app').isHidden(), true, 'a wrong password does not unlock');
+    assert.deepEqual(adminErrors, [], 'no script errors on the admin page');
   } finally {
     await browser.close();
   }
