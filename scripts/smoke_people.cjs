@@ -325,8 +325,8 @@ async function check() {
 
     /* ── capital: DART filings, holding ratios and estimated valuation ── */
     await page.goto(base + 'capital.html');
-    await page.locator('.cap-row').first().waitFor();
-    assert.ok(await page.locator('.cap-row').count() >= 8, 'companies are listed');
+    await page.locator('#cap-list .cap-row').first().waitFor();
+    assert.ok(await page.locator('#cap-list .cap-row').count() >= 8, 'companies are listed');
     assert.ok(await page.locator('#cap-linked .cap-person').count() >= 1, 'identity-matched people are listed');
     const capNote = await page.locator('#cap-note').innerText();
     assert.ok(/평가액/.test(capNote) && /추정/.test(capNote), 'the page labels the valuation as an estimate');
@@ -343,10 +343,10 @@ async function check() {
       await page.fill('#hold-query', '');
     }
     await page.fill('#cap-query', '삼성');
-    await page.waitForFunction(() => document.querySelectorAll('.cap-row').length < 8);
+    await page.waitForFunction(() => document.querySelectorAll('#cap-list .cap-row').length < 8);
     await page.fill('#cap-query', '');
-    await page.locator('.cap-people summary').first().click();
-    assert.ok(await page.locator('.cap-people[open] li').count() >= 5, 'the filing roster opens');
+    await page.locator('#cap-list .cap-people summary').first().click();
+    assert.ok(await page.locator('#cap-list .cap-people[open] li').count() >= 5, 'the filing roster opens');
     for (const width of [320, 390, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       assert.equal(await noOverflow(page), true, 'capital horizontal overflow at ' + width);
