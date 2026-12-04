@@ -1172,7 +1172,15 @@ def build(output, commit, spotlight=True):
     ])
 
     history_path = DATA / "evidence" / "newsboard_history.json"
-    news_reports = load(history_path).get("records", {}) if history_path.exists() else {}
+    news_history = load(history_path) if history_path.exists() else {}
+    verified_news_history = news_history if news_history.get("identity_schema") == 1 else {}
+    news_reports = verified_news_history.get("records", {})
+    news_archive_metrics = {
+        "newsboard_profiles_checked": len(verified_news_history.get("checked", {})),
+        "newsboard_profiles_with_reports": len(news_reports),
+        "newsboard_archive_reports": sum(map(len, news_reports.values())),
+        "newsboard_profiles_pending_review": len(verified_news_history.get("pending", [])),
+    }
     discovery_path = DATA / "evidence" / "catalog_search.json"
     discovery = load(discovery_path) if discovery_path.exists() else {}
     for pid, records in discovery.get("records", {}).items():
@@ -1339,6 +1347,7 @@ def build(output, commit, spotlight=True):
         "institutional_sources": institution_sources,
         "search_collection": discovery.get("checks", {}),
         "catalog_collection": {
+            **news_archive_metrics,
             "films": len(catalog_snapshot.get("films", {})),
             "works_with_imdb_id": sum(bool(work.get("identifiers", {}).get("imdb")) for work in works),
             "works_with_wikidata_id": sum(bool(work.get("identifiers", {}).get("wikidata")) for work in works),

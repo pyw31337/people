@@ -94,6 +94,18 @@ archive = {"o": ["신문"], "it": [
 ]}
 news = history_rows(archive, "이재명")
 check([row["kind"] for row in news] == ["quote", "report"], "발언을 나타내는 동사를 확인하고 제목 속 법안 문구는 보도만 발행")
+namesake_archive = {"o": archive["o"], "it": [
+    *archive["it"],
+    ["2024-06-04", '이재명 대통령, 취임 연설', 0, "활동", "", "https://newspaper.example/6"],
+    ["2025-06-04", '이재명 대통령실, 발표', 0, "활동", "", "https://newspaper.example/7"],
+    ["2025-06-04", '이재명 대통령 지역구에 다른 후보 당선', 0, "활동", "", "https://newspaper.example/9"],
+    ["2025-06-04", '이재명 대통령, 취임 연설', 0, "활동", "", "https://news.google.com/rss/articles/1"],
+    ["2025-06-04", '이재명 대통령, 다른 이재명과 회담', 0, "활동", "", "https://newspaper.example/8"],
+]}
+verified_news = history_rows(namesake_archive, "이재명", [["대통령", "2025-06-04", None]])
+check([row["sources"][0]["url"] for row in verified_news] == ["https://newspaper.example/1", "https://newspaper.example/8"]
+      and history_rows(namesake_archive, "이재명", []) == [],
+      "동명이인 기사는 이름·직함 경계·재임 기간이 일치할 때만 공개")
 common = dict(field="positions", value="직책", value_qid="Q9", start_date="2024", publisher="기관")
 profile = {"field_evidence": [{**common, "url": "https://www.example.org/a"},
                              {**common, "url": "https://example.org/b"},
