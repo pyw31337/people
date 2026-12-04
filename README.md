@@ -75,3 +75,14 @@ node scripts/smoke_people.cjs
 - `/people/work.html`에서 작품을 검색하고, `/people/work/<id>/`에서 크레딧·원문을 확인할 수 있습니다.
 - `/people/data/works/catalog.json`은 작품 목록, `/people/data/works/<id>.json`은 상세 레코드입니다. KOBIS 코드와 확인된 IMDb ID를 `identifiers`에 기록합니다.
 - `/people/data/observability/catalog-quality.json`은 검증된 공개 빌드에서 측정한 일별 지표입니다. 작품·참여 인물·타임라인 깊이의 변화는 이 집계로 확인합니다.
+
+## 관리 화면 (`/admin`)
+
+`https://pyw31337.github.io/people/admin/` — 렛츠아트 관리 화면(`art/admin`)과 같은 구조의 **읽기 전용** 운영 대시보드입니다.
+개요 · 수집 파이프라인 · 배포·빌드 · 데이터 품질 · 저장소 · 연동(허브·뉴스보드) 여섯 화면.
+
+- 수치는 모두 빌드가 남긴 실측 파일(`data/admin/status.json`·`history.json`)과 GitHub·렛츠허브의 공개 파일입니다(RULE #75).
+  `scripts/admin_status.py` 가 빌드 때 만들고, 추이(`history.json`)는 직전에 배포된 파일에 오늘 한 점을 더해 이어 갑니다.
+- 비밀번호 잠금은 **브라우저 안의 화면 잠금**일 뿐 서버 인증이 아닙니다. 그래서 집계 수치만 두고 비공개 등급 자료·토큰은 넣지 않습니다.
+  저장소에는 PBKDF2 해시만 있고(`admin/auth.js`), 화면의 '비밀번호 변경'은 그 기기의 브라우저에만 저장됩니다.
+- 검색엔진에는 노출하지 않습니다(`noindex`, 사이트맵 제외). 파일 목록은 `scripts/validate_public_site.py` 가 검사합니다.

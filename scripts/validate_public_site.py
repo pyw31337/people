@@ -138,7 +138,17 @@ def verify(root):
                 "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js",
                 "js/people-home.js", "js/people-search.js", "js/people-profile.js", "js/people-spotlight.js",
                 "data/site.json", "data/facets.json", "data/browse.json", "data/search/meta.json",
-                "data/profile-aliases.json", "data/observability/latest.json", "data/people_clusters.json"}
+                "data/profile-aliases.json", "data/observability/latest.json", "data/people_clusters.json",
+                "admin/index.html", "admin/admin.css", "admin/admin.js", "admin/auth.js",
+                "data/admin/status.json", "data/admin/history.json"}
+    status = read("data/admin/status.json")
+    check(status["schema"] == "people_admin_status_v1" and status["totals"]["profiles"] == len(profiles),
+          "Admin status disagrees with the published profiles")
+    check(sum(status["info_levels"].values()) == len(profiles), "Admin info levels do not add up")
+    check(all(i["severity"] in {"high", "medium", "low"} for i in status["issues"]), "Invalid admin issue severity")
+    admin_html = (root / "admin" / "index.html").read_text(encoding="utf-8")
+    check('name="robots" content="noindex' in admin_html, "Admin page must not be indexable")
+    check(all(p.get("date") for p in read("data/admin/history.json")["points"]), "Invalid admin history")
     expected.update(f"data/profiles/{i:02x}.json" for i in range(64))
     expected.update(f"data/search/{shard['key']}.json" for shard in shards["shards"])
     for kind, buckets in shards["routes"].items():
