@@ -84,11 +84,11 @@ function paintSummary(site, today) {
     statCell('동문 줄기', num(today.stems?.school_total), '공개 프로필 기준 · 상위 ' + num(today.stems?.school_listed) + '개 표시'),
     statCell('지역 줄기', num(today.stems?.region_total), '출생지 기준 · 상위 ' + num(today.stems?.region_listed) + '개 표시'),
     statCell('관계 노드', num(relations.nodes), `${num(relations.people)}명에게서 확인`),
-    statCell('공시 기업', num(capital.companies), 'DART 임원 현황'),
+    statCell('공시 기업', num(capital.companies), '지분 보유 ' + num(capital.holding_companies) + '곳'),
     statCell('공시-프로필 연결', num(capital.linked_people) + '명', '신원이 일치한 경우만')
   );
   const next = element('p', null, 'next-collect');
-  next.append(element('b', '다음 수집'), `사진 없는 ${num(total - photos)}명 · 주식 지분율과 평가액 · 동명이인 페이지`);
+  next.append(element('b', '다음 수집'), `사진 없는 ${num(total - photos)}명 · 동명이인 페이지`);
   byId('next-collect').replaceWith(next);
   byId('summary').hidden = false;
   byId('portal-people').textContent = num(total);
