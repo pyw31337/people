@@ -67,9 +67,17 @@ check(bad["decision"] == "hold", "흔한 이름의 범죄 기사는 식별 신�
 bad = G.assess("이도", SINGER_WIKI, ["70세 이도, 노래 인생 50년"], SINGER)
 check(bad["decision"] == "hold", "범죄 기사가 아니어도 나이가 어긋나면 보류")
 
-# 6) 이름은 같은데 직업이 다르면 보류
-bad = G.assess("이도", SINGER_WIKI, ["이도 판사, 법원장 임명"], SINGER)
-check(bad["decision"] == "hold", "직업이 어긋나면(판사 ↔ 가수) 보류")
+# 6) 직업 표현만 다른 경우는 막지 않는다 — 제목의 직업어는 다른 사람에게 붙기도 한다.
+ok = G.assess("이도", SINGER_WIKI, ["이도, 기자회견서 입장 밝혀"], SINGER)
+check(ok["decision"] == "link", "직업 표현이 달라도 범죄와 무관하면 연결")
+
+# 6-1) 이름 뒤에 붙은 숫자는 다른 사람(사위·딸)의 나이일 수 있으므로 생년 근거로 쓰지 않는다.
+ok = G.assess("젠슨 황", {"title": "젠슨 황", "desc": "미국의 기업인"},
+              ["젠슨 황 35세 사위 초고속 승진"], {"id": "wd-Q2", "name": "젠슨 황", "aliases": [],
+                                                "birth_date": "1963", "description": "미국의 기업인",
+                                                "occupations": ["CEO"], "category": "business",
+                                                "sitelinks": 40, "name_unique": True})
+check(ok["decision"] == "link", "이름 뒤 숫자를 다른 사람 나이로 오해하지 않는다")
 
 # 7) 사람이 원문으로 확인한 건은 그 판단을 따른다(확인 원장).
 old = G.CONFIRMATIONS

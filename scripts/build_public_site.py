@@ -1195,6 +1195,23 @@ def build(output, commit, spotlight=True):
         raw_profiles[person_id] = {**raw_profiles.get(person_id, {}), **item}
         raw_profiles[person_id].setdefault("source", "wikidata_editorial")
 
+    # 원천 라벨 훼손(예: 위키데이터 한국어 라벨이 비하 표현으로 바뀐 경우)을 사람이
+    # 원문으로 확인해 바로잡은 이름을 적용한다. 옛 이름은 별칭으로 남긴다.
+    name_fixes = load(DATA / "name_overrides.json").get("names", {}) if (DATA / "name_overrides.json").exists() else {}
+    for person_id, fix in name_fixes.items():
+        profile = raw_profiles.get(person_id)
+        fixed = str(fix.get("name") or "").strip() if isinstance(fix, dict) else ""
+        if not profile or not fixed or profile.get("name") == fixed:
+            continue
+        old = str(profile.get("name") or "").strip()
+        alias_list = [str(alias) for alias in profile.get("aliases") or []]
+        # 훼손된 라벨은 검색어로도 남기지 않는다. 옛 이름이 정당한 별칭이었던 경우에만
+        # keep_old_alias 로 남긴다.
+        if fix.get("keep_old_alias") and old and old not in alias_list and old != fixed:
+            alias_list.append(old)
+        profile["name"] = fixed
+        profile["aliases"] = alias_list
+
     institution_sources = {}
     official_people = collections.defaultdict(list)
     for path in sorted((DATA / "evidence").glob("institution_*.json")):

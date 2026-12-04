@@ -66,9 +66,12 @@ ROLE_WORDS = {
 }
 
 AGE = re.compile(r"(?:만\s*)?(\d{1,2})\s*(?:세|살)")
-AGE_AFTER = re.compile(r"^[\s\"'“”‘’\(\[]*(?:만\s*)?(\d{1,2})\s*(?:세|살)")
-AGE_BEFORE = re.compile(r"(?:만\s*)?(\d{1,2})\s*(?:세|살)[\s\"'“”‘’\)\]]*$")
-AGE_PAREN = re.compile(r"^[\s\"'“”‘’]*[\[\{\(（](?:만\s*)?(\d{1,2})[\]\}\)）]")
+# 나이는 이름에 괄호로 붙은 「김건학(35)」이나 이름 앞의 「35세 김건학」만 인정한다.
+# 「젠슨 황 35세 사위」처럼 이름 뒤 숫자가 다른 사람을 가리키는 경우가 흔하기 때문이다.
+AGE_AFTER = re.compile(r"^[\s\"'“”‘’]*[\(\[（]\s*(?:만\s*)?(\d{1,2})\s*(?:세|살)?\s*[\)\]）]")
+AGE_BEFORE = re.compile(r"(?:만\s*)?(\d{1,2})\s*(?:세|살)\s*[\"'”’\)\]]*$")
+AGE_PAREN = AGE_AFTER
+AGE_BEFORE_PAREN = re.compile(r"[\(\[（]\s*(?:만\s*)?(\d{1,2})\s*(?:세|살)?\s*[\)\]）]\s*$")
 # 기사 제목에서는 'YYYY년생'·'YYYY년 출생'만 생년으로 읽는다. '2024년-2025년' 같은
 # 기간 표기를 출생연도로 오해하지 않기 위해서다.
 BIRTH_TEXT = re.compile(r"(\d{4})\s*년\s*(?:생|출생)")
@@ -76,7 +79,7 @@ BIRTH_RANGE = re.compile(r"(\d{4})\s*년(?:\s*\d{1,2}\s*월(?:\s*\d{1,2}\s*일)?
 BARE_YEAR = re.compile(r"\((\d{4})\s*년생\)|(\d{4})\s*년생")
 PAREN = re.compile(r"\(([^()]{1,30})\)")
 SPACE = re.compile(r"\s+")
-AGE_TOLERANCE = 2  # 기사 나이는 만 나이·연 나이를 섞어 쓰므로 두 해까지는 같은 사람으로 본다.
+AGE_TOLERANCE = 3  # 기사 나이는 만 나이·연 나이를 섞어 쓰므로 세 해까지는 같은 사람으로 본다.
 
 
 def _text(*values) -> str:
@@ -135,7 +138,13 @@ def role_words(text: str) -> set[str]:
     return {word for word in ROLE_WORDS if word in value}
 
 
-def roles_near(text: str, name: str, span: int = 12) -> set[str]:
+ROLE_ALT = "|".join(sorted(ROLE_WORDS, key=len, reverse=True))
+# 이름 바로 뒤(「이도 판사」)나 바로 앞(「가수 이도」)에 붙은 직업만 읽는다.
+ROLE_AFTER = re.compile(r"^[\s\"'“‘(\[]*(?:은|는|이|가|,|·)?\s*(" + ROLE_ALT + r")(?=[\s,·\"'”’)\]]|$)")
+ROLE_BEFORE = re.compile(r"(" + ROLE_ALT + r")\s*(?:인|씨)?\s*$")
+
+
+def roles_near(text: str, name: str, span: int = 14) -> set[str]:
     """기사에서 '이 이름 바로 옆'에 붙은 직업만 본다(다른 사람 직업과 섞지 않는다)."""
     text = SPACE.sub(" ", str(text or ""))
     found = set()
@@ -144,9 +153,14 @@ def roles_near(text: str, name: str, span: int = 12) -> set[str]:
         index = text.find(name, start)
         if index < 0:
             return found
-        after = text[index + len(name):index + len(name) + span + 2]
-        before = text[max(0, index - span - 2):index]
-        found |= role_words(after) | role_words(before)
+        after = text[index + len(name):index + len(name) + span]
+        before = text[max(0, index - span):index]
+        match = ROLE_AFTER.search(after)
+        if match:
+            found.add(match.group(1))
+        match = ROLE_BEFORE.search(before)
+        if match:
+            found.add(match.group(1))
         start = index + 1
     return found
 
@@ -160,9 +174,9 @@ def ages_near(text: str, name: str) -> list[int]:
         index = text.find(name, start)
         if index < 0:
             break
-        after = text[index + len(name):index + len(name) + 14]
-        before = text[max(0, index - 14):index]
-        for chunk, pattern in ((after, AGE_AFTER), (before, AGE_BEFORE), (after, AGE_PAREN)):
+        after = text[index + len(name):index + len(name) + 12]
+        before = text[max(0, index - 12):index]
+        for chunk, pattern in ((after, AGE_AFTER), (before, AGE_BEFORE), (before, AGE_BEFORE_PAREN)):
             match = pattern.search(chunk)
             if match:
                 age = int(match.group(1))
@@ -180,8 +194,11 @@ def years_near(text: str, name: str) -> list[int]:
         index = text.find(name, start)
         if index < 0:
             break
-        window = text[max(0, index - 16):index + len(name) + 16]
-        found.extend(birth_years_in(window))
+        after = text[index + len(name):index + len(name) + 14]
+        before = text[max(0, index - 16):index]
+        for chunk in (after, before):
+            for match in re.finditer(r"(\d{4})\s*년\s*(?:생|출생)", chunk):
+                found.append(int(match.group(1)))
         start = index + 1
     return found
 
@@ -303,8 +320,10 @@ def assess(entity_name: str, wiki: dict | None, headlines, person: dict) -> dict
         left = families(evidence["roles"])
         right = families(signals["roles"])
         if left and right and not (left & right):
-            conflicts.append("직업 불일치(기사 " + "·".join(sorted(evidence["roles"])) + " ↔ 프로필 " +
-                             "·".join(sorted(signals["roles"])) + ")")
+            # 기사 제목의 직업어는 다른 사람에게 붙는 일이 흔해(「최혁진 의원 조희대 대법원장」)
+            # 그것만으로 다른 사람이라고 단정하지 않는다. 확인용 메모로만 남긴다.
+            notes.append("직업 표현이 다르다(기사 " + "·".join(sorted(evidence["roles"])) + " ↔ 프로필 " +
+                         "·".join(sorted(signals["roles"])) + ")")
 
     crime = audit_crime = bool(evidence["crimes"])
     if crime:

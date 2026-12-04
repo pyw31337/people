@@ -400,6 +400,7 @@ class Desk:
         self.since = since
         self.year = (now or since).year
         self.cards: dict[str, dict] = {}
+        self.holds: dict[str, tuple] = {}
 
     def variants(self, entry: dict, extra=()) -> list[str]:
         names = {entry["name"], *extra}
@@ -441,7 +442,8 @@ class Desk:
         verdict = identity_guard.assess(news_name, news_wiki, [row["title"] for row in rows], entry)
         if verdict["decision"] != "link":
             verdict["evidence"] = [row["title"] for row in rows[:3]]
-            identity_guard.record_hold(news_name, entry, verdict, source="spotlight")
+            # 이 사람이 다른 경로로 정상 카드를 얻으면 보류로 남기지 않는다.
+            self.holds[key] = (news_name, verdict, entry)
             return
         card = self.cards.get(key)
         if card and card["_heat"] >= heat:
@@ -606,6 +608,10 @@ def build_spotlight(today: dict, people, now: dt.datetime | None = None) -> dict
                 starts.add(name)
 
     cards = [card for card in desk.finish() if card["headlines"] >= 1]
+    # 다른 경로로 카드가 된 사람은 보류 원장에서 뺀다. 실제로 노출되지 않은 연결만 남긴다.
+    for key, (news_name, verdict, entry) in desk.holds.items():
+        if key not in desk.cards:
+            identity_guard.record_hold(news_name, entry, verdict, source="spotlight")
     # Order by how much today's press actually wrote about the person: the two
     # numbers printed on every card, outlets weighted because breadth of coverage
     # is what makes someone "hot" rather than one desk repeating a wire story.
