@@ -359,8 +359,16 @@ export async function renderAccount(container, onChange) {
 
 const PROPERTY = {
   birth_date: 'P569', birth_places: 'P19', educations: 'P69', occupations: 'P106',
-  primary_org: 'P108', awards: 'P166', father: 'P22', mother: 'P25', spouse: 'P26'
+  primary_org: 'P108', awards: 'P166', father: 'P22', mother: 'P25', spouse: 'P26',
+  positions: 'P39', party: 'P102', affiliations: 'P108', teams: 'P54', website: 'P856',
+  sibling: 'P3373', child: 'P40'
 };
+
+/** "2022–2024", "2025–", "–2021"; empty when no year is known. */
+export function periodText(start, end) {
+  if (!start && !end) return '';
+  return (start || '') + '–' + (end || '');
+}
 
 const SOURCE_KIND = {
   institution: '기관 기록', self: '본인 등록', secondary: '2차 자료', original: '수집 원천'

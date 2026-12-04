@@ -114,6 +114,11 @@ jobs:
         timeout-minutes: 20
         run: python3 scripts/collect_statement_evidence.py --limit 800 --undercovered
 
+      - name: Career facts from Wikidata statements (positions, party, dated affiliations, relatives)
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python3 scripts/collect_wikidata_facts.py --limit 3000
+
       - name: Collect public NewsBoard history by canonical ID
         continue-on-error: true
         timeout-minutes: 15

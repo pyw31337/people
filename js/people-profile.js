@@ -1,7 +1,7 @@
 import {
   avatar, canonicalProfileURL, categoryClass, clusterMembers, consumeLoginFragment, correctionLink,
   directoryURL, element, evidenceBlock, evidenceFor, getJSON, icon, link,
-  loadProfile, monogram, portrait, privateFetch, profileURL, readWatch, renderAccount, searchURL, sourceLink,
+  loadProfile, monogram, periodText, portrait, privateFetch, profileURL, readWatch, renderAccount, searchURL, sourceLink,
   toggleWatch, validId, workButton, workURL
 } from './people-common.js';
 import { TYPES, relationsOf, renderAtlas, renderDetail } from './people-atlas.js';
@@ -132,15 +132,57 @@ function historySection(person) {
   return block;
 }
 
-function factItems(person, field, label, values, href) {
+function factItems(person, field, label, values, href, note) {
   const list = element('ul', null, 'fact-list');
   for (const value of values) {
     const item = element('li');
-    item.append(href ? link(value, href(value), 'inline-link') : element('span', value),
-      evidenceBlock(person, label, value, evidenceFor(person, field, value)));
+    item.append(href ? link(value, href(value), 'inline-link') : element('span', value));
+    const extra = note?.(value);
+    if (extra) item.append(' ', element('span', extra, 'quiet'));
+    item.append(evidenceBlock(person, label, value, evidenceFor(person, field, value)));
     list.append(item);
   }
   return list;
+}
+
+/** Dated career rows (positions, party, affiliations, teams): label, detail, years, sources. */
+function datedList(person, field, label, rows, pick) {
+  const list = element('ul', null, 'fact-list dated-list');
+  for (const row of rows) {
+    const name = row[pick];
+    const item = element('li');
+    item.append(element('span', name, 'dated-name'));
+    const note = [row.detail, periodText(row.start, row.end)].filter(Boolean).join(' · ');
+    if (note) item.append(' ', element('span', note, 'quiet'));
+    item.append(evidenceBlock(person, label, name, evidenceFor(person, field, name)));
+    list.append(item);
+  }
+  return list;
+}
+
+const RELATIVE_LABELS = { father: '부', mother: '모', spouse: '배우자', sibling: '형제자매', child: '자녀' };
+
+const LEVELS = { full: '정보 충실', basic: '기본 정보', thin: '정보 부족' };
+
+/** Says plainly how much is known, what is missing, and how to add it (only for basic and thin profiles). */
+function infoPanel(person) {
+  const level = person.info_level;
+  if (!level || level === 'full') return null;
+  const missing = [
+    ['사진', person.photo_url], ['출생연도', person.birth_date], ['학력', person.educations?.length],
+    ['출생지', person.birth_places?.length], ['직위·소속', person.positions?.length || person.primary_org],
+    ['공식 원문', person.field_evidence?.length || person.history?.count || person.references?.length]
+  ].filter(([, value]) => !value).map(([name]) => name);
+  const box = element('aside', null, 'info-panel info-' + level);
+  box.setAttribute('aria-label', '정보 충실도');
+  box.append(element('strong', LEVELS[level], 'info-chip'));
+  const text = level === 'thin'
+    ? '이름과 한 줄 소개만 확인된 항목입니다. 다른 인물과 구분할 근거가 부족해 검색 순위가 낮게 표시됩니다.'
+    : '공개 원문으로 확인된 정보가 일부입니다.';
+  box.append(element('span', text));
+  if (missing.length) box.append(element('span', '아직 확인되지 않은 항목 · ' + missing.join(' · '), 'quiet'));
+  box.append(correctionLink(person, '정보 제공'));
+  return box;
 }
 
 function factBox(label, value) {
@@ -289,7 +331,8 @@ function drawAtlas() {
 function stats(person) {
   const rows = [
     [relationsOf(person).length, '공개 관계'], [(person.educations || []).length, '학력'],
-    [(person.awards || []).length, '수상·서훈'], [(person.works || []).length, '관련 작품'],
+    [(person.awards || []).length, '수상·서훈'],
+    person.positions?.length ? [person.positions.length, '직위'] : [(person.works || []).length, '관련 작품'],
     [person.sitelinks || 0, '위키 언어판'],
     [[person.source_url, person.wikipedia_url, person.wikiquote_url, ...(person.references || []).map((r) => r.url)].filter(Boolean).length, '출처']
   ];
@@ -373,6 +416,26 @@ function renderSections(person) {
     }
   }
   if (rows.children.length) career.append(rows);
+  if (person.positions?.length) {
+    career.append(element('h3', '직위·임기'));
+    career.append(datedList(person, 'positions', '직위', person.positions, 'role'));
+  }
+  if (person.party?.length) {
+    career.append(element('h3', '소속 정당'));
+    career.append(datedList(person, 'party', '정당', person.party, 'name'));
+  }
+  if (person.affiliations?.length) {
+    career.append(element('h3', '소속 이력'));
+    career.append(datedList(person, 'affiliations', '소속', person.affiliations, 'org'));
+  }
+  if (person.teams?.length) {
+    career.append(element('h3', '소속 팀'));
+    career.append(datedList(person, 'teams', '팀', person.teams, 'name'));
+  }
+  if (person.website) {
+    const site = sourceLink(new URL(person.website).hostname.replace(/^www\./, ''), person.website);
+    if (site) career.append(element('h3', '공식 사이트'), site);
+  }
   if (person.occupations?.length) {
     career.append(element('h3', '직업'));
     career.append(factItems(person, 'occupations', '직업', person.occupations));
@@ -396,11 +459,19 @@ function renderSections(person) {
     workList.append(li);
   }
   if (workList.children.length) works.append(workList);
-  else works.append(element('p', '연결된 작품 크레딧이 없습니다.', 'quiet'));
+  if (person.notable_works?.length) {
+    works.append(element('h3', '대표작'));
+    const noted = element('ul', null, 'line-list');
+    for (const row of person.notable_works) {
+      noted.append(element('li', [row.title, row.year].filter(Boolean).join(' · ')));
+    }
+    works.append(noted, element('p', '위키데이터에 대표작으로 기록된 작품입니다.', 'quiet'));
+  }
 
   const school = section('s-school', '학교 기록', '같은 학교에 등록된 이력으로 연결합니다. 재학 기간은 원문에서 확인할 수 있습니다.');
   if (person.educations?.length) {
-    school.append(factItems(person, 'educations', '학력', person.educations, (name) => directoryURL({ edu: name })));
+    school.append(factItems(person, 'educations', '학력', person.educations, (name) => directoryURL({ edu: name }),
+      (name) => periodText(...(person.edu_periods?.[name] || []))));
     memberChips(school, 'school', person.educations, person);
   } else school.append(element('p', '학력 기록이 없습니다.', 'quiet'));
 
@@ -411,27 +482,32 @@ function renderSections(person) {
   } else region.append(element('p', '출생지 기록이 없습니다.', 'quiet'));
 
   const family = section('s-family', '인척');
-  const relatives = Object.entries({ father: '부', mother: '모', spouse: '배우자' })
-    .flatMap(([key, label]) => (person.family?.[key] || []).map((name) => ({ field: key, label, name })));
+  // Relatives that carry a Wikidata ID link straight to their own profile; name-only records stay a search.
+  const relatives = person.relatives?.length
+    ? person.relatives.map(({ kind, name, id }) => ({ field: kind, label: RELATIVE_LABELS[kind] || '가족', name, id }))
+    : Object.entries({ father: '부', mother: '모', spouse: '배우자' })
+      .flatMap(([key, label]) => (person.family?.[key] || []).map((name) => ({ field: key, label, name })));
   if (relatives.length) {
     const list = element('ul', null, 'people-list');
-    for (const { field, label, name } of relatives) {
+    for (const { field, label, name, id } of relatives) {
       const li = element('li');
       const copy = element('span', null, 'people-copy');
-      copy.append(link(name, searchURL(name)), element('span', label, 'quiet'),
+      copy.append(link(name, id ? profileURL(id) : searchURL(name)), element('span', label, 'quiet'),
         evidenceBlock(person, label, name, evidenceFor(person, field, name)));
-      li.append(portrait({ name }), copy);
+      li.append(portrait({ name, id }), copy);
       list.append(li);
     }
-    family.append(list, element('p', '위키데이터 가족 기록입니다. 이름이 같은 다른 인물이 있을 수 있어 프로필을 자동으로 연결하지 않습니다.', 'quiet'));
-  } else family.append(element('p', '공개된 가족 기록이 없습니다.', 'quiet'));
+    family.append(list, element('p', person.relatives?.length
+      ? '위키데이터 가족 기록입니다. 위키데이터 ID로 확인된 가족은 프로필로 연결됩니다.'
+      : '위키데이터 가족 기록입니다. 이름이 같은 다른 인물이 있을 수 있어 프로필을 자동으로 연결하지 않습니다.', 'quiet'));
+  }
 
   const sources = section('s-sources', '출처');
   const sourceList = element('ol', null, 'source-list');
   const seen = new Set();
   const newsURL = person.id.startsWith('wd-') && person.wikiquote_url
     ? 'https://pyw31337.github.io/news/person/?' + new URLSearchParams({ id: 'wd:' + person.id.slice(3) }) + '#s-q' : null;
-  for (const [label, url] of [['위키데이터·원천 레코드', person.source_url], ['위키백과', person.wikipedia_url],
+  for (const [label, url] of [['공식 사이트', person.website], ['위키데이터·원천 레코드', person.source_url], ['위키백과', person.wikipedia_url],
       ['위키인용집 어록', person.wikiquote_url], ['NewsBoard 발언 비교', newsURL],
       ...(person.references || []).map(({ title, url }) => [title, url])]) {
     if (!url || seen.has(url)) continue;
@@ -503,7 +579,11 @@ function renderSections(person) {
     activity.append(list);
     sections.push(activity);
   }
-  sections.push(works, school, region, family, sources);
+  if (workList.children.length || person.notable_works?.length) sections.push(works);
+  if (person.educations?.length) sections.push(school);
+  if (person.birth_places?.length) sections.push(region);
+  if (relatives.length) sections.push(family);
+  sections.push(sources);
 
   if (privateData?.facts) {
     sections.push(privateSection(person));
@@ -511,11 +591,10 @@ function renderSections(person) {
 
   const nav = element('nav', null, 'section-nav');
   nav.setAttribute('aria-label', '프로필 목차');
-  const links = [['이력', 's-bio'], ['경력', 's-career'], ['작품', 's-works'], ['학연', 's-school'],
-    ['지연', 's-region'], ['인척', 's-family'], ['관계 지도', 'atlas'], ['출처', 's-sources']];
-  if (person.activities?.length) links.splice(2, 0, ['의정활동', 's-activity']);
-  if (person.history?.count) links.splice(2, 0, ['기록 타임라인', 's-timeline']);
-  if (privateData?.facts) links.push(['비공개 원장', 's-private']);
+  const names = { 's-bio': '이력', 's-career': '경력', 's-timeline': '기록 타임라인', 's-activity': '의정활동',
+    's-works': '작품', 's-school': '학연', 's-region': '지연', 's-family': '인척', 's-sources': '출처', 's-private': '비공개 원장' };
+  const links = sections.filter((node) => names[node.id]).map((node) => [names[node.id], node.id]);
+  links.splice(links.findIndex(([, id]) => id === 's-sources'), 0, ['관계 지도', 'atlas']);
   for (const [label, id] of links) {
     const a = link(label, location.pathname + location.search + '#' + id);
     a.addEventListener('click', (event) => {
@@ -600,7 +679,7 @@ function render(next) {
   if (crumb) crumb.textContent = person.name;
 
   const holder = element('div');
-  holder.append(hero(person), factBand(person), stats(person), renderSections(person));
+  holder.append(hero(person), factBand(person), ...[infoPanel(person)].filter(Boolean), stats(person), renderSections(person));
   area.replaceChildren(holder);
   drawAtlas();
   if (location.hash) {
