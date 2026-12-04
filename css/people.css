@@ -989,6 +989,8 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 .cap-people li { display: grid; gap: 0 8px; min-height: 34px; font-size: 12.5px; }
 .cap-name { display: inline-flex; align-items: center; gap: 7px; min-width: 0; max-width: 100%; font-weight: 750; }
 .cap-name b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 프로필이 없는 이름은 <b class="cap-name plain"> 자체가 이름이라 줄바꿈을 허용한다. */
+.cap-name.plain { display: inline; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
 .cap-name:hover b { color: var(--accent); }
 .cap-people .avatar { --av: 24px; }
 .cap-people li > .quiet { padding-left: 31px; font-size: 10.5px; color: var(--faint); }
