@@ -441,6 +441,21 @@ function renderSections(person) {
       sourceList.append(li);
     }
   }
+  const licences = new Map();
+  for (const reference of person.references || []) {
+    if (reference.license_url) licences.set(reference.license_url, reference.title);
+  }
+  for (const [url, title] of licences) {
+    const label = title === 'UK Parliament'
+      ? 'Contains Parliamentary information licensed under the Open Parliament Licence v3.0.'
+      : title + ' 이용조건';
+    const licence = sourceLink(label, url);
+    if (licence) {
+      const li = element('li');
+      li.append(licence);
+      sourceList.append(li);
+    }
+  }
   sources.append(sourceList.children.length ? sourceList : element('p', '연결된 원문이 없습니다.', 'quiet'));
   const meta = [];
   if (person.source) {

@@ -79,7 +79,10 @@ def timeline(profile, reports, curated, researcher, external, speeches=()):
     for index, row in enumerate(curated):
         if row.get("kind") not in {"activity", "career", "quote", "works"}:
             raise ValueError(f"Invalid curated history kind for {profile['id']}")
-        add(("curated", index), row["title"], row["kind"], row["date"], [*supporting.get(index, []), *row["sources"]],
+        title = row["title"]
+        identity = title.replace(" 공동 수상", " 수상") if title.startswith("노벨 ") else title
+        add(("curated", row["kind"], row["date"], identity, row.get("detail") if not title.startswith("노벨 ") else ""),
+            title, row["kind"], row["date"], [*supporting.get(index, []), *row["sources"]],
             detail=row.get("detail"), quote=row.get("quote"), primary_quote=bool(row.get("quote")),
             cross_checked=bool(row.get("cross_checked")))
         if row["kind"] == "quote":

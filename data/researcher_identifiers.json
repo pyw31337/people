@@ -1,17 +1,23 @@
 {
   "checked": {
     "wd-Q101740": "2026-12-04",
+    "wd-Q102166840": "2026-12-04",
     "wd-Q10261": "2026-12-04",
     "wd-Q103591": "2026-12-04",
     "wd-Q103835": "2026-12-04",
     "wd-Q104104": "2026-12-04",
     "wd-Q1043": "2026-12-04",
+    "wd-Q104592": "2026-12-04",
     "wd-Q104668": "2026-12-04",
     "wd-Q104705": "2026-12-04",
     "wd-Q106399": "2026-12-04",
+    "wd-Q106746": "2026-12-04",
     "wd-Q107420": "2026-12-04",
     "wd-Q107609": "2026-12-04",
+    "wd-Q108602": "2026-12-04",
     "wd-Q109588": "2026-12-04",
+    "wd-Q110106": "2026-12-04",
+    "wd-Q11362": "2026-12-04",
     "wd-Q115490": "2026-12-04",
     "wd-Q11628": "2026-12-04",
     "wd-Q11753": "2026-12-04",
@@ -21,6 +27,7 @@
     "wd-Q122392": "2026-12-04",
     "wd-Q122972": "2026-12-04",
     "wd-Q1230": "2026-12-04",
+    "wd-Q1242": "2026-12-04",
     "wd-Q125249": "2026-12-04",
     "wd-Q1257": "2026-12-04",
     "wd-Q1259": "2026-12-04",
@@ -30,6 +37,7 @@
     "wd-Q12735": "2026-12-04",
     "wd-Q127398": "2026-12-04",
     "wd-Q128538": "2026-12-04",
+    "wd-Q12963": "2026-12-04",
     "wd-Q12973": "2026-12-04",
     "wd-Q12983": "2026-12-04",
     "wd-Q131018": "2026-12-04",
@@ -40,8 +48,10 @@
     "wd-Q133009": "2026-12-04",
     "wd-Q134942": "2026-12-04",
     "wd-Q13515": "2026-12-04",
+    "wd-Q13575": "2026-12-04",
     "wd-Q137106": "2026-12-04",
     "wd-Q1399": "2026-12-04",
+    "wd-Q14281": "2026-12-04",
     "wd-Q150526": "2026-12-04",
     "wd-Q150630": "2026-12-04",
     "wd-Q150989": "2026-12-04",
@@ -49,19 +59,25 @@
     "wd-Q151403": "2026-12-04",
     "wd-Q151820": "2026-12-04",
     "wd-Q151911": "2026-12-04",
+    "wd-Q151967": "2026-12-04",
     "wd-Q152187": "2026-12-04",
+    "wd-Q152298": "2026-12-04",
     "wd-Q152441": "2026-12-04",
     "wd-Q15257": "2026-12-04",
     "wd-Q153159": "2026-12-04",
     "wd-Q153238": "2026-12-04",
+    "wd-Q153890": "2026-12-04",
     "wd-Q154014": "2026-12-04",
     "wd-Q155375": "2026-12-04",
+    "wd-Q155380": "2026-12-04",
+    "wd-Q155525": "2026-12-04",
     "wd-Q155794": "2026-12-04",
     "wd-Q155824": "2026-12-04",
     "wd-Q155914": "2026-12-04",
     "wd-Q156201": "2026-12-04",
     "wd-Q156379": "2026-12-04",
     "wd-Q157056": "2026-12-04",
+    "wd-Q157250": "2026-12-04",
     "wd-Q157701": "2026-12-04",
     "wd-Q1589": "2026-12-04",
     "wd-Q15975": "2026-12-04",
@@ -86,11 +102,14 @@
     "wd-Q177681": "2026-12-04",
     "wd-Q178106": "2026-12-04",
     "wd-Q178577": "2026-12-04",
+    "wd-Q179059": "2026-12-04",
     "wd-Q179759": "2026-12-04",
     "wd-Q180350": "2026-12-04",
     "wd-Q180468": "2026-12-04",
     "wd-Q181383": "2026-12-04",
     "wd-Q182046": "2026-12-04",
+    "wd-Q182609": "2026-12-04",
+    "wd-Q182673": "2026-12-04",
     "wd-Q182964": "2026-12-04",
     "wd-Q183246": "2026-12-04",
     "wd-Q184530": "2026-12-04",
@@ -101,62 +120,113 @@
     "wd-Q185832": "2026-12-04",
     "wd-Q185914": "2026-12-04",
     "wd-Q186042": "2026-12-04",
+    "wd-Q186089": "2026-12-04",
+    "wd-Q187697": "2026-12-04",
     "wd-Q188803": "2026-12-04",
+    "wd-Q188962": "2026-12-04",
     "wd-Q189006": "2026-12-04",
     "wd-Q189081": "2026-12-04",
     "wd-Q189488": "2026-12-04",
+    "wd-Q190501": "2026-12-04",
+    "wd-Q192145": "2026-12-04",
     "wd-Q192151": "2026-12-04",
+    "wd-Q192282": "2026-12-04",
     "wd-Q192374": "2026-12-04",
     "wd-Q192651": "2026-12-04",
     "wd-Q192688": "2026-12-04",
     "wd-Q192706": "2026-12-04",
+    "wd-Q192927": "2026-12-04",
     "wd-Q193116": "2026-12-04",
     "wd-Q193300": "2026-12-04",
     "wd-Q193550": "2026-12-04",
     "wd-Q193635": "2026-12-04",
+    "wd-Q193650": "2026-12-04",
     "wd-Q193670": "2026-12-04",
     "wd-Q19581": "2026-12-04",
     "wd-Q200101": "2026-12-04",
     "wd-Q200136": "2026-12-04",
     "wd-Q202136": "2026-12-04",
+    "wd-Q202152": "2026-12-04",
+    "wd-Q202420": "2026-12-04",
     "wd-Q204733": "2026-12-04",
+    "wd-Q205981": "2026-12-04",
+    "wd-Q20710": "2026-12-04",
+    "wd-Q20733": "2026-12-04",
+    "wd-Q207728": "2026-12-04",
     "wd-Q208230": "2026-12-04",
     "wd-Q208468": "2026-12-04",
+    "wd-Q208670": "2026-12-04",
+    "wd-Q210898": "2026-12-04",
     "wd-Q211787": "2026-12-04",
+    "wd-Q211940": "2026-12-04",
     "wd-Q213504": "2026-12-04",
+    "wd-Q214209": "2026-12-04",
+    "wd-Q214407": "2026-12-04",
     "wd-Q214851": "2026-12-04",
+    "wd-Q216324": "2026-12-04",
+    "wd-Q217722": "2026-12-04",
     "wd-Q218311": "2026-12-04",
     "wd-Q218575": "2026-12-04",
+    "wd-Q218823": "2026-12-04",
+    "wd-Q219086": "2026-12-04",
+    "wd-Q219621": "2026-12-04",
+    "wd-Q219718": "2026-12-04",
+    "wd-Q220430": "2026-12-04",
+    "wd-Q223542": "2026-12-04",
+    "wd-Q223963": "2026-12-04",
     "wd-Q22670": "2026-12-04",
     "wd-Q227897": "2026-12-04",
+    "wd-Q228801": "2026-12-04",
     "wd-Q23": "2026-12-04",
+    "wd-Q230612": "2026-12-04",
+    "wd-Q231292": "2026-12-04",
     "wd-Q231402": "2026-12-04",
     "wd-Q232024": "2026-12-04",
+    "wd-Q232302": "2026-12-04",
+    "wd-Q232305": "2026-12-04",
     "wd-Q232308": "2026-12-04",
+    "wd-Q232583": "2026-12-04",
     "wd-Q232876": "2026-12-04",
     "wd-Q233205": "2026-12-04",
+    "wd-Q233943": "2026-12-04",
+    "wd-Q233957": "2026-12-04",
     "wd-Q233965": "2026-12-04",
     "wd-Q233976": "2026-12-04",
+    "wd-Q233985": "2026-12-04",
+    "wd-Q234357": "2026-12-04",
     "wd-Q234572": "2026-12-04",
     "wd-Q234590": "2026-12-04",
+    "wd-Q234701": "2026-12-04",
     "wd-Q234888": "2026-12-04",
     "wd-Q236236": "2026-12-04",
+    "wd-Q236594": "2026-12-04",
     "wd-Q237160": "2026-12-04",
     "wd-Q23810": "2026-12-04",
     "wd-Q238514": "2026-12-04",
+    "wd-Q242169": "2026-12-04",
     "wd-Q2496": "2026-12-04",
     "wd-Q2518": "2026-12-04",
     "wd-Q25351": "2026-12-04",
     "wd-Q2538": "2026-12-04",
     "wd-Q2563": "2026-12-04",
+    "wd-Q2569": "2026-12-04",
     "wd-Q25820": "2026-12-04",
     "wd-Q2594": "2026-12-04",
+    "wd-Q268702": "2026-12-04",
     "wd-Q2757": "2026-12-04",
     "wd-Q27645": "2026-12-04",
     "wd-Q302835": "2026-12-04",
     "wd-Q305177": "2026-12-04",
     "wd-Q307": "2026-12-04",
+    "wd-Q310767": "2026-12-04",
+    "wd-Q311005": "2026-12-04",
+    "wd-Q311019": "2026-12-04",
+    "wd-Q312961": "2026-12-04",
+    "wd-Q313211": "2026-12-04",
+    "wd-Q313304": "2026-12-04",
+    "wd-Q317787": "2026-12-04",
     "wd-Q320": "2026-12-04",
+    "wd-Q328782": "2026-12-04",
     "wd-Q33760": "2026-12-04",
     "wd-Q34091": "2026-12-04",
     "wd-Q34286": "2026-12-04",
@@ -180,13 +250,16 @@
     "wd-Q39803": "2026-12-04",
     "wd-Q39837": "2026-12-04",
     "wd-Q39978": "2026-12-04",
+    "wd-Q40688": "2026-12-04",
     "wd-Q40722": "2026-12-04",
     "wd-Q40852": "2026-12-04",
     "wd-Q41239": "2026-12-04",
     "wd-Q4128": "2026-12-04",
     "wd-Q41568": "2026-12-04",
     "wd-Q41914": "2026-12-04",
+    "wd-Q42297483": "2026-12-04",
     "wd-Q42544": "2026-12-04",
+    "wd-Q4298": "2026-12-04",
     "wd-Q43330": "2026-12-04",
     "wd-Q43689": "2026-12-04",
     "wd-Q43969": "2026-12-04",
@@ -194,7 +267,9 @@
     "wd-Q44331": "2026-12-04",
     "wd-Q44461": "2026-12-04",
     "wd-Q450317": "2026-12-04",
+    "wd-Q4517": "2026-12-04",
     "wd-Q4631": "2026-12-04",
+    "wd-Q46928": "2026-12-04",
     "wd-Q47480": "2026-12-04",
     "wd-Q48246": "2026-12-04",
     "wd-Q48301": "2026-12-04",
@@ -208,6 +283,7 @@
     "wd-Q52920": "2026-12-04",
     "wd-Q5327": "2026-12-04",
     "wd-Q53713": "2026-12-04",
+    "wd-Q56220": "2026-12-04",
     "wd-Q5679": "2026-12-04",
     "wd-Q5685": "2026-12-04",
     "wd-Q57089": "2026-12-04",
@@ -215,43 +291,63 @@
     "wd-Q57106": "2026-12-04",
     "wd-Q57109": "2026-12-04",
     "wd-Q57128": "2026-12-04",
+    "wd-Q57189": "2026-12-04",
     "wd-Q57191": "2026-12-04",
     "wd-Q57192": "2026-12-04",
+    "wd-Q57249": "2026-12-04",
     "wd-Q57258": "2026-12-04",
     "wd-Q57276": "2026-12-04",
     "wd-Q57284": "2026-12-04",
+    "wd-Q57295": "2026-12-04",
     "wd-Q57321": "2026-12-04",
+    "wd-Q57329": "2026-12-04",
+    "wd-Q57344": "2026-12-04",
     "wd-Q57379": "2026-12-04",
+    "wd-Q57389": "2026-12-04",
     "wd-Q57398": "2026-12-04",
     "wd-Q57436": "2026-12-04",
     "wd-Q5752": "2026-12-04",
     "wd-Q57530": "2026-12-04",
+    "wd-Q57568": "2026-12-04",
+    "wd-Q57590": "2026-12-04",
     "wd-Q57625": "2026-12-04",
+    "wd-Q57758": "2026-12-04",
     "wd-Q57808": "2026-12-04",
     "wd-Q5809": "2026-12-04",
     "wd-Q58198": "2026-12-04",
     "wd-Q58577": "2026-12-04",
+    "wd-Q58632": "2026-12-04",
     "wd-Q58720": "2026-12-04",
     "wd-Q5879": "2026-12-04",
     "wd-Q58978": "2026-12-04",
     "wd-Q59736": "2026-12-04",
     "wd-Q60024": "2026-12-04",
+    "wd-Q60060": "2026-12-04",
     "wd-Q60093": "2026-12-04",
+    "wd-Q60095": "2026-12-04",
+    "wd-Q60108": "2026-12-04",
+    "wd-Q60116": "2026-12-04",
     "wd-Q60772": "2026-12-04",
     "wd-Q619": "2026-12-04",
     "wd-Q6279": "2026-12-04",
     "wd-Q62891": "2026-12-04",
     "wd-Q6294": "2026-12-04",
+    "wd-Q65807": "2026-12-04",
     "wd-Q66107": "2026-12-04",
     "wd-Q6694": "2026-12-04",
     "wd-Q6701": "2026-12-04",
+    "wd-Q70530": "2026-12-04",
+    "wd-Q7068": "2026-12-04",
     "wd-Q70991": "2026-12-04",
+    "wd-Q71020": "2026-12-04",
     "wd-Q7177": "2026-12-04",
     "wd-Q7186": "2026-12-04",
+    "wd-Q72194": "2026-12-04",
     "wd-Q72292": "2026-12-04",
     "wd-Q73058": "2026-12-04",
     "wd-Q7426": "2026-12-04",
     "wd-Q7504": "2026-12-04",
+    "wd-Q75782": "2026-12-04",
     "wd-Q75784": "2026-12-04",
     "wd-Q75828": "2026-12-04",
     "wd-Q75847": "2026-12-04",
@@ -263,22 +359,40 @@
     "wd-Q76432": "2026-12-04",
     "wd-Q76464": "2026-12-04",
     "wd-Q76509": "2026-12-04",
+    "wd-Q76558": "2026-12-04",
+    "wd-Q76568": "2026-12-04",
+    "wd-Q76579": "2026-12-04",
     "wd-Q76586": "2026-12-04",
     "wd-Q76604": "2026-12-04",
     "wd-Q76606": "2026-12-04",
     "wd-Q76614": "2026-12-04",
     "wd-Q76641": "2026-12-04",
+    "wd-Q76745": "2026-12-04",
+    "wd-Q76833": "2026-12-04",
+    "wd-Q76881": "2026-12-04",
+    "wd-Q76997": "2026-12-04",
     "wd-Q77142": "2026-12-04",
     "wd-Q77148": "2026-12-04",
     "wd-Q77888": "2026-12-04",
     "wd-Q78477": "2026-12-04",
     "wd-Q78478": "2026-12-04",
+    "wd-Q78479": "2026-12-04",
     "wd-Q78481": "2026-12-04",
+    "wd-Q78482": "2026-12-04",
+    "wd-Q78483": "2026-12-04",
+    "wd-Q78488": "2026-12-04",
     "wd-Q78492": "2026-12-04",
     "wd-Q78496": "2026-12-04",
+    "wd-Q78501": "2026-12-04",
     "wd-Q78869": "2026-12-04",
     "wd-Q8011": "2026-12-04",
+    "wd-Q80323": "2026-12-04",
+    "wd-Q80907": "2026-12-04",
+    "wd-Q80910": "2026-12-04",
+    "wd-Q80917": "2026-12-04",
+    "wd-Q81218": "2026-12-04",
     "wd-Q82083": "2026-12-04",
+    "wd-Q82695": "2026-12-04",
     "wd-Q82934": "2026-12-04",
     "wd-Q83297": "2026-12-04",
     "wd-Q83326": "2026-12-04",
@@ -287,6 +401,7 @@
     "wd-Q83428": "2026-12-04",
     "wd-Q835": "2026-12-04",
     "wd-Q83557": "2026-12-04",
+    "wd-Q83598": "2026-12-04",
     "wd-Q84405": "2026-12-04",
     "wd-Q84412": "2026-12-04",
     "wd-Q8573": "2026-12-04",
@@ -295,16 +410,20 @@
     "wd-Q8778": "2026-12-04",
     "wd-Q9041": "2026-12-04",
     "wd-Q9061": "2026-12-04",
+    "wd-Q90857484": "2026-12-04",
     "wd-Q9095": "2026-12-04",
     "wd-Q9099": "2026-12-04",
     "wd-Q9123": "2026-12-04",
+    "wd-Q93080770": "2026-12-04",
     "wd-Q93128": "2026-12-04",
     "wd-Q93153": "2026-12-04",
     "wd-Q9317": "2026-12-04",
     "wd-Q9353": "2026-12-04",
     "wd-Q937": "2026-12-04",
+    "wd-Q93755633": "2026-12-04",
     "wd-Q9387": "2026-12-04",
     "wd-Q9513": "2026-12-04",
+    "wd-Q97270": "2026-12-04",
     "wd-Q997": "2026-12-04"
   },
   "generated_at": "2026-12-04",
@@ -349,6 +468,45 @@
       }
     },
     {
+      "id": "wd-Q104592",
+      "name_ko": "브루스 보이틀러",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "Bruce Beutler",
+        "openalex_id": "https://openalex.org/A5059140393",
+        "orcid": "https://orcid.org/0000-0002-3639-246X",
+        "publications": [
+          {
+            "date": "2026-12-01",
+            "title": "ZFP574–THAP12 complex sustains lymphopoiesis through transcriptional regulation of POLR1H",
+            "url": "https://doi.org/10.1073/pnas.2629240123"
+          },
+          {
+            "date": "2026-07-10",
+            "title": "A mutation in Bicdl1 (BICD family-like cargo adaptor 1) leads to mild outer retina thinning and late retinal dysfunction in a mouse model.",
+            "url": "https://doi.org/10.63500/mv_v32_281"
+          },
+          {
+            "date": "2026-05-18",
+            "title": "Mpi-driven N-glycosylation orchestrates mucin O-glycosylation and intestinal homeostasis",
+            "url": "https://doi.org/10.1038/s41467-026-73100-5"
+          },
+          {
+            "date": "2026-05-07",
+            "title": "The Transcription Factor 12 of Basic Helix-Loop-Helix Plays an Essential Role in Retinal Health",
+            "url": "https://doi.org/10.1167/iovs.67.5.13"
+          },
+          {
+            "date": "2026-03-18",
+            "title": "PPa1 insufficiency drives lysosomal storage disease and inflammatory macrophage expansion in the bone marrow",
+            "url": "https://doi.org/10.64898/2026.03.16.712247"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 572
+      }
+    },
+    {
       "id": "wd-Q107420",
       "name_ko": "셸던 리 글래쇼",
       "observed_at": "2026-12-04",
@@ -388,6 +546,45 @@
       }
     },
     {
+      "id": "wd-Q108602",
+      "name_ko": "도네가와 스스무",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "Susumu Tonegawa",
+        "openalex_id": "https://openalex.org/A5038557565",
+        "orcid": "https://orcid.org/0000-0003-2839-8228",
+        "publications": [
+          {
+            "date": "2025-04-28",
+            "title": "Dopamine induces fear extinction by activating the reward-responding amygdala neurons",
+            "url": "https://doi.org/10.1073/pnas.2501331122"
+          },
+          {
+            "date": "2023-06-21",
+            "title": "Tribute to Professor Takashi Yura",
+            "url": "https://doi.org/10.1007/s12192-023-01353-w"
+          },
+          {
+            "date": "2023-03-01",
+            "title": "Importance of diagnostic methods for round ligament leiomyomas in clinical practice",
+            "url": "https://doi.org/10.21037/qims-22-1276"
+          },
+          {
+            "date": "2022-08-04",
+            "title": "Cingulate-motor circuits update rule representations for sequential choice decisions",
+            "url": "https://doi.org/10.1038/s41467-022-32142-1"
+          },
+          {
+            "date": "2022-04-04",
+            "title": "Brain-wide mapping reveals that engrams for a single memory are distributed across multiple brain regions",
+            "url": "https://doi.org/10.1038/s41467-022-29384-4"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 458
+      }
+    },
+    {
       "id": "wd-Q15118973",
       "name_ko": "아지즈 산자르",
       "observed_at": "2026-12-04",
@@ -424,6 +621,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 550
+      }
+    },
+    {
+      "id": "wd-Q155380",
+      "name_ko": "스탠리 B. 프루시너",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "Stanley B. Prusiner",
+        "openalex_id": "https://openalex.org/A5066991343",
+        "orcid": "https://orcid.org/0000-0003-1955-5498",
+        "publications": [
+          {
+            "date": "2026-09-17",
+            "title": "Cryo-EM Structures of Infectious Low-Twist α-Synuclein Filaments in Lewy Bodies",
+            "url": "https://doi.org/10.64898/2026.09.16.752119"
+          },
+          {
+            "date": "2025-08-01",
+            "title": "Corrigendum to “Conformational Transformation and Selection of Synthetic Prion Strains” [J. Mol. Biol. 413(3) (2011) 527–542]",
+            "url": "https://doi.org/10.1016/j.jmb.2025.169353"
+          },
+          {
+            "date": "2024-11-07",
+            "title": "Cryo‐ EM structure of a novel α‐synuclein filament subtype from multiple system atrophy",
+            "url": "https://doi.org/10.1002/1873-3468.15048"
+          },
+          {
+            "date": "2024-08-20",
+            "title": "Severe neurodegeneration in brains of transgenic rats producing human tau prions",
+            "url": "https://doi.org/10.1007/s00401-024-02771-5"
+          },
+          {
+            "date": "2024-08-19",
+            "title": "Expanding the Prion Paradigm to Include Alzheimer and Parkinson Diseases",
+            "url": "https://doi.org/10.1001/jamaneurol.2024.2464"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 868
       }
     },
     {
@@ -544,6 +780,84 @@
       }
     },
     {
+      "id": "wd-Q202152",
+      "name_ko": "앤드루 파이어",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "Andrew Z. Fire",
+        "openalex_id": "https://openalex.org/A5057231025",
+        "orcid": "https://orcid.org/0000-0001-6217-8312",
+        "publications": [
+          {
+            "date": "2026-11-04",
+            "title": "A Distinct Mode of Chromosome-End Genome Instability Revealed by Circulome Characterization and Analyses",
+            "url": "https://doi.org/10.64898/2026.11.03.763977"
+          },
+          {
+            "date": "2026-10-16",
+            "title": "A host enzyme pseudouridylates an RNA bacteriophage genome and accelerates virus production",
+            "url": "https://doi.org/10.64898/2026.10.15.759028"
+          },
+          {
+            "date": "2026-09-30",
+            "title": "Prion-induced heritable states in Caenorhabditis elegans",
+            "url": "https://doi.org/10.64898/2026.09.27.753494"
+          },
+          {
+            "date": "2026-09-26",
+            "title": "Requirement for Type IX secretion machinery in a nematode model of Chryseobacterial pathogenesis",
+            "url": "https://doi.org/10.64898/2026.09.25.754504"
+          },
+          {
+            "date": "2026-09-23",
+            "title": "Nucleosome-regulated topological switching in extrachromosomal circular DNAs",
+            "url": "https://doi.org/10.1038/s42003-026-10893-7"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 330
+      }
+    },
+    {
+      "id": "wd-Q211940",
+      "name_ko": "리처드 액설",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "Richard Axel",
+        "openalex_id": "https://openalex.org/A5023563090",
+        "orcid": "https://orcid.org/0000-0002-3141-4076",
+        "publications": [
+          {
+            "date": "2026-11-11",
+            "title": "Visual object recognition in the fly: the internal representation of a predator drives defensive behaviour",
+            "url": "https://doi.org/10.64898/2026.11.09.765114"
+          },
+          {
+            "date": "2026-10-22",
+            "title": "A new neural code for position: generalizable spatial maps in mouse medial frontal cortex",
+            "url": "https://doi.org/10.64898/2026.10.21.759829"
+          },
+          {
+            "date": "2026-09-28",
+            "title": "Generation of a transgenic cephalopod",
+            "url": "https://doi.org/10.64898/2026.09.23.753964"
+          },
+          {
+            "date": "2026-07-30",
+            "title": "Representations of the intrinsic value of information in mouse orbitofrontal cortex",
+            "url": "https://doi.org/10.1038/s41593-026-02377-y"
+          },
+          {
+            "date": "2026-07-14",
+            "title": "Imaging data for Representations of the intrinsic value of information in mouse orbitofrontal cortex",
+            "url": "https://doi.org/10.25452/figshare.plus.32582997"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 257
+      }
+    },
+    {
       "id": "wd-Q233205",
       "name_ko": "아론 치에하노베르",
       "observed_at": "2026-12-04",
@@ -580,6 +894,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 438
+      }
+    },
+    {
+      "id": "wd-Q42297483",
+      "name_ko": "Hary Gunarto",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "Hary Gunarto",
+        "openalex_id": "https://openalex.org/A5071444253",
+        "orcid": "https://orcid.org/0000-0003-1336-8296",
+        "publications": [
+          {
+            "date": "2024-01-01",
+            "title": "Applications of AI-empowered electric vehicles for voice recognition in Asian and Austronesian languages",
+            "url": "https://doi.org/10.1016/b978-0-443-23814-7.00004-3"
+          },
+          {
+            "date": "2022-09-01",
+            "title": "A Unified Approach to the Sandor-Smarandache Function",
+            "url": "https://doi.org/10.3329/jsr.v14i3.56205"
+          },
+          {
+            "date": "2022-06-29",
+            "title": "The Sandor-Smarandache function with a prime factor",
+            "url": "https://doi.org/10.3329/jbas.v46i1.60348"
+          },
+          {
+            "date": "2022-05-30",
+            "title": "Palindromes in Some Smarandache-Type Functions",
+            "url": "https://doi.org/10.15642/mantik.2022.8.1.1-9"
+          },
+          {
+            "date": "2021-05-01",
+            "title": "On the Sandor-Smarandache Function",
+            "url": "https://doi.org/10.3329/jsr.v13i2.49965"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 20
       }
     },
     {
@@ -622,6 +975,84 @@
       }
     },
     {
+      "id": "wd-Q60108",
+      "name_ko": "귄터 블로벨",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "Günter Blobel",
+        "openalex_id": "https://openalex.org/A5081060821",
+        "orcid": "https://orcid.org/0000-0002-7839-8341",
+        "publications": [
+          {
+            "date": "2022-10-21",
+            "title": "Structure of the pre-mRNA leakage 39-kDa protein reveals a single domain of integrated zf-C3HC and Rsm1 modules",
+            "url": "https://doi.org/10.1038/s41598-022-22183-3"
+          },
+          {
+            "date": "2019-11-01",
+            "title": "Allosteric modulation of nucleoporin assemblies by intrinsically disordered regions",
+            "url": "https://doi.org/10.1126/sciadv.aax1836"
+          },
+          {
+            "date": "2018-09-18",
+            "title": "Electron microscopy of Chaetomium pom152 shows the assembly of ten-bead string",
+            "url": "https://doi.org/10.1038/s41421-018-0057-7"
+          },
+          {
+            "date": "2018-04-11",
+            "title": "Structure of the 80S Ribosome from Saccharomyces cerevisiae –tRNA-Ribosome and Subunit-Subunit Interactions",
+            "url": "https://doi.org/10.1142/9789813234864_0027"
+          },
+          {
+            "date": "2018-04-11",
+            "title": "Architecture of the Protein-Conducting Channel Associated with the Translating 80S Ribosome",
+            "url": "https://doi.org/10.1142/9789813234864_0026"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 442
+      }
+    },
+    {
+      "id": "wd-Q65807",
+      "name_ko": "라인하르트 겐첼",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "R. Genzel",
+        "openalex_id": "https://openalex.org/A5032049136",
+        "orcid": "https://orcid.org/0000-0002-2767-9653",
+        "publications": [
+          {
+            "date": "2026-12-01",
+            "title": "Divergent Dynamical Histories: Planet and Brown Dwarf Eccentricities from exoGRAVITY",
+            "url": "https://doi.org/10.48550/arxiv.2612.00740"
+          },
+          {
+            "date": "2026-11-30",
+            "title": "Mapping the obscured Galactic disk: ERIS J-band low-resolution spectroscopy of 27 classical Cepheids",
+            "url": "https://doi.org/10.1051/0004-6361/202662904"
+          },
+          {
+            "date": "2026-11-27",
+            "title": "Improving constraints on the Yukawa correction at the Galactic center with multiple stellar orbits",
+            "url": "https://doi.org/10.1051/0004-6361/202662956"
+          },
+          {
+            "date": "2026-11-24",
+            "title": "Searching for nearby supermassive black hole binaries with GRAVITY",
+            "url": "https://doi.org/10.1051/0004-6361/202662831"
+          },
+          {
+            "date": "2026-11-20",
+            "title": "Seeing Unseen Gravitational-wave Inspirals at the Galactic Center",
+            "url": "https://doi.org/10.3847/2041-8213/aeb888"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 1624
+      }
+    },
+    {
       "id": "wd-Q7426",
       "name_ko": "아다 요나스",
       "observed_at": "2026-12-04",
@@ -658,6 +1089,240 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 341
+      }
+    },
+    {
+      "id": "wd-Q80907",
+      "name_ko": "브라이언 코빌카",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "Brian K. Kobilka",
+        "openalex_id": "https://openalex.org/A5079682203",
+        "orcid": "https://orcid.org/0000-0001-5958-3990",
+        "publications": [
+          {
+            "date": "2026-10-13",
+            "title": "Data associated with the publication: Ligand-dependent G protein dynamics underlying opioid efficacy",
+            "url": "https://doi.org/10.5281/zenodo.22018760"
+          },
+          {
+            "date": "2026-10-01",
+            "title": "Ligand-dependent G protein dynamics underlying opioid efficacy",
+            "url": "https://doi.org/10.1038/s41594-026-01893-6"
+          },
+          {
+            "date": "2026-09-24",
+            "title": "Targeting an atypical G protein–coupled receptor signaling pathway for cardiac fibrosis therapy",
+            "url": "https://doi.org/10.1126/science.aej5896"
+          },
+          {
+            "date": "2026-09-02",
+            "title": "Regulatory mechanisms of the mitochondrial calcium uniporter holocomplex",
+            "url": "https://doi.org/10.25740/bm794jy4525"
+          },
+          {
+            "date": "2026-08-19",
+            "title": "A biased allosteric modulator is a molecular glue for β2AR dimerization",
+            "url": "https://doi.org/10.1038/s41586-026-10892-y"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 581
+      }
+    },
+    {
+      "id": "wd-Q80910",
+      "name_ko": "로버트 레프코위츠",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "Robert J. Lefkowitz",
+        "openalex_id": "https://openalex.org/A5080672788",
+        "orcid": "https://orcid.org/0000-0003-1472-7545",
+        "publications": [
+          {
+            "date": "2026-08-04",
+            "title": "Activation of the angiotensin II type I receptor by a nonpeptide agonist",
+            "url": "https://doi.org/10.1073/pnas.2602538123"
+          },
+          {
+            "date": "2026-07-16",
+            "title": "Conformational Basis of Functionally Selective Allosteric Modulation of the Angiotensin II type 1 Receptor by Small Molecules",
+            "url": "https://doi.org/10.64898/2026.07.15.736838"
+          },
+          {
+            "date": "2026-06-24",
+            "title": "Small-molecule modulation of β-arrestins",
+            "url": "https://doi.org/10.1038/s41586-026-10683-5"
+          },
+          {
+            "date": "2026-02-20",
+            "title": "Mechanism of beta-arrestin 1 mediated Src activation via Src SH3 domain revealed by cryo-electron microscopy",
+            "url": "https://doi.org/10.1038/s41467-026-69884-1"
+          },
+          {
+            "date": "2026-01-07",
+            "title": "Cardiomyocyte β-arrestins mediate inflammation and cGAS-STING activation in CVB3 viral myocarditis",
+            "url": "https://doi.org/10.1152/ajpheart.00589.2025"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 1007
+      }
+    },
+    {
+      "id": "wd-Q81218",
+      "name_ko": "존 거든",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "John Bertrand Gurdon",
+        "openalex_id": "https://openalex.org/A5059632675",
+        "orcid": "https://orcid.org/0000-0002-5621-3799",
+        "publications": [
+          {
+            "date": "2025-03-11",
+            "title": "Targeted DamID detects cell-type-specific histone modifications in intact tissues or organisms",
+            "url": "https://doi.org/10.1371/journal.pbio.3002944"
+          },
+          {
+            "date": "2025-01-24",
+            "title": "Digital Reprogramming Decodes Epigenetic Barriers of Cell Fate Changes",
+            "url": "https://doi.org/10.1101/2025.01.22.634227"
+          },
+          {
+            "date": "2024-03-01",
+            "title": "Deterministic nuclear reprogramming of mammalian nuclei to a totipotency-like state by Amphibian meiotic oocytes for stem cell therapy in humans",
+            "url": "https://doi.org/10.1242/bio.060011"
+          },
+          {
+            "date": "2022-01-24",
+            "title": "DNA-induced spatial entrapment of general transcription machinery can stabilize gene expression in a nondividing cell",
+            "url": "https://doi.org/10.1073/pnas.2116091119"
+          },
+          {
+            "date": "2021-12-21",
+            "title": "The initiation and maintenance of a differentiated state in development",
+            "url": "https://doi.org/10.1016/j.ydbio.2021.12.009"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 401
+      }
+    },
+    {
+      "id": "wd-Q90857484",
+      "name_ko": "김영호",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "Young Ho Kim",
+        "openalex_id": "https://openalex.org/A5100335093",
+        "orcid": "https://orcid.org/0000-0002-4284-1874",
+        "publications": [
+          {
+            "date": "2026-09-02",
+            "title": "A retrospective study of mandibular incisor intrusion with invisalign in adult deep-bite patients",
+            "url": "https://doi.org/10.1038/s41598-026-68281-4"
+          },
+          {
+            "date": "2025-06-20",
+            "title": "Accuracy of artificial intelligence-assisted soft tissue landmark identification in serial lateral cephalograms of Class III two-jaw surgery patients",
+            "url": "https://doi.org/10.4041/kjod24.302"
+          },
+          {
+            "date": "2025-04-02",
+            "title": "A comparison of soft tissue outcomes in skeletal Class II malocclusion: Anterior segmental osteotomy vs. non-surgical orthodontic treatment",
+            "url": "https://doi.org/10.4041/kjod24.236"
+          },
+          {
+            "date": "2025-03-16",
+            "title": "Predicting orthognathic surgery results as postoperative lateral cephalograms using graph neural networks and diffusion models",
+            "url": "https://doi.org/10.1038/s41467-025-57669-x"
+          },
+          {
+            "date": "2025-01-23",
+            "title": "Change of lip-line canting following bimaxillary surgery in patients with class III skeletal patterns with increased vertical proportions and asymmetry",
+            "url": "https://doi.org/10.1016/j.jcms.2025.01.010"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 79
+      }
+    },
+    {
+      "id": "wd-Q93080770",
+      "name_ko": "김영호",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "Young-Ho Kim",
+        "openalex_id": "https://openalex.org/A5100393579",
+        "orcid": "https://orcid.org/0000-0002-6993-0906",
+        "publications": [
+          {
+            "date": "2025-12-01",
+            "title": "Evaluation of false positive and false negative errors in targeted next generation sequencing",
+            "url": "https://doi.org/10.1186/s13059-025-03882-2"
+          },
+          {
+            "date": "2024-12-10",
+            "title": "Enhancing Clinical Applications by Evaluation of Sensitivity and Specificity in Whole Exome Sequencing",
+            "url": "https://doi.org/10.3390/ijms252413250"
+          },
+          {
+            "date": "2023-03-09",
+            "title": "Sniper2L is a high-fidelity Cas9 variant with high activity",
+            "url": "https://doi.org/10.1038/s41589-023-01279-5"
+          },
+          {
+            "date": "2023-01-10",
+            "title": "Extru-seq: a method for predicting genome-wide Cas9 off-target sites with advantages of both cell-based and in vitro approaches",
+            "url": "https://doi.org/10.1186/s13059-022-02842-4"
+          },
+          {
+            "date": "2022-12-29",
+            "title": "TAPE-seq is a cell-based method for predicting genome-wide off-target effects of prime editor",
+            "url": "https://doi.org/10.1038/s41467-022-35743-y"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 17
+      }
+    },
+    {
+      "id": "wd-Q97270",
+      "name_ko": "토마스 쥐트호프",
+      "observed_at": "2026-12-04",
+      "openalex": {
+        "display_name": "Thomas Christian Südhof",
+        "openalex_id": "https://openalex.org/A5111931611",
+        "orcid": "https://orcid.org/0000-0003-3361-9275",
+        "publications": [
+          {
+            "date": "2026-10-21",
+            "title": "SIK3 controls synaptic localization of NMDA receptors by phosphorylating GluN1",
+            "url": "https://doi.org/10.1038/s41593-026-02469-9"
+          },
+          {
+            "date": "2026-09-29",
+            "title": "Fast and Fabulous: The Lightning-Speed Language of Neurons",
+            "url": "https://doi.org/10.3389/frym.2026.1739253"
+          },
+          {
+            "date": "2026-09-24",
+            "title": "Human iPSC-derived neurons identify West Nile virus neuropathogenesis signatures and reveal strain-dependent neuroattenuation",
+            "url": "https://doi.org/10.64898/2026.09.23.753976"
+          },
+          {
+            "date": "2026-08-20",
+            "title": "Challenges in Studying Synapses in Alzheimer's Disease",
+            "url": "https://doi.org/10.1002/ana.78331"
+          },
+          {
+            "date": "2026-08-04",
+            "title": "Deletion of neuroligins from astrocytes does not detectably alter synapse numbers or astrocyte cytoarchitecture by maturity",
+            "url": "https://doi.org/10.7554/elife.87589.4"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 849
       }
     }
   ],

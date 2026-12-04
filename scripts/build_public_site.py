@@ -612,6 +612,32 @@ def build(output, commit, spotlight=True):
         raw_profiles[person_id] = {**raw_profiles.get(person_id, {}), **item}
         raw_profiles[person_id].setdefault("source", "wikidata_editorial")
 
+    institution_sources = {}
+    official_people = collections.defaultdict(list)
+    for path in sorted((DATA / "evidence").glob("institution_*.json")):
+        key = path.stem.removeprefix("institution_")
+        snapshot = load(path)
+        rows = snapshot["people"]
+        counts = snapshot["collection"]
+        if len(rows) != counts["matched"] or counts["matched"] > counts["collected"]:
+            raise ValueError(f"Inconsistent institutional snapshot: {key}")
+        institution_sources[key] = {**counts, "published": 0}
+        for row in rows.values():
+            pid = row.get("pid", "")
+            if not CANONICAL_QID.fullmatch(pid) or not clean(row.get("name")):
+                continue
+            if not external(row["reference"].get("url")) or not row["reference"].get("publisher"):
+                continue
+            official_people[pid].append((key, row))
+            label = clean(row.get("name_ko")) or clean(row["name"])
+            if pid not in raw_profiles:
+                role = {"uk": "영국 의회 의원", "canada": "캐나다 하원 의원", "nobel": "노벨상 수훈 인물",
+                        "veterans": "독립운동가", "library": "국립중앙도서관 저자 전거 등록 인물"}.get(key)
+                raw_profiles[pid] = {"name": label, "category": row["category"], "source": "wikidata_institutional",
+                                     "description": role or "", "occupations": []}
+            elif not clean(raw_profiles[pid].get("name")) or QID_NAME.fullmatch(raw_profiles[pid]["name"]):
+                raw_profiles[pid]["name"] = label
+
     # Name normalisation: a bare QID in `name` becomes its Korean label, otherwise withheld.
     renamed = unlabeled = 0
     for row in raw_profiles.values():
@@ -667,6 +693,24 @@ def build(output, commit, spotlight=True):
                     raise ValueError(f"Invalid editorial source for {person_id}: {key}")
                 profile[key] = entries
 
+    official_history = collections.defaultdict(list)
+    for pid, rows in official_people.items():
+        profile = profiles.get(pid)
+        if not profile:
+            continue
+        for key, row in rows:
+            ref = row["reference"]
+            existing = profile.setdefault("references", [])
+            if not any(item["url"] == ref["url"] for item in existing):
+                entry = {"url": ref["url"], "title": ref["publisher"]}
+                if license_url := external(row.get("license_url")):
+                    entry["license_url"] = license_url
+                existing.append(entry)
+            if (name := clean(row.get("name"))) and name != profile["name"]:
+                profile["aliases"] = list(dict.fromkeys([*profile.get("aliases", []), name]))
+            official_history[pid].extend(row["records"])
+            institution_sources[key]["published"] += 1
+
     # Statement-level sources collected from Wikidata references (scripts/collect_statement_evidence.py):
     # an original https document per education, birthplace, award, employer or occupation.
     statement_path = DATA / "evidence" / "statements.json"
@@ -690,7 +734,8 @@ def build(output, commit, spotlight=True):
     for pid in merged_aliases:
         del profiles[pid]
     for profile in profiles.values():
-        profile["category"] = classify(profile)
+        if profile.get("source") != "wikidata_institutional":
+            profile["category"] = classify(profile)
         profile["category_kr"] = CATEGORIES[profile["category"]]
         filter_occupations(profile)
 
@@ -739,9 +784,11 @@ def build(output, commit, spotlight=True):
     history_categories = collections.Counter()
     for pid, profile in profiles.items():
         if not (profile.get("field_evidence") or profile.get("works") or profile.get("activities")
-                or pid in news_reports or pid in curated_history or pid in researchers or pid == speech_board.get("id")):
+                or pid in news_reports or pid in curated_history or official_history.get(pid)
+                or pid in researchers or pid == speech_board.get("id")):
             continue
-        rows, summary = timeline(profile, news_reports.get(pid, []), curated_history.get(pid, []),
+        rows, summary = timeline(profile, news_reports.get(pid, []),
+                                 [*curated_history.get(pid, []), *official_history.get(pid, [])],
                                  researchers.get(pid), external,
                                  speech_board["records"].values() if pid == speech_board.get("id") else ())
         if not rows:
@@ -853,6 +900,7 @@ def build(output, commit, spotlight=True):
                    "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
                    "indexable_profiles": len(static_urls)},
         "history": {**history_counts, "by_kind": dict(history_kinds), "by_category": dict(history_categories)},
+        "institutional_sources": institution_sources,
         "categories": CATEGORIES,
         "featured": [profiles[pid] for pid, entry in editorial.items() if entry.get("featured") and pid in profiles],
         "picks": picks,

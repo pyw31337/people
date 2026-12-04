@@ -10,6 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import collect_statement_evidence as C  # noqa: E402
 from collect_newsboard_history import history_rows
+from collect_official_people import reviewed_veteran
 from person_history import timeline
 
 
@@ -104,6 +105,21 @@ check(due == ["wd-Q1", "wd-Q3"], f"증분: 처음 보는 사람 → 30일 지난
 
 check(C.kind_of("https://www.oscars.org/x") == C.kind_of("https://oscars.org/x") == "institution"
       and C.kind_of("https://www.imdb.com/name/nm1") == "secondary", "공식 시상 기관은 기관 기록(www 무관), IMDb 는 2차 자료")
+
+curated = {"kind": "works", "date": "1903", "title": "노벨 물리학상 공동 수상",
+           "sources": [{"url": "https://www.nobelprize.org/example", "publisher": "공식 수상자 약력"}]}
+official = {**curated, "title": "노벨 물리학상 수상",
+            "sources": [{"url": "https://api.nobelprize.org/example", "publisher": "Nobel Prize Outreach"}]}
+items, _ = timeline({}, [], [curated, official], None, lambda url: url)
+check(len(items) == 1 and len(items[0]["sources"]) == 2 and not items[0]["cross_checked"],
+      "같은 노벨상은 한 기록에 연결하고 같은 발행자의 두 자료를 검증 완료로 표시하지 않음")
+
+veterans = {"2019-08:김구": {"record": "5814", "qid": "Q215737", "name_ko": "김구"}}
+correct = "http://edu.mpva.go.kr/notice/human/independentDetail.do?bsrlNo=5814"
+wrong = correct.replace("5814", "9999")
+check(reviewed_veteran(veterans, "2019-08", "김구", "독립운동가", correct)[1][0] == "Q215737"
+      and reviewed_veteran(veterans, "2019-08", "김구", "독립운동가", wrong) is None,
+      "보훈 명단은 날짜·이름·기관의 원문 번호가 일치하는 경우에만 병합")
 
 print("\n실패", fails, "건")
 sys.exit(1 if fails else 0)

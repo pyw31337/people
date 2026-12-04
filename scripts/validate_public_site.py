@@ -41,6 +41,9 @@ def verify(root):
             profiles[key] = profile
 
     meta = read("data/site.json")
+    for name, counts in meta.get("institutional_sources", {}).items():
+        check(0 <= counts["published"] <= counts["matched"] <= counts["collected"]
+              and counts["dated_records"] >= 0, f"Invalid institution totals: {name}")
     shards = read("data/search/meta.json")
     indexed = set()
     listed = 0

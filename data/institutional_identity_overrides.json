@@ -1,0 +1,14 @@
+{
+  "canada": {
+    "25524": {"name": "Pierre Poilievre", "detail": "Battle River—Crowfoot", "qid": "Q3386636", "name_ko": "피에르 폴리에브"},
+    "28286": {"name": "Mark Carney", "detail": "Nepean", "qid": "Q192533", "name_ko": "마크 카니"}
+  },
+  "veterans": {
+    "2007-01:임치정": {"qid": "Q3560863", "name_ko": "임치정", "record": "541"},
+    "2019-01:유관순": {"qid": "Q490020", "name_ko": "유관순", "record": "1567"},
+    "2019-03:손병희": {"qid": "Q488752", "name_ko": "손병희", "record": "1576"},
+    "2019-04:안창호": {"qid": "Q488735", "name_ko": "안창호", "record": "1577"},
+    "2019-08:김구": {"qid": "Q215737", "name_ko": "김구", "record": "5814"},
+    "2019-12:윤봉길": {"qid": "Q491240", "name_ko": "윤봉길", "record": "46629"}
+  }
+}
