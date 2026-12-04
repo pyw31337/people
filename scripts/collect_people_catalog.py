@@ -113,21 +113,67 @@ def filmography(code, row):
             "credits": {code: sorted(roles) for code, roles in credits.items()}, "titles": titles}
 
 
+def discover_people(store, bridge):
+    """Advance through Wikidata's numeric KOBIS person IDs, retaining both ID and label."""
+    cursor = store.get("people_cursor", "")
+    if cursor and not DIGITS.fullmatch(cursor):
+        cursor = ""
+    query = f"""SELECT ?person ?code ?label WHERE {{
+      ?person wdt:P11237 ?code; wdt:P31 wd:Q5; rdfs:label ?label.
+      FILTER(LANG(?label) = 'ko' && STR(?code) > "{cursor}")
+    }} ORDER BY ?code LIMIT 35"""
+    req = Request("https://query.wikidata.org/sparql?" + urlencode({"query": query}),
+                  headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"})
+    try:
+        with urlopen(req, timeout=18) as response:
+            rows = json.loads(response.read(500_000))["results"]["bindings"]
+    except (OSError, ValueError, KeyError) as error:
+        print(f"KOBIS identity discovery: {type(error).__name__}", flush=True)
+        return
+    candidates = {}
+    ambiguous = set()
+    assigned = {row["id"] for row in bridge["people"].values()}
+    for row in rows:
+        code = row["code"]["value"]
+        qid = row["person"]["value"].rsplit("/", 1)[-1]
+        label = text(row["label"]["value"])
+        if not DIGITS.fullmatch(code) or not re.fullmatch(r"Q[1-9][0-9]*", qid) or not label:
+            continue
+        pid = "wd-" + qid
+        if code in candidates and candidates[code]["id"] != pid:
+            ambiguous.add(code)
+        if code not in bridge["people"] and pid not in assigned:
+            candidates[code] = {"id": pid, "name": label}
+    identities = store.setdefault("identities", {})
+    for code, match in candidates.items():
+        if code not in ambiguous and (code not in identities or identities[code]["id"] == match["id"]):
+            identities[code] = match
+    store["people_cursor"] = rows[-1]["code"]["value"] if len(rows) == 35 else ""
+
+
 def collect_films(store, bridge, key, day, person_limit, film_limit):
     people = store.setdefault("people", {})
     movies = store.setdefault("films", {})
     policy = store.setdefault("film_cursor", {})
     failed = False
     stale = (day - timedelta(days=30)).isoformat()
-    pending = [code for code in bridge["people"]
-               if "titles" not in people.get(code, {}) or people[code].get("checked", "") < stale]
-    pending.sort(key=lambda code: (code not in people, people.get(code, {}).get("checked", ""), code))
+    all_identities = {**store.get("identities", {}), **bridge["people"]}
+    pending = [code for code in all_identities
+               if (people.get(code, {}).get("checked", "") < stale
+                   or ("titles" not in people.get(code, {}) and not people.get(code, {}).get("unresolved")))]
+    pending.sort(key=lambda code: (code not in bridge["people"], code not in people,
+                                   people.get(code, {}).get("checked", ""), code))
     for code in pending[:person_limit]:
         try:
             doc = kobis("people/searchPeopleInfo", key, {"peopleCd": code})["peopleInfoResult"]["peopleInfo"]
             person = filmography(code, doc)
-            if bridge["people"][code]["name"] != person["name"]:
-                raise ValueError("Filmography owner differs from the verified identity")
+            if all_identities[code]["name"] != person["name"]:
+                if code not in people or people[code].get("unresolved"):
+                    people[code] = {"name": person["name"], "credits": {}, "checked": day.isoformat(),
+                                    "unresolved": True}
+                    save(store)
+                print(f"KOBIS person {code}: source name needs review", flush=True)
+                continue
             people[code] = {**person, "checked": day.isoformat()}
             save(store)
         except (OSError, ValueError, KeyError) as error:
@@ -172,8 +218,9 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
     if discovered is not None and all(code in movies for code in discovered):
         policy.update({"page": page + 1, "year": release_year} if len(discovered) == 25
                       else {"page": 1, "year": release_year - 1 if release_year > 1900 else day.year})
+    discover_people(store, bridge)
     save(store)
-    print(f"KOBIS normalized films: {len(movies)}; verified filmographies fetched: {len(people)}", flush=True)
+    print(f"KOBIS normalized films: {len(movies)}; verified filmographies fetched: {sum(not row.get('unresolved') for row in people.values())}", flush=True)
     return not failed
 
 

@@ -642,9 +642,10 @@ def build(output, commit, spotlight=True):
     catalog_path = DATA / "evidence" / "people_catalog.json"
     catalog_snapshot = load(catalog_path) if catalog_path.exists() else {}
     catalog_bridge = load(DATA / "catalog_identities.json")
+    catalog_bridge["people"] = {**catalog_snapshot.get("identities", {}), **catalog_bridge["people"]}
     for code, row in catalog_snapshot.get("people", {}).items():
         identity = catalog_bridge["people"].get(code)
-        if identity and identity["name"] == row["name"] and CANONICAL_QID.fullmatch(identity["id"]):
+        if identity and not row.get("unresolved") and identity["name"] == row["name"] and CANONICAL_QID.fullmatch(identity["id"]):
             raw_profiles.setdefault(identity["id"], {"name": row["name"], "category": "culture",
                                                     "description": "영화진흥위원회 영화인 기록",
                                                     "source": "wikidata_institutional"})
@@ -920,7 +921,7 @@ def build(output, commit, spotlight=True):
         "search_collection": discovery.get("checks", {}),
         "catalog_collection": {
             "films": len(catalog_snapshot.get("films", {})),
-            "filmographies": len(catalog_snapshot.get("people", {})),
+            "filmographies": sum(not row.get("unresolved") for row in catalog_snapshot.get("people", {}).values()),
             "executive_records": sum(len(entry["rows"]) for entry in catalog_snapshot.get("dart", {}).values()),
             "linked_executive_records": sum(map(len, disclosed.values())),
             "linked_work_credits": sum(len(work["credits"]) for work in works),

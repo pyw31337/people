@@ -112,7 +112,7 @@ jobs:
       - name: Collect statement sources across all categories
         continue-on-error: true
         timeout-minutes: 20
-        run: python3 scripts/collect_statement_evidence.py --limit 800
+        run: python3 scripts/collect_statement_evidence.py --limit 800 --undercovered
 
       - name: Collect public NewsBoard history by canonical ID
         continue-on-error: true

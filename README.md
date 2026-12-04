@@ -68,3 +68,9 @@ node scripts/smoke_people.cjs
 ## 출처 및 이용 조건
 
 위키데이터 구조화 데이터의 이용 조건은 [Wikidata 라이선스](https://www.wikidata.org/wiki/Wikidata:Licensing)를 따릅니다. 위키백과 문서와 위키미디어 공용 이미지의 이용 조건은 각 원문·파일 페이지에서 확인하세요. 이 저장소에는 코드 전체의 별도 라이선스가 명시되어 있지 않습니다. 정보의 정정이나 출처 보완이 필요하면 [이슈](https://github.com/pyw31337/people/issues/new)로 알려 주세요.
+
+### 작품 카탈로그
+
+- `/people/work.html`에서 작품을 검색하고, `/people/work/<id>/`에서 크레딧·원문을 확인할 수 있습니다.
+- `/people/data/works/catalog.json`은 작품 목록, `/people/data/works/<id>.json`은 상세 레코드입니다. KOBIS 코드와 확인된 IMDb ID를 `identifiers`에 기록합니다.
+- `/people/data/observability/catalog-quality.json`은 검증된 공개 빌드에서 측정한 일별 지표입니다. 작품·참여 인물·타임라인 깊이의 변화는 이 집계로 확인합니다.

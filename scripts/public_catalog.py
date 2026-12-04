@@ -40,7 +40,7 @@ def catalog_works(editorial, snapshot, bridge, profiles, aliases, external):
 
     for code, row in snapshot.get("people", {}).items():
         match = bridge["people"].get(code)
-        if not match or row["name"] != match["name"]:
+        if not match or row.get("unresolved") or row["name"] != match["name"]:
             continue
         pid = aliases.get(match["id"], match["id"])
         if pid not in profiles:

@@ -246,12 +246,25 @@ def select_profiles(profiles, checked, limit, today):
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--limit", type=int, default=500)
+    ap.add_argument("--undercovered", action="store_true", help="Reserve a quarter of the batch for underrepresented fields")
     ap.add_argument("--ids", help="쉼표로 지정한 인물만(wd-Q…)")
     args = ap.parse_args(argv)
     today = datetime.now(timezone(timedelta(hours=9))).date()
     store = load_store()
     profiles = targets()
-    pids = list(dict.fromkeys(p.strip() for p in args.ids.split(","))) if args.ids else select_profiles(profiles, store["checked"], args.limit, today)
+    if args.ids:
+        pids = list(dict.fromkeys(p.strip() for p in args.ids.split(",")))
+    else:
+        priority = []
+        if args.undercovered:
+            from build_public_site import classify
+            focused = {pid: {**row, "category": category} for pid, row in profiles.items()
+                       if (category := classify(row)) in {"public", "sports", "legal"}}
+            priority = select_profiles(focused, store["checked"], args.limit // 4, today)
+            print(f"사회·공공, 스포츠, 법조·사법 우선 조회 {len(priority):,}명", flush=True)
+        chosen = set(priority)
+        remaining = {pid: row for pid, row in profiles.items() if pid not in chosen}
+        pids = priority + select_profiles(remaining, store["checked"], args.limit - len(priority), today)
     if args.limit < 1 or any(not PUBLIC_ID.fullmatch(pid) or pid not in profiles for pid in pids):
         ap.error("공개 데이터의 QID 또는 양의 수집 건수를 지정해 주세요.")
     checked = rows = 0
