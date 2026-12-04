@@ -102,7 +102,7 @@
       + "<p>" + esc(msg || r.display_title || "") + " · " + esc(ev) + "</p></div>"
       + '<div class="when"><b>' + esc(ago(r.created_at)) + "</b>" + esc(kst(r.created_at, true)) + (dur ? " · " + (dur >= 60 ? Math.floor(dur / 60) + "분 " + (dur % 60) + "초" : dur + "초") : "") + "</div></div>";
   }
-  const FIELDS = [["photo_url", "사진"], ["birth_date", "출생연도"], ["educations", "학력"], ["birth_places", "출생지"], ["awards", "수상"], ["positions", "직위 이력"], ["party", "정당"], ["relatives", "가족 연결"], ["history", "기록 타임라인"], ["field_evidence", "항목별 원문"]];
+  const FIELDS = [["photo_url", "사진"], ["birth_date", "출생연도"], ["educations", "학력"], ["birth_places", "출생지"], ["awards", "수상"], ["positions", "직위 이력"], ["party", "정당"], ["relatives", "가족 연결"], ["assembly", "국회 약력"], ["newsboard", "뉴스보드 연동"], ["history", "기록 타임라인"], ["field_evidence", "항목별 원문"]];
 
   /* ---------------- 화면 */
   const V = {};
@@ -125,7 +125,7 @@
       + kpi("직위·정당을 채운 인물", t.wikidata_facts_profiles, "위키데이터 진술 · " + delta(t.wikidata_facts_profiles, "facts_profiles")) + "</div></section>"
       + '<section class="sec"><div class="cols"><div class="card"><h2 style="font-size:20px;font-weight:800;letter-spacing:-.04em;margin-bottom:22px">상위 인물 채움률</h2><p class="sub" style="margin:-14px 0 18px;font-size:13px;color:var(--mute)">위키백과 40개 언어판 이상 ' + num(top.profiles) + "명 기준(뉴스보드 인물 페이지와 같은 수준을 목표로 해요)</p><div class=\"cov\">"
       + cov("사진", top.photo_url) + cov("학력", top.educations) + cov("직위 이력", top.positions, "위키데이터 P39", (top.positions || 0) < 0.5 ? "warn" : "")
-      + cov("정당", top.party, "위키데이터 P102") + cov("가족 연결", top.relatives, "프로필로 이동", (top.relatives || 0) < 0.3 ? "warn" : "") + cov("항목별 원문", top.field_evidence, "", (top.field_evidence || 0) < 0.3 ? "warn" : "") + "</div></div>"
+      + cov("정당", top.party, "위키데이터 P102") + cov("뉴스보드 연동", top.newsboard, "인물 페이지가 있는 인물") + cov("가족 연결", top.relatives, "프로필로 이동", (top.relatives || 0) < 0.3 ? "warn" : "") + cov("항목별 원문", top.field_evidence, "", (top.field_evidence || 0) < 0.3 ? "warn" : "") + "</div></div>"
       + '<div class="card"><h2 style="font-size:20px;font-weight:800;letter-spacing:-.04em;margin-bottom:6px">정보 충실도</h2><p style="font-size:14px;color:var(--mute);margin-bottom:12px">공개 프로필 ' + num(t.profiles) + "명 기준</p>"
       + '<div style="font-size:44px;font-weight:800;letter-spacing:-.05em">' + pct(lv.thin / n) + '</div><p style="font-size:14px;color:var(--ink2);margin:2px 0 6px">이름만 있는 프로필(정보 부족) ' + num(lv.thin) + '명</p><div class="lvl">' + bar + '</div><div class="legend">' + leg + "</div></div></div></section>"
       + '<section class="sec"><h2>먼저 볼 항목</h2><div class="card" style="margin-top:14px">' + iss + "</div>" + (S.issues.length > 4 ? '<p style="margin-top:12px"><a class="link" href="#/quality">전체 ' + S.issues.length + "건 보기 →</a></p>" : "") + "</section>"
