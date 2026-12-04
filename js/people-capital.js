@@ -20,8 +20,14 @@ let companyShown = PAGE;
 function won(value) {
   const amount = Number(value || 0);
   if (!amount) return '—';
-  if (amount >= 1e12) return (amount / 1e12).toFixed(amount >= 1e13 ? 0 : 1) + '조 원';
-  if (amount >= 1e8) return (amount / 1e8).toFixed(amount >= 1e10 ? 0 : 1) + '억 원';
+  if (amount >= 1e12) {
+    const jo = amount / 1e12;
+    return (jo >= 10 ? Math.round(jo).toLocaleString('ko-KR') : jo.toFixed(1)) + '조 원';
+  }
+  if (amount >= 1e8) {
+    const eok = amount / 1e8;
+    return (eok >= 10 ? Math.round(eok).toLocaleString('ko-KR') : eok.toFixed(1)) + '억 원';
+  }
   if (amount >= 1e4) return Math.round(amount / 1e4).toLocaleString('ko-KR') + '만 원';
   return num(amount) + '원';
 }
