@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import hashlib
 import json
 import os
 import re
@@ -939,6 +940,58 @@ def write_static_profile(output, template, person, namesake=False):
     return canonical
 
 
+def bundle_year(value):
+    match = re.search(r"\d{4}", str(value or ""))
+    return int(match.group(0)) if match else None
+
+
+def person_bundle(person):
+    """Ledger-owned person fields in the NewsBoard person-page bundle shape (see assets/nbp/person.js)."""
+    def rows(field, key):
+        out = []
+        for row in person.get(field) or []:
+            label = row if isinstance(row, str) else row.get(key)
+            if label:
+                out.append([label, None if isinstance(row, str) else bundle_year(row.get("start")),
+                            None if isinstance(row, str) else bundle_year(row.get("end")), ""])
+        return out
+    car = {name: value for name, value in {
+        "pos": rows("positions", "role"), "party": rows("party", "name"), "emp": rows("affiliations", "org"),
+        "team": rows("teams", "name"), "edu": rows("educations", "name"), "award": rows("awards", "name"),
+        "occ": rows("occupations", "name")}.items() if value}
+    photo = person.get("photo_url") or ""
+    if photo and not external(photo):
+        photo = SITE_URL + photo.lstrip("/")
+    credit = person.get("photo_credit") or {}
+    out = {
+        "id": person["id"], "n": person.get("name"), "k": person.get("category_kr"),
+        "o": person.get("primary_role") or person.get("primary_org") or "", "d": person.get("description") or "",
+        "b": bundle_year(person.get("birth_date")), "dd": bundle_year(person.get("death_date")),
+        "bp": (person.get("birth_places") or [None])[0],
+        "ph": {"u": photo, "s": photo, "src": person.get("source_url") or "", "lic": credit.get("license") or "",
+               "by": credit.get("author") or "", "o": "wm"} if photo else None,
+        "src": {k: v for k, v in {
+            "wd": "https://www.wikidata.org/wiki/" + person["id"][3:] if person["id"].startswith("wd-") else None,
+            "wiki": person.get("wikipedia_url") or None, "site": person.get("source_url") or None}.items() if v},
+        "car": car}
+    return {k: v for k, v in out.items() if v not in (None, "", [], {})}
+
+
+def write_person_bundles(output, profiles):
+    """data/p/x/NNN.json: the ledger's side of the shared person page. Keys follow NewsBoard ids (wd:Q…)."""
+    shards = collections.defaultdict(dict)
+    for pid, person in profiles.items():
+        if not re.fullmatch(r"wd-Q\d+", pid):
+            continue
+        key = "wd:" + pid[3:]
+        shards[int(hashlib.sha1(key.encode()).hexdigest()[:6], 16) % 256][key] = person_bundle(person)
+    folder = output / "data" / "p" / "x"
+    folder.mkdir(parents=True, exist_ok=True)
+    for index in range(256):
+        (folder / f"{index:03d}.json").write_text(
+            json.dumps(shards.get(index, {}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 RELATION_TYPES = ("career", "school", "region", "family", "work")
 
 
@@ -1490,6 +1543,7 @@ def build(output, commit, spotlight=True):
         if deserves_static_page(pid, person, editorial):
             person["static_profile"] = True
             static_urls.append(write_static_profile(output, template, person, name_count[person["name"]] > 1))
+    write_person_bundles(output, profiles)
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
     (output / "css").mkdir(exist_ok=True)
     for name in ("lets-design-system.css", "people.css"):

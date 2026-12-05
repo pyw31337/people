@@ -166,6 +166,7 @@ def verify(root):
                 "admin/index.html", "admin/admin.css", "admin/admin.js", "admin/auth.js",
                 "data/admin/status.json", "data/admin/history.json"}
     expected.update(f"data/profile-aliases/{i:02x}.json" for i in range(64))
+    expected.update(f"data/p/x/{i:03d}.json" for i in range(256))
     status = read("data/admin/status.json")
     check(status["schema"] == "people_admin_status_v1" and status["totals"]["profiles"] == len(profiles),
           "Admin status disagrees with the published profiles")
