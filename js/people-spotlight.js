@@ -1,7 +1,7 @@
 /* The portal band on the directory home: today's most-reported people.
    Everything here is drawn from data/spotlight.json, which the build fills from
    the newsboard's live collection — no client-side ranking of its own. */
-import { atlasURL, avatar, element, getJSON, icon, link, monogram } from './people-common.js';
+import { avatar, profileURL, element, getJSON, icon, infoTip, link, monogram } from './people-common.js';
 
 const count = (value) => Number(value || 0).toLocaleString('ko-KR');
 
@@ -73,9 +73,9 @@ function spark(history) {
 
 function anchorFor(person, className) {
   const internal = Boolean(person.profile_id);
-  const href = internal ? atlasURL(person.profile_id) : (person.why_url || person.external || '');
+  const href = internal ? profileURL(person.profile_id) + '#s-news' : (person.why_url || person.external || '');
   const node = link(null, href, className);
-  node.setAttribute('aria-label', `${person.name} ${person.category_kr || ''} ${internal ? '관계 지도 열기' : '관련 기사 열기'}`
+  node.setAttribute('aria-label', `${person.name} ${person.category_kr || ''} ${internal ? '왜 지금 · 최신 보도 열기' : '관련 기사 열기'}`
     .replace(/\s+/g, ' ').trim());
   if (!internal) {
     node.target = '_blank';
@@ -86,7 +86,7 @@ function anchorFor(person, className) {
 
 function goLabel(person) {
   const go = element('span', null, 'go');
-  go.append(document.createTextNode(person.profile_id ? '관계 지도' : '기사'), icon(person.profile_id ? 'arrow' : 'external', 12));
+  go.append(document.createTextNode(person.profile_id ? '왜 지금' : '기사'), icon(person.profile_id ? 'arrow' : 'external', 12));
   return go;
 }
 
@@ -241,13 +241,15 @@ export async function renderSpotlight() {
   const note = root.querySelector('#spot-note');
   const home = news.url || 'https://pyw31337.github.io/news/';
   const out = document.createDocumentFragment();
-  out.append(element('span',
-    '‘왜 지금’은 수집된 기사 제목입니다. 분야별 목록은 헤드라인 수에 매체 수의 두 배를 더한 값으로 정렬합니다. ' +
-    '대표 카드에는 서로 다른 분야와 이슈를 우선 표시합니다.', 'note-text'));
   const source = link(news.label || '렛츠뉴스', home, 'note-link');
   source.target = '_blank';
   source.rel = 'noopener';
-  out.append(document.createTextNode(' 출처 · '), source, icon('external', 11));
+  const explain = document.createElement('span');
+  explain.className = 'note-text';
+  explain.append(infoTip(
+    '‘왜 지금’은 수집된 기사 제목입니다. 분야별 목록은 헤드라인 수에 매체 수의 두 배를 더한 값으로 정렬합니다. ' +
+    '대표 카드에는 서로 다른 분야와 이슈를 우선 표시합니다. 출처 · ' + (news.label || '렛츠뉴스'), '왜 지금'));
+  out.append(explain, ' ', source, icon('external', 11));
   note.replaceChildren(out);
 
   root.hidden = false;

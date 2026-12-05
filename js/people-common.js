@@ -411,9 +411,37 @@ export function canonicalProfileURL(person) {
   return new URL(person.static_profile ? 'person/' + person.id + '/' : profileURL(person.id), base).href;
 }
 
+/** ⓘ button whose text appears as a tooltip on hover, keyboard focus, or tap. */
+export function infoTip(text, label = '설명') {
+  const wrap = element('span', null, 'info-tip');
+  const button = element('button', 'i', 'info-tip-btn');
+  button.type = 'button';
+  button.setAttribute('aria-label', label + ': ' + text);
+  const bubble = element('span', text, 'info-tip-bubble');
+  bubble.setAttribute('role', 'tooltip');
+  button.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const open = !wrap.classList.contains('open');
+    document.querySelectorAll('.info-tip.open').forEach((node) => node.classList.remove('open'));
+    wrap.classList.toggle('open', open);
+  });
+  wrap.append(button, bubble);
+  return wrap;
+}
+if (typeof document !== 'undefined') {
+  document.addEventListener('click', () => document.querySelectorAll('.info-tip.open').forEach((node) => node.classList.remove('open')));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') document.querySelectorAll('.info-tip.open').forEach((node) => node.classList.remove('open'));
+  });
+}
+
 export function evidenceBlock(person, label, value, records) {
   const details = element('details', null, 'field-evidence');
-  details.append(element('summary', records.length ? '근거' : '근거 미등록'));
+  const summary = element('summary', 'i', 'info-tip-btn');
+  summary.title = records.length ? '근거 보기' : '근거 미등록';
+  summary.setAttribute('aria-label', summary.title);
+  details.append(summary);
   const list = element('ul', null, 'line-list');
   for (const entry of records) {
     const item = element('li');

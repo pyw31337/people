@@ -1496,7 +1496,7 @@ def build(output, commit, spotlight=True):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")

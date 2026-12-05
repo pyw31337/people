@@ -155,7 +155,7 @@ def verify(root):
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
     expected = {"index.html", "person.html", "work.html", "people.html", "relations.html", "capital.html",
-                "js/people-work.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js",
+                "js/people-work.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js",
                 "manifest.webmanifest", "sitemap.xml", "assets/people.svg",
                 "assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp",
                 "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js",
