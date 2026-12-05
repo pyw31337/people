@@ -720,18 +720,6 @@ body[data-ready="1"] .gantt-b{animation:chart-reveal .7s cubic-bezier(.2,.8,.2,1
 }
 
 /* ── 아카이브 시기별 분석 브리핑 카드 ── */
-.aday-h:has(.archive-analysis-card){display:block}
-.aday-h:has(.archive-analysis-card) .aday-label{display:flex;align-items:baseline;gap:var(--s-2);font-size:var(--fs-sm);font-weight:var(--fw-bold);color:var(--c-ink-2);margin-bottom:var(--s-2)}
-.archive-analysis-card{background:linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);border:1px solid #bfdbfe;border-radius:12px;padding:14px 16px;margin-bottom:14px}
-.aac-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;flex-wrap:wrap}
-.aac-title{font-size:.95rem;font-weight:800;color:#1e3a8a}
-.aac-breakdown{display:flex;gap:6px;flex-wrap:wrap}
-.aac-tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.aac-tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;background:#ffffff;color:#2563eb;border:1px solid #dbeafe}
-.aac-summary{font-size:.82rem;color:#334155;line-height:1.5;margin:0}
-.aac-grounding{margin-top:10px;padding-top:8px;border-top:1px dashed #bfdbfe;font-size:11px;color:#64748b;display:flex;align-items:center;gap:6px}
-.aac-grounding-icon{font-size:13px}
-.aac-grounding-text{line-height:1.35}
 
 /* ── 다중 썸네일 카드 가로 그리드 (PC 4단 -> 태블릿 2단 -> 모바일 1단) ── */
 .acards{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:14px;margin:18px 0;justify-content:center}
@@ -769,3 +757,7 @@ body[data-ready="1"] .gantt-b{animation:chart-reveal .7s cubic-bezier(.2,.8,.2,1
 .wk-m{margin-top:2px;font-size:var(--fs-xs);color:var(--c-ink-3);overflow-wrap:anywhere}
 .wk-src{margin:var(--s-4) 0 0;font-size:var(--fs-xs);color:var(--c-ink-3)}
 a.wk-card:hover .wk-t{text-decoration:underline}
+
+/* 세그먼트 필터: 한 줄이면 캡슐, 두 줄 이상으로 줄바꿈되면 둥근 사각형(lib.js가 .is-wrap 토글) */
+.seg.is-wrap{border-radius:var(--r-lg)}
+.seg.is-wrap .seg-i{border-radius:var(--r-md)}

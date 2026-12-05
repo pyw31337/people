@@ -252,6 +252,21 @@ const NB = (() => {
   const initDragScroll = (root = document) => {
     const sel = '.seg, .toc--bar, .acards, .chips, .filters, .top nav, .tbl-w, [data-drag-scroll]';
     root.querySelectorAll(sel).forEach(enableDragScroll);
+    root.querySelectorAll('.seg').forEach(watchWrap);
+  };
+
+  /* 세그먼트가 두 줄 이상으로 줄바꿈되면 .is-wrap(둥근 사각형), 한 줄이면 캡슐 유지 */
+  const watchWrap = el => {
+    if (el._wrapWatch || !window.ResizeObserver) return;
+    el._wrapWatch = true;
+    const check = () => {
+      const kids = [...el.children];
+      if (!kids.length) return;
+      const wrapped = kids.some(k => k.offsetTop - kids[0].offsetTop > kids[0].offsetHeight * 0.6);
+      el.classList.toggle('is-wrap', wrapped);
+    };
+    new ResizeObserver(check).observe(el);
+    check();
   };
 
   /* 상호작용: 펼치기, 세그먼트 필터, 그래프/행 툴팁 */

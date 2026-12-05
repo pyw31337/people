@@ -1407,43 +1407,11 @@
     const c = {};
     clusters.forEach(x => { const m = (x.lead.d || x.lead.t || '').slice(0, 7); c[m] = (c[m] || 0) + 1; });
 
-    /* 월별 그룹 렌더러 (상단 분석 브리핑 카드 + 근거 기사 목록) */
+    /* 월별 그룹 렌더러 */
     const put = NB.grouper(host, x => (x.lead.d || x.lead.t || '').slice(0, 7), m => {
       const ymLabel = NB.ym(m);
       const totalCount = c[m] || 0;
-      const monthClusters = clusters.filter(cl => (cl.lead.d || cl.lead.t || '').slice(0, 7) === m);
-      const allMonthTokens = new Map();
-      let legalCount = 0, issueCount = 0, policyCount = 0;
-      monthClusters.forEach(cl => {
-        (cl.tokens || []).forEach(tok => allMonthTokens.set(tok, (allMonthTokens.get(tok) || 0) + 1));
-        const cat = cl.lead.cat || inferCat(cl.lead.title);
-        if (cat === '법적') legalCount += 1 + cl.items.length;
-        else if (cat === '논란') issueCount += 1 + cl.items.length;
-        else policyCount += 1 + cl.items.length;
-      });
-      const topTokens = [...allMonthTokens.entries()].sort((a, b) => b[1] - a[1]).slice(0, 4).map(x => x[0]);
-      const mainCat = legalCount > issueCount && legalCount > policyCount ? '사법·수사 이슈' : (issueCount > policyCount ? '의혹·공방 이슈' : '정책·의정 활동');
-      const briefSummary = `${NB.ym(m)} 총 ${totalCount}개 보도 군집이 분석되었으며, 주로 <b>${mainCat}</b> 관련 보도가 집중되었습니다. 아래 목록은 해당 분석의 근거 기사들입니다.`;
-
-      const analysisCardHtml = `
-        <div class="archive-analysis-card">
-          <div class="aac-head">
-            <span class="aac-title">📊 ${ymLabel} 인텔리전스 메타 분석 브리핑</span>
-            <div class="aac-breakdown">
-              ${legalCount ? `<span class="tag tag--danger">사법·수사 ${legalCount}건</span>` : ''}
-              ${issueCount ? `<span class="tag tag--warn">의혹·논란 ${issueCount}건</span>` : ''}
-              ${policyCount ? `<span class="tag tag--info">정책·의정 ${policyCount}건</span>` : ''}
-            </div>
-          </div>
-          <p class="aac-summary">${briefSummary}</p>
-          ${topTokens.length ? `<div class="aac-tags">${topTokens.map(t => `<span class="aac-tag">#${esc(t)}</span>`).join('')}</div>` : ''}
-          <div class="aac-grounding">
-            <span class="aac-grounding-icon">🔎</span>
-            <span class="aac-grounding-text"><b>근거 데이터:</b> 아래 나열된 ${totalCount}개 보도 군집을 1차 팩트로 삼아 본 메타 분석이 도출되었습니다.</span>
-          </div>
-        </div>
-      `;
-      return `${analysisCardHtml}<div class="aday-label">${ymLabel}<small>${totalCount}건</small></div>`;
+      return `<div class="aday-label">${ymLabel}<small>${totalCount}건</small></div>`;
     }, renderCluster);
 
     NB.more(host, clusters.length, step, (a, b) => put(clusters.slice(a, b)));
