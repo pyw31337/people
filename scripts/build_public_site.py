@@ -28,6 +28,7 @@ import sqlite3
 import subprocess
 import sys
 import unicodedata
+import urllib.parse
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
@@ -945,6 +946,19 @@ def bundle_year(value):
     return int(match.group(0)) if match else None
 
 
+def work_rows(person):
+    """Credits as [year, title, role · source, absolute work-page URL]; posters are attached by the page from Culture Flow."""
+    known, rows = set(), []
+    for work in person.get("works") or []:
+        known.add(str(work["title"]))
+        rows.append([work.get("year"), work["title"], " · ".join(x for x in (work.get("role"), work.get("source")) if x),
+                     SITE_URL + "work/" + urllib.parse.quote(work["id"], safe="") + "/"])
+    for work in person.get("notable_works") or []:
+        if str(work["title"]) not in known:
+            rows.append([work.get("year"), work["title"], "대표작", ""])
+    return rows
+
+
 def person_bundle(person):
     """Ledger-owned person fields in the NewsBoard person-page bundle shape (see assets/nbp/person.js)."""
     def rows(field, key):
@@ -973,7 +987,7 @@ def person_bundle(person):
         "src": {k: v for k, v in {
             "wd": "https://www.wikidata.org/wiki/" + person["id"][3:] if person["id"].startswith("wd-") else None,
             "wiki": person.get("wikipedia_url") or None, "site": person.get("source_url") or None}.items() if v},
-        "car": car}
+        "car": car, "wk": work_rows(person)}
     return {k: v for k, v in out.items() if v not in (None, "", [], {})}
 
 
