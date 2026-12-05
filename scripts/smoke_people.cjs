@@ -40,6 +40,13 @@ async function check() {
     assert.ok(await page.locator('#today-schools .stem').count() >= 6, 'school stems are listed');
     assert.ok(await page.locator('#today-regions .stem').count() >= 6, 'region stems are listed');
 
+    /* ── 오늘의 화제 인물 (counted 뉴스보드 archive mentions) ── */
+    await page.locator('#trend[data-state="ready"]').waitFor();
+    assert.ok(await page.locator('#trend-list .trend-row').count() >= 3, 'trending band lists measured people');
+    assert.match(await page.locator('#trend-note').innerText(), /뉴스보드 기사 언급 수 기준 · 측정/, 'trending band names its source and time');
+    const trendLink = await page.locator('#trend-list .trend-why').first().getAttribute('href');
+    assert.ok(/^https:\/\//.test(trendLink), 'trending reason links its source article: ' + trendLink);
+
     /* ── portal spotlight band (built from today's real headlines) ── */
     assert.equal(await page.locator('#spot-leads .lead').count(), 3, 'spotlight shows three lead cards');
     assert.ok(await page.locator('#spot-tabs .tab').count() >= 2, 'spotlight groups people by field');

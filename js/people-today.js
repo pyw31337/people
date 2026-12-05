@@ -1,7 +1,8 @@
 /* Today — the newsroom band (A) plus the catalogue summary (D).
-   Everything is read from data/today.json, data/site.json and data/spotlight.json;
+   Everything is read from data/today.json, data/site.json, data/spotlight.json and
+   data/trending_people.json (counted 뉴스보드 archive mentions);
    no number is computed in the browser. */
-import { avatar, consumeLoginFragment, element, getJSON, infoTip, link, loadSite, profileURL, renderAccount } from './people-common.js';
+import { avatar, consumeLoginFragment, element, getJSON, icon, infoTip, link, loadSite, profileURL, renderAccount } from './people-common.js';
 import { renderSpotlight } from './people-spotlight.js';
 
 const byId = (id) => document.getElementById(id);
@@ -114,12 +115,137 @@ function paintHero(site) {
   ].filter(Boolean).join(' · ');
 }
 
+/* ── 오늘의 화제 인물: counted 뉴스보드 archive mentions, drawn as published ── */
+const SVG = 'http://www.w3.org/2000/svg';
+
+function svgNode(tag, attrs) {
+  const node = document.createElementNS(SVG, tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+  return node;
+}
+
+/** Daily article counts; a day with no archive file is a gap in the line, not a zero. */
+function trendSpark(series, dates) {
+  const values = series.map((value) => (value == null ? null : Number(value)));
+  const top = Math.max(1, ...values.filter((value) => value != null));
+  const width = 112;
+  const height = 28;
+  const step = width / Math.max(values.length - 1, 1);
+  const svg = svgNode('svg', { viewBox: `0 0 ${width} ${height}`, class: 'trend-spark', role: 'img' });
+  const known = values.map((value, index) => [index, value]).filter(([, value]) => value != null);
+  const last = known[known.length - 1];
+  svg.setAttribute('aria-label', `최근 ${values.length}일 일별 기사 언급 수, 마지막 ${dates[last?.[0]] || ''} ${last?.[1] ?? 0}건`);
+  const point = (index, value) => `${(index * step).toFixed(1)},${(height - 2 - (value / top) * (height - 5)).toFixed(1)}`;
+  let run = [];
+  let previous = null;
+  const flush = () => {
+    if (run.length > 1) svg.append(svgNode('polyline', { points: run.join(' '), class: 'trend-spark-line' }));
+    run = [];
+  };
+  values.forEach((value, index) => {
+    if (value == null) return flush();
+    if (previous && previous[0] !== index - 1) {
+      // days without an archive file: a dotted bridge, so the gap reads as "not measured"
+      svg.append(svgNode('polyline', { points: point(...previous) + ' ' + point(index, value), class: 'trend-spark-gap' }));
+    }
+    run.push(point(index, value));
+    previous = [index, value];
+  });
+  flush();
+  if (last) {
+    svg.append(svgNode('circle', { cx: (last[0] * step).toFixed(1), cy: (height - 2 - (last[1] / top) * (height - 5)).toFixed(1), r: 2.2, class: 'trend-spark-dot' }));
+  }
+  return svg;
+}
+
+function changeMark(person) {
+  const dir = person.change_dir;
+  const mark = element('span', null, 'trend-change ' + (dir === 'up' || dir === 'new' ? 'is-up' : dir === 'down' ? 'is-down' : 'is-flat'));
+  if (dir === 'up' || dir === 'down') {
+    const svg = svgNode('svg', { viewBox: '0 0 12 12', width: 10, height: 10, 'aria-hidden': 'true', class: 'icon' });
+    svg.append(svgNode('path', { d: dir === 'up' ? 'M6 10V2M2.5 5.5 6 2l3.5 3.5' : 'M6 2v8M2.5 6.5 6 10l3.5-3.5', fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+    mark.append(svg);
+  }
+  mark.append(document.createTextNode(person.change_rate.replace(/^[+-]/, '')));
+  mark.setAttribute('aria-label', `직전 7일(${num(person.articles_prev_7d)}건) 대비 ${person.change_rate}`);
+  return mark;
+}
+
+function shortDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+  return match ? `${Number(match[2])}.${Number(match[3])}` : '';
+}
+
+function longDate(value) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
+  return match ? `${Number(match[2])}월 ${Number(match[3])}일` : '';
+}
+
+function trendRow(person, index, dates) {
+  const li = element('li', null, 'trend-row');
+  li.append(element('span', String(index + 1).padStart(2, '0'), 'trend-rank num'));
+  const who = link(null, profileURL(person.id) + '#s-news', 'trend-who');
+  who.append(avatar(person.name, person.photo_url, 'avatar trend-face'));
+  const names = element('span', null, 'trend-names');
+  names.append(element('b', person.name), element('span', [person.category_kr, person.role].filter(Boolean).join(' · '), 'trend-role'));
+  who.append(names);
+
+  const score = element('span', null, 'trend-score');
+  const value = element('b', String(person.trend_score), 'num');
+  value.setAttribute('aria-label', `화제도 ${person.trend_score}`);
+  score.append(value, changeMark(person));
+
+  const why = link(null, person.why_url, 'trend-why');
+  why.target = '_blank';
+  why.rel = 'noopener';
+  why.append(element('span', person.why, 'trend-why-title'));
+  const meta = element('span', null, 'trend-why-meta num');
+  meta.append(`${num(person.articles_7d)}건 · ${num(person.outlets_7d)}개 언론사`,
+    [person.why_press, shortDate(person.why_date)].filter(Boolean).length ? ' · ' + [person.why_press, shortDate(person.why_date)].filter(Boolean).join(' ') : '',
+    icon('external', 11));
+  why.append(meta);
+
+  li.append(who, score, trendSpark(person.sparkline, dates), why);
+  return li;
+}
+
+function stampKST(value) {
+  const date = value ? new Date(value) : null;
+  if (!date || !Number.isFinite(date.valueOf())) return '';
+  return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(date);
+}
+
+async function renderTrending() {
+  const band = byId('trend');
+  let data;
+  try {
+    data = await getJSON('data/trending_people.json');
+  } catch {
+    return;  // no measured file in this build: the band stays hidden
+  }
+  const people = data?.people || [];
+  if (!people.length) return;
+  const source = data.source || {};
+  byId('trend-sub').textContent = `${longDate(source.window_end)} 기준 최근 7일 동안 뉴스보드 이슈에 이름이 오른 기사 수로 줄을 세웠습니다. 화제도는 1위를 100으로 둔 비율이고, 증감은 직전 7일과 비교한 값입니다.`;
+  byId('trend-list').replaceChildren(...people.map((person, index) => trendRow(person, index, data.dates || [])));
+  const note = byId('trend-note');
+  const gaps = (source.days_without_archive || []).length;
+  const text = `ⓘ 뉴스보드 기사 언급 수 기준 · 측정 ${stampKST(data.measured_at)} · 그래프는 최근 ${num((data.dates || []).length)}일 일별 건수` + (gaps ? `(아카이브가 없는 ${num(gaps)}일은 점선)` : '');
+  const sourceLink = link(source.label || '뉴스보드', source.url || 'https://pyw31337.github.io/news/', 'trend-note-link');
+  sourceLink.target = '_blank';
+  sourceLink.rel = 'noopener';
+  note.replaceChildren(element('span', text), ' · ', sourceLink);
+  band.hidden = false;
+  band.dataset.state = 'ready';
+}
+
 async function init() {
   if (redirectDirectoryHash()) return;
   if (redirectFocus()) return;
   consumeLoginFragment();
   renderAccount(byId('account'));
   renderSpotlight();  // the newsroom band loads on its own
+  renderTrending();
   try {
     const [site, today] = await Promise.all([loadSite(), getJSON('data/today.json')]);
     paintHero(site);

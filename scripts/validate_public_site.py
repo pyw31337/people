@@ -281,6 +281,29 @@ def verify(root):
         check(int(band.get("people") or 0) >= seen, "Spotlight people count is smaller than what it lists")
         expected.add("data/spotlight.json")
 
+    # Home 「오늘의 화제 인물」: counted 뉴스보드 archive mentions (RULE #75). Every
+    # number must trace back to the series it was counted from.
+    if "data/trending_people.json" in public:
+        trend = read("data/trending_people.json")
+        check(trend.get("schema") == 1 and bool(trend.get("measured_at")), "Trending band has no measurement time")
+        src = trend.get("source") or {}
+        check(src.get("url", "").startswith("https://") and src.get("archive_index", "").startswith("https://"),
+              "Trending band must cite the newsboard archive")
+        check(int(src.get("days_counted") or 0) >= 7, "Trending band counted fewer than 7 archive days")
+        dates = trend.get("dates") or []
+        people = trend.get("people") or []
+        check(bool(people) and bool(dates), "Trending band is empty")
+        top = max((p["articles_7d"] for p in people), default=0)
+        for p in people:
+            check(p["id"] in profiles and p["name"] == profiles[p["id"]]["name"], f"Trending row is not a published profile: {p['id']}")
+            series = p.get("sparkline") or []
+            check(len(series) == len(dates), f"Trending sparkline does not match its dates: {p['name']}")
+            recent = sum(v for v in series[-7:] if v is not None)
+            check(recent == p["articles_7d"] >= 1, f"Trending 7-day count is not the sum of its series: {p['name']}")
+            check(p["trend_score"] == round(p["articles_7d"] / top * 100), f"Trending score is not derived from counts: {p['name']}")
+            check(bool(p.get("why")) and p.get("why_url", "").startswith("https://"), f"Trending row without a source article: {p['name']}")
+        expected.add("data/trending_people.json")
+
     # 4-menu portal data: today's summary and the DART capital view.
     today = read("data/today.json")
     check(today["schema"] == 1 and today["counts"]["profiles"] == len(profiles), "Today summary total mismatch")

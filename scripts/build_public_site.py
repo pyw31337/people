@@ -1229,6 +1229,59 @@ def stem_index(clusters, profiles, limit=8, member_limit=5):
     return out
 
 
+
+def public_trending(profiles: dict) -> dict | None:
+    """data/trending_people.json → the home 「오늘의 화제 인물」 band.
+
+    The repo file is written by scripts/build_trending_people.py from counted
+    뉴스보드 archive records. Only people with a published profile are kept, and
+    the shared `source`/`measured_at` are lifted to the top so each row stays small.
+    """
+    path = DATA / "trending_people.json"
+    if not path.exists():
+        return None
+    rows = [row for row in load(path) if isinstance(row, dict) and row.get("id") in profiles]
+    if not rows or not rows[0].get("measured_at") or not isinstance(rows[0].get("source"), dict):
+        return None
+    source = rows[0]["source"]
+    people = []
+    for row in rows:
+        metrics = row.get("metrics") or {}
+        people.append({
+            "id": row["id"],
+            "name": profiles[row["id"]]["name"],
+            "category_kr": clean(row.get("category_kr")),
+            "role": clean(row.get("role")),
+            "photo_url": row.get("photo_url") or "",
+            "trend_score": int(row.get("trend_score") or 0),
+            "change_rate": clean(row.get("change_rate")),
+            "change_dir": clean(row.get("change_dir")),
+            "articles_7d": int(metrics.get("news_articles_7d") or 0),
+            "articles_prev_7d": int(metrics.get("news_articles_prev_7d") or 0),
+            "outlets_7d": int(metrics.get("outlets_7d") or 0),
+            "why": clean(row.get("why_hot")),
+            "why_url": external(row.get("why_url")),
+            "why_press": clean(row.get("why_press")),
+            "why_date": clean(row.get("why_date")),
+            "sparkline": row.get("sparkline") or [],
+        })
+    return {
+        "schema": 1,
+        "measured_at": rows[0]["measured_at"],
+        "dates": rows[0].get("sparkline_dates") or [],
+        "source": {
+            "label": clean(source.get("label")),
+            "url": external(source.get("url")),
+            "archive_index": external(source.get("archive_index")),
+            "window_start": clean(source.get("window_start")),
+            "window_end": clean(source.get("window_end")),
+            "days_counted": len(source.get("days_counted") or []),
+            "days_without_archive": list(source.get("days_without_archive") or []),
+            "method": clean(source.get("method")),
+        },
+        "people": people,
+    }
+
 def build(output, commit, spotlight=True):
     editorial = load(DATA / "editorial_people.json")
     labels = load(DATA / "qid_labels.json") if (DATA / "qid_labels.json").exists() else {}
@@ -1713,6 +1766,10 @@ def build(output, commit, spotlight=True):
     quality_path = DATA / "observability" / "catalog-quality.json"
     if quality_path.exists():
         emit(output, "data/observability/catalog-quality.json", load(quality_path))
+
+    trending = public_trending(profiles)
+    if trending:
+        emit(output, "data/trending_people.json", trending)
 
     band = None
     if spotlight:
