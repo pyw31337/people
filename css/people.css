@@ -27,6 +27,11 @@
   --region: #6d4bd8;
   --family: #b3244a;
   --work: #a16207;
+  --edu-low: #2f8f6b;
+  --group: #0e7490;
+  --assembly: #9a3412;
+  --party: #be185d;
+  --born: #52525b;
 
   --r-sm: 6px;
   --r-md: 10px;
@@ -492,6 +497,11 @@ a.mini:hover { background: var(--paper); }
 .t-region { color: var(--region); }
 .t-family { color: var(--family); }
 .t-work { color: var(--work); }
+.t-elementary, .t-middle, .t-high { color: var(--edu-low); }
+.t-dept, .t-cohort, .t-training { color: var(--group); }
+.t-assembly { color: var(--assembly); }
+.t-party { color: var(--party); }
+.t-born { color: var(--born); }
 
 .canvas { position: relative; min-height: 460px; background-image: radial-gradient(rgba(11, 18, 32, .055) 1px, transparent 1px); background-size: 26px 26px; background-position: 0 0; }
 .canvas svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }

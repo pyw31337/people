@@ -2,13 +2,13 @@
    next people all come from published profile records; a DART disclosure adds
    co-executive nodes only when the identity was verified at build time. */
 import {
-  avatar, clusterMembers, consumeLoginFragment, element, getJSON, icon, link, loadProfile, profileURL, renderAccount
+  avatar, clusterMembers, groupMembers, consumeLoginFragment, element, getJSON, icon, link, loadProfile, profileURL, renderAccount
 } from './people-common.js';
-import { TYPES, relationSummary, relationsOf, renderAtlas, renderDetail } from './people-atlas.js';
+import { GROUP_KINDS, SCHOOL_KINDS, TYPES, relationSummary, relationsOf, renderAtlas, renderDetail } from './people-atlas.js';
 import { ROW, SearchIndex } from './people-search.js';
 
 const byId = (id) => document.getElementById(id);
-const TYPE_ORDER = ['career', 'school', 'region', 'family', 'work', 'capital'];
+const TYPE_ORDER = ['career', 'elementary', 'middle', 'high', 'school', 'dept', 'cohort', 'training', 'assembly', 'party', 'born', 'region', 'family', 'work', 'capital'];
 const state = { id: '', person: null, types: new Set(TYPE_ORDER), selected: '', extraNodes: [], peers: [] };
 const index = new SearchIndex();
 let capital = null;
@@ -107,8 +107,10 @@ function nodeRows(rows, emptyText) {
 
 async function paintNext(node) {
   const token = ++nextToken;
-  if (node && (node.type === 'school' || node.type === 'region')) {
-    const { members, total } = await clusterMembers(node.type, [node.label], state.id);
+  if (node && (SCHOOL_KINDS.includes(node.type) || node.type === 'region' || GROUP_KINDS.includes(node.type))) {
+    const { members, total } = GROUP_KINDS.includes(node.type)
+      ? await groupMembers(node.type, node.label, state.id)
+      : await clusterMembers(node.type === 'region' ? 'region' : 'school', [node.label], state.id);
     if (token !== nextToken) return;
     byId('rel-next-count').textContent = total ? `${node.label} ${total.toLocaleString('ko-KR')}명 중` : '';
     nodeRows(members.slice(0, 14).map((member) => ({ ...member, note: node.label })), '이 줄기에서 공개된 다른 인물이 없습니다.');

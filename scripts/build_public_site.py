@@ -737,6 +737,26 @@ def short(value, limit):
     return text[:limit]
 
 
+KOREAN_FIRST = 100000
+KOREAN_COUNTRY = ("대한민국", "한국", "조선", "대한제국", "일제강점기", "고려", "신라", "백제", "고구려", "가야")
+KOREAN_SOURCES = {"newsboard_people_bio", "elite_network", "dart_institutional", "public_wikipedia_medical",
+                  "wikipedia_medical", "wikidata_korean_culture_creators", "wikidata_korean_scholars_scientists",
+                  "wikidata_korean_jurists"}
+
+
+def is_korean(p):
+    """Korean people first in the directory. A transliterated foreign name carries a space or a middle dot
+    ("가가와 도요히코"), and legacy imports defaulted `country` to 대한민국, so the name shape is checked first;
+    then the country field decides when it exists, else only Korean-only source lists and Assembly members count."""
+    name = p.get("name") or ""
+    if not re.fullmatch(r"[가-힣]{2,5}", name):
+        return False
+    country = p.get("country") or ""
+    if country:
+        return any(token in country for token in KOREAN_COUNTRY)
+    return bool(p.get("assembly")) or p.get("source") in KOREAN_SOURCES
+
+
 def search_row(p, editorial_ids):
     role = short(p.get("description", ""), 64)
     edu = short((p.get("educations") or [""])[0], 22)
@@ -746,6 +766,8 @@ def search_row(p, editorial_ids):
             + 20 * min(len(p.get("awards", [])), 4) + (60 if p.get("occupations") else 0))
     if p.get("info_level") == "thin":
         rank //= 4          # same match quality: identified profiles first, name-only entries last
+    if is_korean(p):
+        rank += KOREAN_FIRST   # a Korean directory lists Korean people first; popularity orders within each side
     return [p["id"], p["name"], p["category"], (p.get("aliases") or [])[:12], role, edu, birth, rank,
             p.get("photo_url", ""), (p.get("birth_date") or "")[:4], p.get("primary_org", ""),
             p.get("educations", []), p.get("birth_places", []), p.get("occupations", []),
@@ -1004,6 +1026,86 @@ def write_person_bundles(output, profiles):
     for index in range(256):
         (folder / f"{index:03d}.json").write_text(
             json.dumps(shards.get(index, {}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+
+# ── Finer relation groups: career, school, cohort, assembly term, party, birth year ─────────
+GROUP_KINDS = ("training", "dept", "cohort", "assembly", "party", "born")
+SCHOOL_WORD = r"([가-힣A-Za-z·]+(?:대학교|대학))"
+DEPT_LINE = re.compile(SCHOOL_WORD + r"(?:\s*대학원)?\s+(?:[가-힣]+(?:대학|학부)\s+)?([가-힣]+(?:학과|학부|전공))")
+YEONSU = re.compile(r"사법연수원[^\n,]{0,12}?(?:제\s*)?(\d{1,2})\s*기")
+HAKBUN = re.compile(r"(\d{2})\s*학번")
+
+
+def group_labels(profile):
+    out = []
+    asm = profile.get("assembly") or {}
+    lines = [clean(x) for x in (asm.get("career") or []) if isinstance(x, str)]
+    lines += [clean(profile.get(k) or "") for k in ("description", "primary_role")]
+    text = "\n".join(lines)
+    if "사법연수원" in text:
+        out.append(("training", "사법연수원"))
+        if m := YEONSU.search(text):
+            out.append(("training", f"사법연수원 {int(m.group(1))}기"))
+    for line in lines:
+        if m := DEPT_LINE.search(line):
+            school, dept = m.group(1), m.group(2)
+            out.append(("dept", f"{school} {dept}"))
+            if h := HAKBUN.search(line):
+                out.append(("cohort", f"{school} {dept} {h.group(1)}학번"))
+    periods = profile.get("edu_periods")
+    for school, span in (periods.items() if isinstance(periods, dict) else []):
+        if isinstance(span, list) and span and isinstance(span[0], int):
+            out.append(("cohort", f"{school} {span[0]}년 입학"))
+    for age in asm.get("ages") or []:
+        out.append(("assembly", f"제{age}대 국회의원"))
+    if asm:
+        out.append(("assembly", "역대 국회의원"))
+        if asm.get("reelect"):
+            out.append(("assembly", f"{asm['reelect']} 국회의원"))
+    parties = profile.get("party") or []
+    for row in parties if isinstance(parties, list) else [parties]:
+        name = clean(row.get("name") if isinstance(row, dict) else row)
+        if name:
+            out.append(("party", name))
+    if asm.get("party"):
+        out.append(("party", clean(asm["party"])))
+    year = (profile.get("birth_date") or "")[:4]
+    if year.isdigit() and 1000 < int(year) <= 2026:
+        out.append(("born", f"{year}년생"))
+    seen, unique = set(), []
+    for item in out:
+        if item not in seen:
+            seen.add(item)
+            unique.append(list(item))
+    return unique
+
+
+def apply_groups(profiles, limit=60):
+    """Attach `groups` to every profile and return the member index for groups of two or more."""
+    members = collections.defaultdict(list)
+    for pid, profile in profiles.items():
+        groups = group_labels(profile)
+        if groups:
+            profile["groups"] = groups
+        for kind, label in groups:
+            members[(kind, label)].append(pid)
+    index = {kind: [] for kind in GROUP_KINDS}
+    for (kind, label), ids in members.items():
+        if len(ids) < 2:
+            continue
+        ids.sort(key=lambda pid: -(profiles[pid].get("sitelinks") or 0))
+        index[kind].append({"group": label, "count": len(ids),
+                            "members": [{"id": pid, "name": profiles[pid]["name"]} for pid in ids[:limit]]})
+    for kind in index:
+        index[kind].sort(key=lambda row: (-row["count"], row["group"]))
+    keep = {key for rows in index.values() for key in (row["group"] for row in rows)}
+    for profile in profiles.values():
+        if "groups" in profile:
+            profile["groups"] = [g for g in profile["groups"] if g[1] in keep]
+            if not profile["groups"]:
+                del profile["groups"]
+    return index
 
 
 RELATION_TYPES = ("career", "school", "region", "family", "work")
@@ -1513,6 +1615,7 @@ def build(output, commit, spotlight=True):
     newsboard_linked = apply_newsboard(profiles)
     for profile in profiles.values():
         profile["info_level"] = info_level(profile)
+    group_index = apply_groups(profiles)
     coverage = coverage_report(profiles)
     works = catalog_works(load(DATA / "editorial_works.json"), catalog_snapshot, catalog_bridge, profiles, aliases, external)
     disclosed = dart_history(catalog_snapshot, catalog_bridge, profiles)
@@ -1686,6 +1789,7 @@ def build(output, commit, spotlight=True):
                 public_clusters[key].append({"cluster": cluster["cluster"], "count": cluster["count"],
                                              "members": list(linked.values())})
     emit(output, "data/people_clusters.json", public_clusters)
+    emit(output, "data/people_groups.json", {"kinds": group_index})
     holdings_path = DATA / "capital_holdings.json"
     capital = capital_report(catalog_snapshot, catalog_bridge, profiles, aliases,
                              holdings=load(holdings_path) if holdings_path.exists() else {})

@@ -500,10 +500,13 @@ function renderList() {
   return renderSearchList();
 }
 
+/* build_public_site.py adds this to the rank of every Korean profile, so rank alone tells the two sides apart. */
+const KOREAN_FIRST = 100000;
+
 function sortRows(rows, ranked) {
   const ordered = [...rows];
   if (state.sort === 'name') {
-    ordered.sort((a, b) => a.name.localeCompare(b.name, 'ko'));
+    ordered.sort((a, b) => Number(b.rank >= KOREAN_FIRST) - Number(a.rank >= KOREAN_FIRST) || Number(/^[가-힣]/.test(b.name)) - Number(/^[가-힣]/.test(a.name)) || a.name.localeCompare(b.name, 'ko'));
   } else if (state.sort === 'photo') {
     ordered.sort((a, b) => (b.photo ? 1 : 0) - (a.photo ? 1 : 0) || b.score - a.score || b.rank - a.rank);
   } else {
