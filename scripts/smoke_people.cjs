@@ -195,8 +195,8 @@ async function check() {
     await page.locator('#app .sec').first().waitFor();
     assert.ok(await page.locator('#app .sec').count() >= 1, 'profile renders NewsBoard sections');
     await page.locator('#s-works').waitFor();
-    assert.ok(await page.locator('#s-works a[href^="work/"]').count() >= 1, 'filmography links to work pages');
-    await page.locator('#s-works a[href^="work/"]', { hasText: '기생충' }).first().click();
+    assert.ok(await page.locator('#s-works a[href*="/work/"]').count() >= 1, 'filmography links to work pages');
+    await page.locator('#s-works a[href*="/work/"]', { hasText: '기생충' }).first().click();
     await page.waitForURL('**/work/parasite-2019/');
     await page.getByRole('heading', { name: '기생충', exact: true }).waitFor();
     await page.goBack();
