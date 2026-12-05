@@ -1106,8 +1106,8 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 .info-tip-btn { display: inline-grid; place-items: center; width: 16px; height: 16px; padding: 0; border: 1px solid var(--faint); border-radius: 50%; background: #fff; color: var(--faint); font: italic 700 10px/1 Georgia, serif; cursor: pointer; list-style: none; }
 .info-tip-btn::-webkit-details-marker { display: none; }
 .info-tip-btn:hover, .info-tip-btn:focus-visible, .info-tip.open .info-tip-btn, details[open] > .info-tip-btn { border-color: var(--accent); color: var(--accent); }
-.info-tip-bubble { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 30; width: max-content; max-width: min(280px, 78vw); padding: 8px 10px; border-radius: var(--r-sm); background: var(--ink); color: #fff; font-weight: 500; font-size: 12px; line-height: 1.5; font-style: normal; text-align: left; letter-spacing: 0; white-space: normal; transform: translateX(-50%); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .12s; }
-.info-tip:hover .info-tip-bubble, .info-tip:focus-within .info-tip-bubble, .info-tip.open .info-tip-bubble { opacity: 1; visibility: visible; }
+.info-tip-bubble { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 30; width: max-content; max-width: min(280px, 78vw); padding: 8px 10px; border-radius: var(--r-sm); background: var(--ink); color: #fff; font-weight: 500; font-size: 12px; line-height: 1.5; font-style: normal; text-align: left; letter-spacing: 0; white-space: normal; transform: translateX(-50%); display: none; pointer-events: none; }
+.info-tip:hover .info-tip-bubble, .info-tip:focus-within .info-tip-bubble, .info-tip.open .info-tip-bubble { display: block; }
 .profile-section > h2 .info-tip-btn { width: 18px; height: 18px; font-size: 11px; }
 .field-evidence { display: inline-block; margin-block: 0; }
 .field-evidence[open] { display: block; margin-block: 4px; }

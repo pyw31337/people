@@ -1,6 +1,6 @@
 /* Why-now news layer: reads the person's article bundle published by NewsBoard
    (data/p/x/NNN.json, 256 shards by SHA-1 of "wd:Q…") straight from the browser. */
-import { element, icon, infoTip, link } from './people-common.js';
+import { element, infoTip, link } from './people-common.js';
 
 const NEWS_ROOT = 'https://pyw31337.github.io/news/';
 const num = (value) => Number(value || 0).toLocaleString('ko-KR');
@@ -116,23 +116,36 @@ export async function renderNewsBlock(host, person, row) {
     host.append(chips);
   }
 
-  const groups = new Map();
-  for (const a of articles.slice(0, 40)) {
-    const k = dayKey(a.t);
-    if (!groups.has(k)) groups.set(k, []);
-    groups.get(k).push(a);
-  }
-  for (const [k, list] of groups) {
-    const day = element('section', null, 'news-day');
-    day.append(element('h3', dayText(k)));
-    const grid = element('div', null, 'news-grid');
-    grid.append(...list.map(card));
-    day.append(grid);
-    host.append(day);
-  }
-  const more = link(null, personURL + '#s-news', 'btn');
-  more.target = '_blank'; more.rel = 'noopener';
-  more.append(`뉴스보드에서 ${num(total)}건 전체 보기`, icon('external', 13));
+  const feed = element('div', null, 'news-feed');
+  host.append(feed);
+  let shown = 0;
+  const STEP = 15;
+  const paint = () => {
+    const next = articles.slice(shown, shown + STEP);
+    const groups = new Map();
+    for (const a of next) {
+      const k = dayKey(a.t);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(a);
+    }
+    for (const [k, list] of groups) {
+      let day = feed.querySelector(`[data-day="${k}"]`);
+      if (!day) {
+        day = element('section', null, 'news-day');
+        day.dataset.day = k;
+        day.append(element('h3', dayText(k)), element('div', null, 'news-grid'));
+        feed.append(day);
+      }
+      day.querySelector('.news-grid').append(...list.map(card));
+    }
+    shown += next.length;
+    more.hidden = shown >= articles.length;
+    more.textContent = `기사 더 보기 (${num(shown)} / ${num(articles.length)})`;
+  };
+  const more = element('button', '', 'btn news-more');
+  more.type = 'button';
+  more.addEventListener('click', paint);
   host.append(more);
+  paint();
   return true;
 }
