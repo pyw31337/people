@@ -1,9 +1,9 @@
 {
-  "status": "PARTIAL",
-  "successful_queries": 1,
+  "status": "COLLECTED",
+  "successful_queries": 3,
   "attempted_queries": 3,
   "daily_added_count": 0,
-  "last_checked_kst": "2026-12-05T02:18:33.034971+09:00",
-  "total_people_indexed": 118121,
-  "database_storage_mb": 54.9
+  "last_checked_kst": "2026-12-05T11:31:10.647397+09:00",
+  "total_people_indexed": 119014,
+  "database_storage_mb": 57.6
 }
