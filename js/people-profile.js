@@ -1,6 +1,7 @@
+import { renderNewsBlock } from './people-news.js';
 import {
   avatar, canonicalProfileURL, categoryClass, clusterMembers, consumeLoginFragment, correctionLink,
-  directoryURL, element, evidenceBlock, evidenceFor, getJSON, icon, link,
+  directoryURL, element, evidenceBlock, evidenceFor, getJSON, icon, infoTip, link,
   loadProfile, monogram, periodText, portrait, privateFetch, profileURL, readWatch, renderAccount, searchURL, sourceLink,
   toggleWatch, validId, workButton, workURL
 } from './people-common.js';
@@ -23,8 +24,8 @@ function section(id, title, lede) {
   node.id = id;
   const head = element('h2', title);
   head.tabIndex = -1;
+  if (lede) head.append(' ', infoTip(lede, title));
   node.append(head);
-  if (lede) node.append(element('p', lede, 'section-lede'));
   return node;
 }
 
@@ -133,27 +134,28 @@ function historySection(person) {
 }
 
 function factItems(person, field, label, values, href, note) {
-  const list = element('ul', null, 'fact-list');
+  const list = element('ul', null, 'fact-list card-grid');
   for (const value of values) {
-    const item = element('li');
-    item.append(href ? link(value, href(value), 'inline-link') : element('span', value));
+    const item = element('li', null, 'info-card');
+    item.append(href ? link(value, href(value), 'inline-link card-title') : element('b', value, 'card-title'));
     const extra = note?.(value);
-    if (extra) item.append(' ', element('span', extra, 'quiet'));
+    if (extra) item.append(element('span', extra, 'card-sub'));
     item.append(evidenceBlock(person, label, value, evidenceFor(person, field, value)));
     list.append(item);
   }
   return list;
 }
 
-/** Dated career rows (positions, party, affiliations, teams): label, detail, years, sources. */
+/** Dated career cards (positions, party, affiliations, teams): period small and gray, bold title, gray detail. */
 function datedList(person, field, label, rows, pick) {
-  const list = element('ul', null, 'fact-list dated-list');
+  const list = element('ul', null, 'fact-list dated-list card-grid');
   for (const row of rows) {
     const name = row[pick];
-    const item = element('li');
-    item.append(element('span', name, 'dated-name'));
-    const note = [row.detail, periodText(row.start, row.end)].filter(Boolean).join(' · ');
-    if (note) item.append(' ', element('span', note, 'quiet'));
+    const item = element('li', null, 'info-card');
+    const period = periodText(row.start, row.end);
+    if (period) item.append(element('span', period, 'card-period'));
+    item.append(element('b', name, 'card-title'));
+    if (row.detail) item.append(element('span', row.detail, 'card-sub'));
     item.append(evidenceBlock(person, label, name, evidenceFor(person, field, name)));
     list.append(item);
   }
@@ -212,24 +214,18 @@ function assemblySection(person) {
   return block;
 }
 
-/** NewsBoard owns the news layer; here only a summary line and deep links (no copied headlines). */
+/** Why-now news: headlines come from the NewsBoard bundle (loaded in the browser); the originals stay there. */
 function newsSection(person) {
   const row = person.newsboard;
   if (!row) return null;
-  const root = 'https://pyw31337.github.io/news/person/?' + new URLSearchParams({ id: 'wd:' + person.id.slice(3) });
-  const block = section('s-news', '뉴스보드 연동', '보도·발언·관계의 원본은 뉴스보드이며, 여기에는 요약과 링크만 둡니다.');
-  const summary = row.n
-    ? '뉴스보드가 수집한 보도 ' + row.n.toLocaleString('ko-KR') + '건' + (row.press ? ' · 언론사 ' + row.press.toLocaleString('ko-KR') + '곳' : '') + (row.last ? ' · 최근 ' + row.last : '')
-    : '뉴스보드에 인물 페이지가 있습니다. 수집된 보도는 아직 없습니다.';
-  block.append(element('p', summary, 'prose'));
-  const links = element('p');
-  const entries = [['뉴스보드 인물 페이지', root]];
-  if (row.n) entries.push(['보도·사건사고', root + '#s-news'], ['발언 비교', root + '#s-q']);
-  for (const [label, url] of entries) {
-    if (links.childNodes.length) links.append(' · ');
-    links.append(sourceLink(label, url));
-  }
-  block.append(links);
+  const block = section('s-news', '왜 지금 뜨는가 · 최신 보도',
+    '기사 제목과 링크는 뉴스보드가 수집한 것이며, 원문은 각 언론사에 있습니다. 출처 · 뉴스보드');
+  const host = element('div', null, 'news-block');
+  host.append(element('p', '뉴스를 불러오는 중입니다.', 'quiet'));
+  block.append(host);
+  renderNewsBlock(host, person, row).catch(() => {
+    host.replaceChildren(element('p', '뉴스를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.', 'quiet'));
+  });
   return block;
 }
 
@@ -637,10 +633,12 @@ function renderSections(person) {
   sources.append(correctionLink(person, '프로필'));
   sources.append(element('p', '공개 배포에는 재산·범죄·체납 같은 비공개 등급 자료가 포함되지 않습니다.', 'quiet'));
 
-  sections.push(bio, career);
+  const news = newsSection(person);
+  sections.push(bio);
+  if (news) sections.push(news);
+  sections.push(career);
   const assembly = assemblySection(person);
   if (assembly) sections.push(assembly);
-  const news = newsSection(person);
   if (person.history?.count) sections.push(historySection(person));
   if (person.activities?.length) {
     const activity = section('s-activity', '의정활동');
@@ -662,7 +660,6 @@ function renderSections(person) {
   if (person.educations?.length) sections.push(school);
   if (person.birth_places?.length) sections.push(region);
   if (relatives.length) sections.push(family);
-  if (news) sections.push(news);
   sections.push(sources);
 
   if (privateData?.facts) {
@@ -736,7 +733,8 @@ function privateSection(person) {
   if (!asset.length && !crime.length && !tax.length && !family.length) {
     block.append(element('p', '비공개 원장에도 이 인물의 재산·범죄·체납 기록이 없습니다.', 'quiet'));
   }
-  block.append(element('p', '출처 · ' + [...new Set([...asset, ...crime, ...tax, ...family].map((row) => row.src).filter(Boolean))].join(' · '), 'quiet'));
+  const srcNames = [...new Set([...asset, ...crime, ...tax, ...family].map((row) => row.src).filter(Boolean))].join(' · ');
+  if (srcNames) block.querySelector('h2').append(' ', infoTip('출처 · ' + srcNames, '출처'));
   return block;
 }
 

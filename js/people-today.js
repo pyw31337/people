@@ -1,7 +1,7 @@
 /* Today — the newsroom band (A) plus the catalogue summary (D).
    Everything is read from data/today.json, data/site.json and data/spotlight.json;
    no number is computed in the browser. */
-import { avatar, consumeLoginFragment, element, getJSON, link, loadSite, profileURL, renderAccount } from './people-common.js';
+import { avatar, consumeLoginFragment, element, getJSON, infoTip, link, loadSite, profileURL, renderAccount } from './people-common.js';
 import { renderSpotlight } from './people-spotlight.js';
 
 const byId = (id) => document.getElementById(id);
@@ -58,8 +58,9 @@ function renderStems(stems) {
 
 function statCell(label, value, note) {
   const cell = element('div');
-  cell.append(element('b', value, 'num'), element('span', label));
-  if (note) cell.append(element('span', note, 'stat-note'));
+  const name = element('span', label);
+  if (note) name.append(' ', infoTip(note, label));
+  cell.append(element('b', value, 'num'), name);
   return cell;
 }
 
@@ -88,7 +89,7 @@ function paintSummary(site, today) {
     statCell('공시-프로필 연결', num(capital.linked_people) + '명', '신원이 일치한 경우만')
   );
   const next = element('p', null, 'next-collect');
-  next.append(element('b', '다음 수집'), `사진 없는 ${num(total - photos)}명 · 동명이인 페이지`);
+  next.append(element('b', '다음 수집'), infoTip(`사진 없는 ${num(total - photos)}명 · 동명이인 페이지`, '다음 수집'));
   byId('next-collect').replaceWith(next);
   byId('summary').hidden = false;
   byId('portal-people').textContent = num(total);
