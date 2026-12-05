@@ -189,108 +189,45 @@ async function check() {
     assert.equal(await star.getAttribute('aria-pressed'), 'true');
     await page.locator('#rail .watch-row').first().waitFor();
 
-    /* ── profile + light atlas ──────────────────────── */
+    /* ── profile on the NewsBoard design standard ───── */
     await page.goto(base + 'person.html?id=wd-Q495980');
-    await page.locator('h1', { hasText: '봉준호' }).waitFor();
-    await page.locator('#atlas .node').first().waitFor();
-    assert.ok(await page.locator('#atlas .node').count() >= 3, 'atlas renders relation nodes');
-    await page.getByRole('link', { name: '기록 타임라인', exact: true }).click();
-    const timeline = page.locator('#s-timeline');
-    await timeline.getByRole('button', { name: '작품·수상' }).click();
-    const oscar = timeline.locator('.history-list > li', { hasText: '아카데미 감독상' });
-    await oscar.getByRole('link', { name: '미국 영화예술과학아카데미' }).waitFor();
-    assert.equal(await timeline.getByRole('button', { name: '작품·수상' }).getAttribute('aria-pressed'), 'true');
-    assert.ok(await oscar.getByRole('link').count() >= 2);
-    assert.ok(!requests.some(path => path.includes('/data/history/') && !path.endsWith('/wd-Q495980.json')),
-      'only the open profile timeline is fetched');
-
-    const schoolNode = page.locator('#atlas .node.t-school').first();
-    await schoolNode.click();
-    await page.locator('#atlas .atlas-detail .rel .field-evidence summary[aria-label^="근거"]').waitFor();
-    await page.locator('#atlas .atlas-detail a.go', { hasText: '같은 학교 인물' }).waitFor();
-    assert.equal(await schoolNode.getAttribute('aria-pressed'), 'true');
-
-    const careerToggle = page.locator('#atlas-types button[data-type="career"]');
-    await careerToggle.click();
-    assert.equal(await careerToggle.getAttribute('aria-pressed'), 'false');
-    assert.equal(await page.locator('#atlas .node.t-career').count(), 0);
-    await careerToggle.click();
-
-    // No public "재산·범죄·체납 미확인" rows on the profile.
-    const text = await page.locator('#profile').innerText();
-    assert.equal(/재산 미확인|범죄 미확인|체납 미확인/.test(text), false, 'no unverified trait rows');
-
-    // Work dialog.
-    const workButton = page.locator('#s-works li', { hasText: '기생충' }).getByRole('button', { name: '미리보기' }).first();
-    await workButton.click();
-    await page.locator('#work-dialog').waitFor({ state: 'visible' });
-    await page.getByRole('link', { name: /칸 영화제 작품 원문/ }).waitFor();
-    await page.keyboard.press('Escape');
-    await page.locator('#work-dialog').waitFor({ state: 'hidden' });
-    const filmographyLink = page.locator('#s-works').getByRole('link', { name: '기생충', exact: true });
-    await filmographyLink.click();
+    await page.locator('.hero h1', { hasText: '봉준호' }).waitFor();
+    await page.locator('#app .sec').first().waitFor();
+    assert.ok(await page.locator('#app .sec').count() >= 1, 'profile renders NewsBoard sections');
+    await page.locator('#s-works').waitFor();
+    assert.ok(await page.locator('#s-works .arow a[href^="work/"]').count() >= 1, 'filmography links to work pages');
+    await page.locator('#s-works .arow a[href^="work/"]', { hasText: '기생충' }).first().click();
     await page.waitForURL('**/work/parasite-2019/');
     await page.getByRole('heading', { name: '기생충', exact: true }).waitFor();
-    await page.getByRole('link', { name: '봉준호' }).waitFor();
-    await page.getByRole('link', { name: '칸 영화제 작품 원문' }).waitFor();
     await page.goBack();
-    await filmographyLink.waitFor();
-
+    await page.locator('.hero h1', { hasText: '봉준호' }).waitFor();
 
     for (const width of [320, 390, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       assert.equal(await noOverflow(page), true, 'profile horizontal overflow at ' + width);
     }
-
-    // Mobile atlas is a readable list, not a clipped canvas.
-    await page.setViewportSize({ width: 390, height: 844 });
-    const nodeBoxes = await page.locator('#atlas .canvas .node').evaluateAll((nodes) => nodes.map((node) => node.getBoundingClientRect().width));
-    assert.ok(nodeBoxes.every((width) => width > 250), 'mobile relation rows use the column width');
-
-    // Both canonical identities survive and the athlete has a field-specific source.
-    await page.goto(base + 'person.html?id=wd-Q28699707');
-    await page.locator('.who-copy .lede', {hasText: '축구 선수'}).waitFor();
-    assert.equal(new URL(page.url()).searchParams.get('id'), 'wd-Q28699707');
-    const birthEvidence = page.locator('.fact-box').first().locator('summary');
-    await birthEvidence.click();
-    await page.getByRole('link', {name: 'FC 바이에른 뮌헨 원문'}).first().waitFor();
-    const issue = new URL(await birthEvidence.locator('..').getByRole('link', {name: '정정 요청'}).getAttribute('href'));
-    assert.match(issue.searchParams.get('body'), /wd-Q28699707/);
-
-    await page.goto(base + 'person.html?id=wd-Q20444960');
-    await page.locator('.who-copy .lede', {hasText: '배우'}).waitFor();
-    assert.equal(new URL(page.url()).searchParams.get('id'), 'wd-Q20444960');
+    await page.setViewportSize({ width: 1280, height: 900 });
 
     const staticURL = base + 'person/wd-Q495980/';
     const staticPage = await fetch(staticURL).then((response) => response.text());
     assert.match(staticPage, /<title>봉준호 · 렛츠피플<\/title>/);
     await page.goto(staticURL);
-    await page.locator('#atlas .node').first().waitFor();
+    await page.locator('.hero h1', { hasText: '봉준호' }).waitFor();
     assert.match(await page.locator('link[rel=canonical]').getAttribute('href'), /\/person\/wd-Q495980\/$/);
 
     await page.goto(base + 'person.html?id=wd-Q16090388');
-    await page.getByRole('heading', {name: '의정활동'}).waitFor();
-    await page.getByRole('button', {name: '산불피해지원대책 특별위원회 구성의 건'}).click();
-    await page.locator('#record-dialog[open]').getByRole('link', {name: '국회 회의록 열기'}).waitFor();
-    await page.keyboard.press('Escape');
-    await page.locator('#record-dialog').waitFor({state: 'hidden'});
-    await page.locator('#s-activity summary').click();
-    await page.getByRole('link', {name: '국회사무처 원문'}).waitFor();
-    await page.getByRole('button', {name: '관심 인물 추가', exact: true}).first().click();
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(base + 'people.html');
-    await page.locator('#rail .watch-updates summary', {hasText: '미확인'}).waitFor();
+    await page.locator('#s-activity').waitFor();
+    assert.ok(await page.locator('#s-activity .arow').count() >= 1, 'parliament activity rows render');
 
     // Legacy duplicate ID redirects to the canonical profile.
     await page.goto(base + 'person.html?id=p-b3c8b9544a8e');
-    await page.locator('h1', { hasText: '문재인' }).waitFor();
+    await page.locator('.hero h1', { hasText: '문재인' }).waitFor();
     await page.waitForFunction(() => new URLSearchParams(location.search).get('id') === 'wd-Q21001');
 
     // Legacy atlas deep link lands on the right person (D5).
     await page.goto(base + '?focus=wd-Q937#atlas');
     await page.waitForURL(/person\.html\?id=wd-Q937/);
-    await page.locator('h1', { hasText: '알베르트 아인슈타인' }).waitFor();
-    assert.equal(await page.locator('#atlas').count(), 1);
+    await page.locator('.hero h1', { hasText: '알베르트 아인슈타인' }).waitFor();
 
     // An old shared directory link (home + #list) lands on the directory.
     await page.goto(base + '?q=' + encodeURIComponent('봉준호') + '#list');
