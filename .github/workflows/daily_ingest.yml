@@ -167,6 +167,13 @@ jobs:
           python3 scripts/collection_health_monitor.py
           python3 scripts/record_observability.py
 
+      - name: Count trending people from the newsboard archive
+        # Mentions per person over the last 28 archive days (RULE #75: counted, not typed).
+        # A newsboard outage keeps the previous file and must not fail the ingest.
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 scripts/build_trending_people.py
+
       - name: Verify and archive the ledger in private R2
         if: vars.PEOPLE_LEDGER_R2 == 'enabled'
         env:
