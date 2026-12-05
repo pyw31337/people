@@ -206,7 +206,7 @@ async function check() {
 
     const schoolNode = page.locator('#atlas .node.t-school').first();
     await schoolNode.click();
-    await page.locator('#atlas .atlas-detail .rel', { hasText: '근거' }).waitFor();
+    await page.locator('#atlas .atlas-detail .rel .field-evidence summary[aria-label^="근거"]').waitFor();
     await page.locator('#atlas .atlas-detail a.go', { hasText: '같은 학교 인물' }).waitFor();
     assert.equal(await schoolNode.getAttribute('aria-pressed'), 'true');
 
