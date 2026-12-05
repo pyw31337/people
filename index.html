@@ -12,6 +12,7 @@
   <link rel="icon" href="assets/people.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="assets/nbp/tokens.css?v=__BUILD__">
   <link rel="stylesheet" href="css/lets-design-system.css?v=__BUILD__">
   <link rel="stylesheet" href="css/people.css?v=__BUILD__">
   <title>오늘 · 렛츠피플</title>
@@ -24,28 +25,14 @@
 </head>
 <body data-page="today">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
-  <header class="masthead">
-    <div class="wrap head-in">
-      <a class="brand" href="./" aria-label="렛츠피플 홈">
-        <img src="assets/people.svg" width="30" height="30" alt=""><span class="t">렛츠피플</span>
-      </a>
-      <div class="head-right">
-        <div id="account" class="account" hidden></div>
-      </div>
+  <header class="lp-head">
+    <div class="wrap lp-head-in">
+      <a class="lp-brand" href="./" aria-label="렛츠피플 홈"><b>Lets</b>People<i>.</i></a>
+      <nav class="lp-nav" aria-label="주 메뉴"><a href="./" aria-current="page">오늘</a><a href="people.html">인물</a><a href="relations.html">관계</a><a href="capital.html">지분</a></nav>
+      <span class="navmeta" id="nav-date"></span>
+      <div id="account" class="account" hidden></div>
     </div>
   </header>
-
-  <nav class="sectionnav" aria-label="주 메뉴">
-    <div class="wrap sectionnav-in">
-      <div class="navlinks">
-        <a href="./" aria-current="page">오늘</a>
-        <a href="people.html">인물</a>
-        <a href="relations.html">관계</a>
-        <a href="capital.html">지분</a>
-      </div>
-      <span class="navmeta" id="nav-date"></span>
-    </div>
-  </nav>
 
   <main id="main" class="wrap">
     <section class="band hero-band today-hero" aria-labelledby="today-heading">

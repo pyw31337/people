@@ -29,9 +29,9 @@ async function check() {
     /* ── today: home (newsroom A + summary D) ───────── */
     await page.goto(base);
     await page.locator('#spot[data-state="ready"]').waitFor();
-    const navLabels = (await page.locator('.sectionnav a').allInnerTexts()).map((text) => text.trim());
+    const navLabels = (await page.locator('.lp-nav a').allInnerTexts()).map((text) => text.trim());
     assert.deepEqual(navLabels, ['오늘', '인물', '관계', '지분'], 'the section bar carries the four menus');
-    assert.equal((await page.locator('.sectionnav a[aria-current="page"]').innerText()).trim(), '오늘');
+    assert.equal((await page.locator('.lp-nav a[aria-current="page"]').innerText()).trim(), '오늘');
     await page.locator('#summary:not([hidden])').waitFor();
     const siteData = await (await fetch(base + 'data/site.json')).json();
     assert.equal((await page.locator('#total-people').innerText()).replace(/[^\d]/g, ''), String(siteData.counts.profiles),
@@ -90,8 +90,8 @@ async function check() {
 
     // Mobile header is one line and the spotlight stays on phones.
     await page.setViewportSize({ width: 390, height: 844 });
-    const head = await page.locator('.masthead').boundingBox();
-    assert.ok(head.height <= 72, 'masthead is a single line on mobile: ' + head.height);
+    const head = await page.locator('.lp-head').boundingBox();
+    assert.ok(head.height <= 72, 'header is a single line on mobile: ' + head.height);
     assert.equal(await page.locator('#spot').isVisible(), true, 'the spotlight band stays on phones');
     const spotTab = await page.locator('#spot-tabs .tab').first().boundingBox();
     assert.ok(spotTab.height >= 44, 'field tabs are tappable (44px): ' + spotTab.height);
@@ -100,10 +100,10 @@ async function check() {
 
     /* ── people: the directory ──────────────────────── */
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.locator('.sectionnav a[href="people.html"]').click();
+    await page.locator('.lp-nav a[href="people.html"]').click();
     await page.waitForURL('**/people.html');
     await page.locator('#list .row').first().waitFor();
-    assert.equal((await page.locator('.sectionnav a[aria-current="page"]').innerText()).trim(), '인물');
+    assert.equal((await page.locator('.lp-nav a[aria-current="page"]').innerText()).trim(), '인물');
     assert.equal(requests.some((path) => /\/data\/search\.json$/.test(path)), false, 'the directory must not load the old single search index');
     assert.ok(await page.locator('#list .row').count() >= 20, 'list is pre-filled on first paint');
     assert.equal(await page.locator('select').count(), 0, 'no OS native select controls');
