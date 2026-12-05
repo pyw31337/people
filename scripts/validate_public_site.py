@@ -122,6 +122,10 @@ def verify(root):
         for cluster in clusters[group]:
             for member in cluster["members"]:
                 check(member["id"] in profiles, f"Invalid related profile: {member['id']}")
+    for rows in read("data/people_groups.json")["kinds"].values():
+        for row in rows:
+            check(row["count"] >= 2 and all(member["id"] in profiles for member in row["members"]),
+                  f"Invalid group: {row['group']}")
     work_paths = {"data/works/catalog.json"}
     work_urls = {SITE_URL + "work.html"}
     catalog = read("data/works/catalog.json")
@@ -162,7 +166,7 @@ def verify(root):
                 "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js",
                 "js/people-home.js", "js/people-search.js", "js/people-profile.js", "js/people-spotlight.js",
                 "data/site.json", "data/facets.json", "data/browse.json", "data/search/meta.json",
-                "data/observability/latest.json", "data/people_clusters.json",
+                "data/observability/latest.json", "data/people_clusters.json", "data/people_groups.json",
                 "admin/index.html", "admin/admin.css", "admin/admin.js", "admin/auth.js",
                 "data/admin/status.json", "data/admin/history.json"}
     expected.update(f"data/profile-aliases/{i:02x}.json" for i in range(64))

@@ -5,15 +5,36 @@ import {
 /* Relation types follow the LDS people ontology words. */
 export const TYPES = {
   career: { label: '경력', rel: '소속·수상', mark: '경' },
-  school: { label: '학교', rel: '학력', mark: '학' },
+  school: { label: '대학', rel: '학력', mark: '대' },
+  elementary: { label: '초등학교', rel: '초등학교 출신', mark: '초' },
+  middle: { label: '중학교', rel: '중학교 출신', mark: '중' },
+  high: { label: '고등학교', rel: '고등학교 출신', mark: '고' },
+  dept: { label: '학과', rel: '같은 학교·학과 출신', mark: '과' },
+  cohort: { label: '학번·입학', rel: '같은 학교 같은 해 입학', mark: '번' },
+  training: { label: '연수원', rel: '사법연수원 출신', mark: '연' },
+  assembly: { label: '국회', rel: '국회의원 경력', mark: '국' },
+  party: { label: '정당', rel: '정당 경력', mark: '정' },
+  born: { label: '동갑', rel: '같은 해 출생', mark: '생' },
   region: { label: '출생지', rel: '출생지', mark: '지' },
   family: { label: '인척', rel: '가족', mark: '인' },
   work: { label: '작품', rel: '관련 작품', mark: '작' },
   capital: { label: '공시', rel: '공시 기록', mark: '공' }
 };
 
+/** 초·중·고·대학 — the school's own name decides the node type. */
+export function schoolLevel(name) {
+  const text = String(name || '').trim();
+  if (/(초등학교|초)$/.test(text)) return 'elementary';
+  if (/(중학교|중)$/.test(text)) return 'middle';
+  if (/(고등학교|고)$/.test(text)) return 'high';
+  return 'school';
+}
+
+export const GROUP_KINDS = ['dept', 'cohort', 'training', 'assembly', 'party', 'born'];
+export const SCHOOL_KINDS = ['school', 'elementary', 'middle', 'high'];
+
 const FAMILY = { father: '부', mother: '모', spouse: '배우자' };
-const MAX_NODES = 10;
+const MAX_NODES = 16;
 
 /** Turn one profile into typed relation nodes. Only fields present in the public profile are used. */
 export function relationsOf(person) {
@@ -25,7 +46,8 @@ export function relationsOf(person) {
   };
   if (person.primary_org) add('career', person.primary_org, person.primary_role || '소속', { field: 'primary_org' });
   for (const award of (person.awards || []).slice(0, 4)) add('career', award, '수상', { field: 'awards' });
-  for (const school of (person.educations || []).slice(0, 3)) add('school', school, '같은 학교 기록', { field: 'educations' });
+  for (const school of (person.educations || []).slice(0, 4)) add(schoolLevel(school), school, '같은 학교 기록', { field: 'educations' });
+  for (const [kind, label] of person.groups || []) add(kind, label, TYPES[kind]?.rel || '', { field: 'groups' });
   for (const place of (person.birth_places || []).slice(0, 2)) add('region', place, '같은 출생지 기록', { field: 'birth_places' });
   for (const [key, label] of Object.entries(FAMILY)) {
     for (const name of person.family?.[key] || []) add('family', name, label, { field: key });
@@ -54,7 +76,7 @@ function layout(nodes) {
 }
 
 function exploreRelation(node) {
-  if (node.type === 'school') return ['같은 학교 인물 찾기', directoryURL({ edu: node.label })];
+  if (SCHOOL_KINDS.includes(node.type)) return ['같은 학교 인물 찾기', directoryURL({ edu: node.label })];
   if (node.type === 'region') return ['같은 출생지 인물 찾기', directoryURL({ birth: node.label })];
   if (node.type === 'family') return ['같은 이름 인물 찾기', searchURL(node.label)];
   if (node.field === 'primary_org') return ['같은 소속 인물 찾기', directoryURL({ org: node.label })];

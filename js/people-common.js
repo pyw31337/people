@@ -152,6 +152,19 @@ export function loadClusters() {
   return clusterPromise;
 }
 
+let groupPromise;
+/** Members of a labelled group (연수원 기수, 학과, 국회 대수, 정당, 출생연도 …), excluding one person. */
+export async function groupMembers(kind, label, exceptId) {
+  groupPromise ??= getJSON('data/people_groups.json').catch((error) => {
+    groupPromise = undefined;
+    throw error;
+  });
+  const data = await groupPromise;
+  const row = (data.kinds?.[kind] || []).find((item) => item.group === label);
+  if (!row) return { members: [], total: 0 };
+  return { members: row.members.filter((member) => member.id !== exceptId), total: row.count };
+}
+
 /** Members of the named alumni or regional cluster, excluding one person. */
 export async function clusterMembers(kind, names, exceptId) {
   const data = await loadClusters();
