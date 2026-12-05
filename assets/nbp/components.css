@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .nrt-ctx{font-size:.76rem;color:#64748b;line-height:1.35}
 .nrt-strong{font-size:.82rem;font-weight:800;color:#0f172a;line-height:1.35}
 .nrt-text{font-size:.80rem;color:#1e293b;line-height:1.4}
-@keyframes tip-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}to{opacity:1;transform:translateY(0)}}
+@keyframes tip-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 
 /* 섹션: 일관된 모듈형 간격 및 여백 통일 */
 .sec{padding:68px 0 64px 0;border-top:1px solid var(--c-line)}
