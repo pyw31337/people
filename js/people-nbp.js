@@ -82,15 +82,57 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&
 const safe = (url) => { try { const u = new URL(url, location.href); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; } };
 const anchor = (text, url) => (safe(url) ? `<a class="lnk" href="${esc(safe(url))}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text));
 
+const CULTURE = 'https://pyw31337.github.io/culture/data/works.json';
+const normTitle = (t) => String(t || '').normalize('NFKC').toLowerCase().replace(/[\s\-_:·.,!?'"“”‘’()\[\]<>《》〈〉/]+/g, '');
+let cultureCache;
+/* 작품·포스터 원장은 컬처플로우가 소유합니다. 이 페이지는 읽기만 합니다. */
+function cultureWorks() {
+  cultureCache ||= fetch(CULTURE).then((r) => (r.ok ? r.json() : null)).then((d) => {
+    if (!d?.works) return null;
+    const byKey = new Map(), byTitle = new Map();
+    for (const w of d.works) {
+      if (!(w.poster || w.poster_remote)) continue;
+      byKey.set(normTitle(w.title) + ':' + (w.year || ''), w);
+      if (!byTitle.has(normTitle(w.title))) byTitle.set(normTitle(w.title), w);
+    }
+    return { works: d.works, byKey, byTitle };
+  }).catch(() => null);
+  return cultureCache;
+}
+
 /* People-owned sections that the NewsBoard layout has no slot for yet. */
 async function extraSections(B) {
   const person = B._profile;
   const out = [];
-  const workRows = [...(person.works || []).map((w) => [w.year, w.title, [w.role, w.source].filter(Boolean).join(' · '), 'work/' + encodeURIComponent(w.id) + '/']),
-    ...(person.notable_works || []).map((w) => [w.year, w.title, '대표작', ''])];
-  if (workRows.length) {
-    out.push({ id: 's-works', title: '작품·크레딧', icon: 'movie', count: workRows.length + '건', html:
-      '<div class="rows">' + workRows.map(([y, t, r, u]) => `<div class="arow"><time>${esc(y || '')}</time><span class="arow-t">${u ? `<a class="lnk" href="${esc(u)}">${esc(t)}</a>` : esc(t)}</span><span class="arow-p">${esc(r)}</span></div>`).join('') + '</div>' });
+  const credits = (person.works || []).map((w) => ({ year: w.year, title: w.title, role: [w.role, w.source].filter(Boolean).join(' · '), url: 'work/' + encodeURIComponent(w.id) + '/', own: true }));
+  const known = new Set(credits.map((c) => normTitle(c.title)));
+  for (const w of person.notable_works || []) if (!known.has(normTitle(w.title))) { credits.push({ year: w.year, title: w.title, role: '대표작', url: '' }); known.add(normTitle(w.title)); }
+  const registry = await cultureWorks();
+  const matchedPoster = (c) => registry && (registry.byKey.get(normTitle(c.title) + ':' + (c.year || '')) || registry.byTitle.get(normTitle(c.title)));
+  for (const c of credits) { const hit = matchedPoster(c); if (hit) { c.poster = hit.poster || hit.poster_remote; c.alt = hit.poster_remote; c.ext = hit.link; } }
+  // Culture Flow 가 현재 상영·공연 중으로 보유한 작품 중 이 인물이 출연·연출인 것
+  if (registry && person.name) {
+    for (const w of registry.works) {
+      if (known.has(normTitle(w.title))) continue;
+      if (w.director === person.name || (w.cast || []).includes(person.name)) {
+        credits.push({ year: w.year, title: w.title, role: (w.director === person.name ? '연출' : '출연') + ' · 현재 상영·공연', url: '', poster: w.poster || w.poster_remote, alt: w.poster_remote, ext: w.link });
+        known.add(normTitle(w.title));
+      }
+    }
+  }
+  credits.sort((a, b) => (Number(b.year) || 0) - (Number(a.year) || 0));
+  if (credits.length) {
+    const withPoster = credits.filter((c) => c.poster).length;
+    const cards = credits.map((c) => {
+      const href = c.url || safe(c.ext) || '';
+      const art = c.poster
+        ? `<img src="${esc(safe(c.poster))}" ${c.alt ? `data-alt="${esc(safe(c.alt))}" ` : ''}alt="${esc(c.title)} 포스터" loading="lazy" decoding="async" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'wk-ph',textContent:this.alt.slice(0,2)}))}">`
+        : `<span class="wk-ph">${esc(String(c.title).slice(0, 2))}</span>`;
+      const body = `<div class="wk-art">${art}</div><div class="wk-t">${esc(c.title)}</div><div class="wk-m">${esc([c.year, c.role].filter(Boolean).join(' · '))}</div>`;
+      return href ? `<a class="wk-card" href="${esc(href)}"${c.url ? '' : ' target="_blank" rel="noopener"'}>${body}</a>` : `<div class="wk-card">${body}</div>`;
+    }).join('');
+    out.push({ id: 's-works', title: '작품·크레딧', icon: 'movie', count: credits.length + '건', html:
+      `<div class="wk-grid">${cards}</div>` + (registry ? `<p class="wk-src">포스터 ${withPoster}/${credits.length}건 · 작품·포스터 원장: 컬처플로우</p>` : '<p class="wk-src">포스터 원장(컬처플로우)에 연결하지 못했습니다</p>') });
   }
   if (person.activities?.length) {
     const rows = [...person.activities].sort((a, b) => String(b.date).localeCompare(String(a.date)));
