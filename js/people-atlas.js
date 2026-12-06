@@ -15,6 +15,11 @@ export const TYPES = {
   assembly: { label: '국회', rel: '국회의원 경력', mark: '국' },
   party: { label: '정당', rel: '정당 경력', mark: '정' },
   born: { label: '동갑', rel: '같은 해 출생', mark: '생' },
+  award: { label: '같은 수상', rel: '같은 상 수상', mark: '상' },
+  team: { label: '같은 팀', rel: '같은 팀 소속', mark: '팀' },
+  member: { label: '단체 회원', rel: '같은 단체 회원', mark: '회' },
+  office: { label: '같은 직위', rel: '같은 직위 역임', mark: '직' },
+  collab: { label: '함께한 사람', rel: '같은 작품에 함께 참여', mark: '동' },
   region: { label: '출생지', rel: '출생지', mark: '지' },
   family: { label: '인척', rel: '가족', mark: '인' },
   work: { label: '작품', rel: '관련 작품', mark: '작' },
@@ -30,7 +35,7 @@ export function schoolLevel(name) {
   return 'school';
 }
 
-export const GROUP_KINDS = ['dept', 'cohort', 'training', 'assembly', 'party', 'born'];
+export const GROUP_KINDS = ['dept', 'cohort', 'training', 'assembly', 'party', 'born', 'award', 'team', 'member', 'office'];
 export const SCHOOL_KINDS = ['school', 'elementary', 'middle', 'high'];
 
 const FAMILY = { father: '부', mother: '모', spouse: '배우자' };
@@ -45,14 +50,18 @@ export function relationsOf(person) {
     }
   };
   if (person.primary_org) add('career', person.primary_org, person.primary_role || '소속', { field: 'primary_org' });
-  for (const award of (person.awards || []).slice(0, 4)) add('career', award, '수상', { field: 'awards' });
+  const grouped = new Set((person.groups || []).filter(([kind]) => kind === 'award').map(([, label]) => label));
+  for (const award of (person.awards || []).slice(0, 4)) if (!grouped.has(award)) add('career', award, '수상', { field: 'awards' });
   for (const school of (person.educations || []).slice(0, 4)) add(schoolLevel(school), school, '같은 학교 기록', { field: 'educations' });
   for (const [kind, label] of person.groups || []) add(kind, label, TYPES[kind]?.rel || '', { field: 'groups' });
   for (const place of (person.birth_places || []).slice(0, 2)) add('region', place, '같은 출생지 기록', { field: 'birth_places' });
+  const KIN = { father: '부', mother: '모', spouse: '배우자', sibling: '형제자매', child: '자녀' };
+  for (const row of person.relatives || []) if (row.id && row.name) add('family', row.name, KIN[row.kind] || '가족', { field: 'relatives', pid: row.id });
+  for (const c of person.collaborators || []) add('collab', c.name, `${c.count}편 함께 · ${(c.titles || []).join(', ')}`, { field: 'collaborators', pid: c.id });
   for (const [key, label] of Object.entries(FAMILY)) {
     for (const name of person.family?.[key] || []) add('family', name, label, { field: key });
   }
-  for (const work of person.works || []) add('work', work.title, work.role, { work });
+  for (const work of person.works || []) add('work', work.title, work.role, { work, groupKey: work.id });
   return nodes;
 }
 

@@ -8,7 +8,7 @@ import { GROUP_KINDS, SCHOOL_KINDS, TYPES, relationSummary, relationsOf, renderA
 import { ROW, SearchIndex } from './people-search.js';
 
 const byId = (id) => document.getElementById(id);
-const TYPE_ORDER = ['career', 'elementary', 'middle', 'high', 'school', 'dept', 'cohort', 'training', 'assembly', 'party', 'born', 'region', 'family', 'work', 'capital'];
+const TYPE_ORDER = ['career', 'elementary', 'middle', 'high', 'school', 'dept', 'cohort', 'training', 'assembly', 'party', 'born', 'award', 'team', 'member', 'office', 'region', 'family', 'collab', 'work', 'capital'];
 const state = { id: '', person: null, types: new Set(TYPE_ORDER), selected: '', extraNodes: [], peers: [] };
 const index = new SearchIndex();
 let capital = null;
@@ -107,6 +107,18 @@ function nodeRows(rows, emptyText) {
 
 async function paintNext(node) {
   const token = ++nextToken;
+  if (node?.pid) {
+    byId('rel-next-count').textContent = '';
+    nodeRows([{ id: node.pid, name: node.label, note: node.sub }], '');
+    return;
+  }
+  if (node?.type === 'work' && node.groupKey) {
+    const { members, total } = await groupMembers('work', node.groupKey, state.id);
+    if (token !== nextToken) return;
+    byId('rel-next-count').textContent = total ? `${node.label} 참여 ${total.toLocaleString('ko-KR')}명 중` : '';
+    nodeRows(members.slice(0, 14).map((member) => ({ ...member, note: node.label })), '이 작품에 공개된 다른 참여자가 없습니다.');
+    return;
+  }
   if (node && (SCHOOL_KINDS.includes(node.type) || node.type === 'region' || GROUP_KINDS.includes(node.type))) {
     const { members, total } = GROUP_KINDS.includes(node.type)
       ? await groupMembers(node.type, node.label, state.id)
