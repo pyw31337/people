@@ -136,8 +136,8 @@ jobs:
 
       - name: Collect public NewsBoard history by canonical ID
         continue-on-error: true
-        timeout-minutes: 15
-        run: python3 scripts/collect_newsboard_history.py --limit 80
+        timeout-minutes: 25
+        run: python3 scripts/collect_newsboard_history.py --limit 300
 
       - name: Refresh official speech index
         continue-on-error: true
