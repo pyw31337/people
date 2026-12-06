@@ -1,13 +1,13 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-06T10:27:00.048141+09:00",
-  "total_people": 120248,
+  "generated_at": "2026-12-07T01:52:14.375229+09:00",
+  "total_people": 120253,
   "with_photo_count": 9968,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2760,
   "domain_breakdown": {
-    "writers_screenplay": 1425,
-    "showrunners_pds": 1926,
+    "writers_screenplay": 1426,
+    "showrunners_pds": 1930,
     "culture": 14657,
     "broadcasters_mcs": 1438,
     "politics_policy": 18514,
@@ -68175,6 +68175,148 @@
       ]
     },
     {
+      "cluster": "남해군",
+      "count": 17,
+      "members": [
+        {
+          "id": "wd-Q6408593",
+          "name": "김두관",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "더불어민주당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q491444",
+          "name": "최영일",
+          "category": "showrunners_pds",
+          "role": "축구 선수, 축구 감독",
+          "org": "더불어민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Choi_young_il.JPG?width=320"
+        },
+        {
+          "id": "wd-Q12587725",
+          "name": "김성수 (1968년)",
+          "category": "culture",
+          "role": "가수",
+          "org": "한나라당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q11464859",
+          "name": "윤미향",
+          "category": "politics_policy",
+          "role": "수필가, 정치인",
+          "org": "더불어시민당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9C%A4%EB%AF%B8%ED%96%A5_20230306.jpg?width=320"
+        },
+        {
+          "id": "wd-Q85879242",
+          "name": "최산",
+          "category": "culture",
+          "role": "가수, 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/260228_ATEEZ_Choi_San_%40_Dolce_%26_Gabbana_FW_26.27_Show_in_Milan.jpg?width=320"
+        },
+        {
+          "id": "wd-Q6783852",
+          "name": "박희태",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "건국대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Hee-tae_in_2011.jpg?width=320"
+        },
+        {
+          "id": "wd-Q19162170",
+          "name": "최치환",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "한국국민당",
+          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/%EC%B5%9C%EC%B9%98%ED%99%98_%EC%9D%98%EC%9B%90.jpg/500px-%EC%B5%9C%EC%B9%98%ED%99%98_%EC%9D%98%EC%9B%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "id": "wd-Q112239775",
+          "name": "신동관",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "민주공화당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q67935206",
+          "name": "한성민",
+          "category": "culture",
+          "role": "텔레비전 배우, 배우",
+          "org": "국민의힘",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16079999",
+          "name": "강민우",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12596983",
+          "name": "박윤원",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q11522583",
+          "name": "이봉조",
+          "category": "culture",
+          "role": "saxophonist, 작곡가",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12617059",
+          "name": "조주영",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "무소속",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q97338523",
+          "name": "김척수",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q55728587",
+          "name": "나상도",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q124039302",
+          "name": "손심심",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q73920083",
+          "name": "고현서",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "의령군",
       "count": 16,
       "members": [
@@ -69239,140 +69381,6 @@
         {
           "id": "wd-Q16176853",
           "name": "현당",
-          "category": "culture",
-          "role": "가수",
-          "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "남해군",
-      "count": 16,
-      "members": [
-        {
-          "id": "wd-Q6408593",
-          "name": "김두관",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "더불어민주당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q491444",
-          "name": "최영일",
-          "category": "showrunners_pds",
-          "role": "축구 선수, 축구 감독",
-          "org": "더불어민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Choi_young_il.JPG?width=320"
-        },
-        {
-          "id": "wd-Q12587725",
-          "name": "김성수 (1968년)",
-          "category": "culture",
-          "role": "가수",
-          "org": "한나라당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q11464859",
-          "name": "윤미향",
-          "category": "politics_policy",
-          "role": "수필가, 정치인",
-          "org": "더불어시민당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9C%A4%EB%AF%B8%ED%96%A5_20230306.jpg?width=320"
-        },
-        {
-          "id": "wd-Q85879242",
-          "name": "최산",
-          "category": "culture",
-          "role": "가수, 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/260228_ATEEZ_Choi_San_%40_Dolce_%26_Gabbana_FW_26.27_Show_in_Milan.jpg?width=320"
-        },
-        {
-          "id": "wd-Q19162170",
-          "name": "최치환",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "한국국민당",
-          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/%EC%B5%9C%EC%B9%98%ED%99%98_%EC%9D%98%EC%9B%90.jpg/500px-%EC%B5%9C%EC%B9%98%ED%99%98_%EC%9D%98%EC%9B%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "id": "wd-Q112239775",
-          "name": "신동관",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주공화당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q67935206",
-          "name": "한성민",
-          "category": "culture",
-          "role": "텔레비전 배우, 배우",
-          "org": "국민의힘",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16079999",
-          "name": "강민우",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12596983",
-          "name": "박윤원",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q11522583",
-          "name": "이봉조",
-          "category": "culture",
-          "role": "saxophonist, 작곡가",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12617059",
-          "name": "조주영",
-          "category": "politics_policy",
-          "role": "정치인, 변호사",
-          "org": "무소속",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q97338523",
-          "name": "김척수",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q55728587",
-          "name": "나상도",
-          "category": "culture",
-          "role": "가수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q124039302",
-          "name": "손심심",
-          "category": "culture",
-          "role": "가수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q73920083",
-          "name": "고현서",
           "category": "culture",
           "role": "가수",
           "org": "",
