@@ -119,6 +119,13 @@ jobs:
         timeout-minutes: 25
         run: python3 scripts/collect_wikidata_facts.py --limit 3000
 
+      - name: TMDB credits by Wikidata ID (skips when no key)
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python3 scripts/collect_tmdb_credits.py --limit 500
+
       - name: Korean Wikipedia article facts (summary, infobox, career/award lists)
         continue-on-error: true
         timeout-minutes: 30

@@ -449,6 +449,26 @@ def apply_wikipedia_facts(profiles):
     return merged
 
 
+def apply_tmdb(profiles):
+    """TMDB credits matched by Wikidata ID (scripts/collect_tmdb_credits.py): fill empty birth fields, add credits as notable works."""
+    merged = 0
+    folder = DATA / "tmdb"
+    for path in sorted(folder.glob("[0-9a-f][0-9a-f].json")) if folder.is_dir() else []:
+        for pid, rec in load(path).get("people", {}).items():
+            profile = profiles.get(pid)
+            if not profile or not rec:
+                continue
+            merged += 1
+            if rec.get("b") and not profile.get("birth_date"):
+                profile["birth_date"] = rec["b"]
+            have = {w.get("title") for w in profile.get("notable_works", [])}
+            extra = [{"title": c[0], **({"year": c[1]} if c[1] else {}), "role": c[2]} for c in rec.get("c", []) if c[0] not in have]
+            if extra:
+                profile["notable_works"] = (profile.get("notable_works") or []) + extra[:12]
+            profile["tmdb_id"] = rec["id"]
+    return merged
+
+
 # ── National Assembly roster (scripts/collect_assembly_roster.py) ────────────
 
 ABSORB_FIELDS = ("description", "primary_org", "primary_role", "occupations", "educations", "birth_places", "awards")
@@ -1733,6 +1753,7 @@ def build(output, commit, spotlight=True):
             del aliases[legacy]
     facts_merged = apply_wikidata_facts(profiles, aliases)
     wikipedia_merged = apply_wikipedia_facts(profiles)
+    tmdb_merged = apply_tmdb(profiles)
     newsboard_linked = apply_newsboard(profiles)
     for profile in profiles.values():
         profile["info_level"] = info_level(profile)
@@ -1957,7 +1978,7 @@ def build(output, commit, spotlight=True):
                                             for entry in profile.get("field_evidence", []) if entry.get("observed_at")),
                    "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
                    "indexable_profiles": sum(bool(profile.get("static_profile")) for profile in profiles.values()),
-                   "wikidata_facts_profiles": facts_merged, "wikipedia_facts_profiles": wikipedia_merged, "assembly_profiles": assembly_attached,
+                   "wikidata_facts_profiles": facts_merged, "wikipedia_facts_profiles": wikipedia_merged, "tmdb_profiles": tmdb_merged, "assembly_profiles": assembly_attached,
                    "assembly_duplicates_absorbed": assembly_absorbed,
                    "newsboard_linked": newsboard_linked, "relation_nodes": relation["nodes"],
                    "relation_people": relation["people"], "capital_companies": capital["totals"]["companies"],
