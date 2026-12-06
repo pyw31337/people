@@ -12,6 +12,7 @@
   P22 부 · P25 모 · P26 배우자 · P3373 형제자매 · P40 자녀 → rel (위키데이터 ID 포함 → 프로필로 연결)
   P856 공식 사이트(https만)                          → site
   P463 소속 단체 · P54 소속 팀(기간) · P800 대표작    → mem · team · works
+  P166 수상(연도 P585) · P27 국적 · P118 리그 · P413 포지션 · P1532 국가대표팀 → award · nat · league · spos · team
 
 가족 중 자녀·형제자매는 그 사람의 출생연도가 확인되고 19세 이상일 때만 싣는다(미성년 보호).
 
@@ -42,7 +43,8 @@ DATA = ROOT / "data"
 OUT = DATA / "facts"
 RECHECK_DAYS = 30
 ADULT_YEARS = 19
-LIMITS = {"pos": 14, "party": 5, "emp": 8, "edu": 8, "rel": 14, "mem": 8, "team": 8, "works": 8}
+LIMITS = {"pos": 14, "party": 5, "emp": 8, "edu": 8, "rel": 14, "mem": 8, "team": 10, "works": 8, "award": 12, "nat": 3, "league": 3, "spos": 3}
+FIELDS_VERSION = 2          # 수집하는 진술 종류를 늘리면 올린다 → 이미 확인한 사람도 다시 모은다
 RELATIVES = {"P22": "father", "P25": "mother", "P26": "spouse", "P3373": "sibling", "P40": "child"}
 NEEDS_ADULT = {"sibling", "child"}
 
@@ -148,13 +150,13 @@ def usable(claim: dict) -> bool:
 def raw_facts(entity: dict) -> dict:
     """한 사람의 진술 → 라벨 풀기 전의 사실(값은 QID)."""
     claims = entity.get("claims") or {}
-    out: dict[str, list] = {key: [] for key in ("pos", "party", "emp", "edu", "rel", "mem", "team", "works")}
+    out: dict[str, list] = {key: [] for key in ("pos", "party", "emp", "edu", "rel", "mem", "team", "works", "award", "nat", "league", "spos")}
     for claim in filter(usable, claims.get("P39", [])):
         quals = claim.get("qualifiers") or {}
         start, end = period(quals)
         detail = next((q for p in ("P768", "P642") for s in quals.get(p, []) if (q := item_id(s))), "")
         out["pos"].append((item_id(claim["mainsnak"]), start, end, detail))
-    for prop, key in (("P102", "party"), ("P108", "emp"), ("P69", "edu"), ("P54", "team")):
+    for prop, key in (("P102", "party"), ("P108", "emp"), ("P69", "edu"), ("P54", "team"), ("P1532", "team")):
         for claim in filter(usable, claims.get(prop, [])):
             start, end = period(claim.get("qualifiers") or {})
             out[key].append((item_id(claim["mainsnak"]), start, end))
@@ -166,6 +168,12 @@ def raw_facts(entity: dict) -> dict:
             quals = claim.get("qualifiers") or {}
             year = next((y for s in quals.get("P577", []) if (y := time_year(s))), None)
             out[key].append((item_id(claim["mainsnak"]), year))
+    for claim in filter(usable, claims.get("P166", [])):
+        year = next((y for s in (claim.get("qualifiers") or {}).get("P585", []) if (y := time_year(s))), None)
+        out["award"].append((item_id(claim["mainsnak"]), year))
+    for prop, key in (("P27", "nat"), ("P118", "league"), ("P413", "spos")):
+        for claim in filter(usable, claims.get(prop, [])):
+            out[key].append((item_id(claim["mainsnak"]), None))
     site = next((url for claim in filter(usable, claims.get("P856", []))
                  if (url := snak_text(claim["mainsnak"])).startswith("https://") and urlsplit(url).hostname), "")
     if site:
@@ -231,13 +239,13 @@ def finish(raw: dict, names: dict, years: dict, this_year: int) -> dict:
             rel.append([kind, qid, label])
     if rel:
         rec["rel"] = rel[:LIMITS["rel"]]
-    for key in ("mem", "works"):
+    for key in ("mem", "works", "award", "nat", "league", "spos"):
         rows, seen = [], set()
         for qid, year in raw[key]:
             label = name(qid)
             if label and label not in seen:
                 seen.add(label)
-                rows.append([label] if key == "mem" else [label, year])
+                rows.append([label, year] if key in ("works", "award") else [label])
         if rows:
             rec[key] = rows[:LIMITS[key]]
     if raw.get("site"):
@@ -261,7 +269,7 @@ def collect(pids: list[str], fetch=None, pause: float = 1.0, today: date | None 
     for raw in raws.values():
         for key in ("pos",):
             refs.update(q for row in raw[key] for q in (row[0], row[3]) if q)
-        for key in ("party", "emp", "edu", "team", "mem", "works"):
+        for key in ("party", "emp", "edu", "team", "mem", "works", "award", "nat", "league", "spos"):
             refs.update(row[0] for row in raw[key] if row[0])
         for kind, qid in raw["rel"]:
             if qid:
@@ -307,6 +315,9 @@ def main(argv=None) -> int:
     args = ap.parse_args(argv)
     today = date.today()
     state = load_state()
+    if state.get("fields", 1) < FIELDS_VERSION:      # 수집 항목이 늘었으면 확인 기록을 비워 처음부터 다시 모은다
+        state["checked"] = {}
+    state["fields"] = FIELDS_VERSION
     sitelinks = candidates()
     pids = [p.strip() for p in args.ids.split(",") if p.strip()] if args.ids else due(sitelinks, state["checked"], args.limit, today)
     if not pids:

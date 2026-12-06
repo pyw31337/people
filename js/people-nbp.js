@@ -110,6 +110,13 @@ async function extraSections(B) {
     out.push({ id: 's-activity', title: '의정활동', icon: 'building-bank', count: rows.length + '건', html:
       '<div class="rows">' + rows.slice(0, 40).map((r) => `<div class="arow"><time>${esc(r.date || '')}</time><span class="arow-t">${anchor(r.title, r.url)}</span><span class="arow-p">${esc([r.role, r.status, r.publisher].filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>' });
   }
+  if (person.wiki && (person.wiki.s || person.wiki.x)) {
+    const w = person.wiki, names = { career: '경력', edu: '학력', award: '수상', work: '작품' };
+    const lists = Object.entries(w.x || {}).map(([k, items]) => `<div class="arow"><time>${esc(names[k] || k)}</time><span class="arow-t">${items.map(esc).join(' · ')}</span></div>`).join('');
+    out.push({ id: 's-wiki', title: '위키백과 요약', icon: 'book', count: '', html:
+      (w.s ? `<p>${esc(w.s)}</p>` : '') + (lists ? '<div class="rows">' + lists + '</div>' : '') +
+      `<p class="src">ⓘ ${anchor('한국어 위키백과', w.url)} 문서에서 추린 사실 · CC BY-SA 4.0</p>` });
+  }
   if (B._history?.records?.length) {
     const rows = B._history.records;
     out.push({ id: 's-timeline', title: '기록 타임라인', icon: 'history', count: rows.length + '건', html:

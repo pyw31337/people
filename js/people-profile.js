@@ -231,7 +231,7 @@ function newsSection(person) {
 
 const RELATIVE_LABELS = { father: '부', mother: '모', spouse: '배우자', sibling: '형제자매', child: '자녀' };
 
-const LEVELS = { full: '정보 충실', basic: '기본 정보', thin: '정보 부족' };
+const LEVELS = { full: '정보 충실', basic: '기본 정보', thin: '이름만 확인됨' };
 
 /** Says plainly how much is known, what is missing, and how to add it (only for basic and thin profiles). */
 function infoPanel(person) {

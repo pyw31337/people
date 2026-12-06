@@ -170,7 +170,7 @@
   };
 
   V.quality = function () {
-    const bands = [["40+", "위키백과 40개 언어판 이상"], ["10-39", "10~39개"], ["1-9", "1~9개"], ["0", "위키 문서 없음"]];
+    const bands = [["top10000", "지명도 상위 1만 명(깊이 목표)"], ["40+", "위키백과 40개 언어판 이상"], ["10-39", "10~39개"], ["1-9", "1~9개"], ["0", "위키 문서 없음"]];
     const head1 = '<tr><th>지명도 구간</th><th class="num">프로필</th>' + FIELDS.map((f) => '<th class="num">' + f[1] + "</th>").join("") + '<th class="num">충실</th><th class="num">부족</th></tr>';
     const body = bands.map((b) => {
       const c = S.coverage[b[0]] || {};

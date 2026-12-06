@@ -406,6 +406,46 @@ def apply_wikidata_facts(profiles, aliases):
                 profile["member_of"] = [row[0] for row in rec["mem"]]
             if rec.get("works"):
                 profile["notable_works"] = [{"title": row[0], **({"year": row[1]} if row[1] else {})} for row in rec["works"]]
+            if rec.get("award"):
+                have = list(profile.get("awards") or [])
+                profile["awards"] = have + [row[0] for row in rec["award"] if row[0] not in have]
+                years = {row[0]: row[1] for row in rec["award"] if row[1]}
+                if years:
+                    profile["award_years"] = years
+            if rec.get("nat"):
+                profile["nationalities"] = [row[0] for row in rec["nat"]]
+            sport = {key: [row[0] for row in rec[src]] for key, src in (("league", "league"), ("position", "spos")) if rec.get(src)}
+            if sport:
+                profile["sport"] = sport
+    return merged
+
+
+def apply_wikipedia_facts(profiles):
+    """Attach facts read from the Korean Wikipedia article (scripts/collect_wikipedia_facts.py).
+
+    Only empty profile fields are filled from the infobox; the summary and the career/award/work list lines are kept
+    as `wiki` (text, source URL) so the person page can show them with the CC BY-SA attribution."""
+    merged = 0
+    folder = DATA / "wikipedia"
+    for path in sorted(folder.glob("[0-9a-f][0-9a-f].json")) if folder.is_dir() else []:
+        for pid, rec in load(path).get("people", {}).items():
+            profile = profiles.get(pid)
+            if not profile or not rec:
+                continue
+            merged += 1
+            info = rec.get("i") or {}
+            if info.get("edu") and not profile.get("educations"):
+                profile["educations"] = [part.strip() for part in re.split(r"[,;]", info["edu"]) if part.strip()][:4]
+            if info.get("birthplace") and not profile.get("birth_places"):
+                profile["birth_places"] = [info["birthplace"][:60]]
+            if info.get("award") and not profile.get("awards"):
+                profile["awards"] = [part.strip() for part in re.split(r"[,;]", info["award"]) if part.strip()][:4]
+            wiki = {key: rec[key] for key in ("s", "x") if rec.get(key)}
+            if info.get("org") or info.get("debut"):
+                wiki["i"] = {key: info[key] for key in ("org", "debut", "spouse") if info.get(key)}
+            if wiki and profile.get("wikipedia_url"):
+                wiki["url"] = profile["wikipedia_url"]
+                profile["wiki"] = wiki
     return merged
 
 
@@ -496,7 +536,8 @@ def apply_newsboard(profiles):
 
 
 FILL_KEYS = ("photo_url", "birth_date", "educations", "birth_places", "awards", "family", "primary_org",
-             "positions", "party", "relatives", "website", "history", "field_evidence", "assembly", "newsboard")
+             "positions", "party", "relatives", "website", "history", "field_evidence", "assembly", "newsboard",
+             "wiki", "nationalities", "sport")
 
 
 def info_level(p):
@@ -517,18 +558,22 @@ def sitelink_band(p):
     return "40+" if n >= 40 else "10-39" if n >= 10 else "1-9" if n >= 1 else "0"
 
 
+DEPTH_TARGET = 10000          # 깊이 목표: 지명도 상위 N명은 모두 "정보 충실"이 되도록 수집 우선순위를 둔다 (docs/PROFILE_DEPTH.md)
+
+
 def coverage_report(profiles):
     """Per-notability-band fill rates, the number the quality work is judged by."""
     bands = collections.defaultdict(lambda: collections.Counter())
-    for p in profiles.values():
-        band = sitelink_band(p)
-        bands[band]["n"] += 1
-        bands[band]["level_" + p["info_level"]] += 1
-        for key in FILL_KEYS:
-            if p.get(key):
-                bands[band][key] += 1
+    top = {pid for pid, _ in sorted(profiles.items(), key=lambda kv: (-kv[1].get("sitelinks", 0), kv[0]))[:DEPTH_TARGET]}
+    for pid, p in profiles.items():
+        for band in (sitelink_band(p), "top10000") if pid in top else (sitelink_band(p),):
+            bands[band]["n"] += 1
+            bands[band]["level_" + p["info_level"]] += 1
+            for key in FILL_KEYS:
+                if p.get(key):
+                    bands[band][key] += 1
     report = {}
-    for band in ("40+", "10-39", "1-9", "0"):
+    for band in ("top10000", "40+", "10-39", "1-9", "0"):
         counts = bands.get(band, {})
         n = counts.get("n", 0)
         report[band] = {"profiles": n, **{key: round(counts.get(key, 0) / n, 3) if n else 0 for key in FILL_KEYS},
@@ -1687,6 +1732,7 @@ def build(output, commit, spotlight=True):
         else:
             del aliases[legacy]
     facts_merged = apply_wikidata_facts(profiles, aliases)
+    wikipedia_merged = apply_wikipedia_facts(profiles)
     newsboard_linked = apply_newsboard(profiles)
     for profile in profiles.values():
         profile["info_level"] = info_level(profile)
@@ -1911,7 +1957,7 @@ def build(output, commit, spotlight=True):
                                             for entry in profile.get("field_evidence", []) if entry.get("observed_at")),
                    "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
                    "indexable_profiles": sum(bool(profile.get("static_profile")) for profile in profiles.values()),
-                   "wikidata_facts_profiles": facts_merged, "assembly_profiles": assembly_attached,
+                   "wikidata_facts_profiles": facts_merged, "wikipedia_facts_profiles": wikipedia_merged, "assembly_profiles": assembly_attached,
                    "assembly_duplicates_absorbed": assembly_absorbed,
                    "newsboard_linked": newsboard_linked, "relation_nodes": relation["nodes"],
                    "relation_people": relation["people"], "capital_companies": capital["totals"]["companies"],
