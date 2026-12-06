@@ -119,6 +119,11 @@ jobs:
         timeout-minutes: 25
         run: python3 scripts/collect_wikidata_facts.py --limit 3000
 
+      - name: Korean Wikipedia article facts (summary, infobox, career/award lists)
+        continue-on-error: true
+        timeout-minutes: 30
+        run: python3 scripts/collect_wikipedia_facts.py --limit 2000
+
       - name: National Assembly roster and official career lines
         continue-on-error: true
         timeout-minutes: 20
