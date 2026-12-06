@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SITE_URL = "https://pyw31337.github.io/people/"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ko_labels
 from public_catalog import catalog_works, dart_history, verified_dart_rows
 from person_history import evidence_key, timeline
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
@@ -1059,7 +1060,7 @@ def write_person_bundles(output, profiles):
 
 
 # ── Finer relation groups: career, school, cohort, assembly term, party, birth year ─────────
-GROUP_KINDS = ("training", "dept", "cohort", "assembly", "party", "born")
+GROUP_KINDS = ("training", "dept", "cohort", "assembly", "party", "born", "award", "team", "member", "office", "work")
 SCHOOL_WORD = r"([가-힣A-Za-z·]+(?:대학교|대학))"
 DEPT_LINE = re.compile(SCHOOL_WORD + r"(?:\s*대학원)?\s+(?:[가-힣]+(?:대학|학부)\s+)?([가-힣]+(?:학과|학부|전공))")
 YEONSU = re.compile(r"사법연수원[^\n,]{0,12}?(?:제\s*)?(\d{1,2})\s*기")
@@ -1099,6 +1100,17 @@ def group_labels(profile):
             out.append(("party", name))
     if asm.get("party"):
         out.append(("party", clean(asm["party"])))
+    for award in (profile.get("awards") or [])[:4]:
+        out.append(("award", clean(award)))
+    for team in profile.get("teams") or []:
+        if name := clean(team.get("name") if isinstance(team, dict) else team):
+            out.append(("team", name))
+    for org in profile.get("member_of") or []:
+        out.append(("member", clean(org)))
+    for row in profile.get("positions") or []:
+        title = clean(row.get("role"))
+        if title and (row.get("start") is not None or row.get("detail")):
+            out.append(("office", (clean(row.get("detail")) + " " if row.get("detail") else "") + title))
     year = (profile.get("birth_date") or "")[:4]
     if year.isdigit() and 1000 < int(year) <= 2026:
         out.append(("born", f"{year}년생"))
@@ -1110,9 +1122,43 @@ def group_labels(profile):
     return unique
 
 
-def apply_groups(profiles, limit=60):
+def localize(profiles):
+    """English Wikidata descriptions, titles and occupations → Korean where the dictionary knows the phrase."""
+    changed = 0
+    for profile in profiles.values():
+        if profile.get("description"):
+            new = ko_labels.description(profile["description"])
+            changed += new != profile["description"]
+            profile["description"] = new
+        for row in profile.get("positions") or []:
+            row["role"] = ko_labels.role(row.get("role"))
+        if profile.get("occupations"):
+            profile["occupations"] = [ko_labels.occupation(o) or o for o in profile["occupations"]]
+        if profile.get("primary_role"):
+            profile["primary_role"] = ko_labels.occupation(profile["primary_role"]) or ko_labels.role(profile["primary_role"])
+    return changed
+
+
+def collaborators(profiles, works, limit=8):
+    """People credited on the same work, ranked by how many works they share; `profile["collaborators"]`."""
+    shared = collections.defaultdict(lambda: collections.defaultdict(list))
+    for work in works:
+        ids = list(dict.fromkeys(c["id"] for c in work.get("credits") or [] if c.get("id") in profiles))
+        for a in ids:
+            for b in ids:
+                if a != b:
+                    shared[a][b].append(work["title"])
+    for pid, others in shared.items():
+        ranked = sorted(others.items(), key=lambda kv: (-len(kv[1]), profiles[kv[0]]["name"]))[:limit]
+        profiles[pid]["collaborators"] = [{"id": b, "name": profiles[b]["name"], "count": len(t), "titles": t[:3]} for b, t in ranked]
+
+
+def apply_groups(profiles, works=(), limit=60):
     """Attach `groups` to every profile and return the member index for groups of two or more."""
     members = collections.defaultdict(list)
+    for work in works:
+        for pid in dict.fromkeys(c["id"] for c in work.get("credits") or [] if c.get("id") in profiles):
+            members[("work", work["id"])].append(pid)
     for pid, profile in profiles.items():
         groups = group_labels(profile)
         if groups:
@@ -1128,7 +1174,7 @@ def apply_groups(profiles, limit=60):
                             "members": [{"id": pid, "name": profiles[pid]["name"]} for pid in ids[:limit]]})
     for kind in index:
         index[kind].sort(key=lambda row: (-row["count"], row["group"]))
-    keep = {key for rows in index.values() for key in (row["group"] for row in rows)}
+    keep = {key for kind, rows in index.items() if kind != "work" for key in (row["group"] for row in rows)}
     for profile in profiles.values():
         if "groups" in profile:
             profile["groups"] = [g for g in profile["groups"] if g[1] in keep]
@@ -1644,7 +1690,7 @@ def build(output, commit, spotlight=True):
     newsboard_linked = apply_newsboard(profiles)
     for profile in profiles.values():
         profile["info_level"] = info_level(profile)
-    group_index = apply_groups(profiles)
+    localized = localize(profiles)
     coverage = coverage_report(profiles)
     works = catalog_works(load(DATA / "editorial_works.json"), catalog_snapshot, catalog_bridge, profiles, aliases, external)
     disclosed = dart_history(catalog_snapshot, catalog_bridge, profiles)
@@ -1661,6 +1707,8 @@ def build(output, commit, spotlight=True):
         profile.setdefault("source_url", records[0]["sources"][0]["url"])
     for work in works:
         emit(output, f"data/works/{work['id']}.json", work)
+    collaborators(profiles, works)
+    group_index = apply_groups(profiles, works)
     emit(output, "data/works/catalog.json", [
         {key: work[key] for key in ("id", "title", "title_en", "year", "type", "detail_url") if key in work}
         for work in sorted(works, key=lambda row: (-(row.get("year") or 0), row["title"]))

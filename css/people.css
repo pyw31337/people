@@ -502,6 +502,8 @@ a.mini:hover { background: var(--paper); }
 .t-assembly { color: var(--assembly); }
 .t-party { color: var(--party); }
 .t-born { color: var(--born); }
+.t-award, .t-team, .t-member, .t-office { color: var(--party); }
+.t-collab { color: var(--work); }
 
 .canvas { position: relative; min-height: 460px; background-image: radial-gradient(rgba(11, 18, 32, .055) 1px, transparent 1px); background-size: 26px 26px; background-position: 0 0; }
 .canvas svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
