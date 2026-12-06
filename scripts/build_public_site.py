@@ -334,6 +334,34 @@ def span_row(row, key):
     return out
 
 
+# Wikidata states "최고경영자" or "사장" without saying of which company; the company is the person's dated employer.
+GENERIC_ROLE = re.compile(r"^(최고\s*경영자|사장(\s*\(경영\))?|회장|부회장|이사|이사회\s*의장|대표\s*이사|임원|부서장|CEO|"
+                          r"chief executive officer|chairperson|president|director|executive)$", re.I)
+
+
+def qualify_positions(profile):
+    """Name the organisation behind a generic corporate title from the dated affiliations (else the primary org);
+    a generic title with neither an organisation nor a date says nothing and is dropped."""
+    rows = profile.get("positions") or []
+    if not rows:
+        return
+    affiliations = [a for a in profile.get("affiliations") or [] if a.get("org")]
+    kept = []
+    for row in rows:
+        if GENERIC_ROLE.match(clean(row.get("role"))) and not row.get("detail"):
+            start = row.get("start")
+            org = next((a["org"] for a in affiliations
+                        if (a.get("start") is None or start is None or a["start"] <= start)
+                        and (a.get("end") is None or start is None or a["end"] >= start)), "")
+            org = org or (len(affiliations) == 1 and affiliations[0]["org"]) or profile.get("primary_org") or ""
+            if start is None and row.get("end") is None:
+                continue          # no organisation chain and no date: nothing a reader can use
+            if org:
+                row = {**row, "detail": org}
+        kept.append(row)
+    profile["positions"] = kept
+
+
 def apply_wikidata_facts(profiles, aliases):
     """Merge positions, party, dated affiliations, relatives with IDs, website and notable works."""
     merged = 0
@@ -355,6 +383,7 @@ def apply_wikidata_facts(profiles, aliases):
                 profile["party"] = [span_row(row, "name") for row in rec["party"]]
             if rec.get("emp"):
                 profile["affiliations"] = [span_row(row, "org") for row in rec["emp"]]
+            qualify_positions(profile)
             if rec.get("team"):
                 profile["teams"] = [span_row(row, "name") for row in rec["team"]]
             periods = {row[0]: [row[1], row[2]] for row in rec.get("edu", []) if row[1] or row[2]}

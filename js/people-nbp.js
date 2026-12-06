@@ -26,16 +26,27 @@ const year = (value) => (String(value || '').match(/\d{4}/) || [null])[0];
 const absolute = (url) => (!url ? '' : /^https?:/.test(url) ? url : SITE + url.replace(/^\//, ''));
 const label = (row, keys) => keys.map((key) => row?.[key]).find(Boolean) || '';
 
-function career(person) {
+/* A bare corporate title ("최고경영자") is only meaningful with its company. */
+const GENERIC = /^(최고\s*경영자|사장(\s*\(경영\))?|회장|부회장|이사|이사회\s*의장|대표\s*이사|임원|부서장)$/;
+const titled = (row, keys) => (row.detail && GENERIC.test(label(row, keys)) ? row.detail + ' ' : '') + label(row, keys);
+
+function career(person, known = {}) {
+  /* The link key (4th cell) comes from NewsBoard's own group index; a row it does not know gets no link at all. */
   const rows = (field, keys) => (person[field] || []).map((row) => typeof row === 'string'
-    ? [row, null, null, '']
-    : [label(row, keys), year(row.start), year(row.end), '']).filter((row) => row[0]);
+    ? [row, null, null, known[row] || '']
+    : [titled(row, keys), year(row.start), year(row.end), known[label(row, keys)] || (row.detail && known[row.detail]) || '']).filter((row) => row[0]);
   const out = {
     pos: rows('positions', ['role']), party: rows('party', ['name']), emp: rows('affiliations', ['org']),
     team: rows('teams', ['name']), edu: rows('educations', ['name']), award: rows('awards', ['name']),
     occ: rows('occupations', ['name'])
   };
   return Object.fromEntries(Object.entries(out).filter(([, value]) => value.length));
+}
+
+function knownKeys(car) {
+  const out = {};
+  for (const rows of Object.values(car || {})) for (const row of rows) if (row?.[0] && row[3]) out[row[0]] = row[3];
+  return out;
 }
 
 function events(history) {
@@ -71,7 +82,7 @@ async function toBundle(person) {
       lic: person.photo_credit?.license || '', by: person.photo_credit?.author || '', o: 'wm' } : undefined,
     src: { wd: person.id.startsWith('wd-') ? 'https://www.wikidata.org/wiki/' + person.id.slice(3) : undefined,
       wiki: person.wikipedia_url || undefined, site: person.source_url || undefined },
-    car: career(person), ev: ev.length ? ev : undefined, wk: workRows(person)
+    car: career(person, knownKeys(news.car)), ev: ev.length ? ev : undefined, wk: workRows(person)
   };
   const merged = { ...news };
   for (const [key, value] of Object.entries(own)) {
@@ -121,6 +132,11 @@ window.NB_BUNDLE = async (rawId) => {
 
 const peopleId = (id) => String(id).replace(/^wd:/, 'wd-');
 const start = () => {
+  /* An empty group key must not become a link to NewsBoard's "e/?k=" page. */
+  for (const name of ['g', 'e']) {
+    const make = NB.href[name];
+    NB.href[name] = (key) => (key ? make(key) : '');
+  }
   NB.href.p = (id) => 'person.html?id=' + encodeURIComponent(peopleId(id));
   const script = document.createElement('script');
   script.src = document.querySelector('meta[name=nbp-person-src]').content;
