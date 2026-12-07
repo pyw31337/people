@@ -19,6 +19,10 @@ export const TYPES = {
   team: { label: '같은 팀', rel: '같은 팀 소속', mark: '팀' },
   member: { label: '단체 회원', rel: '같은 단체 회원', mark: '회' },
   office: { label: '같은 직위', rel: '같은 직위 역임', mark: '직' },
+  org: { label: '같은 기관', rel: '같은 기관·회사·로펌 소속', mark: '기' },
+  role: { label: '같은 역할', rel: '같은 직무·직책', mark: '역' },
+  career_path: { label: '경력 경로', rel: '같은 경력 이동 경로', mark: '경' },
+  parent_school: { label: '자녀 학교', rel: '공개 확인된 자녀 학교 접점', mark: '자' },
   collab: { label: '함께한 사람', rel: '같은 작품에 함께 참여', mark: '동' },
   region: { label: '출생지', rel: '출생지', mark: '지' },
   family: { label: '인척', rel: '가족', mark: '인' },
@@ -35,7 +39,7 @@ export function schoolLevel(name) {
   return 'school';
 }
 
-export const GROUP_KINDS = ['dept', 'cohort', 'training', 'assembly', 'party', 'born', 'award', 'team', 'member', 'office'];
+export const GROUP_KINDS = ['dept', 'cohort', 'training', 'parent_school', 'assembly', 'party', 'born', 'award', 'team', 'member', 'office', 'org', 'role', 'career_path'];
 export const SCHOOL_KINDS = ['school', 'elementary', 'middle', 'high'];
 
 const FAMILY = { father: '부', mother: '모', spouse: '배우자' };

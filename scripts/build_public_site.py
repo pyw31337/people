@@ -1143,7 +1143,7 @@ def write_person_bundles(output, profiles):
 
 
 # ── Finer relation groups: career, school, cohort, assembly term, party, birth year ─────────
-GROUP_KINDS = ("training", "dept", "cohort", "assembly", "party", "born", "award", "team", "member", "office", "work")
+GROUP_KINDS = ("training", "dept", "cohort", "parent_school", "assembly", "party", "born", "award", "team", "member", "office", "org", "role", "career_path", "work")
 SCHOOL_WORD = r"([가-힣A-Za-z·]+(?:대학교|대학))"
 DEPT_LINE = re.compile(SCHOOL_WORD + r"(?:\s*대학원)?\s+(?:[가-힣]+(?:대학|학부)\s+)?([가-힣]+(?:학과|학부|전공))")
 YEONSU = re.compile(r"사법연수원[^\n,]{0,12}?(?:제\s*)?(\d{1,2})\s*기")
@@ -1188,6 +1188,32 @@ def group_labels(profile):
     for team in profile.get("teams") or []:
         if name := clean(team.get("name") if isinstance(team, dict) else team):
             out.append(("team", name))
+    for affiliation in profile.get("affiliations") or []:
+        name = clean(affiliation.get("org") if isinstance(affiliation, dict) else affiliation)
+        if name:
+            out.append(("org", name))
+    for member in profile.get("member_of") or []:
+        name = clean(member.get("name") if isinstance(member, dict) else member)
+        if name:
+            out.append(("member", name))
+    for position in profile.get("positions") or []:
+        role = clean(position.get("role") if isinstance(position, dict) else position)
+        if role:
+            out.append(("role", role))
+    career = profile.get("career") or {}
+    for path in career.get("paths") or []:
+        if clean(path):
+            out.append(("career_path", clean(path)))
+    for firm in career.get("firms") or []:
+        name = clean(firm.get("name") if isinstance(firm, dict) else firm)
+        if name:
+            out.append(("org", "법무법인 " + name))
+    for link in profile.get("family_school_links") or []:
+        if not isinstance(link, dict) or not clean(link.get("school")):
+            continue
+        source = external(link.get("source_url"))
+        if source and link.get("family_id"):
+            out.append(("parent_school", clean(link["school"])))
     for org in profile.get("member_of") or []:
         out.append(("member", clean(org)))
     for row in profile.get("positions") or []:
@@ -1266,7 +1292,8 @@ def apply_groups(profiles, works=(), limit=60):
     return index
 
 
-RELATION_TYPES = ("career", "school", "region", "family", "work")
+RELATION_TYPES = ("career", "school", "region", "family", "work", "dept", "cohort", "training", "parent_school",
+                  "assembly", "party", "born", "award", "team", "member", "office", "org", "role", "career_path")
 
 
 def relation_nodes(profile):
@@ -1286,6 +1313,15 @@ def relation_nodes(profile):
     for work in profile.get("works") or []:
         if work.get("title"):
             nodes.add(("work", work["title"]))
+    for kind, label in profile.get("groups") or []:
+        if kind in RELATION_TYPES and label:
+            nodes.add((kind, label))
+    for row in profile.get("relatives") or []:
+        if row.get("name"):
+            nodes.add(("family", row["name"]))
+    for collaborator in profile.get("collaborators") or []:
+        if collaborator.get("name"):
+            nodes.add(("work", collaborator["name"]))
     return nodes
 
 

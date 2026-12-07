@@ -8,7 +8,7 @@ import { GROUP_KINDS, SCHOOL_KINDS, TYPES, relationSummary, relationsOf, renderA
 import { ROW, SearchIndex } from './people-search.js';
 
 const byId = (id) => document.getElementById(id);
-const TYPE_ORDER = ['career', 'elementary', 'middle', 'high', 'school', 'dept', 'cohort', 'training', 'assembly', 'party', 'born', 'award', 'team', 'member', 'office', 'region', 'family', 'collab', 'work', 'capital'];
+const TYPE_ORDER = ['career', 'elementary', 'middle', 'high', 'school', 'dept', 'cohort', 'training', 'parent_school', 'assembly', 'party', 'born', 'award', 'team', 'member', 'office', 'org', 'role', 'career_path', 'region', 'family', 'collab', 'work', 'capital'];
 const state = { id: '', person: null, types: new Set(TYPE_ORDER), selected: '', extraNodes: [], peers: [] };
 const index = new SearchIndex();
 let capital = null;
