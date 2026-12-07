@@ -145,7 +145,7 @@ def collect(profiles: dict, dart_names: set[str]) -> tuple[list[dict], dict[str,
         for row in person.get("agencies") or []:
             add(row.get("name"), person, "소속 연예인" if person.get("category") in
                 ("showrunners_pds", "culture_arts") else "소속", row.get("start"), row.get("end"),
-                "wikipedia" if row.get("source") != "wikidata" else "wikidata")
+                "wikipedia" if row.get("source") != "wikidata" else "wikidata", row.get("current", False))
         firm = person.get("career") or {}
         for row in firm.get("firms") or []:
             add("법무법인 " + clean_name(row.get("name", "")), person, row.get("role", "") or "소속 변호사",
@@ -201,7 +201,8 @@ def prepare(org: dict, limit: int = 160) -> dict:
     rows = list(people.values())
     generic = GENERIC_ROLES
     for row in rows:
-        specific = [role for role in row.pop("roles") if role not in generic]
+        # ‘디스크 자키, 영화 배우’처럼 쉼표로 이어진 직업 목록은 조직에서의 역할이 아니다.
+        specific = [role for role in row.pop("roles") if role not in generic and "," not in role and "·" not in role]
         row["role"] = " · ".join((specific or ["소속"])[:2])
         if row["current"]:
             row.pop("end", None)
