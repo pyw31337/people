@@ -32,7 +32,8 @@ function facts(org) {
   addFact(dl, '설립', [info.founded, info.founder && `창립자 ${info.founder}`].filter(Boolean).join(' · '));
   addFact(dl, '본사', info.hq);
   addFact(dl, '대표', info.ceo);
-  addFact(dl, '모기업', (info.parent || []).join(', '));
+  const parents = (info.parent || []).filter((name) => name && name !== org.name);
+  addFact(dl, '모기업', parents.join(', '));
   addFact(dl, '상장', [org.stock_code && `종목코드 ${org.stock_code}`, info.stock, info.listed].filter(Boolean).join(' · '),
     org.stock_code ? 'https://dart.fss.or.kr/dsae001/main.do?autoSearch=true&textCrpNm=' + encodeURIComponent(org.name) : '');
   if (info.website && /^https?:\/\//.test(info.website)) addFact(dl, '웹사이트', info.website.replace(/^https?:\/\//, '').replace(/\/$/, ''), info.website);
@@ -136,7 +137,7 @@ function sources(org) {
   const rows = [
     org.url && ['한국어 위키백과 — ' + (org.name || ''), org.url],
     org.dart && ['DART 전자공시 — ' + org.name, 'https://dart.fss.or.kr/dsae001/main.do?autoSearch=true&textCrpNm=' + encodeURIComponent(org.name)],
-    ...(org.sources || []).map((url) => ['인물 기록 원문', url])
+    ...(org.sources || []).slice(0, 3).map((url) => ['인물 기록 원문', url])
   ].filter(Boolean);
   for (const [title, url] of rows) {
     if (!url || seen.has(url)) continue;

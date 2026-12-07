@@ -240,10 +240,10 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
             "summary": (page.get("summary") or "")[:400],
             "logo": page.get("logo") or "",
             "url": page.get("url") or "",
-            "info": page.get("info") or {},
+            "info": {key: value for key, value in (page.get("info") or {}).items()},
             "history": (page.get("history") or [])[:30],
             "events": (page.get("events") or [])[:30],
-            "sources": org.get("sources", [])[:6],
+            "sources": org.get("sources", [])[:3],
             "updated": updated,
             **({"dart": {"corp_code": corp["corp_code"], "stock_code": corp.get("stock_code", "")}}
                if corp else {}),

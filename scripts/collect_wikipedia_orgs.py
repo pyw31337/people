@@ -190,6 +190,8 @@ def events_of(wikitext: str) -> tuple[list[dict], list[dict]]:
         sentence = sentence.strip()
         if not (10 <= len(sentence) <= 400) or sentence.startswith("분류:") or "[[분류:" in sentence:
             continue
+        if sentence.startswith("|") or "=" in sentence[:18] or sentence.lstrip().startswith("|"):
+            continue
         year = re.search(r"(1[89]\d{2}|20\d{2})", sentence)
         if not year:
             continue

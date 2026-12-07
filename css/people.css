@@ -1330,7 +1330,7 @@ body { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-
 .org-section { padding: clamp(26px, 3vw, 40px) 0; border-bottom: 1px solid var(--line); }
 .org-section:last-child { border-bottom: 0; }
 .org-h2 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; letter-spacing: -.03em; margin-bottom: 16px; }
-.org-h-count { margin-left: 8px; font-size: 13px; font-weight: 650; color: var(--faint); }
+.org-h-count { margin-left: 0.35em; font-size: 13px; font-weight: 650; color: var(--faint); }
 .org-facts { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 20px; margin: 0; }
 .org-facts dt { font-size: 12.5px; font-weight: 750; color: var(--muted); }
 .org-facts dd { margin: 0; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }

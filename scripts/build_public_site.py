@@ -2527,7 +2527,7 @@ def build(output, commit, spotlight=True, quick=False):
 
     # 기업·단체 원장: 인물의 소속 기록을 조직 단위로 묶고, 조직에 인물 링크를 붙인다.
     _mark("orgs")
-    org_stats = orgs.write(DATA, output, profiles, orgs.load_pages(DATA), commit[:10] or date.today().isoformat())
+    org_stats = orgs.write(DATA, output, profiles, orgs.load_pages(DATA), date.today().isoformat())
     if os.environ.get("PEOPLE_BUILD_STOP") == "orgs":
         print(f"stopped after orgs: {org_stats}", flush=True)
         return
