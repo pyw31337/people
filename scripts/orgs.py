@@ -166,17 +166,47 @@ def _year(value) -> int:
     return int(text[:4]) if text[:4].isdigit() else 0
 
 
+GENERIC_ROLES = {"소속", "소속 연예인", "회원", "소속 변호사", "선수·지도자"}
+
+
+def _clean_person_name(name: str) -> str:
+    """‘김수안 (Kim Su An)’처럼 원문이 영문을 함께 적은 이름은 한국어 이름만 남긴다."""
+    text = re.sub(r"\s*\([^()]{1,40}\)\s*$", "", name or "")
+    return text or (name or "")
+
+
 def prepare(org: dict, limit: int = 160) -> dict:
-    """조직 하나를 공개용으로 다듬는다 — 중복 제거, 지명도 높은 순 상한, 기간 순 정렬."""
-    seen, rows = set(), []
+    """조직 하나를 공개용으로 다듬는다 — 사람 단위로 역할·기간을 합치고 지명도 순 상한."""
+    people: dict[str, dict] = {}
     for row in org["members"]:
-        key = (row["id"], row.get("role", ""), row.get("start"), row.get("end"))
-        if key in seen:
-            continue
-        seen.add(key)
-        rows.append(row)
-    total = len(rows)          # 소속 기록 수(한 사람이 여러 역할이면 여러 줄)
-    top = heapq.nlargest(limit, rows, key=lambda r: (r["rank"], _year(r.get("start")), r["name"]))
+        pid = row["id"]
+        entry = people.get(pid)
+        if entry is None:
+            entry = people[pid] = {
+                "id": pid, "name": _clean_person_name(row.get("name", "")), "roles": [], "start": None,
+                "end": None, "current": False, "rank": row.get("rank", 0),
+                **({"photo": row["photo"]} if row.get("photo") else {}),
+            }
+        role = (row.get("role") or "").strip()
+        if role and role not in entry["roles"]:
+            entry["roles"].append(role)
+        start_year = _year(row.get("start"))
+        if start_year and (not entry["start"] or start_year < _year(entry["start"])):
+            entry["start"] = row["start"]
+        end_year = _year(row.get("end"))
+        if end_year and end_year > _year(entry.get("end")):
+            entry["end"] = row["end"]
+        entry["current"] = entry["current"] or bool(row.get("current"))
+        entry["rank"] = max(entry["rank"], row.get("rank", 0))
+    rows = list(people.values())
+    generic = GENERIC_ROLES
+    for row in rows:
+        specific = [role for role in row.pop("roles") if role not in generic]
+        row["role"] = " · ".join((specific or ["소속"])[:2])
+        if row["current"]:
+            row.pop("end", None)
+    total = len(rows)
+    top = heapq.nlargest(limit, rows, key=lambda r: (r["rank"], -_year(r.get("start")), r["name"]))
     top.sort(key=lambda r: (r["start"] is None, _year(r["start"]), r["name"]))
     for row in top:
         row.pop("rank", None)

@@ -59,7 +59,7 @@ function hero(org) {
     text.append(element('p', '이전 이름·다른 표기: ' + org.aliases.slice(0, 6).join(' · '), 'org-alias'));
   }
   if (org.summary) text.append(element('p', org.summary, 'hero-sub'));
-  const meta = [`소속 기록 ${org.member_count.toLocaleString('ko-KR')}건`];
+  const meta = [`소속 인물 ${org.member_count.toLocaleString('ko-KR')}명`];
   if (org.stock_code) meta.push(`DART 상장법인 ${org.stock_code}`);
   if (org.updated) meta.push(org.updated + ' 기준');
   text.append(element('p', meta.join(' · '), 'org-meta'));
@@ -105,7 +105,7 @@ function timeline(org) {
 function people(org) {
   const section = element('section', null, 'org-section');
   const head = element('h2', '소속 인물', 'org-h2');
-  head.append(element('span', org.member_count.toLocaleString('ko-KR') + '건', 'org-h-count'));
+  head.append(element('span', org.member_count.toLocaleString('ko-KR') + '명', 'org-h-count'));
   section.append(head);
   if (!org.members?.length) {
     section.append(element('p', '소속 인물 기록이 아직 없습니다.', 'quiet'));
@@ -123,7 +123,7 @@ function people(org) {
   }
   section.append(list);
   if (org.truncated) {
-    section.append(element('p', `지명도 순으로 ${org.members.length}건을 먼저 보여 줍니다. 전체 ${org.member_count.toLocaleString('ko-KR')}건이 기록되어 있습니다.`, 'quiet'));
+    section.append(element('p', `지명도 순으로 ${org.members.length}명을 먼저 보여 줍니다. 전체 ${org.member_count.toLocaleString('ko-KR')}명이 기록되어 있습니다.`, 'quiet'));
   }
   return section;
 }

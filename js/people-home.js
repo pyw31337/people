@@ -572,7 +572,7 @@ async function renderOrgHits() {
   for (const org of hits) {
     const a = link(null, 'org.html?' + new URLSearchParams({ id: org[0] }), 'org-hit');
     a.append(document.createTextNode(org[1]),
-      element('small', [org[2], org[3] ? org[3] + '건' : ''].filter(Boolean).join(' · ')));
+      element('small', [org[2], org[3] ? org[3] + '명' : ''].filter(Boolean).join(' · ')));
     fragment.append(a);
   }
   strip.replaceChildren(fragment);
