@@ -1529,6 +1529,7 @@ def career_report(profiles: dict) -> dict:
     path_counts = collections.Counter()
     origin_counts = collections.Counter()
     people = []
+    people_with_firms = 0
     for person in profiles.values():
         record = person.get("career")
         if not record:
@@ -1550,6 +1551,8 @@ def career_report(profiles: dict) -> dict:
                 "corporate": [f"{row['company']} {row['role']}".strip() for row in record.get("corporate") or []][:2],
                 "source": record.get("source", ""), "confidence": record.get("confidence", "")}
         people.append(slim)
+        if record.get("firms"):
+            people_with_firms += 1
         for firm in record.get("firms") or []:
             entry = firm_rows.setdefault(firm["name"], {"name": firm["name"], "count": 0,
                                                                "judge": 0, "prosecutor": 0, "office": 0, "people": []})
@@ -1581,6 +1584,7 @@ def career_report(profiles: dict) -> dict:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "totals": {
             "people": len(people),
+            "people_with_firms": people_with_firms,
             "firm_linked": sum(row["count"] for row in firms),
             "firms": len(firms),
             "corporate_linked": sum(row["count"] for row in companies),

@@ -402,12 +402,12 @@ function paintCareerTotals() {
   const box = byId('career-totals');
   if (!box) return;
   const totals = career.totals || {};
-  const withFirm = (career.people || []).filter((row) => (row.firms || []).length).length;
+  const withFirm = totals.people_with_firms ?? (career.people || []).filter((row) => (row.firms || []).length).length;
   const items = [
     [num(withFirm), '판·검사·법무부 출신 로펌 소속', '경력 항목에 소속을 밝힌 사람'],
     [num(totals.firm_linked), '로펌 소속 기록', `로펌 ${num(totals.firms)}곳`],
     [num(totals.corporate_linked), '기업 사외이사·감사 기록', `기업 ${num(totals.companies)}곳`],
-    [num((career.people || []).filter((row) => (row.paths || []).includes('법조→정계')).length), '법조 출신 정치인', '국회의원 경력이 함께 확인된 사람'],
+    [num((totals.by_path || {})['법조→정계'] || 0), '법조 출신 정치인', '국회의원 경력이 함께 확인된 사람'],
   ];
   box.replaceChildren(...items.map(([value, label, note]) => {
     const cell = element('div');
