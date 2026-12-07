@@ -165,6 +165,7 @@ def verify(root):
                 "assets/favicon.ico", "assets/favicon.svg", "assets/favicon-16.png", "assets/favicon-32.png",
                 "assets/favicon-48.png", "assets/favicon-64.png", "assets/apple-touch-icon-180.png",
                 "assets/icon-192.png", "assets/icon-512.png", "assets/maskable-512.png", "assets/og-1200x630.png",
+                "favicon.ico", "favicon.svg", "apple-touch-icon-180.png",
                 "assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp",
                 "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js",
                 "js/people-home.js", "js/people-search.js", "js/people-profile.js", "js/people-spotlight.js",
