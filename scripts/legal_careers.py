@@ -195,7 +195,12 @@ def firms_in(line: str) -> list[tuple[str, str]]:
                 break
     # 위 목록에 없는 법무법인도 이름을 그대로 남긴다(상호가 곧 사실).
     for match in re.finditer(r"법무법인(?:\(유\)|\(유한\))?\s*([가-힣A-Za-z][가-힣A-Za-z0-9]{0,9})", line):
-        name = PARTICLE.sub("", match.group(1).strip())
+        name = match.group(1).strip()
+        for _ in range(3):                  # '율촌에서는' → '율촌에서' → '율촌'
+            stripped = PARTICLE.sub("", name)
+            if stripped == name:
+                break
+            name = stripped
         if name and name not in ("소속", "변호사", "대표", "구성원", "법인", "및", "과", "에서", "유한", "유",
                                "대표변호사", "구성원변호사", "소속변호사", "고문변호사", "파트너", "전문위원") \
                 and not name.endswith(("변호사", "법인", "사무소")) \

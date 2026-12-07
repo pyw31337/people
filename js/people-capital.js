@@ -360,6 +360,7 @@ function paintCareerPaths() {
   box.replaceChildren();
   const counts = Object.fromEntries((career.paths || []).map((row) => [row.key, row.count]));
   for (const path of PATHS) {
+    if (!counts[path]) continue;
     const button = element('button', null, 'chip');
     button.type = 'button';
     button.setAttribute('aria-pressed', String(careerFilter.path === path));
