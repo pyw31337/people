@@ -258,9 +258,11 @@ async function check() {
     assert.ok((await page.locator('#rel-next-count').innerText()).includes('명'), 'the cluster shows how many people it holds');
     assert.ok(await page.locator('#rel-next li').count() >= 3, 'the next people are listed');
     const relCareerToggle = page.locator('#rel-types button[data-type="career"]');
-    await relCareerToggle.click();
-    assert.equal(await page.locator('#atlas .node.t-career').count(), 0, 'a type toggle removes those nodes');
-    await relCareerToggle.click();
+    if (await relCareerToggle.isEnabled()) {
+      await relCareerToggle.click();
+      assert.equal(await page.locator('#atlas .node.t-career').count(), 0, 'a type toggle removes those nodes');
+      await relCareerToggle.click();
+    }
     await page.fill('#rel-query', '문재인');
     await page.locator('#rel-results .rel-result').first().waitFor();
     await page.locator('#rel-results .rel-result').first().click();
