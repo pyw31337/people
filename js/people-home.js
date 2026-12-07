@@ -456,7 +456,9 @@ function renderCareerPeople() {
 
 async function loadCareerBand() {
   try {
-    careerData = await getJSON('data/careers.json');
+    careerData = await getJSON('data/careers.json').catch(() => null);
+    if (!careerData) careerData = await new Promise((resolve) => setTimeout(resolve, 800)).then(() => getJSON('data/careers.json').catch(() => null));
+    if (!careerData) return;
     const box = byId('career-band-paths');
     const counts = Object.fromEntries((careerData.paths || []).map((row) => [row.key, row.count]));
     for (const key of ['판사→로펌', '검사→로펌', '법무부→로펌', '법조→사외이사', '관료→사외이사', '법조→정계']) {
