@@ -1,6 +1,6 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-07T01:52:14.375229+09:00",
+  "generated_at": "2026-12-07T10:20:40.879783+09:00",
   "total_people": 120253,
   "with_photo_count": 9968,
   "with_wikiquote_count": 1548,
@@ -14,11 +14,11 @@
     "science_nobel": 677,
     "corporate": 3342,
     "medical_professionals": 1466,
-    "public": 47558,
+    "public": 47551,
     "political": 20120,
     "sports": 2979,
     "science": 2617,
-    "legal": 2155,
+    "legal": 2162,
     "business": 1029,
     "academic": 189,
     "medical": 156
@@ -4472,7 +4472,7 @@
           "id": "wd-Q485152",
           "name": "조한선",
           "category": "culture",
-          "role": "배우, 가수",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Han-seon_in_Feb_2020.jpg?width=320"
         },
@@ -10288,7 +10288,7 @@
           "id": "wd-Q484489",
           "name": "키메라",
           "category": "culture",
-          "role": "가수, 오페라 가수",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kimera_1985.jpg?width=320"
         },
@@ -17378,7 +17378,7 @@
           "id": "wd-Q483574",
           "name": "윤손하",
           "category": "culture",
-          "role": "영화 배우, 가수",
+          "role": "가수",
           "org": "",
           "photo": ""
         },
@@ -24176,7 +24176,7 @@
           "id": "wd-Q484710",
           "name": "테이",
           "category": "culture",
-          "role": "배우, 가수",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ulsan_soccer_tei.jpg?width=320"
         },
@@ -29706,7 +29706,7 @@
           "id": "wd-Q484216",
           "name": "나훈아",
           "category": "showrunners_pds",
-          "role": "가수, 영화 배우",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%82%98%ED%9B%88%EC%95%84_%EC%BD%98%EC%84%9C%ED%8A%B8_%ED%9B%84%EA%B8%B0.jpg?width=320"
         },
@@ -30300,7 +30300,7 @@
           "id": "wd-Q482734",
           "name": "조PD",
           "category": "showrunners_pds",
-          "role": "가수, 래퍼",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cho_PD.jpg?width=320"
         },
