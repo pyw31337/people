@@ -219,7 +219,10 @@ jobs:
             git commit -m "chore(auto-ingest): 24/7 daily people update $(date -u +'%Y-%m-%d %H:%M')"
             # 수집 중에 main 이 앞서 나갔을 수 있다(수집이 20분 넘게 걸림) — 최신 main 위로 옮겨 다시 시도한다. data/ 만 바꾸므로 충돌 없음.
             for attempt in 1 2 3; do
-              git pull --rebase origin main && git push origin HEAD:main && break
+              # 다른 수집(예: careers)이 같은 체크포인트 파일을 먼저 올렸으면 충돌한다 → main 쪽(-X ours = 재배치의 upstream)을 우선한다.
+              # 체크포인트는 멱등이라 다음 실행에서 이어 받는다. 실패하면 재배치를 취소하고 다시 시도한다.
+              git pull --rebase -X ours origin main && git push origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true
               sleep $((attempt * 5))
               [ "$attempt" = 3 ] && exit 1
             done
