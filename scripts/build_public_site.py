@@ -429,8 +429,8 @@ EDU_LEAD = re.compile(r"^\s*(?:1[89]\d{2}|20\d{2})\s*(?:[~\-–]\s*(?:1[89]\d{2}
 EDU_TAIL_STATUS = re.compile(r"\s*(?:졸업|중퇴|수료|재학|휴학|제적)\s*$")
 EDU_PAREN_END = re.compile(r"\s*\(([^()]{0,40})\)\s*$")
 EDU_STATUS_WORDS = ("졸업", "중퇴", "수료", "재학", "휴학", "제적", "입학", "학번", "합격", "검정고시")
-# 한 학교의 이름(‘경기대학교’)부터 ‘… 다중매체영상학과 전문학사’까지 같은 학교로 묶기 위한 단어.
-SCHOOL_TOKEN = re.compile(r"[가-힣A-Za-z0-9·]+?(?:초등학교|국민학교|중학교|고등학교|전문대학|대학교|대학|학교)")
+SCHOOL_LEVEL_SUFFIX = ("초등학교", "국민학교", "보통학교", "중학교", "고등학교")
+SCHOOL_SUFFIX = (*SCHOOL_LEVEL_SUFFIX, "전문대학", "대학교", "대학", "학교")
 
 
 def normalize_education(value) -> str:
@@ -446,12 +446,20 @@ def normalize_education(value) -> str:
 
 
 def school_key(name) -> str:
-    """같은 학교의 다른 표기(‘경기대학교’ / ‘경기대학교 다중매체영상학과 전문학사’)를 한 키로 묶는다."""
+    """같은 학교의 다른 표기(‘경기대학교’ / ‘경기대학교 다중매체영상학과 전문학사’)를 한 키로 묶는다.
+
+    ‘바젤 대학교’와 ‘파도바 대학교’처럼 이름이 다른 학교를 한 학교로 합치지 않도록,
+    교육 문장에서 마지막으로 나오는 학교 이름(수식어 포함 최대 세 단어)만 쓴다."""
     text = clean(name) if isinstance(name, str) else ""
-    words = SCHOOL_TOKEN.findall(text)
-    if len(words) == 1:
-        return words[0].replace(" ", "").casefold()
-    return re.sub(r"\s+", "", text).casefold()
+    tokens = text.split()
+    index = next((i for i, token in enumerate(tokens) if token.endswith(SCHOOL_LEVEL_SUFFIX)), None)
+    if index is None:
+        index = next((i for i, token in enumerate(tokens) if token.endswith(SCHOOL_SUFFIX)), None)
+    if index is None:
+        return re.sub(r"\s+", "", text).casefold()
+    # ‘서울대학교 사범대학 부설고등학교’는 고교 이름 전체를, ‘하버드 대학교’는 두 단어를 쓴다.
+    start = max(0, index - (2 if tokens[index].endswith(SCHOOL_LEVEL_SUFFIX) else 1))
+    return re.sub(r"\s+", "", " ".join(tokens[start:index + 1])).casefold()
 
 
 def school_rank(name) -> int:

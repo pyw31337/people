@@ -259,6 +259,7 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 .quote.is-hot blockquote{color:var(--c-neg)}.quote.is-hot blockquote::before,.quote.is-hot blockquote::after{color:var(--c-neg)}
 .compare-note{max-width:74ch;margin:-2px 0 var(--s-5);font-size:var(--fs-sm);color:var(--c-ink-3);line-height:var(--lh-body)}
 .speech-f{margin-bottom:var(--s-6)}
+.speech-f .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
 .compare-topic{grid-column:1/-1;display:flex;align-items:baseline;gap:var(--s-2);padding-bottom:var(--s-3);border-bottom:1px solid var(--c-line);font-size:var(--fs-sm);color:var(--c-ink-3)}
 .compare-topic b{font-size:var(--fs-md);color:var(--c-accent)}.compare-topic span{margin-left:auto}
 .quotes--compare{display:block}.speech-timeline{display:grid;gap:0;margin-top:var(--s-5);padding-left:var(--s-6);border-left:1px solid var(--c-line-strong)}
