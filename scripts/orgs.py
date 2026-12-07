@@ -27,6 +27,12 @@ from pathlib import Path
 ORG_STOP = {
     "무소속", "없음", "미상", "기타", "기타 소속", "개인", "프리랜서", "해당 없음", "전국",
     "대한민국", "한국", "대한민국 정부", "정부", "국가", "공익", "시민",
+    # 국가·지역 이름은 조직이 아니다(소속 기록의 출생지·국적 칸이 섞여 들어온 경우).
+    "미국", "일본", "중국", "영국", "프랑스", "독일", "러시아", "인도", "캐나다", "호주", "오스트레일리아",
+    "이탈리아", "스페인", "네덜란드", "스웨덴", "스위스", "벨기에", "오스트리아", "폴란드", "체코",
+    "브라질", "멕시코", "아르헨티나", "남아프리카 공화국", "대만", "베트남", "태국", "인도네시아",
+    "필리핀", "말레이시아", "싱가포르", "터키", "이스라엘", "이집트", "사우디아라비아",
+    "아랍에미리트", "유럽 연합", "유엔", "국제 연합",
 }
 ORG_STOP_SUFFIX = ("계", "측", "편", "외", "등")
 CORP_PREFIX = re.compile(r"^(?:주식회사|유한회사|합자회사|사단법인|재단법인|학교법인|의료법인)\s*")
@@ -237,14 +243,14 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
             "member_count": detail["member_count"],
             "members": detail["members"],
             "truncated": detail["truncated"],
-            "summary": (page.get("summary") or "")[:400],
+            "summary": "" if "다음을 가리킨다" in (page.get("summary") or "") else (page.get("summary") or "")[:400],
             "logo": page.get("logo") or "",
             "url": page.get("url") or "",
             "info": {key: value for key, value in (page.get("info") or {}).items()},
             "history": [row for row in (page.get("history") or [])
-                        if row.get("text") and not row["text"].startswith("|") and "= " not in row["text"][:18]][:30],
+                        if row.get("text") and not row["text"].startswith(("|", "*")) and "= " not in row["text"][:18]][:30],
             "events": [row for row in (page.get("events") or [])
-                       if row.get("text") and not row["text"].startswith("|") and "= " not in row["text"][:18]][:30],
+                       if row.get("text") and not row["text"].startswith(("|", "*")) and "= " not in row["text"][:18]][:30],
             "sources": org.get("sources", [])[:3],
             "updated": updated,
             **({"dart": {"corp_code": corp["corp_code"], "stock_code": corp.get("stock_code", "")}}
