@@ -257,11 +257,23 @@ async function check() {
     assert.equal(await relSchoolNode.getAttribute('aria-pressed'), 'true');
     assert.ok((await page.locator('#rel-next-count').innerText()).includes('명'), 'the cluster shows how many people it holds');
     assert.ok(await page.locator('#rel-next li').count() >= 3, 'the next people are listed');
-    const relCareerToggle = page.locator('#rel-types button[data-type="career"]');
-    if (await relCareerToggle.isEnabled()) {
-      await relCareerToggle.click();
-      assert.equal(await page.locator('#atlas .node.t-career').count(), 0, 'a type toggle removes those nodes');
-      await relCareerToggle.click();
+    // 유형 토글은 그 유형 노드가 0개면 비활성(career 처럼 중심 인물에 따라 달라짐) — 화면이 다시 그려지는
+    // 도중에 click 이 걸려 배포가 막히던 문제를 없앤다. 누를 수 있는 상태에서만 토글하고, 노드가 없으면 비활성인지 본다.
+    for (const type of ['career', 'school', 'work']) {
+      const toggle = page.locator(`#rel-types button[data-type="${type}"]`);
+      if (!(await toggle.count())) continue;
+      const nodes = page.locator(`#atlas .node.t-${type}`);
+      const before = await nodes.count();
+      if (before === 0) {
+        assert.equal(await toggle.isDisabled(), true, `관계 유형 ${type}: 노드가 없으면 비활성이어야 한다`);
+        continue;
+      }
+      if (!(await toggle.isEnabled())) continue;
+      await toggle.click({ timeout: 5000 });
+      await page.waitForFunction((sel) => document.querySelectorAll(sel).length === 0, `#atlas .node.t-${type}`, { timeout: 5000 });
+      assert.equal(await nodes.count(), 0, 'a type toggle removes those nodes');
+      await toggle.click({ timeout: 5000 });
+      await page.waitForFunction((sel) => document.querySelectorAll(sel).length > 0, `#atlas .node.t-${type}`, { timeout: 5000 });
     }
     await page.fill('#rel-query', '문재인');
     await page.locator('#rel-results .rel-result').first().waitFor();
