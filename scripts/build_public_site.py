@@ -546,7 +546,10 @@ def apply_wikipedia_facts(profiles):
                 remap_edu_periods(profile, educations)
                 enriched += 1
             if info.get("birthplace") and not profile.get("birth_places"):
-                profile["birth_places"] = [info["birthplace"][:60]]
+                place = info["birthplace"][:60]
+                # 잘못 채워진 인포박스(출생지 칸에 날짜 ‘1995-4-18’)를 출생지로 올리지 않는다.
+                if usable_cluster(place):
+                    profile["birth_places"] = [place]
             if info.get("award") and not profile.get("awards"):
                 profile["awards"] = [part.strip() for part in re.split(r"[,;]", info["award"]) if part.strip()][:4]
             if info.get("occ") and not profile.get("occupations"):
@@ -2368,7 +2371,14 @@ def build(output, commit, spotlight=True, quick=False):
     nec_merged = apply_nec(profiles)
     careers_attached = apply_careers(profiles, aliases)
     newsboard_linked = apply_newsboard(profiles)
+    # 인포박스·원천에서 온 출생지 목록에 날짜·국가명이 섞이지 않게 마지막으로 거른다.
     for profile in profiles.values():
+        places = [place for place in profile.get("birth_places") or [] if usable_cluster(place)]
+        if places != profile.get("birth_places"):
+            if places:
+                profile["birth_places"] = places
+            else:
+                profile.pop("birth_places", None)
         profile["info_level"] = info_level(profile)
     localized = localize(profiles)
     coverage = coverage_report(profiles)
