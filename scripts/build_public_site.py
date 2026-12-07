@@ -1214,8 +1214,6 @@ def group_labels(profile):
         source = external(link.get("source_url"))
         if source and link.get("family_id"):
             out.append(("parent_school", clean(link["school"])))
-    for org in profile.get("member_of") or []:
-        out.append(("member", clean(org)))
     for row in profile.get("positions") or []:
         title = clean(row.get("role"))
         if title and (row.get("start") is not None or row.get("detail")):
@@ -1229,6 +1227,60 @@ def group_labels(profile):
             seen.add(item)
             unique.append(list(item))
     return unique
+
+
+def _period_note(row):
+    """Return a human-readable period only when the source record states one."""
+    if not isinstance(row, dict):
+        return ""
+    start, end = row.get("start"), row.get("end")
+    if start is None and end is None:
+        return ""
+    if start is not None and end is not None:
+        return f"{start}–{end}"
+    if start is not None:
+        return f"{start}–"
+    return f"–{end}"
+
+
+def group_member_note(profile, kind, label):
+    """Explain a group membership from explicit profile fields; never infer tenure."""
+    if kind == "org":
+        for row in profile.get("affiliations") or []:
+            if isinstance(row, dict) and clean(row.get("org")) == label:
+                bits = [clean(row.get("role")), _period_note(row)]
+                return " · ".join(bit for bit in bits if bit)
+        if label.startswith("법무법인 "):
+            firm_name = label.removeprefix("법무법인 ")
+            for row in (profile.get("career") or {}).get("firms") or []:
+                if isinstance(row, dict) and clean(row.get("name")) == firm_name:
+                    bits = [clean(row.get("role")), str(row.get("year") or "")]
+                    return " · ".join(bit for bit in bits if bit)
+    elif kind == "role":
+        for row in profile.get("positions") or []:
+            if isinstance(row, dict) and clean(row.get("role")) == label:
+                bits = [clean(row.get("detail")), _period_note(row)]
+                return " · ".join(bit for bit in bits if bit)
+    elif kind == "career_path":
+        if label in (profile.get("career") or {}).get("paths", []):
+            confidence = clean((profile.get("career") or {}).get("confidence"))
+            return f"근거 수준: {confidence}" if confidence else ""
+    elif kind in {"training", "cohort"}:
+        if kind == "cohort" or re.search(r"\d+기$|\d{4}년 입학$|\d+학번$", label):
+            return "동기"
+        return "선후배 포함"
+    elif kind == "parent_school":
+        return "공개 가족·학교 근거"
+    elif kind == "team":
+        for row in profile.get("teams") or []:
+            if isinstance(row, dict) and clean(row.get("name")) == label:
+                return _period_note(row)
+    elif kind == "member":
+        for row in profile.get("member_of") or []:
+            name = clean(row.get("name") if isinstance(row, dict) else row)
+            if name == label:
+                return _period_note(row) if isinstance(row, dict) else ""
+    return ""
 
 
 def localize(profiles):
@@ -1279,8 +1331,14 @@ def apply_groups(profiles, works=(), limit=60):
         if len(ids) < 2:
             continue
         ids.sort(key=lambda pid: -(profiles[pid].get("sitelinks") or 0))
-        index[kind].append({"group": label, "count": len(ids),
-                            "members": [{"id": pid, "name": profiles[pid]["name"]} for pid in ids[:limit]]})
+        member_rows = []
+        for pid in ids[:limit]:
+            row = {"id": pid, "name": profiles[pid]["name"]}
+            note = group_member_note(profiles[pid], kind, label)
+            if note:
+                row["note"] = note
+            member_rows.append(row)
+        index[kind].append({"group": label, "count": len(ids), "members": member_rows})
     for kind in index:
         index[kind].sort(key=lambda row: (-row["count"], row["group"]))
     keep = {key for kind, rows in index.items() if kind != "work" for key in (row["group"] for row in rows)}
