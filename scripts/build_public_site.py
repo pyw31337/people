@@ -470,6 +470,23 @@ def apply_tmdb(profiles):
     return merged
 
 
+def apply_nec(profiles):
+    """Candidate registrations from the National Election Commission (scripts/collect_nec_candidates.py), matched by name + birth year."""
+    merged = 0
+    folder = DATA / "nec"
+    for path in sorted(folder.glob("[0-9a-f][0-9a-f].json")) if folder.is_dir() else []:
+        for pid, rows in load(path).get("people", {}).items():
+            profile = profiles.get(pid)
+            if not profile or not rows:
+                continue
+            merged += 1
+            profile["elections"] = sorted(rows, key=lambda r: r.get("sg", ""), reverse=True)
+            edu = next((r["edu"] for r in rows if r.get("edu")), "")
+            if edu and not profile.get("educations"):
+                profile["educations"] = [edu[:80]]
+    return merged
+
+
 # ── National Assembly roster (scripts/collect_assembly_roster.py) ────────────
 
 ABSORB_FIELDS = ("description", "primary_org", "primary_role", "occupations", "educations", "birth_places", "awards")
@@ -1902,6 +1919,7 @@ def build(output, commit, spotlight=True):
     facts_merged = apply_wikidata_facts(profiles, aliases)
     wikipedia_merged = apply_wikipedia_facts(profiles)
     tmdb_merged = apply_tmdb(profiles)
+    nec_merged = apply_nec(profiles)
     careers_attached = apply_careers(profiles, aliases)
     newsboard_linked = apply_newsboard(profiles)
     for profile in profiles.values():
@@ -2130,7 +2148,7 @@ def build(output, commit, spotlight=True):
                                             for entry in profile.get("field_evidence", []) if entry.get("observed_at")),
                    "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
                    "indexable_profiles": sum(bool(profile.get("static_profile")) for profile in profiles.values()),
-                   "wikidata_facts_profiles": facts_merged, "wikipedia_facts_profiles": wikipedia_merged, "tmdb_profiles": tmdb_merged, "assembly_profiles": assembly_attached,
+                   "wikidata_facts_profiles": facts_merged, "wikipedia_facts_profiles": wikipedia_merged, "tmdb_profiles": tmdb_merged, "nec_profiles": nec_merged, "assembly_profiles": assembly_attached,
                    "career_profiles": careers_attached, "career_firm_links": career["totals"]["firm_linked"],
                    "career_firms": career["totals"]["firms"],
                    "assembly_duplicates_absorbed": assembly_absorbed,
