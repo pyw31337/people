@@ -175,12 +175,21 @@ async function paintNext(node) {
     return;
   }
   if (node && (SCHOOL_KINDS.includes(node.type) || node.type === 'region' || GROUP_KINDS.includes(node.type))) {
-    const { members, total } = GROUP_KINDS.includes(node.type)
+    const group = GROUP_KINDS.includes(node.type)
       ? await groupMembers(node.type, node.label, state.id)
       : await clusterMembers(node.type === 'region' ? 'region' : 'school', [node.label], state.id);
     if (token !== nextToken) return;
+    const { members, total } = group;
     byId('rel-next-count').textContent = total ? `${node.label} ${total.toLocaleString('ko-KR')}명 중` : '';
+    const summary = [];
+    if (group.relation) summary.push(group.relation);
+    if (group.periodCoverage && group.overlapPairs) {
+      summary.push(`명시 기간 기준 동시 재직 쌍 ${group.overlapPairs.toLocaleString('ko-KR')}건`);
+    }
     nodeRows(members.slice(0, 14).map((member) => ({ ...member, note: node.label })), '이 줄기에서 공개된 다른 인물이 없습니다.');
+    const note = byId('rel-next-note');
+    note.textContent = summary.join(' · ');
+    note.hidden = !summary.length;
     return;
   }
   byId('rel-next-count').textContent = state.peers.length ? `${state.peers.length}명` : '';

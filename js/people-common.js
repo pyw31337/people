@@ -162,7 +162,13 @@ export async function groupMembers(kind, label, exceptId) {
   const data = await groupPromise;
   const row = (data.kinds?.[kind] || []).find((item) => item.group === label);
   if (!row) return { members: [], total: 0 };
-  return { members: row.members.filter((member) => member.id !== exceptId), total: row.count };
+  return {
+    members: row.members.filter((member) => member.id !== exceptId),
+    total: row.count,
+    relation: row.relation || '',
+    periodCoverage: row.period_coverage || 0,
+    overlapPairs: row.overlap_pairs || 0
+  };
 }
 
 /** Members of the named alumni or regional cluster, excluding one person. */
