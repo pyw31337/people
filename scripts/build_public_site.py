@@ -2508,6 +2508,9 @@ def build(output, commit, spotlight=True, quick=False):
                  "favicon.ico", "favicon.svg", "apple-touch-icon-180.png",
                  "icon-192.png", "icon-512.png", "maskable-512.png", "og-1200x630.png"):
         shutil.copyfile(ROOT / "assets" / name, output / "assets" / name)
+    # 브라우저·외부 파비콘 수집기가 기본으로 찾는 /favicon.ico — 루트에도 둔다(2026-12-08)
+    for name in ("favicon.ico", "favicon.svg", "apple-touch-icon-180.png"):
+        shutil.copyfile(ROOT / name, output / name)
 
     editorial_ids = set(editorial)
     _mark("search")
