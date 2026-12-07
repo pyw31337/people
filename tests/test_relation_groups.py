@@ -14,7 +14,8 @@ def check(condition, message):
 
 
 person = {
-    "id": "wd-Q1", "name": "공개 인물", "affiliations": [{"org": "한빛방송", "start": 2001, "end": 2008}],
+    "id": "wd-Q1", "name": "공개 인물", "description": "사법연수원 출신",
+    "affiliations": [{"org": "한빛방송", "start": 2001, "end": 2008}],
     "positions": [{"role": "PD", "start": 2001, "end": 2008}],
     "member_of": ["한국방송프로듀서연합회"],
     "family_school_links": [{"family_id": "wd-Q2", "school": "한빛초등학교",
@@ -35,7 +36,8 @@ check(B.group_member_note(person, "cohort", "서울대학교 법학과 2001년 �
 
 profiles = {
     "wd-Q1": person,
-    "wd-Q2": {"id": "wd-Q2", "name": "다른 인물", "affiliations": [{"org": "한빛방송", "start": 2002, "end": 2009}],
+    "wd-Q2": {"id": "wd-Q2", "name": "다른 인물", "description": "사법연수원 출신",
+              "affiliations": [{"org": "한빛방송", "start": 2002, "end": 2009}],
               "positions": [{"role": "PD", "start": 2002}],
               "career": {"paths": ["PD→방송사 임원"], "firms": [{"name": "한빛"}]}},
 }
@@ -45,4 +47,8 @@ check(any(row["group"] == "PD" and row["count"] == 2 for row in groups["role"]),
 check(any(row["group"] == "PD→방송사 임원" and row["count"] == 2 for row in groups["career_path"]), "경력 경로별 관계 인덱스")
 org_row = next(row for row in groups["org"] if row["group"] == "한빛방송")
 check(org_row["members"][0]["note"] == "2001–2008", "관계 인덱스에 재직 기간 메모 저장")
+check(org_row.get("relation", "") == "" and org_row["period_coverage"] == 2 and org_row["overlap_pairs"] == 1,
+      "기관별 명시 기간의 동시 재직 쌍 계산")
+training_row = next(row for row in groups["training"] if row["group"] == "사법연수원")
+check(training_row["relation"] == "선후배 포함", "연수원 전체 그룹 관계 메타데이터")
 print("\n실패 0 건")

@@ -1283,6 +1283,43 @@ def group_member_note(profile, kind, label):
     return ""
 
 
+def _group_relation(kind, label):
+    """Stable semantic label for the group, independent of any person."""
+    if kind == "cohort" or (kind == "training" and re.search(r"\d+기$|\d{4}년 입학$|\d+학번$", label)):
+        return "동기"
+    if kind == "training":
+        return "선후배 포함"
+    if kind == "parent_school":
+        return "공개 가족·학교 근거"
+    return ""
+
+
+def _explicit_period(profile, kind, label):
+    """Return a numeric [start, end] interval only for an explicit affiliation."""
+    rows = profile.get("affiliations") or [] if kind == "org" else profile.get("positions") or [] if kind == "role" else []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        value = clean(row.get("org") if kind == "org" else row.get("role"))
+        if value != label:
+            continue
+        start, end = row.get("start"), row.get("end")
+        if isinstance(start, int) and isinstance(end, int) and start <= end:
+            return (start, end)
+    return None
+
+
+def _overlap_count(profiles, ids, kind, label):
+    periods = [(_explicit_period(profiles[pid], kind, label), pid) for pid in ids]
+    periods = [(span, pid) for span, pid in periods if span]
+    overlaps = 0
+    for index, (left, _) in enumerate(periods):
+        for right, _ in periods[index + 1:]:
+            if left[0] <= right[1] and right[0] <= left[1]:
+                overlaps += 1
+    return len(periods), overlaps
+
+
 def localize(profiles):
     """English Wikidata descriptions, titles and occupations → Korean where the dictionary knows the phrase."""
     changed = 0
@@ -1338,7 +1375,16 @@ def apply_groups(profiles, works=(), limit=60):
             if note:
                 row["note"] = note
             member_rows.append(row)
-        index[kind].append({"group": label, "count": len(ids), "members": member_rows})
+        row = {"group": label, "count": len(ids), "members": member_rows}
+        relation = _group_relation(kind, label)
+        if relation:
+            row["relation"] = relation
+        if kind in {"org", "role"}:
+            period_count, overlap_count = _overlap_count(profiles, ids, kind, label)
+            if period_count:
+                row["period_coverage"] = period_count
+                row["overlap_pairs"] = overlap_count
+        index[kind].append(row)
     for kind in index:
         index[kind].sort(key=lambda row: (-row["count"], row["group"]))
     keep = {key for kind, rows in index.items() if kind != "work" for key in (row["group"] for row in rows)}
