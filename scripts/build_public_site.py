@@ -2461,7 +2461,7 @@ def build(output, commit, spotlight=True, quick=False):
     # the commit keeps a fresh HTML document from pairing with stale scripts.
     _mark("pages")
     version = commit[:12]
-    for name in ("index.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "qa-frame.html"):
+    for name in ("index.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
