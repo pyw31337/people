@@ -66,6 +66,36 @@ with tempfile.TemporaryDirectory() as d:
     check(p["website"] == "https://example.kr/" and p["member_of"] == ["단체"] and p["notable_works"] == [{"title": "대표작", "year": 2020}],
           "공식 사이트·소속 단체·대표작")
 
+# 위키백과 학력 병합: 인포박스·‘학력’ 절의 학교를 프로필 학력으로 정규화·중복 제거해 올린다
+with tempfile.TemporaryDirectory() as d:
+    tmp = Path(d)
+    (tmp / "wikipedia").mkdir()
+    people = {
+        "wd-Q1": {"t": "차태현", "s": "배우", "x": {"edu": [
+            "서울일원초등학교 (졸업)", "중동중학교 (졸업)", "서초고등학교 (졸업)",
+            "서울예술전문대학 방송연예과 전문학사 (졸업)", "경기대학교 다중매체영상학과 (졸업)"]}},
+        "wd-Q2": {"i": {"edu": "경기대학교, 서울고등학교", "occ": "배우, 감독", "org": "가나엔터", "spouse": "김배우 (2001년 결혼)"},
+                  "x": {"edu": ["경기대학교 연극영화학과 (졸업)", "1988년 서울고등학교 졸업", "1976~1982: 서울일원초등학교 졸업"]}},
+    }
+    (tmp / "wikipedia" / "00.json").write_text(json.dumps({"schema": 1, "people": people}), encoding="utf-8")
+    old = B.DATA
+    B.DATA = tmp
+    try:
+        profiles = {"wd-Q1": {"id": "wd-Q1", "name": "차태현", "wikipedia_url": "https://ko.wikipedia.org/wiki/차태현"},
+                    "wd-Q2": {"id": "wd-Q2", "name": "홍길동", "educations": ["경기대학교"], "family": {"spouse": ["김배우"]}}}
+        merged = B.apply_wikipedia_facts(profiles)
+    finally:
+        B.DATA = old
+    c = profiles["wd-Q1"]
+    check(merged == 2 and c["educations"] == ["서울일원초등학교", "중동중학교", "서초고등학교",
+          "서울예술전문대학 방송연예과 전문학사", "경기대학교 다중매체영상학과"], f"위키 학력 5개를 초→대 순으로 상단 프로필에 병합 ({c.get('educations')})")
+    check(c["wiki"]["x"]["edu"][0].endswith("(졸업)") and c["wiki"]["url"].endswith("차태현"), "원문 학력 줄과 출처 주소는 위키백과 요약에 그대로 보존")
+    p2 = profiles["wd-Q2"]
+    check(p2["educations"] == ["서울일원초등학교", "서울고등학교", "경기대학교 연극영화학과"],
+          f"위키데이터 ‘경기대학교’와 위키 ‘경기대학교 연극영화학과’는 중복 없이 한 학교로 ({p2['educations']})")
+    check(p2["occupations"] == ["배우", "감독"] and p2["primary_org"] == "가나엔터" and p2["family"]["spouse"] == ["김배우"],
+          "빈 직업·소속·배우자 필드도 인포박스에서 보충하고 이미 있는 값은 중복하지 않음")
+
 report = B.coverage_report({"wd-Q1": {**rich, "info_level": "full", "sitelinks": 50},
                             "p-1": {**thin, "info_level": "thin"}})
 check(report["40+"]["profiles"] == 1 and report["40+"]["positions"] == 1.0 and report["0"]["thin"] == 1, "구간별 채움률 보고")

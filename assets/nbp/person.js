@@ -620,7 +620,7 @@
   const facts = [
     birth && ['출생', `${birth}${B.bp ? `<small>${gl('g:region:' + B.bp, B.bp)}</small>` : ''}`, 'calendar'],
     B.dd && ['사망', B.dd + '년', 'calendar'],
-    car.edu?.length && ['학력', glist(car.edu, 3), 'school'],
+    car.edu?.length && ['학력', glist(car.edu, 6), 'school'],
     (car.team || car.emp || car.mem || car.label) && ['소속', glist((car.team || car.emp || car.mem || car.label).slice(-3)), 'building'],
     B.x?.military && ['병역', esc(B.x.military), 'shield'],
     Pj && ['국회', `제${Pj.ages.join('·')}대 · ${gl('g:region:' + Pj.district, Pj.district)}`, 'building-bank'],

@@ -56,7 +56,7 @@ export function relationsOf(person) {
   if (person.primary_org) add('career', person.primary_org, person.primary_role || '소속', { field: 'primary_org' });
   const grouped = new Set((person.groups || []).filter(([kind]) => kind === 'award').map(([, label]) => label));
   for (const award of (person.awards || []).slice(0, 4)) if (!grouped.has(award)) add('career', award, '수상', { field: 'awards' });
-  for (const school of (person.educations || []).slice(0, 4)) add(schoolLevel(school), school, '같은 학교 기록', { field: 'educations' });
+  for (const school of (person.educations || []).slice(0, 6)) add(schoolLevel(school), school, '같은 학교 기록', { field: 'educations' });
   for (const [kind, label] of person.groups || []) add(kind, label, TYPES[kind]?.rel || '', { field: 'groups' });
   for (const place of (person.birth_places || []).slice(0, 2)) add('region', place, '같은 출생지 기록', { field: 'birth_places' });
   const KIN = { father: '부', mother: '모', spouse: '배우자', sibling: '형제자매', child: '자녀' };

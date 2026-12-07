@@ -421,12 +421,103 @@ def apply_wikidata_facts(profiles, aliases):
     return merged
 
 
+# ── Korean Wikipedia article facts (scripts/collect_wikipedia_facts.py) ──────
+
+# "1976~1982: 광주수창초등학교", "1988년 남도여중" 앞의 연도 구간은 학교 이름이 아니다.
+EDU_LEAD = re.compile(r"^\s*(?:1[89]\d{2}|20\d{2})\s*(?:[~\-–]\s*(?:1[89]\d{2}|20\d{2})?)?\s*년?\s*[:·,]?\s*")
+# "서초고등학교 졸업", "서울공연예술고등학교 중퇴" 뒤의 졸업 상태는 관계·검색에는 군더더기다.
+EDU_TAIL_STATUS = re.compile(r"\s*(?:졸업|중퇴|수료|재학|휴학|제적)\s*$")
+EDU_PAREN_END = re.compile(r"\s*\(([^()]{0,40})\)\s*$")
+EDU_STATUS_WORDS = ("졸업", "중퇴", "수료", "재학", "휴학", "제적", "입학", "학번", "합격", "검정고시")
+# 한 학교의 이름(‘경기대학교’)부터 ‘… 다중매체영상학과 전문학사’까지 같은 학교로 묶기 위한 단어.
+SCHOOL_TOKEN = re.compile(r"[가-힣A-Za-z0-9·]+?(?:초등학교|국민학교|중학교|고등학교|전문대학|대학교|대학|학교)")
+
+
+def normalize_education(value) -> str:
+    """위키백과 학력 줄을 프로필의 학교 이름으로 다듬는다(연도 구간·졸업 표시 제거)."""
+    text = clean(value) if isinstance(value, str) else ""
+    text = EDU_LEAD.sub("", text)
+    if m := EDU_PAREN_END.search(text):
+        inner = m.group(1)
+        if any(word in inner for word in EDU_STATUS_WORDS) or re.fullmatch(r"[\s~\-–\d년.·]+", inner):
+            text = text[:m.start()].strip()
+    text = EDU_TAIL_STATUS.sub("", text)
+    return text.strip(" ,;·-")[:60]
+
+
+def school_key(name) -> str:
+    """같은 학교의 다른 표기(‘경기대학교’ / ‘경기대학교 다중매체영상학과 전문학사’)를 한 키로 묶는다."""
+    text = clean(name) if isinstance(name, str) else ""
+    words = SCHOOL_TOKEN.findall(text)
+    if len(words) == 1:
+        return words[0].replace(" ", "").casefold()
+    return re.sub(r"\s+", "", text).casefold()
+
+
+def school_rank(name) -> int:
+    """초 → 중 → 고 → 대학 → 대학원 순으로 상단 프로필에 보이게 한다."""
+    text = clean(name) if isinstance(name, str) else ""
+    if re.search(r"(초등학교|국민학교|보통학교)", text):
+        return 0
+    if "중학교" in text:
+        return 1
+    if re.search(r"(고등학교|검정고시)", text):
+        return 2
+    if re.search(r"(대학원|석사|박사)", text):
+        return 4
+    return 3
+
+
+def display_education(educations) -> str:
+    """검색 결과 한 칸에는 가장 최종 학력(대학원 > 대학 > 고교)을 보여 준다."""
+    rows = [clean(item) for item in (educations or []) if clean(item)]
+    if not rows:
+        return ""
+    return max(enumerate(rows), key=lambda pair: (school_rank(pair[1]), pair[0]))[1]
+
+
+def merge_educations(profile, values, limit=8):
+    """위키데이터·위키백과 학력을 학교 단위로 정규화·중복 제거해 합친다."""
+    out, keys = [], {}
+    for value in list(profile.get("educations") or []) + list(values):
+        text = normalize_education(value)
+        if not text or len(text) < 2 or DATE.fullmatch(text):
+            continue
+        key = school_key(text)
+        if not key:
+            continue
+        if key in keys:
+            index = keys[key]
+            if len(text) > len(out[index]):       # 부서·학위까지 적힌 더 자세한 표기를 남긴다
+                out[index] = text
+            continue
+        keys[key] = len(out)
+        out.append(text)
+    out.sort(key=school_rank)
+    return out[:limit]
+
+
+def remap_edu_periods(profile, educations):
+    """학력 이름이 더 자세한 표기로 바뀌어도 위키데이터의 재학 기간은 잃지 않는다."""
+    periods = profile.get("edu_periods")
+    if not isinstance(periods, dict) or not periods:
+        return
+    by_key = {school_key(name): span for name, span in periods.items() if school_key(name)}
+    remapped = {name: by_key[school_key(name)] for name in educations if school_key(name) in by_key}
+    if remapped:
+        profile["edu_periods"] = remapped
+
+
 def apply_wikipedia_facts(profiles):
     """Attach facts read from the Korean Wikipedia article (scripts/collect_wikipedia_facts.py).
 
-    Only empty profile fields are filled from the infobox; the summary and the career/award/work list lines are kept
-    as `wiki` (text, source URL) so the person page can show them with the CC BY-SA attribution."""
-    merged = 0
+    The infobox and the ‘학력’ section both carry schools the Wikidata item often lacks, so the
+    education list is normalised, de-duplicated and merged into the profile rather than being
+    kept only as the article summary. Empty fields (birthplace, awards, occupations, current
+    organisation, spouse) are filled from the same infobox; the summary and the career/award/work
+    list lines are kept as `wiki` (text, source URL) so the person page can show them with the
+    CC BY-SA attribution."""
+    merged = enriched = 0
     folder = DATA / "wikipedia"
     for path in sorted(folder.glob("[0-9a-f][0-9a-f].json")) if folder.is_dir() else []:
         for pid, rec in load(path).get("people", {}).items():
@@ -435,12 +526,33 @@ def apply_wikipedia_facts(profiles):
                 continue
             merged += 1
             info = rec.get("i") or {}
-            if info.get("edu") and not profile.get("educations"):
-                profile["educations"] = [part.strip() for part in re.split(r"[,;]", info["edu"]) if part.strip()][:4]
+            schools = [part.strip() for part in re.split(r"[,;]", info.get("edu") or "") if part.strip()]
+            schools += [str(line) for line in ((rec.get("x") or {}).get("edu") or []) if str(line).strip()]
+            before = list(profile.get("educations") or [])
+            educations = merge_educations(profile, schools)
+            if educations and educations != before:
+                profile["educations"] = educations
+                remap_edu_periods(profile, educations)
+                enriched += 1
             if info.get("birthplace") and not profile.get("birth_places"):
                 profile["birth_places"] = [info["birthplace"][:60]]
             if info.get("award") and not profile.get("awards"):
                 profile["awards"] = [part.strip() for part in re.split(r"[,;]", info["award"]) if part.strip()][:4]
+            if info.get("occ") and not profile.get("occupations"):
+                occupations = [clean(part)[:24] for part in re.split(r"[,;]", info["occ"]) if clean(part)]
+                if occupations:
+                    profile["occupations"] = list(dict.fromkeys(occupations))[:6]
+            if info.get("org") and not profile.get("primary_org"):
+                org = clean(re.split(r"[,;]", info["org"])[0])[:60]
+                if org:
+                    profile["primary_org"] = org
+            if info.get("spouse"):
+                family = profile.get("family") if isinstance(profile.get("family"), dict) else {}
+                names = [clean(re.sub(r"\s*\([^)]*\)", "", part))[:40] for part in re.split(r"[,;/]", info["spouse"])]
+                names = [name for name in names if 1 < len(name) <= 40 and name not in (family.get("spouse") or [])]
+                if names:
+                    family["spouse"] = list(dict.fromkeys([*(family.get("spouse") or []), *names]))[:3]
+                    profile["family"] = family
             wiki = {key: rec[key] for key in ("s", "x") if rec.get(key)}
             if info.get("org") or info.get("debut"):
                 wiki["i"] = {key: info[key] for key in ("org", "debut", "spouse") if info.get(key)}
@@ -872,7 +984,7 @@ def is_korean(p):
 
 def search_row(p, editorial_ids):
     role = short(p.get("description", ""), 64)
-    edu = short((p.get("educations") or [""])[0], 22)
+    edu = short(display_education(p.get("educations")), 22)
     birth = short((p.get("birth_places") or [""])[0], 16)
     rank = (min(p.get("sitelinks", 0), 400) * 2 + (2000 if p["id"] in editorial_ids else 0)
             + (300 if p.get("photo_url") else 0) + 40 * min(len(p.get("educations", [])), 3)
@@ -946,7 +1058,7 @@ def search_routes(output, shards):
 
 def browse_row(p, rank):
     return {"id": p["id"], "name": p["name"], "category": p["category"], "category_kr": p["category_kr"],
-            "role": short(p.get("description", ""), 72), "edu": short((p.get("educations") or [""])[0], 24),
+            "role": short(p.get("description", ""), 72), "edu": short(display_education(p.get("educations")), 24),
             "birth": short((p.get("birth_places") or [""])[0], 18), "photo_url": p.get("photo_url", ""),
             "rank": rank, "relations": relations_count(p), "year": (p.get("birth_date") or "")[:4],
             "org": p.get("primary_org", "")}
@@ -1407,7 +1519,7 @@ def relation_nodes(profile):
         nodes.add(("career", profile["primary_org"]))
     for award in (profile.get("awards") or [])[:4]:
         nodes.add(("career", award))
-    for school in (profile.get("educations") or [])[:3]:
+    for school in (profile.get("educations") or [])[:6]:
         nodes.add(("school", school))
     for place in (profile.get("birth_places") or [])[:2]:
         nodes.add(("region", place))
