@@ -303,7 +303,7 @@ def collect_organisations(limit: int = 120) -> None:
     try:
         import collect_wikipedia_orgs
         import org_candidates
-        org_candidates.main([])
+        org_candidates.main()
         collect_wikipedia_orgs.main(["--limit", str(limit)])
     except Exception as exc:                 # 조직 수집 실패가 인물 수집 결과를 버리지 않게
         print(f"조직 문서 수집 건너뜀: {exc}")
