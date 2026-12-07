@@ -1305,3 +1305,61 @@ body { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-
 .band-note a { color: var(--accent); font-weight: 750; }
 @media (max-width: 900px) { .career-band-people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .career-band-people { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── 기업·단체 디렉터리·상세 (2026-12-07): 박스 대신 구분선과 여백으로 묶는다 ── */
+.org-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.org-row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: start; }
+.org-logo { position: relative; width: 56px; height: 56px; border-radius: 8px; background: var(--paper); display: grid; place-items: center; overflow: hidden; }
+.org-logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 6px; }
+.org-logo .ini { font-weight: 900; color: var(--ink-2); font-size: 18px; }
+.org-name { font-size: 18px; font-weight: 850; letter-spacing: -.02em; color: var(--ink); }
+.org-name:hover { color: var(--accent); }
+.org-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.org-sum { margin-top: 6px; font-size: 13px; color: var(--ink-2); line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.org-more { margin-top: 18px; }
+.org-empty { padding: 24px 0 8px; }
+.org-back { display: inline-block; margin-bottom: 18px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.org-back:hover { color: var(--ink); }
+.org-hero { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; align-items: start; padding: 8px 0 28px; border-bottom: 1px solid var(--rule); }
+.org-mark { position: relative; width: 96px; height: 96px; border-radius: 12px; background: var(--paper); display: grid; place-items: center; overflow: hidden; }
+.org-mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 10px; }
+.org-mark .ini { font-size: 30px; font-weight: 900; color: var(--ink-2); }
+.org-title { font-size: clamp(32px, 5vw, 58px); font-weight: 900; letter-spacing: -.045em; line-height: 1.02; margin: 2px 0 8px; overflow-wrap: anywhere; }
+.org-alias { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+.org-meta { margin-top: 12px; font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.org-section { padding: clamp(26px, 3vw, 40px) 0; border-bottom: 1px solid var(--line); }
+.org-section:last-child { border-bottom: 0; }
+.org-h2 { font-size: clamp(22px, 2.6vw, 30px); font-weight: 900; letter-spacing: -.03em; margin-bottom: 16px; }
+.org-h-count { margin-left: 8px; font-size: 13px; font-weight: 650; color: var(--faint); }
+.org-facts { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px 20px; margin: 0; }
+.org-facts dt { font-size: 12.5px; font-weight: 750; color: var(--muted); }
+.org-facts dd { margin: 0; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+.org-timeline { list-style: none; margin: 0; padding: 0; }
+.org-timeline li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 18px; padding: 12px 0; border-top: 1px solid var(--line-2); }
+.org-timeline li:first-child { border-top: 0; padding-top: 0; }
+.org-year { font-variant-numeric: tabular-nums; font-weight: 800; font-size: 13px; color: var(--ink-2); }
+.org-tag { display: inline-block; font-size: 11.5px; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
+.org-event p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--ink-2); overflow-wrap: anywhere; }
+.org-people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
+.org-person { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-top: 1px solid var(--line-2); align-items: baseline; }
+.org-period { font-size: 12px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+.org-person-name { font-size: 14.5px; font-weight: 800; color: var(--ink); }
+.org-person-name:hover { color: var(--accent); }
+.org-role { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+.org-sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.org-sources a { font-size: 13.5px; }
+.src-note { margin-top: 14px; font-size: 12px; line-height: 1.6; color: var(--faint); }
+.org-hits { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0 4px; border-bottom: 1px solid var(--line); }
+.org-hits[hidden] { display: none; }
+.org-hit { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 12px; border-radius: 999px; background: var(--paper); font-size: 13px; font-weight: 750; color: var(--ink); }
+.org-hit:hover { background: var(--accent-soft); color: var(--accent); }
+.org-hit small { font-weight: 600; color: var(--muted); }
+.org-hits-head { flex: 0 0 100%; font-size: 11.5px; font-weight: 750; letter-spacing: .04em; color: var(--faint); text-transform: uppercase; }
+@media (max-width: 760px) {
+  .org-row { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
+  .org-logo { width: 48px; height: 48px; }
+  .org-hero { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
+  .org-mark { width: 72px; height: 72px; }
+  .org-people { grid-template-columns: minmax(0, 1fr); }
+  .org-facts { grid-template-columns: 88px minmax(0, 1fr); }
+}

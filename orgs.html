@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="렛츠피플 기업·단체 디렉터리: 소속 연예인, 사명 변경, 대표이사 변천을 공개 문서와 DART 공시로 확인합니다.">
+  <link rel="canonical" href="https://pyw31337.github.io/people/orgs.html">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="assets/nbp/tokens.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/lets-design-system.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/people.css?v=__BUILD__">
+  <title>기업·단체 · 렛츠피플</title>
+  <script type="module" src="js/people-orgs.js?v=__BUILD__"></script>
+  <script>
+    window.__errors = [];
+    addEventListener('error', (event) => window.__errors.push(String(event.message)));
+    addEventListener('unhandledrejection', (event) => window.__errors.push('rejection: ' + String(event.reason)));
+  </script>
+<!-- brand:brand-2026-12-07 -->
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠피플">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="기업·단체 · 렛츠피플">
+<meta property="og:description" content="소속 연예인과 사명·대표 변천을 공개 문서와 DART 공시로 확인하는 기업·단체 디렉터리.">
+<meta property="og:url" content="https://pyw31337.github.io/people/orgs.html">
+<meta property="og:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="렛츠피플 — 인물과 조직을 함께 읽는 백과사전.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="기업·단체 · 렛츠피플">
+<meta name="twitter:description" content="소속 연예인과 사명·대표 변천을 공개 문서와 DART 공시로 확인하는 기업·단체 디렉터리.">
+<meta name="twitter:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- /brand:brand-2026-12-07 -->
+</head>
+<body data-page="orgs">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="lp-head">
+    <div class="wrap lp-head-in">
+      <a class="lp-brand" href="./" aria-label="렛츠피플 홈"><b>Lets</b>People<i>.</i></a>
+      <nav class="lp-nav" aria-label="주 메뉴"><a href="./">오늘</a><a href="people.html">인물</a><a href="orgs.html" aria-current="page">기업</a><a href="relations.html">관계</a><a href="capital.html">지분</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="band hero-band" aria-labelledby="orgs-heading">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>기업·단체 디렉터리</p>
+      <h1 class="hero-title" id="orgs-heading"><span class="num" id="org-count">0</span>곳의 이름</h1>
+      <p class="hero-sub" id="org-scope">인물의 소속 기록에서 모은 회사·소속사·기관을 불러오는 중입니다.</p>
+      <form class="gosearch" id="org-search" role="search" autocomplete="off">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label class="sr-only" for="org-query">기업·단체 이름 검색</label>
+        <input type="search" id="org-query" name="q" placeholder="회사·소속사·기관 이름으로 찾기" maxlength="80" autocomplete="off">
+        <button class="clear" id="clear-org-query" type="button" aria-label="검색어 지우기">✕</button>
+        <button class="gosearch-go" type="submit">찾기</button>
+      </form>
+      <div class="herocats" id="org-types" aria-label="조직 종류 빠른 필터"></div>
+    </section>
+
+    <section class="band" aria-labelledby="org-list-heading">
+      <div class="band-head">
+        <p class="eyebrow">조직</p>
+        <h2 id="org-list-heading">소속 인물이 기록된 곳</h2>
+        <p class="band-lede" id="org-note">조직을 고르면 누가 언제 소속했는지, 이름·대표가 어떻게 바뀌었는지 공개 원문과 함께 열립니다.</p>
+      </div>
+      <ul class="org-list" id="org-list" aria-live="polite"></ul>
+      <p class="quiet org-empty" id="org-empty" hidden>조건에 맞는 조직이 없습니다. 이름 일부로 다시 찾아보세요.</p>
+      <button class="btn org-more" id="org-more" type="button" hidden>더 보기</button>
+    </section>
+  </main>
+
+  <noscript><p class="wrap">기업·단체 목록을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+</body>
+</html>

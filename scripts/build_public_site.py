@@ -29,7 +29,7 @@ import subprocess
 import sys
 import unicodedata
 import urllib.parse
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from html import escape
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -38,6 +38,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SITE_URL = "https://pyw31337.github.io/people/"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import orgs  # noqa: E402  (기업·단체 원장 — 같은 scripts 폴더)
 import ko_labels
 from public_catalog import catalog_works, dart_history, verified_dart_rows
 from person_history import evidence_key, timeline
@@ -441,6 +442,8 @@ def normalize_education(value) -> str:
         inner = m.group(1)
         if any(word in inner for word in EDU_STATUS_WORDS) or re.fullmatch(r"[\s~\-–\d년.·]+", inner):
             text = text[:m.start()].strip()
+    # ‘동국대학교(연극영상학/학사)’처럼 학과·학위를 괄호에 적은 표기는 학교 이름만 남긴다.
+    text = re.sub(r"\s*\([^()]{0,40}\)\s*$", lambda m: "" if any(w in m.group(0) for w in ("/", "학사", "석사", "박사", "전공")) else m.group(0), text)
     text = EDU_TAIL_STATUS.sub("", text)
     return text.strip(" ,;·-")[:60]
 
@@ -568,6 +571,179 @@ def apply_wikipedia_facts(profiles):
                 wiki["url"] = profile["wikipedia_url"]
                 profile["wiki"] = wiki
     return merged
+
+
+# ── 소속사·경력 타임라인·학제 추산 (2026-12-07) ────────────────────────────
+
+AGENCY_SUFFIX = ("엔터테인먼트", "엔터", "매니지먼트", "기획", "뮤직", "레코드", "아티스트", "컴퍼니",
+                 "미디어", "프로덕션", "스튜디오", "엔터프라이즈")
+AGENCY_LINE = re.compile(r"이적|전속\s*계약|소속사를|소속사로|전 소속사")
+YEAR = re.compile(r"(?:1[89]\d{2}|20\d{2})")
+
+
+def split_org_values(value):
+    """인포박스의 소속사 칸(‘스토리제이컴퍼니, 스위트파워’)을 이름 목록으로 나눈다."""
+    text = clean(value) if isinstance(value, str) else ""
+    if not text:
+        return []
+    out = []
+    for part in re.split(r"[,;/\n]|·\s|\(주\)", text):
+        part = clean(part)
+        role = ""
+        if m := re.search(r"\(([^()]{1,20})\)\s*$", part):
+            role = m.group(1)
+            part = part[:m.start()].strip()
+        if 2 <= len(part) <= 50 and part not in ("무소속", "없음", "미상"):
+            out.append((part, role))
+    return out
+
+
+def apply_agencies(profiles):
+    """위키백과 인포박스·경력 절에서 소속사(연예 기획사·음반사)를 읽어 `agencies`로 남긴다.
+
+    현재 소속사는 인포박스 ‘소속사’ 칸에서, 이적은 경력 절의 ‘…로 이적/전속 계약’ 줄에서
+    연도와 함께 읽는다. 연도를 확인할 수 없으면 연도를 비워 두고 ‘현 소속’만 표시한다.
+    (없는 기간을 지어내지 않는다.)
+    """
+    attached = 0
+    for profile in profiles.values():
+        wiki = profile.get("wiki") or {}
+        info = wiki.get("i") or {}
+        rows: list[dict] = []
+
+        def add(name, role="", start=None, current=False, source="wikipedia"):
+            name = clean(name)
+            if not (2 <= len(name) <= 50) or name in ("무소속", "없음", "미상", "기타"):
+                return
+            if any(row["name"] == name for row in rows):
+                row = next(row for row in rows if row["name"] == name)
+                row["current"] = row.get("current") or current
+                if start and not row.get("start"):
+                    row["start"] = start
+                if role and not row.get("role"):
+                    row["role"] = role
+                return
+            row = {"name": name, "source": source}
+            if role:
+                row["role"] = role
+            if start:
+                row["start"] = start
+            if current:
+                row["current"] = True
+            rows.append(row)
+
+        for value, current in ((info.get("org"), True), (info.get("former_org"), False), (info.get("label"), False)):
+            for name, role in split_org_values(value):
+                add(name, role, None, current)
+        for line in ((wiki.get("x") or {}).get("career") or []):
+            if not AGENCY_LINE.search(line):
+                continue
+            year = YEAR.search(line)
+            for name in re.findall(r"([가-힣A-Za-z0-9&.\s]{2,30}?(?:" + "|".join(AGENCY_SUFFIX) + r"))", line):
+                add(name.strip(), "", year.group(0) if year else None, False)
+        if rows:
+            profile["agencies"] = rows[:10]
+            attached += 1
+    return attached
+
+
+def apply_career_timeline(profiles):
+    """위키백과 경력 절의 ‘연도: 조직·직책’ 줄을 기간이 있는 경력 행으로 만든다.
+
+    법조 경력(`career`)과 겹치지 않게 이미 읽은 줄은 건너뛰고, 연도가 없는 줄은 연도 없이 남긴다.
+    """
+    SPAN = re.compile(r"^\s*((?:1[89]\d{2}|20\d{2})(?:\s*년)?(?:\s*\d{1,2}\s*월)?(?:\s*[~\-–]\s*(?:1[89]\d{2}|20\d{2}))?)\s*[:：]?\s*(.+)$")
+    attached = 0
+    for profile in profiles.values():
+        lines = ((profile.get("wiki") or {}).get("x") or {}).get("career") or []
+        if not lines:
+            continue
+        known = "\n".join((profile.get("career") or {}).get("timeline") or [])
+        rows, seen = [], set()
+        for raw in lines[:24]:
+            text = clean(raw)
+            if not text:
+                continue
+            start = end = None
+            label = text
+            if m := SPAN.match(text):
+                span, label = m.group(1), m.group(2).strip()
+                years = YEAR.findall(span)
+                if years:
+                    start = years[0]
+                    end = years[1] if len(years) > 1 else None
+                if span.count("~") or span.count("–") or span.count("-"):
+                    end = years[-1] if len(years) > 1 else None
+            label = re.sub(r"\s{2,}", " ", label).strip(" :：,;")
+            if len(label) < 2 or label in seen or (label and label in known):
+                continue
+            seen.add(label)
+            rows.append({"label": label[:180], **({"start": start} if start else {}), **({"end": end} if end else {})})
+        if rows:
+            profile["career_timeline"] = rows[:16]
+            attached += 1
+    return attached
+
+
+def estimate_education_periods(profiles):
+    """대한민국 학제(만 6세 다음 해 3월 입학)로 초·중·고 입학·졸업 연도를 추산한다.
+
+    초 6년(출생연도+7 ~ +12), 중 3년(+13 ~ +15), 고 3년(+16 ~ +18).
+    실제 기록(위키데이터 재학 기간)이 있는 학교, 중퇴·검정고시, 이미 추산한 학교는 건너뛴다.
+    대학·대학원은 재수·삼수 등 변수가 커서 추산하지 않는다. 값은 `edu_estimated`에 따로 남겨
+    화면에서 ‘(추산)’으로 구분한다.
+    """
+    current_year = date.today().year
+    attached = 0
+    for profile in profiles.values():
+        if not is_korean(profile) and not any(
+                token in (profile.get("description") or "") + " ".join(profile.get("nationalities") or [])
+                for token in ("대한민국", "한국")):
+            continue
+        birth = YEAR.match(profile.get("birth_date") or "")
+        if not birth:
+            continue
+        born = int(birth.group(0))
+        if born < 1930 or born > current_year - 5:
+            continue
+        educations = [clean(value) for value in profile.get("educations") or [] if clean(value)]
+        if not educations:
+            continue
+        periods = profile.get("edu_periods") if isinstance(profile.get("edu_periods"), dict) else {}
+        real = {school_key(name) for name in periods}
+        raw_lines = ((profile.get("wiki") or {}).get("x") or {}).get("edu") or []
+        estimated = {}
+        seen_levels = set()
+        for school in educations:
+            level = school_rank(school)
+            if level > 2 or level in seen_levels:
+                continue
+            key = school_key(school)
+            if key in real or "검정고시" in school:
+                continue
+            status = ""
+            for line in raw_lines:
+                if isinstance(line, str) and school_key(normalize_education(line)) == key:
+                    status = next((word for word in ("중퇴", "자퇴", "제적", "수료", "검정고시") if word in line), "")
+                    break
+            if status:
+                continue
+            # 초등 6년(입학 B+7 ~ 졸업 B+13), 중 3년(B+13~B+16), 고 3년(B+16~B+19)
+            start = born + 7 + level * 6 if level == 0 else born + 13 + (level - 1) * 3
+            end = start + (6 if level == 0 else 3)
+            if start > current_year:
+                continue
+            end = min(end, current_year)
+            if end < start:
+                continue
+            estimated[school] = [start, end]
+            seen_levels.add(level)
+        if estimated:
+            periods = {**periods, **estimated}
+            profile["edu_periods"] = periods
+            profile["edu_estimated"] = sorted(estimated)
+            attached += 1
+    return attached
 
 
 def apply_tmdb(profiles):
@@ -1949,7 +2125,7 @@ def public_trending(profiles: dict) -> dict | None:
         "people": people,
     }
 
-def build(output, commit, spotlight=True):
+def build(output, commit, spotlight=True, quick=False):
     editorial = load(DATA / "editorial_people.json")
     labels = load(DATA / "qid_labels.json") if (DATA / "qid_labels.json").exists() else {}
     redirects = (load(DATA / "profile-redirects.json")
@@ -2176,8 +2352,18 @@ def build(output, commit, spotlight=True):
             aliases[legacy] = target
         else:
             del aliases[legacy]
+    import time as _t
+    _trace = bool(os.environ.get("PEOPLE_BUILD_TRACE"))
+    _t0 = _t.time()
+    def _mark(label):
+        if _trace:
+            print(f"[trace] {label}: {_t.time() - _t0:.1f}s", file=sys.stderr, flush=True)
+    _mark("loaded")
     facts_merged = apply_wikidata_facts(profiles, aliases)
     wikipedia_merged = apply_wikipedia_facts(profiles)
+    agencies = apply_agencies(profiles)
+    career_rows = apply_career_timeline(profiles)
+    edu_estimates = estimate_education_periods(profiles)
     tmdb_merged = apply_tmdb(profiles)
     nec_merged = apply_nec(profiles)
     careers_attached = apply_careers(profiles, aliases)
@@ -2186,6 +2372,7 @@ def build(output, commit, spotlight=True):
         profile["info_level"] = info_level(profile)
     localized = localize(profiles)
     coverage = coverage_report(profiles)
+    _mark("works")
     works = catalog_works(load(DATA / "editorial_works.json"), catalog_snapshot, catalog_bridge, profiles, aliases, external)
     disclosed = dart_history(catalog_snapshot, catalog_bridge, profiles)
     for legacy, target in identity_redirects.items():
@@ -2208,6 +2395,7 @@ def build(output, commit, spotlight=True):
         for work in sorted(works, key=lambda row: (-(row.get("year") or 0), row["title"]))
     ])
 
+    _mark("history-start")
     history_path = DATA / "evidence" / "newsboard_history.json"
     news_history = load(history_path) if history_path.exists() else {}
     verified_news_history = news_history if news_history.get("identity_schema") == 1 else {}
@@ -2257,8 +2445,9 @@ def build(output, commit, spotlight=True):
 
     # GitHub Pages caches assets for ten minutes; versioning every asset URL with
     # the commit keeps a fresh HTML document from pairing with stale scripts.
+    _mark("pages")
     version = commit[:12]
-    for name in ("index.html", "person.html", "work.html", "people.html", "relations.html", "capital.html"):
+    for name in ("index.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
@@ -2277,21 +2466,22 @@ def build(output, commit, spotlight=True):
         path.write_text(html, encoding="utf-8")
         static_urls.append(canonical)
     static_urls.append(SITE_URL + "work.html")
-    for name in ("people.html", "relations.html", "capital.html"):
+    for name in ("people.html", "orgs.html", "relations.html", "capital.html"):
         static_urls.append(SITE_URL + name)
     name_count = collections.Counter(person.get("name") for person in profiles.values())
     for pid, person in sorted(profiles.items()):
-        if deserves_static_page(pid, person, editorial):
+        if not quick and deserves_static_page(pid, person, editorial):
             person["static_profile"] = True
             static_urls.append(write_static_profile(output, template, person, name_count[person["name"]] > 1))
-    write_person_bundles(output, profiles)
+    if not quick:
+        write_person_bundles(output, profiles)
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
     (output / "css").mkdir(exist_ok=True)
     for name in ("lets-design-system.css", "people.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
@@ -2306,24 +2496,37 @@ def build(output, commit, spotlight=True):
         shutil.copyfile(ROOT / "assets" / name, output / "assets" / name)
 
     editorial_ids = set(editorial)
+    _mark("search")
     search_shards = collections.defaultdict(list)
-    for person in sorted(profiles.values(), key=lambda p: p["name"]):
-        search_shards[shard_key(person["name"])].append(search_row(person, editorial_ids))
-    for key, rows in search_shards.items():
-        rows.sort(key=lambda row: (-row[7], row[1]))
-        emit(output, f"data/search/{key}.json", rows)
-    write_exact_search(output, search_shards)
-    emit(output, "data/search/meta.json", {
-        "total": len(profiles),
-        **search_routes(output, search_shards),
-        "shards": [{"key": key, "count": len(rows)} for key, rows in sorted(search_shards.items())],
-    })
+    if os.environ.get("PEOPLE_SKIP_SEARCH") != "1":
+        for person in sorted(profiles.values(), key=lambda p: p["name"]):
+            search_shards[shard_key(person["name"])].append(search_row(person, editorial_ids))
+        for key, rows in search_shards.items():
+            rows.sort(key=lambda row: (-row[7], row[1]))
+            emit(output, f"data/search/{key}.json", rows)
+        write_exact_search(output, search_shards)
+        emit(output, "data/search/meta.json", {
+            "total": len(profiles),
+            **search_routes(output, search_shards),
+            "shards": [{"key": key, "count": len(rows)} for key, rows in sorted(search_shards.items())],
+        })
 
+    # 기업·단체 원장: 인물의 소속 기록을 조직 단위로 묶고, 조직에 인물 링크를 붙인다.
+    _mark("orgs")
+    org_stats = orgs.write(DATA, output, profiles, orgs.load_pages(DATA), commit[:10] or date.today().isoformat())
+    if os.environ.get("PEOPLE_BUILD_STOP") == "orgs":
+        print(f"stopped after orgs: {org_stats}", flush=True)
+        return
+
+    _mark("profiles")
     grouped = collections.defaultdict(dict)
     for person_id, p in sorted(profiles.items()):
         grouped[bucket(person_id)][person_id] = p
     for shard, rows in sorted(grouped.items()):
         emit(output, f"data/profiles/{shard}.json", {"profiles": rows})
+    if os.environ.get("PEOPLE_BUILD_STOP") == "profiles":
+        print("stopped after profiles", flush=True)
+        return
     alias_shards = collections.defaultdict(dict)
     for legacy, target in aliases.items():
         alias_shards[bucket(legacy)][legacy] = target
@@ -2331,6 +2534,7 @@ def build(output, commit, spotlight=True):
         rows = alias_shards.get(f"{number:02x}", {})
         emit(output, f"data/profile-aliases/{number:02x}.json", dict(sorted(rows.items())))
 
+    _mark("facets")
     facets = build_facets(profiles)
     emit(output, "data/facets.json", facets)
 
@@ -2496,6 +2700,8 @@ def main():
     parser.add_argument("--commit", default=os.environ.get("GITHUB_SHA"))
     parser.add_argument("--no-spotlight", dest="spotlight", action="store_false",
                         help="skip the live news fetch for the home spotlight band")
+    parser.add_argument("--quick", action="store_true",
+                        help="개발용: 정적 인물 페이지를 생략해 빌드를 짧게 한다(배포 빌드는 쓰지 않는다)")
     args = parser.parse_args()
     output = args.output.resolve()
     if output == ROOT or output.is_relative_to(DATA) or output in ROOT.parents:
@@ -2506,7 +2712,7 @@ def main():
     commit = args.commit or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     if not re.fullmatch(r"[a-f0-9]{7,64}", commit):
         parser.error("Expected a Git commit hash")
-    build(output, commit, spotlight=args.spotlight)
+    build(output, commit, spotlight=args.spotlight, quick=args.quick)
 
 
 if __name__ == "__main__":

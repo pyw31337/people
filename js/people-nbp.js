@@ -128,11 +128,82 @@ async function careerSection(person) {
   return { id: 's-career', title: '경력 이동', icon: 'briefcase', count: career.firms?.length ? career.firms.length + '곳' : '', html: parts.join('') };
 }
 
+const SCHOOL_LEVEL = (name) => /(초등학교|국민학교|보통학교)/.test(name) ? '초등학교'
+  : /중학교/.test(name) ? '중학교'
+  : /(고등학교|검정고시)/.test(name) ? '고등학교'
+  : /(대학원|석사|박사)/.test(name) ? '대학원'
+  : '대학교';
+const spanText = (span, current) => {
+  const years = (Array.isArray(span) ? span : []).filter(Boolean);
+  if (!years.length) return current ? '현 소속' : '';
+  return years[0] + '~' + (years[1] || '현재');
+};
+const orgLink = (person, name) => {
+  const id = person.org_links?.[name];
+  return id ? `<a class="lnk" href="org.html?id=${encodeURIComponent(id)}">${esc(name)}</a>` : esc(name);
+};
+
+/* 학력 — 학교 이름만 있던 기록에 학제(만 6세 다음 해 3월 입학)로 계산한 기간을 ‘(추산)’으로 붙인다. */
+function educationSection(person) {
+  const rows = (person.educations || []).map((name) => ({
+    name,
+    span: person.edu_periods?.[name],
+    estimated: (person.edu_estimated || []).includes(name)
+  })).filter((row) => row.span || row.estimated);
+  if (!rows.length) return null;
+  const html = '<div class="rows">' + rows.map((row) => `<div class="arow"><time>${esc(spanText(row.span))}${row.estimated ? ' <small>(추산)</small>' : ''}</time>` +
+    `<span class="arow-t">${esc(row.name)}</span><span class="arow-p">${esc(SCHOOL_LEVEL(row.name))}${row.estimated ? ' · 학제 추산' : ''}</span></div>`).join('') + '</div>' +
+    '<p class="src">ⓘ 초·중·고 기간은 출생연도와 대한민국 학제(만 6세 다음 해 3월 입학, 초 6년·중 3년·고 3년)로 계산한 추산입니다. ' +
+    '대학·대학원은 재수·삼수 등 변수가 있어 원문에 기간이 있을 때만 표시합니다.</p>';
+  return { id: 's-education', title: '학력', icon: 'school', count: rows.length + '곳', html };
+}
+
+/* 소속사 — 연예 기획사·음반사. 위키백과 인포박스의 현재 소속사와 경력 절의 이적 기록. */
+function agencySection(person) {
+  const rows = person.agencies || [];
+  if (!rows.length) return null;
+  const ordered = [...rows].sort((a, b) => (b.current ? 1 : 0) - (a.current ? 1 : 0) || String(b.start || '').localeCompare(String(a.start || '')));
+  const html = '<div class="rows">' + ordered.map((row) => `<div class="arow"><time>${esc(row.start ? row.start + '~' : '')}${row.current ? '<small>현 소속</small>' : ''}</time>` +
+    `<span class="arow-t">${orgLink(person, row.name)}</span><span class="arow-p">${esc(row.role || '소속')}</span></div>`).join('') + '</div>' +
+    '<p class="src">ⓘ 한국어 위키백과 인포박스·경력 절에서 읽은 소속 기록입니다. 문서에 연도가 없는 소속은 기간을 비워 두었습니다.</p>';
+  return { id: 's-agency', title: '소속사 이력', icon: 'briefcase', count: rows.length + '곳', html };
+}
+
+/* 소속·경력 — 고용주·팀·단체·음반사와 경력 절의 연도별 줄. 조직 이름은 기업·단체 화면으로 이어진다. */
+function affiliationSection(person) {
+  const parts = [];
+  const affiliations = person.affiliations || [];
+  if (affiliations.length) {
+    parts.push('<h3>직장·소속</h3><div class="rows">' + affiliations.map((row) => `<div class="arow"><time>${esc(spanText([row.start, row.end], !row.end))}</time>` +
+      `<span class="arow-t">${orgLink(person, row.org || '')}</span><span class="arow-p">${esc(row.detail || '')}</span></div>`).join('') + '</div>');
+  }
+  const groups = [['teams', '소속 팀'], ['member_of', '소속 단체'], ['record_labels', '음반사']];
+  for (const [field, label] of groups) {
+    const rows = person[field] || [];
+    if (!rows.length) continue;
+    parts.push(`<h3>${label}</h3><div class="rows">` + rows.map((row) => {
+      const name = typeof row === 'string' ? row : row.name;
+      return `<div class="arow"><time>${esc(spanText([row.start, row.end], false))}</time><span class="arow-t">${orgLink(person, name)}</span></div>`;
+    }).join('') + '</div>');
+  }
+  const timeline = person.career_timeline || [];
+  if (timeline.length) {
+    parts.push('<h3>경력 기록</h3><div class="rows">' + timeline.map((row) => `<div class="arow"><time>${esc(row.start ? row.start + (row.end ? '~' + row.end : '~') : '')}</time>` +
+      `<span class="arow-t">${esc(row.label)}</span></div>`).join('') + '</div>');
+  }
+  if (!parts.length) return null;
+  parts.push('<p class="src">ⓘ 위키데이터 고용주·직위·소속 팀과 위키백과 경력 절에서 읽은 기록입니다.</p>');
+  return { id: 's-affiliation', title: '소속·경력', icon: 'building', count: '', html: parts.join('') };
+}
+
 async function extraSections(B) {
   const person = B._profile;
   const out = [];
   const career = await careerSection(person);
   if (career) out.push(career);
+  for (const section of [educationSection(person), agencySection(person), affiliationSection(person)]) {
+    if (section) out.push(section);
+  }
   if (person.activities?.length) {
     const rows = [...person.activities].sort((a, b) => String(b.date).localeCompare(String(a.date)));
     out.push({ id: 's-activity', title: '의정활동', icon: 'building-bank', count: rows.length + '건', html:

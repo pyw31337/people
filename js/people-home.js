@@ -542,8 +542,46 @@ function searching() {
   return Boolean(state.q || state.categories.size || state.birth || state.edu || state.org || state.orgYear || state.photo || state.sort !== 'rank');
 }
 
+let orgIndexPromise;
+
+/* 검색어와 이름이 맞는 기업·단체를 인물 목록 위에 함께 보여 준다(기업·단체도 상단 검색에서 조회). */
+async function renderOrgHits() {
+  const strip = byId('org-hits');
+  if (!strip) return;
+  const q = state.q.trim();
+  if (!q) {
+    strip.hidden = true;
+    strip.replaceChildren();
+    return;
+  }
+  orgIndexPromise ??= getJSON('data/orgs/hits.json').catch(() => null);
+  const data = await orgIndexPromise;
+  if (!data) {
+    strip.hidden = true;
+    return;
+  }
+  const needle = q.replace(/\s+/g, '').toLowerCase();
+  const hits = (data.orgs || []).filter((org) => org[1].replace(/\s+/g, '').toLowerCase().includes(needle)).slice(0, 6);
+  if (!hits.length) {
+    strip.hidden = true;
+    strip.replaceChildren();
+    return;
+  }
+  const fragment = document.createDocumentFragment();
+  fragment.append(element('p', '기업·단체', 'org-hits-head'));
+  for (const org of hits) {
+    const a = link(null, 'org.html?' + new URLSearchParams({ id: org[0] }), 'org-hit');
+    a.append(document.createTextNode(org[1]),
+      element('small', [org[2], org[3] ? org[3] + '명' : ''].filter(Boolean).join(' · ')));
+    fragment.append(a);
+  }
+  strip.replaceChildren(fragment);
+  strip.hidden = false;
+}
+
 function render() {
   picks.hidden = searching() || state.page !== 1;
+  renderOrgHits();
   const visible = renderList();
   byId('empty').hidden = visible === null || visible !== 0;
   renderActiveFilters();

@@ -158,8 +158,8 @@ def verify(root):
 
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
-    expected = {"index.html", "person.html", "work.html", "people.html", "relations.html", "capital.html",
-                "js/people-work.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
+    expected = {"index.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html",
+                "js/people-orgs.js", "js/people-org.js", "js/people-work.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
                 "assets/nbp/tokens.css", "assets/nbp/components.css", "assets/nbp/icons.js", "assets/nbp/lib.js", "assets/nbp/person.js",
                 "manifest.webmanifest", "sitemap.xml", "assets/people.svg",
                 "assets/favicon.ico", "assets/favicon.svg", "assets/favicon-16.png", "assets/favicon-32.png",
@@ -370,6 +370,27 @@ def verify(root):
             check(bool(firm.get("name")) and external(profile["career"].get("source")),
                   f"Career firm without a source: {profile['id']}")
     expected.update({"data/today.json", "data/capital.json", "data/careers.json"})
+
+    # 기업·단체 원장: 색인의 모든 조직에 상세 파일이 있고, 소속 인물은 공개 프로필 ID만 가리킨다.
+    org_index = read("data/orgs/index.json")
+    check(org_index["schema"] == 1 and org_index["total"] == len(org_index["orgs"]), "Invalid org index")
+    expected.add("data/orgs/index.json")
+    expected.add("data/orgs/hits.json")
+    hits = read("data/orgs/hits.json")
+    check(len(hits["orgs"]) == org_index["total"], "Org search index and directory differ")
+    index_ids = {row["id"] for row in org_index["orgs"]}
+    check(all(row[0] in index_ids for row in hits["orgs"]), "Org search row points to an unknown org")
+    seen_orgs = set()
+    for row in org_index["orgs"]:
+        path = f"data/orgs/{row['id']}.json"
+        expected.add(path)
+        check(row["id"] not in seen_orgs and row["count"] >= 1, f"Duplicate or empty org: {row['id']}")
+        seen_orgs.add(row["id"])
+        org = read(path)
+        check(org["id"] == row["id"] and org["name"] == row["name"], f"Org index/detail mismatch: {row['id']}")
+        check(org["member_count"] >= len(org["members"]) > 0, f"Org has no members: {row['id']}")
+        for member in org["members"]:
+            check(member["id"] in profiles, f"Org member is not published: {row['id']} -> {member.get('id')}")
 
     check(public == expected, f"Unexpected publication files: {public ^ expected}")
     print(f"Verified {len(indexed):,} search links in {len(shards['shards'])} shards, {len(aliases):,} aliases "

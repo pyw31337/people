@@ -28,6 +28,7 @@ import time
 from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import unquote, urlencode
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -48,7 +49,8 @@ INFOBOX_KEYS = {
     "출생지": "birthplace", "birth_place": "birthplace", "출신지": "birthplace",
     "학력": "edu", "모교": "edu", "교육": "edu", "alma_mater": "edu", "최종학력": "edu",
     "직업": "occ", "occupation": "occ", "분야": "occ",
-    "소속": "org", "소속사": "org", "현직": "org", "소속 정당": "org", "정당": "org", "기관": "org",
+    "소속": "org", "소속사": "org", "현 소속사": "org", "현직": "org", "소속 정당": "org", "정당": "org", "기관": "org",
+    "레이블": "label", "음반사": "label", "소속 레이블": "label", "전 소속사": "former_org", "이전 소속사": "former_org",
     "수상": "award", "수상 경력": "award", "awards": "award", "상훈": "award",
     "배우자": "spouse", "spouse": "spouse", "데뷔": "debut", "활동 기간": "active", "웹사이트": "site", "website": "site",
 }
@@ -67,6 +69,14 @@ def get(params: dict, fetch=None) -> dict:
                 time.sleep(5 * (attempt + 1))
                 continue
             return data
+        except HTTPError as exc:
+            if exc.code == 429:                 # 위키백과 rate limit: 잠시 물러났다 다시 요청한다.
+                time.sleep(20 * (attempt + 1))
+                continue
+            if exc.code in (500, 502, 503, 504):
+                time.sleep(5 * (attempt + 1))
+                continue
+            raise
         except OSError:
             time.sleep(3 * (attempt + 1))
     raise RuntimeError("위키백과 API 요청 실패")
@@ -96,10 +106,19 @@ def strip_markup(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip(" ,;·")
 
 
+def is_infobox(name: str, prefixes=("정보상자", "infobox", "인물 정보", "배우 정보", "가수 정보", "정치인 정보")) -> bool:
+    """인포박스 틀 이름인가. 한국어 위키백과는 ‘영화인 정보’·‘텔레비전 방송인 정보’처럼
+    끝이 ‘정보’인 틀을 인물·회사 인포박스로 쓴다(예전 목록은 ‘영화인 정보’를 놓쳐 소속사를 버렸다)."""
+    clean_name = name.strip().lower()
+    return (clean_name.startswith(tuple(p.lower() for p in prefixes))
+            or clean_name.endswith("정보") or clean_name.endswith(" infobox"))
+
+
 def find_template(wikitext: str, prefixes=("정보상자", "infobox", "인물 정보", "배우 정보", "가수 정보", "정치인 정보")) -> str:
     """문서에서 첫 인포박스 틀의 본문(바깥 {{ }} 제외). 없으면 빈 문자열."""
     for m in re.finditer(r"\{\{\s*([^|{}\n]+)", wikitext):
-        if not m.group(1).strip().lower().startswith(tuple(p.lower() for p in prefixes)):
+        name = m.group(1)
+        if not is_infobox(name, prefixes) or any(word in name for word in ("필요", "정리", "출처", "분류", "둘러보기", "위키데이터")):
             continue
         depth, i = 0, m.start()
         while i < len(wikitext) - 1:
@@ -111,10 +130,14 @@ def find_template(wikitext: str, prefixes=("정보상자", "infobox", "인물 �
                 depth -= 1
                 i += 2
                 if depth == 0:
-                    return wikitext[m.start() + 2:i - 2]
+                    body = wikitext[m.start() + 2:i - 2]
+                    break
             else:
                 i += 1
-        return wikitext[m.start() + 2:]
+        else:
+            body = wikitext[m.start() + 2:]
+        if body.count("=") >= 3:            # 인포박스처럼 보이는 틀만(유지보수 틀·안내 틀 제외)
+            return body
     return ""
 
 
@@ -192,9 +215,9 @@ def candidates() -> dict[str, tuple[str, int]]:
     return found
 
 
-def due(found: dict, checked: dict, limit: int, today: date) -> list[str]:
+def due(found: dict, checked: dict, limit: int, today: date, refresh: bool = False) -> list[str]:
     cutoff = (today - timedelta(days=RECHECK_DAYS)).isoformat()
-    stale = [pid for pid in found if checked.get(pid, "") < cutoff]
+    stale = [pid for pid in found if refresh or checked.get(pid, "") < cutoff]
     stale.sort(key=lambda pid: (bool(checked.get(pid)), checked.get(pid, ""), -found[pid][1], pid))
     return stale[:limit]
 
@@ -271,21 +294,45 @@ def save(found: dict[str, dict], state: dict) -> int:
     return len(touched)
 
 
+def collect_organisations(limit: int = 120) -> None:
+    """인물 인포박스에서 조직 이름을 다시 모으고, 기업·단체 문서를 조금씩 이어서 읽는다.
+
+    일일 수집의 같은 단계에서 돌아 별도 워크플로 없이 조직 원장이 따라 오른다.
+    (전체 조직을 한 번에 받지 않고 회당 상한을 둔다.)
+    """
+    try:
+        import collect_wikipedia_orgs
+        import org_candidates
+        org_candidates.main([])
+        collect_wikipedia_orgs.main(["--limit", str(limit)])
+    except Exception as exc:                 # 조직 수집 실패가 인물 수집 결과를 버리지 않게
+        print(f"조직 문서 수집 건너뜀: {exc}")
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--limit", type=int, default=2000)
     ap.add_argument("--ids", help="쉼표로 지정한 인물만")
+    ap.add_argument("--ids-file", help="줄마다 인물 ID가 있는 파일(대상이 많을 때 명령줄 길이 제한을 피한다)")
+    ap.add_argument("--refresh", action="store_true", help="60일 확인 기간을 무시하고 다시 읽는다(인포박스 규칙을 넓혔을 때)")
+    ap.add_argument("--pause", type=float, default=1.0, help="위키백과 요청 사이 대기(초)")
     args = ap.parse_args(argv)
     today = date.today()
     state = load_state()
     found = candidates()
-    pids = [p.strip() for p in args.ids.split(",") if p.strip() in found] if args.ids else due(found, state["checked"], args.limit, today)
+    if args.ids_file:
+        wanted = [line.strip() for line in Path(args.ids_file).read_text(encoding="utf-8").splitlines() if line.strip()]
+        pids = [pid for pid in wanted if pid in found][:args.limit]
+    elif args.ids:
+        pids = [p.strip() for p in args.ids.split(",") if p.strip() in found]
+    else:
+        pids = due(found, state["checked"], args.limit, today, args.refresh)
     if not pids:
         print(f"위키백과 수집: 대상 {len(found):,}명 모두 {RECHECK_DAYS}일 안에 확인했습니다")
         return 0
     started = time.time()
     try:
-        result = collect(pids, {p: found[p][0] for p in pids})
+        result = collect(pids, {p: found[p][0] for p in pids}, pause=args.pause)
     except RuntimeError as exc:
         print(f"위키백과 수집 중단: {exc}")        # 외부 서비스 오류가 하루 수집 전체를 멈추지 않게
         return 0
@@ -296,6 +343,8 @@ def main(argv=None) -> int:
     print(f"위키백과 수집: {len(pids):,}명 확인({time.time() - started:.0f}초, 파일 {files}개) · 기록 있는 사람 {len(have):,}명 "
           f"(요약 {sum('s' in r for r in have):,} · 인포박스 {sum('i' in r for r in have):,} · 경력/수상 목록 {sum('x' in r for r in have):,}) "
           f"/ 대상 {len(found):,}명 중 누적 확인 {len(state['checked']):,}명")
+    if not args.ids and not args.ids_file and not args.refresh:
+        collect_organisations()
     return 0
 
 

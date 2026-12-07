@@ -30,7 +30,7 @@ async function check() {
     await page.goto(base);
     await page.locator('#spot[data-state="ready"]').waitFor();
     const navLabels = (await page.locator('.lp-nav a').allInnerTexts()).map((text) => text.trim());
-    assert.deepEqual(navLabels, ['오늘', '인물', '관계', '지분'], 'the section bar carries the four menus');
+    assert.deepEqual(navLabels, ['오늘', '인물', '기업', '관계', '지분'], 'the section bar carries the five menus');
     assert.equal((await page.locator('.lp-nav a[aria-current="page"]').innerText()).trim(), '오늘');
     await page.locator('#summary:not([hidden])').waitFor();
     const siteData = await (await fetch(base + 'data/site.json')).json();
@@ -308,6 +308,21 @@ async function check() {
     for (const width of [320, 390, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       assert.equal(await noOverflow(page), true, 'capital horizontal overflow at ' + width);
+    }
+
+    /* ── 기업·단체: 디렉터리 → 상세(소속 인물) ── */
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.locator('.lp-nav a[href="orgs.html"]').click();
+    await page.waitForURL('**/orgs.html');
+    await page.locator('#org-list .org-row').first().waitFor();
+    assert.ok(await page.locator('#org-list .org-row').count() >= 10, 'the org directory lists organisations');
+    await page.locator('#org-list .org-name').first().click();
+    await page.waitForURL('**/org.html?id=*');
+    await page.locator('.org-title').waitFor();
+    assert.ok(await page.locator('.org-people .org-person').count() >= 1, 'the org page lists its people');
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.equal(await noOverflow(page), true, 'org page horizontal overflow at ' + width);
     }
 
     assert.deepEqual(errors, []);
