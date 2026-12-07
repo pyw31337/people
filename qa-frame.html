@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>QA viewport</title>
+<style>html,body{margin:0;background:#fff}iframe{border:0;display:block}</style></head>
+<body><iframe id="f" title="qa"></iframe>
+<script>
+const p = new URLSearchParams(location.search);
+const w = Number(p.get('w') || 1440), h = Number(p.get('h') || 1400);
+const f = document.getElementById('f');
+f.width = w; f.height = h; f.src = p.get('u') || 'index.html';
+f.addEventListener('load', () => {
+  try {
+    const el = [...f.contentWindow.document.querySelectorAll('h1,h2')].find((node) => node.textContent.includes(p.get('sel') || ''));
+    if (el) el.scrollIntoView();
+  } catch (e) { /* same origin only */ }
+});
+</script></body></html>

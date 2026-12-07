@@ -2382,6 +2382,10 @@ def build(output, commit, spotlight=True, quick=False):
         profile["info_level"] = info_level(profile)
     localized = localize(profiles)
     coverage = coverage_report(profiles)
+    if dump := os.environ.get("PEOPLE_DUMP_PROFILES"):
+        Path(dump).write_text(json.dumps(profiles, ensure_ascii=False), encoding="utf-8")
+        print(f"dumped {len(profiles):,} profiles → {dump}", flush=True)
+        return
     _mark("works")
     works = catalog_works(load(DATA / "editorial_works.json"), catalog_snapshot, catalog_bridge, profiles, aliases, external)
     disclosed = dart_history(catalog_snapshot, catalog_bridge, profiles)
@@ -2457,7 +2461,7 @@ def build(output, commit, spotlight=True, quick=False):
     # the commit keeps a fresh HTML document from pairing with stale scripts.
     _mark("pages")
     version = commit[:12]
-    for name in ("index.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html"):
+    for name in ("index.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "qa-frame.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
