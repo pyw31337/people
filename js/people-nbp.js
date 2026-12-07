@@ -37,7 +37,12 @@ function career(person, known = {}) {
     : [titled(row, keys), year(row.start), year(row.end), known[label(row, keys)] || (row.detail && known[row.detail]) || '']).filter((row) => row[0]);
   const out = {
     pos: rows('positions', ['role']), party: rows('party', ['name']), emp: rows('affiliations', ['org']),
-    team: rows('teams', ['name']), edu: rows('educations', ['name']), award: rows('awards', ['name']),
+    team: rows('teams', ['name']),
+    edu: (person.educations || []).map((name) => {
+      const span = person.edu_periods?.[name] || [];
+      return [name, span[0] ?? null, span[1] ?? null, known[name] || ''];
+    }),
+    award: rows('awards', ['name']),
     occ: rows('occupations', ['name'])
   };
   return Object.fromEntries(Object.entries(out).filter(([, value]) => value.length));
