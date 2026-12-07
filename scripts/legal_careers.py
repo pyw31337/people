@@ -261,7 +261,8 @@ def corporate_in(lines: list[str], companies: set[str]) -> list[dict]:
                 continue
             if role == "감사" and ("감사원" in line or "감사합니다" in line):
                 continue
-            existing = next((row for row in out if row["company"] == company), None)
+            existing = next((row for row in out if row["company"] == company
+                             or (len(company) >= 2 and (company in row["company"] or row["company"] in company))), None)
             if existing:
                 if role not in existing["role"]:
                     existing["role"] += "·" + role
