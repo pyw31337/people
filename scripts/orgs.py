@@ -248,9 +248,9 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
             "url": page.get("url") or "",
             "info": {key: value for key, value in (page.get("info") or {}).items()},
             "history": [row for row in (page.get("history") or [])
-                        if row.get("text") and not row["text"].startswith(("|", "*")) and "= " not in row["text"][:18]][:30],
+                        if row.get("text") and not row["text"].startswith("|") and "= " not in row["text"][:18]][:30],
             "events": [row for row in (page.get("events") or [])
-                       if row.get("text") and not row["text"].startswith(("|", "*")) and "= " not in row["text"][:18]][:30],
+                       if row.get("text") and not row["text"].startswith("|") and "= " not in row["text"][:18]][:30],
             "sources": org.get("sources", [])[:3],
             "updated": updated,
             **({"dart": {"corp_code": corp["corp_code"], "stock_code": corp.get("stock_code", "")}}

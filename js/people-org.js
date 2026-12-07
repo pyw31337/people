@@ -32,7 +32,7 @@ function facts(org) {
   addFact(dl, '설립', [info.founded, info.founder && `창립자 ${info.founder}`].filter(Boolean).join(' · '));
   addFact(dl, '본사', info.hq);
   addFact(dl, '대표', info.ceo);
-  const parents = (info.parent || []).filter((name) => name && name !== org.name);
+  const parents = (info.parent || []).filter((name) => name && name !== org.name && !['그룹', '그룹사'].includes(name));
   addFact(dl, '모기업', parents.join(', '));
   addFact(dl, '상장', [org.stock_code && `종목코드 ${org.stock_code}`, info.stock, info.listed].filter(Boolean).join(' · '),
     org.stock_code ? 'https://dart.fss.or.kr/dsae001/main.do?autoSearch=true&textCrpNm=' + encodeURIComponent(org.name) : '');
