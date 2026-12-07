@@ -61,18 +61,24 @@ FIRM_ROLE_WORDS = [
 
 # ── 원직 ─────────────────────────────────────────────────────────────────────
 ORIGINS = [
-    ("judge", "판사", r"(?:부장|고등|지방|가정|행정)?판사|법관|대법관|헌법재판관"),
-    ("prosecutor", "검사", r"검사장|검찰총장|고검장|지검장|검사|검찰관"),
+    ("judge", "판사", r"(?:부장|고등|지방|가정|행정|특허|회생)판사|대법관|헌법재판관|"
+                      r"판사(?:로|를|직|생활|경력|임용|재직|퇴직|출신)|법관(?:으로|로|직|생활|임용|재직|퇴직|출신)"),
+    ("prosecutor", "검사", r"검사장|검찰총장|고검장|지검장|차장검사|부장검사|검찰관|"
+                            r"검사(?:로|를|직|생활|경력|임용|재직|퇴직|출신)(?!들)"),
     ("military", "군법무관", r"군검사|군법무관|군판사"),
     ("law_officer", "법무부·공수처", r"법무부\s*(?:장관|차관|법무관|검사|대변인|인권국장|기획조정실장)|"
                                    r"공수처\s*(?:장|차장|수사관|검사)|고위공직자범죄수사처\s*(?:장|차장|수사관)"),
-    ("police", "경찰", r"경찰청장|경무관|치안감|총경|경찰서장|경찰간부"),
-    ("official", "관료", r"기획재정부|금융위원회|금융감독원|공정거래위원회|국세청|관세청|국토교통부|"
+    ("official", "관료", r"(?:기획재정부|금융위원회|금융감독원|공정거래위원회|국세청|관세청|국토교통부|"
                            r"산업통상자원부|과학기술정보통신부|행정안전부|외교부|통일부|보건복지부|"
                            r"고용노동부|환경부|농림축산식품부|해양수산부|중소벤처기업부|방위사업청|"
-                           r"조달청|통계청|특허청|국방부"),
-    ("politician", "정계", r"국회의원|국회|시·도지사|광역시장|도지사|시장|군수|구청장"),
+                           r"조달청|통계청|특허청|국방부)\s*"
+                           r"(?:장관|차관|실장|국장|과장|사무관|주무관|공무원|위원장|원장)"),
+    ("politician", "정계", r"국회의원|시·도지사|광역시장|도지사|시장|군수|구청장"),
 ]
+
+# 가족·수사 대상이 주어인 줄은 그 사람의 경력이 아니다.
+KINSHIP = re.compile(r"장인|장모|시부|시모|처남|처형|아내|부인|배우자|남편|아들|딸|형제|자매|아버지|어머니|사위|며느리|손자")
+INVESTIGATION = re.compile(r"구속|수사|기소|재판에|선고|혐의|의혹|비판|평가|논란")
 
 PUBLIC_OFFICE = [
     ("검찰총장", r"검찰총장"),
@@ -211,6 +217,8 @@ def origins_in(lines: list[str]) -> list[dict]:
     out: list[dict] = []
     for key, label, pattern in ORIGINS:
         for line in lines:
+            if KINSHIP.search(line) or INVESTIGATION.search(line):
+                continue
             match = re.search(pattern, line)
             if match:
                 out.append({"key": key, "label": label, "evidence": snippet(line, match.group(0)),
@@ -284,20 +292,23 @@ def build_record(pid: str, name: str, wikitext: str, source_url: str, companies:
     text = clean_markup(wikitext)
     lines = career_lines(wikitext)
     summary = clean_markup(wikitext.strip().split("\n\n")[0])[:400] if wikitext.strip() else ""
-    if summary and CAREER_HINT.search(summary):
+    summary_added = bool(summary and CAREER_HINT.search(summary))
+    if summary_added:
         lines = [summary] + lines
     body = "\n".join(lines) if lines else text
 
     firms: dict[str, dict] = {}
     timeline: list[dict] = []
-    for line in lines:
+    for index, line in enumerate(lines):
+        if KINSHIP.search(line):
+            continue                        # 배우자·장인의 로펌을 본인 경력으로 옮기지 않는다
         matched = firms_in(line)
         for firm, role in matched:
             evidence = snippet(line, firm)
             row = firms.setdefault(firm, {"name": firm, "role": role, "evidence": evidence, "year": year_of(line)})
             if role == "대표변호사" and row["role"] != "대표변호사":
                 row.update({"role": role, "evidence": evidence})
-        if matched or re.search(r"판사|법관|검사|검찰|법무부|공수처|장관|차관|국회의원|경찰청장|사외이사|감사", line):
+        if index > 0 and (matched or re.search(r"판사|법관|검사|검찰|법무부|공수처|장관|차관|국회의원|경찰청장|사외이사|감사", line)):
             item = {"label": line[:160], "kind": "career"}
             year = year_of(line)
             if year:
