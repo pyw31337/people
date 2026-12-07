@@ -62,9 +62,9 @@ FIRM_ROLE_WORDS = [
 # ── 원직 ─────────────────────────────────────────────────────────────────────
 ORIGINS = [
     ("judge", "판사", r"(?:부장|고등|지방|가정|행정|특허|회생)판사|대법관|헌법재판관|"
-                      r"판사(?:로|를|직|생활|경력|임용|재직|퇴직|출신)|법관(?:으로|로|직|생활|임용|재직|퇴직|출신)"),
+                      r"판사(?:로|를|직|생활|경력|임용|재직|퇴직|출신|\s*$)|법관(?:으로|로|직|생활|임용|재직|퇴직|출신)"),
     ("prosecutor", "검사", r"검사장|검찰총장|고검장|지검장|차장검사|부장검사|검찰관|"
-                            r"검사(?:로|를|직|생활|경력|임용|재직|퇴직|출신)(?!들)"),
+                            r"검사(?:로|를|직|생활|경력|임용|재직|퇴직|출신|\s*$)(?!들)"),
     ("military", "군법무관", r"군검사|군법무관|군판사"),
     ("law_officer", "법무부·공수처", r"법무부\s*(?:장관|차관|법무관|검사|대변인|인권국장|기획조정실장)|"
                                    r"공수처\s*(?:장|차장|수사관|검사)|고위공직자범죄수사처\s*(?:장|차장|수사관)"),
@@ -79,6 +79,8 @@ ORIGINS = [
 # 가족·수사 대상이 주어인 줄은 그 사람의 경력이 아니다.
 KINSHIP = re.compile(r"장인|장모|시부|시모|처남|처형|아내|부인|배우자|남편|아들|딸|형제|자매|아버지|어머니|사위|며느리|손자")
 INVESTIGATION = re.compile(r"구속|수사|기소|재판에|선고|혐의|의혹|비판|평가|논란")
+# 남의 직위를 나열한 줄(인사청문회·후보 명단)은 본인 경력이 아니다.
+THIRD_PARTY = re.compile(r"인사청문|후보자|판사들|법관들|검사들|임명동의")
 
 PUBLIC_OFFICE = [
     ("검찰총장", r"검찰총장"),
@@ -217,7 +219,7 @@ def origins_in(lines: list[str]) -> list[dict]:
     out: list[dict] = []
     for key, label, pattern in ORIGINS:
         for line in lines:
-            if KINSHIP.search(line) or INVESTIGATION.search(line):
+            if KINSHIP.search(line) or INVESTIGATION.search(line) or THIRD_PARTY.search(line):
                 continue
             match = re.search(pattern, line)
             if match:
