@@ -71,7 +71,7 @@ function renderList() {
     }
     const body = element('div', null, 'org-body');
     body.append(link(org.name, orgURL(org.id), 'org-name'));
-    const meta = [TYPE_LABEL[org.type] || org.type_kr || '단체', org.count ? `소속 인물 ${org.count.toLocaleString('ko-KR')}명` : '',
+    const meta = [TYPE_LABEL[org.type] || org.type_kr || '단체', org.count ? `소속 기록 ${org.count.toLocaleString('ko-KR')}건` : '',
       org.stock_code ? `DART ${org.stock_code}` : ''].filter(Boolean).join(' · ');
     body.append(element('span', meta, 'org-sub'));
     if (org.summary) body.append(element('p', org.summary, 'org-sum'));

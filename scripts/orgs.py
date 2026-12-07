@@ -175,7 +175,7 @@ def prepare(org: dict, limit: int = 160) -> dict:
             continue
         seen.add(key)
         rows.append(row)
-    total = len({row["id"] for row in rows})
+    total = len(rows)          # 소속 기록 수(한 사람이 여러 역할이면 여러 줄)
     top = heapq.nlargest(limit, rows, key=lambda r: (r["rank"], _year(r.get("start")), r["name"]))
     top.sort(key=lambda r: (r["start"] is None, _year(r["start"]), r["name"]))
     for row in top:
