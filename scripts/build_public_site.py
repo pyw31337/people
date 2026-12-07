@@ -2299,7 +2299,10 @@ def build(output, commit, spotlight=True):
     for name in ("tokens.css", "components.css", "icons.js", "lib.js", "person.js"):
         shutil.copyfile(ROOT / "assets" / "nbp" / name, output / "assets" / "nbp" / name)
     (output / "assets").mkdir(exist_ok=True)
-    for name in ("people.svg", "curie.webp", "einstein.webp", "shakespeare.webp"):
+    for name in ("people.svg", "curie.webp", "einstein.webp", "shakespeare.webp",
+                 "favicon-16.png", "favicon-32.png", "favicon-48.png", "favicon-64.png",
+                 "favicon.ico", "favicon.svg", "apple-touch-icon-180.png",
+                 "icon-192.png", "icon-512.png", "maskable-512.png", "og-1200x630.png"):
         shutil.copyfile(ROOT / "assets" / name, output / "assets" / name)
 
     editorial_ids = set(editorial)
