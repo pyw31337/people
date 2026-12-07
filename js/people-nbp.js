@@ -138,6 +138,12 @@ async function extraSections(B) {
     out.push({ id: 's-activity', title: '의정활동', icon: 'building-bank', count: rows.length + '건', html:
       '<div class="rows">' + rows.slice(0, 40).map((r) => `<div class="arow"><time>${esc(r.date || '')}</time><span class="arow-t">${anchor(r.title, r.url)}</span><span class="arow-p">${esc([r.role, r.status, r.publisher].filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>' });
   }
+  if (person.elections?.length) {
+    const types = { 1: '대통령', 2: '국회의원', 3: '시·도지사', 4: '구·시·군의 장', 5: '시·도의원', 6: '구·시·군의원', 7: '국회의원 비례', 8: '광역 비례', 9: '기초 비례' };
+    const rows = person.elections.slice(0, 12).map((r) => `<div class="arow"><time>${esc((r.sg || '').slice(0, 4))}</time><span class="arow-t">${esc(types[r.t] || '선거')}${r.w ? ' · ' + esc(r.w) : ''}</span><span class="arow-p">${esc([r.j, r.g ? '기호 ' + r.g : '', r.st].filter(Boolean).join(' · '))}</span></div>`).join('');
+    out.push({ id: 's-election', title: '출마 이력', icon: 'building-bank', count: person.elections.length + '건', html:
+      '<div class="rows">' + rows + '</div><p class="src">ⓘ 중앙선거관리위원회 후보자 정보(공공데이터포털)</p>' });
+  }
   if (person.wiki && (person.wiki.s || person.wiki.x)) {
     const w = person.wiki, names = { career: '경력', edu: '학력', award: '수상', work: '작품' };
     const lists = Object.entries(w.x || {}).map(([k, items]) => `<div class="arow"><time>${esc(names[k] || k)}</time><span class="arow-t">${items.map(esc).join(' · ')}</span></div>`).join('');

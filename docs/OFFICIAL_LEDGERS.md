@@ -11,7 +11,7 @@
 | 열린국회정보(의원 약력) | 연동됨 | `ASSEMBLY_KEY` (등록됨) | `collect_assembly_roster.py` |
 | OpenAlex(논문·연구자) | 연동됨 | `OPENALEX_API_KEY` (등록됨) | `enrich_openalex_identifiers.py` |
 | TMDB(영화·방송 출연/연출) | **이번에 추가**, 키 대기 | `TMDB_API_KEY` | `collect_tmdb_credits.py` → `data/tmdb/` |
-| 선관위 당선인·후보자(공공데이터포털) | 미연동 | `DATA_GO_KR_KEY`(등록됨, 서비스별 활용신청 필요) | 신청 승인 후 응답 형식 확인하고 추가 |
+| 선관위 후보자정보(공공데이터포털) | **추가, 승인 완료** | `DATA_GO_KR_KEY` | `collect_nec_candidates.py` → `data/nec/` (응답 형식은 문서 기준·미실측, 첫 실행 로그 확인) |
 | KMDb(한국영화데이터베이스) | 미연동 | `KMDB_API_KEY` | KOBIS 와 겹침, 키 생기면 추가 |
 | KCI(한국학술지인용색인) | 미연동 | `KCI_API_KEY` | OpenAlex 와 겹침, 후순위 |
 | 알리오(공공기관 임원) | 미연동 | `DATA_GO_KR_KEY` + 활용신청 | 응답 형식 확인 후 |
