@@ -102,10 +102,6 @@ const safe = (url) => { try { const u = new URL(url, location.href); return /^ht
 const anchor = (text, url) => (safe(url) ? `<a class="lnk" href="${esc(safe(url))}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text));
 
 /* People-owned sections that the NewsBoard layout has no slot for yet. */
-let careersPromise = null;
-const careersData = () => (careersPromise ||= getJSON('data/careers.json').catch(() => null));
-const personLink = (row) => `<a class="lnk" href="person.html?id=${encodeURIComponent(row.id)}">${row.photo ? `<img src="${esc(row.photo)}" alt="" width="22" height="22" loading="lazy" style="border-radius:50%;object-fit:cover;vertical-align:-6px;margin-right:6px">` : ''}${esc(row.name)}</a>`;
-
 async function careerSection(person) {
   const career = person.career;
   if (!career) return null;
@@ -123,18 +119,8 @@ async function careerSection(person) {
   if (career.corporate?.length) {
     parts.push(`<p class="arow-p">${esc(career.corporate.map((row) => `${row.company} ${row.role}`.trim()).join(' · '))}</p>`);
   }
-  const data = await careersData();
-  if (data && career.firms?.length) {
-    const peers = [];
-    for (const firm of career.firms) {
-      const entry = (data.firms || []).find((row) => row.name === firm.name);
-      for (const row of (entry?.people || []).slice(0, 8)) {
-        if (row.id !== person.id && !peers.some((item) => item.id === row.id)) peers.push(row);
-      }
-    }
-    if (peers.length) {
-      parts.push(`<p class="arow-p">같은 로펌: ${peers.slice(0, 8).map(personLink).join(' · ')} · <a class="lnk" href="capital.html?firm=${encodeURIComponent(career.firms[0].name)}">로펌별 전관 보기</a></p>`);
-    }
+  if (career.firms?.length) {
+    parts.push(`<p class="arow-p"><a class="lnk" href="capital.html?firm=${encodeURIComponent(career.firms[0].name)}">같은 로펌 사람 모아 보기 →</a></p>`);
   }
   if (career.source) {
     parts.push(`<p class="src">ⓘ ${anchor('한국어 위키백과 경력 항목', career.source)} · ${esc(career.checked_at || '')} 확인 · CC BY-SA 4.0</p>`);
