@@ -346,7 +346,27 @@ def verify(root):
         for person in company["people"]:
             check(not person.get("id") or person["id"] in profiles, f"Capital roster links an unpublished profile: {person.get('id')}")
     check(capital["totals"]["records"] == today["capital"]["records"], "Capital totals disagree between pages")
-    expected.update({"data/today.json", "data/capital.json"})
+
+    # 이력(전관·로펌) 보고서: 공개 프로필과 같은 ID만, 근거 주소가 있는 사람만.
+    careers = read("data/careers.json")
+    check(careers["schema"] == 1 and careers["people"], "Career report is empty")
+    career_profiles = [profile for profile in profiles.values() if profile.get("career")]
+    check(careers["totals"]["people"] == len(career_profiles), "Career total does not match profiles")
+    check(len(careers["people"]) <= careers["totals"]["people"], "Career list is longer than its total")
+    check(careers["totals"]["firms"] == len(careers["firms"]), "Career firm count mismatch")
+    check(careers["totals"]["firm_linked"] == sum(firm["count"] for firm in careers["firms"]),
+          "Career firm links do not add up")
+    for row in careers["people"]:
+        check(row["id"] in profiles and external(row["source"]), f"Invalid career link: {row.get('id')}")
+    for firm in careers["firms"]:
+        check(bool(firm["name"]) and firm["count"] >= len(firm["people"]) > 0, f"Invalid firm: {firm.get('name')}")
+        for person in firm["people"]:
+            check(person["id"] in profiles and external(person["source"]), f"Firm links an unpublished profile: {person.get('id')}")
+    for profile in career_profiles:
+        for firm in profile["career"].get("firms") or []:
+            check(bool(firm.get("name")) and external(profile["career"].get("source")),
+                  f"Career firm without a source: {profile['id']}")
+    expected.update({"data/today.json", "data/capital.json", "data/careers.json"})
 
     check(public == expected, f"Unexpected publication files: {public ^ expected}")
     print(f"Verified {len(indexed):,} search links in {len(shards['shards'])} shards, {len(aliases):,} aliases "

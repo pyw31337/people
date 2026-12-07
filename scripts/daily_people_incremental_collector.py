@@ -231,6 +231,17 @@ def run_daily_increment(shard_mod: int = 1, shard_val: int = 0, direct_vault: bo
 
     print(f"[{now_kst}] 렛츠피플 일일 증분 완료: 신규 +{added_count}명 인덱싱 (총 {new_total:,}명, {pulse['database_storage_mb']} MB)")
 
+    # 판·검사 출신 로펌 이동 경로(전관) 증분 수집. 원장 수집은 이미 끝났으므로 실패해도 그날 수집을 되돌리지 않는다.
+    try:
+        import subprocess
+        result = subprocess.run(
+            [sys.executable, str(Path(__file__).with_name("collect_legal_careers.py")), "--limit", "160"],
+            timeout=600, check=False)
+        print(f"[{now_kst}] 전관 경력 이동 수집 종료 code={result.returncode}")
+    except Exception as error:
+        print(f"[{now_kst}] 전관 경력 이동 수집 건너뜀: {error}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Let's People Incremental Collector with Sharding")
     parser.add_argument("--shard-mod", type=int, default=1, help="Shard modulus (e.g. 2 for dual-node)")

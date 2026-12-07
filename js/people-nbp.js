@@ -102,9 +102,51 @@ const safe = (url) => { try { const u = new URL(url, location.href); return /^ht
 const anchor = (text, url) => (safe(url) ? `<a class="lnk" href="${esc(safe(url))}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text));
 
 /* People-owned sections that the NewsBoard layout has no slot for yet. */
+let careersPromise = null;
+const careersData = () => (careersPromise ||= getJSON('data/careers.json').catch(() => null));
+const personLink = (row) => `<a class="lnk" href="person.html?id=${encodeURIComponent(row.id)}">${row.photo ? `<img src="${esc(row.photo)}" alt="" width="22" height="22" loading="lazy" style="border-radius:50%;object-fit:cover;vertical-align:-6px;margin-right:6px">` : ''}${esc(row.name)}</a>`;
+
+async function careerSection(person) {
+  const career = person.career;
+  if (!career) return null;
+  const parts = [];
+  const meta = [career.paths?.join(' · '), career.cohort ? `${career.cohort.kind} ${career.cohort.n}기` : '',
+    (career.office || []).map((row) => row.label).join(' · ')].filter(Boolean);
+  if (meta.length) parts.push(`<p class="arow-p">${esc(meta.join(' · '))}</p>`);
+  if (career.firms?.length) {
+    parts.push('<div class="rows">' + career.firms.map((firm) => `<div class="arow"><time>${esc(firm.year || '')}</time><span class="arow-t">법무법인 ${esc(firm.name)}${firm.role ? ' · ' + esc(firm.role) : ''}</span><span class="arow-p">${esc(firm.evidence || '')}</span></div>`).join('') + '</div>');
+  }
+  const timeline = (career.timeline || []).slice(0, 12);
+  if (timeline.length) {
+    parts.push('<div class="rows">' + timeline.map((row) => `<div class="arow"><time>${esc(row.year || '')}</time><span class="arow-t">${esc(row.label)}</span></div>`).join('') + '</div>');
+  }
+  if (career.corporate?.length) {
+    parts.push(`<p class="arow-p">${esc(career.corporate.map((row) => `${row.company} ${row.role}`.trim()).join(' · '))}</p>`);
+  }
+  const data = await careersData();
+  if (data && career.firms?.length) {
+    const peers = [];
+    for (const firm of career.firms) {
+      const entry = (data.firms || []).find((row) => row.name === firm.name);
+      for (const row of (entry?.people || []).slice(0, 8)) {
+        if (row.id !== person.id && !peers.some((item) => item.id === row.id)) peers.push(row);
+      }
+    }
+    if (peers.length) {
+      parts.push(`<p class="arow-p">같은 로펌: ${peers.slice(0, 8).map(personLink).join(' · ')} · <a class="lnk" href="capital.html?firm=${encodeURIComponent(career.firms[0].name)}">로펌별 전관 보기</a></p>`);
+    }
+  }
+  if (career.source) {
+    parts.push(`<p class="src">ⓘ ${anchor('한국어 위키백과 경력 항목', career.source)} · ${esc(career.checked_at || '')} 확인 · CC BY-SA 4.0</p>`);
+  }
+  return { id: 's-career', title: '경력 이동', icon: 'briefcase', count: career.firms?.length ? career.firms.length + '곳' : '', html: parts.join('') };
+}
+
 async function extraSections(B) {
   const person = B._profile;
   const out = [];
+  const career = await careerSection(person);
+  if (career) out.push(career);
   if (person.activities?.length) {
     const rows = [...person.activities].sort((a, b) => String(b.date).localeCompare(String(a.date)));
     out.push({ id: 's-activity', title: '의정활동', icon: 'building-bank', count: rows.length + '건', html:

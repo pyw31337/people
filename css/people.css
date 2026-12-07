@@ -1242,3 +1242,66 @@ body { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-
   .trend-spark { width: 100%; max-width: 220px; height: 24px; }
   .trend-face { width: 36px; height: 36px; }
 }
+
+/* ── 전관·이동 경로 (판·검사 → 로펌, 관료 → 이사회) ─────────────────── */
+.career-totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 14px; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--line); }
+.career-totals > div { display: grid; gap: 3px; min-width: 0; padding: 16px 16px 16px 0; }
+.career-totals > div + div { padding-left: 16px; border-left: 1px solid var(--line-2); }
+.career-totals b { font-size: clamp(26px, 3vw, 38px); font-weight: 900; letter-spacing: -.05em; line-height: 1; }
+.career-totals span { font-size: 11.5px; font-weight: 650; color: var(--muted); }
+.career-totals .stat-note { font-size: 10.5px; font-weight: 600; color: var(--faint); }
+.career-paths { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.career-paths .chip:disabled { opacity: .4; cursor: default; }
+.career-firms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 3vw, 44px); margin-top: 8px; }
+.career-firm { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; width: 100%; padding: 11px 0; border: 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; text-align: left; font: inherit; }
+.career-firm:first-child, .career-firm:nth-child(2) { border-top: 1px solid var(--line); }
+.career-firm:hover b { color: var(--accent); }
+.career-firm[aria-pressed="true"] b { color: var(--accent); }
+.career-firm-name { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-width: 0; }
+.career-firm-name b { font-size: 16px; font-weight: 850; letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.career-firm-name .quiet { flex: none; font-size: 10.5px; font-weight: 650; }
+.career-bar { display: block; height: 3px; background: var(--line-2); }
+.career-bar::before { content: ""; display: block; width: var(--w, 0%); height: 100%; background: var(--accent); }
+.career-list { display: grid; margin-top: 10px; }
+.career-person { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who src" "extra extra"; align-items: center; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line-2); }
+.career-person:first-child { border-top: 1px solid var(--line); }
+.career-person-link { grid-area: who; display: flex; align-items: center; gap: 12px; min-width: 0; }
+.career-avatar { flex: 0 0 auto; --av: 40px; }
+.career-copy { display: grid; gap: 3px; min-width: 0; }
+.career-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; min-width: 0; }
+.career-head b { font-size: 15.5px; font-weight: 850; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.career-cohort { padding: 1px 6px; background: var(--page); color: var(--ink-2); font-size: 10.5px; font-style: normal; font-weight: 700; }
+.career-line { font-size: 11.5px; color: var(--muted); line-height: 1.5; overflow-wrap: anywhere; }
+.career-person-link:hover .career-head b { color: var(--accent); }
+.career-extra { grid-area: extra; padding-left: 52px; font-size: 11px; color: var(--faint); overflow-wrap: anywhere; }
+.career-person .cap-source { grid-area: src; justify-self: end; font-size: 11px; white-space: nowrap; }
+@media (max-width: 720px) {
+  .career-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .career-totals > div:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line-2); }
+  .career-totals > div:nth-child(4) { border-top: 1px solid var(--line-2); }
+  .career-firms { grid-template-columns: minmax(0, 1fr); }
+  .career-firm:nth-child(2) { border-top: 1px solid var(--line-2); }
+}
+@media (max-width: 420px) {
+  .career-person { grid-template-columns: minmax(0, 1fr); grid-template-areas: "who" "extra" "src"; }
+  .career-person .cap-source { justify-self: start; }
+  .career-extra { padding-left: 0; }
+  .career-avatar { --av: 36px; }
+}
+.rel-career-line { font-size: 11.5px; font-weight: 650; color: var(--accent); line-height: 1.5; overflow-wrap: anywhere; }
+.rel-career-cohorts { margin-top: 18px; }
+.rel-career-head { padding: 10px 0 8px; font-size: 12px; font-weight: 850; letter-spacing: .04em; color: var(--muted); }
+.rel-career-cohorts .chip-static .num { margin-left: 6px; font-size: 10.5px; color: var(--faint); }
+.career-band { margin-top: var(--gap-section); padding-top: clamp(22px, 3vw, 32px); border-top: 2px solid var(--rule); }
+.career-band[hidden] { display: none; }
+.career-band-people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 44px); margin-top: 14px; }
+.career-band-person { min-width: 0; padding: 10px 0; border-top: 1px solid var(--line-2); }
+.career-band-link { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.career-band-copy { display: grid; gap: 2px; min-width: 0; }
+.career-band-copy b { font-size: 14.5px; font-weight: 850; letter-spacing: -.02em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.career-band-copy .quiet { font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.career-band-link:hover b { color: var(--accent); }
+.band-note { margin-top: 10px; font-size: 12px; }
+.band-note a { color: var(--accent); font-weight: 750; }
+@media (max-width: 900px) { .career-band-people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .career-band-people { grid-template-columns: minmax(0, 1fr); } }

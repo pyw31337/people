@@ -12,6 +12,7 @@ const TYPE_ORDER = ['career', 'elementary', 'middle', 'high', 'school', 'dept', 
 const state = { id: '', person: null, types: new Set(TYPE_ORDER), selected: '', extraNodes: [], peers: [] };
 const index = new SearchIndex();
 let capital = null;
+let careers = null;
 let searchToken = 0;
 let nextToken = 0;
 
@@ -29,6 +30,38 @@ async function loadCapital() {
   if (capital !== null) return capital;
   capital = await getJSON('data/capital.json').catch(() => false);
   return capital;
+}
+
+async function loadCareers() {
+  if (careers !== null) return careers;
+  careers = await getJSON('data/careers.json').catch(() => false);
+  return careers;
+}
+
+function careerRecord(person) {
+  return (careers?.people || []).find((row) => row.id === person.id) || null;
+}
+
+function careerNodes(person) {
+  const record = careerRecord(person);
+  if (!record) return [];
+  const nodes = [];
+  for (const firm of record.firms || []) {
+    const entry = (careers.firms || []).find((row) => row.name === firm);
+    nodes.push({
+      key: 'career:firm:' + firm, type: 'career', label: '법무법인 ' + firm,
+      sub: `같은 로펌 ${entry ? entry.count.toLocaleString('ko-KR') : 0}명`, field: 'career', firm,
+      evidence: [{ publisher: '한국어 위키백과 경력 항목', url: record.source, kind: 'institution' }]
+    });
+  }
+  if (record.cohort) {
+    nodes.push({
+      key: 'career:cohort:' + record.cohort, type: 'training', label: record.cohort,
+      sub: '같은 기수', field: 'career', cohort: record.cohort,
+      evidence: [{ publisher: '한국어 위키백과 경력 항목', url: record.source, kind: 'institution' }]
+    });
+  }
+  return nodes;
 }
 
 function capitalNodes(person) {
@@ -56,6 +89,11 @@ function paintCurrent(person) {
   head.append(avatar(person.name, person.photo_url, 'avatar rel-avatar'));
   const copy = element('div', null, 'rel-person-copy');
   copy.append(element('b', person.name), element('span', [person.category_kr, relationSummary(person)].filter(Boolean).join(' · '), 'quiet'));
+  const record = careerRecord(person);
+  if (record) {
+    const line = [record.path, (record.firms || []).join(' · '), record.cohort].filter(Boolean).join(' · ');
+    if (line) copy.append(element('span', line, 'rel-career-line'));
+  }
   head.append(copy);
   const open = link(null, profileURL(person.id), 'rel-profile');
   open.append('프로필 전체 보기', icon('chevron', 12));
@@ -112,6 +150,23 @@ async function paintNext(node) {
     nodeRows([{ id: node.pid, name: node.label, note: node.sub }], '');
     return;
   }
+  if (node?.firm) {
+    const entry = (careers?.firms || []).find((row) => row.name === node.firm);
+    const rows = (entry?.people || []).filter((row) => row.id !== state.id)
+      .map((row) => ({ id: row.id, name: row.name, photo: row.photo, note: [row.path, row.cohort].filter(Boolean).join(' · ') }));
+    if (token !== nextToken) return;
+    byId('rel-next-count').textContent = rows.length ? `${entry.count.toLocaleString('ko-KR')}명 중` : '';
+    nodeRows(rows.slice(0, 14), '이 로펌에서 공개된 다른 사람이 없습니다.');
+    return;
+  }
+  if (node?.cohort) {
+    const rows = (careers?.people || []).filter((row) => row.cohort === node.cohort && row.id !== state.id)
+      .map((row) => ({ id: row.id, name: row.name, photo: row.photo, note: (row.firms || []).join(' · ') }));
+    if (token !== nextToken) return;
+    byId('rel-next-count').textContent = rows.length ? `${rows.length.toLocaleString('ko-KR')}명` : '';
+    nodeRows(rows.slice(0, 14), '이 기수에서 공개된 다른 사람이 없습니다.');
+    return;
+  }
   if (node?.type === 'work' && node.groupKey) {
     const { members, total } = await groupMembers('work', node.groupKey, state.id);
     if (token !== nextToken) return;
@@ -166,7 +221,7 @@ async function show(id, push) {
   state.person = found.profile;
   state.selected = '';
   const [extra, peers] = await Promise.all([
-    loadCapital().then(() => capitalNodes(state.person)),
+    Promise.all([loadCapital(), loadCareers()]).then(() => [...capitalNodes(state.person), ...careerNodes(state.person)]),
     Promise.all([
       clusterMembers('school', state.person.educations || [], state.id),
       clusterMembers('region', state.person.birth_places || [], state.id)
@@ -226,6 +281,46 @@ function bindSearch() {
     }, 160);
   });
   byId('rel-search').addEventListener('submit', (event) => event.preventDefault());
+}
+
+async function paintCareerBand() {
+  try {
+    if (!(await loadCareers())) return;
+    const band = byId('rel-careers');
+    if (!band) return;
+    const paths = byId('rel-career-paths');
+    const counts = Object.fromEntries((careers.paths || []).map((row) => [row.key, row.count]));
+    for (const key of ['판사→로펌', '검사→로펌', '법무부→로펌', '법조→사외이사', '관료→사외이사', '법조→정계']) {
+      if (!counts[key]) continue;
+      const anchor = link(null, 'capital.html?' + new URLSearchParams({ path: key }), 'chip');
+      anchor.append(document.createTextNode(key), element('span', counts[key].toLocaleString('ko-KR'), 'c'));
+      paths.append(anchor);
+    }
+    const firms = byId('rel-career-firms');
+    const max = Math.max(...(careers.firms || []).slice(0, 10).map((row) => row.count), 1);
+    for (const firm of (careers.firms || []).slice(0, 10)) {
+      const anchor = link(null, 'capital.html?' + new URLSearchParams({ firm: firm.name }), 'career-firm');
+      const label = element('span', null, 'career-firm-name');
+      label.append(element('b', firm.name),
+        element('span', `${firm.count.toLocaleString('ko-KR')}명 · 판사 ${firm.judge} · 검사 ${firm.prosecutor}`, 'quiet'));
+      const bar = element('span', null, 'career-bar');
+      bar.style.setProperty('--w', Math.round((firm.count / max) * 100) + '%');
+      anchor.append(label, bar);
+      firms.append(anchor);
+    }
+    const cohorts = byId('rel-career-cohorts');
+    cohorts.append(element('h4', '같은 기수', 'rel-career-head'));
+    const list = element('div', null, 'chip-list');
+    for (const cohort of (careers.cohorts || []).slice(0, 12)) {
+      const anchor = link(null, 'capital.html?' + new URLSearchParams({ q: cohort.label }), 'chip-static');
+      anchor.append(document.createTextNode(cohort.label), element('span', String(cohort.count), 'num'));
+      list.append(anchor);
+    }
+    cohorts.append(list);
+    band.hidden = false;
+  } catch {
+    /* 경력 이동 자료는 보조 밴드다. 없어도 아틀라스는 동작한다. */
+  }
 }
 
 async function paintStems() {
@@ -304,6 +399,7 @@ async function init() {
   bindSearch();
   paintStats();
   paintStems();
+  paintCareerBand();
   paintToday();
   const params = new URLSearchParams(location.search);
   const requested = params.get('id');

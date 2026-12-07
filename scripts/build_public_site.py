@@ -42,6 +42,7 @@ import ko_labels
 from public_catalog import catalog_works, dart_history, verified_dart_rows
 from person_history import evidence_key, timeline
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
+import legal_careers  # noqa: E402  (판·검사 출신 이동 경로)
 CATEGORIES = {
     "politics": "정치·행정", "business": "기업·경제", "culture": "문화·예술",
     "science": "과학·연구", "legal": "법조·사법", "medical": "의료·보건",
@@ -1459,6 +1460,149 @@ def capital_report(snapshot, bridge, profiles, aliases, holdings=None):
     }
 
 
+def career_label(record: dict) -> str:
+    cohort = record.get("cohort")
+    return f"{cohort['kind']} {cohort['n']}기" if cohort else ""
+
+
+def apply_careers(profiles: dict, aliases: dict) -> int:
+    """`data/careers`의 이동 경로를 인물 프로필에 붙인다. 근거 문장과 출처 주소를 함께 남긴다."""
+    records = legal_careers.load_careers()
+    companies = legal_careers.load_companies()
+    attached = 0
+    for old_id, record in records.items():
+        pid = aliases.get(old_id, old_id)
+        person = profiles.get(pid)
+        if not person or person.get("career"):
+            continue
+        firms = [{"name": row["name"], "role": row.get("role", ""), "evidence": row.get("evidence", ""),
+                  **({"year": row["year"]} if row.get("year") else {})}
+                 for row in (record.get("firms") or [])[:5]]
+        person["career"] = {
+            "origins": [{"key": row["key"], "label": row["label"], "evidence": row.get("evidence", ""),
+                         **({"year": row["year"]} if row.get("year") else {})}
+                        for row in (record.get("origins") or [])[:4]],
+            "firms": firms,
+            "cohort": record.get("cohort"),
+            "office": [{"label": row["label"], **({"year": row["year"]} if row.get("year") else {})}
+                       for row in (record.get("public_office") or [])[:4]],
+            "corporate": [{"company": row["company"], "role": row["role"]}
+                          for row in (record.get("corporate") or [])[:4]],
+            "paths": record.get("paths") or [],
+            "timeline": (record.get("timeline") or [])[:10],
+            "source": record.get("source", ""),
+            "checked_at": record.get("checked_at", ""),
+            "confidence": record.get("confidence", ""),
+        }
+        attached += 1
+    # 위키백과 경력 목록(매일 갱신)만 있는 사람은 그 줄에서 같은 규칙으로 읽는다.
+    for person in profiles.values():
+        if person.get("career") or not person.get("wikipedia_url"):
+            continue
+        lines = ((person.get("wiki") or {}).get("x") or {}).get("career")
+        if not lines:
+            continue
+        text = " ".join(lines)
+        if not any(word in text for word in ("판사", "법관", "검사", "검찰", "법조", "변호사", "법무법인", "법무부", "공수처")):
+            continue
+        record = legal_careers.build_record(person["id"], person["name"],
+                                            "\n".join("* " + line for line in lines[:24]),
+                                            person["wikipedia_url"], companies)
+        if not record or not (record.get("firms") or record.get("cohort")):
+            continue
+        person["career"] = {
+            "origins": record.get("origins", []), "firms": record.get("firms", []),
+            "cohort": record.get("cohort"), "office": record.get("public_office", []),
+            "corporate": record.get("corporate", []), "paths": record.get("paths", []),
+            "timeline": (record.get("timeline") or [])[:10], "source": person["wikipedia_url"],
+            "checked_at": record.get("checked_at", ""), "confidence": "medium",
+        }
+        attached += 1
+    return attached
+
+
+def career_report(profiles: dict) -> dict:
+    """관계·지분 화면이 읽는 이동 경로 집계. 인물 노출에는 사진·모노그램을 함께 붙인다."""
+    firm_rows: dict[str, dict] = {}
+    company_rows: dict[str, dict] = {}
+    cohort_counts = collections.Counter()
+    path_counts = collections.Counter()
+    origin_counts = collections.Counter()
+    people = []
+    for person in profiles.values():
+        record = person.get("career")
+        if not record:
+            continue
+        origins = [row["label"] for row in record.get("origins") or []]
+        firms = [row["name"] for row in record.get("firms") or []]
+        paths = record.get("paths") or []
+        cohort = career_label(record)
+        for label in origins:
+            origin_counts[label] += 1
+        for path in paths:
+            path_counts[path] += 1
+        if cohort:
+            cohort_counts[cohort] += 1
+        slim = {"id": person["id"], "name": person["name"], "photo": person.get("photo_url", ""),
+                "category_kr": person.get("category_kr", ""), "path": paths[0] if paths else "",
+                "paths": paths, "firms": firms[:3], "cohort": cohort, "origins": origins[:3],
+                "office": [row["label"] for row in record.get("office") or []][:3],
+                "corporate": [f"{row['company']} {row['role']}".strip() for row in record.get("corporate") or []][:2],
+                "source": record.get("source", ""), "confidence": record.get("confidence", "")}
+        people.append(slim)
+        for firm in record.get("firms") or []:
+            entry = firm_rows.setdefault(firm["name"], {"name": firm["name"], "count": 0,
+                                                               "judge": 0, "prosecutor": 0, "office": 0, "people": []})
+            entry["count"] += 1
+            if "판사" in origins:
+                entry["judge"] += 1
+            if "검사" in origins:
+                entry["prosecutor"] += 1
+            if record.get("office"):
+                entry["office"] += 1
+            if len(entry["people"]) < 60:
+                entry["people"].append({"id": person["id"], "name": person["name"],
+                                        "photo": person.get("photo_url", ""),
+                                        "path": slim["path"], "cohort": cohort, "role": firm.get("role", ""),
+                                        "evidence": firm.get("evidence", ""), "source": record.get("source", "")})
+        for row in record.get("corporate") or []:
+            entry = company_rows.setdefault(row["company"], {"name": row["company"], "count": 0, "people": []})
+            entry["count"] += 1
+            if len(entry["people"]) < 30:
+                entry["people"].append({"id": person["id"], "name": person["name"],
+                                        "photo": person.get("photo_url", ""), "role": row["role"],
+                                        "path": slim["path"], "origins": origins[:2]})
+    people.sort(key=lambda row: (row["path"] != "판사→로펌", row["path"] != "검사→로펌", row["name"]))
+    firms = sorted(firm_rows.values(), key=lambda row: (-row["count"], row["name"]))
+    companies = sorted(company_rows.values(), key=lambda row: (-row["count"], row["name"]))
+    sources = {record.get("source", "") for record in (person.get("career") or {} for person in profiles.values()) if record}
+    return {
+        "schema": 1,
+        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "totals": {
+            "people": len(people),
+            "firm_linked": sum(row["count"] for row in firms),
+            "firms": len(firms),
+            "corporate_linked": sum(row["count"] for row in companies),
+            "companies": len(companies),
+            "cohorts": len(cohort_counts),
+            "sources": len(sources),
+            "by_origin": dict(origin_counts.most_common()),
+            "by_path": dict(path_counts.most_common()),
+        },
+        "paths": [{"key": key, "count": count} for key, count in path_counts.most_common()],
+        "origins": [{"label": key, "count": count} for key, count in origin_counts.most_common()],
+        "cohorts": [{"label": key, "count": count} for key, count in cohort_counts.most_common(24)],
+        "firms": [{"name": row["name"], "count": row["count"], "judge": row["judge"],
+                   "prosecutor": row["prosecutor"], "office": row["office"], "people": row["people"]}
+                  for row in firms],
+        "companies": companies[:60],
+        "people": people[:900],
+        "method": ("한국어 위키백과 문서의 경력 항목에서 '판사·검사 → 법무법인'처럼 소속을 밝힌 줄만 옮겼습니다. "
+                   "로펌 이름만 나오고 소속 표현이 없는 줄은 세지 않았고, 모든 항목에 근거 문장과 문서 주소를 붙였습니다."),
+    }
+
+
 def stem_index(clusters, profiles, limit=8, member_limit=5):
     out = []
     for cluster in sorted(clusters, key=lambda row: -row["count"])[:limit]:
@@ -1754,6 +1898,7 @@ def build(output, commit, spotlight=True):
     facts_merged = apply_wikidata_facts(profiles, aliases)
     wikipedia_merged = apply_wikipedia_facts(profiles)
     tmdb_merged = apply_tmdb(profiles)
+    careers_attached = apply_careers(profiles, aliases)
     newsboard_linked = apply_newsboard(profiles)
     for profile in profiles.values():
         profile["info_level"] = info_level(profile)
@@ -1938,6 +2083,8 @@ def build(output, commit, spotlight=True):
     capital = capital_report(catalog_snapshot, catalog_bridge, profiles, aliases,
                              holdings=load(holdings_path) if holdings_path.exists() else {})
     emit(output, "data/capital.json", capital)
+    career = career_report(profiles)
+    emit(output, "data/careers.json", career)
 
     observed = load(DATA / "observability" / "latest.json")
     checked = load(DATA / "collection_health_pulse.json")
@@ -1957,6 +2104,7 @@ def build(output, commit, spotlight=True):
         "relations": relation,
         "capital": capital["totals"],
         "legal": capital["legal"],
+        "career": career["totals"],
     })
     picks = []
     for person_id, item in editorial.items():
@@ -1979,6 +2127,8 @@ def build(output, commit, spotlight=True):
                    "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
                    "indexable_profiles": sum(bool(profile.get("static_profile")) for profile in profiles.values()),
                    "wikidata_facts_profiles": facts_merged, "wikipedia_facts_profiles": wikipedia_merged, "tmdb_profiles": tmdb_merged, "assembly_profiles": assembly_attached,
+                   "career_profiles": careers_attached, "career_firm_links": career["totals"]["firm_linked"],
+                   "career_firms": career["totals"]["firms"],
                    "assembly_duplicates_absorbed": assembly_absorbed,
                    "newsboard_linked": newsboard_linked, "relation_nodes": relation["nodes"],
                    "relation_people": relation["people"], "capital_companies": capital["totals"]["companies"],

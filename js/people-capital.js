@@ -290,6 +290,7 @@ function paintLinked() {
 function paintLegal() {
   const legal = data.legal || {};
   const box = byId('cap-legal');
+  if (!box) return;
   const first = element('div');
   first.append(element('b', num(legal.profiles), 'bignum-sm num'), element('span', '법조·사법 분야 공개 인물'));
   const second = element('div');
@@ -300,11 +301,133 @@ function paintLegal() {
   box.append(first, second, links);
 }
 
+/* ── 전관·이동 경로 ─────────────────────────────────────────── */
+let career = null;
+let careerShown = 16;
+const careerFilter = { path: '', firm: '', query: '' };
+const PATHS = ['판사→로펌', '검사→로펌', '법무부→로펌', '법조→사외이사', '관료→사외이사', '법조→정계'];
+
+function careerPeople() {
+  if (!career) return [];
+  const query = careerFilter.query.toLowerCase();
+  return (career.people || []).filter((row) => {
+    if (careerFilter.path && !(row.paths || []).includes(careerFilter.path)) return false;
+    if (careerFilter.firm && !(row.firms || []).includes(careerFilter.firm)) return false;
+    if (!query) return true;
+    return [row.name, ...(row.firms || []), row.cohort, ...(row.corporate || []), row.path]
+      .join(' ').toLowerCase().includes(query);
+  });
+}
+
+function careerPersonRow(row) {
+  const li = element('li', null, 'career-person');
+  const anchor = link(null, profileURL(row.id), 'career-person-link');
+  anchor.append(avatar(row.name, row.photo, 'avatar career-avatar'));
+  const copy = element('span', null, 'career-copy');
+  const head = element('span', null, 'career-head');
+  head.append(element('b', row.name));
+  if (row.cohort) head.append(element('em', row.cohort, 'career-cohort'));
+  copy.append(head, element('span', [row.path, (row.firms || []).join(' · ')].filter(Boolean).join(' → '), 'career-line'));
+  anchor.append(copy);
+  li.append(anchor);
+  if ((row.office || []).length || (row.corporate || []).length) {
+    li.append(element('span', [...(row.office || []), ...(row.corporate || [])].join(' · '), 'career-extra'));
+  }
+  const source = sourceLink('근거', row.source, 'cap-source');
+  if (source) {
+    source.target = '_blank';
+    source.rel = 'noopener';
+    li.append(source);
+  }
+  return li;
+}
+
+function paintCareerList() {
+  const list = byId('career-list');
+  if (!list) return;
+  const rows = careerPeople();
+  list.replaceChildren(...rows.slice(0, careerShown).map(careerPersonRow));
+  if (!rows.length) list.append(element('li', '조건에 맞는 이동 경로가 없습니다.', 'quiet'));
+  byId('career-count').textContent = num(rows.length) + '명';
+  const more = byId('career-more');
+  more.hidden = rows.length <= careerShown;
+  more.textContent = `더 보기 (${num(Math.max(rows.length - careerShown, 0))}명)`;
+}
+
+function paintCareerPaths() {
+  const box = byId('career-paths');
+  if (!box) return;
+  box.replaceChildren();
+  const counts = Object.fromEntries((career.paths || []).map((row) => [row.key, row.count]));
+  for (const path of PATHS) {
+    const button = element('button', null, 'chip');
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(careerFilter.path === path));
+    button.append(document.createTextNode(path), element('span', num(counts[path] || 0), 'c'));
+    button.disabled = !counts[path];
+    button.addEventListener('click', () => {
+      careerFilter.path = careerFilter.path === path ? '' : path;
+      careerShown = 16;
+      paintCareerPaths(); paintCareerFirms(); paintCareerList();
+    });
+    box.append(button);
+  }
+}
+
+function paintCareerFirms() {
+  const box = byId('career-firms');
+  if (!box) return;
+  box.replaceChildren();
+  const firms = (career.firms || []).filter((row) => row.count >= 1).slice(0, 12);
+  const max = Math.max(...firms.map((row) => row.count), 1);
+  for (const firm of firms) {
+    const row = element('button', null, 'career-firm');
+    row.type = 'button';
+    row.setAttribute('aria-pressed', String(careerFilter.firm === firm.name));
+    const label = element('span', null, 'career-firm-name');
+    label.append(element('b', firm.name), element('span', `${num(firm.count)}명 · 판사 ${num(firm.judge)} · 검사 ${num(firm.prosecutor)}`, 'quiet'));
+    const bar = element('span', null, 'career-bar');
+    bar.style.setProperty('--w', Math.round((firm.count / max) * 100) + '%');
+    row.append(label, bar);
+    row.addEventListener('click', () => {
+      careerFilter.firm = careerFilter.firm === firm.name ? '' : firm.name;
+      careerShown = 16;
+      paintCareerFirms(); paintCareerList();
+    });
+    box.append(row);
+  }
+}
+
+function paintCareerTotals() {
+  const box = byId('career-totals');
+  if (!box) return;
+  const totals = career.totals || {};
+  const withFirm = (career.people || []).filter((row) => (row.firms || []).length).length;
+  const items = [
+    [num(withFirm), '판·검사·법무부 출신 로펌 소속', '경력 항목에 소속을 밝힌 사람'],
+    [num(totals.firm_linked), '로펌 소속 기록', `로펌 ${num(totals.firms)}곳`],
+    [num(totals.corporate_linked), '기업 사외이사·감사 기록', `기업 ${num(totals.companies)}곳`],
+    [num((career.people || []).filter((row) => (row.paths || []).includes('법조→정계')).length), '법조 출신 정치인', '국회의원 경력이 함께 확인된 사람'],
+  ];
+  box.replaceChildren(...items.map(([value, label, note]) => {
+    const cell = element('div');
+    cell.append(element('b', value, 'num'), element('span', label), element('span', note, 'stat-note'));
+    return cell;
+  }));
+}
+
+function paintCareers() {
+  if (!career) return;
+  paintCareerTotals(); paintCareerPaths(); paintCareerFirms(); paintCareerList();
+}
+
 async function init() {
   consumeLoginFragment();
   renderAccount(byId('account'));
   try {
-    const [site, capital] = await Promise.all([loadSite(), getJSON('data/capital.json')]);
+    const [site, capital, careers] = await Promise.all([
+      loadSite(), getJSON('data/capital.json'), getJSON('data/careers.json').catch(() => null)
+    ]);
     data = capital;
     filtered = data.companies;
     holders = (data.holdings || {}).top || [];
@@ -314,6 +437,24 @@ async function init() {
     paintHoldings();
     paintHoldingCompanies();
     paintLinked();
+    if (careers) {
+      career = careers;
+      const params = new URLSearchParams(location.search);
+      careerFilter.firm = params.get('firm') || '';
+      careerFilter.path = params.get('path') || '';
+      const query = params.get('q') || '';
+      if (query) { careerFilter.query = query; byId('career-query').value = query; }
+      paintCareers();
+      byId('career-query').addEventListener('input', (event) => {
+        careerFilter.query = event.target.value.trim();
+        careerShown = 16;
+        paintCareerList();
+      });
+      byId('career-more').addEventListener('click', () => {
+        careerShown += 24;
+        paintCareerList();
+      });
+    }
     paintLegal();
     const counts = site?.counts || {};
     byId('publication').textContent = [

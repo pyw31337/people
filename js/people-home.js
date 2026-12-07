@@ -126,6 +126,7 @@ async function init() {
     showScope();
     loadUpdates();
     loadStems();
+    loadCareerBand();
     renderFilters();
     renderPicks();
     render();
@@ -425,6 +426,58 @@ async function loadStems() {
     renderStems((await getJSON('data/today.json')).stems || {});
   } catch {
     /* The stems band is supplementary; the directory still works without it. */
+  }
+}
+
+/* ── 이력(전관·로펌·기수) 밴드 ───────────────────────── */
+let careerData = null;
+const careerPick = { path: '' };
+
+function careerBandPeople() {
+  const rows = (careerData?.people || []).filter((row) => (row.firms || []).length);
+  return careerPick.path ? rows.filter((row) => (row.paths || []).includes(careerPick.path)) : rows;
+}
+
+function renderCareerPeople() {
+  const list = byId('career-band-people');
+  list.replaceChildren();
+  for (const row of careerBandPeople().slice(0, 12)) {
+    const li = element('li', null, 'career-band-person');
+    const anchor = link(null, profileURL(row.id), 'career-band-link');
+    anchor.append(avatar(row.name, row.photo, 'avatar'));
+    const copy = element('span', null, 'career-band-copy');
+    copy.append(element('b', row.name), element('span', [row.path, (row.firms || []).join(' · '), row.cohort].filter(Boolean).join(' · '), 'quiet'));
+    anchor.append(copy);
+    li.append(anchor);
+    list.append(li);
+  }
+  if (!list.children.length) list.append(element('li', '조건에 맞는 사람이 없습니다.', 'quiet'));
+}
+
+async function loadCareerBand() {
+  try {
+    careerData = await getJSON('data/careers.json');
+    const box = byId('career-band-paths');
+    const counts = Object.fromEntries((careerData.paths || []).map((row) => [row.key, row.count]));
+    for (const key of ['판사→로펌', '검사→로펌', '법무부→로펌', '법조→사외이사', '관료→사외이사', '법조→정계']) {
+      if (!counts[key]) continue;
+      const button = element('button', null, 'chip');
+      button.type = 'button';
+      button.setAttribute('aria-pressed', 'false');
+      button.append(document.createTextNode(key), element('span', counts[key].toLocaleString('ko-KR'), 'c'));
+      button.addEventListener('click', () => {
+        careerPick.path = careerPick.path === key ? '' : key;
+        for (const peer of box.querySelectorAll('button')) {
+          peer.setAttribute('aria-pressed', String(peer === button && Boolean(careerPick.path)));
+        }
+        renderCareerPeople();
+      });
+      box.append(button);
+    }
+    renderCareerPeople();
+    byId('career-band').hidden = false;
+  } catch {
+    /* 이력 밴드는 보조다. 자료가 없으면 디렉터리는 그대로 동작한다. */
   }
 }
 

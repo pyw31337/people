@@ -96,13 +96,22 @@
       <ul class="cap-linked" id="cap-linked"></ul>
     </section>
 
-    <section class="cap-section" aria-labelledby="cap-legal-heading">
+    <section class="cap-section" aria-labelledby="cap-legal-heading" id="careers">
       <div class="band-head">
-        <p class="eyebrow">법조</p>
-        <h2 id="cap-legal-heading">판·검사 경력이 확인된 사람</h2>
-        <p class="band-lede">법조·사법 분야 공개 인물 가운데 판사·검사 경력이 기록된 수입니다. 직위와 재직 기간은 각 프로필의 근거 원문에서 확인할 수 있습니다.</p>
+        <p class="eyebrow">전관 · 이동</p>
+        <h2 id="cap-legal-heading">판·검사에서 로펌으로, 관료에서 이사회로</h2>
+        <p class="band-lede">한국어 위키백과 경력 항목에서 ‘판사·검사 → 법무법인’처럼 소속을 밝힌 줄만 골라 옮겼습니다. 같은 로펌·같은 기수·같은 출발 직위로 묶어 이동 경로를 비교할 수 있고, 근거 문장과 문서 주소를 함께 둡니다. 로펌 이름만 나오고 소속 표현이 없는 줄은 세지 않았습니다.</p>
       </div>
-      <div class="cap-legal" id="cap-legal"></div>
+      <div class="career-totals" id="career-totals"></div>
+      <div class="career-paths" id="career-paths" role="group" aria-label="이동 경로"></div>
+      <div class="career-firms" id="career-firms" aria-label="로펌별 전관"></div>
+      <div class="cap-tools">
+        <label class="sr-only" for="career-query">이름·로펌·기수 검색</label>
+        <input type="search" id="career-query" placeholder="이름 · 로펌 · 기수로 찾기" maxlength="60" autocomplete="off">
+        <span class="cap-count num" id="career-count"></span>
+      </div>
+      <ol class="career-list" id="career-list"><li class="quiet">이동 경로를 불러오는 중입니다.</li></ol>
+      <p class="cap-more"><button type="button" id="career-more" hidden>더 보기</button></p>
     </section>
 
     <section class="cap-section cap-limits" aria-labelledby="cap-limits-heading">
