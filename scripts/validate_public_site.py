@@ -202,7 +202,7 @@ def verify(root):
                       f"Invalid exact name result: {row[0]}")
                 exact_people.add(row[0])
     check(exact_people == indexed, "Exact index and profile index differ")
-    canonical_urls = {SITE_URL, *work_urls, *(SITE_URL + name for name in ("people.html", "relations.html", "capital.html"))}
+    canonical_urls = {SITE_URL, *work_urls, *(SITE_URL + name for name in ("people.html", "orgs.html", "relations.html", "capital.html"))}
     for pid, profile in profiles.items():
         if not profile.get("static_profile"):
             continue
