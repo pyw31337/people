@@ -30,7 +30,7 @@ async function check() {
     await page.goto(base);
     await page.locator('#spot[data-state="ready"]').waitFor();
     const navLabels = (await page.locator('.lp-nav a').allInnerTexts()).map((text) => text.trim());
-    assert.deepEqual(navLabels, ['인물', '기업', '관계', '지분', '취향'], 'the section bar carries five menus (홈은 로고, 취향 = my taste)');
+    assert.deepEqual(navLabels, ['인물', '기업', '관계', '지분'], 'the section bar carries only public menus — 홈은 로고, 내 취향은 마이페이지(LDS v5.3 §14)');
     assert.equal(await page.locator('.lp-nav a[aria-current="page"]').count(), 0, 'home has no 중복 메뉴 — the logo is home');
     await page.locator('#summary:not([hidden])').waitFor();
     const siteData = await (await fetch(base + 'data/site.json')).json();
