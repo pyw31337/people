@@ -1177,7 +1177,9 @@ a.card-title:hover { color: var(--accent); text-decoration: underline; text-unde
 body { font-family: var(--f-sans); letter-spacing: var(--ls-body); }
 .lp-head { background: var(--c-bg); }
 .lp-head-in { display: flex; align-items: center; gap: var(--s-6); height: 56px; }
-.lp-brand { font-size: 17px; font-weight: var(--fw-heavy); letter-spacing: -.02em; color: var(--c-ink-1); }
+.lp-brand { font-size: 17px; font-weight: var(--fw-heavy); letter-spacing: -.02em; color: var(--c-ink-1); display: inline-flex; align-items: center; }
+/* LDS v5.3 §16 — 로고 좌측에 배경 없는 파비콘 오브제(22px) */
+.brand-sym { width: 22px; height: 22px; object-fit: contain; flex: none; margin-right: 8px; }
 .lp-brand i { color: var(--c-accent); font-style: normal; }
 .lp-nav { display: flex; gap: var(--s-6); margin-left: auto; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-ink-3); overflow-x: auto; scrollbar-width: none; }
 .lp-nav::-webkit-scrollbar { display: none; }
