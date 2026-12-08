@@ -63,6 +63,7 @@ const ICONS = {
   chevron: '<path d="m9 6 6 6-6 6"/>',
   external: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
   star: '<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+  heart: '<path d="M12 20.2s-7.4-4.6-9.2-9.1C1.2 7.6 3.4 4.6 6.6 4.6c2 0 3.6 1.1 4.4 2.7.8-1.6 2.4-2.7 4.4-2.7 3.2 0 5.4 3 4.8 6.5-1.8 4.5-9.2 9.1-9.2 9.1z"/>',
   lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
   person: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.4-3.9 4.2-5.8 7.5-5.8s6.1 1.9 7.5 5.8"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
@@ -221,13 +222,13 @@ export function removeWatch(id) {
   return rows;
 }
 
-/* 관심(★)은 이 기기에 저장하고, 로그인 상태면 렛츠 통합 계정 좋아요(app:people)에도 남긴다.
-   취향 화면과 다른 기기가 같은 관심을 이어받는다. */
+/* 좋아요(♥)는 이 기기에 저장하고, 로그인 상태면 렛츠 통합 계정 좋아요(app:people, /me/likes)에도
+   남긴다. 마이페이지와 다른 기기가 같은 목록을 이어받는다. 취향(👍/👎)은 따로 표시한다. */
 function syncAccountWatch(person, on) {
   const A = window.LetsAuth;
   if (!A || !A.token || !person || !person.id) return;
   try {
-    A.setReaction('p:' + person.id, on ? 1 : 0, {
+    A.setLike('p:' + person.id, on ? 1 : 0, {
       title: person.name || person.id,
       subtitle: [person.category_kr || person.category || '', person.primary_org || person.org || ''].filter(Boolean).join(' · '),
       image_url: person.photo || person.photo_url || '',
@@ -236,17 +237,17 @@ function syncAccountWatch(person, on) {
   } catch { /* 오프라인 */ }
 }
 
-// 다른 기기·취향 화면에서 누른 좋아요를 이 기기 관심 목록에 합친다.
+// 다른 기기·마이페이지에서 누른 좋아요를 이 기기 목록에 합친다.
 export function mergeAccountWatch() {
   const A = window.LetsAuth;
-  if (!A || !A.token || !A.reactions) return false;
+  if (!A || !A.token || !A.likes) return false;
   const rows = readWatch();
   let changed = false;
-  for (const key of Object.keys(A.reactions)) {
-    if (key.indexOf('people:p:') !== 0 || A.reactions[key].value !== 1) continue;
+  for (const key of Object.keys(A.likes)) {
+    if (key.indexOf('people:p:') !== 0) continue;
     const id = key.slice(9);
     if (!validId(id) || rows.some((row) => row.id === id)) continue;
-    const meta = A.reactions[key].meta || {};
+    const meta = A.likes[key] || {};
     rows.unshift({ id, name: meta.title || id, note: meta.subtitle || '', photo: meta.image_url || '' });
     changed = true;
   }
@@ -263,7 +264,7 @@ export function mergeAccountWatch() {
   const sync = () => mergeAccountWatch();
   A.on('ready', sync);
   A.on('auth', sync);
-  A.on('reactions', sync);
+  A.on('likes', sync);
 })();
 
 export function workURL(id) {

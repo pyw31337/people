@@ -61,7 +61,7 @@ function appendUpdates(group, watched) {
     .sort((a, b) => Number(a.item.read) - Number(b.item.read) || String(b.item.date).localeCompare(String(a.item.date)));
   const unseen = entries.filter(({ item }) => !item.read).length;
   const panel = element('details', null, 'watch-updates');
-  panel.append(element('summary', unseen ? '업데이트 · 미확인 ' + unseen + '건' : '관심 인물 업데이트'));
+  panel.append(element('summary', unseen ? '업데이트 · 미확인 ' + unseen + '건' : '좋아요 인물 업데이트'));
   if (!entries.length) panel.append(element('p', '아직 연결된 공식 기록과 최근 보도가 없습니다.', 'rail-note'));
   const list = element('ul', null, 'line-list');
   for (const { id, name, item } of entries.slice(0, 16)) {
@@ -74,7 +74,7 @@ function appendUpdates(group, watched) {
       if (item.read) return;
       item.read = true;
       const left = entries.filter(({ item }) => !item.read).length;
-      panel.querySelector('summary').textContent = left ? '업데이트 · 미확인 ' + left + '건' : '관심 인물 업데이트';
+      panel.querySelector('summary').textContent = left ? '업데이트 · 미확인 ' + left + '건' : '좋아요 인물 업데이트';
       archive[id].find((record) => record.url === item.url).read = true;
       try { localStorage.setItem(UPDATE_KEY, JSON.stringify(archive)); } catch { /* storage unavailable */ }
     });
@@ -281,7 +281,7 @@ function filterMarkup() {
   const watchGroup = element('div', null, 'fgroup');
   const watchHead = element('h2');
   const rows = readWatch();
-  watchHead.append('관심 인물');
+  watchHead.append('♥ 좋아요 인물');
   if (rows.length) watchHead.append(element('span', rows.length + '명', 'c'));
   watchGroup.append(watchHead);
   const watchList = element('ul', null, 'watch-list');
@@ -296,7 +296,7 @@ function filterMarkup() {
       const remove = element('button', null, 'x');
       remove.type = 'button';
       remove.dataset.removeWatch = row.id;
-      remove.setAttribute('aria-label', row.name + ' 관심 인물에서 빼기');
+      remove.setAttribute('aria-label', row.name + ' 좋아요에서 빼기');
       remove.append(icon('close', 14));
       wrapRow.append(open, remove);
       li.append(wrapRow);
@@ -714,12 +714,12 @@ function renderRow(item, watched) {
   star.dataset.watch = item.id;
   const on = watched.has(item.id);
   star.setAttribute('aria-pressed', String(on));
-  star.setAttribute('aria-label', item.name + (on ? ' 관심 인물 해제' : ' 관심 인물 추가'));
+  star.setAttribute('aria-label', item.name + (on ? ' 좋아요 해제' : ' 좋아요'));
   star.append(icon('star', 17));
   star.addEventListener('click', () => {
     const now = toggleWatch({ id: item.id, name: item.name, description: item.role, photo: item.photo });
     star.setAttribute('aria-pressed', String(now));
-    star.setAttribute('aria-label', item.name + (now ? ' 관심 인물 해제' : ' 관심 인물 추가'));
+    star.setAttribute('aria-label', item.name + (now ? ' 좋아요 해제' : ' 좋아요'));
     renderFilters();
   });
   act.append(atlas, star);

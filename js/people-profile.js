@@ -294,11 +294,11 @@ function hero(person) {
   const watch = element('button', null, 'btn primary');
   watch.type = 'button';
   watch.setAttribute('aria-pressed', String(watched));
-  watch.append(icon('star', 17), watched ? '관심 인물 해제' : '관심 인물 추가');
+  watch.append(icon('heart', 17), watched ? '좋아요 해제' : '좋아요');
   watch.addEventListener('click', () => {
     const on = toggleWatch(person);
     watch.setAttribute('aria-pressed', String(on));
-    watch.replaceChildren(icon('star', 17), on ? '관심 인물 해제' : '관심 인물 추가');
+    watch.replaceChildren(icon('heart', 17), on ? '좋아요 해제' : '좋아요');
     renderDetail(detailEl, person, selectedNode(), () => drawAtlas());
   });
   const category = link(null, directoryURL({ category: person.category }), 'btn');

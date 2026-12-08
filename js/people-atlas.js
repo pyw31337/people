@@ -186,7 +186,7 @@ export function renderDetail(container, person, node, onWatch) {
     const watch = element('button', null, 'go');
     watch.type = 'button';
     watch.setAttribute('aria-pressed', String(watched));
-    watch.append(icon('star', 15), watched ? '관심 인물 해제' : '관심 인물 추가');
+    watch.append(icon('star', 15), watched ? '좋아요 해제' : '좋아요');
     watch.addEventListener('click', () => {
       toggleWatch(person);
       onWatch?.();

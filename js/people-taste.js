@@ -1,10 +1,14 @@
 // 렛츠피플 — 내 취향 (people-taste.js)
-// 관심(★)·좋아요(♥)한 인물을 직군·국가·시대·소속·학력·역할로 겹쳐 보고,
-// 왜 추천하는지 이유를 붙여 인물을 골라 준다. 계산은 브라우저에서 한다.
+// 👍 추천해요 · 👎 별로예요로 표시한 인물을 직군·국가·시대·소속·학력·역할로 겹쳐 보고,
+// 왜 추천하는지 이유를 붙여 인물을 골라 준다. ♥ 좋아요는 마이페이지에 모으는 목록으로 따로 둔다.
+// 계산은 브라우저에서 한다.
 import { readWatch, toggleWatch, mergeAccountWatch, profileURL, monogram, validId } from './people-common.js';
 
 const KIND_W = { 직군: 1.0, 소속: 0.6, 역할: 0.55, 시대: 0.5, 학력: 0.45, 국가: 0.4 };
+const DOWN_W = 1.5;   // 별로예요는 같은 축에서 1.5배로 덜어낸다
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.4-4.6-9.2-9.1C1.2 7.6 3.4 4.6 6.6 4.6c2 0 3.6 1.1 4.4 2.7.8-1.6 2.4-2.7 4.4-2.7 3.2 0 5.4 3 4.8 6.5-1.8 4.5-9.2 9.1-9.2 9.1z"/></svg>';
+const TUP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 21V9l4.2-6 1.3 1a3 3 0 0 1 1 2.3V9h4.2a2 2 0 0 1 2 2.4l-1.2 7A2.2 2.2 0 0 1 16.3 20H7Z"/><path d="M3 9h4v12H3z"/></svg>';
+const TDN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3v12l-4.2 6-1.3-1a3 3 0 0 1-1-2.3V15H6.3a2 2 0 0 1-2-2.4l1.2-7A2.2 2.2 0 0 1 7.7 4H17Z"/><path d="M21 15h-4V3h4z"/></svg>';
 
 // 데일리 로테이션 — 한국 시간 날짜 시드. 같은 날은 같고, 자정이 지나면 새 추천 묶음.
 function dayKey() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
@@ -49,23 +53,31 @@ function labelOf(f) {
 
 function compute(rows) {
   const counts = new Map();
-  rows.forEach((row) => row.facets.forEach((f) => {
-    const c = counts.get(f) || { n: 0 };
-    c.n += 1;
-    counts.set(f, c);
-  }));
+  let up = 0, down = 0;
+  rows.forEach((row) => {
+    const sign = row.value === -1 ? -1 : 1;
+    if (sign === -1) down++; else up++;
+    row.facets.forEach((f) => {
+      const c = counts.get(f) || { n: 0, up: 0, down: 0 };
+      c.n += 1;
+      if (sign === 1) c.up += 1; else c.down += 1;
+      counts.set(f, c);
+    });
+  });
   const total = rows.length;
   const weights = [];
   counts.forEach((c, f) => {
     const kind = f.split(':')[0];
-    const share = c.n / Math.max(1, total);
-    const w = share * (KIND_W[kind] || 0.3) + (c.n >= 2 ? 0.04 : 0);
-    if (w > 0.02) weights.push({ f, w, share, n: c.n, kind });
+    const base = KIND_W[kind] || 0.3;
+    const w = c.up * base - c.down * base * DOWN_W;
+    if (Math.abs(w) > 0.05) weights.push({ f, w, n: c.n, up: c.up, down: c.down, kind });
   });
   weights.sort((a, b) => b.w - a.w);
+  const posSum = weights.reduce((m, x) => (x.w > 0 ? m + x.w : m), 0) || 1;
+  weights.forEach((x) => { x.share = x.w > 0 ? x.w / posSum : 0; });
   const wmap = {};
   weights.forEach((x) => { wmap[x.f] = x.w; });
-  return { weights, wmap, total };
+  return { weights, pos: weights.filter((x) => x.w > 0), neg: weights.filter((x) => x.w < 0), wmap, total, up, down };
 }
 
 function score(facets, wmap) {
@@ -95,7 +107,7 @@ function diversify(list, keyOf, cap, limit) {
 }
 
 function sentence(t) {
-  const top = (kind, k) => t.weights.filter((x) => x.kind === kind).slice(0, k).map((x) => labelOf(x.f).label);
+  const top = (kind, k) => t.pos.filter((x) => x.kind === kind).slice(0, k).map((x) => labelOf(x.f).label);
   const parts = [];
   const cats = top('직군', 2);
   if (cats.length) parts.push(cats.join(' · ') + ' 쪽 인물을 봅니다');
@@ -105,7 +117,7 @@ function sentence(t) {
   if (org.length) parts.push(org[0] + ' 소속을 따라갑니다');
   const role = top('역할', 1);
   if (role.length) parts.push(role[0] + ' 역할을 자주 봅니다');
-  return parts.length ? parts.join(', ') + '.' : '관심 인물을 조금 더 담으면 취향이 또렷해집니다.';
+  return parts.length ? parts.join(', ') + '.' : '👍 추천해요·👎 별로예요를 조금 더 누르면 취향이 또렷해집니다.';
 }
 
 function photoHTML(p) {
@@ -121,6 +133,14 @@ function reasonsHTML(rs) {
   }).join('')}</div>`;
 }
 
+/* 취향 표시(👍/👎) — 좋아요(♥)와 다른 버튼. 누른 기록만 추천을 배운다. */
+function prefBar(p) {
+  const tags = facetsOf(p);
+  return `<span class="t-pref" data-re="p:${esc(p.id)}" data-lets-title="${esc(p.name)}" data-lets-tags="${esc(tags.join(','))}" data-lets-url="${esc('https://pyw31337.github.io' + profileURL(p.id))}" role="group" aria-label="취향 표시 — 추천해요·별로예요">`
+    + `<button type="button" class="t-pref-b up" data-re-val="1" aria-pressed="false" aria-label="추천해요" title="추천해요 — 내 취향으로 배워 맞춤 추천에 씁니다">${TUP}</button>`
+    + `<button type="button" class="t-pref-b down" data-re-val="-1" aria-pressed="false" aria-label="별로예요" title="별로예요 — 맞춤 추천에서 줄입니다">${TDN}</button></span>`;
+}
+
 function cardHTML(p, x) {
   const fav = readWatch().some((row) => row.id === p.id);
   return `<article class="t-person">
@@ -131,12 +151,20 @@ function cardHTML(p, x) {
       <p class="t-meta">${esc([p.catKr, p.year ? p.year + '년생' : '', p.country].filter(Boolean).join(' · '))}</p>
       ${x ? reasonsHTML(x.reasons) : ''}
     </div>
-    <button type="button" class="t-like${fav ? ' on' : ''}" data-lets-like="p:${esc(p.id)}" data-lets-title="${esc(p.name)}" data-lets-url="${esc('https://pyw31337.github.io' + profileURL(p.id))}" data-lets-image="${esc(p.photo || '')}" aria-pressed="${fav}" aria-label="${esc(p.name)} 좋아요">${HEART}</button>
+    <div class="t-acts">
+      <button type="button" class="t-like${fav ? ' on' : ''}" data-lets-like="p:${esc(p.id)}" data-lets-title="${esc(p.name)}" data-lets-url="${esc('https://pyw31337.github.io' + profileURL(p.id))}" data-lets-image="${esc(p.photo || '')}" aria-pressed="${fav}" aria-label="${esc(p.name)} 좋아요" title="좋아요 — 마이페이지에 모읍니다">${HEART}</button>
+      ${prefBar(p)}
+    </div>
   </article>`;
 }
 
+function negHTML(t) {
+  if (!t.neg.length) return '';
+  return `<div class="t-neg"><span class="k">덜 보여 줄 결</span>${t.neg.slice(0, 8).map((x) => `<span class="chip">${esc(labelOf(x.f).label)}</span>`).join('')}</div>`;
+}
+
 function barsHTML(t) {
-  const top = t.weights.slice(0, 12);
+  const top = t.pos.slice(0, 12);
   const max = top.length ? top[0].w : 1;
   return `<div class="t-bars">${top.map((x, i) => {
     const l = labelOf(x.f);
@@ -152,19 +180,35 @@ function render() {
     if (full) return full;
     return { id: row.id, name: row.name, role: row.note || '', catKr: '', country: '', year: '', org: '', edu: [], occ: [], photo: row.photo || '' };
   }).filter((p) => validId(p.id));
-  const liked = new Set(watched.map((p) => p.id));
-  if (summary) summary.innerHTML = watched.length ? `<b>${watched.length}</b>명 관심` : (window.LetsAuth && window.LetsAuth.token ? '관심 0명' : '로그인 전');
+  /* 취향 표시(👍/👎)만 취향 계산에 넣는다. 좋아요(♥)는 모은 목록으로 따로 보여 준다. */
+  const A = window.LetsAuth;
+  const prefs = [];
+  if (A && A.prefs) {
+    Object.keys(A.prefs).forEach((key) => {
+      if (key.indexOf('people:p:') !== 0) return;
+      const r = A.prefs[key];
+      if (!r || (r.value !== 1 && r.value !== -1)) return;
+      const id = key.slice(9);
+      if (!validId(id)) return;
+      const full = pool.find((p) => p.id === id);
+      const facets = full ? facetsOf(full) : (r.tags || []);
+      if (!facets.length) return;
+      prefs.push({ id, value: r.value, facets });
+    });
+  }
+  const liked = new Set(prefs.map((r) => r.id).concat(watched.map((p) => p.id)));
+  if (summary) summary.innerHTML = `<b>♥ ${watched.length}</b> · 취향 <b>${prefs.filter((r) => r.value === 1).length}👍 ${prefs.filter((r) => r.value === -1).length}👎</b>`;
 
-  if (!watched.length) {
+  if (!prefs.length) {
     const popular = pool.slice().sort((a, b) => (Math.log10((b.rank || 0) + 10) + dailyNoise(b.id) * 1.6) - (Math.log10((a.rank || 0) + 10) + dailyNoise(a.id) * 1.6)).slice(0, 8);
-    root.innerHTML = `<div class="t-empty"><h2>관심 인물로 취향을 만듭니다</h2>
-      <p>인물 카드·프로필의 <b>★ 관심</b>을 누르면 직군·국가·시대·소속·학력·역할이 겹쳐지고, 그 위에 이유가 붙은 추천이 나옵니다. 아래 인물의 ♥로 바로 시작해도 됩니다.</p>
+    root.innerHTML = `<div class="t-empty"><h2>👍·👎를 누르면 취향이 시작됩니다</h2>
+      <p>인물 카드의 <b>👍 추천해요 · 👎 별로예요</b>를 누르면 직군·국가·시대·소속·학력·역할이 겹쳐지고, 그 위에 이유가 붙은 추천이 나옵니다. <b>♥ 좋아요</b>는 마이페이지에 모으는 목록입니다.</p>
       ${window.LetsAuth && !window.LetsAuth.token ? '<button type="button" class="t-cta" data-lauth="login">로그인하고 이어서 보기</button>' : ''}</div>
       <section class="t-sec"><div class="t-sec-h"><h2>지금 많이 보는 인물</h2><span>추천 순</span></div><div class="t-grid">${popular.map((p) => cardHTML(p)).join('')}</div></section>`;
     return;
   }
 
-  const rows = watched.map((p) => ({ p, facets: facetsOf(p) }));
+  const rows = prefs;
   const t = compute(rows);
   const sp = sentence(t);
   const scored = pool.filter((p) => !liked.has(p.id)).map((p) => {
@@ -175,12 +219,14 @@ function render() {
   const recs = diversify(scored, (x) => x.p.cat, 3, 12);
 
   root.innerHTML = `<p class="t-sum">${esc(sp)}</p>
-    <section class="t-sec"><div class="t-sec-h"><h2>취향 요소</h2><span>${t.total}명 관심 · ${t.weights.length}개 축</span></div>${barsHTML(t)}</section>
+    <section class="t-sec"><div class="t-sec-h"><h2>취향 요소</h2><span>${t.total}명 표시 · ${t.pos.length}개 취향 축</span></div>${barsHTML(t)}${negHTML(t)}</section>
     <section class="t-sec"><div class="t-sec-h"><h2>오늘의 맞춤 인물</h2><span>${dayKey().replace(/-/g, ".")} · 매일 0시 새로 골라집니다</span></div>
-      ${recs.length ? `<div class="t-grid">${recs.map((x) => cardHTML(x.p, x)).join('')}</div>` : '<p class="t-quiet">추천할 인물이 아직 없습니다. 관심 인물을 조금 더 담아 보세요.</p>'}
+      ${recs.length ? `<div class="t-grid">${recs.map((x) => cardHTML(x.p, x)).join('')}</div>` : '<p class="t-quiet">추천할 인물이 아직 없습니다. 👍/👎 취향 표시를 조금 더 남겨 보세요.</p>'}
     </section>
-    <p class="t-fine">★ 관심과 ♥ 좋아요는 함께 움직입니다. 좋아요는 렛츠 통합 계정에 저장되어 다른 기기와 이어집니다. 인물 정보는 공개 기록과 출처로 확인합니다.</p>`;
-  // 추천 카드의 하트는 SDK가 토글한다 — 바뀌면 관심 목록을 다시 읽어 화면을 갱신한다.
+    ${watched.length ? `<section class="t-sec"><div class="t-sec-h"><h2>♥ 좋아요로 모은 인물</h2><span><a href="https://pyw31337.github.io/lets/me.html">마이페이지에서 전체 보기</a></span></div>
+      <div class="t-liked">${watched.slice(0, 16).map((p) => `<a class="t-lrow" href="${esc(profileURL(p.id))}"><b>${esc(p.name)}</b><span>${esc([p.role, p.org].filter(Boolean).join(' · '))}</span></a>`).join('')}</div></section>` : ''}
+    <p class="t-fine">♥ 좋아요는 마이페이지 목록에, 👍👎 취향 표시는 맞춤 추천에만 씁니다. 인물 정보는 공개 기록과 출처로 확인합니다.</p>`;
+  // 추천 카드의 ♥/👍/👎는 SDK가 토글한다 — 바뀌면 목록과 취향을 다시 읽어 화면을 갱신한다.
 }
 
 async function boot() {
@@ -198,9 +244,11 @@ async function boot() {
   if (A) {
     A.on('ready', () => { mergeAccountWatch(); render(); });
     A.on('auth', () => { mergeAccountWatch(); render(); });
-    A.on('reactions', () => { mergeAccountWatch(); render(); });
+    A.on('likes', () => { mergeAccountWatch(); render(); });
+    A.on('prefs', () => render());
   }
-  window.addEventListener('lets:reactions', () => { mergeAccountWatch(); render(); });
+  window.addEventListener('lets:likes', () => { mergeAccountWatch(); render(); });
+  window.addEventListener('lets:prefs', () => render());
   window.addEventListener('lets-watch-merged', render);
 }
 
