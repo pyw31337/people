@@ -30,7 +30,7 @@ async function check() {
     await page.goto(base);
     await page.locator('#spot[data-state="ready"]').waitFor();
     const navLabels = (await page.locator('.lp-nav a').allInnerTexts()).map((text) => text.trim());
-    assert.deepEqual(navLabels, ['오늘', '인물', '기업', '관계', '지분'], 'the section bar carries the five menus');
+    assert.deepEqual(navLabels, ['오늘', '인물', '기업', '관계', '지분', '취향'], 'the section bar carries the six menus (취향 = my taste)');
     assert.equal((await page.locator('.lp-nav a[aria-current="page"]').innerText()).trim(), '오늘');
     await page.locator('#summary:not([hidden])').waitFor();
     const siteData = await (await fetch(base + 'data/site.json')).json();
