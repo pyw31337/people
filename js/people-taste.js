@@ -6,6 +6,15 @@ import { readWatch, toggleWatch, mergeAccountWatch, profileURL, monogram, validI
 const KIND_W = { 직군: 1.0, 소속: 0.6, 역할: 0.55, 시대: 0.5, 학력: 0.45, 국가: 0.4 };
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.2s-7.4-4.6-9.2-9.1C1.2 7.6 3.4 4.6 6.6 4.6c2 0 3.6 1.1 4.4 2.7.8-1.6 2.4-2.7 4.4-2.7 3.2 0 5.4 3 4.8 6.5-1.8 4.5-9.2 9.1-9.2 9.1z"/></svg>';
 
+// 데일리 로테이션 — 한국 시간 날짜 시드. 같은 날은 같고, 자정이 지나면 새 추천 묶음.
+function dayKey() { return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10); }
+function hash32(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function dailyNoise(id) { return (hash32(dayKey() + '|people|' + id) % 1000) / 1000; }
+
 const root = document.getElementById('taste-root');
 const summary = document.getElementById('taste-summary');
 let pool = null;
@@ -147,7 +156,7 @@ function render() {
   if (summary) summary.innerHTML = watched.length ? `<b>${watched.length}</b>명 관심` : (window.LetsAuth && window.LetsAuth.token ? '관심 0명' : '로그인 전');
 
   if (!watched.length) {
-    const popular = pool.slice().sort((a, b) => (b.rank || 0) - (a.rank || 0)).slice(0, 8);
+    const popular = pool.slice().sort((a, b) => (Math.log10((b.rank || 0) + 10) + dailyNoise(b.id) * 1.6) - (Math.log10((a.rank || 0) + 10) + dailyNoise(a.id) * 1.6)).slice(0, 8);
     root.innerHTML = `<div class="t-empty"><h2>관심 인물로 취향을 만듭니다</h2>
       <p>인물 카드·프로필의 <b>★ 관심</b>을 누르면 직군·국가·시대·소속·학력·역할이 겹쳐지고, 그 위에 이유가 붙은 추천이 나옵니다. 아래 인물의 ♥로 바로 시작해도 됩니다.</p>
       ${window.LetsAuth && !window.LetsAuth.token ? '<button type="button" class="t-cta" data-lauth="login">로그인하고 이어서 보기</button>' : ''}</div>
@@ -161,13 +170,13 @@ function render() {
   const scored = pool.filter((p) => !liked.has(p.id)).map((p) => {
     const r = score(facetsOf(p), t.wmap);
     const quality = Math.min(0.08, Math.log10((p.rank || 0) + 10) * 0.012);
-    return { p, s: r.s + quality, reasons: r.reasons };
+    return { p, s: r.s + quality + dailyNoise(p.id) * 0.35, reasons: r.reasons };
   }).filter((x) => x.s > 0.12).sort((a, b) => b.s - a.s);
   const recs = diversify(scored, (x) => x.p.cat, 3, 12);
 
   root.innerHTML = `<p class="t-sum">${esc(sp)}</p>
     <section class="t-sec"><div class="t-sec-h"><h2>취향 요소</h2><span>${t.total}명 관심 · ${t.weights.length}개 축</span></div>${barsHTML(t)}</section>
-    <section class="t-sec"><div class="t-sec-h"><h2>이런 인물은 어떠세요</h2><span>직군·소속·시대를 겹쳐 골랐습니다</span></div>
+    <section class="t-sec"><div class="t-sec-h"><h2>오늘의 맞춤 인물</h2><span>${dayKey().replace(/-/g, ".")} · 매일 0시 새로 골라집니다</span></div>
       ${recs.length ? `<div class="t-grid">${recs.map((x) => cardHTML(x.p, x)).join('')}</div>` : '<p class="t-quiet">추천할 인물이 아직 없습니다. 관심 인물을 조금 더 담아 보세요.</p>'}
     </section>
     <p class="t-fine">★ 관심과 ♥ 좋아요는 함께 움직입니다. 좋아요는 렛츠 통합 계정에 저장되어 다른 기기와 이어집니다. 인물 정보는 공개 기록과 출처로 확인합니다.</p>`;
