@@ -2560,11 +2560,11 @@ def build(output, commit, spotlight=True, quick=False):
     taste_pool = []
     taste_cat = collections.Counter()
     for person in ranked:
-        if len(taste_pool) >= 4000:
+        if len(taste_pool) >= 2000:
             break
         if not person.get("photo_url") or not person.get("category"):
             continue
-        if taste_cat[person["category"]] >= 500:
+        if taste_cat[person["category"]] >= 260:
             continue
         taste_cat[person["category"]] += 1
         taste_pool.append({
