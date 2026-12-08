@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko" data-lets-app="people">
+<head>
+<script src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=sso3"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="관심(좋아요)한 인물을 직군·국가·시대·소속·학력·역할로 분석해, 이유가 붙은 인물 추천을 보여 줍니다.">
+  <link rel="canonical" href="https://pyw31337.github.io/people/taste.html">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="assets/nbp/tokens.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/lets-design-system.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/people.css?v=__BUILD__">
+  <title>내 취향 · 렛츠피플</title>
+  <script>
+    window.__errors = [];
+    addEventListener('error', (event) => window.__errors.push(String(event.message)));
+    addEventListener('unhandledrejection', (event) => window.__errors.push('rejection: ' + String(event.reason)));
+  </script>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="렛츠피플">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="내 취향 · 렛츠피플">
+  <meta property="og:description" content="관심 인물의 직군·시대·소속·역할을 겹쳐 보고, 이유가 붙은 인물 추천을 받습니다.">
+  <meta property="og:url" content="https://pyw31337.github.io/people/taste.html">
+  <meta property="og:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
+  <link rel="manifest" href="manifest.webmanifest">
+</head>
+<body data-page="taste">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="lp-head">
+    <div class="wrap lp-head-in">
+      <a class="lp-brand" href="./" aria-label="렛츠피플 홈"><b>Lets</b>People<i>.</i></a>
+      <nav class="lp-nav" aria-label="주 메뉴"><a href="./">오늘</a><a href="people.html">인물</a><a href="orgs.html">기업</a><a href="relations.html">관계</a><a href="capital.html">지분</a><a href="taste.html" aria-current="page">취향</a></nav>
+      <div data-lets-account></div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap t-wrap">
+    <section class="t-head">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>MY TASTE</p>
+      <h1>내 취향</h1>
+      <p class="t-lede">관심(<b>★</b>)한 인물을 <b>직군 · 국가 · 시대 · 소속 · 학력 · 역할</b>로 겹쳐 봅니다. 좋아하는 결이 쌓일수록 추천이 또렷해지고, 왜 골랐는지도 함께 보여 줍니다.</p>
+      <div class="t-summary-line"><span id="taste-summary">취향 계산 중</span><span>★ 관심은 이 기기와 렛츠 통합 계정에 함께 저장됩니다</span></div>
+    </section>
+    <div id="taste-root"><p class="t-loading">취향을 계산하는 중…</p></div>
+  </main>
+
+  <footer class="foot"><div class="wrap foot-in"><span><b>렛츠피플</b> 내 취향 · 공개 기록과 출처로 확인합니다.</span><a href="#main">맨 위로</a></div></footer>
+
+  <script type="module" src="js/people-taste.js?v=__BUILD__"></script>
+</body>
+</html>

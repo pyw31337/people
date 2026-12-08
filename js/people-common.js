@@ -209,6 +209,7 @@ export function toggleWatch(person) {
   } catch {
     /* Storage can be unavailable (private mode); the button still reflects this page view. */
   }
+  syncAccountWatch(person, index < 0);
   return index < 0;
 }
 export function removeWatch(id) {
@@ -216,8 +217,54 @@ export function removeWatch(id) {
   try {
     localStorage.setItem(WATCH_KEY, JSON.stringify(rows));
   } catch { /* ignore */ }
+  syncAccountWatch({ id }, false);
   return rows;
 }
+
+/* 관심(★)은 이 기기에 저장하고, 로그인 상태면 렛츠 통합 계정 좋아요(app:people)에도 남긴다.
+   취향 화면과 다른 기기가 같은 관심을 이어받는다. */
+function syncAccountWatch(person, on) {
+  const A = window.LetsAuth;
+  if (!A || !A.token || !person || !person.id) return;
+  try {
+    A.setReaction('p:' + person.id, on ? 1 : 0, {
+      title: person.name || person.id,
+      subtitle: [person.category_kr || person.category || '', person.primary_org || person.org || ''].filter(Boolean).join(' · '),
+      image_url: person.photo || person.photo_url || '',
+      target_url: canonicalProfileURL(person)
+    });
+  } catch { /* 오프라인 */ }
+}
+
+// 다른 기기·취향 화면에서 누른 좋아요를 이 기기 관심 목록에 합친다.
+export function mergeAccountWatch() {
+  const A = window.LetsAuth;
+  if (!A || !A.token || !A.reactions) return false;
+  const rows = readWatch();
+  let changed = false;
+  for (const key of Object.keys(A.reactions)) {
+    if (key.indexOf('people:p:') !== 0 || A.reactions[key].value !== 1) continue;
+    const id = key.slice(9);
+    if (!validId(id) || rows.some((row) => row.id === id)) continue;
+    const meta = A.reactions[key].meta || {};
+    rows.unshift({ id, name: meta.title || id, note: meta.subtitle || '', photo: meta.image_url || '' });
+    changed = true;
+  }
+  if (changed) {
+    try { localStorage.setItem(WATCH_KEY, JSON.stringify(rows.slice(0, 50))); } catch { /* ignore */ }
+    window.dispatchEvent(new CustomEvent('lets-watch-merged'));
+  }
+  return changed;
+}
+
+(function hookAccountWatch() {
+  const A = window.LetsAuth;
+  if (!A) return;
+  const sync = () => mergeAccountWatch();
+  A.on('ready', sync);
+  A.on('auth', sync);
+  A.on('reactions', sync);
+})();
 
 export function workURL(id) {
   return 'work/' + encodeURIComponent(id) + '/';

@@ -2461,7 +2461,7 @@ def build(output, commit, spotlight=True, quick=False):
     # the commit keeps a fresh HTML document from pairing with stale scripts.
     _mark("pages")
     version = commit[:12]
-    for name in ("index.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html"):
+    for name in ("index.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
@@ -2480,7 +2480,7 @@ def build(output, commit, spotlight=True, quick=False):
         path.write_text(html, encoding="utf-8")
         static_urls.append(canonical)
     static_urls.append(SITE_URL + "work.html")
-    for name in ("people.html", "orgs.html", "relations.html", "capital.html"):
+    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html"):
         static_urls.append(SITE_URL + name)
     name_count = collections.Counter(person.get("name") for person in profiles.values())
     for pid, person in sorted(profiles.items()):
@@ -2495,7 +2495,7 @@ def build(output, commit, spotlight=True, quick=False):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
@@ -2556,6 +2556,27 @@ def build(output, commit, spotlight=True, quick=False):
     emit(output, "data/facets.json", facets)
 
     ranked = sorted(profiles.values(), key=lambda p: search_row(p, editorial_ids)[7], reverse=True)
+    # 내 취향 후보 색인 — 사진이 있는 인물을 분야별로 고르게 4,000명. 계산은 브라우저에서 한다.
+    taste_pool = []
+    taste_cat = collections.Counter()
+    for person in ranked:
+        if len(taste_pool) >= 4000:
+            break
+        if not person.get("photo_url") or not person.get("category"):
+            continue
+        if taste_cat[person["category"]] >= 500:
+            continue
+        taste_cat[person["category"]] += 1
+        taste_pool.append({
+            "id": person["id"], "name": person["name"], "cat": person["category"],
+            "catKr": person.get("category_kr", ""), "org": short(person.get("primary_org", ""), 40),
+            "role": short(person.get("description", ""), 80), "year": (person.get("birth_date") or "")[:4],
+            "country": person.get("country", ""), "photo": person.get("photo_url", ""),
+            "edu": [short(x, 26) for x in (person.get("educations") or [])[:2]],
+            "occ": [short(x, 18) for x in (person.get("occupations") or [])[:3]],
+            "rank": search_row(person, editorial_ids)[7],
+        })
+    emit(output, "data/taste_pool.json", taste_pool)
     per_category = collections.Counter()
     browse = []
     for person in ranked:
