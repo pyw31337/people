@@ -131,7 +131,7 @@ function barsHTML(t) {
   const max = top.length ? top[0].w : 1;
   return `<div class="t-bars">${top.map((x, i) => {
     const l = labelOf(x.f);
-    return `<div class="t-bar"><span class="k" title="${esc(l.kind)}">${esc(l.label)}</span><span class="track"><i class="${i < 3 ? 'on' : ''}" style="width:${Math.max(7, Math.round(x.w / max * 100))}%"></i></span><span class="pc">${Math.round(x.share * 100)}%</span></div>`;
+    return `<div class="t-bar"><span class="k" title="${esc(l.kind)}">${esc(l.kind)} · ${esc(l.label)}</span><span class="track"><i class="${i < 3 ? 'on' : ''}" style="width:${Math.max(7, Math.round(x.w / max * 100))}%"></i></span><span class="pc">${Math.round(x.share * 100)}%</span></div>`;
   }).join('')}</div>`;
 }
 
