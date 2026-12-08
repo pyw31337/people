@@ -1415,3 +1415,12 @@ body { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-
 .t-cta { display: inline-flex; align-items: center; height: 42px; padding: 0 18px; margin-top: 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 13px; font-weight: 800; }
 .t-quiet { padding: 6px 0; font-size: 13.5px; color: var(--ink-3, #6b7280); }
 .t-fine { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line, #e6e6e6); font-size: 11.5px; line-height: 1.7; color: var(--ink-3, #6b7280); }
+
+/* 좁은 화면: 상단 메뉴가 여섯 개가 되어도 잘리지 않게 두 줄로 — 로고·계정은 첫 줄, 메뉴는 둘째 줄 */
+@media (max-width: 560px) {
+  .lp-head-in { flex-wrap: wrap; height: auto; padding: 8px 0 6px; row-gap: 2px; }
+  .lp-brand { order: 1; }
+  .lp-head-in > .account, .lp-head-in > [data-lets-account] { order: 2; margin-left: auto; }
+  .lp-nav { order: 3; flex: 1 0 100%; margin-left: 0; justify-content: space-between; gap: 0;
+    overflow: visible; padding-top: 5px; border-top: 1px solid var(--line, #e6e6e6); }
+}
