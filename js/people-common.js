@@ -412,7 +412,9 @@ export async function renderAccount(container, onChange) {
   } else {
     const login = element('button', null, 'account-button primary-outline');
     login.type = 'button';
-    login.append(icon('lock', 16), '로그인');
+    // 머리말에는 통합 계정의 [로그인]이 이미 있다 — 이 버튼은 비공개 기록(전체 열람)용임을 이름으로 구분한다.
+    login.setAttribute('aria-label', '전체 열람 로그인(비공개 기록)');
+    login.append(icon('lock', 16), '전체 열람');
     login.addEventListener('click', () => {
       location.href = api + '/auth/google/start?' + new URLSearchParams({ ret: location.href.split('#')[0] });
     });
