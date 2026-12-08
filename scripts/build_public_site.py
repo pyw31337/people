@@ -2490,6 +2490,8 @@ def build(output, commit, spotlight=True, quick=False):
     if not quick:
         write_person_bundles(output, profiles)
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
+    if (ROOT / "search-index.json").exists():
+        shutil.copyfile(ROOT / "search-index.json", output / "search-index.json")
     (output / "css").mkdir(exist_ok=True)
     for name in ("lets-design-system.css", "people.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
