@@ -1,13 +1,13 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-08T15:39:10.721896+09:00",
-  "total_people": 120264,
+  "generated_at": "2026-12-09T05:05:23.475417+09:00",
+  "total_people": 120266,
   "with_photo_count": 9968,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2760,
   "domain_breakdown": {
-    "writers_screenplay": 1427,
-    "showrunners_pds": 1930,
+    "writers_screenplay": 1428,
+    "showrunners_pds": 1931,
     "culture": 14662,
     "broadcasters_mcs": 1438,
     "politics_policy": 18514,
@@ -646,7 +646,7 @@
     },
     {
       "cluster": "중앙대학교",
-      "count": 574,
+      "count": 575,
       "members": [
         {
           "id": "wd-Q12612463",
@@ -1968,7 +1968,7 @@
           "id": "wd-Q488047",
           "name": "이준혁",
           "category": "culture",
-          "role": "가수",
+          "role": "배우, 영화 배우",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Joon-hyuk_2025%281%29.png?width=320"
         },
@@ -3640,7 +3640,7 @@
           "id": "wd-Q487897",
           "name": "큐리",
           "category": "culture",
-          "role": "가수",
+          "role": "가수, 배우",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/170614_T-ARA_08.jpg?width=320"
         },
@@ -3656,7 +3656,7 @@
           "id": "wd-Q486074",
           "name": "보람",
           "category": "culture",
-          "role": "가수",
+          "role": "가수, 배우",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Boram_%40_SC_Showcase.jpg?width=320"
         },
@@ -14090,7 +14090,7 @@
           "id": "wd-Q485744",
           "name": "황정음",
           "category": "culture",
-          "role": "가수",
+          "role": "배우, 가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hwang_Jung-eum_in_March_2024.png?width=320"
         },
@@ -31930,7 +31930,7 @@
           "id": "wd-Q485744",
           "name": "황정음",
           "category": "culture",
-          "role": "가수",
+          "role": "배우, 가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hwang_Jung-eum_in_March_2024.png?width=320"
         },
@@ -34182,7 +34182,7 @@
           "id": "wd-Q488047",
           "name": "이준혁",
           "category": "culture",
-          "role": "가수",
+          "role": "배우, 영화 배우",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Joon-hyuk_2025%281%29.png?width=320"
         },
@@ -49324,7 +49324,7 @@
     },
     {
       "cluster": "대한민국",
-      "count": 2568,
+      "count": 2569,
       "members": [
         {
           "id": "wd-Q22773838",
@@ -52912,7 +52912,7 @@
           "id": "wd-Q487897",
           "name": "큐리",
           "category": "culture",
-          "role": "가수",
+          "role": "가수, 배우",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/170614_T-ARA_08.jpg?width=320"
         },
@@ -75026,7 +75026,7 @@
           "id": "wd-Q487831",
           "name": "정은지",
           "category": "culture",
-          "role": "가수",
+          "role": "가수, 무용가",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jung_Eun-ji_in_December_2025.png?width=320"
         },
@@ -82584,7 +82584,7 @@
           "id": "wd-Q487560",
           "name": "성유리",
           "category": "culture",
-          "role": "가수",
+          "role": "배우, 가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/190510_%EC%84%B1%EC%9C%A0%EB%A6%AC_%281%29.jpg?width=320"
         }
@@ -82826,7 +82826,7 @@
           "id": "wd-Q485966",
           "name": "강민혁",
           "category": "culture",
-          "role": "가수",
+          "role": "가수, 배우",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/CNBLUE_%EC%94%A8%EC%97%94%EB%B8%94%EB%A3%A8_%EC%B4%AC%EC%98%81%EC%9E%A5_%EC%8A%A4%EC%BC%80%EC%B9%98_%EA%B0%95%EB%AF%BC%ED%98%81.jpg?width=320"
         },

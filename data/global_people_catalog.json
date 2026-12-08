@@ -1,12 +1,12 @@
 {
   "schema": "lets_people_global_catalog_v1",
-  "last_updated": "2026-12-08T15:39:10.721896+09:00",
+  "last_updated": "2026-12-09T05:05:23.475417+09:00",
   "source": "Wikidata SPARQL + wbgetentities + Elite Network + Medical DB",
-  "total_indexed_people": 120264,
+  "total_indexed_people": 120266,
   "with_photo_count": 9968,
   "domain_breakdown": {
-    "writers_screenplay": 1427,
-    "showrunners_pds": 1930,
+    "writers_screenplay": 1428,
+    "showrunners_pds": 1931,
     "culture": 14662,
     "broadcasters_mcs": 1438,
     "politics_policy": 18514,
