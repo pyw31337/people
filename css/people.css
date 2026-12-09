@@ -1472,3 +1472,9 @@ html[data-theme="dark"] .c-sports { --tone: #E6B45C; }
 html[data-theme="dark"] .skip-link { background: var(--ink); color: var(--lds-canvas-1, #121212); }
 html[data-theme="dark"] .gosearch .gosearch-go { color: var(--lds-canvas-1, #121212); }
 html[data-theme="dark"] .gosearch .gosearch-go:hover { background: #E4E4E7; }
+
+/* 1단계 오류 상태 (2026-12-09) */
+.today-error { box-sizing: border-box; margin: 8px 0 24px; padding: 24px 20px; border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 14px; text-align: center; word-break: keep-all; }
+.today-error-title { margin: 0 0 8px; font-size: 17px; }
+.today-error-text { margin: 4px 0 0; font-size: 14px; line-height: 1.6; opacity: .8; }
+.today-error-retry { min-height: 44px; margin-top: 16px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink, #111); color: var(--bg, #fff); font: inherit; font-weight: 700; cursor: pointer; }

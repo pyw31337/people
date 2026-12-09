@@ -244,18 +244,43 @@ async function init() {
   if (redirectFocus()) return;
   consumeLoginFragment();
   renderAccount(byId('account'));
-  renderSpotlight();  // the newsroom band loads on its own
-  renderTrending();
+  const bands = Promise.allSettled([renderSpotlight(), renderTrending()]);  // the newsroom band loads on its own
   try {
     const [site, today] = await Promise.all([loadSite(), getJSON('data/today.json')]);
     paintHero(site);
     paintSummary(site, today);
     renderStems(today.stems || {});
+    try { if (today.generated_at) localStorage.setItem('people.lastData', today.generated_at); } catch { /* ignore */ }
   } catch {
     // The newsroom band stays usable even when the catalogue summary cannot load.
     const publication = byId('publication');
     if (publication) publication.textContent = '데이터 기준 정보를 불러오지 못했습니다. 인물 디렉터리에서 직접 확인해 주세요.';
+    await bands;
+    const spot = byId('spot');
+    const trend = byId('trend');
+    if ((!spot || spot.hidden) && (!trend || trend.hidden)) showTodayError();
   }
+}
+
+/* 오늘 화면의 자료가 하나도 오지 않았을 때: 빈 화면 대신 이유·다시 시도·마지막 자료 시각 */
+function showTodayError() {
+  if (byId('today-error')) return;
+  const hero = document.querySelector('.today-hero');
+  if (!hero) return;
+  const box = element('section', null, 'band today-error');
+  box.id = 'today-error';
+  box.setAttribute('role', 'alert');
+  const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+  box.append(element('h2', '오늘의 인물 자료를 불러오지 못했습니다', 'today-error-title'));
+  box.append(element('p', offline ? '인터넷 연결이 끊겨 있습니다. 연결을 확인한 뒤 다시 시도해 주세요.' : '일시적인 네트워크 문제일 수 있습니다. 잠시 후 다시 시도해 주세요. 이름 검색은 지금도 쓸 수 있습니다.', 'today-error-text'));
+  let last = '';
+  try { last = stampKST(localStorage.getItem('people.lastData')); } catch { /* ignore */ }
+  if (last) box.append(element('p', `마지막으로 확인된 자료: ${last}`, 'today-error-text quiet'));
+  const retry = element('button', '다시 시도', 'today-error-retry');
+  retry.type = 'button';
+  retry.addEventListener('click', () => location.reload());
+  box.append(retry);
+  hero.after(box);
 }
 
 init();

@@ -106,9 +106,16 @@ export function portrait(profile, className = 'portrait') {
 }
 
 export async function getJSON(path) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error('Request failed: ' + response.status);
-  return response.json();
+  // 12초 제한 — 응답이 없으면 끝나지 않는 '불러오는 중' 대신 오류 안내로 넘어간다.
+  const controller = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), 12000) : 0;
+  try {
+    const response = await fetch(path, controller ? { signal: controller.signal } : undefined);
+    if (!response.ok) throw new Error('Request failed: ' + response.status);
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 const shards = new Map();
