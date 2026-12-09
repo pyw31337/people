@@ -210,7 +210,7 @@ export async function renderSpotlight() {
   const fresh = dated && !data.stale && dateKey.format(collected) === dateKey.format(now);
   const meta = root.querySelector('#spot-meta');
   const lines = [];
-  root.querySelector('#spot-heading').textContent = fresh ? '지금 핫한 인물' : '최근 보도 인물';
+  root.querySelector('#spot-heading').textContent = fresh ? '지금 주목받는 인물' : '최근 보도 인물';
   const kicker = root.querySelector('#spot-kicker');
   if (kicker && !fresh) kicker.textContent = '스포트라이트 보관본';
   if (news.headlines) {

@@ -1183,7 +1183,7 @@ body { font-family: var(--f-sans); letter-spacing: var(--ls-body); }
 .lp-brand i { color: var(--c-accent); font-style: normal; }
 .lp-nav { display: flex; gap: var(--s-6); margin-left: auto; font-size: var(--fs-sm); font-weight: var(--fw-semibold); color: var(--c-ink-3); overflow-x: auto; scrollbar-width: none; }
 .lp-nav::-webkit-scrollbar { display: none; }
-.lp-nav a { flex: none; color: inherit; }
+.lp-nav a { flex: none; color: inherit; padding: 12px 2px; } /* 2단계: 모바일 터치 높이 */
 .lp-nav a:hover { color: var(--c-ink-1); }
 .lp-nav a[aria-current="page"] { color: var(--c-ink-1); }
 .lp-head .navmeta { font-size: 11.5px; font-weight: 650; color: var(--faint); white-space: nowrap; }

@@ -60,11 +60,11 @@
     <section class="band hero-band today-hero" aria-labelledby="today-heading">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span id="today-date">오늘</span></p>
       <h1 class="hero-title" id="today-heading">오늘, 누가 뉴스인가</h1>
-      <p class="hero-sub">수집된 헤드라인에서 이름이 확인된 인물과, 그 사람이 지금 보도되는 이유를 실제 기사 제목으로 보여줍니다. 인물·관계·지분은 같은 인물 ID로 이어집니다.</p>
+      <p class="hero-sub">수집된 헤드라인에서 이름이 확인된 인물과, 그 사람이 지금 보도되는 이유를 실제 기사 제목으로 보여줍니다. 인물·기업·관계·지분 정보는 한 사람을 기준으로 서로 연결됩니다.</p>
       <form class="gosearch" id="today-search" role="search" autocomplete="off" action="people.html">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <label class="sr-only" for="today-query">인물 검색</label>
-        <input type="search" id="today-query" name="q" placeholder="오늘 뉴스가 아니라면, 이름으로 찾기" maxlength="120" autocomplete="off">
+        <input type="search" id="today-query" name="q" placeholder="인물 이름으로 찾기" maxlength="120" autocomplete="off">
         <button class="gosearch-go" type="submit">찾기</button>
       </form>
     </section>
@@ -72,7 +72,7 @@
     <section class="spot" id="spot" aria-labelledby="spot-heading" hidden>
       <div class="spot-head">
         <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span id="spot-kicker">오늘의 스포트라이트</span></p>
-        <h2 id="spot-heading">지금 핫한 인물</h2>
+        <h2 id="spot-heading">지금 주목받는 인물</h2>
         <p class="spot-meta num" id="spot-meta">오늘의 뉴스를 불러오는 중입니다.</p>
       </div>
       <ol class="leads" id="spot-leads"></ol>
