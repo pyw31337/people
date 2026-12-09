@@ -584,8 +584,27 @@ function render() {
   renderOrgHits();
   const visible = renderList();
   byId('empty').hidden = visible === null || visible !== 0;
+  renderSearchHint(visible);
   renderActiveFilters();
   paintFilterBadge();
+}
+
+/* 1단계: 검색 결과가 0명이면 결과 목록 맨 아래가 아니라 검색창 바로 아래에서 알려 주고, 다음 행동을 제안한다. */
+function renderSearchHint(visible) {
+  const box = byId('search-hint');
+  if (!box) return;
+  const q = state.q.trim();
+  if (visible !== 0 || !searching()) { box.hidden = true; box.replaceChildren(); return; }
+  const filtered = state.categories.size || state.birth || state.edu || state.org || state.orgYear || state.photo;
+  box.replaceChildren(element('b', q ? `‘${q}’에 맞는 인물이 없습니다.` : '조건에 맞는 인물이 없습니다.'),
+    document.createTextNode(' 성과 이름 사이를 띄우지 말고, 이름 일부나 학교·출생지로도 찾아보세요.'));
+  const acts = element('span', null, 'search-hint-acts');
+  const add = (label, fn) => { const b = element('button', label, 'search-hint-btn'); b.type = 'button'; b.addEventListener('click', fn); acts.append(b); };
+  if (q && !state.details && searchResult?.canExpand) add('유사 이름·학력·경력까지 검색', () => { state.details = true; state.page = 1; syncURL(); render(); });
+  if (filtered) add('필터 모두 해제', () => resetFilters());
+  if (q) add('검색어 지우기', () => byId('clear-query').click());
+  if (acts.children.length) box.append(acts);
+  box.hidden = false;
 }
 
 function renderList() {

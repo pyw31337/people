@@ -1478,3 +1478,7 @@ html[data-theme="dark"] .gosearch .gosearch-go:hover { background: #E4E4E7; }
 .today-error-title { margin: 0 0 8px; font-size: 17px; }
 .today-error-text { margin: 4px 0 0; font-size: 14px; line-height: 1.6; opacity: .8; }
 .today-error-retry { min-height: 44px; margin-top: 16px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink, #111); color: var(--bg, #fff); font: inherit; font-weight: 700; cursor: pointer; }
+.search-hint { box-sizing: border-box; margin: 10px 0 0; padding: 12px 14px; border: 1px solid var(--line, rgba(0,0,0,.12)); border-radius: 12px; font-size: 14px; line-height: 1.6; word-break: keep-all; }
+.search-hint[hidden] { display: none; }
+.search-hint-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.search-hint-btn { min-height: 36px; padding: 0 12px; border: 1px solid var(--line, rgba(0,0,0,.18)); border-radius: 999px; background: transparent; color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
