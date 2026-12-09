@@ -1,6 +1,6 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-09T05:05:23.475417+09:00",
+  "generated_at": "2026-12-09T13:32:29.451107+09:00",
   "total_people": 120266,
   "with_photo_count": 9968,
   "with_wikiquote_count": 1548,
@@ -14,10 +14,10 @@
     "science_nobel": 677,
     "corporate": 3342,
     "medical_professionals": 1466,
-    "public": 47558,
+    "public": 47559,
     "political": 20120,
     "sports": 2979,
-    "science": 2622,
+    "science": 2621,
     "legal": 2155,
     "business": 1029,
     "academic": 189,
@@ -2752,7 +2752,7 @@
           "id": "wd-Q13452254",
           "name": "김광수 (교수)",
           "category": "science",
-          "role": "생물학자, 연구원",
+          "role": "연구원",
           "org": "하버드 대학교",
           "photo": ""
         },
@@ -8830,8 +8830,8 @@
           "id": "wd-Q8057843",
           "name": "장영태",
           "category": "science",
-          "role": "화학자, 연구원",
-          "org": "싱가포르 국립 대학, National University of Singapore Faculty of Science",
+          "role": "연구원",
+          "org": "National University of Singapore Faculty of Science",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Young-Tae_Chang_%EC%9E%A5%EC%98%81%ED%83%9C.jpg?width=320"
         },
         {
@@ -18044,8 +18044,8 @@
           "id": "wd-Q11266650",
           "name": "이종원",
           "category": "science_nobel",
-          "role": "정치학자, 역사가",
-          "org": "도호쿠 대학, 릿쿄 대학",
+          "role": "대학 교수",
+          "org": "릿쿄 대학",
           "photo": ""
         },
         {
@@ -18274,8 +18274,8 @@
           "id": "wd-Q6450012",
           "name": "곽경섭",
           "category": "science_nobel",
-          "role": "학자, 전기공학자",
-          "org": "Hughes Communications, 인하대학교",
+          "role": "대학 교수",
+          "org": "인하대학교",
           "photo": ""
         },
         {
@@ -22790,7 +22790,7 @@
           "id": "wd-Q12625846",
           "name": "황선혜",
           "category": "science_nobel",
-          "role": "대학 교수, 문학자",
+          "role": "대학 교수",
           "org": "숙명여자대학교",
           "photo": ""
         },
@@ -32824,8 +32824,8 @@
           "id": "wd-Q11487592",
           "name": "장용철",
           "category": "science",
-          "role": "학자, 연구원",
-          "org": "무로란 공업대학, 센트럴 플로리다 대학교",
+          "role": "연구원",
+          "org": "무로란 공업대학",
           "photo": ""
         },
         {
@@ -33298,7 +33298,7 @@
           "id": "wd-Q6362166",
           "name": "신강근",
           "category": "science_nobel",
-          "role": "과학자, 대학 교수",
+          "role": "대학 교수",
           "org": "미시간 대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KangShinImg.gif?width=320"
         },
@@ -37632,8 +37632,8 @@
           "id": "wd-Q15995240",
           "name": "김성호",
           "category": "science_nobel",
-          "role": "crystallographer, biophysicist",
-          "org": "매사추세츠 공과대학교, 캘리포니아 대학교 버클리",
+          "role": "대학 교수",
+          "org": "Duke University Department of Biochemistry",
           "photo": ""
         },
         {
@@ -40813,7 +40813,7 @@
         {
           "id": "wd-Q10559428",
           "name": "김정한",
-          "category": "science",
+          "category": "public",
           "role": "수학자",
           "org": "연세대학교",
           "photo": ""
@@ -42206,8 +42206,8 @@
           "id": "wd-Q6450012",
           "name": "곽경섭",
           "category": "science_nobel",
-          "role": "학자, 전기공학자",
-          "org": "Hughes Communications, 인하대학교",
+          "role": "대학 교수",
+          "org": "인하대학교",
           "photo": ""
         },
         {
@@ -43000,8 +43000,8 @@
           "id": "wd-Q12601620",
           "name": "석주선",
           "category": "science_nobel",
-          "role": "folklorist, 대학 교수",
-          "org": "동덕여자대학교, 단국대학교",
+          "role": "대학 교수",
+          "org": "세종대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%84%9D%EC%A3%BC%EC%84%A0_%EC%84%A0%EC%83%9D.jpg?width=320"
         },
         {
@@ -63276,8 +63276,8 @@
           "id": "wd-Q12613065",
           "name": "이항녕",
           "category": "science_nobel",
-          "role": "대학 교수, 법학자",
-          "org": "동아대학교, 고려대학교",
+          "role": "대학 교수",
+          "org": "동아대학교",
           "photo": ""
         },
         {
@@ -66462,8 +66462,8 @@
           "id": "wd-Q15995240",
           "name": "김성호",
           "category": "science_nobel",
-          "role": "crystallographer, biophysicist",
-          "org": "매사추세츠 공과대학교, 캘리포니아 대학교 버클리",
+          "role": "대학 교수",
+          "org": "Duke University Department of Biochemistry",
           "photo": ""
         },
         {
@@ -77860,7 +77860,7 @@
           "id": "wd-Q10855896",
           "name": "김진의",
           "category": "science_nobel",
-          "role": "물리학자, 이론물리학자",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KimJE.JPG?width=320"
         },
