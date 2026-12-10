@@ -41,7 +41,7 @@ const historyFields = {
 function historySection(person) {
   const summary = person.history;
   const block = section('s-timeline', '기록 타임라인',
-    `기록 ${summary.count.toLocaleString('ko-KR')}건 · 출처 주소 ${summary.source_count.toLocaleString('ko-KR')}개`);
+    `기록 ${summary.count.toLocaleString('ko-KR')}건`);
   const controls = element('div', null, 'history-controls');
   const status = element('p', '', 'quiet');
   status.setAttribute('role', 'status');
@@ -76,8 +76,6 @@ function historySection(person) {
         }
       }
       item.append(links);
-      if (row.cross_checked) item.append(element('span', '두 출처에서 같은 사실 확인', 'quiet'));
-      else if (row.source_domains > 1) item.append(element('span', `출처 도메인 ${row.source_domains}곳`, 'quiet'));
       list.append(item);
     }
     more.hidden = shown >= selected.length;
@@ -405,8 +403,7 @@ function stats(person) {
     [relationsOf(person).length, '공개 관계'], [(person.educations || []).length, '학력'],
     [(person.awards || []).length, '수상·서훈'],
     person.positions?.length ? [person.positions.length, '직위'] : [(person.works || []).length, '관련 작품'],
-    [person.sitelinks || 0, '위키 언어판'],
-    [[person.source_url, person.wikipedia_url, person.wikiquote_url, ...(person.references || []).map((r) => r.url)].filter(Boolean).length, '출처']
+    [person.sitelinks || 0, '위키 언어판']
   ];
   const strip = element('div', null, 'stat-strip');
   strip.setAttribute('aria-label', '핵심 수치');

@@ -2,7 +2,7 @@
 // 👍 추천해요 · 👎 별로예요로 표시한 인물을 직군·국가·시대·소속·학력·역할로 겹쳐 보고,
 // 왜 추천하는지 이유를 붙여 인물을 골라 준다. ♥ 좋아요는 마이페이지에 모으는 목록으로 따로 둔다.
 // 계산은 브라우저에서 한다.
-import { readWatch, toggleWatch, mergeAccountWatch, profileURL, monogram, validId } from './people-common.js';
+import { infoTip, readWatch, toggleWatch, mergeAccountWatch, profileURL, monogram, validId } from './people-common.js';
 
 const KIND_W = { 직군: 1.0, 소속: 0.6, 역할: 0.55, 시대: 0.5, 학력: 0.45, 국가: 0.4 };
 const DOWN_W = 1.5;   // 별로예요는 같은 축에서 1.5배로 덜어낸다
@@ -220,16 +220,17 @@ function render() {
 
   root.innerHTML = `<p class="t-sum">${esc(sp)}</p>
     <section class="t-sec"><div class="t-sec-h"><h2>취향 요소</h2><span>${t.total}명 표시 · ${t.pos.length}개 취향 축</span></div>${barsHTML(t)}${negHTML(t)}</section>
-    <section class="t-sec"><div class="t-sec-h"><h2>오늘의 맞춤 인물</h2><span>${dayKey().replace(/-/g, ".")} · 매일 0시 새로 골라집니다</span></div>
+    <section class="t-sec"><div class="t-sec-h"><h2>오늘의 맞춤 인물</h2></div>
       ${recs.length ? `<div class="t-grid">${recs.map((x) => cardHTML(x.p, x)).join('')}</div>` : '<p class="t-quiet">추천할 인물이 아직 없습니다. 👍/👎 취향 표시를 조금 더 남겨 보세요.</p>'}
     </section>
     ${watched.length ? `<section class="t-sec"><div class="t-sec-h"><h2>♥ 좋아요로 모은 인물</h2><span><a href="https://pyw31337.github.io/lets/me.html">마이페이지에서 전체 보기</a></span></div>
-      <div class="t-liked">${watched.slice(0, 16).map((p) => `<a class="t-lrow" href="${esc(profileURL(p.id))}"><b>${esc(p.name)}</b><span>${esc([p.role, p.org].filter(Boolean).join(' · '))}</span></a>`).join('')}</div></section>` : ''}
-    <p class="t-fine">♥ 좋아요는 마이페이지 목록에, 👍👎 취향 표시는 맞춤 추천에만 씁니다. 인물 정보는 공개 기록과 출처로 확인합니다.</p>`;
+      <div class="t-liked">${watched.slice(0, 16).map((p) => `<a class="t-lrow" href="${esc(profileURL(p.id))}"><b>${esc(p.name)}</b><span>${esc([p.role, p.org].filter(Boolean).join(' · '))}</span></a>`).join('')}</div></section>` : ''}`;
   // 추천 카드의 ♥/👍/👎는 SDK가 토글한다 — 바뀌면 목록과 취향을 다시 읽어 화면을 갱신한다.
 }
 
 async function boot() {
+  /* 취향 표시(👍👎/♥)의 뜻은 (i) 뒤에 둔다. */
+  document.querySelector('.t-head h1')?.append(' ', infoTip('👍 추천해요·👎 별로예요로 표시한 인물을 직군·국가·시대·소속·학력·역할로 겹쳐 봅니다. 취향이 쌓일수록 추천이 또렷해지고, 왜 골랐는지도 함께 보여 줍니다. ♥ 좋아요는 마이페이지에 모읍니다.', '내 취향'));
   try {
     const r = await fetch('data/taste_pool.json', { cache: 'no-cache' });
     if (!r.ok) throw new Error('HTTP ' + r.status);

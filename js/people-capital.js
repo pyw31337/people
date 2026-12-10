@@ -3,7 +3,7 @@
    profiles whose identity matched. Percentages and amounts are absent because
    they are not collected yet, and the page says so. */
 import {
-  avatar, consumeLoginFragment, element, getJSON, icon, link, loadSite, profileURL, renderAccount, sourceLink
+  avatar, consumeLoginFragment, element, getJSON, icon, infoTip, link, loadSite, profileURL, renderAccount, sourceLink
 } from './people-common.js';
 
 const byId = (id) => document.getElementById(id);
@@ -54,12 +54,6 @@ function dartLink(receipt, label) {
   anchor.rel = 'noopener';
   anchor.append(icon('external', 12));
   return anchor;
-}
-
-function stamp(value) {
-  const date = value ? new Date(value) : null;
-  if (!date || !Number.isFinite(date.valueOf())) return '';
-  return new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeZone: 'Asia/Seoul' }).format(date);
 }
 
 function roleLine(roles) {
@@ -164,12 +158,18 @@ function paintTotals() {
     cell(num(totals.holders) + '명', '지분 보유자', '보고서 기준'),
     cell(won(totals.value_krw), '평가액 합계', totals.price_date ? '상위 보유자 · 종가 ' + totals.price_date : '상위 보유자 기준')
   );
-  byId('cap-method').textContent = [
-    totals.basis_latest ? `최근 결산기준일 ${totals.basis_latest}` : '',
-    totals.holding_listed ? `상장사 ${num(totals.holding_listed)}곳 점검` : '',
-    '직책 분포 ' + (data.roles || []).slice(0, 5).map(([role, count]) => `${role} ${num(count)}`).join(' · '),
-    data.method
-  ].filter(Boolean).join(' · ');
+  /* 직책 분포만 문장으로 남기고, 기준일·출처·평가 방식은 (i) 뒤로 옮긴다. */
+  const roleLine = (data.roles || []).length
+    ? '직책 분포 ' + data.roles.slice(0, 5).map(([role, count]) => `${role} ${num(count)}`).join(' · ')
+    : '';
+  byId('cap-method').textContent = roleLine;
+  /* 데이터 기준·평가 방식 (i): 결산기준일·접수일 기준과 추정치라는 점을 함께 둔다. */
+  const basis = totals.basis_latest ? `데이터 기준: 최근 결산기준일 ${totals.basis_latest}. ` : '';
+  byId('cap-note').replaceChildren(infoTip(
+    basis + '임원 현황은 결산기준일, 보유 보고는 보고서 접수일 기준입니다. 오늘 기준의 실시간 지분이 아닙니다. ' +
+    '지분율은 보고서의 보유비율, 평가액은 보유주식 수 × 마지막 체결가로 계산한 추정치이며, 공시된 금액이 아닙니다.',
+    '지분 데이터 기준'
+  ));
   byId('cap-summary').hidden = false;
 }
 
@@ -426,7 +426,7 @@ async function init() {
   consumeLoginFragment();
   renderAccount(byId('account'));
   try {
-    const [site, capital, careers] = await Promise.all([
+    const [, capital, careers] = await Promise.all([
       loadSite(), getJSON('data/capital.json'), getJSON('data/careers.json').catch(() => null)
     ]);
     data = capital;
@@ -457,12 +457,6 @@ async function init() {
       });
     }
     paintLegal();
-    const counts = site?.counts || {};
-    byId('publication').textContent = [
-      stamp(site?.observed_at) ? '데이터 기준 ' + stamp(site.observed_at) : '',
-      counts.profiles ? `공개 인물 ${num(counts.profiles)}명` : '',
-      'DART 임원 현황 공시 원문 기준'
-    ].filter(Boolean).join(' · ');
     byId('cap-query').addEventListener('input', applyFilter);
     byId('hold-query').addEventListener('input', applyHoldingFilter);
     byId('hold-more').addEventListener('click', () => {

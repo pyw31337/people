@@ -58,7 +58,6 @@
     <section class="band hero-band" aria-labelledby="relations-heading">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>관계 아틀라스</p>
       <h1 class="hero-title" id="relations-heading">한 사람에서<br>다음 사람으로</h1>
-      <p class="hero-sub">학연·지연·인척·경력·작품, 그리고 같은 회사 공시에 오른 사람까지. 노드를 고르면 근거 원문이 열리고, 옆 사람으로 계속 걸어갈 수 있습니다.</p>
       <p class="rel-stats num" id="rel-stats">관계 데이터를 불러오는 중입니다.</p>
     </section>
 
@@ -77,26 +76,23 @@
         <div class="rel-block">
           <h2 class="rel-h">오늘의 인물</h2>
           <div class="rel-today" id="rel-today"></div>
-          <p class="rel-hint">오늘 보도에 오른 사람에서 시작해도 됩니다.</p>
         </div>
         <div class="rel-block">
           <h2 class="rel-h">노드 유형</h2>
           <div class="rel-types" id="rel-types" role="group" aria-label="관계 유형"></div>
-          <p class="rel-hint">노드를 고르면 아래에 근거 원문과 다음 걸음이 열립니다. 출처가 없는 관계는 그리지 않습니다.</p>
         </div>
       </aside>
 
       <div class="rel-main">
         <div class="atlas-bar">
           <span class="cb num" id="rel-counts">관계를 불러오는 중입니다</span>
-          <span class="rel-hint" id="rel-hint">그래프의 노드를 고르면 근거가 아래에 열립니다.</span>
         </div>
         <div id="atlas" class="rel-atlas" aria-label="관계 그래프"></div>
         <div id="rel-detail" class="atlas-detail" aria-live="polite"></div>
         <div class="rel-next-block">
           <h2 class="rel-next-head">다음 사람 <span id="rel-next-count"></span></h2>
           <ul class="rel-next" id="rel-next" aria-label="이어진 다른 사람"></ul>
-          <p class="rel-hint" id="rel-next-note">노드를 고르면 이어지는 사람을 모읍니다.</p>
+          <p class="rel-hint" id="rel-next-note" hidden></p>
         </div>
         <div class="rel-error" id="rel-error" hidden></div>
       </div>
@@ -106,7 +102,6 @@
       <div class="band-head">
         <p class="eyebrow">줄기에서 시작하기</p>
         <h2 id="rel-stems-heading">동문과 지역 줄기</h2>
-        <p class="band-lede">특정 인물이 떠오르지 않으면 줄기에서 고르세요. 이름을 누르면 그 사람이 중심이 됩니다.</p>
       </div>
       <div class="stem-cols">
         <div>
@@ -124,21 +119,16 @@
       <div class="band-head">
         <p class="eyebrow">이력으로 걷기</p>
         <h2 id="rel-careers-heading">판·검사 출신은 어디로 갔나</h2>
-        <p class="band-lede">경력 항목에 로펌 소속을 밝힌 사람을 이동 경로·로펌·기수로 묶었습니다. 로펌을 누르면 그곳에 모인 사람을, 기수를 누르면 같은 기수 사람을 지분 화면에서 이어 볼 수 있습니다.</p>
       </div>
       <div class="career-paths" id="rel-career-paths" role="group" aria-label="이동 경로"></div>
       <div class="career-firms" id="rel-career-firms"></div>
       <div class="rel-career-cohorts" id="rel-career-cohorts"></div>
     </section>
 
-    <section id="sources" class="sources" aria-labelledby="sources-heading">
-      <h2 id="sources-heading">관계의 근거</h2>
-      <p>노드는 프로필에 공개된 학력·출생지·가족·소속·작품 기록과, 신원이 확인된 DART 임원 공시에서만 만듭니다. 각 노드의 ‘근거’를 열면 위키데이터·기관 원문으로 이동합니다. 출처가 없는 관계는 그리지 않습니다.</p>
-      <p><a href="https://github.com/pyw31337/people/issues/new">정정 요청</a> · <a href="people.html">인물 디렉터리</a> · <a href="capital.html">지분</a></p>
-    </section>
+    <p class="sources-links"><a href="https://github.com/pyw31337/people/issues/new">정정 요청</a> · <a href="people.html">인물 디렉터리</a> · <a href="capital.html">지분</a></p>
     <noscript><p>관계 지도를 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
   </main>
 
-  <footer class="foot"><div class="wrap foot-in"><span><b>렛츠피플</b> 관계 아틀라스 · 공개 등급 자료만 표시합니다.</span><a href="#main">맨 위로</a></div></footer>
+  <footer class="foot"><div class="wrap foot-in"><span><b>렛츠피플</b> 관계 아틀라스</span><a href="#main">맨 위로</a></div></footer>
 </body>
 </html>

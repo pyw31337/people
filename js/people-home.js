@@ -1,5 +1,5 @@
 import {
-  atlasURL, avatar, categoryClass, consumeLoginFragment, element, getJSON, icon, link, loadSite,
+  atlasURL, avatar, categoryClass, consumeLoginFragment, element, getJSON, icon, infoTip, link, loadSite,
   monogram, profileURL, readWatch, removeWatch, renderAccount, sourceLink, toggleWatch
 } from './people-common.js';
 import { ROW, SearchIndex } from './people-search.js';
@@ -152,19 +152,9 @@ function showScope() {
   const scope = byId('scope');
   scope.replaceChildren();
   scope.append('이름이 확인된 공개 인물 ', element('b', total.toLocaleString('ko-KR')), '명');
-  if (stamp) scope.append(' · ' + stamp + ' 기준');
+  if (stamp) scope.append(' ', infoTip('데이터 기준 ' + stamp, '데이터 기준일'));
   const hero = byId('hero-count');
   if (hero && total) hero.textContent = total.toLocaleString('ko-KR');
-  const publication = byId('publication');
-  const counts = site?.counts || {};
-  const merged = Number(counts.identity_merged || 0) + Number(counts.merged_duplicates || 0);
-  publication.textContent = [
-    stamp ? '데이터 기준 ' + stamp : '',
-    counts.source_records ? `원장 ${Number(counts.source_records).toLocaleString('ko-KR')}건` : '',
-    merged ? `같은 사람 중복 ${merged.toLocaleString('ko-KR')}건 병합` : '',
-    counts.renamed_from_qid ? `식별자로 저장된 이름 ${Number(counts.renamed_from_qid).toLocaleString('ko-KR')}건 복원` : '',
-    counts.unlabeled_withheld ? `이름 미확인 ${Number(counts.unlabeled_withheld).toLocaleString('ko-KR')}건 비공개` : ''
-  ].filter(Boolean).join(' · ');
 }
 
 /* ── filters ──────────────────────────────────────────── */

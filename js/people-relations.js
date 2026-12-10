@@ -97,9 +97,7 @@ function paintCurrent(person) {
   head.append(copy);
   const open = link(null, profileURL(person.id), 'rel-profile');
   open.append('프로필 전체 보기', icon('chevron', 12));
-  const swap = element('p', null, 'rel-hint');
-  swap.append('다른 사람을 중심에 두려면 위에서 이름을 찾으세요.');
-  box.append(head, open, swap);
+  box.append(head, open);
 }
 
 function paintTypes(nodes) {

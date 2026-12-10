@@ -72,9 +72,7 @@ function paintSummary(site, today) {
   byId('total-people').textContent = num(total);
   const stamp = kstDate(site?.observed_at);
   byId('total-note').replaceChildren(
-    `같은 사람 중복 `, element('b', num(counts.merged)), `건을 합친 수입니다. `,
-    `원장 ${num(counts.source_records)}건에서 이름이 확인된 사람만 남겼습니다.`,
-    stamp ? ` · ${stamp} 기준` : ''
+    stamp ? infoTip('데이터 기준 ' + stamp, '데이터 기준일') : document.createTextNode('')
   );
   const photos = Number(counts.photos || 0);
   const share = counts.photo_share != null ? Math.round(Number(counts.photo_share) * 1000) / 10 : 0;
@@ -96,36 +94,12 @@ function paintSummary(site, today) {
   byId('portal-people').textContent = num(total);
   byId('portal-relations').textContent = num(relations.nodes) + ' 노드';
   byId('portal-capital').textContent = num(capital.companies) + '곳';
-  const nav = byId('nav-date');
-  if (stamp) nav.textContent = `데이터 ${stamp} 기준`;
 }
 
 function paintHero(site) {
   const today = new Date();
   const label = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', weekday: 'long', timeZone: 'Asia/Seoul' }).format(today);
   byId('today-date').textContent = label;
-  /* 데이터 신선도 배너: 기준일은 data/site.json 의 observed_at 필드.
-     저장소 자체 SLA가 없어 7일(일주일)을 오래됨 기준으로 쓴다. */
-  const fresh = byId('data-fresh');
-  if (fresh) {
-    const observed = site?.observed_at ? new Date(site.observed_at) : null;
-    if (observed && Number.isFinite(observed.valueOf())) {
-      const days = Math.max(0, Math.floor((Date.now() - observed.getTime()) / 86400000));
-      fresh.textContent = `데이터 기준 ${kstDate(site.observed_at)} · ${days === 0 ? '오늘 기준 최신 자료입니다' : days + '일 전 자료입니다'}` +
-        (days > 7 ? ' · 오래된 데이터입니다. 수집이 지연되고 있으니 잠시 후 다시 확인해 주세요.' : '');
-    } else {
-      fresh.textContent = '데이터 기준일을 확인할 수 없습니다. 잠시 후 다시 확인해 주세요.';
-    }
-  }
-  const publication = byId('publication');
-  const counts = site?.counts || {};
-  const merged = Number(counts.identity_merged || 0) + Number(counts.merged_duplicates || 0);
-  publication.textContent = [
-    kstDate(site?.observed_at) ? '데이터 기준 ' + kstDate(site.observed_at) : '',
-    counts.source_records ? `원장 ${num(counts.source_records)}건` : '',
-    merged ? `같은 사람 중복 ${num(merged)}건 병합` : '',
-    counts.unlabeled_withheld ? `이름 미확인 ${num(counts.unlabeled_withheld)}건 비공개` : ''
-  ].filter(Boolean).join(' · ');
 }
 
 /* ── 오늘의 화제 인물: counted 뉴스보드 archive mentions, drawn as published ── */
@@ -244,15 +218,15 @@ async function renderTrending() {
     return;
   }
   const source = data.source || {};
-  byId('trend-sub').textContent = `${longDate(source.window_end)} 기준 최근 7일 동안 뉴스보드 이슈에 이름이 오른 기사 수로 줄을 세웠습니다. 화제도는 1위를 100으로 둔 비율이고, 증감은 직전 7일과 비교한 값입니다.`;
+  byId('trend-sub').replaceChildren(infoTip(`${longDate(source.window_end)} 기준 최근 7일 동안 뉴스보드 이슈에 이름이 오른 기사 수로 줄을 세웠습니다. 화제도는 1위를 100으로 둔 비율이고, 증감은 직전 7일과 비교한 값입니다.`, '화제도 기준'));
   byId('trend-list').replaceChildren(...people.map((person, index) => trendRow(person, index, data.dates || [])));
   const note = byId('trend-note');
   const gaps = (source.days_without_archive || []).length;
-  const text = `ⓘ 뉴스보드 기사 언급 수 기준 · 측정 ${stampKST(data.measured_at)} · 그래프는 최근 ${num((data.dates || []).length)}일 일별 건수` + (gaps ? `(아카이브가 없는 ${num(gaps)}일은 점선)` : '');
+  const text = `뉴스보드 기사 언급 수 기준 · 측정 ${stampKST(data.measured_at)} · 그래프는 최근 ${num((data.dates || []).length)}일 일별 건수` + (gaps ? `(아카이브가 없는 ${num(gaps)}일은 점선)` : '');
   const sourceLink = link(source.label || '뉴스보드', source.url || 'https://pyw31337.github.io/news/', 'trend-note-link');
   sourceLink.target = '_blank';
   sourceLink.rel = 'noopener';
-  note.replaceChildren(element('span', text), ' · ', sourceLink);
+  note.replaceChildren(infoTip(text, '화제도 기준'), ' · ', sourceLink);
   band.hidden = false;
   band.dataset.state = 'ready';
 }
@@ -271,10 +245,6 @@ async function init() {
     try { if (today.generated_at) localStorage.setItem('people.lastData', today.generated_at); } catch { /* ignore */ }
   } catch {
     // The newsroom band stays usable even when the catalogue summary cannot load.
-    const publication = byId('publication');
-    if (publication) publication.textContent = '데이터 기준 정보를 불러오지 못했습니다. 인물 디렉터리에서 직접 확인해 주세요.';
-    const fresh = byId('data-fresh');
-    if (fresh) fresh.textContent = '데이터 기준 정보를 불러오지 못했습니다. 인물 디렉터리에서 직접 확인해 주세요.';
     await bands;
     const spot = byId('spot');
     const trend = byId('trend');
