@@ -1,6 +1,6 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-10T08:09:50.359807+09:00",
+  "generated_at": "2026-12-10T17:43:54.999620+09:00",
   "total_people": 120266,
   "with_photo_count": 9968,
   "with_wikiquote_count": 1548,
@@ -8,13 +8,13 @@
   "domain_breakdown": {
     "writers_screenplay": 1428,
     "showrunners_pds": 1931,
-    "culture": 14662,
+    "culture": 14661,
     "broadcasters_mcs": 1438,
     "politics_policy": 18514,
     "science_nobel": 677,
     "corporate": 3342,
     "medical_professionals": 1466,
-    "public": 47558,
+    "public": 47559,
     "political": 20120,
     "sports": 2979,
     "science": 2622,
