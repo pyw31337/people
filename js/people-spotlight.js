@@ -201,7 +201,13 @@ export async function renderSpotlight() {
   } catch {
     return null;
   }
-  if (!data || !Array.isArray(data.leads) || !data.leads.length) return null;
+  if (!data || !Array.isArray(data.leads) || !data.leads.length) {
+    // 자료는 왔지만 오늘의 스포트라이트가 아직 없을 때: 비어 있는 이유를 밝힌다.
+    const meta = root.querySelector('#spot-meta');
+    if (meta) meta.textContent = '오늘 수집된 스포트라이트가 아직 없습니다. 뉴스 수집이 끝나면 여기에 표시됩니다. 인물 이름으로 바로 검색할 수도 있습니다.';
+    root.hidden = false;
+    return null;
+  }
   const news = data.news || {};
   const collected = new Date(news.updated_at || news.date || '');
   const dateKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' });
@@ -256,3 +262,4 @@ export async function renderSpotlight() {
   root.dataset.state = 'ready';
   return data;
 }
+
