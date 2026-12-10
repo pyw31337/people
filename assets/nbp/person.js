@@ -1119,7 +1119,7 @@
     : '';
 
   if (Q.length) {
-    add('s-q', '발언 비교', 'messages', Q.length + '건', `<p class="compare-note">동일한 핵심 아젠다에 대해 과거 시점의 입장과 현재의 입장이 어떻게 변화했거나 일관되는지 시점별 타임라인으로 직접 비교·검증할 수 있습니다.</p>
+    add('s-q', '발언 비교', 'messages', Q.length + '건', `
       ${speechTabs.length ? `<div class="speech-f">${NB.seg('sq', speechTabs)}</div>` : ''}
       <div id="quote-list" class="quotes-agendas">${renderAgendaCards()}</div>
       <div id="quote-more" hidden></div>

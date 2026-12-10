@@ -1,5 +1,5 @@
 /* 기업·단체 디렉터리 — 인물 소속 기록에서 만든 조직 색인(data/orgs/index.json)을 읽는다. */
-import { element, getJSON, link, monogram, normalize } from './people-common.js';
+import { element, getJSON, infoTip, link, monogram, normalize } from './people-common.js';
 
 const byId = (id) => document.getElementById(id);
 const PAGE = 60;
@@ -142,9 +142,8 @@ function start() {
 
   getJSON('data/orgs/index.json').then((rows) => {
     data = rows;
-    byId('org-scope').textContent = rows.updated
-      ? `${rows.updated} 기준 · 인물의 소속·경력 기록에서 모은 기업과 단체입니다. 이름을 고르면 소속 인물과 변천사가 열립니다.`
-      : '인물의 소속·경력 기록에서 모은 기업과 단체입니다.';
+    byId('org-scope').replaceChildren(infoTip(
+      rows.updated ? '데이터 기준 ' + rows.updated : '데이터 기준일을 확인할 수 없습니다.', '데이터 기준일'));
     render();
   }).catch(() => {
     byId('org-scope').textContent = '기업·단체 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.';

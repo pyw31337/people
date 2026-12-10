@@ -50,25 +50,21 @@
     <div class="wrap lp-head-in">
       <a class="lp-brand" href="./" aria-label="렛츠피플 홈"><img class="brand-sym" src="assets/favicon-64.png" alt="" width="22" height="22" decoding="async"><b>Lets</b>People<i>.</i></a>
       <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html">인물</a><a href="orgs.html">기업</a><a href="relations.html">관계</a><a href="capital.html">지분</a></nav>
-      <span class="navmeta" id="nav-date"></span>
       <div data-lets-account></div>
       <div id="account" class="account" hidden></div>
     </div>
   </header>
 
   <main id="main" class="wrap">
-    <p class="data-fresh" id="data-fresh" role="status" style="box-sizing:border-box;padding:10px 16px;margin:12px 0 0;border:1px solid #e3e6ea;border-radius:10px;background:#f6f7f9;font-size:13px;color:#4a5568">데이터 기준일을 확인하는 중입니다.</p>
     <section class="band hero-band today-hero" aria-labelledby="today-heading">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span id="today-date">오늘</span></p>
       <h1 class="hero-title" id="today-heading">오늘, 누가 뉴스인가</h1>
-      <p class="hero-sub">수집된 헤드라인에서 이름이 확인된 인물과, 그 사람이 지금 보도되는 이유를 실제 기사 제목으로 보여줍니다. 인물·관계·지분 정보는 한 사람을 기준으로 서로 연결됩니다.</p>
       <form class="gosearch" id="today-search" role="search" autocomplete="off" action="people.html">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <label class="sr-only" for="today-query">인물 검색</label>
         <input type="search" id="today-query" name="q" placeholder="인물 이름으로 찾기" maxlength="120" autocomplete="off">
         <button class="gosearch-go" type="submit">찾기</button>
       </form>
-      <p class="hero-next" style="margin:10px 0 0;font-size:14px;color:#4a5568">지금 바로: 이름을 검색하면 프로필이 나오고, 거기서 관계와 지분까지 이어서 볼 수 있습니다.</p>
     </section>
 
     <section class="spot" id="spot" aria-labelledby="spot-heading" hidden>
@@ -87,7 +83,7 @@
 
     <section class="trend-band" id="trend" aria-labelledby="trend-heading" hidden>
       <div class="trend-head">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>최근 7일 · 뉴스보드 기사 언급 수</p>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>최근 7일</p>
         <h2 id="trend-heading">오늘의 화제 인물</h2>
         <p class="trend-sub" id="trend-sub"></p>
       </div>
@@ -130,33 +126,25 @@
           <span class="portal-kicker">메뉴 2</span>
           <b>인물</b>
           <span class="portal-num num" id="portal-people">—</span>
-          <span class="portal-sub">이름·학교·지역·분야로 찾는 디렉터리</span>
         </a>
         <a href="relations.html">
           <span class="portal-kicker">메뉴 3</span>
           <b>관계</b>
           <span class="portal-num num" id="portal-relations">—</span>
-          <span class="portal-sub">한 사람에서 다음 사람으로 걷는 관계 아틀라스</span>
         </a>
         <a href="capital.html">
           <span class="portal-kicker">메뉴 4</span>
           <b>지분</b>
           <span class="portal-num num" id="portal-capital">—</span>
-          <span class="portal-sub">DART 공시에 오른 임원과 기업</span>
         </a>
       </div>
     </section>
 
-    <section id="sources" class="sources" aria-labelledby="sources-heading">
-      <h2 id="sources-heading">데이터 출처와 기준</h2>
-      <p id="publication">공개 데이터의 기준일을 불러오는 중입니다.</p>
-      <p>오늘 화면의 ‘왜 지금’은 렛츠뉴스가 수집한 실제 기사 제목이며, 화제도는 임의 점수가 아니라 헤드라인 건수입니다. 인물 정보는 위키데이터·위키백과와 공공 원장을 바탕으로 하며, 근거 원문을 프로필마다 표시합니다. 이 공개 배포에는 재산·범죄·체납 같은 비공개 등급 자료가 들어 있지 않습니다.</p>
-      <p><a href="https://github.com/pyw31337/people/issues/new">정정 요청</a> · <a href="https://github.com/pyw31337/people">GitHub 저장소</a> · <a href="work.html">작품 찾기</a></p>
-    </section>
+    <p class="sources-links"><a href="https://github.com/pyw31337/people/issues/new">정정 요청</a> · <a href="https://github.com/pyw31337/people">GitHub 저장소</a> · <a href="work.html">작품 찾기</a></p>
     <noscript><p>오늘의 인물과 요약을 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
   </main>
 
-  <footer class="foot"><div class="wrap foot-in"><span><b>렛츠피플</b> 인물 포털 · 공개 등급 자료만 표시합니다.</span><a href="#main">맨 위로</a></div></footer>
+  <footer class="foot"><div class="wrap foot-in"><span><b>렛츠피플</b> 인물 포털</span><a href="#main">맨 위로</a></div></footer>
 </body>
 </html>
 

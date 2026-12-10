@@ -180,8 +180,6 @@ export function renderDetail(container, person, node, onWatch) {
     const copy = element('span', null, 'txtb');
     copy.append(element('b', person.name), element('span', [person.category_kr, relationSummary(person)].filter(Boolean).join(' · ')));
     head.append(mark, copy);
-    const text = element('p', null, 'rel');
-    text.append('그래프에서 관계를 고르면 ', element('b', '근거와 원문'), '을 확인할 수 있습니다.');
     const watched = readWatch().some((row) => row.id === person.id);
     const watch = element('button', null, 'go');
     watch.type = 'button';
@@ -191,7 +189,7 @@ export function renderDetail(container, person, node, onWatch) {
       toggleWatch(person);
       onWatch?.();
     });
-    container.append(head, text, watch);
+    container.append(head, watch);
     return;
   }
 
