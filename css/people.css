@@ -1114,12 +1114,12 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 .stem-face .avatar, .cluster-face .avatar { background: #e6e9f0; color: #33405a; box-shadow: inset 0 0 0 1px rgba(11, 18, 32, .05); }
 
 /* ⓘ tooltip — replaces visible meta captions (sources, counts, evidence) */
-.info-tip { position: relative; display: inline-flex; vertical-align: middle; margin-left: 2px; }
+.info-tip { position: relative; display: inline-flex; vertical-align: middle; margin-left: 2px; padding: 4px; margin: -4px -4px -4px 2px; }
 .info-tip-btn { display: inline-grid; place-items: center; width: 16px; height: 16px; padding: 0; border: 1px solid var(--faint); border-radius: 50%; background:var(--lds-surface-1); color: var(--faint); font: italic 700 10px/1 Georgia, serif; cursor: pointer; list-style: none; }
 .info-tip-btn::-webkit-details-marker { display: none; }
 .info-tip-btn:hover, .info-tip-btn:focus-visible, .info-tip.open .info-tip-btn, details[open] > .info-tip-btn { border-color: var(--accent); color: var(--accent); }
-.info-tip-bubble { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 30; width: max-content; max-width: min(280px, 78vw); padding: 8px 10px; border-radius: var(--r-sm); background: var(--ink); color: var(--lds-canvas-1, #fff); font-weight: 500; font-size: 12px; line-height: 1.5; font-style: normal; text-align: left; letter-spacing: 0; white-space: normal; transform: translateX(-50%); display: none; pointer-events: none; }
-.info-tip:hover .info-tip-bubble, .info-tip:focus-within .info-tip-bubble, .info-tip.open .info-tip-bubble { display: block; }
+.info-tip-bubble { position: absolute; left: 50%; bottom: 100%; z-index: 30; width: max-content; max-width: min(280px, 78vw); padding: 8px 10px; border-radius: var(--r-sm); background: var(--ink); color: var(--lds-canvas-1, #fff); font-weight: 500; font-size: 12px; line-height: 1.5; font-style: normal; text-align: left; letter-spacing: 0; white-space: normal; transform: translateX(-50%); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .15s ease .15s, visibility 0s linear .15s; }
+.info-tip:hover .info-tip-bubble, .info-tip:focus-within .info-tip-bubble, .info-tip.open .info-tip-bubble { opacity: 1; visibility: visible; transition: opacity .15s ease, visibility 0s; }
 .profile-section > h2 .info-tip-btn { width: 18px; height: 18px; font-size: 11px; }
 .field-evidence { display: inline-block; margin-block: 0; }
 .field-evidence[open] { display: block; margin-block: 4px; }
