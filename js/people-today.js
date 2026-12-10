@@ -104,6 +104,19 @@ function paintHero(site) {
   const today = new Date();
   const label = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', weekday: 'long', timeZone: 'Asia/Seoul' }).format(today);
   byId('today-date').textContent = label;
+  /* 데이터 신선도 배너: 기준일은 data/site.json 의 observed_at 필드.
+     저장소 자체 SLA가 없어 7일(일주일)을 오래됨 기준으로 쓴다. */
+  const fresh = byId('data-fresh');
+  if (fresh) {
+    const observed = site?.observed_at ? new Date(site.observed_at) : null;
+    if (observed && Number.isFinite(observed.valueOf())) {
+      const days = Math.max(0, Math.floor((Date.now() - observed.getTime()) / 86400000));
+      fresh.textContent = `데이터 기준 ${kstDate(site.observed_at)} · ${days === 0 ? '오늘 기준 최신 자료입니다' : days + '일 전 자료입니다'}` +
+        (days > 7 ? ' · 오래된 데이터입니다. 수집이 지연되고 있으니 잠시 후 다시 확인해 주세요.' : '');
+    } else {
+      fresh.textContent = '데이터 기준일을 확인할 수 없습니다. 잠시 후 다시 확인해 주세요.';
+    }
+  }
   const publication = byId('publication');
   const counts = site?.counts || {};
   const merged = Number(counts.identity_merged || 0) + Number(counts.merged_duplicates || 0);
@@ -224,7 +237,12 @@ async function renderTrending() {
     return;  // no measured file in this build: the band stays hidden
   }
   const people = data?.people || [];
-  if (!people.length) return;
+  if (!people.length) {
+    // 측정은 됐지만 7일 안에 이름이 오른 인물이 없을 때: 비어 있는 이유를 밝힌다.
+    byId('trend-sub').textContent = '최근 7일 동안 뉴스보드 이슈에 이름이 오른 인물이 아직 없습니다. 새 기사가 수집되면 여기에 표시됩니다.';
+    band.hidden = false;
+    return;
+  }
   const source = data.source || {};
   byId('trend-sub').textContent = `${longDate(source.window_end)} 기준 최근 7일 동안 뉴스보드 이슈에 이름이 오른 기사 수로 줄을 세웠습니다. 화제도는 1위를 100으로 둔 비율이고, 증감은 직전 7일과 비교한 값입니다.`;
   byId('trend-list').replaceChildren(...people.map((person, index) => trendRow(person, index, data.dates || [])));
@@ -255,6 +273,8 @@ async function init() {
     // The newsroom band stays usable even when the catalogue summary cannot load.
     const publication = byId('publication');
     if (publication) publication.textContent = '데이터 기준 정보를 불러오지 못했습니다. 인물 디렉터리에서 직접 확인해 주세요.';
+    const fresh = byId('data-fresh');
+    if (fresh) fresh.textContent = '데이터 기준 정보를 불러오지 못했습니다. 인물 디렉터리에서 직접 확인해 주세요.';
     await bands;
     const spot = byId('spot');
     const trend = byId('trend');
@@ -284,3 +304,4 @@ function showTodayError() {
 }
 
 init();
+
