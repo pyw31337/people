@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
 const { performance } = require('node:perf_hooks');
 const { chromium } = require(process.env.PEOPLE_PLAYWRIGHT || 'playwright');
+const { readFileSync } = require('node:fs');
 
 const root = process.env.PEOPLE_SITE || '_site';
 const base = process.env.PEOPLE_BASE_URL || 'http://127.0.0.1:8765/';
@@ -326,18 +327,17 @@ async function check() {
     }
 
     assert.deepEqual(errors, []);
-    /* ── admin page: locked by default, no script errors, a wrong password is refused, not indexable ── */
+    /* ── admin page: 2026-12-10 부터 Cloudflare Access 허브(lets-admin)로 넘긴다.
+          저장소에 남은 admin/index.html 은 이동 안내만 하고 비밀번호 잠금(#gate)은 없다. ── */
     const admin = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     const adminErrors = [];
     admin.on('pageerror', (error) => adminErrors.push(error.message));
+    const adminHtml = readFileSync(`${root}/admin/index.html`, 'utf8');
+    assert.match(adminHtml, /lets-admin\.pyw213\.workers\.dev\/people\//, 'admin page points at the Access hub');
+    assert.match(adminHtml, /noindex/, 'admin page is not indexable');
+    assert.doesNotMatch(adminHtml, /admins\.json|auth\.js/, 'admin page has no client-side password gate');
     await admin.goto(base + 'admin/');
-    assert.equal(await admin.locator('#gate').isVisible(), true, 'admin starts locked');
-    assert.equal(await admin.locator('#app').isHidden(), true, 'admin dashboard hidden before login');
     assert.equal(await admin.locator('meta[name=robots]').getAttribute('content').then((v) => /noindex/.test(v)), true, 'admin is not indexable');
-    await admin.fill('#gatePw', 'not-the-password');
-    await admin.click('#gateBtn');
-    await admin.waitForFunction(() => document.querySelector('#gateMsg').textContent.trim().length > 0);
-    assert.equal(await admin.locator('#app').isHidden(), true, 'a wrong password does not unlock');
     assert.deepEqual(adminErrors, [], 'no script errors on the admin page');
   } finally {
     await browser.close();
