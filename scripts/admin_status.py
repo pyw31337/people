@@ -21,7 +21,7 @@ SITE = "https://pyw31337.github.io/people/"
 HUB_SITE = "https://pyw31337.github.io/lets/"
 HISTORY_DAYS = 90
 SITE_LIMIT_BYTES = 1_000_000_000          # GitHub Pages 배포물 권장 상한(1GB)
-ADMIN_FILES = ("index.html", "admin.css", "admin.js", "auth.js")
+ADMIN_FILES = ("index.html", "admin.css", "admin.js")
 
 SOURCE_LABELS = {
     "wikidata_sparql": "위키데이터(자동 수집)", "newsboard_people_bio": "뉴스보드 인물사전", "elite_network": "기존 인물 원장",

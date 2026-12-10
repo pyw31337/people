@@ -171,7 +171,7 @@ def verify(root):
                 "js/people-home.js", "js/people-search.js", "js/people-profile.js", "js/people-spotlight.js",
                 "data/site.json", "data/facets.json", "data/browse.json", "data/taste_pool.json", "data/search/meta.json",
                 "data/observability/latest.json", "data/people_clusters.json", "data/people_groups.json",
-                "admin/index.html", "admin/admin.css", "admin/admin.js", "admin/auth.js",
+                "admin/index.html", "admin/admin.css", "admin/admin.js",
                 "data/admin/status.json", "data/admin/history.json"}
     expected.update(f"data/profile-aliases/{i:02x}.json" for i in range(64))
     expected.update(f"data/p/x/{i:03d}.json" for i in range(256))
