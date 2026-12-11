@@ -58,6 +58,16 @@ CATEGORY_MAP = {
 TEXT_FIELDS = ("name", "source", "description", "birth_date", "death_date", "country",
                "primary_org", "primary_role", "observed_at")
 LIST_FIELDS = ("educations", "birth_places", "awards", "occupations")
+
+# 정당 이름. 가수·배우 등 문화 프로필의 primary_org가 정당이면 동명이인 정치인의
+# 사실이 섞인 것이다(예: 래퍼 조희철 wd-Q112021557에 정치인 조희철의 1928년생·
+# 평화민주당이 붙은 경우). 정당은 가수의 소속사가 될 수 없으므로 빌드가 지운다.
+PARTY_ORGS = frozenset({
+    "더불어민주당", "국민의힘", "자유한국당", "새누리당", "한나라당", "신한국당",
+    "민주정의당", "통일민주당", "평화민주당", "새천년민주당", "자유민주연합",
+    "정의당", "진보당", "열린우리당", "국민의당", "바른미래당", "미래통합당",
+    "민주자유당", "새정치국민회의", "대통합민주신당", "통합민주당", "민주당",
+})
 COMMONS = {"commons.wikimedia.org", "upload.wikimedia.org", "thumb.wikimedia.org"}
 POLICY = json.loads((ROOT / "policy" / "tiers.json").read_text(encoding="utf-8"))
 PRIVATE_SOURCES = set(POLICY["private_sources"])
@@ -1093,6 +1103,111 @@ def merge_identities(profiles, editorial):
                     base[key] = value
             redirects[pid] = target
     return redirects
+
+
+# ── 사람이 확인한 중복 병합·필드 바로잡기 ─────────────────────────────────────
+#
+# 자동 병합(merge_identities)은 이름·출생연도·설명·소속이 모두 맞아야 합친다.
+# 출생연도가 없는 얇은 원장 행(예: 조희대 elite-fa32c6e34c2e)은 설명·소속 표기가
+# 달라 자동 병합이 놓친다. 그런 건은 data/identity_merges.json에 사람이 적고,
+# 원천과 모순되는 필드(예: 래퍼 조희철에 붙은 정치인의 출생연도·정당)는
+# data/identity_corrections.json에 QID 단위로 적는다. 이름만으로는 절대 합치거나
+# 지우지 않는다 — 동명이인(예: 이재명 5건)은 각자 그대로 둔다.
+
+
+def apply_identity_merges(profiles, aliases, editorial, official_history):
+    """data/identity_merges.json의 확인된 중복을 합친다.
+
+    옛 ID는 별칭으로 남겨 old person.html?id=<옛 ID> 링크가 정식 프로필로
+    넘어가게 하고, 옛 행이 가진 값은 정식 행이 비어 있을 때만 채운다.
+    정식 행이 이미 가진 값(설명·소속·출생연도 등)은 건드리지 않는다.
+    """
+    path = DATA / "identity_merges.json"
+    merges = load(path).get("merges", {}) if path.exists() else {}
+    applied = {}
+    for legacy, fix in sorted(merges.items()):
+        if not isinstance(fix, dict):
+            raise ValueError(f"Invalid identity merge entry: {legacy}")
+        target = fix.get("target") or ""
+        if CANONICAL_QID.fullmatch(legacy) or legacy in editorial:
+            raise ValueError(f"Identity merge must point a legacy ID at a profile: {legacy}")
+        if not CANONICAL_QID.fullmatch(target):
+            raise ValueError(f"Identity merge target must be a wd-Q id: {legacy} -> {target}")
+        if legacy not in profiles or target not in profiles:
+            # 원장이 바뀌어 한쪽이 없으면 조용히 넘어가지 않고 알린다: 사람이
+            # 확인한 병합이 적용되지 않은 채 배포되는 것을 막는다.
+            raise ValueError(f"Identity merge does not resolve: {legacy} -> {target}")
+        if profiles[legacy].get("name") != profiles[target].get("name"):
+            raise ValueError(f"Identity merge names differ: {legacy} -> {target}")
+        base, other = profiles[target], profiles.pop(legacy)
+        for key, value in other.items():
+            if key in ("id", "category", "category_kr"):
+                continue
+            if key in IDENTITY_LIST_FIELDS:
+                merged = [item for item in dict.fromkeys([*(base.get(key) or []), *(value or [])]) if item]
+                if merged:
+                    base[key] = merged[:8]
+            elif key == "family":
+                family = dict(base.get("family") or {})
+                for relation, names in (value or {}).items():
+                    family[relation] = list(dict.fromkeys([*(family.get(relation) or []), *(names or [])]))
+                if family:
+                    base["family"] = family
+            elif key in IDENTITY_URL_FIELDS:
+                current = list(base.get(key) or [])
+                seen = {evidence_key(entry) for entry in current}
+                for entry in value or []:
+                    if evidence_key(entry) not in seen:
+                        current.append(entry)
+                        seen.add(evidence_key(entry))
+                if current:
+                    base[key] = current
+            elif not base.get(key) and value:
+                base[key] = value
+        if legacy in official_history:
+            official_history[target].extend(official_history.pop(legacy))
+        aliases[legacy] = target
+        applied[legacy] = target
+    if applied:
+        print(f"identity merges applied: {len(applied)} ({', '.join(f'{k} -> {v}' for k, v in applied.items())})", flush=True)
+    return applied
+
+
+def apply_identity_corrections(profiles):
+    """data/identity_corrections.json의 QID 단위 필드 바로잡기를 적용한다.
+
+    모든 수집·병합 단계가 끝난 뒤에 적용하므로 원장·사실 파일이 다시 잘못된
+    값을 가져와도 여기서 지워진다. 같은 이름의 다른 QID에는 닿지 않는다.
+    덤으로, 문화 프로필에 정당 이름이 primary_org로 붙어 있으면(동명이인
+    정치인의 사실이 섞인 흔적) 그것도 지우고 빌드 로그에 남긴다.
+    """
+    path = DATA / "identity_corrections.json"
+    corrections = load(path).get("corrections", {}) if path.exists() else {}
+    fixed = []
+    for pid, fix in sorted(corrections.items()):
+        if not isinstance(fix, dict):
+            raise ValueError(f"Invalid identity correction entry: {pid}")
+        profile = profiles.get(pid)
+        if not profile:
+            raise ValueError(f"Identity correction does not resolve: {pid}")
+        for field in fix.get("drop") or []:
+            if field in ("id", "name"):
+                raise ValueError(f"Identity correction must not drop {field}: {pid}")
+            if profile.pop(field, None) is not None:
+                fixed.append(f"{pid}:{field}")
+    stripped = []
+    for pid, profile in profiles.items():
+        if profile.get("category") == "culture" and (profile.get("primary_org") or "") in PARTY_ORGS:
+            stripped.append(f"{pid}({profile.get('name')}: {profile.pop('primary_org')})")
+    if fixed:
+        print(f"identity corrections applied: {', '.join(fixed)}", flush=True)
+    if stripped:
+        print(f"WARNING: dropped a party name from a culture profile's org "
+              f"(namesake contamination): {', '.join(stripped)}", flush=True)
+    for pid in {entry.split(":")[0] for entry in fixed} | {entry.split("(")[0] for entry in stripped}:
+        if pid in profiles:
+            profiles[pid]["info_level"] = info_level(profiles[pid])
+    return fixed, stripped
 
 
 def resolve_legacy_records(profiles, raw_profiles):
@@ -2367,6 +2482,9 @@ def build(output, commit, spotlight=True, quick=False):
     for legacy, target in identity_redirects.items():
         if legacy in official_history:
             official_history[target].extend(official_history.pop(legacy))
+    # 사람이 원문으로 확인한 중복(자동 병합이 놓친 건)은 여기서 합친다.
+    # 이름만으로는 합치지 않는다 — data/identity_merges.json 참조.
+    apply_identity_merges(profiles, aliases, editorial, official_history)
     for profile in profiles.values():
         if profile.get("source") != "wikidata_institutional":
             profile["category"] = classify(profile)
@@ -2410,6 +2528,9 @@ def build(output, commit, spotlight=True, quick=False):
             else:
                 profile.pop("birth_places", None)
         profile["info_level"] = info_level(profile)
+    # QID 단위 필드 바로잡기(동명이인 정치인의 사실이 섞인 문화 프로필 등).
+    # org_links·groups·검색 색인은 이 뒤에 만들어지므로 바로잡힌 값이 퍼진다.
+    apply_identity_corrections(profiles)
     localized = localize(profiles)
     coverage = coverage_report(profiles)
     if dump := os.environ.get("PEOPLE_DUMP_PROFILES"):
@@ -2758,6 +2879,9 @@ def build(output, commit, spotlight=True, quick=False):
         history_url=os.environ.get("PEOPLE_ADMIN_HISTORY_URL"))
     emit(output, "data/admin/status.json", status)
     emit(output, "data/admin/history.json", history)
+    # 허브가 읽는 관용 경로. data/admin/status.json과 같은 실측에서 뽑은
+    # kpis/datasets/checks만 담는다(스키마는 admin_status.hub_status 참조).
+    emit(output, "data/status.json", admin_status.hub_status(status))
     print(f"{len(profiles):,} searchable profiles ({renamed:,} names recovered, {unlabeled:,} unlabeled withheld, "
           f"{len(merged_aliases):,} identity-confirmed aliases, {len(identity_redirects):,} import duplicates merged, "
           f"{stats['birth_year_from_places']:,} birth years moved out of birth places), {len(aliases)} redirects "

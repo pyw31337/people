@@ -7,8 +7,9 @@ from collections import Counter
 from xml.etree import ElementTree
 
 # (이름, 출생연도)가 같아도 서로 다른 인물 — 다시 합쳐지면 배포를 멈춘다.
-KNOWN_NAMESAKES = [("wd-Q28699707", "wd-Q20444960")]  # 김민재: 축구 선수 / 배우
-from build_public_site import CANONICAL_QID, EXACT_BUCKETS, SITE_URL, bucket, exact_bucket, external, is_private, search_text
+KNOWN_NAMESAKES = [("wd-Q28699707", "wd-Q20444960"),  # 김민재: 축구 선수 / 배우
+                    ("wd-Q19162064", "wd-Q112021557")]  # 조희철: 정치인(1928–2014) / 래퍼
+from build_public_site import CANONICAL_QID, EXACT_BUCKETS, PARTY_ORGS, SITE_URL, bucket, exact_bucket, external, is_private, search_text
 
 from person_history import valid_date
 
@@ -31,6 +32,14 @@ def verify(root):
             check(not ({"assets", "tax", "tax_delinquency", "crime", "criminal_record"} & profile.keys()), f"Sensitive unverified fields: {key}")
             check(not is_private(key, profile), f"Private-tier profile published: {key}")
             check(bool(profile.get("name")) and not QID_NAME.match(profile["name"]), f"Unresolved name published: {key}")
+            # 정당은 가수의 소속사가 될 수 없다 — 동명이인 정치인의 사실이
+            # 문화 프로필에 섞인 흔적(래퍼 조희철 wd-Q112021557에 붙었던
+            # 정치인 조희철의 1928년생·평화민주당)이면 빌드가 막았어야 한다.
+            check(not (profile.get("category") == "culture" and (profile.get("primary_org") or "") in PARTY_ORGS),
+                  f"Party name on a culture profile: {key}")
+            if key == "wd-Q112021557":
+                check(profile.get("birth_date") is None and profile.get("primary_org") is None,
+                      "Rapper Cho Hee-cheol still carries the politician's facts")
             for place in profile.get("birth_places", []):
                 check(not re.search(r"(병원|Hospital|대학교|고등학교|출생)", place), f"Invalid birth place: {key} {place}")
                 check(not re.fullmatch(r"\d{4}(?:[-./]\d{1,2}(?:[-./]\d{1,2})?)?", place), f"Birth date left in a place field: {key} {place}")
@@ -111,6 +120,9 @@ def verify(root):
     # Namesakes once merged by name + birth year; each must keep its own profile and address.
     for group in KNOWN_NAMESAKES:
         check(all(pid in profiles and pid not in aliases for pid in group), f"Namesakes merged: {group}")
+    # 확인된 중복(조희대)은 하나로 합쳐지고 옛 ID는 별칭으로만 남는다.
+    check("elite-fa32c6e34c2e" not in profiles and aliases.get("elite-fa32c6e34c2e") == "wd-Q18733656",
+          "Cho Hee-dae duplicate not merged: elite-fa32c6e34c2e -> wd-Q18733656")
     for row in meta["featured"]:
         photo = row.get("photo_url", "")
         valid_photo = photo.startswith("https://") or (photo and (root / photo).is_file())
@@ -180,6 +192,19 @@ def verify(root):
           "Admin status disagrees with the published profiles")
     check(sum(status["info_levels"].values()) == len(profiles), "Admin info levels do not add up")
     check(all(i["severity"] in {"high", "medium", "low"} for i in status["issues"]), "Invalid admin issue severity")
+    # 허브가 읽는 kpis/datasets/checks는 같은 실측이어야 한다(0으로 보이면 안 된다).
+    kpis = {kpi["id"]: kpi["value"] for kpi in status.get("kpis", [])}
+    check(kpis.get("profiles") == len(profiles) and kpis.get("with_photo") == facets["photos"],
+          "Admin status KPIs disagree with the published profiles")
+    check(bool(status.get("datasets")) and all(d["count"] >= 0 for d in status["datasets"]),
+          "Admin status datasets are empty")
+    check(bool(status.get("checks")) and all(c["status"] in {"ok", "warn", "fail"} for c in status["checks"]),
+          "Admin status checks are empty")
+    hub = read("data/status.json")
+    check(hub["schema"] == "people_status_v1" and hub["kpis"] == status["kpis"]
+          and hub["datasets"] == status["datasets"] and hub["checks"] == status["checks"],
+          "Hub status file disagrees with the admin status file")
+    expected.add("data/status.json")
     admin_html = (root / "admin" / "index.html").read_text(encoding="utf-8")
     check('name="robots" content="noindex' in admin_html, "Admin page must not be indexable")
     check(all(p.get("date") for p in read("data/admin/history.json")["points"]), "Invalid admin history")
