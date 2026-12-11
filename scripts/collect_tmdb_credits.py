@@ -40,9 +40,12 @@ CREW_JOBS = {"Director": "감독", "Writer": "각본", "Screenplay": "각본", "
 
 def get(path: str, params: dict | None = None, fetch=None) -> dict:
     token = os.environ.get("TMDB_READ_TOKEN", "")
+    key = os.environ.get("TMDB_API_KEY", "")
+    if not token and key.startswith("eyJ"):        # v4 읽기 토큰(JWT)을 API 키 칸에 넣은 경우도 받아 준다
+        token, key = key, ""
     query = dict(params or {})
     if not token:
-        query["api_key"] = os.environ.get("TMDB_API_KEY", "")
+        query["api_key"] = key
     if fetch:
         return fetch(path, query)
     headers = {"User-Agent": UA, "Accept": "application/json"}
@@ -57,7 +60,8 @@ def get(path: str, params: dict | None = None, fetch=None) -> dict:
             if exc.code == 429:
                 time.sleep(2 * (attempt + 1))
                 continue
-            raise
+            detail = exc.read(300).decode("utf-8", "replace") if hasattr(exc, "read") else ""
+            raise RuntimeError(f"TMDB HTTP {exc.code} {path}: {detail}") from exc
         except OSError:
             time.sleep(2 * (attempt + 1))
     raise RuntimeError("TMDB 요청 실패")
@@ -163,7 +167,7 @@ def main(argv=None) -> int:
         try:
             result[pid] = collect_one(pid)
         except (RuntimeError, HTTPError, ValueError) as exc:
-            print(f"TMDB 수집 중단({type(exc).__name__}): 확인한 {done}명까지 저장합니다")
+            print(f"TMDB 수집 중단({type(exc).__name__}: {exc}): 확인한 {done}명까지 저장합니다")
             break
         state["checked"][pid] = today.isoformat()
         done += 1
