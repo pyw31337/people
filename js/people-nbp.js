@@ -214,6 +214,12 @@ async function extraSections(B) {
     out.push({ id: 's-activity', title: '의정활동', icon: 'building-bank', count: rows.length + '건', html:
       '<div class="rows">' + rows.slice(0, 40).map((r) => `<div class="arow"><time>${esc(r.date || '')}</time><span class="arow-t">${anchor(r.title, r.url)}</span><span class="arow-p">${esc([r.role, r.status, r.publisher].filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>' });
   }
+  const credits = (person.notable_works || []).filter((w) => w.role);
+  if (person.tmdb_id && credits.length) {
+    const rows = credits.slice(0, 20).map((w) => `<div class="arow"><time>${esc(w.year || '')}</time><span class="arow-t">${esc(w.title)}</span><span class="arow-p">${esc(w.role)}</span></div>`).join('');
+    out.push({ id: 's-tmdb', title: '출연·연출 작품', icon: 'movie', count: credits.length + '건', html:
+      '<div class="rows">' + rows + '</div><p class="src">ⓘ 작품 정보 출처: TMDB. 이 제품은 TMDB API를 사용하지만 TMDB의 보증을 받지 않습니다.</p>' });
+  }
   if (person.elections?.length) {
     const types = { 1: '대통령', 2: '국회의원', 3: '시·도지사', 4: '구·시·군의 장', 5: '시·도의원', 6: '구·시·군의원', 7: '국회의원 비례', 8: '광역 비례', 9: '기초 비례' };
     const rows = person.elections.slice(0, 12).map((r) => `<div class="arow"><time>${esc((r.sg || '').slice(0, 4))}</time><span class="arow-t">${esc(types[r.t] || '선거')}${r.w ? ' · ' + esc(r.w) : ''}</span><span class="arow-p">${esc([r.j, r.g ? '기호 ' + r.g : '', r.st].filter(Boolean).join(' · '))}</span></div>`).join('');
