@@ -29,7 +29,7 @@ import subprocess
 import sys
 import unicodedata
 import urllib.parse
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html import escape
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -1216,6 +1216,36 @@ def write_exact_search(output, shards):
                 tables[int(exact_bucket(name), 16)][name].append(compact)
     for number, table in enumerate(tables):
         emit(output, f"data/search/exact/{number:02x}.json", table)
+
+
+def write_header_search_index(output, shards):
+    """렛츠 공용 헤더 검색(lets SDK)이 읽는 search-index.json을 쓴다.
+
+    본문 검색(data/search/* 샤드)과 같은 행에서 만든다. 샤드와 따로 뽑은
+    스냅샷(예: 2026-12-08자 12,000명)이 아니므로, 본문 검색에서 찾는 인물은
+    헤더 대화상자에서도 찾힌다. 항목 순서는 본문 검색과 같은 랭크 순이다.
+    SDK가 읽는 모양: {"app", "label", "updated", "count", "items": [{t, u, d, k}]}.
+    """
+    items = []
+    for rows in shards.values():
+        for row in rows:
+            description = " · ".join(part for part in (row[4], row[6]) if part)
+            keywords = " ".join(part for part in [row[2], *row[3]] if part)
+            items.append({
+                "t": row[1],
+                "u": "person.html?id=" + row[0],
+                "d": description,
+                "k": keywords,
+                "_rank": row[7],
+            })
+    items.sort(key=lambda item: (-item["_rank"], item["t"]))
+    for item in items:
+        del item["_rank"]
+    today = (datetime.now(timezone.utc) + timedelta(hours=9)).date().isoformat()
+    emit(output, "search-index.json", {
+        "app": "people", "label": "인물", "updated": today,
+        "count": len(items), "items": items,
+    })
 
 
 def search_routes(output, shards):
@@ -2490,8 +2520,8 @@ def build(output, commit, spotlight=True, quick=False):
     if not quick:
         write_person_bundles(output, profiles)
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
-    if (ROOT / "search-index.json").exists():
-        shutil.copyfile(ROOT / "search-index.json", output / "search-index.json")
+    # search-index.json은 묵은 스냅샷을 복사하지 않는다 — 아래 검색 색인 단계에서
+    # 본문 검색과 같은 인물 목록으로 새로 만든다.
     (output / "css").mkdir(exist_ok=True)
     for name in ("lets-design-system.css", "people.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
@@ -2529,6 +2559,7 @@ def build(output, commit, spotlight=True, quick=False):
             **search_routes(output, search_shards),
             "shards": [{"key": key, "count": len(rows)} for key, rows in sorted(search_shards.items())],
         })
+        write_header_search_index(output, search_shards)
 
     # 기업·단체 원장: 인물의 소속 기록을 조직 단위로 묶고, 조직에 인물 링크를 붙인다.
     _mark("orgs")

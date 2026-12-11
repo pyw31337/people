@@ -8,10 +8,10 @@ import { renderSpotlight } from './people-spotlight.js';
 const byId = (id) => document.getElementById(id);
 const num = (value) => Number(value || 0).toLocaleString('ko-KR');
 
-function kstDate(value, style = 'long') {
+function kstStamp(value) {
   const date = value ? new Date(value) : null;
   if (!date || !Number.isFinite(date.valueOf())) return '';
-  return new Intl.DateTimeFormat('ko-KR', { dateStyle: style, timeZone: 'Asia/Seoul' }).format(date);
+  return new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' }).format(date);
 }
 
 /* Old shared links pointed at the directory on the home page (/#list, ?q=…#list).
@@ -70,9 +70,10 @@ function paintSummary(site, today) {
   const total = Number(counts.profiles || 0);
   if (!total) return;
   byId('total-people').textContent = num(total);
-  const stamp = kstDate(site?.observed_at);
+  const stamp = kstStamp(site?.observed_at);
+  const generated = kstStamp(today.generated_at);
   byId('total-note').replaceChildren(
-    stamp ? infoTip('데이터 기준 ' + stamp, '데이터 기준일') : document.createTextNode('')
+    stamp ? infoTip('인물 원장 기준 ' + stamp + (generated ? ' · 화면 생성 ' + generated : ''), '데이터 기준일') : document.createTextNode('')
   );
   const photos = Number(counts.photos || 0);
   const share = counts.photo_share != null ? Math.round(Number(counts.photo_share) * 1000) / 10 : 0;
