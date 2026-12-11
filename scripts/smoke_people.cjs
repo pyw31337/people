@@ -44,7 +44,7 @@ async function check() {
     /* ── 오늘의 화제 인물 (counted 뉴스보드 archive mentions) ── */
     await page.locator('#trend[data-state="ready"]').waitFor();
     assert.ok(await page.locator('#trend-list .trend-row').count() >= 3, 'trending band lists measured people');
-    assert.match(await page.locator('#trend-note').innerText(), /뉴스보드 기사 언급 수 기준 · 측정/, 'trending band names its source and time');
+    assert.match(await page.locator('#trend-note').textContent(), /뉴스보드 기사 언급 수 기준 · 측정/, 'trending band names its source and time');
     const trendLink = await page.locator('#trend-list .trend-why').first().getAttribute('href');
     assert.ok(/^https:\/\//.test(trendLink), 'trending reason links its source article: ' + trendLink);
 
@@ -348,3 +348,4 @@ check().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 }).finally(() => server && server.kill());
+
