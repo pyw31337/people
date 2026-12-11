@@ -1,6 +1,6 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-11T20:42:48.459250+09:00",
+  "generated_at": "2026-12-11T22:05:48.891439+09:00",
   "total_people": 120270,
   "with_photo_count": 9969,
   "with_wikiquote_count": 1548,
@@ -14,11 +14,11 @@
     "science_nobel": 677,
     "corporate": 3342,
     "medical_professionals": 1466,
-    "public": 47559,
+    "public": 47551,
     "political": 20120,
     "sports": 2979,
-    "science": 2622,
-    "legal": 2155,
+    "science": 2623,
+    "legal": 2162,
     "business": 1029,
     "academic": 189,
     "medical": 156
@@ -8830,8 +8830,8 @@
           "id": "wd-Q8057843",
           "name": "장영태",
           "category": "science",
-          "role": "연구원",
-          "org": "National University of Singapore Faculty of Science",
+          "role": "화학자, 연구원",
+          "org": "싱가포르 국립 대학, National University of Singapore Faculty of Science",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Young-Tae_Chang_%EC%9E%A5%EC%98%81%ED%83%9C.jpg?width=320"
         },
         {
@@ -10288,7 +10288,7 @@
           "id": "wd-Q484489",
           "name": "키메라",
           "category": "culture",
-          "role": "가수, 오페라 가수",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kimera_1985.jpg?width=320"
         },
@@ -17268,7 +17268,7 @@
           "id": "wd-Q195795",
           "name": "현제명",
           "category": "culture",
-          "role": "가수, 작곡가",
+          "role": "가수",
           "org": "연세대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%ED%98%84%EC%A0%9C%EB%AA%85.jpg?width=320"
         },
@@ -17378,7 +17378,7 @@
           "id": "wd-Q483574",
           "name": "윤손하",
           "category": "culture",
-          "role": "영화 배우, 가수",
+          "role": "가수",
           "org": "",
           "photo": ""
         },
@@ -18044,8 +18044,8 @@
           "id": "wd-Q11266650",
           "name": "이종원",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "릿쿄 대학",
+          "role": "정치학자, 역사가",
+          "org": "도호쿠 대학, 릿쿄 대학",
           "photo": ""
         },
         {
@@ -18274,8 +18274,8 @@
           "id": "wd-Q6450012",
           "name": "곽경섭",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "인하대학교",
+          "role": "학자, 전기공학자",
+          "org": "Hughes Communications, 인하대학교",
           "photo": ""
         },
         {
@@ -24176,7 +24176,7 @@
           "id": "wd-Q484710",
           "name": "테이",
           "category": "culture",
-          "role": "배우, 가수",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ulsan_soccer_tei.jpg?width=320"
         },
@@ -27226,7 +27226,7 @@
           "id": "wd-Q488429",
           "name": "조용필",
           "category": "showrunners_pds",
-          "role": "가수, 작곡가",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cho_Yong-pil_from_acrofan.jpg?width=320"
         },
@@ -29706,7 +29706,7 @@
           "id": "wd-Q484216",
           "name": "나훈아",
           "category": "showrunners_pds",
-          "role": "가수, 영화 배우",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%82%98%ED%9B%88%EC%95%84_%EC%BD%98%EC%84%9C%ED%8A%B8_%ED%9B%84%EA%B8%B0.jpg?width=320"
         },
@@ -30300,7 +30300,7 @@
           "id": "wd-Q482734",
           "name": "조PD",
           "category": "showrunners_pds",
-          "role": "가수, 래퍼",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cho_PD.jpg?width=320"
         },
@@ -32832,8 +32832,8 @@
           "id": "wd-Q11487592",
           "name": "장용철",
           "category": "science",
-          "role": "연구원",
-          "org": "무로란 공업대학",
+          "role": "학자, 연구원",
+          "org": "무로란 공업대학, 센트럴 플로리다 대학교",
           "photo": ""
         },
         {
@@ -33306,7 +33306,7 @@
           "id": "wd-Q6362166",
           "name": "신강근",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "과학자, 대학 교수",
           "org": "미시간 대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KangShinImg.gif?width=320"
         },
@@ -36780,7 +36780,7 @@
           "id": "wd-Q196073",
           "name": "임형주",
           "category": "culture",
-          "role": "가수, 오페라 가수",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Popera_Tenor_Singer_Lim_Hyung-joo_%EC%9E%84%ED%98%95%EC%A3%BC.jpg?width=320"
         },
@@ -37640,8 +37640,8 @@
           "id": "wd-Q15995240",
           "name": "김성호",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "Duke University Department of Biochemistry",
+          "role": "crystallographer, biophysicist",
+          "org": "매사추세츠 공과대학교, 캘리포니아 대학교 버클리",
           "photo": ""
         },
         {
@@ -38680,7 +38680,7 @@
           "id": "wd-Q303805",
           "name": "VERBAL",
           "category": "showrunners_pds",
-          "role": "래퍼, 가수",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Teriyaki_Boyz_VERBAL_crop.jpg?width=320"
         },
@@ -40790,7 +40790,7 @@
           "id": "wd-Q489103",
           "name": "브라이언",
           "category": "culture",
-          "role": "가수, 래퍼",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Brian_Joo_%282%29%2C_2024_%28cropped%29.jpg?width=320"
         },
@@ -40821,7 +40821,7 @@
         {
           "id": "wd-Q10559428",
           "name": "김정한",
-          "category": "public",
+          "category": "science",
           "role": "수학자",
           "org": "연세대학교",
           "photo": ""
@@ -42214,8 +42214,8 @@
           "id": "wd-Q6450012",
           "name": "곽경섭",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "인하대학교",
+          "role": "학자, 전기공학자",
+          "org": "Hughes Communications, 인하대학교",
           "photo": ""
         },
         {
@@ -43008,8 +43008,8 @@
           "id": "wd-Q12601620",
           "name": "석주선",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "세종대학교",
+          "role": "folklorist, 대학 교수",
+          "org": "동덕여자대학교, 단국대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%84%9D%EC%A3%BC%EC%84%A0_%EC%84%A0%EC%83%9D.jpg?width=320"
         },
         {
@@ -53902,7 +53902,7 @@
           "id": "wd-Q489517",
           "name": "박명수",
           "category": "culture",
-          "role": "가수, 작곡가 겸 작사가",
+          "role": "가수",
           "org": "국민의힘",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Myeong-su_from_Acrofan.jpg?width=320"
         },
@@ -59932,7 +59932,7 @@
           "id": "wd-Q303805",
           "name": "VERBAL",
           "category": "showrunners_pds",
-          "role": "래퍼, 가수",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Teriyaki_Boyz_VERBAL_crop.jpg?width=320"
         },
@@ -62150,7 +62150,7 @@
           "id": "wd-Q488429",
           "name": "조용필",
           "category": "showrunners_pds",
-          "role": "가수, 작곡가",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cho_Yong-pil_from_acrofan.jpg?width=320"
         },
@@ -63284,8 +63284,8 @@
           "id": "wd-Q12613065",
           "name": "이항녕",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "동아대학교",
+          "role": "대학 교수, 법학자",
+          "org": "동아대학교, 고려대학교",
           "photo": ""
         },
         {
@@ -65238,7 +65238,7 @@
           "id": "wd-Q488600",
           "name": "문희준",
           "category": "showrunners_pds",
-          "role": "가수, 배우",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%28%28TV10%29_%EB%AC%B8%ED%9D%AC%EC%A4%80%EC%9D%B4_%EB%B0%9D%ED%9E%8C_%EC%86%8C%EC%9C%A8%EA%B3%BC%EC%9D%98_%EA%B2%B0%ED%98%BC_%EC%86%8C%EA%B0%90_%28feat._%ED%81%AC%EB%A0%88%EC%9A%A9%ED%8C%9D_%EB%B9%A0%EB%B9%A0%EB%B9%A0%29_1m14s.jpg?width=320"
         },
@@ -66644,8 +66644,8 @@
           "id": "wd-Q15995240",
           "name": "김성호",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "Duke University Department of Biochemistry",
+          "role": "crystallographer, biophysicist",
+          "org": "매사추세츠 공과대학교, 캘리포니아 대학교 버클리",
           "photo": ""
         },
         {
@@ -77892,7 +77892,7 @@
           "id": "wd-Q10855896",
           "name": "김진의",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "물리학자, 이론물리학자",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KimJE.JPG?width=320"
         },

@@ -1,12 +1,12 @@
 {
   "schema": "lets_observability_v1",
-  "run_id": "people-20261211T120341Z",
-  "observed_at": "2026-12-11T12:03:41.880381+00:00",
+  "run_id": "people-20261211T132704Z",
+  "observed_at": "2026-12-11T13:27:04.490939+00:00",
   "service_id": "people",
   "source": "wikidata_wikipedia_elite_pipeline",
   "stages": {
     "collect": {
-      "last_success_at": "2026-12-11T21:03:41.826251+09:00",
+      "last_success_at": "2026-12-11T22:27:04.436887+09:00",
       "status": "success",
       "ok": 50,
       "artifact": true,
@@ -37,7 +37,7 @@
     "initial_queries_added": 0
   },
   "artifacts": {
-    "raw": "c91635260bcd147bd759607f1c9507f52e0b5c63fb0df5ac6d12ed833f840090"
+    "raw": "85f8e89a018d743b998a074186d372f2785018ca94a3252060ca93d4d4c1b17b"
   },
   "note": "Wikidata global notables, Wikipedia Korean medical/political figures, and elite network clusters."
 }
