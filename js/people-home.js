@@ -130,6 +130,7 @@ async function init() {
     renderFilters();
     renderPicks();
     render();
+    if (state.q) byId('directory')?.scrollIntoView();
   } catch {
     countLine.textContent = '목록을 불러오지 못했습니다';
     countNote.textContent = '';
@@ -148,11 +149,11 @@ function showScope() {
   const total = facets?.total ?? site?.counts?.profiles ?? 0;
   const date = site?.observed_at ? new Date(site.observed_at) : null;
   const stamp = date && Number.isFinite(date.valueOf())
-    ? new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', timeZone: 'Asia/Seoul' }).format(date) : '';
+    ? new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' }).format(date) : '';
   const scope = byId('scope');
   scope.replaceChildren();
   scope.append('이름이 확인된 공개 인물 ', element('b', total.toLocaleString('ko-KR')), '명');
-  if (stamp) scope.append(' ', infoTip('데이터 기준 ' + stamp, '데이터 기준일'));
+  if (stamp) scope.append(' ', infoTip('인물 원장 기준 ' + stamp, '데이터 기준일'));
   const hero = byId('hero-count');
   if (hero && total) hero.textContent = total.toLocaleString('ko-KR');
 }
@@ -408,7 +409,7 @@ function renderStems(stems) {
   const total = (value, listed) => (value || 0).toLocaleString('ko-KR') + '줄기' + (listed ? ` · 상위 ${listed.toLocaleString('ko-KR')}개` : '');
   byId('school-total').textContent = total(stems.school_total, stems.school_listed);
   byId('region-total').textContent = total(stems.region_total, stems.region_listed);
-  byId('clusters').hidden = !(schools.children.length || regions.children.length);
+  syncBands();
 }
 
 async function loadStems() {
@@ -467,7 +468,7 @@ async function loadCareerBand() {
       box.append(button);
     }
     renderCareerPeople();
-    byId('career-band').hidden = false;
+    syncBands();
   } catch {
     /* 이력 밴드는 보조다. 자료가 없으면 디렉터리는 그대로 동작한다. */
   }
@@ -532,6 +533,16 @@ function searching() {
   return Boolean(state.q || state.categories.size || state.birth || state.edu || state.org || state.orgYear || state.photo || state.sort !== 'rank');
 }
 
+/* 검색 중에는 '줄기로 찾기'·'이력으로 찾기' 밴드를 접는다 — 그렇지 않으면
+   검색 결과가 두 밴드 아래 페이지 맨 아래쪽에 밀려 스크롤을 많이 내려야 보인다.
+   검색 조건이 사라지면 밴드는 다시 펼쳐진다. */
+function syncBands() {
+  const clusters = byId('clusters');
+  if (clusters) clusters.hidden = searching() || !(byId('school-clusters').children.length || byId('region-clusters').children.length);
+  const career = byId('career-band');
+  if (career) career.hidden = searching() || !careerData;
+}
+
 let orgIndexPromise;
 
 /* 검색어와 이름이 맞는 기업·단체를 인물 목록 위에 함께 보여 준다(기업·단체도 상단 검색에서 조회). */
@@ -570,6 +581,7 @@ async function renderOrgHits() {
 }
 
 function render() {
+  syncBands();
   picks.hidden = searching() || state.page !== 1;
   renderOrgHits();
   const visible = renderList();
@@ -859,7 +871,8 @@ function bindChrome() {
     state.page = 1;
     syncURL(true);
     render();
-    byId('result-heading').focus();
+    byId('directory')?.scrollIntoView({ block: 'start' });
+    byId('result-heading').focus({ preventScroll: true });
   });
   byId('clear-query').addEventListener('click', () => {
     query.value = '';
