@@ -76,7 +76,7 @@
    (구판의 "헤더 검색창 협소" 근거는 구 헤더 기준이라 폐기 — 현재 헤더에
    검색창이 없고, gosearch 폼은 헤더 아래 전폭이다.)
    수정 후(≤359px): 필터 버튼을 아이콘만으로 축소해 네비·계정에 폭을 준다.
-   .count 배지는 자체 font-size:11px라 font-size:0의 영향을 받지 않고 보인다.
+   .count 배지는 자체 font-size:12px라 font-size:0의 영향을 받지 않고 보인다.
    계산: 필터 약 70px → 약 44px로 약 26px 확보. */
 @media (max-width: 359px) {
   .filter-open {

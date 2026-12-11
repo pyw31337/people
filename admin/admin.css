@@ -172,7 +172,7 @@ body.locked{display:grid;place-items:center}
 
 /* ---------- chart */
 .chart{width:100%;height:auto;display:block}
-.chart text{font-size:11px;fill:var(--mute);font-family:inherit}
+.chart text{font-size:12px;fill:var(--mute);font-family:inherit}
 
 /* ---------- dialog */
 .dlg{border:0;border-radius:16px;padding:32px;width:min(420px,calc(100% - 32px));margin:auto;box-shadow:0 40px 90px -30px rgba(0,0,0,.45)}

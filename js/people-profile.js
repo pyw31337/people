@@ -700,7 +700,7 @@ function privateSection(person) {
   const facts = privateData.facts || {};
   const block = section('s-private', '비공개 원장', '렛츠피플 계정으로 로그인한 본인에게만 표시됩니다.');
   const badge = element('span', TIER, 'tier');
-  badge.style.cssText = 'font-size:11px;font-weight:800;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:2px 8px;justify-self:start';
+  badge.style.cssText = 'font-size:12px;font-weight:800;color:#b45309;background:#fff7ed;border:1px solid #fed7aa;border-radius:999px;padding:2px 8px;justify-self:start';
   block.append(badge);
   const asset = facts.asset || [];
   const crime = facts.crime || [];
