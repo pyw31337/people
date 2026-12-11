@@ -1,23 +1,23 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-10T17:43:54.999620+09:00",
-  "total_people": 120266,
-  "with_photo_count": 9968,
+  "generated_at": "2026-12-11T10:13:29.226685+09:00",
+  "total_people": 120268,
+  "with_photo_count": 9969,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2760,
   "domain_breakdown": {
     "writers_screenplay": 1428,
     "showrunners_pds": 1931,
-    "culture": 14661,
+    "culture": 14663,
     "broadcasters_mcs": 1438,
     "politics_policy": 18514,
     "science_nobel": 677,
     "corporate": 3342,
     "medical_professionals": 1466,
-    "public": 47559,
+    "public": 47558,
     "political": 20120,
     "sports": 2979,
-    "science": 2622,
+    "science": 2623,
     "legal": 2155,
     "business": 1029,
     "academic": 189,
@@ -28,7 +28,7 @@
   "alumni_clusters": [
     {
       "cluster": "서울대학교",
-      "count": 1374,
+      "count": 1376,
       "members": [
         {
           "id": "wd-Q16090635",
@@ -30799,6 +30799,188 @@
       ]
     },
     {
+      "cluster": "캘리포니아 공과대학교",
+      "count": 22,
+      "members": [
+        {
+          "id": "wd-Q101740",
+          "name": "브누아 만델브로",
+          "category": "science_nobel",
+          "role": "수학자, 교수",
+          "org": "대학 캠퍼스",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Benoit_Mandelbrot_mg_1804-d.jpg?width=320"
+        },
+        {
+          "id": "wd-Q189081",
+          "name": "하워드 휴스",
+          "category": "showrunners_pds",
+          "role": "영화 프로듀서, 영화 감독",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Howard_Hughes_1938_%28cropped%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q493956",
+          "name": "앤드리아 M. 게즈",
+          "category": "science_nobel",
+          "role": "대학 교수, 수학자",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Andrea_Ghez_%28cropped1%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q243969",
+          "name": "고든 무어",
+          "category": "corporate",
+          "role": "글로벌 인물",
+          "org": "캘리포니아 대학교 버클리",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Former_Intel_CEO_Gordon_Moore_in_his_cubicle.jpg?width=320"
+        },
+        {
+          "id": "wd-Q903471",
+          "name": "마틴 카플러스",
+          "category": "science_nobel",
+          "role": "대학 교수, biophysicist",
+          "org": "컬럼비아 대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Martin_Karplus_Nobel_Prize_22_2013.jpg?width=320"
+        },
+        {
+          "id": "wd-Q108886",
+          "name": "해리슨 슈미트",
+          "category": "science_nobel",
+          "role": "지질학자, 대학 교수",
+          "org": "위스콘신 대학교 매디슨",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Harrison_H._Schmitt.jpg?width=320"
+        },
+        {
+          "id": "wd-Q18686107",
+          "name": "페이페이 리",
+          "category": "science_nobel",
+          "role": "대학 교수",
+          "org": "Radical Ventures",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Fei-Fei_Li_at_AI_for_Good_2017.jpg?width=320"
+        },
+        {
+          "id": "wd-Q548185",
+          "name": "Moshe Arens",
+          "category": "science_nobel",
+          "role": "외교관, 대학 교수",
+          "org": "하이파 대학교, 테크니온",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Moshe_Arens.jpg?width=320"
+        },
+        {
+          "id": "wd-Q358931",
+          "name": "Garrett Reisman",
+          "category": "corporate",
+          "role": "글로벌 인물",
+          "org": "미국 항공 우주국",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Garrettreismanv2.jpg?width=320"
+        },
+        {
+          "id": "wd-Q88243679",
+          "name": "김건우",
+          "category": "science_nobel",
+          "role": "물리학자",
+          "org": "기초과학연구원, 고등과학원",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q58468107",
+          "name": "김준곤",
+          "category": "science",
+          "role": "연구원",
+          "org": "고려대학교, 포항공과대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q90654046",
+          "name": "글로리아 최",
+          "category": "science_nobel",
+          "role": "신경과학자, neuroimmunologist",
+          "org": "매사추세츠 공과대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/American_neuroscientist_and_neuroimmunologist_Gloria_Choi.jpg?width=320"
+        },
+        {
+          "id": "wd-Q16214866",
+          "name": "함돈희",
+          "category": "science_nobel",
+          "role": "기술자, 과학자",
+          "org": "하버드 대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q123999836",
+          "name": "김호기",
+          "category": "science_nobel",
+          "role": "과학자",
+          "org": "한국과학기술원, 한무숙문학관",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q60406339",
+          "name": "송재원",
+          "category": "science_nobel",
+          "role": "물리학자",
+          "org": "한국과학기술원, 고등과학원",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q65041480",
+          "name": "심상철",
+          "category": "science",
+          "role": "화학자",
+          "org": "한국과학기술원",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q57219588",
+          "name": "Seung Koo Shin",
+          "category": "science",
+          "role": "연구원",
+          "org": "포항공과대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q113975343",
+          "name": "Wonyong Lee",
+          "category": "science_nobel",
+          "role": "물리학자, 대학 교수",
+          "org": "컬럼비아 대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q59674766",
+          "name": "조강우",
+          "category": "science",
+          "role": "연구원",
+          "org": "한국과학기술연구원, 포항공과대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q88770180",
+          "name": "태기융",
+          "category": "science",
+          "role": "연구원",
+          "org": "광주과학기술원",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q104573408",
+          "name": "허준렬",
+          "category": "science",
+          "role": "연구원",
+          "org": "캘리포니아 공과대학교, 하버드 의학대학원",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q48349301",
+          "name": "홍순혁",
+          "category": "science",
+          "role": "화학자",
+          "org": "서울대학교, 한국과학기술원",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "매탄고등학교",
       "count": 22,
       "members": [
@@ -31704,180 +31886,6 @@
           "category": "legal",
           "role": "변호사",
           "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "캘리포니아 공과대학교",
-      "count": 21,
-      "members": [
-        {
-          "id": "wd-Q101740",
-          "name": "브누아 만델브로",
-          "category": "science_nobel",
-          "role": "수학자, 교수",
-          "org": "대학 캠퍼스",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Benoit_Mandelbrot_mg_1804-d.jpg?width=320"
-        },
-        {
-          "id": "wd-Q189081",
-          "name": "하워드 휴스",
-          "category": "showrunners_pds",
-          "role": "영화 프로듀서, 영화 감독",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Howard_Hughes_1938_%28cropped%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q493956",
-          "name": "앤드리아 M. 게즈",
-          "category": "science_nobel",
-          "role": "대학 교수, 수학자",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Andrea_Ghez_%28cropped1%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q243969",
-          "name": "고든 무어",
-          "category": "corporate",
-          "role": "글로벌 인물",
-          "org": "캘리포니아 대학교 버클리",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Former_Intel_CEO_Gordon_Moore_in_his_cubicle.jpg?width=320"
-        },
-        {
-          "id": "wd-Q903471",
-          "name": "마틴 카플러스",
-          "category": "science_nobel",
-          "role": "대학 교수, biophysicist",
-          "org": "컬럼비아 대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Martin_Karplus_Nobel_Prize_22_2013.jpg?width=320"
-        },
-        {
-          "id": "wd-Q108886",
-          "name": "해리슨 슈미트",
-          "category": "science_nobel",
-          "role": "지질학자, 대학 교수",
-          "org": "위스콘신 대학교 매디슨",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Harrison_H._Schmitt.jpg?width=320"
-        },
-        {
-          "id": "wd-Q18686107",
-          "name": "페이페이 리",
-          "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "Radical Ventures",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Fei-Fei_Li_at_AI_for_Good_2017.jpg?width=320"
-        },
-        {
-          "id": "wd-Q548185",
-          "name": "Moshe Arens",
-          "category": "science_nobel",
-          "role": "외교관, 대학 교수",
-          "org": "하이파 대학교, 테크니온",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Moshe_Arens.jpg?width=320"
-        },
-        {
-          "id": "wd-Q358931",
-          "name": "Garrett Reisman",
-          "category": "corporate",
-          "role": "글로벌 인물",
-          "org": "미국 항공 우주국",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Garrettreismanv2.jpg?width=320"
-        },
-        {
-          "id": "wd-Q88243679",
-          "name": "김건우",
-          "category": "science_nobel",
-          "role": "물리학자",
-          "org": "기초과학연구원, 고등과학원",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q58468107",
-          "name": "김준곤",
-          "category": "science",
-          "role": "연구원",
-          "org": "고려대학교, 포항공과대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q90654046",
-          "name": "글로리아 최",
-          "category": "science_nobel",
-          "role": "신경과학자, neuroimmunologist",
-          "org": "매사추세츠 공과대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/American_neuroscientist_and_neuroimmunologist_Gloria_Choi.jpg?width=320"
-        },
-        {
-          "id": "wd-Q16214866",
-          "name": "함돈희",
-          "category": "science_nobel",
-          "role": "기술자, 과학자",
-          "org": "하버드 대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q123999836",
-          "name": "김호기",
-          "category": "science_nobel",
-          "role": "과학자",
-          "org": "한국과학기술원, 한무숙문학관",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q60406339",
-          "name": "송재원",
-          "category": "science_nobel",
-          "role": "물리학자",
-          "org": "한국과학기술원, 고등과학원",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q65041480",
-          "name": "심상철",
-          "category": "science",
-          "role": "화학자",
-          "org": "한국과학기술원",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q57219588",
-          "name": "Seung Koo Shin",
-          "category": "science",
-          "role": "연구원",
-          "org": "포항공과대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q113975343",
-          "name": "Wonyong Lee",
-          "category": "science_nobel",
-          "role": "물리학자, 대학 교수",
-          "org": "컬럼비아 대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q59674766",
-          "name": "조강우",
-          "category": "science",
-          "role": "연구원",
-          "org": "한국과학기술연구원, 포항공과대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q88770180",
-          "name": "태기융",
-          "category": "science",
-          "role": "연구원",
-          "org": "광주과학기술원",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q104573408",
-          "name": "허준렬",
-          "category": "science",
-          "role": "연구원",
-          "org": "캘리포니아 공과대학교, 하버드 의학대학원",
           "photo": ""
         }
       ]
@@ -49118,7 +49126,7 @@
   "regional_clusters": [
     {
       "cluster": "서울특별시",
-      "count": 3172,
+      "count": 3173,
       "members": [
         {
           "id": "wd-Q80758",
@@ -49530,7 +49538,7 @@
     },
     {
       "cluster": "부산광역시",
-      "count": 994,
+      "count": 993,
       "members": [
         {
           "id": "wd-Q22338877",
@@ -54061,6 +54069,212 @@
       ]
     },
     {
+      "cluster": "파주시",
+      "count": 53,
+      "members": [
+        {
+          "id": "wd-Q313968",
+          "name": "안정환",
+          "category": "corporate",
+          "role": "축구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ahn_Jung-hwan_in_November_2021.png?width=320"
+        },
+        {
+          "id": "wd-Q485911",
+          "name": "윤상현",
+          "category": "culture",
+          "role": "영화 배우, 배우",
+          "org": "국민의힘",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Shopaholic_Louis_Yoon_Sanghyun.jpg?width=320"
+        },
+        {
+          "id": "wd-Q24856315",
+          "name": "박정",
+          "category": "politics_policy",
+          "role": "정치인, 기업가",
+          "org": "고려대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%B0%95%EC%A0%95.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12610540",
+          "name": "윤후덕",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "숭실대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q494337",
+          "name": "최지우",
+          "category": "culture",
+          "role": "배우, 영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Choi_Ji-woo_in_April_2024.png?width=320"
+        },
+        {
+          "id": "wd-Q495009",
+          "name": "강지영",
+          "category": "culture",
+          "role": "가수, 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kang_Ji-young_in_February_2024.png?width=320"
+        },
+        {
+          "id": "wd-Q483062",
+          "name": "조재진",
+          "category": "corporate",
+          "role": "축구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q11255427",
+          "name": "심상정",
+          "category": "politics_policy",
+          "role": "정치인, 노동운동가",
+          "org": "인천대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Sim_Sang-jung_taking_a_commemorative_photo_with_the_Speaker_of_the_National_Assembly.jpg?width=320"
+        },
+        {
+          "id": "wd-Q486937",
+          "name": "최인영",
+          "category": "showrunners_pds",
+          "role": "축구 선수, 축구 감독",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q486041",
+          "name": "조영증",
+          "category": "showrunners_pds",
+          "role": "축구 선수, 축구 감독",
+          "org": "한국스탠다드차타드은행",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q130884",
+          "name": "황광희",
+          "category": "culture",
+          "role": "영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KBS_N_%27%EC%B2%AD%EC%B6%98%ED%95%98%EB%9D%BC%27_%EB%B0%A9%EC%86%A1_%EA%B8%B0%EB%85%90_%EA%B8%B0%EC%9E%90%EA%B0%84%EB%8B%B4%ED%9A%8C_%28%ED%99%A9%EA%B4%91%ED%9D%AC%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q495886",
+          "name": "김용세",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q496615",
+          "name": "최창무",
+          "category": "corporate",
+          "role": "신부, 사교",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q73583857",
+          "name": "정승기",
+          "category": "public",
+          "role": "스켈레톤 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2021-02-12_4th_run_Men%27s_Skeleton_%28Bobsleigh_%26_Skeleton_World_Championships_Altenberg_2021%29_by_Sandro_Halank%E2%80%93010.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12610212",
+          "name": "윤도현",
+          "category": "culture",
+          "role": "가수, 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoon_Do-Hyun_from_acrofan.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12587067",
+          "name": "김기준",
+          "category": "politics_policy",
+          "role": "노동운동가, 정치인",
+          "org": "민주통합당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16091079",
+          "name": "이재창",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "한나라당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q63166800",
+          "name": "공호원",
+          "category": "public",
+          "role": "축구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q30006465",
+          "name": "김종섭",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/P1Harmony_JONG_SEOB_2022.08.06_The_K-pop_Stars_Radio.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12596628",
+          "name": "박명근",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "민주자유당",
+          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/%EB%B0%95%EB%AA%85%EA%B7%BC_%EC%9D%98%EC%9B%90.jpg/500px-%EB%B0%95%EB%AA%85%EA%B7%BC_%EC%9D%98%EC%9B%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "id": "wd-Q4750215",
+          "name": "안상현",
+          "category": "public",
+          "role": "축구 선수",
+          "org": "새천년민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ahn_Sang-Hyun.jpg?width=320"
+        },
+        {
+          "id": "wd-Q16233958",
+          "name": "이미쉘",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/150904_Michelle_Lee_performing_I_Can_Sing.png?width=320"
+        },
+        {
+          "id": "wd-Q12616868",
+          "name": "조소앙",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "사회당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A1%B0%EC%86%8C%EC%95%99.jpg?width=320"
+        },
+        {
+          "id": "wd-Q16214032",
+          "name": "김은중",
+          "category": "writers_screenplay",
+          "role": "아동 문학가, 작가",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16080937",
+          "name": "노현송",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "울산대학교",
+          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%EB%85%B8%ED%98%84%EC%86%A1-%EA%B0%95%EC%84%9C%EA%B5%AC%EC%B2%AD.jpg/500px-%EB%85%B8%ED%98%84%EC%86%A1-%EA%B0%95%EC%84%9C%EA%B5%AC%EC%B2%AD.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ]
+    },
+    {
       "cluster": "강릉시",
       "count": 53,
       "members": [
@@ -54262,212 +54476,6 @@
           "category": "public",
           "role": "축구 선수",
           "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "파주시",
-      "count": 52,
-      "members": [
-        {
-          "id": "wd-Q313968",
-          "name": "안정환",
-          "category": "corporate",
-          "role": "축구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ahn_Jung-hwan_in_November_2021.png?width=320"
-        },
-        {
-          "id": "wd-Q24856315",
-          "name": "박정",
-          "category": "politics_policy",
-          "role": "정치인, 기업가",
-          "org": "고려대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%B0%95%EC%A0%95.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12610540",
-          "name": "윤후덕",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "숭실대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q494337",
-          "name": "최지우",
-          "category": "culture",
-          "role": "배우, 영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Choi_Ji-woo_in_April_2024.png?width=320"
-        },
-        {
-          "id": "wd-Q495009",
-          "name": "강지영",
-          "category": "culture",
-          "role": "가수, 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kang_Ji-young_in_February_2024.png?width=320"
-        },
-        {
-          "id": "wd-Q483062",
-          "name": "조재진",
-          "category": "corporate",
-          "role": "축구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q11255427",
-          "name": "심상정",
-          "category": "politics_policy",
-          "role": "정치인, 노동운동가",
-          "org": "인천대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Sim_Sang-jung_taking_a_commemorative_photo_with_the_Speaker_of_the_National_Assembly.jpg?width=320"
-        },
-        {
-          "id": "wd-Q486937",
-          "name": "최인영",
-          "category": "showrunners_pds",
-          "role": "축구 선수, 축구 감독",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q486041",
-          "name": "조영증",
-          "category": "showrunners_pds",
-          "role": "축구 선수, 축구 감독",
-          "org": "한국스탠다드차타드은행",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q130884",
-          "name": "황광희",
-          "category": "culture",
-          "role": "영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KBS_N_%27%EC%B2%AD%EC%B6%98%ED%95%98%EB%9D%BC%27_%EB%B0%A9%EC%86%A1_%EA%B8%B0%EB%85%90_%EA%B8%B0%EC%9E%90%EA%B0%84%EB%8B%B4%ED%9A%8C_%28%ED%99%A9%EA%B4%91%ED%9D%AC%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q495886",
-          "name": "김용세",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q496615",
-          "name": "최창무",
-          "category": "corporate",
-          "role": "신부, 사교",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q73583857",
-          "name": "정승기",
-          "category": "public",
-          "role": "스켈레톤 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2021-02-12_4th_run_Men%27s_Skeleton_%28Bobsleigh_%26_Skeleton_World_Championships_Altenberg_2021%29_by_Sandro_Halank%E2%80%93010.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12610212",
-          "name": "윤도현",
-          "category": "culture",
-          "role": "가수, 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoon_Do-Hyun_from_acrofan.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12587067",
-          "name": "김기준",
-          "category": "politics_policy",
-          "role": "노동운동가, 정치인",
-          "org": "민주통합당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16091079",
-          "name": "이재창",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "한나라당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q63166800",
-          "name": "공호원",
-          "category": "public",
-          "role": "축구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q30006465",
-          "name": "김종섭",
-          "category": "culture",
-          "role": "가수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/P1Harmony_JONG_SEOB_2022.08.06_The_K-pop_Stars_Radio.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12596628",
-          "name": "박명근",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주자유당",
-          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/%EB%B0%95%EB%AA%85%EA%B7%BC_%EC%9D%98%EC%9B%90.jpg/500px-%EB%B0%95%EB%AA%85%EA%B7%BC_%EC%9D%98%EC%9B%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "id": "wd-Q4750215",
-          "name": "안상현",
-          "category": "public",
-          "role": "축구 선수",
-          "org": "새천년민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ahn_Sang-Hyun.jpg?width=320"
-        },
-        {
-          "id": "wd-Q16233958",
-          "name": "이미쉘",
-          "category": "culture",
-          "role": "가수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/150904_Michelle_Lee_performing_I_Can_Sing.png?width=320"
-        },
-        {
-          "id": "wd-Q12616868",
-          "name": "조소앙",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "사회당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A1%B0%EC%86%8C%EC%95%99.jpg?width=320"
-        },
-        {
-          "id": "wd-Q16214032",
-          "name": "김은중",
-          "category": "writers_screenplay",
-          "role": "아동 문학가, 작가",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16080937",
-          "name": "노현송",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "울산대학교",
-          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/%EB%85%B8%ED%98%84%EC%86%A1-%EA%B0%95%EC%84%9C%EA%B5%AC%EC%B2%AD.jpg/500px-%EB%85%B8%ED%98%84%EC%86%A1-%EA%B0%95%EC%84%9C%EA%B5%AC%EC%B2%AD.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "id": "wd-Q16171619",
-          "name": "윤기섭",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "무소속",
           "photo": ""
         }
       ]
@@ -65111,6 +65119,172 @@
       ]
     },
     {
+      "cluster": "강남구",
+      "count": 20,
+      "members": [
+        {
+          "id": "wd-Q20150",
+          "name": "싸이",
+          "category": "corporate",
+          "role": "글로벌 인물",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/PSY%28%EC%8B%B8%EC%9D%B4%29_at_2015_Summer_K-POP_Festival.jpg?width=320"
+        },
+        {
+          "id": "wd-Q464372",
+          "name": "김소연",
+          "category": "culture",
+          "role": "영화 배우",
+          "org": "더불어민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_So-yeon_in_October_2024_02.png?width=320"
+        },
+        {
+          "id": "wd-Q28790332",
+          "name": "로운",
+          "category": "culture",
+          "role": "가수, 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/231214_Rowoon.jpg?width=320"
+        },
+        {
+          "id": "wd-Q491363",
+          "name": "김주혁",
+          "category": "culture",
+          "role": "배우, 영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/161216_%EA%B9%80%EC%A3%BC%ED%98%81_%281%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q491095",
+          "name": "주상욱",
+          "category": "culture",
+          "role": "영화 배우, 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/200103_%EC%A3%BC%EC%83%81%EC%9A%B1_%282%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q30311778",
+          "name": "이대휘",
+          "category": "showrunners_pds",
+          "role": "가수, 음악 프로듀서",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/191108_%EC%9D%B4%EB%8C%80%ED%9C%98.jpg?width=320"
+        },
+        {
+          "id": "wd-Q492997",
+          "name": "이동건",
+          "category": "culture",
+          "role": "가수, 영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/191010_%EC%9D%B4%EB%8F%99%EA%B1%B4_%281%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12616871",
+          "name": "조수민",
+          "category": "culture",
+          "role": "텔레비전 배우, 영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Soo-min_in_November_2024.png?width=320"
+        },
+        {
+          "id": "wd-Q624958",
+          "name": "김지석",
+          "category": "culture",
+          "role": "영화 배우, 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Ji-seok_in_May_2019.png?width=320"
+        },
+        {
+          "id": "wd-Q493642",
+          "name": "명세빈",
+          "category": "culture",
+          "role": "배우, 영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Myung_Se-bin_2025.png?width=320"
+        },
+        {
+          "id": "wd-Q625905",
+          "name": "박선영",
+          "category": "culture",
+          "role": "영화 배우",
+          "org": "자유선진당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Sun-young_%28South_Korean_actress%2C_born_August_21%2C_1976%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q484338",
+          "name": "이기우",
+          "category": "culture",
+          "role": "영화 배우",
+          "org": "열린우리당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/190604_%EC%9D%B4%EA%B8%B0%EC%9A%B0_%282%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q111594510",
+          "name": "이연",
+          "category": "culture",
+          "role": "배우, 텔레비전 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%E6%9D%8E%E5%A6%8D_Marie_Claire%E8%A8%AA%E5%95%8F_2022.png?width=320"
+        },
+        {
+          "id": "wd-Q111353117",
+          "name": "김민하",
+          "category": "culture",
+          "role": "배우, 텔레비전 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Min-ha_in_October_2024.png?width=320"
+        },
+        {
+          "id": "wd-Q488600",
+          "name": "문희준",
+          "category": "showrunners_pds",
+          "role": "가수, 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%28%28TV10%29_%EB%AC%B8%ED%9D%AC%EC%A4%80%EC%9D%B4_%EB%B0%9D%ED%9E%8C_%EC%86%8C%EC%9C%A8%EA%B3%BC%EC%9D%98_%EA%B2%B0%ED%98%BC_%EC%86%8C%EA%B0%90_%28feat._%ED%81%AC%EB%A0%88%EC%9A%A9%ED%8C%9D_%EB%B9%A0%EB%B9%A0%EB%B9%A0%29_1m14s.jpg?width=320"
+        },
+        {
+          "id": "wd-Q104370500",
+          "name": "정성찬",
+          "category": "culture",
+          "role": "래퍼, 가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jung_Sungchan_2024.png?width=320"
+        },
+        {
+          "id": "wd-Q56690774",
+          "name": "강후",
+          "category": "culture",
+          "role": "가수",
+          "org": "더불어민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%ED%81%B4%EB%A6%AD%EB%B9%84_%EA%B0%95%ED%9B%84.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12586893",
+          "name": "김경란",
+          "category": "broadcasters_mcs",
+          "role": "TV 사회자, 아나운서",
+          "org": "더불어민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%95%84%EB%82%98%EC%9A%B4%EC%84%9C_%EA%B9%80%EA%B2%BD%EB%9E%80%EC%9D%B4_%EB%AA%A8%EB%8D%B8%EC%9D%B8_%EA%B8%89%EB%93%B1%EC%A3%BC%EA%B2%80%EC%83%89%EA%B8%B0_%EC%9C%84%EB%84%88%ED%8C%8C%EC%9D%B8%EB%8D%94_%288s%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q133828178",
+          "name": "키야",
+          "category": "culture",
+          "role": "가수, 팝 가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/250407_Kya.png?width=320"
+        },
+        {
+          "id": "wd-Q132147277",
+          "name": "나린",
+          "category": "culture",
+          "role": "팝 가수, 가수",
+          "org": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "김포시",
       "count": 20,
       "members": [
@@ -65769,164 +65943,6 @@
           "name": "정재진",
           "category": "culture",
           "role": "배우, 영화 배우",
-          "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "강남구",
-      "count": 19,
-      "members": [
-        {
-          "id": "wd-Q20150",
-          "name": "싸이",
-          "category": "corporate",
-          "role": "글로벌 인물",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/PSY%28%EC%8B%B8%EC%9D%B4%29_at_2015_Summer_K-POP_Festival.jpg?width=320"
-        },
-        {
-          "id": "wd-Q464372",
-          "name": "김소연",
-          "category": "culture",
-          "role": "영화 배우",
-          "org": "더불어민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_So-yeon_in_October_2024_02.png?width=320"
-        },
-        {
-          "id": "wd-Q28790332",
-          "name": "로운",
-          "category": "culture",
-          "role": "가수, 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/231214_Rowoon.jpg?width=320"
-        },
-        {
-          "id": "wd-Q491363",
-          "name": "김주혁",
-          "category": "culture",
-          "role": "배우, 영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/161216_%EA%B9%80%EC%A3%BC%ED%98%81_%281%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q491095",
-          "name": "주상욱",
-          "category": "culture",
-          "role": "영화 배우, 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/200103_%EC%A3%BC%EC%83%81%EC%9A%B1_%282%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q30311778",
-          "name": "이대휘",
-          "category": "showrunners_pds",
-          "role": "가수, 음악 프로듀서",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/191108_%EC%9D%B4%EB%8C%80%ED%9C%98.jpg?width=320"
-        },
-        {
-          "id": "wd-Q492997",
-          "name": "이동건",
-          "category": "culture",
-          "role": "가수, 영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/191010_%EC%9D%B4%EB%8F%99%EA%B1%B4_%281%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12616871",
-          "name": "조수민",
-          "category": "culture",
-          "role": "텔레비전 배우, 영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Soo-min_in_November_2024.png?width=320"
-        },
-        {
-          "id": "wd-Q624958",
-          "name": "김지석",
-          "category": "culture",
-          "role": "영화 배우, 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Ji-seok_in_May_2019.png?width=320"
-        },
-        {
-          "id": "wd-Q493642",
-          "name": "명세빈",
-          "category": "culture",
-          "role": "배우, 영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Myung_Se-bin_2025.png?width=320"
-        },
-        {
-          "id": "wd-Q625905",
-          "name": "박선영",
-          "category": "culture",
-          "role": "영화 배우",
-          "org": "자유선진당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Sun-young_%28South_Korean_actress%2C_born_August_21%2C_1976%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q484338",
-          "name": "이기우",
-          "category": "culture",
-          "role": "영화 배우",
-          "org": "열린우리당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/190604_%EC%9D%B4%EA%B8%B0%EC%9A%B0_%282%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q111594510",
-          "name": "이연",
-          "category": "culture",
-          "role": "배우, 텔레비전 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%E6%9D%8E%E5%A6%8D_Marie_Claire%E8%A8%AA%E5%95%8F_2022.png?width=320"
-        },
-        {
-          "id": "wd-Q111353117",
-          "name": "김민하",
-          "category": "culture",
-          "role": "배우, 텔레비전 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Min-ha_in_October_2024.png?width=320"
-        },
-        {
-          "id": "wd-Q104370500",
-          "name": "정성찬",
-          "category": "culture",
-          "role": "래퍼, 가수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jung_Sungchan_2024.png?width=320"
-        },
-        {
-          "id": "wd-Q56690774",
-          "name": "강후",
-          "category": "culture",
-          "role": "가수",
-          "org": "더불어민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%ED%81%B4%EB%A6%AD%EB%B9%84_%EA%B0%95%ED%9B%84.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12586893",
-          "name": "김경란",
-          "category": "broadcasters_mcs",
-          "role": "TV 사회자, 아나운서",
-          "org": "더불어민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%95%84%EB%82%98%EC%9A%B4%EC%84%9C_%EA%B9%80%EA%B2%BD%EB%9E%80%EC%9D%B4_%EB%AA%A8%EB%8D%B8%EC%9D%B8_%EA%B8%89%EB%93%B1%EC%A3%BC%EA%B2%80%EC%83%89%EA%B8%B0_%EC%9C%84%EB%84%88%ED%8C%8C%EC%9D%B8%EB%8D%94_%288s%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q133828178",
-          "name": "키야",
-          "category": "culture",
-          "role": "가수, 팝 가수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/250407_Kya.png?width=320"
-        },
-        {
-          "id": "wd-Q132147277",
-          "name": "나린",
-          "category": "culture",
-          "role": "팝 가수, 가수",
           "org": "",
           "photo": ""
         }
@@ -74119,6 +74135,100 @@
       ]
     },
     {
+      "cluster": "동구",
+      "count": 11,
+      "members": [
+        {
+          "id": "wd-Q96189818",
+          "name": "박지후",
+          "category": "culture",
+          "role": "배우, 텔레비전 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Jihoo_2022_2.png?width=320"
+        },
+        {
+          "id": "wd-Q488344",
+          "name": "우영",
+          "category": "culture",
+          "role": "가수, 텔레비전 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Woo-young_at_Korea_Sale_Festa_Opening_Ceremony_in_September_2016.png?width=320"
+        },
+        {
+          "id": "wd-Q126974221",
+          "name": "반효진",
+          "category": "sports",
+          "role": "사격 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ban_Hyo-jin%2C_September_25%2C_2024%2C_Samsung_Lions_Park%2C_Daegu_0m41s.jpg?width=320"
+        },
+        {
+          "id": "wd-Q484366",
+          "name": "민효린",
+          "category": "culture",
+          "role": "영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/180928_%EB%AF%BC%ED%9A%A8%EB%A6%B0.jpg?width=320"
+        },
+        {
+          "id": "wd-Q18381077",
+          "name": "박해준",
+          "category": "culture",
+          "role": "배우, 텔레비전 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Hae-joon_at_a_Stage_Greeting_in_October_2017_2.png?width=320"
+        },
+        {
+          "id": "wd-Q12965580",
+          "name": "정우",
+          "category": "showrunners_pds",
+          "role": "배우, 영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/150215_%EC%8E%84%EC%8B%9C%EB%B4%89_%EB%B6%80%EC%82%B0_%EB%AC%B4%EB%8C%80%EC%9D%B8%EC%82%AC_%EC%A0%95%EC%9A%B0.jpg?width=320"
+        },
+        {
+          "id": "wd-Q106518625",
+          "name": "재이",
+          "category": "culture",
+          "role": "래퍼, 가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/J_%28STAYC%29_220430.jpg?width=320"
+        },
+        {
+          "id": "wd-Q117133776",
+          "name": "장시영",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/260726_FC_%EC%84%9C%EC%9A%B8_vs_%EC%9A%B8%EC%82%B0_%28%EC%9E%A5%EC%8B%9C%EC%98%81%29_2.jpg?width=320"
+        },
+        {
+          "id": "wd-Q97214793",
+          "name": "김초희",
+          "category": "showrunners_pds",
+          "role": "영화 감독, 영화 프로듀서",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12605207",
+          "name": "아마츄어증폭기",
+          "category": "culture",
+          "role": "싱어송라이터",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q80126993",
+          "name": "조주은",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "괴산군",
       "count": 11,
       "members": [
@@ -74927,92 +75037,6 @@
           "name": "이연우",
           "category": "writers_screenplay",
           "role": "시인",
-          "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "동구",
-      "count": 10,
-      "members": [
-        {
-          "id": "wd-Q96189818",
-          "name": "박지후",
-          "category": "culture",
-          "role": "배우, 텔레비전 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Jihoo_2022_2.png?width=320"
-        },
-        {
-          "id": "wd-Q126974221",
-          "name": "반효진",
-          "category": "sports",
-          "role": "사격 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ban_Hyo-jin%2C_September_25%2C_2024%2C_Samsung_Lions_Park%2C_Daegu_0m41s.jpg?width=320"
-        },
-        {
-          "id": "wd-Q484366",
-          "name": "민효린",
-          "category": "culture",
-          "role": "영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/180928_%EB%AF%BC%ED%9A%A8%EB%A6%B0.jpg?width=320"
-        },
-        {
-          "id": "wd-Q18381077",
-          "name": "박해준",
-          "category": "culture",
-          "role": "배우, 텔레비전 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Hae-joon_at_a_Stage_Greeting_in_October_2017_2.png?width=320"
-        },
-        {
-          "id": "wd-Q12965580",
-          "name": "정우",
-          "category": "showrunners_pds",
-          "role": "배우, 영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/150215_%EC%8E%84%EC%8B%9C%EB%B4%89_%EB%B6%80%EC%82%B0_%EB%AC%B4%EB%8C%80%EC%9D%B8%EC%82%AC_%EC%A0%95%EC%9A%B0.jpg?width=320"
-        },
-        {
-          "id": "wd-Q106518625",
-          "name": "재이",
-          "category": "culture",
-          "role": "래퍼, 가수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/J_%28STAYC%29_220430.jpg?width=320"
-        },
-        {
-          "id": "wd-Q117133776",
-          "name": "장시영",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/260726_FC_%EC%84%9C%EC%9A%B8_vs_%EC%9A%B8%EC%82%B0_%28%EC%9E%A5%EC%8B%9C%EC%98%81%29_2.jpg?width=320"
-        },
-        {
-          "id": "wd-Q97214793",
-          "name": "김초희",
-          "category": "showrunners_pds",
-          "role": "영화 감독, 영화 프로듀서",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12605207",
-          "name": "아마츄어증폭기",
-          "category": "culture",
-          "role": "싱어송라이터",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q80126993",
-          "name": "조주은",
-          "category": "culture",
-          "role": "가수",
           "org": "",
           "photo": ""
         }
@@ -82743,6 +82767,44 @@
       ]
     },
     {
+      "cluster": "은평구",
+      "count": 4,
+      "members": [
+        {
+          "id": "wd-Q9006285",
+          "name": "안재현",
+          "category": "culture",
+          "role": "배우, 모델",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%E2%80%9C%EC%9E%98%EC%83%9D%EA%B9%80_%EB%81%9D%ED%8C%90%EC%99%95%E2%80%9D%E2%80%A6%EC%95%88%EC%9E%AC%ED%98%84%2C_%ED%95%98%EC%96%80_%EB%B1%80%ED%8C%8C%EC%9D%B4%EC%96%B4_%EB%B9%84%EC%A3%BC%EC%96%BC.jpg?width=320"
+        },
+        {
+          "id": "wd-Q483179",
+          "name": "박중훈",
+          "category": "showrunners_pds",
+          "role": "영화 배우, 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%B0%95%EC%A4%91%ED%9B%88_KBSView_02.png?width=320"
+        },
+        {
+          "id": "wd-Q97301241",
+          "name": "함원진",
+          "category": "culture",
+          "role": "배우, 가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/220708_Ham_Won-jin.jpg?width=320"
+        },
+        {
+          "id": "wd-Q43089410",
+          "name": "홍주찬",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/191209_%ED%99%8D%EC%A3%BC%EC%B0%AC.jpg?width=320"
+        }
+      ]
+    },
+    {
       "cluster": "경상도",
       "count": 4,
       "members": [
@@ -83041,44 +83103,6 @@
           "name": "김비오",
           "category": "politics_policy",
           "role": "정치인",
-          "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "노원구",
-      "count": 4,
-      "members": [
-        {
-          "id": "wd-Q6694102",
-          "name": "차예련",
-          "category": "culture",
-          "role": "영화 배우, 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/191017_%EC%B0%A8%EC%98%88%EB%A0%A8.jpg?width=320"
-        },
-        {
-          "id": "wd-Q18605670",
-          "name": "이유영",
-          "category": "culture",
-          "role": "배우, 영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%27%EC%A0%9C24%ED%9A%8C_%EB%B6%80%EC%82%B0%EA%B5%AD%EC%A0%9C%EC%98%81%ED%99%94%EC%A0%9C%27_%EC%9D%B4%EC%9C%A0%EC%98%81.jpg?width=320"
-        },
-        {
-          "id": "wd-Q125865775",
-          "name": "도훈",
-          "category": "culture",
-          "role": "가수, 팝 가수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/DOHOON_of_TWS_at_Commencement_20240208.png?width=320"
-        },
-        {
-          "id": "wd-Q12613862",
-          "name": "임성은",
-          "category": "culture",
-          "role": "가수",
           "org": "",
           "photo": ""
         }
