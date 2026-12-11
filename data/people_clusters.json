@@ -1,13 +1,13 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-11T10:13:29.226685+09:00",
-  "total_people": 120268,
+  "generated_at": "2026-12-11T18:58:29.240361+09:00",
+  "total_people": 120270,
   "with_photo_count": 9969,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2760,
   "domain_breakdown": {
     "writers_screenplay": 1428,
-    "showrunners_pds": 1931,
+    "showrunners_pds": 1933,
     "culture": 14663,
     "broadcasters_mcs": 1438,
     "politics_policy": 18514,
@@ -24,7 +24,7 @@
     "medical": 156
   },
   "alumni_clusters_total": 4699,
-  "regional_clusters_total": 2300,
+  "regional_clusters_total": 2301,
   "alumni_clusters": [
     {
       "cluster": "서울대학교",
@@ -4148,7 +4148,7 @@
     },
     {
       "cluster": "서강대학교",
-      "count": 128,
+      "count": 129,
       "members": [
         {
           "id": "wd-Q138048",
@@ -49950,7 +49950,7 @@
     },
     {
       "cluster": "대구광역시",
-      "count": 358,
+      "count": 359,
       "members": [
         {
           "id": "wd-Q4688112",
@@ -65949,6 +65949,172 @@
       ]
     },
     {
+      "cluster": "속초시",
+      "count": 20,
+      "members": [
+        {
+          "id": "wd-Q59305418",
+          "name": "신예은",
+          "category": "culture",
+          "role": "배우, 텔레비전 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/250110_Shin_Ye_Eun_%28%EC%8B%A0%EC%98%88%EC%9D%80%29.png?width=320"
+        },
+        {
+          "id": "wd-Q21060118",
+          "name": "장우진",
+          "category": "sports",
+          "role": "탁구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Woo-jin_ATTC2017_3.jpeg?width=320"
+        },
+        {
+          "id": "wd-Q55728415",
+          "name": "김철수 (1956년 11월)",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q105583071",
+          "name": "김강민",
+          "category": "culture",
+          "role": "배우, 영화 배우",
+          "org": "무소속",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q6685786",
+          "name": "정다혜",
+          "category": "culture",
+          "role": "영화 배우, 텔레비전 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeong_Da-hye_from_acrofan.jpg?width=320"
+        },
+        {
+          "id": "wd-Q634908",
+          "name": "전수일",
+          "category": "showrunners_pds",
+          "role": "영화 감독, 영화 프로듀서",
+          "org": "더불어민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeon_Soo-il.jpg?width=320"
+        },
+        {
+          "id": "wd-Q485138",
+          "name": "BMK",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Big_Mama_King_%28BMK%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q15670987",
+          "name": "고형렬",
+          "category": "writers_screenplay",
+          "role": "작가, 시인",
+          "org": "명지전문대학",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q7137863",
+          "name": "박광수 (영화 감독)",
+          "category": "showrunners_pds",
+          "role": "영화 감독",
+          "org": "무소속",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q10323487",
+          "name": "박만복",
+          "category": "public",
+          "role": "volleyball coach, 배구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q492358",
+          "name": "김현섭",
+          "category": "sports",
+          "role": "육상 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Hyun-sub_2013.jpg?width=320"
+        },
+        {
+          "id": "wd-Q7138145",
+          "name": "박우현 (축구 선수)",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q11271374",
+          "name": "조영훈",
+          "category": "public",
+          "role": "야구 선수",
+          "org": "더불어민주당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q93969529",
+          "name": "먼데이",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9C%84%ED%81%B4%EB%A6%AC_%EB%A8%BC%EB%8D%B0%EC%9D%B4.jpg?width=320"
+        },
+        {
+          "id": "wd-Q27952554",
+          "name": "박진형",
+          "category": "sports",
+          "role": "야구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q4991889",
+          "name": "양훈",
+          "category": "sports",
+          "role": "야구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q23994953",
+          "name": "최성영",
+          "category": "sports",
+          "role": "야구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12588876",
+          "name": "김진원 (1970년)",
+          "category": "culture",
+          "role": "음악가",
+          "org": "자유당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/YB_%28band%29_4.JPG?width=320"
+        },
+        {
+          "id": "wd-Q19161908",
+          "name": "유하복",
+          "category": "culture",
+          "role": "배우, 영화 배우",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q24000485",
+          "name": "이양수",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "김천시",
       "count": 19,
       "members": [
@@ -66576,164 +66742,6 @@
           "category": "science_nobel",
           "role": "대학 교수",
           "org": "한양대학교",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "속초시",
-      "count": 19,
-      "members": [
-        {
-          "id": "wd-Q59305418",
-          "name": "신예은",
-          "category": "culture",
-          "role": "배우, 텔레비전 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/250110_Shin_Ye_Eun_%28%EC%8B%A0%EC%98%88%EC%9D%80%29.png?width=320"
-        },
-        {
-          "id": "wd-Q21060118",
-          "name": "장우진",
-          "category": "sports",
-          "role": "탁구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Woo-jin_ATTC2017_3.jpeg?width=320"
-        },
-        {
-          "id": "wd-Q55728415",
-          "name": "김철수 (1956년 11월)",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q105583071",
-          "name": "김강민",
-          "category": "culture",
-          "role": "배우, 영화 배우",
-          "org": "무소속",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q6685786",
-          "name": "정다혜",
-          "category": "culture",
-          "role": "영화 배우, 텔레비전 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeong_Da-hye_from_acrofan.jpg?width=320"
-        },
-        {
-          "id": "wd-Q634908",
-          "name": "전수일",
-          "category": "showrunners_pds",
-          "role": "영화 감독, 영화 프로듀서",
-          "org": "더불어민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeon_Soo-il.jpg?width=320"
-        },
-        {
-          "id": "wd-Q15670987",
-          "name": "고형렬",
-          "category": "writers_screenplay",
-          "role": "작가, 시인",
-          "org": "명지전문대학",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q7137863",
-          "name": "박광수 (영화 감독)",
-          "category": "showrunners_pds",
-          "role": "영화 감독",
-          "org": "무소속",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q10323487",
-          "name": "박만복",
-          "category": "public",
-          "role": "volleyball coach, 배구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q492358",
-          "name": "김현섭",
-          "category": "sports",
-          "role": "육상 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Hyun-sub_2013.jpg?width=320"
-        },
-        {
-          "id": "wd-Q7138145",
-          "name": "박우현 (축구 선수)",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q11271374",
-          "name": "조영훈",
-          "category": "public",
-          "role": "야구 선수",
-          "org": "더불어민주당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q93969529",
-          "name": "먼데이",
-          "category": "culture",
-          "role": "가수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9C%84%ED%81%B4%EB%A6%AC_%EB%A8%BC%EB%8D%B0%EC%9D%B4.jpg?width=320"
-        },
-        {
-          "id": "wd-Q27952554",
-          "name": "박진형",
-          "category": "sports",
-          "role": "야구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q4991889",
-          "name": "양훈",
-          "category": "sports",
-          "role": "야구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q23994953",
-          "name": "최성영",
-          "category": "sports",
-          "role": "야구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12588876",
-          "name": "김진원 (1970년)",
-          "category": "culture",
-          "role": "음악가",
-          "org": "자유당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/YB_%28band%29_4.JPG?width=320"
-        },
-        {
-          "id": "wd-Q19161908",
-          "name": "유하복",
-          "category": "culture",
-          "role": "배우, 영화 배우",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q24000485",
-          "name": "이양수",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "",
           "photo": ""
         }
       ]
@@ -81201,6 +81209,52 @@
       ]
     },
     {
+      "cluster": "영도구",
+      "count": 5,
+      "members": [
+        {
+          "id": "wd-Q12612008",
+          "name": "이언주",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "더불어민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%EC%96%B8%EC%A3%BC_20231011.jpg?width=320"
+        },
+        {
+          "id": "wd-Q54802943",
+          "name": "황보승희",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "미래통합당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%ED%99%A9%EB%B3%B4%EC%8A%B9%ED%9D%AC.jpg?width=320"
+        },
+        {
+          "id": "wd-Q13439232",
+          "name": "김광규",
+          "category": "culture",
+          "role": "영화 배우, 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/191216_%EA%B9%80%EA%B4%91%EA%B7%9C_%282%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q113568605",
+          "name": "김상진",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "신민당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q97338518",
+          "name": "김비오",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "관악구",
       "count": 5,
       "members": [
@@ -83065,44 +83119,6 @@
           "name": "길은정",
           "category": "culture",
           "role": "가수",
-          "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "영도구",
-      "count": 4,
-      "members": [
-        {
-          "id": "wd-Q54802943",
-          "name": "황보승희",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "미래통합당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%ED%99%A9%EB%B3%B4%EC%8A%B9%ED%9D%AC.jpg?width=320"
-        },
-        {
-          "id": "wd-Q13439232",
-          "name": "김광규",
-          "category": "culture",
-          "role": "영화 배우, 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/191216_%EA%B9%80%EA%B4%91%EA%B7%9C_%282%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q113568605",
-          "name": "김상진",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "신민당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q97338518",
-          "name": "김비오",
-          "category": "politics_policy",
-          "role": "정치인",
           "org": "",
           "photo": ""
         }
