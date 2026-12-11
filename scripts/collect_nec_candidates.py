@@ -21,14 +21,16 @@ import time
 from datetime import date
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.parse import urlencode
+from urllib.parse import unquote, urlencode
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = DATA / "nec"
-URL = "http://apis.data.go.kr/9760000/PofelcddInfoInqireService/getPoelpcddRegistSttusInfoInqire"
+BASE = "http://apis.data.go.kr/9760000/PofelcddInfoInqireService/"
+# 후보자 등록 현황(Pofelcdd). 예비후보자는 Poelpcdd — 철자가 비슷해 환경변수로 바꿀 수 있게 둔다.
+OPERATION = os.environ.get("NEC_OPERATION", "getPofelcddRegistSttusInfoInqire")
 UA = "LetsPeopleNEC/1.0 (https://pyw31337.github.io/people/)"
 ROWS = 100
 POLITICAL = {"정치·행정", "고위 공직자·관료", "정계·관료"}
@@ -43,10 +45,13 @@ FIELDS = {"sg": "sgId", "t": "sgTypecode", "w": "sggName", "j": "jdName", "g": "
 
 
 def get(params: dict, fetch=None) -> str:
-    query = {"serviceKey": os.environ.get("DATA_GO_KR_KEY", ""), "resultType": "json", **params}
+    key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    if "%" in key:                       # '인증키(Encoding)' 값을 넣었으면 되돌린다(아니면 urlencode 가 한 번 더 인코딩해 거부됨)
+        key = unquote(key)
+    query = {"serviceKey": key, "resultType": "json", **params}
     if fetch:
         return fetch(query)
-    req = Request(URL + "?" + urlencode(query), headers={"User-Agent": UA})
+    req = Request(BASE + OPERATION + "?" + urlencode(query), headers={"User-Agent": UA})
     for attempt in range(3):
         try:
             with urlopen(req, timeout=40) as resp:
@@ -55,7 +60,8 @@ def get(params: dict, fetch=None) -> str:
             if exc.code in (429, 500, 502, 503):
                 time.sleep(3 * (attempt + 1))
                 continue
-            raise
+            body = exc.read(300).decode("utf-8", "replace") if hasattr(exc, "read") else ""
+            raise RuntimeError(f"선관위 HTTP {exc.code} {OPERATION}: {' '.join(body.split())}") from exc
         except OSError:
             time.sleep(3 * (attempt + 1))
     raise RuntimeError("선관위 API 요청 실패")
