@@ -287,7 +287,7 @@ async function check() {
     await page.locator('#cap-list .cap-row').first().waitFor();
     assert.ok(await page.locator('#cap-list .cap-row').count() >= 8, 'companies are listed');
     assert.ok(await page.locator('#cap-linked .cap-person').count() >= 1, 'identity-matched people are listed');
-    const capNote = await page.locator('#cap-note').innerText();
+    const capNote = await page.locator('#cap-note').textContent();
     assert.ok(/평가액/.test(capNote) && /추정/.test(capNote), 'the page labels the valuation as an estimate');
     assert.ok(/지분율/.test(capNote), 'the page explains where the holding ratio comes from');
     assert.equal(await page.locator('#cap-totals .num').first().innerText().then((text) => /\d/.test(text)), true, 'totals are numeric');
