@@ -171,7 +171,7 @@ def verify(root):
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
     expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html",
-                "js/people-orgs.js", "js/people-org.js", "js/people-work.js", "js/people-taste.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
+                "js/people-orgs.js", "js/people-org.js", "js/people-work.js", "js/people-taste.js", "js/mobile-320-p1p2.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
                 "assets/nbp/tokens.css", "assets/nbp/components.css", "assets/nbp/icons.js", "assets/nbp/lib.js", "assets/nbp/person.js",
                 "manifest.webmanifest", "search-index.json", "sitemap.xml", "assets/people.svg",
                 "assets/favicon.ico", "assets/favicon.svg", "assets/favicon-16.png", "assets/favicon-32.png",
@@ -179,7 +179,7 @@ def verify(root):
                 "assets/icon-192.png", "assets/icon-512.png", "assets/maskable-512.png", "assets/og-1200x630.png",
                 "favicon.ico", "favicon.svg", "apple-touch-icon-180.png",
                 "assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp",
-                "css/lets-design-system.css", "css/people.css", "js/people-common.js", "js/people-atlas.js",
+                "css/lets-design-system.css", "css/people.css", "css/mobile-320-p1p2.css", "js/people-common.js", "js/people-atlas.js",
                 "js/people-home.js", "js/people-search.js", "js/people-profile.js", "js/people-spotlight.js",
                 "data/site.json", "data/facets.json", "data/browse.json", "data/taste_pool.json", "data/search/meta.json",
                 "data/observability/latest.json", "data/people_clusters.json", "data/people_groups.json",
