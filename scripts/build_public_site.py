@@ -2644,11 +2644,11 @@ def build(output, commit, spotlight=True, quick=False):
     # search-index.json은 묵은 스냅샷을 복사하지 않는다 — 아래 검색 색인 단계에서
     # 본문 검색과 같은 인물 목록으로 새로 만든다.
     (output / "css").mkdir(exist_ok=True)
-    for name in ("lets-design-system.css", "people.css"):
+    for name in ("lets-design-system.css", "people.css", "mobile-320-p1p2.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
