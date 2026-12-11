@@ -1,0 +1,148 @@
+/* ============================================================
+   people — 320px P1/P2 수정 (additive override)
+   저장소 경로: css/mobile-320-p1p2.css  (신규 파일)
+   기준: mobile-320-review/review-people.md (2026-12-11)
+   내용 폭: 320px - gutter 20px×2 = 280px 기준.
+   재대조: 2026-12-11 18:16 KST, 현재 main e8599841f531.
+   P-P1-2(.searchbox) 제외, .t-bar 선택자·히어로 제목 명시도 리베이스.
+   자세한 내용은 NOTES.md 재대조 절 참조.
+   (i) 말풍선의 런타임 클램프는 js/mobile-320-p1p2.js 참조.
+   적용: 각 HTML의 </head> 직전에
+         <link rel="stylesheet" href="css/mobile-320-p1p2.css"> 추가.
+   ============================================================ */
+
+/* ---------- P-P1-1 (i) 말풍선 우측 잘림 ---------- */
+/* 수정 전: .info-tip-bubble left:50% + translateX(-50%),
+   max-width:min(280px,78vw)=249.6px, 가장자리 클램프 없음
+   (people.css L1121에서 확인 — 리뷰 인용 L2276은 현 main과 다름).
+   우측 끝 트리거(.info-card > .field-evidence, right:0, 중심 x≈300px)에서는
+   말풍선 우단이 약 425px까지 가서 약 105px 잘림.
+   수정 후: (1) 최대폭을 뷰포트 기준 100vw-16px로 축소,
+   (2) 우측 끝 트리거의 말풍선은 우측 기준으로 붙여 transform 해제,
+   (3) 런타임 클램프는 js/mobile-320-p1p2.js가 담당.
+   ※ .info-tip--edge-right 클래스는 main에 없다 — 훅용 선택자로만 둔다.
+   .info-card > .field-evidence 구조도 정적 HTML에는 없어 JS 렌더링
+   여부는 미확인. CSS 변형이 안 맞는 트리거는 JS 클램프가 잡는다. */
+.info-tip-bubble {
+  max-width: min(280px, calc(100vw - 16px));
+}
+/* 우측 끝 트리거: 말풍선을 트리거 우변에 맞춤 */
+.info-card > .field-evidence .info-tip-bubble,
+.info-tip--edge-right .info-tip-bubble {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+
+/* ---------- P-P1-2 헤더 검색 input iOS 줌인 — 제외됨 ---------- */
+/* 재대조 2026-12-11 (main e8599841): .searchbox를 쓰는 HTML이 없다.
+   구 헤더(.head-in/.head-nav/.searchbox)는 people.css에만 규칙이 남고,
+   6개 페이지(index/people/capital/relations/taste/orgs) 전부 현재 헤더
+   .lp-head-in을 쓴다. 리뷰가 인용한 L1293-1297도 현재 main에서는
+   career 규칙이다. 따라서 이 규칙은 삭제했다. 실제 검색 input 줌인
+   방지는 아래 gosearch(≤760px 15px)·rel-search(14px)·cap-tools(14px)
+   16px 규칙으로 다룬다. */
+
+/* ---------- P2: 그 밖의 검색 input 14~15px → 16px ---------- */
+@media (max-width: 760px) {
+  .gosearch input { font-size: 16px; }
+  .rel-search input { font-size: 16px; }
+  .cap-tools input { font-size: 16px; }
+}
+
+/* ---------- P2: (i) 터치 영역 24px → 44px ---------- */
+/* 수정 전: .info-tip-btn 16×16px, 래퍼 패딩 포함 히트 약 24×24px.
+   수정 후: 시각 16px 유지, 패딩으로 히트 44×44px.
+   .field-evidence summary.info-tip-btn의 min-height:0 명시도 함께 해제. */
+.info-tip {
+  box-sizing: content-box;
+  padding: 14px;
+  margin: -14px -14px -14px -12px;
+}
+.field-evidence summary.info-tip-btn { min-height: 44px; min-width: 44px; }
+
+/* ---------- P2: people.html 필터 시트 safe-area ---------- */
+/* 수정 전: .sheet .panel padding-bottom 18px, safe-area 없음 →
+   홈 인디케이터 기기에서 적용 버튼이 하단 가장자리에 붙음.
+   수정 후: 하단 패딩에 safe-area 반영. */
+.sheet .panel {
+  padding-bottom: max(18px, env(safe-area-inset-bottom, 0px));
+}
+.sheet .apply { bottom: env(safe-area-inset-bottom, 0px); }
+
+/* ---------- P2: people.html 헤더 필터 버튼 아이콘화 ---------- */
+/* 수정 전: people.html 헤더에 필터 버튼(SVG + "필터" 텍스트 + count 배지)이
+   있고, 브랜드 + 스크롤 네비 + 계정 슬롯과 함께 320px 헤더를 차지한다.
+   (구판의 "헤더 검색창 협소" 근거는 구 헤더 기준이라 폐기 — 현재 헤더에
+   검색창이 없고, gosearch 폼은 헤더 아래 전폭이다.)
+   수정 후(≤359px): 필터 버튼을 아이콘만으로 축소해 네비·계정에 폭을 준다.
+   .count 배지는 자체 font-size:11px라 font-size:0의 영향을 받지 않고 보인다.
+   계산: 필터 약 70px → 약 44px로 약 26px 확보. */
+@media (max-width: 359px) {
+  .filter-open {
+    font-size: 0;
+    gap: 0;
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
+}
+
+/* ---------- P2: taste.html 막대 트랙 협소 ---------- */
+/* 수정 전: .t-bar 140px(라벨)+1fr+40px(%) → 280px에서 트랙 약 76px.
+   수정 후(≤380px): 2행 구조 — 1행 라벨+%, 2행 트랙 전폭(약 280px).
+   ※ 재대조: 트랙 클래스명은 .track(people.css L1389)이다.
+   구판의 :nth-child(2)를 .track으로 교체했다. */
+@media (max-width: 380px) {
+  .t-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    row-gap: 6px;
+  }
+  .t-bar > .track { grid-column: 1 / -1; }
+}
+
+/* ---------- P2: taste 좋아요·취향 버튼 ---------- */
+/* .t-like 30~34px, .t-pref-b 26px → 시각 유지, 히트만 44px */
+.t-like, .t-acts .t-like { padding: 5px; margin: -5px; box-sizing: content-box; }
+.t-pref-b { padding: 9px; margin: -9px; box-sizing: content-box; }
+
+/* ---------- P2: 칩 32px → 44px (터치 환경) ---------- */
+/* 재대조: .chip min-height는 main에서 32px(people.css L321)이다.
+   (리뷰의 40px은 현 main과 다름.) */
+@media (pointer: coarse) {
+  .chip, .chip-list a, .chip-static { min-height: 44px; }
+}
+
+/* ---------- P2: 작은 글자 10.5px → 최소 12px ---------- */
+.tab .c, .stat-note, .cap-source { font-size: 12px; }
+
+/* ---------- P2: 홈 히어로 제목 44px 하한 ---------- */
+/* 수정 전: --fs-display 하한 44px(tokens.css L13, clamp(44px,5.4vw,72px))
+   → 280px 폭에서 약 6자/행으로 길게 쌓임.
+   수정 후(≤359px): 히어로 제목만 34px 하한으로. (넘침은 아니고 길이 문제)
+   ※ 재대조: 구판의 `.hero-title` 단일 선택자는 명시도가 모자란다.
+   h1은 .today-hero 안에 있어 people.css L1191의
+   `.today-hero .hero-title`(0,2,0)이 이긴다. 선택자를 (0,2,0)으로 맞췄다. */
+@media (max-width: 359px) {
+  .today-hero .hero-title, .hero .hero-title { font-size: clamp(34px, 5.4vw, 72px); }
+}
+
+/* ---------- P2: work/record 다이얼로그 닫기·최대높이 ---------- */
+/* 수정 전: dialog max-width:min(560px,92vw)=294px로 폭은 들어가나
+   닫기 36px(<44), max-height/스크롤 규칙 없음.
+   수정 후: 닫기 44px, dialog 최대높이 90dvh + 내용 스크롤. */
+dialog:is(#work-dialog, #record-dialog) {
+  max-height: 90dvh;
+  overflow: auto;
+}
+.close-dialog { min-height: 44px; min-width: 44px; }
+
+/* ---------- 관계 말풍선 .nb-tip: 폭은 들어가나 JS 위치 미확인 ---------- */
+/* components.css 기준 width:min(440px,calc(100vw - 24px)) → 320px에서 296px로
+   폭 자체는 들어감. left/top은 lib.js showTip(L132)이 정하는데,
+   재대조로 클램프가 이미 있음을 확인했다
+   (L191: left = max(12, min(innerWidth - w - 12, x - w/2)), 위/아래 뒤집기
+   L193-197). 따라서 이 JS의 clampNbTip은 중복 안전망이다. CSS에서는
+   폭만 재확인(max-width 304px는 296px 폭에 닿지 않는 no-op에 가깝다). */
+.nb-tip { max-width: calc(100vw - 16px); }
