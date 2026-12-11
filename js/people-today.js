@@ -11,7 +11,10 @@ const num = (value) => Number(value || 0).toLocaleString('ko-KR');
 function kstStamp(value) {
   const date = value ? new Date(value) : null;
   if (!date || !Number.isFinite(date.valueOf())) return '';
-  return new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' }).format(date);
+  // dateStyle은 hour/minute 같은 개별 요소와 함께 쓸 수 없다(함께 쓰면
+  // Intl.DateTimeFormat 생성자에서 TypeError). 'long' 날짜와 같은 모양을
+  // 개별 요소로 적는다: "2026년 12월 10일 18:14".
+  return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(date);
 }
 
 /* Old shared links pointed at the directory on the home page (/#list, ?q=…#list).
@@ -275,4 +278,5 @@ function showTodayError() {
 }
 
 init();
+
 

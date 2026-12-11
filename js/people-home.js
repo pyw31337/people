@@ -149,7 +149,7 @@ function showScope() {
   const total = facets?.total ?? site?.counts?.profiles ?? 0;
   const date = site?.observed_at ? new Date(site.observed_at) : null;
   const stamp = date && Number.isFinite(date.valueOf())
-    ? new Intl.DateTimeFormat('ko-KR', { dateStyle: 'long', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' }).format(date) : '';
+    ? new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(date) : '';
   const scope = byId('scope');
   scope.replaceChildren();
   scope.append('이름이 확인된 공개 인물 ', element('b', total.toLocaleString('ko-KR')), '명');
@@ -959,3 +959,4 @@ function bindChrome() {
 }
 
 init();
+
