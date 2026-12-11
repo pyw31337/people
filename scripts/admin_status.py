@@ -118,6 +118,65 @@ def fetch_history(url: str) -> list:
         return []
 
 
+def hub_summary(status: dict) -> dict:
+    """허브(렛츠어드민)가 읽는 kpis/datasets/checks를 같은 실측에서 뽑는다.
+
+    배경: data/admin/status.json은 totals/sources/issues 키로 실측을 갖고
+    있었지만, 허브가 기대하는 kpis/datasets/checks 키가 없어 허브 카드가
+    0으로 보였다. 값을 새로 만드는 것이 아니라 이미 계산한 totals·sources·
+    issues·collect를 같은 숫자로 다시 포장만 한다. 어느 한쪽이 0이면
+    다른 쪽도 0이다 — 숫자를 부풀리지 않는다.
+    """
+    totals = status.get("totals", {}) or {}
+    levels = status.get("info_levels", {}) or {}
+    collect = status.get("collect", {}) or {}
+    stages = collect.get("stages", {}) or {}
+    collect_stage = stages.get("collect", {}) or {}
+    kpis = [
+        {"id": "profiles", "label": "공개 프로필", "value": totals.get("profiles") or 0},
+        {"id": "with_photo", "label": "사진이 있는 프로필", "value": totals.get("with_photo") or 0},
+        {"id": "history_records", "label": "기록 타임라인", "value": totals.get("history_records") or 0},
+        {"id": "wikidata_facts_profiles", "label": "직위·정당을 채운 인물", "value": totals.get("wikidata_facts_profiles") or 0},
+        {"id": "duplicate_candidates", "label": "중복 후보", "value": status.get("duplicate_candidates") or 0},
+        {"id": "thin", "label": "정보 부족 프로필", "value": levels.get("thin") or 0},
+    ]
+    datasets = [
+        {"id": src.get("id"), "label": src.get("label"), "count": src.get("profiles") or 0}
+        for src in status.get("sources", []) or []
+    ]
+    checks = []
+    stage_status = collect_stage.get("status")
+    checks.append({
+        "id": "collect", "label": "수집 단계",
+        "status": "ok" if stage_status in ("success", "observed") else "fail" if stage_status else "warn",
+        "detail": collect.get("last_success_at") or "기록 없음",
+    })
+    checks.append({
+        "id": "observability", "label": "관측 원장",
+        "status": "ok" if status.get("hub", {}).get("observability_schema") else "fail",
+        "detail": status.get("hub", {}).get("observability_run_id") or "없음",
+    })
+    for issue in status.get("issues", []) or []:
+        checks.append({
+            "id": issue.get("key"), "label": issue.get("title"),
+            "status": "fail" if issue.get("severity") == "high" else "warn",
+            "detail": issue.get("detail") or "",
+        })
+    return {"kpis": kpis, "datasets": datasets, "checks": checks}
+
+
+def hub_status(status: dict) -> dict:
+    """허브가 읽는 관용 경로(data/status.json)에 쓸 요약본."""
+    summary = hub_summary(status)
+    return {
+        "schema": "people_status_v1", "service_id": status.get("service_id", "people"),
+        "generated_at": status.get("generated_at"), "build": status.get("build", {}),
+        "overall": status.get("overall", {}),
+        "kpis": summary["kpis"], "datasets": summary["datasets"], "checks": summary["checks"],
+        "status_url": (status.get("hub") or {}).get("status_url"),
+    }
+
+
 def build(meta: dict, publication: dict, profiles: dict, commit: str, output: Path, root_data: Path,
           spotlight_stale: bool = False, history_url: str | None = None) -> tuple[dict, dict]:
     counts, coverage = meta.get("counts", {}), meta.get("coverage", {})
@@ -178,6 +237,8 @@ def build(meta: dict, publication: dict, profiles: dict, commit: str, output: Pa
                 "observability_schema": publication.get("schema"), "observability_run_id": publication.get("run_id"),
                 "observability_observed_at": publication.get("observed_at")},
     }
+    # 허브가 기대하는 키도 같은 실측으로 채운다(없으면 허브 카드가 0으로 보인다).
+    status.update(hub_summary(status))
     point = {"date": now.strftime("%Y-%m-%d"), "built_at": status["build"]["built_at"], "profiles": len(profiles),
              "with_photo": totals["with_photo"], "full": levels.get("full", 0), "basic": levels.get("basic", 0),
              "thin": levels.get("thin", 0), "facts_profiles": totals["wikidata_facts_profiles"],

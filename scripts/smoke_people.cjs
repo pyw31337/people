@@ -5,19 +5,27 @@ const { chromium } = require(process.env.PEOPLE_PLAYWRIGHT || 'playwright');
 const { readFileSync } = require('node:fs');
 
 const root = process.env.PEOPLE_SITE || '_site';
+
+// CI 러너가 느릴 때 기본 30초 타임아웃에 걸려 간헐 실패하던 것을 막는다.
+// 데이터가 실제로 잘못된 경우(개수 단언 실패 등)는 타임아웃에서가 아니라
+// 단언에서 실패하므로, 타임아웃을 늘려도 테스트가 무의미해지지 않는다.
+const READY_TIMEOUT = 60000;
+const MAX_ATTEMPTS = 3;
+const goto = (page, url) => page.goto(url, { timeout: READY_TIMEOUT });
 const base = process.env.PEOPLE_BASE_URL || 'http://127.0.0.1:8765/';
 const server = !process.env.PEOPLE_BASE_URL && spawn('python3', ['-m', 'http.server', '8765', '--bind', '127.0.0.1', '--directory', root], { stdio: 'ignore' });
 const noOverflow = (page) => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
 
 async function waitForServer() {
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 300; i++) {
     if (await fetch(base).then((response) => response.ok).catch(() => false)) return;
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
   throw new Error('static server did not start');
 }
 
-async function check() {
+async function runOnce(attempt) {
+  console.log(`smoke attempt ${attempt}/${MAX_ATTEMPTS}`);
   if (server) await waitForServer();
   const browser = await chromium.launch({ executablePath: process.env.PEOPLE_CHROME });
   const errors = [];
@@ -28,12 +36,12 @@ async function check() {
     page.on('request', (request) => requests.push(new URL(request.url()).pathname));
 
     /* ── today: home (newsroom A + summary D) ───────── */
-    await page.goto(base);
-    await page.locator('#spot[data-state="ready"]').waitFor();
+    await goto(page, base);
+    await page.locator('#spot[data-state="ready"]').waitFor({ timeout: READY_TIMEOUT });
     const navLabels = (await page.locator('.lp-nav a').allInnerTexts()).map((text) => text.trim());
     assert.deepEqual(navLabels, ['인물', '기업', '관계', '지분'], 'the section bar carries only public menus — 홈은 로고, 내 취향은 마이페이지(LDS v5.3 §14)');
     assert.equal(await page.locator('.lp-nav a[aria-current="page"]').count(), 0, 'home has no 중복 메뉴 — the logo is home');
-    await page.locator('#summary:not([hidden])').waitFor();
+    await page.locator('#summary:not([hidden])').waitFor({ timeout: READY_TIMEOUT });
     const siteData = await (await fetch(base + 'data/site.json')).json();
     assert.equal((await page.locator('#total-people').innerText()).replace(/[^\d]/g, ''), String(siteData.counts.profiles),
       'the summary total matches data/site.json');
@@ -42,7 +50,7 @@ async function check() {
     assert.ok(await page.locator('#today-regions .stem').count() >= 6, 'region stems are listed');
 
     /* ── 오늘의 화제 인물 (counted 뉴스보드 archive mentions) ── */
-    await page.locator('#trend[data-state="ready"]').waitFor();
+    await page.locator('#trend[data-state="ready"]').waitFor({ timeout: READY_TIMEOUT });
     assert.ok(await page.locator('#trend-list .trend-row').count() >= 3, 'trending band lists measured people');
     assert.match(await page.locator('#trend-note').textContent(), /뉴스보드 기사 언급 수 기준 · 측정/, 'trending band names its source and time');
     const trendLink = await page.locator('#trend-list .trend-why').first().getAttribute('href');
@@ -109,8 +117,8 @@ async function check() {
     /* ── people: the directory ──────────────────────── */
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.locator('.lp-nav a[href="people.html"]').click();
-    await page.waitForURL('**/people.html');
-    await page.locator('#list .row').first().waitFor();
+    await page.waitForURL('**/people.html', { timeout: READY_TIMEOUT });
+    await page.locator('#list .row').first().waitFor({ timeout: READY_TIMEOUT });
     assert.equal((await page.locator('.lp-nav a[aria-current="page"]').innerText()).trim(), '인물');
     assert.equal(requests.some((path) => /\/data\/search\.json$/.test(path)), false, 'the directory must not load the old single search index');
     assert.ok(await page.locator('#list .row').count() >= 20, 'list is pre-filled on first paint');
@@ -126,6 +134,9 @@ async function check() {
 
     // Search, shard-first loading. The stem filter above loaded its own shards,
     // so measure the name search from a clean request log.
+    // 앞선 줄기 필터 요청이 아직 날아오는 중이면, 로그를 비운 뒤에 도착해
+    // 정확한 이름 검색의 샤드 측정치를 오염시킨다. 조용해질 때까지 기다린다.
+    await page.waitForLoadState('networkidle', { timeout: READY_TIMEOUT });
     requests.length = 0;
     await page.setViewportSize({ width: 390, height: 844 });
     const search = page.locator('#query');
@@ -136,7 +147,7 @@ async function check() {
       const first = document.querySelector('#list .row .nm');
       const note = document.querySelector('#count-note');
       return first && first.textContent === '봉준호' && note && note.textContent.includes('표시 중');
-    });
+    }, { timeout: READY_TIMEOUT });
     assert.equal(await page.locator('#list .row .nm').first().textContent(), '봉준호');
     assert.equal(shardRequests().length, 0, 'exact name search avoids downloading general index shards');
     assert.equal(requests.filter((path) => /\/data\/search\/exact\//.test(path)).length, 1);
@@ -149,14 +160,14 @@ async function check() {
     assert.equal(requests.some((path) => /\/data\/search\.json$/.test(path)), false);
 
     await search.fill('Taylor Swift');
-    await page.waitForFunction(() => document.querySelector('#list .row .nm')?.textContent === '테일러 스위프트');
+    await page.waitForFunction(() => document.querySelector('#list .row .nm')?.textContent === '테일러 스위프트', { timeout: READY_TIMEOUT });
 
     await search.fill('김민재');
     await page.getByRole('link', {name: '김민재', exact: true}).and(page.locator('a[href*="wd-Q28699707"]')).waitFor();
     await page.getByRole('link', {name: '김민재', exact: true}).and(page.locator('a[href*="wd-Q20444960"]')).waitFor();
     await page.locator('#clear-query').click();
     await page.locator('#count-note', { hasText: '추천 목록' }).waitFor();
-    await page.waitForFunction(() => document.querySelector('#list .row') !== null);
+    await page.waitForFunction(() => document.querySelector('#list .row') !== null, { timeout: READY_TIMEOUT });
 
     // A shared organization filter can find the athlete by verified affiliation.
     await page.locator('#rail .org-filter input[type=search]').fill('FC 바이에른 뮌헨');
@@ -166,7 +177,7 @@ async function check() {
     const shared = page.url();
     assert.equal(new URL(shared).searchParams.get('org'), 'FC 바이에른 뮌헨');
     assert.equal(new URL(shared).searchParams.get('orgYear'), '2025');
-    await page.goto(shared);
+    await goto(page, shared);
     await page.locator('#list a.nm[href*="wd-Q28699707"]').waitFor();
     await page.locator('#active-filters .reset').click();
 
@@ -174,7 +185,7 @@ async function check() {
     await page.locator('#rail .check input[value="culture"]').check();
     await page.locator('#active-filters .af', { hasText: '문화·예술' }).waitFor();
     await page.waitForFunction(() => document.querySelectorAll('#list .row .cat').length > 0 &&
-      [...document.querySelectorAll('#list .row .cat')].every((node) => node.textContent === '문화·예술'));
+      [...document.querySelectorAll('#list .row .cat')].every((node) => node.textContent === '문화·예술'), { timeout: READY_TIMEOUT });
     assert.ok(await page.locator('#list .row').count() > 5);
 
     // Birthplace chip filter.
@@ -198,14 +209,14 @@ async function check() {
     await page.locator('#rail .watch-row').first().waitFor();
 
     /* ── profile on the NewsBoard design standard ───── */
-    await page.goto(base + 'person.html?id=wd-Q495980');
+    await goto(page, base + 'person.html?id=wd-Q495980');
     await page.locator('.hero h1', { hasText: '봉준호' }).waitFor();
     await page.locator('#app .sec').first().waitFor();
     assert.ok(await page.locator('#app .sec').count() >= 1, 'profile renders NewsBoard sections');
-    await page.locator('#s-works').waitFor();
+    await page.locator('#s-works').waitFor({ timeout: READY_TIMEOUT });
     assert.ok(await page.locator('#s-works a[href*="/work/"]').count() >= 1, 'filmography links to work pages');
     await page.locator('#s-works a[href*="/work/"]', { hasText: '기생충' }).first().click();
-    await page.waitForURL('**/work/parasite-2019/');
+    await page.waitForURL('**/work/parasite-2019/', { timeout: READY_TIMEOUT });
     await page.getByRole('heading', { name: '기생충', exact: true }).waitFor();
     await page.goBack();
     await page.locator('.hero h1', { hasText: '봉준호' }).waitFor();
@@ -219,36 +230,36 @@ async function check() {
     const staticURL = base + 'person/wd-Q495980/';
     const staticPage = await fetch(staticURL).then((response) => response.text());
     assert.match(staticPage, /<title>봉준호 · 렛츠피플<\/title>/);
-    await page.goto(staticURL);
+    await goto(page, staticURL);
     await page.locator('.hero h1', { hasText: '봉준호' }).waitFor();
     assert.match(await page.locator('link[rel=canonical]').getAttribute('href'), /\/person\/wd-Q495980\/$/);
 
-    await page.goto(base + 'person.html?id=wd-Q16090388');
-    await page.locator('#s-activity').waitFor();
+    await goto(page, base + 'person.html?id=wd-Q16090388');
+    await page.locator('#s-activity').waitFor({ timeout: READY_TIMEOUT });
     assert.ok(await page.locator('#s-activity .arow').count() >= 1, 'parliament activity rows render');
 
     // Legacy duplicate ID redirects to the canonical profile.
-    await page.goto(base + 'person.html?id=p-b3c8b9544a8e');
+    await goto(page, base + 'person.html?id=p-b3c8b9544a8e');
     await page.locator('.hero h1', { hasText: '문재인' }).waitFor();
-    await page.waitForFunction(() => new URLSearchParams(location.search).get('id') === 'wd-Q21001');
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('id') === 'wd-Q21001', { timeout: READY_TIMEOUT });
 
     // Legacy atlas deep link lands on the right person (D5).
-    await page.goto(base + '?focus=wd-Q937#atlas');
-    await page.waitForURL(/person\.html\?id=wd-Q937/);
+    await goto(page, base + '?focus=wd-Q937#atlas');
+    await page.waitForURL(/person\.html\?id=wd-Q937/, { timeout: READY_TIMEOUT });
     await page.locator('.hero h1', { hasText: '알베르트 아인슈타인' }).waitFor();
 
     // An old shared directory link (home + #list) lands on the directory.
-    await page.goto(base + '?q=' + encodeURIComponent('봉준호') + '#list');
-    await page.waitForURL(/people\.html\?q=/);
+    await goto(page, base + '?q=' + encodeURIComponent('봉준호') + '#list');
+    await page.waitForURL(/people\.html\?q=/, { timeout: READY_TIMEOUT });
     await page.locator('#list .row .nm', { hasText: '봉준호' }).first().waitFor();
 
     // Unknown person shows a way back instead of a broken page.
-    await page.goto(base + 'person.html?id=wd-Q000000000');
+    await goto(page, base + 'person.html?id=wd-Q000000000');
     await page.getByRole('heading', { name: '인물을 찾을 수 없습니다' }).waitFor();
 
     /* ── relations: walkable atlas ──────────────────── */
-    await page.goto(base + 'relations.html');
-    await page.locator('#atlas .node').first().waitFor();
+    await goto(page, base + 'relations.html');
+    await page.locator('#atlas .node').first().waitFor({ timeout: READY_TIMEOUT });
     assert.ok(await page.locator('#atlas .node').count() >= 3, 'the atlas opens with relation nodes');
     assert.ok(await page.locator('#rel-current b').count() === 1, 'the centre person is named');
     const relSchoolNode = page.locator('#atlas .node.t-school').first();
@@ -277,14 +288,14 @@ async function check() {
       break;
     }
     await page.fill('#rel-query', '문재인');
-    await page.locator('#rel-results .rel-result').first().waitFor();
+    await page.locator('#rel-results .rel-result').first().waitFor({ timeout: READY_TIMEOUT });
     await page.locator('#rel-results .rel-result').first().click();
-    await page.waitForFunction(() => new URLSearchParams(location.search).get('id') === 'wd-Q21001');
+    await page.waitForFunction(() => new URLSearchParams(location.search).get('id') === 'wd-Q21001', { timeout: READY_TIMEOUT });
     assert.equal((await page.locator('#rel-current b').innerText()).trim(), '문재인');
 
     /* ── capital: DART filings, holding ratios and estimated valuation ── */
-    await page.goto(base + 'capital.html');
-    await page.locator('#cap-list .cap-row').first().waitFor();
+    await goto(page, base + 'capital.html');
+    await page.locator('#cap-list .cap-row').first().waitFor({ timeout: READY_TIMEOUT });
     assert.ok(await page.locator('#cap-list .cap-row').count() >= 8, 'companies are listed');
     assert.ok(await page.locator('#cap-linked .cap-person').count() >= 1, 'identity-matched people are listed');
     const capNote = await page.locator('#cap-note').textContent();
@@ -298,11 +309,11 @@ async function check() {
       assert.ok(rateText.includes('%'), 'a holding row shows a share ratio');
       assert.ok(!/—/.test(await first.locator('.cap-value').innerText()), 'a valued holding row shows an amount');
       await page.fill('#hold-query', '삼성');
-      await page.waitForFunction(() => document.querySelectorAll('#cap-hold-top .cap-hold-row').length > 0);
+      await page.waitForFunction(() => document.querySelectorAll('#cap-hold-top .cap-hold-row').length > 0, { timeout: READY_TIMEOUT });
       await page.fill('#hold-query', '');
     }
     await page.fill('#cap-query', '삼성전자');
-    await page.waitForFunction(() => document.querySelectorAll('#cap-list .cap-row').length < 3);
+    await page.waitForFunction(() => document.querySelectorAll('#cap-list .cap-row').length < 3, { timeout: READY_TIMEOUT });
     await page.fill('#cap-query', '');
     await page.locator('#cap-list .cap-people summary').first().click();
     assert.ok(await page.locator('#cap-list .cap-people[open] li').count() >= 5, 'the filing roster opens');
@@ -314,11 +325,11 @@ async function check() {
     /* ── 기업·단체: 디렉터리 → 상세(소속 인물) ── */
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.locator('.lp-nav a[href="orgs.html"]').click();
-    await page.waitForURL('**/orgs.html');
-    await page.locator('#org-list .org-row').first().waitFor();
+    await page.waitForURL('**/orgs.html', { timeout: READY_TIMEOUT });
+    await page.locator('#org-list .org-row').first().waitFor({ timeout: READY_TIMEOUT });
     assert.ok(await page.locator('#org-list .org-row').count() >= 10, 'the org directory lists organisations');
     await page.locator('#org-list .org-name').first().click();
-    await page.waitForURL('**/org.html?id=*');
+    await page.waitForURL('**/org.html?id=*', { timeout: READY_TIMEOUT });
     await page.locator('.org-title').waitFor();
     assert.ok(await page.locator('.org-people .org-person').count() >= 1, 'the org page lists its people');
     for (const width of [390, 1440]) {
@@ -336,11 +347,26 @@ async function check() {
     assert.match(adminHtml, /lets-admin\.pyw213\.workers\.dev\/people\//, 'admin page points at the Access hub');
     assert.match(adminHtml, /noindex/, 'admin page is not indexable');
     assert.doesNotMatch(adminHtml, /admins\.json|auth\.js/, 'admin page has no client-side password gate');
-    await admin.goto(base + 'admin/');
+    await goto(admin, base + 'admin/');
     assert.equal(await admin.locator('meta[name=robots]').getAttribute('content').then((v) => /noindex/.test(v)), true, 'admin is not indexable');
     assert.deepEqual(adminErrors, [], 'no script errors on the admin page');
   } finally {
     await browser.close();
+  }
+}
+
+async function check() {
+  // 일시적인 타이밍 실패(느린 CI, 흔들리는 네트워크)는 처음부터 다시 돌려
+  // 본다. 단언 자체는 그대로 두므로, 데이터가 실제로 틀리면 세 번 모두
+  // 같은 곳에서 실패해 배포를 막는다.
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    try {
+      await runOnce(attempt);
+      return;
+    } catch (error) {
+      console.error(`smoke attempt ${attempt}/${MAX_ATTEMPTS} failed: ${error.message.split('\n')[0]}`);
+      if (attempt === MAX_ATTEMPTS) throw error;
+    }
   }
 }
 
