@@ -100,6 +100,110 @@ function paintSummary(site, today) {
   byId('portal-capital').textContent = num(capital.companies) + '곳';
 }
 
+/* ── 분석 인사이트: today.json이 이미 실어 보내는 집계(career·relations·capital)와
+   facets.json의 분야 분포를 카드로 꺼낸다. 수치는 파일 값을 그대로 표시하고,
+   정렬·비율 같은 표시용 계산만 브라우저에서 한다. 카드마다 근거가 없으면 그
+   카드만 빠지고, 전부 없으면 섹션은 숨은 채로 남는다. */
+const RELATION_LABELS = {
+  school: '학연', born: '동갑', career: '경력', region: '출생지', family: '인척',
+  assembly: '국회', party: '정당', team: '같은 팀', award: '수상', role: '같은 역할',
+  member: '단체 회원', office: '같은 직위', org: '같은 기관', work: '작품',
+  cohort: '학번·입학', career_path: '경력 경로', dept: '학과', training: '연수원',
+  parent_school: '자녀 학교'
+};
+
+function insightCard({ kicker, title, href, headline, headlineLabel, rows, note }) {
+  const card = element('article', null, 'insight-card');
+  const head = element('h3', null, 'insight-title');
+  head.append(link(title, href));
+  if (note) head.append(' ', infoTip(note, title + ' 기준'));
+  const big = element('p', null, 'insight-num num');
+  big.append(element('b', headline), element('span', headlineLabel));
+  const list = element('ul', null, 'insight-rows');
+  for (const [label, value, rowHref] of rows) {
+    const li = element('li');
+    li.append(rowHref ? link(label, rowHref, 'insight-row-name') : element('span', label, 'insight-row-name'),
+      element('span', value, 'num'));
+    list.append(li);
+  }
+  card.append(element('span', kicker, 'portal-kicker'), head, big, list);
+  return card;
+}
+
+const topEntries = (obj, limit) => Object.entries(obj || {})
+  .filter(([, value]) => Number(value) > 0)
+  .sort((a, b) => Number(b[1]) - Number(a[1]))
+  .slice(0, limit);
+
+function paintInsights(today, facets) {
+  const cards = [];
+  const career = today.career || {};
+  if (Number(career.people) > 0 && topEntries(career.by_path, 1).length) {
+    cards.push(insightCard({
+      kicker: '경력 경로',
+      title: '판·검사 출신은 어디로 갔나',
+      href: 'relations.html#rel-careers',
+      headline: num(career.people) + '명',
+      headlineLabel: '경력 이동이 확인된 법조 출신',
+      rows: topEntries(career.by_path, 3).map(([path, count]) => [path, num(count) + '명']),
+      note: `이동한 로펌은 ${num(career.firms)}곳입니다. 한 사람이 여러 경로에 셀 수 있어 경로별 인원의 합은 전체 인원과 다릅니다.`
+    }));
+  }
+  const relations = today.relations || {};
+  if (Number(relations.nodes) > 0 && topEntries(relations.by_type, 1).length) {
+    cards.push(insightCard({
+      kicker: '관계 유형',
+      title: '사람과 사람을 잇는 줄기',
+      href: 'relations.html',
+      headline: num(relations.nodes) + '개',
+      headlineLabel: '확인된 관계 노드',
+      rows: topEntries(relations.by_type, 4)
+        .map(([kind, count]) => [RELATION_LABELS[kind] || kind, num(count) + '개']),
+      note: `관계가 확인된 ${num(relations.people)}명에게서 센 노드입니다. 한 사람의 같은 학교·기관은 하나로 셉니다.`
+    }));
+  }
+  const capital = today.capital || {};
+  if (Number(capital.value_krw) > 0 && Number(capital.holders) > 0) {
+    const trillion = (Number(capital.value_krw) / 1e12)
+      .toLocaleString('ko-KR', { maximumFractionDigits: 1 });
+    const linkedShare = Number(capital.names) > 0
+      ? Math.round(Number(capital.linked_people) / Number(capital.names) * 1000) / 10 : 0;
+    cards.push(insightCard({
+      kicker: '지분 규모',
+      title: '공시로 본 보유 지분',
+      href: 'capital.html',
+      headline: trillion + '조 원',
+      headlineLabel: '기업별 상위 보유자 평가액 합계',
+      rows: [
+        ['보유 기업', num(capital.holding_companies) + '곳'],
+        ['보유자(기업별 합계)', num(capital.holders) + '명'],
+        ['종가 기준', longDate(capital.price_date) || '—']
+      ],
+      note: `평가액은 기업별 상위 보유자 ${num(capital.valued_holders)}명의 보유주식에 종가를 곱한 추정치의 합계로, 전체 보유자의 합이 아닙니다. 공시 임원 이름 ${num(capital.names)}개 중 프로필과 신원이 일치해 연결된 사람은 ${num(capital.linked_people)}명(${linkedShare}%)뿐입니다. 이름만으로는 잇지 않습니다.`
+    }));
+  }
+  const categories = (facets?.categories || []).filter((row) => Number(row.count) > 0)
+    .sort((a, b) => Number(b.count) - Number(a.count));
+  if (categories.length && Number(facets.total) > 0) {
+    const share = (count) => Math.round(Number(count) / Number(facets.total) * 1000) / 10 + '%';
+    cards.push(insightCard({
+      kicker: '분야 분포',
+      title: '어떤 사람들이 모였나',
+      href: 'people.html#list',
+      headline: num(categories[0].count) + '명',
+      headlineLabel: categories[0].kr + ' · 전체의 ' + share(categories[0].count),
+      rows: categories.slice(0, 4).map((row) => [
+        row.kr, num(row.count) + '명 · ' + share(row.count),
+        'people.html?' + new URLSearchParams({ category: row.code }) + '#list'
+      ]),
+      note: `공개 프로필 ${num(facets.total)}명을 분야 하나로씩 분류한 값이라 분야별 인원의 합이 전체와 같습니다.`
+    }));
+  }
+  if (!cards.length) return;
+  byId('insight-grid').replaceChildren(...cards);
+  byId('insights').hidden = false;
+}
+
 function paintHero(site) {
   const today = new Date();
   const label = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', weekday: 'long', timeZone: 'Asia/Seoul' }).format(today);
@@ -242,9 +346,12 @@ async function init() {
   renderAccount(byId('account'));
   const bands = Promise.allSettled([renderSpotlight(), renderTrending()]);  // the newsroom band loads on its own
   try {
-    const [site, today] = await Promise.all([loadSite(), getJSON('data/today.json')]);
+    const [site, today, facets] = await Promise.all([
+      loadSite(), getJSON('data/today.json'), getJSON('data/facets.json').catch(() => null)
+    ]);
     paintHero(site);
     paintSummary(site, today);
+    try { paintInsights(today, facets); } catch { /* 인사이트 카드만 빠지고 나머지는 그대로 */ }
     renderStems(today.stems || {});
     try { if (today.generated_at) localStorage.setItem('people.lastData', today.generated_at); } catch { /* ignore */ }
   } catch {
