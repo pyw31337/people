@@ -1491,6 +1491,9 @@ html[data-theme="dark"] .gosearch .gosearch-go:hover { background: #E4E4E7; }
 .insight-card + .insight-card { border-left: 1px solid var(--line-2); padding-left: 22px; }
 .insight-title { font-size: clamp(17px, 1.8vw, 20px); font-weight: 900; letter-spacing: -.03em; line-height: 1.35; }
 .insight-title a:hover { color: var(--accent); }
+.insight-title { position: relative; }
+.insight-title .info-tip { position: static; }
+.insight-title .info-tip-bubble { left: 0; max-width: min(280px, 78vw, 100%); transform: none; }
 .insight-num { display: grid; gap: 2px; margin-top: 4px; }
 .insight-num b { font-size: clamp(26px, 3vw, 36px); font-weight: 900; letter-spacing: -.05em; line-height: 1.1; }
 .insight-num span { font-size: 12px; font-weight: 650; color: var(--muted); }
