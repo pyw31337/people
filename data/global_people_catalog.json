@@ -1,6 +1,6 @@
 {
   "schema": "lets_people_global_catalog_v1",
-  "last_updated": "2026-12-11T22:05:48.891439+09:00",
+  "last_updated": "2026-12-12T10:14:54.975016+09:00",
   "source": "Wikidata SPARQL + wbgetentities + Elite Network + Medical DB",
   "total_indexed_people": 120270,
   "with_photo_count": 9969,
@@ -13,11 +13,11 @@
     "science_nobel": 677,
     "corporate": 3342,
     "medical_professionals": 1466,
-    "public": 47551,
+    "public": 47558,
     "political": 20120,
     "sports": 2979,
     "science": 2623,
-    "legal": 2162,
+    "legal": 2155,
     "business": 1029,
     "academic": 189,
     "medical": 156

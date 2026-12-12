@@ -20,6 +20,7 @@
     "wd-Q108886": "2026-12-08",
     "wd-Q109588": "2026-12-04",
     "wd-Q110106": "2026-12-04",
+    "wd-Q11266576": "2026-12-12",
     "wd-Q11362": "2026-12-04",
     "wd-Q115490": "2026-12-04",
     "wd-Q11628": "2026-12-04",
@@ -49,6 +50,7 @@
     "wd-Q1260": "2026-12-04",
     "wd-Q12628": "2026-12-11",
     "wd-Q126462": "2026-12-04",
+    "wd-Q126684342": "2026-12-12",
     "wd-Q126831874": "2026-12-11",
     "wd-Q12688": "2026-12-04",
     "wd-Q12735": "2026-12-04",
@@ -69,6 +71,7 @@
     "wd-Q134942": "2026-12-04",
     "wd-Q13515": "2026-12-04",
     "wd-Q13575": "2026-12-04",
+    "wd-Q136526362": "2026-12-12",
     "wd-Q137106": "2026-12-04",
     "wd-Q1399": "2026-12-04",
     "wd-Q141147": "2026-12-05",
@@ -119,6 +122,8 @@
     "wd-Q160202": "2026-12-07",
     "wd-Q16080124": "2026-12-08",
     "wd-Q160817": "2026-12-09",
+    "wd-Q161420": "2026-12-12",
+    "wd-Q162112": "2026-12-12",
     "wd-Q162688": "2026-12-11",
     "wd-Q163055": "2026-12-11",
     "wd-Q16389": "2026-12-04",
@@ -206,6 +211,7 @@
     "wd-Q203011": "2026-12-09",
     "wd-Q203243": "2026-12-08",
     "wd-Q204733": "2026-12-04",
+    "wd-Q205058": "2026-12-12",
     "wd-Q2052583": "2026-12-10",
     "wd-Q205981": "2026-12-04",
     "wd-Q206327": "2026-12-07",
@@ -231,6 +237,7 @@
     "wd-Q214851": "2026-12-04",
     "wd-Q215310": "2026-12-08",
     "wd-Q215466": "2026-12-10",
+    "wd-Q215724": "2026-12-12",
     "wd-Q216324": "2026-12-04",
     "wd-Q217344": "2026-12-08",
     "wd-Q217555": "2026-12-08",
@@ -312,6 +319,7 @@
     "wd-Q268702": "2026-12-04",
     "wd-Q27122": "2026-12-11",
     "wd-Q272492": "2026-12-10",
+    "wd-Q275040": "2026-12-12",
     "wd-Q2757": "2026-12-04",
     "wd-Q27645": "2026-12-04",
     "wd-Q289217": "2026-12-09",
@@ -348,12 +356,14 @@
     "wd-Q318126": "2026-12-09",
     "wd-Q319383": "2026-12-08",
     "wd-Q320": "2026-12-04",
+    "wd-Q320298": "2026-12-12",
     "wd-Q323028": "2026-12-10",
     "wd-Q328782": "2026-12-04",
     "wd-Q3320231": "2026-12-11",
     "wd-Q334760": "2026-12-09",
     "wd-Q335039": "2026-12-09",
     "wd-Q33528": "2026-12-10",
+    "wd-Q336417": "2026-12-12",
     "wd-Q33760": "2026-12-04",
     "wd-Q34091": "2026-12-04",
     "wd-Q34286": "2026-12-04",
@@ -375,6 +385,7 @@
     "wd-Q359568": "2026-12-09",
     "wd-Q36020": "2026-12-05",
     "wd-Q362089": "2026-12-11",
+    "wd-Q362760": "2026-12-12",
     "wd-Q362819": "2026-12-11",
     "wd-Q363949": "2026-12-10",
     "wd-Q364264": "2026-12-10",
@@ -396,6 +407,7 @@
     "wd-Q37621": "2026-12-04",
     "wd-Q37682": "2026-12-04",
     "wd-Q377822": "2026-12-10",
+    "wd-Q379219": "2026-12-12",
     "wd-Q380134": "2026-12-10",
     "wd-Q381039": "2026-12-10",
     "wd-Q381845": "2026-12-11",
@@ -414,6 +426,7 @@
     "wd-Q41322": "2026-12-08",
     "wd-Q41568": "2026-12-04",
     "wd-Q41580": "2026-12-07",
+    "wd-Q41583629": "2026-12-12",
     "wd-Q41914": "2026-12-04",
     "wd-Q42297483": "2026-12-04",
     "wd-Q42544": "2026-12-04",
@@ -421,6 +434,7 @@
     "wd-Q431485": "2026-12-11",
     "wd-Q432929": "2026-12-09",
     "wd-Q43330": "2026-12-04",
+    "wd-Q436039": "2026-12-12",
     "wd-Q43689": "2026-12-04",
     "wd-Q437675": "2026-12-11",
     "wd-Q43969": "2026-12-04",
@@ -435,11 +449,13 @@
     "wd-Q44987": "2026-12-11",
     "wd-Q450317": "2026-12-04",
     "wd-Q450757": "2026-12-11",
+    "wd-Q45081": "2026-12-12",
     "wd-Q4511444": "2026-12-11",
     "wd-Q45120": "2026-12-11",
     "wd-Q4517": "2026-12-04",
     "wd-Q45176": "2026-12-10",
     "wd-Q453557": "2026-12-10",
+    "wd-Q454945": "2026-12-12",
     "wd-Q4631": "2026-12-04",
     "wd-Q464166": "2026-12-08",
     "wd-Q46636": "2026-12-08",
@@ -455,6 +471,7 @@
     "wd-Q482615": "2026-12-11",
     "wd-Q48301": "2026-12-04",
     "wd-Q483382": "2026-12-04",
+    "wd-Q48965": "2026-12-12",
     "wd-Q49325": "2026-12-04",
     "wd-Q4937352": "2026-12-11",
     "wd-Q493956": "2026-12-04",
@@ -555,15 +572,18 @@
     "wd-Q60095": "2026-12-04",
     "wd-Q60108": "2026-12-04",
     "wd-Q60116": "2026-12-04",
+    "wd-Q60215": "2026-12-12",
     "wd-Q60271": "2026-12-11",
     "wd-Q60363": "2026-12-08",
     "wd-Q60469": "2026-12-08",
     "wd-Q60549": "2026-12-11",
     "wd-Q60772": "2026-12-04",
+    "wd-Q60804": "2026-12-12",
     "wd-Q60808": "2026-12-10",
     "wd-Q60866": "2026-12-10",
     "wd-Q60938": "2026-12-10",
     "wd-Q60956069": "2026-12-10",
+    "wd-Q60969": "2026-12-12",
     "wd-Q61038": "2026-12-11",
     "wd-Q61047": "2026-12-09",
     "wd-Q61497": "2026-12-11",
@@ -572,6 +592,7 @@
     "wd-Q61879": "2026-12-10",
     "wd-Q619": "2026-12-04",
     "wd-Q61975": "2026-12-11",
+    "wd-Q61987": "2026-12-12",
     "wd-Q6279": "2026-12-04",
     "wd-Q62831": "2026-12-10",
     "wd-Q62890": "2026-12-10",
@@ -580,9 +601,12 @@
     "wd-Q6294": "2026-12-04",
     "wd-Q63704": "2026-12-11",
     "wd-Q64268": "2026-12-11",
+    "wd-Q65108": "2026-12-12",
+    "wd-Q65327": "2026-12-12",
     "wd-Q65807": "2026-12-04",
     "wd-Q65899": "2026-12-10",
     "wd-Q66107": "2026-12-04",
+    "wd-Q66893": "2026-12-12",
     "wd-Q6694": "2026-12-04",
     "wd-Q6701": "2026-12-04",
     "wd-Q68118": "2026-12-07",
@@ -591,6 +615,7 @@
     "wd-Q7068": "2026-12-04",
     "wd-Q70991": "2026-12-04",
     "wd-Q70997": "2026-12-08",
+    "wd-Q70999": "2026-12-12",
     "wd-Q71004": "2026-12-07",
     "wd-Q71020": "2026-12-04",
     "wd-Q71027": "2026-12-10",
@@ -638,6 +663,7 @@
     "wd-Q76745": "2026-12-04",
     "wd-Q76774": "2026-12-08",
     "wd-Q76793": "2026-12-07",
+    "wd-Q76816": "2026-12-12",
     "wd-Q76833": "2026-12-04",
     "wd-Q76881": "2026-12-04",
     "wd-Q76889": "2026-12-08",
@@ -663,8 +689,10 @@
     "wd-Q77152": "2026-12-05",
     "wd-Q77173": "2026-12-05",
     "wd-Q77242": "2026-12-09",
+    "wd-Q77306": "2026-12-12",
     "wd-Q77322": "2026-12-11",
     "wd-Q77360": "2026-12-11",
+    "wd-Q77686": "2026-12-12",
     "wd-Q77888": "2026-12-04",
     "wd-Q78477": "2026-12-04",
     "wd-Q78478": "2026-12-04",
@@ -679,6 +707,7 @@
     "wd-Q78503": "2026-12-05",
     "wd-Q78512": "2026-12-07",
     "wd-Q78608": "2026-12-10",
+    "wd-Q78713": "2026-12-12",
     "wd-Q78869": "2026-12-04",
     "wd-Q8011": "2026-12-04",
     "wd-Q80323": "2026-12-04",
@@ -686,6 +715,7 @@
     "wd-Q80910": "2026-12-04",
     "wd-Q80917": "2026-12-04",
     "wd-Q81218": "2026-12-04",
+    "wd-Q81227213": "2026-12-12",
     "wd-Q82083": "2026-12-04",
     "wd-Q82695": "2026-12-04",
     "wd-Q82934": "2026-12-04",
@@ -707,17 +737,22 @@
     "wd-Q8620": "2026-12-04",
     "wd-Q8743": "2026-12-04",
     "wd-Q8778": "2026-12-04",
+    "wd-Q87813763": "2026-12-12",
+    "wd-Q87825505": "2026-12-12",
     "wd-Q88060661": "2026-12-10",
+    "wd-Q88783662": "2026-12-12",
     "wd-Q89390": "2026-12-11",
     "wd-Q89394": "2026-12-10",
     "wd-Q903471": "2026-12-05",
     "wd-Q9041": "2026-12-04",
     "wd-Q9061": "2026-12-04",
+    "wd-Q90746365": "2026-12-12",
     "wd-Q90857484": "2026-12-04",
     "wd-Q9095": "2026-12-04",
     "wd-Q9099": "2026-12-04",
     "wd-Q91110326": "2026-12-11",
     "wd-Q9123": "2026-12-04",
+    "wd-Q92778": "2026-12-12",
     "wd-Q93080770": "2026-12-04",
     "wd-Q93128": "2026-12-04",
     "wd-Q93153": "2026-12-04",
@@ -725,17 +760,20 @@
     "wd-Q93496": "2026-12-09",
     "wd-Q9353": "2026-12-04",
     "wd-Q93588": "2026-12-09",
+    "wd-Q93592": "2026-12-12",
     "wd-Q937": "2026-12-04",
     "wd-Q93755633": "2026-12-04",
+    "wd-Q93757340": "2026-12-12",
     "wd-Q93758762": "2026-12-11",
     "wd-Q9387": "2026-12-04",
     "wd-Q9513": "2026-12-04",
+    "wd-Q95994020": "2026-12-12",
     "wd-Q96097048": "2026-12-10",
     "wd-Q97270": "2026-12-04",
     "wd-Q983493": "2026-12-11",
     "wd-Q997": "2026-12-04"
   },
-  "generated_at": "2026-12-11",
+  "generated_at": "2026-12-12",
   "items": [
     {
       "id": "wd-Q104104",
@@ -1008,6 +1046,45 @@
         ],
         "verify_method": "wikidata_openalex",
         "works_count": 105
+      }
+    },
+    {
+      "id": "wd-Q136526362",
+      "name_ko": "김민석",
+      "observed_at": "2026-12-12",
+      "openalex": {
+        "display_name": "M O Kim",
+        "openalex_id": "https://openalex.org/A5036544709",
+        "orcid": "https://orcid.org/0000-0002-1625-9696",
+        "publications": [
+          {
+            "date": "2025-09-16",
+            "title": "[Corrigendum] Mori Folium water extract alleviates articular cartilage damages and inflammatory responses in monosodium iodoacetate‑induced osteoarthritis rats",
+            "url": "https://doi.org/10.3892/mmr.2025.13685"
+          },
+          {
+            "date": "2024-05-07",
+            "title": "Ziziphus jujuba Miller Ethanol Extract Restores Disrupted Intestinal Barrier Function via Tight Junction Recovery and Reduces Inflammation",
+            "url": "https://doi.org/10.3390/antiox13050575"
+          },
+          {
+            "date": "2019-05-16",
+            "title": "Epidermal Endocannabinoid System (EES) and its Cosmetic Application",
+            "url": "https://doi.org/10.3390/cosmetics6020033"
+          },
+          {
+            "date": "2017-02-21",
+            "title": "Osmotin reduced amyloid beta (Aβ) burden by inhibiting SREBP2 expression in APP/PS1 mice",
+            "url": "https://doi.org/10.1038/mp.2017.12"
+          },
+          {
+            "date": "2016-03-22",
+            "title": "Novel osmotin inhibits SREBP2 via the AdipoR1/AMPK/SIRT1 pathway to improve Alzheimer’s disease neuropathological deficits",
+            "url": "https://doi.org/10.1038/mp.2016.23"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 11
       }
     },
     {
@@ -1596,6 +1673,45 @@
       }
     },
     {
+      "id": "wd-Q41583629",
+      "name_ko": "김기현",
+      "observed_at": "2026-12-12",
+      "openalex": {
+        "display_name": "Ki‐Hyun Kim",
+        "openalex_id": "https://openalex.org/A5100459366",
+        "orcid": "https://orcid.org/0000-0003-0487-4242",
+        "publications": [
+          {
+            "date": "2026-12-06",
+            "title": "The evolution of Fe-MOF photocatalysts: A quantitative roadmap from Fe-oxo cluster design to kinetic-enhanced heterojunction photocatalysts",
+            "url": "https://doi.org/10.1080/10643389.2026.2767018"
+          },
+          {
+            "date": "2026-12-03",
+            "title": "Hollow photocatalysts with coordination-regulated interfaces: From hydrogen evolution to overall water splitting",
+            "url": "https://doi.org/10.1016/j.ccr.2026.218839"
+          },
+          {
+            "date": "2026-12-01",
+            "title": "Coordination-chemistry perspectives on spinel ferrite photocatalysts for wastewater treatment: Site occupancy, electronic structure, and performance metrics",
+            "url": "https://doi.org/10.1080/10643389.2026.2770630"
+          },
+          {
+            "date": "2026-11-01",
+            "title": "Interfacial synergism of surface oxygen and cation redox chemistry in Co3O4–Mn3O4 heterostructures for low-temperature catalytic oxidation (LTCO) of benzene: stable humid-state activity after initial water inhibition",
+            "url": "https://doi.org/10.1016/j.jare.2026.10.064"
+          },
+          {
+            "date": "2026-10-28",
+            "title": "Recent developments and prospects of task-specific ionic liquids (TSILs) for scalable decarbonization toward negative emission technologies",
+            "url": "https://doi.org/10.1080/10643389.2026.2740557"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 1756
+      }
+    },
+    {
       "id": "wd-Q42297483",
       "name_ko": "Hary Gunarto",
       "observed_at": "2026-12-04",
@@ -2025,6 +2141,84 @@
       }
     },
     {
+      "id": "wd-Q87813763",
+      "name_ko": "김병기",
+      "observed_at": "2026-12-12",
+      "openalex": {
+        "display_name": "Byung‐Gee Kim",
+        "openalex_id": "https://openalex.org/A5052315121",
+        "orcid": "https://orcid.org/0000-0002-3776-1001",
+        "publications": [
+          {
+            "date": "2026-08-20",
+            "title": "Motility-based viability assay for screening acid-tolerant microalgae",
+            "url": "https://doi.org/10.1016/j.biortech.2026.135644"
+          },
+          {
+            "date": "2025-10-23",
+            "title": "Metabolic engineering of Yarrowia lipolytica for enhanced microbial production of medium-chain α, ω-diols from alkanes via CRISPR-Cas9 mediated pathway optimization and P450 alkane monooxygenase overexpression",
+            "url": "https://doi.org/10.3389/fbioe.2025.1695661"
+          },
+          {
+            "date": "2025-02-27",
+            "title": "Probiotic Antimicrobial Evaluation Via Real-Time Profiling of Bacterial Cell Proliferation Using Stochastic Kinetics",
+            "url": "https://doi.org/10.1021/acssensors.4c03003"
+          },
+          {
+            "date": "2025-01-04",
+            "title": "Regioselective hydroxylation of phloretin by tyrosinase using Bacillus subtilis spore display system",
+            "url": "https://doi.org/10.1007/s12257-024-00175-6"
+          },
+          {
+            "date": "2025-01-01",
+            "title": "Development of Red Flags Index for Crohn’s Disease in the Korean population",
+            "url": "https://doi.org/10.1093/ecco-jcc/jjae190.0471"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 521
+      }
+    },
+    {
+      "id": "wd-Q87825505",
+      "name_ko": "박수영",
+      "observed_at": "2026-12-12",
+      "openalex": {
+        "display_name": "Soo Young Park",
+        "openalex_id": "https://openalex.org/A5100430921",
+        "orcid": "https://orcid.org/0000-0002-2272-8524",
+        "publications": [
+          {
+            "date": "2025-09-06",
+            "title": "Improving HER2 Diagnostics with Digital Real‐Time PCR for Ultrafast, Precise Prediction of Anti‐HER2 Therapy Response in Patients with Breast Cancer",
+            "url": "https://doi.org/10.1002/smtd.202500599"
+          },
+          {
+            "date": "2025-07-22",
+            "title": "MSN/STAT3 drives cancer stemness and chemoresistance via IL-6/LPAR1 ligand receptor complex in triple-negative breast cancer",
+            "url": "https://doi.org/10.1186/s13058-025-02072-z"
+          },
+          {
+            "date": "2025-06-25",
+            "title": "Genome-scale knockout simulation and clustering analysis of drug-resistant breast cancer cells reveal drug sensitization targets",
+            "url": "https://doi.org/10.1073/pnas.2425384122"
+          },
+          {
+            "date": "2025-03-01",
+            "title": "Investigating the Role of SOX2 in Brain Metastasis of HER2-Positive Breast Cancer",
+            "url": "https://doi.org/10.1016/j.labinv.2024.102402"
+          },
+          {
+            "date": "2024-06-16",
+            "title": "Author response for \"Naphthyridinedione-based multifunctional small molecules for both photovoltaics and transistors application\"",
+            "url": "https://doi.org/10.1039/d4tc01785d/v2/response1"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 445
+      }
+    },
+    {
       "id": "wd-Q88060661",
       "name_ko": "김종민",
       "observed_at": "2026-12-10",
@@ -2056,6 +2250,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 4
+      }
+    },
+    {
+      "id": "wd-Q88783662",
+      "name_ko": "박수영",
+      "observed_at": "2026-12-12",
+      "openalex": {
+        "display_name": "Soo Young Park",
+        "openalex_id": "https://openalex.org/A5100430922",
+        "orcid": "https://orcid.org/0000-0002-4944-4396",
+        "publications": [
+          {
+            "date": "2026-08-03",
+            "title": "Anatomical Codebook: Learning Volumetric Context for 2D Medical Image Segmentation",
+            "url": "https://doi.org/10.1007/978-3-032-31663-9_29"
+          },
+          {
+            "date": "2026-01-21",
+            "title": "Chrono-optimal treatments for human immunodeficiency virus/hepatitis C virus co-infection yield comparable survival outcomes with hepatitis C virus mono-infection",
+            "url": "https://doi.org/10.3748/wjg.v32.i3.114176"
+          },
+          {
+            "date": "2025-12-26",
+            "title": "Electrospun CNTs/WO 3 -Nylon-6,6 composite nanofibers for photodegradation of Lambda cyhalothrin pesticides in aqueous medium",
+            "url": "https://doi.org/10.1080/01932691.2025.2556675"
+          },
+          {
+            "date": "2025-11-03",
+            "title": "Abstract 4367879: Psychosocial and Clinical Factors Explain Discordance Between Self-rated Health and Cardiovascular Risk",
+            "url": "https://doi.org/10.1161/circ.152.suppl_3.4367879"
+          },
+          {
+            "date": "2025-09-30",
+            "title": "Analysis of 3D Distribution Maps of Body Composition Using 3D Abdominal Computed Tomography and Its Clinical Applications",
+            "url": "https://doi.org/10.65633/ch.2025.1.1.63"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 286
       }
     },
     {
@@ -2095,6 +2328,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 972
+      }
+    },
+    {
+      "id": "wd-Q90746365",
+      "name_ko": "이소영",
+      "observed_at": "2026-12-12",
+      "openalex": {
+        "display_name": "Soyoung Irene Lee",
+        "openalex_id": "https://openalex.org/A5049333090",
+        "orcid": "https://orcid.org/0000-0003-2473-2954",
+        "publications": [
+          {
+            "date": "2026-02-03",
+            "title": "Clinical Features of Adults With Attention Deficit/Hyperactivity Disorder, Focusing on Their Adherence to Medication",
+            "url": "https://doi.org/10.30773/pi.2025.0283"
+          },
+          {
+            "date": "2025-12-30",
+            "title": "Research on the Educational Effects of Edu-Tech Application based on Book Creator in Aviation Major Education",
+            "url": "https://doi.org/10.22471/ai.2025.10.0.01"
+          },
+          {
+            "date": "2025-12-30",
+            "title": "Utilizing Play-Based Learning in Higher Education: A Focus Group Study of University Students’ Learning Experiences",
+            "url": "https://doi.org/10.22471/value.2025.10.0.42"
+          },
+          {
+            "date": "2024-10-08",
+            "title": "The Reliability and Validity of the Korean Version of Autism Spectrum Quotient (AQ) Children’s Version",
+            "url": "https://doi.org/10.1007/s10803-024-06572-3"
+          },
+          {
+            "date": "2024-06-25",
+            "title": "Psychosocial Factors Associated With Thoughts Regarding Life-Sustaining Treatment for Oneself and Family Members",
+            "url": "https://doi.org/10.30773/pi.2024.0032"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 83
       }
     },
     {
@@ -2212,6 +2484,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 17
+      }
+    },
+    {
+      "id": "wd-Q95994020",
+      "name_ko": "이소영",
+      "observed_at": "2026-12-12",
+      "openalex": {
+        "display_name": "Soyoung Lee",
+        "openalex_id": "https://openalex.org/A5013921170",
+        "orcid": "https://orcid.org/0000-0002-4614-2931",
+        "publications": [
+          {
+            "date": "2025-11-03",
+            "title": "Therapy-induced senescence reprograms non-M3 AML into a drug-exploitable APL-like state",
+            "url": "https://doi.org/10.1182/blood-2025-3244"
+          },
+          {
+            "date": "2025-06-20",
+            "title": "Forecasting framework for dominant SARS-CoV-2 strains before clade replacement using phylogeny-informed genetic distances",
+            "url": "https://doi.org/10.3389/fmicb.2025.1619546"
+          },
+          {
+            "date": "2025-03-31",
+            "title": "Senescence-associated lineage-aberrant plasticity evokes T-cell-mediated tumor control",
+            "url": "https://doi.org/10.1038/s41467-025-57429-x"
+          },
+          {
+            "date": "2025-02-04",
+            "title": "Author Correction: Virus-induced senescence is a driver and therapeutic target in COVID-19",
+            "url": "https://doi.org/10.1038/s41586-025-08718-4"
+          },
+          {
+            "date": "2024-09-05",
+            "title": "Exploring novel MYH7 gene variants using in silico analyses in Korean patients with cardiomyopathy",
+            "url": "https://doi.org/10.1186/s12920-024-02000-8"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 54
       }
     },
     {
