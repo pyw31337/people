@@ -1,14 +1,14 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-12T10:14:54.975016+09:00",
-  "total_people": 120270,
+  "generated_at": "2026-12-12T19:25:19.732357+09:00",
+  "total_people": 120271,
   "with_photo_count": 9969,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
   "domain_breakdown": {
     "writers_screenplay": 1428,
     "showrunners_pds": 1933,
-    "culture": 14663,
+    "culture": 14664,
     "broadcasters_mcs": 1438,
     "politics_policy": 18514,
     "science_nobel": 677,

@@ -1,49 +1,49 @@
 {
   "kr_politicians": {
     "offset": 0,
-    "last_run": "2026-12-12T10:25:18.039756+09:00",
-    "completed_cycles": 15
+    "last_run": "2026-12-12T19:33:02.578660+09:00",
+    "completed_cycles": 16
   },
   "kr_legal": {
     "offset": 0,
-    "last_run": "2026-12-12T10:25:52.933183+09:00",
-    "completed_cycles": 21
+    "last_run": "2026-12-12T19:33:15.289595+09:00",
+    "completed_cycles": 22
   },
   "kr_business": {
     "offset": 0,
-    "last_run": "2026-12-12T10:26:08.370526+09:00",
-    "completed_cycles": 20
+    "last_run": "2026-12-12T19:33:28.561385+09:00",
+    "completed_cycles": 21
   },
   "kr_actors": {
     "offset": 0,
-    "last_run": "2026-12-12T10:28:33.298535+09:00",
-    "completed_cycles": 10
+    "last_run": "2026-12-12T19:35:00.094039+09:00",
+    "completed_cycles": 11
   },
   "kr_music": {
     "offset": 0,
-    "last_run": "2026-12-12T10:15:51.259962+09:00",
-    "completed_cycles": 13
+    "last_run": "2026-12-12T19:26:46.522979+09:00",
+    "completed_cycles": 14
   },
   "_last_run": {
-    "at": "2026-12-12T10:14:54.975016+09:00",
-    "discovered": 413,
+    "at": "2026-12-12T19:25:19.732357+09:00",
+    "discovered": 414,
     "thin_requeued": 0,
-    "written": 394,
+    "written": 395,
     "records_before": 120270,
-    "records_after": 120270,
-    "added": 0,
+    "records_after": 120271,
+    "added": 1,
     "rich_before": 35537,
-    "rich_after": 35537,
+    "rich_after": 35538,
     "domains": {
       "kr_music": {
-        "seen": 5697,
-        "queued": 64,
+        "seen": 6197,
+        "queued": 96,
         "offset": 0,
         "status": "ok"
       },
       "kr_film_tv": {
-        "seen": 2025,
-        "queued": 22,
+        "seen": 2024,
+        "queued": 19,
         "offset": 0,
         "status": "ok"
       },
@@ -54,9 +54,9 @@
         "status": "ok"
       },
       "kr_sports": {
-        "seen": 3500,
+        "seen": 500,
         "queued": 0,
-        "offset": 3500,
+        "offset": 4000,
         "status": "error: The read operation timed out"
       },
       "kr_science": {
@@ -79,7 +79,7 @@
       },
       "kr_any": {
         "seen": 8694,
-        "queued": 62,
+        "queued": 33,
         "offset": 0,
         "status": "ok"
       },
@@ -108,8 +108,8 @@
         "status": "ok"
       },
       "kr_actors": {
-        "seen": 9705,
-        "queued": 2,
+        "seen": 11206,
+        "queued": 3,
         "offset": 0,
         "status": "ok"
       }
@@ -283,45 +283,51 @@
       "added": 0,
       "written": 394,
       "records_after": 120270
+    },
+    {
+      "at": "2026-12-12T19:25:19.732357+09:00",
+      "added": 1,
+      "written": 395,
+      "records_after": 120271
     }
   ],
   "kr_film_tv": {
     "offset": 0,
-    "last_run": "2026-12-12T10:16:12.003677+09:00",
-    "completed_cycles": 20
+    "last_run": "2026-12-12T19:27:08.762134+09:00",
+    "completed_cycles": 21
   },
   "kr_writers": {
     "offset": 0,
-    "last_run": "2026-12-12T10:16:25.490962+09:00",
-    "completed_cycles": 21
+    "last_run": "2026-12-12T19:27:33.581272+09:00",
+    "completed_cycles": 22
   },
   "kr_sports": {
-    "offset": 3500,
-    "last_run": "2026-12-12T10:20:20.506985+09:00",
+    "offset": 4000,
+    "last_run": "2026-12-12T19:29:27.000572+09:00",
     "completed_cycles": 3
   },
   "kr_science": {
     "offset": 0,
-    "last_run": "2026-12-12T10:21:10.922672+09:00",
-    "completed_cycles": 16
+    "last_run": "2026-12-12T19:30:10.190679+09:00",
+    "completed_cycles": 17
   },
   "kr_medical": {
     "offset": 0,
-    "completed_cycles": 20,
-    "last_run": "2026-12-12T10:21:21.464208+09:00"
+    "completed_cycles": 21,
+    "last_run": "2026-12-12T19:30:22.494414+09:00"
   },
   "kr_media": {
     "offset": 0,
-    "completed_cycles": 22,
-    "last_run": "2026-12-12T10:21:29.155192+09:00"
+    "completed_cycles": 23,
+    "last_run": "2026-12-12T19:30:29.722542+09:00"
   },
   "kr_any": {
     "offset": 0,
-    "last_run": "2026-12-12T10:23:22.662795+09:00",
-    "completed_cycles": 15
+    "last_run": "2026-12-12T19:31:23.425909+09:00",
+    "completed_cycles": 16
   },
   "global_notables": {
     "offset": 0,
-    "last_run": "2026-12-12T10:24:22.752716+09:00"
+    "last_run": "2026-12-12T19:32:23.505163+09:00"
   }
 }
