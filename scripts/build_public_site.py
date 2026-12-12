@@ -1430,11 +1430,17 @@ def build_facets(profiles):
     places = collections.Counter()
     schools = collections.Counter()
     for p in profiles.values():
-        for place in p.get("birth_places", [])[:1]:
+        # Count every listed place/school (once per person), not just the first:
+        # the directory filters match any of them, and the home stems count
+        # alumni the same way, so first-only counts disagreed with both
+        # (서울대학교 695 in facets vs 1,376 in today stems).
+        seen_places = set()
+        for place in p.get("birth_places", []):
             label = place_label(place)
-            if 1 < len(label) <= 12 and label.casefold() not in COUNTRY_PLACES:
+            if 1 < len(label) <= 12 and label.casefold() not in COUNTRY_PLACES and label not in seen_places:
+                seen_places.add(label)
                 places[label] += 1
-        for school in p.get("educations", [])[:1]:
+        for school in dict.fromkeys(p.get("educations", [])):
             if 2 < len(school) <= 30:
                 schools[school] += 1
     return {
