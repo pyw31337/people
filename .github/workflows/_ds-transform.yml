@@ -1,6 +1,11 @@
 name: DS transform (one-off)
 on:
   workflow_dispatch:
+  push:
+    branches: [fix/people-design-tokens]
+    paths:
+      - scripts/_ds_transform.py
+      - .github/workflows/_ds-transform.yml
 permissions:
   contents: write
 jobs:
