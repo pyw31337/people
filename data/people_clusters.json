@@ -1,8 +1,8 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-12T19:25:19.732357+09:00",
+  "generated_at": "2026-12-13T08:46:38.995196+09:00",
   "total_people": 120271,
-  "with_photo_count": 9969,
+  "with_photo_count": 9970,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
   "domain_breakdown": {
@@ -49126,7 +49126,7 @@
   "regional_clusters": [
     {
       "cluster": "서울특별시",
-      "count": 3173,
+      "count": 3169,
       "members": [
         {
           "id": "wd-Q80758",
@@ -49332,7 +49332,7 @@
     },
     {
       "cluster": "대한민국",
-      "count": 2569,
+      "count": 2568,
       "members": [
         {
           "id": "wd-Q22773838",
@@ -49744,7 +49744,7 @@
     },
     {
       "cluster": "인천광역시",
-      "count": 483,
+      "count": 482,
       "members": [
         {
           "id": "wd-Q15137813",
@@ -52074,7 +52074,7 @@
           "category": "politics_policy",
           "role": "정치인, 변호사",
           "org": "국민의힘",
-          "photo": ""
+          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Joo_Jin-woo.jpg/500px-Joo_Jin-woo.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
           "id": "wd-Q492563",
@@ -80187,60 +80187,6 @@
       ]
     },
     {
-      "cluster": "일본",
-      "count": 6,
-      "members": [
-        {
-          "id": "wd-Q488106",
-          "name": "노민우",
-          "category": "culture",
-          "role": "가수, 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/No_Minwoo%2C_Partners_for_Justice_2.jpg?width=320"
-        },
-        {
-          "id": "wd-Q5104477",
-          "name": "천상병",
-          "category": "writers_screenplay",
-          "role": "시인, 작가",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q19603716",
-          "name": "진창수",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q60993166",
-          "name": "하루",
-          "category": "culture",
-          "role": "가수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/180907_music_bank_HARU.png?width=320"
-        },
-        {
-          "id": "wd-Q1737415",
-          "name": "Kaya Han",
-          "category": "science_nobel",
-          "role": "피아노 연주자, 대학 교수",
-          "org": "Hochschule für Musik Karlsruhe",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16261777",
-          "name": "수파사이즈",
-          "category": "culture",
-          "role": "영화 배우",
-          "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
       "cluster": "양양군",
       "count": 6,
       "members": [
@@ -81847,6 +81793,52 @@
           "name": "장해성",
           "category": "writers_screenplay",
           "role": "작가",
+          "org": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "cluster": "일본",
+      "count": 5,
+      "members": [
+        {
+          "id": "wd-Q5104477",
+          "name": "천상병",
+          "category": "writers_screenplay",
+          "role": "시인, 작가",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q19603716",
+          "name": "진창수",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q60993166",
+          "name": "하루",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/180907_music_bank_HARU.png?width=320"
+        },
+        {
+          "id": "wd-Q1737415",
+          "name": "Kaya Han",
+          "category": "science_nobel",
+          "role": "피아노 연주자, 대학 교수",
+          "org": "Hochschule für Musik Karlsruhe",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16261777",
+          "name": "수파사이즈",
+          "category": "culture",
+          "role": "영화 배우",
           "org": "",
           "photo": ""
         }

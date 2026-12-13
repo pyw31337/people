@@ -1,9 +1,9 @@
 {
   "schema": "lets_people_global_catalog_v1",
-  "last_updated": "2026-12-12T19:25:19.732357+09:00",
+  "last_updated": "2026-12-13T08:46:38.995196+09:00",
   "source": "Wikidata SPARQL + wbgetentities + Elite Network + Medical DB",
   "total_indexed_people": 120271,
-  "with_photo_count": 9969,
+  "with_photo_count": 9970,
   "domain_breakdown": {
     "writers_screenplay": 1428,
     "showrunners_pds": 1933,
