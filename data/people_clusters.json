@@ -1,7 +1,7 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-13T17:23:40.643610+09:00",
-  "total_people": 120271,
+  "generated_at": "2026-12-14T08:32:44.052674+09:00",
+  "total_people": 120273,
   "with_photo_count": 9970,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
@@ -17,8 +17,8 @@
     "public": 47558,
     "political": 20120,
     "sports": 2979,
-    "science": 2623,
-    "legal": 2155,
+    "science": 2624,
+    "legal": 2156,
     "business": 1029,
     "academic": 189,
     "medical": 156
@@ -28,7 +28,7 @@
   "alumni_clusters": [
     {
       "cluster": "서울대학교",
-      "count": 1376,
+      "count": 1377,
       "members": [
         {
           "id": "wd-Q16090635",
