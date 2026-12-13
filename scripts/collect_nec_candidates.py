@@ -156,7 +156,7 @@ def save(found: dict[str, list], state: dict) -> None:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--pages", type=int, default=40, help="한 번에 쓸 최대 API 호출 수(하루 한도 보호)")
+    ap.add_argument("--pages", type=int, default=600, help="한 번에 쓸 최대 API 호출 수(하루 한도 보호)")
     args = ap.parse_args(argv)
     if not os.environ.get("DATA_GO_KR_KEY"):
         print("선관위 후보자 수집: 키(DATA_GO_KR_KEY)가 없어 건너뜁니다")
