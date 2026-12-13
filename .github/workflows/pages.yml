@@ -6,26 +6,74 @@ on:
   pull_request:
     branches: [main]
   workflow_run:
-    workflows: [24/7 Daily Global People & Photo Ingestion, Daily People and Works Catalog]
+    workflows:
+      - 24/7 Daily Global People & Photo Ingestion
+      - Daily People and Works Catalog
+      - DART Capital Holdings
+      - NEC candidates (quick run)
     types: [completed]
     branches: [main]
+  # Fallback if a collector's workflow_run trigger is ever missed.
+  # 22:30 UTC = 07:30 KST (after the morning DART/NEC/ingest runs);
+  # 10:00 UTC = 19:00 KST (after the catalog and afternoon ingest runs).
+  # The guard job below skips the deploy when main has not changed
+  # since the last successful run of this workflow.
+  schedule:
+    - cron: '30 22 * * *'
+    - cron: '0 10 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: people-pages-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build:
+  guard:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      should_deploy: ${{ steps.check.outputs.should_deploy }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          REPOSITORY: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT_NAME" = "push" ] || [ "$EVENT_NAME" = "pull_request" ] || [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            echo "$EVENT_NAME trigger: building."
+            exit 0
+          fi
+          latest_commit_at=$(gh api "repos/$REPOSITORY/commits/main" --jq '.commit.committer.date')
+          previous_run_at=$(gh api "repos/$REPOSITORY/actions/workflows/pages.yml/runs?branch=main&status=success&per_page=20" --jq "[.workflow_runs[] | select(.id != $RUN_ID)][0].created_at // empty")
+          echo "Latest commit on main: $latest_commit_at"
+          echo "Previous successful run of this workflow: ${previous_run_at:-none}"
+          if [ -n "$previous_run_at" ] && [ ! "$latest_commit_at" \> "$previous_run_at" ]; then
+            echo "should_deploy=false" >> "$GITHUB_OUTPUT"
+            echo "No change on main since the last successful deploy; skipping."
+          else
+            echo "should_deploy=true" >> "$GITHUB_OUTPUT"
+            echo "main changed since the last successful deploy; deploying."
+          fi
+
+  build:
+    needs: guard
+    if: >-
+      needs.guard.outputs.should_deploy == 'true' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_run' && 'main' || github.sha }}
+          ref: ${{ (github.event_name == 'workflow_run' || github.event_name == 'schedule') && 'main' || github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
