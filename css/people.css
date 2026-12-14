@@ -1248,7 +1248,7 @@ body { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-
 /* ── 전관·이동 경로 (판·검사 → 로펌, 관료 → 이사회) ─────────────────── */
 .career-totals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--line); }
 .career-totals > div { display: grid; gap: 3px; min-width: 0; padding: 16px 16px 16px 0; }
-.career-totals > div + div { padding-left: 16px; border-left: 1px solid var(--line-2); }
+.career-totals > div + div { padding-left: 16px; }
 .career-totals b { font-size: clamp(26px, 3vw, 38px); font-weight: 800; letter-spacing: -.05em; line-height: 1; }
 .career-totals span { font-size: 12px; font-weight: 600; color: var(--muted); }
 .career-totals .stat-note { font-size: 12px; font-weight: 600; color: var(--faint); }
@@ -1488,7 +1488,7 @@ html[data-theme="dark"] .gosearch .gosearch-go:hover { background: #E4E4E7; }
 .insight-band[hidden] { display: none; }
 .insight-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 22px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .insight-card { display: grid; align-content: start; gap: 8px; padding: 20px 22px 22px 0; min-width: 0; }
-.insight-card + .insight-card { border-left: 1px solid var(--line-2); padding-left: 22px; }
+.insight-card + .insight-card { padding-left: 22px; }
 .insight-title { font-size: clamp(17px, 1.8vw, 20px); font-weight: 800; letter-spacing: -.03em; line-height: 1.35; }
 .insight-title a:hover { color: var(--accent); }
 .insight-title { position: relative; }
