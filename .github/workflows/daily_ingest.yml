@@ -143,6 +143,13 @@ jobs:
         timeout-minutes: 20
         run: python3 scripts/collect_company_logos.py --limit 1500
 
+      - name: Company homepages for icon fallback (OpenDART company profile)
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: python3 scripts/collect_company_sites.py --limit 1500
+
       - name: National Assembly roster and official career lines
         continue-on-error: true
         timeout-minutes: 20
