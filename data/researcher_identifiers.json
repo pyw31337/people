@@ -2,8 +2,10 @@
   "checked": {
     "wd-Q101740": "2026-12-04",
     "wd-Q102166840": "2026-12-04",
+    "wd-Q102167958": "2026-12-14",
     "wd-Q102291377": "2026-12-13",
     "wd-Q102432779": "2026-12-11",
+    "wd-Q102441724": "2026-12-14",
     "wd-Q10261": "2026-12-04",
     "wd-Q103591": "2026-12-04",
     "wd-Q103830869": "2026-12-13",
@@ -14,6 +16,7 @@
     "wd-Q104668": "2026-12-04",
     "wd-Q104705": "2026-12-04",
     "wd-Q105572": "2026-12-07",
+    "wd-Q105642208": "2026-12-14",
     "wd-Q105706204": "2026-12-13",
     "wd-Q106399": "2026-12-04",
     "wd-Q106746": "2026-12-04",
@@ -25,6 +28,7 @@
     "wd-Q109588": "2026-12-04",
     "wd-Q110106": "2026-12-04",
     "wd-Q11266576": "2026-12-12",
+    "wd-Q113020415": "2026-12-14",
     "wd-Q11362": "2026-12-04",
     "wd-Q115490": "2026-12-04",
     "wd-Q11628": "2026-12-04",
@@ -48,12 +52,18 @@
     "wd-Q1242": "2026-12-04",
     "wd-Q125139": "2026-12-11",
     "wd-Q125249": "2026-12-04",
+    "wd-Q125504981": "2026-12-14",
     "wd-Q125515": "2026-12-08",
+    "wd-Q1255834": "2026-12-14",
     "wd-Q1257": "2026-12-04",
+    "wd-Q12587360": "2026-12-14",
     "wd-Q1259": "2026-12-04",
     "wd-Q1260": "2026-12-04",
+    "wd-Q12612484": "2026-12-14",
     "wd-Q12613080": "2026-12-13",
+    "wd-Q12613410": "2026-12-14",
     "wd-Q12615962": "2026-12-13",
+    "wd-Q12616590": "2026-12-14",
     "wd-Q12625844": "2026-12-13",
     "wd-Q12628": "2026-12-11",
     "wd-Q126462": "2026-12-04",
@@ -80,8 +90,10 @@
     "wd-Q134942": "2026-12-04",
     "wd-Q13515": "2026-12-04",
     "wd-Q13575": "2026-12-04",
+    "wd-Q13620485": "2026-12-14",
     "wd-Q136526362": "2026-12-12",
     "wd-Q137106": "2026-12-04",
+    "wd-Q137180950": "2026-12-14",
     "wd-Q1399": "2026-12-04",
     "wd-Q141147": "2026-12-05",
     "wd-Q14281": "2026-12-04",
@@ -108,6 +120,7 @@
     "wd-Q155371": "2026-12-07",
     "wd-Q155375": "2026-12-04",
     "wd-Q155380": "2026-12-04",
+    "wd-Q155503": "2026-12-14",
     "wd-Q155525": "2026-12-04",
     "wd-Q155794": "2026-12-04",
     "wd-Q155824": "2026-12-04",
@@ -147,6 +160,7 @@
     "wd-Q164790": "2026-12-07",
     "wd-Q16597": "2026-12-04",
     "wd-Q16628": "2026-12-04",
+    "wd-Q167060": "2026-12-14",
     "wd-Q1673706": "2026-12-04",
     "wd-Q167852": "2026-12-04",
     "wd-Q168041": "2026-12-04",
@@ -166,6 +180,7 @@
     "wd-Q176909": "2026-12-10",
     "wd-Q177681": "2026-12-04",
     "wd-Q177869": "2026-12-08",
+    "wd-Q1778802": "2026-12-14",
     "wd-Q178106": "2026-12-04",
     "wd-Q178577": "2026-12-04",
     "wd-Q179059": "2026-12-04",
@@ -184,6 +199,7 @@
     "wd-Q184659": "2026-12-04",
     "wd-Q184945": "2026-12-04",
     "wd-Q185007": "2026-12-04",
+    "wd-Q18511965": "2026-12-14",
     "wd-Q185150": "2026-12-04",
     "wd-Q185832": "2026-12-04",
     "wd-Q185914": "2026-12-04",
@@ -217,6 +233,7 @@
     "wd-Q196401": "2026-12-11",
     "wd-Q196676": "2026-12-13",
     "wd-Q19940257": "2026-12-10",
+    "wd-Q19940726": "2026-12-14",
     "wd-Q200101": "2026-12-04",
     "wd-Q200136": "2026-12-04",
     "wd-Q202136": "2026-12-04",
@@ -239,6 +256,7 @@
     "wd-Q208670": "2026-12-04",
     "wd-Q20995": "2026-12-13",
     "wd-Q21062285": "2026-12-11",
+    "wd-Q21074800": "2026-12-14",
     "wd-Q210898": "2026-12-04",
     "wd-Q211097": "2026-12-05",
     "wd-Q211787": "2026-12-04",
@@ -248,6 +266,7 @@
     "wd-Q214209": "2026-12-04",
     "wd-Q214259": "2026-12-08",
     "wd-Q214407": "2026-12-04",
+    "wd-Q21445432": "2026-12-14",
     "wd-Q214549": "2026-12-08",
     "wd-Q214851": "2026-12-04",
     "wd-Q215310": "2026-12-08",
@@ -321,6 +340,8 @@
     "wd-Q238963": "2026-12-11",
     "wd-Q239419": "2026-12-09",
     "wd-Q242169": "2026-12-04",
+    "wd-Q24705947": "2026-12-14",
+    "wd-Q249228": "2026-12-14",
     "wd-Q2496": "2026-12-04",
     "wd-Q2518": "2026-12-04",
     "wd-Q25351": "2026-12-04",
@@ -376,6 +397,7 @@
     "wd-Q320": "2026-12-04",
     "wd-Q320298": "2026-12-12",
     "wd-Q323028": "2026-12-10",
+    "wd-Q32565639": "2026-12-14",
     "wd-Q32729": "2026-12-13",
     "wd-Q328782": "2026-12-04",
     "wd-Q3320231": "2026-12-11",
@@ -490,7 +512,9 @@
     "wd-Q4794782": "2026-12-10",
     "wd-Q48246": "2026-12-04",
     "wd-Q482615": "2026-12-11",
+    "wd-Q482836": "2026-12-14",
     "wd-Q48301": "2026-12-04",
+    "wd-Q483128": "2026-12-14",
     "wd-Q483382": "2026-12-04",
     "wd-Q483673": "2026-12-13",
     "wd-Q48965": "2026-12-12",
@@ -498,8 +522,11 @@
     "wd-Q4937352": "2026-12-11",
     "wd-Q493956": "2026-12-04",
     "wd-Q494209": "2026-12-13",
+    "wd-Q494705": "2026-12-14",
     "wd-Q495510": "2026-12-08",
+    "wd-Q4956691": "2026-12-14",
     "wd-Q495875": "2026-12-11",
+    "wd-Q495913": "2026-12-14",
     "wd-Q496679": "2026-12-13",
     "wd-Q497141": "2026-12-13",
     "wd-Q50020": "2026-12-04",
@@ -512,11 +539,13 @@
     "wd-Q5264": "2026-12-04",
     "wd-Q52920": "2026-12-04",
     "wd-Q5327": "2026-12-04",
+    "wd-Q53274525": "2026-12-14",
     "wd-Q53713": "2026-12-04",
     "wd-Q539093": "2026-12-11",
     "wd-Q539791": "2026-12-11",
     "wd-Q548185": "2026-12-11",
     "wd-Q548672": "2026-12-10",
+    "wd-Q55737329": "2026-12-14",
     "wd-Q55910": "2026-12-05",
     "wd-Q560847": "2026-12-09",
     "wd-Q56220": "2026-12-04",
@@ -580,6 +609,7 @@
     "wd-Q58042": "2026-12-10",
     "wd-Q58053": "2026-12-11",
     "wd-Q58068": "2026-12-09",
+    "wd-Q58070219": "2026-12-14",
     "wd-Q5809": "2026-12-04",
     "wd-Q58198": "2026-12-04",
     "wd-Q58577": "2026-12-04",
@@ -592,6 +622,7 @@
     "wd-Q58828": "2026-12-11",
     "wd-Q58978": "2026-12-04",
     "wd-Q596590": "2026-12-11",
+    "wd-Q59698444": "2026-12-14",
     "wd-Q59736": "2026-12-04",
     "wd-Q60024": "2026-12-04",
     "wd-Q60060": "2026-12-04",
@@ -599,6 +630,7 @@
     "wd-Q60095": "2026-12-04",
     "wd-Q60108": "2026-12-04",
     "wd-Q60116": "2026-12-04",
+    "wd-Q60183930": "2026-12-14",
     "wd-Q60215": "2026-12-12",
     "wd-Q60271": "2026-12-11",
     "wd-Q60363": "2026-12-08",
@@ -611,8 +643,10 @@
     "wd-Q60938": "2026-12-10",
     "wd-Q60956069": "2026-12-10",
     "wd-Q60969": "2026-12-12",
+    "wd-Q60973630": "2026-12-14",
     "wd-Q61038": "2026-12-11",
     "wd-Q61047": "2026-12-09",
+    "wd-Q61093265": "2026-12-14",
     "wd-Q61126106": "2026-12-13",
     "wd-Q61497": "2026-12-11",
     "wd-Q61745": "2026-12-11",
@@ -621,6 +655,8 @@
     "wd-Q619": "2026-12-04",
     "wd-Q61975": "2026-12-11",
     "wd-Q61987": "2026-12-12",
+    "wd-Q62397035": "2026-12-14",
+    "wd-Q624279": "2026-12-14",
     "wd-Q6279": "2026-12-04",
     "wd-Q62831": "2026-12-10",
     "wd-Q62890": "2026-12-10",
@@ -737,6 +773,7 @@
     "wd-Q78608": "2026-12-10",
     "wd-Q78713": "2026-12-12",
     "wd-Q78869": "2026-12-04",
+    "wd-Q79833550": "2026-12-14",
     "wd-Q8011": "2026-12-04",
     "wd-Q80323": "2026-12-04",
     "wd-Q80907": "2026-12-04",
@@ -761,6 +798,7 @@
     "wd-Q84412": "2026-12-04",
     "wd-Q84430": "2026-12-10",
     "wd-Q84497": "2026-12-09",
+    "wd-Q85617457": "2026-12-14",
     "wd-Q8573": "2026-12-04",
     "wd-Q85806": "2026-12-08",
     "wd-Q8620": "2026-12-04",
@@ -811,7 +849,7 @@
     "wd-Q983493": "2026-12-11",
     "wd-Q997": "2026-12-04"
   },
-  "generated_at": "2026-12-13",
+  "generated_at": "2026-12-14",
   "items": [
     {
       "id": "wd-Q103830869",
@@ -1123,6 +1161,45 @@
         ],
         "verify_method": "wikidata_openalex",
         "works_count": 105
+      }
+    },
+    {
+      "id": "wd-Q12613410",
+      "name_ko": "인요한",
+      "observed_at": "2026-12-14",
+      "openalex": {
+        "display_name": "John Alderman Linton",
+        "openalex_id": "https://openalex.org/A5058021383",
+        "orcid": "https://orcid.org/0000-0001-8000-3049",
+        "publications": [
+          {
+            "date": "2024-04-26",
+            "title": "Using propensity score matching analysis to compare between cardiometabolic risk factors and physical activity type in Korean adults: findings from a nationwide population-based survey",
+            "url": "https://doi.org/10.1186/s12889-024-18567-x"
+          },
+          {
+            "date": "2024-01-24",
+            "title": "Comparison of Metabolic Risk Factors Based on the Type of Physical Activity in Korean Adolescents: Results from a Nationwide Population-Based Survey",
+            "url": "https://doi.org/10.4082/kjfm.23.0164"
+          },
+          {
+            "date": "2023-07-04",
+            "title": "Association between triglyceride-glucose index and low-density lipoprotein particle size in korean obese adults",
+            "url": "https://doi.org/10.1186/s12944-023-01857-5"
+          },
+          {
+            "date": "2021-04-01",
+            "title": "Analysis of thyroid hormones and sarcopenia: association of creatine kinase and thyroid hormones (thyroid‐stimulating hormone, triiodothyronine, and free thyroxine): a cross‐sectional study",
+            "url": "https://doi.org/10.1002/crt2.29"
+          },
+          {
+            "date": "2020-10-20",
+            "title": "Prevalence of Hyperuricemia and Its Association with Obesity in Korean Adults: Analysis Based on 2018 Korea National Health and Nutrition Examination Survey",
+            "url": "https://doi.org/10.21215/kjfp.2020.10.5.348"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 60
       }
     },
     {
@@ -1711,6 +1788,45 @@
       }
     },
     {
+      "id": "wd-Q32565639",
+      "name_ko": "김성환",
+      "observed_at": "2026-12-14",
+      "openalex": {
+        "display_name": "Sunghwan Kim",
+        "openalex_id": "https://openalex.org/A5100430147",
+        "orcid": "https://orcid.org/0000-0001-9828-2074",
+        "publications": [
+          {
+            "date": "2026-12-03",
+            "title": "Semantic annotation of bioactivity data in PubChem using the Resource Description Framework (RDF) and standard ontologies",
+            "url": "https://doi.org/10.1186/s13321-026-01229-y"
+          },
+          {
+            "date": "2026-12-03",
+            "title": "Semantic annotation of bioactivity data in PubChem using the Resource Description Framework (RDF) and standard ontologies",
+            "url": "https://doi.org/10.6084/m9.figshare.c.8884903"
+          },
+          {
+            "date": "2026-11-24",
+            "title": "Database resources of the National Center for Biotechnology Information in 2027",
+            "url": "https://doi.org/10.1093/nar/gkag1211"
+          },
+          {
+            "date": "2026-11-14",
+            "title": "PubChem 2027 update",
+            "url": "https://doi.org/10.1093/nar/gkag1164"
+          },
+          {
+            "date": "2025-12-17",
+            "title": "Summarizing relationships between chemicals, genes, proteins, and diseases in PubChem using analysis of their co-occurrences in patents",
+            "url": "https://doi.org/10.1186/s13321-025-01134-w"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 257
+      }
+    },
+    {
       "id": "wd-Q3320231",
       "name_ko": "Margarita Salas",
       "observed_at": "2026-12-11",
@@ -1906,6 +2022,45 @@
       }
     },
     {
+      "id": "wd-Q482836",
+      "name_ko": "황우석",
+      "observed_at": "2026-12-14",
+      "openalex": {
+        "display_name": "Woo Suk Hwang",
+        "openalex_id": "https://openalex.org/A5049949988",
+        "orcid": "https://orcid.org/0000-0001-6304-8595",
+        "publications": [
+          {
+            "date": "2025-09-30",
+            "title": "Comparative analysis of the ultrastructural organization of tissues of the remains of woolly mammoths found on the islands of the New Siberian archipelago",
+            "url": "https://doi.org/10.21638/spbu03.2025.308"
+          },
+          {
+            "date": "2024-03-29",
+            "title": "Hematological characteristics and endocrine profiles of cloned dromedary camels (Camelus dromedaries)",
+            "url": "https://doi.org/10.12750/jarb.39.1.12"
+          },
+          {
+            "date": "2024-01-01",
+            "title": "Cloning of a Deceased High-Performance Milking Camel Using Somatic Cell Nuclear Transfer",
+            "url": "https://doi.org/10.26502/jbb.2642-91280168"
+          },
+          {
+            "date": "2023-12-31",
+            "title": "Histological stability of the Malolyakhovsky mammoth tissues to permafrost conditions",
+            "url": "https://doi.org/10.21638/spbu03.2023.408"
+          },
+          {
+            "date": "2023-12-13",
+            "title": "Optimization of human recombinant granulocyte-colony stimulating factor supplementation during in vitro production of porcine embryos to improve the efficiency of resource utilization of poor-quality cumulus-oocyte complexes",
+            "url": "https://doi.org/10.1016/j.theriogenology.2023.12.017"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 240
+      }
+    },
+    {
       "id": "wd-Q493956",
       "name_ko": "앤드리아 M. 게즈",
       "observed_at": "2026-12-04",
@@ -1942,6 +2097,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 532
+      }
+    },
+    {
+      "id": "wd-Q53274525",
+      "name_ko": "김남국",
+      "observed_at": "2026-12-14",
+      "openalex": {
+        "display_name": "Namkug Kim",
+        "openalex_id": "https://openalex.org/A5004946653",
+        "orcid": "https://orcid.org/0000-0002-3438-2217",
+        "publications": [
+          {
+            "date": "2026-12-01",
+            "title": "The Red Queen’s Race: Navigating the Benchmarkability Gap in Multimodal and Generalist Medical Foundation Artificial Intelligence",
+            "url": "https://doi.org/10.3348/kjr.2026.1298"
+          },
+          {
+            "date": "2026-12-01",
+            "title": "New technology for personalized planning and simulation in shoulder surgery",
+            "url": "https://doi.org/10.5397/cise.2026.00815"
+          },
+          {
+            "date": "2026-11-01",
+            "title": "CT Kernel Conversion for Quantitative Assessment in Chronic Obstructive Pulmonary Disease Using an Image‐To‐Image Schrödinger Bridge Model",
+            "url": "https://doi.org/10.1002/ima.70472"
+          },
+          {
+            "date": "2026-10-22",
+            "title": "Evaluation record for \"Deterministic Integrity Gates for Large Language Model-Assisted Clinical Manuscript Preparation: Development and Evaluation Study\"",
+            "url": "https://doi.org/10.5281/zenodo.23559016"
+          },
+          {
+            "date": "2026-10-01",
+            "title": "Early Prediction of Good Neurological Recovery in Comatose Out-of-Hospital Cardiac Arrest Survivors Using Machine Learning: A Multicenter Prospective Registry Study",
+            "url": "https://doi.org/10.1016/j.resplu.2026.101544"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 550
       }
     },
     {
@@ -2062,6 +2256,84 @@
       }
     },
     {
+      "id": "wd-Q58070219",
+      "name_ko": "김성수",
+      "observed_at": "2026-12-14",
+      "openalex": {
+        "display_name": "Sung Soo Kim",
+        "openalex_id": "https://openalex.org/A5035518782",
+        "orcid": "https://orcid.org/0000-0002-3508-0413",
+        "publications": [
+          {
+            "date": "2026-02-17",
+            "title": "Microfluidics-guided localized low-temperature modulation of axonal signal propagation",
+            "url": "https://doi.org/10.1039/d5lc01103e"
+          },
+          {
+            "date": "2026-01-06",
+            "title": "Author response for \"Microfluidics-Guided Localized Low-Temperature Modulation of Axonal Signal Propagation\"",
+            "url": "https://doi.org/10.1039/d5lc01103e/v3/response1"
+          },
+          {
+            "date": "2025-12-23",
+            "title": "Vector coordinate transformation in the Drosophila navigation system",
+            "url": "https://doi.org/10.64898/2025.12.20.695733"
+          },
+          {
+            "date": "2025-02-13",
+            "title": "Cellular level cryo-neuromodulation using rapid and localized cooling device combined with microelectrode array",
+            "url": "https://doi.org/10.1016/j.bios.2025.117257"
+          },
+          {
+            "date": "2024-10-02",
+            "title": "Neuronal parts list and wiring diagram for a visual system",
+            "url": "https://doi.org/10.1038/s41586-024-07981-1"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 50
+      }
+    },
+    {
+      "id": "wd-Q59698444",
+      "name_ko": "조은희",
+      "observed_at": "2026-12-14",
+      "openalex": {
+        "display_name": "Eun-Hee Cho",
+        "openalex_id": "https://openalex.org/A5052565219",
+        "orcid": "https://orcid.org/0000-0002-1349-8894",
+        "publications": [
+          {
+            "date": "2027-01-01",
+            "title": "GV1001 Accelerates Wound Healing by Suppressing Early Inflammation and Enhancing Collagen Remodeling in a Mouse Model",
+            "url": "https://doi.org/10.3349/ymj.2025.0475"
+          },
+          {
+            "date": "2026-07-13",
+            "title": "Trends in Dairy and Sugar-Sweetened Beverage Consumption among Korean Young Adults Aged 19–29 Years: Analysis of Korea National Health and Nutrition Examination Survey 2010–2021",
+            "url": "https://doi.org/10.7570/jomes25070"
+          },
+          {
+            "date": "2026-07-09",
+            "title": "Machine learning for predicting emergency department visits in patients with type 2 diabetes: A real-world, multi-institutional study",
+            "url": "https://doi.org/10.1371/journal.pone.0352342"
+          },
+          {
+            "date": "2026-04-30",
+            "title": "Lactate-Induced Lipid Accumulation in Hepatocytes through GPR81 Activation (Diabetes Metab J 2026;50: 307-19)",
+            "url": "https://doi.org/10.4093/dmj.2025.1332"
+          },
+          {
+            "date": "2026-04-30",
+            "title": "Revisiting GPR40 Agonist in Type 2 Diabetes Mellitus: A Cautious but Meaningful Return",
+            "url": "https://doi.org/10.4093/dmj.2026.0322"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 84
+      }
+    },
+    {
       "id": "wd-Q60108",
       "name_ko": "귄터 블로벨",
       "observed_at": "2026-12-04",
@@ -2098,6 +2370,84 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 442
+      }
+    },
+    {
+      "id": "wd-Q60183930",
+      "name_ko": "김성수",
+      "observed_at": "2026-12-14",
+      "openalex": {
+        "display_name": "Sungsoo S. Kim",
+        "openalex_id": "https://openalex.org/A5017160791",
+        "orcid": "https://orcid.org/0000-0002-5570-2160",
+        "publications": [
+          {
+            "date": "2026-10-21",
+            "title": "Sublimation of H 2 O Molecules from Interstellar and Dynamically New Comets: Case Study of 3I/ATLAS",
+            "url": "https://doi.org/10.3847/1538-4357/aeaa5c"
+          },
+          {
+            "date": "2026-09-01",
+            "title": "On-Orbit Calibration of Danuri/PolCam. II. Image Artifact Correction",
+            "url": "https://doi.org/10.1088/1538-3873/aea599"
+          },
+          {
+            "date": "2026-08-02",
+            "title": "Lunar Sosigenes IMP as analyzed with orbital spectrophotometry and polarimetry",
+            "url": "https://doi.org/10.1016/j.icarus.2026.117285"
+          },
+          {
+            "date": "2026-07-23",
+            "title": "Effect of Shape on the Temperature of a Blackbody: Implications for Remote Sensing of Interplanetary Dust Particles",
+            "url": "https://doi.org/10.3390/rs18152434"
+          },
+          {
+            "date": "2026-03-27",
+            "title": "Polarization Changes in Lunar Simulant Soil: The Role of Incident, Reflection, and Off‐Plane Angles",
+            "url": "https://doi.org/10.1029/2025ea004773"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 225
+      }
+    },
+    {
+      "id": "wd-Q60973630",
+      "name_ko": "김윤",
+      "observed_at": "2026-12-14",
+      "openalex": {
+        "display_name": "Yoon Hee Kim",
+        "openalex_id": "https://openalex.org/A5100693795",
+        "orcid": "https://orcid.org/0000-0001-7257-1679",
+        "publications": [
+          {
+            "date": "2026-09-01",
+            "title": "Fragmented cell-free dna as a tool for predicting recurrence of oral squamous cell carcinoma",
+            "url": "https://doi.org/10.1016/j.jcms.2026.107874"
+          },
+          {
+            "date": "2025-09-20",
+            "title": "Hippocampus serves as a repository for spoken and heard word meanings during conversations",
+            "url": "https://doi.org/10.1101/2025.09.20.677504"
+          },
+          {
+            "date": "2025-04-21",
+            "title": "Comparison of Trauma Mortality Prediction Models With Updated Survival Risk Ratios in Korea",
+            "url": "https://doi.org/10.3346/jkms.2025.40.e51"
+          },
+          {
+            "date": "2025-01-01",
+            "title": "Enhancing Faculty Confidence in Online Teaching: The Impact of Faculty Learning Communities During the COVID-19 Transition",
+            "url": "https://doi.org/10.24251/hicss.2025.768"
+          },
+          {
+            "date": "2024-12-31",
+            "title": "A Study on the Linkage of National University Libraries through Cooperative System",
+            "url": "https://doi.org/10.30693/smj.2024.13.12.20"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 246
       }
     },
     {
@@ -2257,6 +2607,45 @@
       }
     },
     {
+      "id": "wd-Q79833550",
+      "name_ko": "이상휘",
+      "observed_at": "2026-12-14",
+      "openalex": {
+        "display_name": "Sang-Hwy Lee",
+        "openalex_id": "https://openalex.org/A5056832997",
+        "orcid": "https://orcid.org/0000-0002-9438-2489",
+        "publications": [
+          {
+            "date": "2025-07-15",
+            "title": "Mandibular ramus remodeling after vertical osteotomy: a three-dimensional quantitative and qualitative assessment with sequential segmental-marrow superimposition",
+            "url": "https://doi.org/10.1186/s12903-025-06567-1"
+          },
+          {
+            "date": "2024-10-10",
+            "title": "Factors affecting unusual postoperative vertical downward movement of mandible after surgery-first approach using intraoral vertical ramus osteotomy",
+            "url": "https://doi.org/10.1186/s12903-024-05021-y"
+          },
+          {
+            "date": "2024-07-28",
+            "title": "A distraction assembly system with fully-customized fixation plate unit and factory-manufactured distraction unit: Overview and accuracy validation for mandibular distraction osteogenesis",
+            "url": "https://doi.org/10.1016/j.jormas.2024.101992"
+          },
+          {
+            "date": "2024-06-04",
+            "title": "Clinical Applications of Low-Dose Dental Cone-Beam Computed Tomography",
+            "url": "https://doi.org/10.1007/978-3-031-63897-8_9"
+          },
+          {
+            "date": "2024-05-11",
+            "title": "Transition of endochondral bone formation at the normal and botulinum-treated mandibular condyle of growing juvenile rat",
+            "url": "https://doi.org/10.1016/j.archoralbio.2024.105999"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 56
+      }
+    },
+    {
       "id": "wd-Q80907",
       "name_ko": "브라이언 코빌카",
       "observed_at": "2026-12-04",
@@ -2410,6 +2799,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 202
+      }
+    },
+    {
+      "id": "wd-Q85617457",
+      "name_ko": "박은정",
+      "observed_at": "2026-12-14",
+      "openalex": {
+        "display_name": "Eun Jung Park",
+        "openalex_id": "https://openalex.org/A5100697868",
+        "orcid": "https://orcid.org/0000-0002-4559-2690",
+        "publications": [
+          {
+            "date": "2026-10-16",
+            "title": "Oncologic Outcomes and Adjuvant Chemotherapy Use in Early- Versus Late-Onset Colon Cancer: A Propensity Score–Matched Analysis",
+            "url": "https://doi.org/10.1097/dcr.0000000000004491"
+          },
+          {
+            "date": "2026-10-15",
+            "title": "Clinicopathologic characteristics and molecular landscape for pseudomyxoma peritonei of appendiceal origin",
+            "url": "https://doi.org/10.3393/ac.2026.00031.0004"
+          },
+          {
+            "date": "2026-10-05",
+            "title": "Paired Transcriptomic Profiling Identifies Shared Liver Metastasis-Associated Molecular Features in Colorectal Cancer",
+            "url": "https://doi.org/10.3390/cimb48101033"
+          },
+          {
+            "date": "2026-07-30",
+            "title": "Oncologic outcomes of colorectal cancer during the coronavirus pandemic: a multicenter retrospective study",
+            "url": "https://doi.org/10.1097/js9.0000000000005340"
+          },
+          {
+            "date": "2026-05-20",
+            "title": "LEO1 loss promotes ER stress-adapted migration and cholesterol dependency in colorectal cancer",
+            "url": "https://doi.org/10.64898/2026.05.17.725800"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 107
       }
     },
     {
