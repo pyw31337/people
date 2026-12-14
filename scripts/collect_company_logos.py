@@ -30,9 +30,13 @@ UA = "LetsPeopleLogos/1.0 (https://pyw31337.github.io/people/)"
 WIKI = "https://ko.wikipedia.org/w/api.php"
 WD = "https://www.wikidata.org/w/api.php"
 RECHECK_DAYS = 60
+LOGO_VERSION = 2          # 로고 속성·검색 방식을 넓히면 올린다 → 로고 없던 회사를 다시 확인
 # 기업·법인 계열 P31 값: 기업, 회사, 상장기업, 주식회사, 재벌/그룹, 은행, 금융회사, 공기업, 계열사
 COMPANY_CLASSES = {"Q4830453", "Q783794", "Q891723", "Q6881511", "Q2085381", "Q22687", "Q1785271", "Q43229",
                    "Q15911314", "Q327333", "Q1058914", "Q161726", "Q2659904", "Q1664720", "Q18127", "Q1616075"}
+
+
+LOGO_PROPS = ("P154", "P8972", "P2910", "P158")
 
 
 def api(url: str, params: dict) -> dict:
@@ -90,6 +94,15 @@ def lookup(names: list[str]) -> dict[str, dict]:
             for name in pending:
                 if source in (variant(name), name):
                     found[name] = props["wikibase_item"]
+    # 위키백과 문서가 없거나 동음이의인 회사는 위키데이터 검색에서 이름이 정확히 같은 항목만 후보로 삼는다.
+    for name in names:
+        if name in found:
+            continue
+        hits = (api(WD, {"action": "wbsearchentities", "search": name, "language": "ko", "uselang": "ko",
+                         "type": "item", "limit": "5"}).get("search") or [])
+        exact = [h["id"] for h in hits if h.get("label") == name]
+        if exact:
+            found[name] = exact[0]
     result: dict[str, dict] = {name: {} for name in names}
     ids = sorted(set(found.values()))
     entities = {}
@@ -98,8 +111,10 @@ def lookup(names: list[str]) -> dict[str, dict]:
         entities.update(data.get("entities") or {})
     for name, qid in found.items():
         entity = entities.get(qid) or {}
-        logos = [value for value in (((c.get("mainsnak") or {}).get("datavalue") or {}).get("value")
-                                     for c in (entity.get("claims") or {}).get("P154", [])) if isinstance(value, str)]
+        logos = []
+        for prop in LOGO_PROPS:                 # 로고 → 소형 로고 → 아이콘 → 인장 순
+            logos += [value for value in (((c.get("mainsnak") or {}).get("datavalue") or {}).get("value")
+                                          for c in (entity.get("claims") or {}).get(prop, [])) if isinstance(value, str)]
         company_like = bool(claim_ids(entity, "P414") or claim_ids(entity, "P249") or
                             COMPANY_CLASSES & set(claim_ids(entity, "P31")))
         if logos and company_like:
@@ -127,12 +142,15 @@ def company_names() -> list[str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--limit", type=int, default=800)
+    ap.add_argument("--limit", type=int, default=1500)
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     comp_path, state_path = OUT / "companies.json", OUT / "state.json"
     comps = json.loads(comp_path.read_text(encoding="utf-8")) if comp_path.exists() else {"schema": 1, "companies": {}}
     state = json.loads(state_path.read_text(encoding="utf-8")) if state_path.exists() else {"checked": {}}
+    if state.get("version") != LOGO_VERSION:      # 방식이 넓어졌으니 로고 없던 회사만 다시 확인한다
+        state["checked"] = {n: d for n, d in state["checked"].items() if n in comps["companies"]}
+        state["version"] = LOGO_VERSION
     cutoff = (date.today() - timedelta(days=RECHECK_DAYS)).isoformat()
     todo = [n for n in company_names() if state["checked"].get(n, "") < cutoff][:args.limit]
     done = 0
