@@ -59,6 +59,7 @@ def fetch_site(key: str, corp_code: str) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--limit", type=int, default=1500)
+    ap.add_argument("--minutes", type=float, default=12, help="시간 예산(분). 넘기 전에 저장하고 멈춘다")
     args = ap.parse_args(argv)
     key = os.environ.get("OPENDART_API_KEY", "").strip()
     if not key:
@@ -76,8 +77,16 @@ def main(argv=None) -> int:
                    and row["name"] not in has_logo and state["checked"].get(row["name"], "") < cutoff),
                   key=lambda item: -(holdings[item[0]].get("holders") or 0))[:args.limit]
     done = 0
+    deadline = time.monotonic() + args.minutes * 60
+
+    def save() -> None:
+        sites_path.write_text(json.dumps(sites, ensure_ascii=False, sort_keys=True, separators=(",", ":")), encoding="utf-8")
+        state_path.write_text(json.dumps(state, ensure_ascii=False, sort_keys=True, separators=(",", ":")), encoding="utf-8")
+
     try:
         for code, name in todo:
+            if time.monotonic() > deadline:
+                break
             host = fetch_site(key, code)
             state["checked"][name] = date.today().isoformat()
             if host:
@@ -85,11 +94,12 @@ def main(argv=None) -> int:
             else:
                 sites["sites"].pop(name, None)
             done += 1
+            if done % 100 == 0:
+                save()                      # 중간에 끊겨도 받은 만큼은 남는다(RULE #79)
             time.sleep(0.15)
     except Exception as exc:                  # RULE #79: 외부 오류는 조용히 멈추고 다음 실행에서 이어간다
         print(f"중단(다음 실행에서 이어감): {exc}", file=sys.stderr)
-    sites_path.write_text(json.dumps(sites, ensure_ascii=False, sort_keys=True, separators=(",", ":")), encoding="utf-8")
-    state_path.write_text(json.dumps(state, ensure_ascii=False, sort_keys=True, separators=(",", ":")), encoding="utf-8")
+    save()
     print(f"회사 홈페이지 확인 {done:,}곳 · 도메인 보유 {len(sites['sites']):,}곳 · 남은 확인 {max(len(todo) - done, 0):,}")
     return 0
 

@@ -143,6 +143,7 @@ def company_names() -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=1500)
+    ap.add_argument("--minutes", type=float, default=15, help="시간 예산(분). 넘기 전에 저장하고 멈춘다")
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     comp_path, state_path = OUT / "companies.json", OUT / "state.json"
@@ -154,8 +155,16 @@ def main() -> int:
     cutoff = (date.today() - timedelta(days=RECHECK_DAYS)).isoformat()
     todo = [n for n in company_names() if state["checked"].get(n, "") < cutoff][:args.limit]
     done = 0
+    deadline = time.monotonic() + args.minutes * 60
+
+    def save() -> None:
+        comp_path.write_text(json.dumps(comps, ensure_ascii=False, sort_keys=True, separators=(",", ":")), encoding="utf-8")
+        state_path.write_text(json.dumps(state, ensure_ascii=False, sort_keys=True, separators=(",", ":")), encoding="utf-8")
+
     try:
         for start in range(0, len(todo), 20):
+            if time.monotonic() > deadline:
+                break
             batch = todo[start:start + 20]
             for name, rec in lookup(batch).items():
                 state["checked"][name] = date.today().isoformat()
@@ -164,11 +173,11 @@ def main() -> int:
                 else:
                     comps["companies"].pop(name, None)
             done += len(batch)
+            save()                          # 배치마다 저장: 중간에 끊겨도 받은 만큼은 남는다(RULE #79)
             time.sleep(1)
     except Exception as exc:                    # RULE #79: 외부 오류는 조용히 멈추고 다음 실행에서 이어간다
         print(f"중단(다음 실행에서 이어감): {exc}", file=sys.stderr)
-    comp_path.write_text(json.dumps(comps, ensure_ascii=False, sort_keys=True, separators=(",", ":")), encoding="utf-8")
-    state_path.write_text(json.dumps(state, ensure_ascii=False, sort_keys=True, separators=(",", ":")), encoding="utf-8")
+    save()
     print(f"확인 {done:,}곳 · 로고 보유 {len(comps['companies']):,}곳 · 미확인 남음 {max(len(todo) - done, 0):,}")
     return 0
 
