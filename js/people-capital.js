@@ -57,7 +57,7 @@ function dartLink(receipt, label) {
 }
 
 // 회사 이름 왼쪽의 로고. 로고가 없거나 불러오지 못하면 이름 첫 글자 모노그램이 남는다.
-function coLogo(name, logo, size) {
+function coLogo(name, logo, size, logo2) {
   const box = element('span', null, 'co-logo' + (size ? ' ' + size : ''));
   box.setAttribute('aria-hidden', 'true');
   box.append(element('span', (name || '?').trim().slice(0, 1), 'ini'));
@@ -68,15 +68,22 @@ function coLogo(name, logo, size) {
     img.loading = 'lazy';
     img.decoding = 'async';
     img.referrerPolicy = 'no-referrer';
-    img.addEventListener('error', () => img.remove(), { once: true });
+    // 주 이미지가 안 열리면 대체 이미지를, 그것도 안 되면 첫 글자 표시만 남긴다.
+    img.addEventListener('error', () => {
+      if (logo2 && img.src !== logo2) {
+        img.src = logo2;
+      } else {
+        img.remove();
+      }
+    });
     box.append(img);
   }
   return box;
 }
 
-function coTitle(name, logo) {
+function coTitle(name, logo, logo2) {
   const h3 = element('h3', null, 'co-title');
-  h3.append(coLogo(name, logo), element('span', name));
+  h3.append(coLogo(name, logo, '', logo2), element('span', name));
   return h3;
 }
 
@@ -87,7 +94,7 @@ function roleLine(roles) {
 function companyRow(company) {
   const row = element('article', null, 'cap-row');
   const head = element('div', null, 'cap-co');
-  head.append(coTitle(company.name, company.logo), element('p', roleLine(company.roles), 'roleline'));
+  head.append(coTitle(company.name, company.logo, company.logo2), element('p', roleLine(company.roles), 'roleline'));
   const corp = company.corporation || null;
   if (corp && corp.holders) {
     head.append(element('p',
@@ -209,7 +216,7 @@ function holderRow(row, index) {
     copy.append(element('b', row.name, 'cap-name plain'));
   }
   const org = element('span', null, 'cap-hold-org');
-  if (row.company) org.append(coLogo(row.company, row.logo, 'sm'));
+  if (row.company) org.append(coLogo(row.company, row.logo, 'sm', row.logo2));
   org.append(element('span', [row.company, row.role].filter(Boolean).join(' · ')));
   copy.append(org);
   const nums = element('div', null, 'cap-hold-stats num');
@@ -235,7 +242,7 @@ function paintHoldings() {
 function holdingCompanyRow(company) {
   const row = element('article', null, 'cap-row cap-holdco');
   const head = element('div', null, 'cap-co');
-  head.append(coTitle(company.name, company.logo),
+  head.append(coTitle(company.name, company.logo, company.logo2),
     element('p', [company.stock_code ? '종목 ' + company.stock_code : '',
       company.price ? '종가 ' + num(company.price) + '원' : ''].filter(Boolean).join(' · '), 'roleline'));
   const meta = element('div', null, 'cap-meta num');
