@@ -1,7 +1,7 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-14T09:32:00.840499+09:00",
-  "total_people": 120273,
+  "generated_at": "2026-12-14T13:57:49.742537+09:00",
+  "total_people": 120274,
   "with_photo_count": 9970,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
@@ -17,7 +17,7 @@
     "public": 47558,
     "political": 20120,
     "sports": 2979,
-    "science": 2624,
+    "science": 2625,
     "legal": 2156,
     "business": 1029,
     "academic": 189,
@@ -6414,7 +6414,7 @@
     },
     {
       "cluster": "영남대학교",
-      "count": 109,
+      "count": 110,
       "members": [
         {
           "id": "wd-Q4688112",
@@ -52010,7 +52010,7 @@
     },
     {
       "cluster": "진주시",
-      "count": 69,
+      "count": 70,
       "members": [
         {
           "id": "wd-Q259409",
