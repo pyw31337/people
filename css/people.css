@@ -255,7 +255,8 @@ a.mini {
   column-gap: 13px; padding: 16px 12px 16px 0; min-width: 0;
   border-top: 1px solid var(--line-2); transition: background .15s;
 }
-.mini-item:nth-child(1) a.mini, .mini-item:nth-child(2) a.mini { border-top-color: var(--line); }
+/* 탭 바 밑줄(.tabs)이 이미 첫 줄 위에 있으므로, 첫 줄 항목의 윗선은 없앤다(2중선 방지) */
+.mini-item:nth-child(1) a.mini, .mini-item:nth-child(2) a.mini { border-top: 0; }
 a.mini:hover { background: var(--paper); }
 .mini > .avatar { --av: 40px; margin-top: 1px; }
 .mini-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
@@ -681,7 +682,7 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
   /* field tabs + list */
   .tab { min-height: var(--lds-hit, 44px); font-size: var(--lds-fs-sm, 13px); padding-bottom: 11px; }
   .strip { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .mini-item:nth-child(2) a.mini { border-top-color: var(--line-2); }
+  .mini-item:nth-child(2) a.mini { border-top: 1px solid var(--line-2); }
   .spot-note .note-link { min-height: var(--lds-hit, 44px); }
   /* header */
   .head-in { gap: 8px; min-width: 0; }
