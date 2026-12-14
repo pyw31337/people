@@ -1929,6 +1929,15 @@ def holder_profile(name, company, corp_code, profiles, people_by_name, bridge):
     return None
 
 
+def company_logo_urls():
+    """회사 이름 → 위키미디어 공용 로고 주소(폭 96px). 수집 파일이 없으면 빈 dict."""
+    path = DATA / "logos" / "companies.json"
+    if not path.exists():
+        return {}
+    return {name: "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(rec["f"].replace(" ", "_")) + "?width=96"
+            for name, rec in load(path).get("companies", {}).items() if rec.get("f")}
+
+
 def capital_report(snapshot, bridge, profiles, aliases, holdings=None):
     """DART executive filings plus the holding reports collected from DART.
 
@@ -1938,6 +1947,7 @@ def capital_report(snapshot, bridge, profiles, aliases, holdings=None):
     is shares × last traded price and is labelled as an estimate.
     """
     hold_by_code, hold_by_name = capital_holdings_index(holdings)
+    logos = company_logo_urls()
     people_by_name = collections.defaultdict(list)
     for person in profiles.values():
         people_by_name[person["name"]].append(person)
@@ -1995,7 +2005,8 @@ def capital_report(snapshot, bridge, profiles, aliases, holdings=None):
                         **({"id": pid, "photo": person.get("photo_url", ""),
                             "category": person["category"], "category_kr": person["category_kr"]}
                            if person else {})})
-        out.append({"name": entry["name"], "records": entry["records"], "latest": entry["latest"],
+        out.append({"name": entry["name"], **({"logo": logos[entry["name"]]} if entry["name"] in logos else {}),
+                    "records": entry["records"], "latest": entry["latest"],
                     "people": sorted(latest_by_name.values(), key=lambda item: (-int(item.get("id") is not None), item["name"])),
                     "roles": [[role, count] for role, count in entry["roles"].most_common(6)],
                     "sources": [{"url": url, "basis_date": date} for url, date in entry["sources"].items()],
@@ -2024,7 +2035,8 @@ def capital_report(snapshot, bridge, profiles, aliases, holdings=None):
                    "shares": int(holder.get("shares") or 0), "rate": float(holder.get("rate") or 0),
                    "value": int(holder.get("value") or 0), "basis": holder.get("basis") or "",
                    "kind": holder.get("kind") or "", "receipt": holder.get("receipt") or "",
-                   "company": hold.get("name") or "", "stock_code": hold.get("stock_code") or ""}
+                   "company": hold.get("name") or "", "stock_code": hold.get("stock_code") or "",
+                   **({"logo": logos[hold["name"]]} if hold.get("name") in logos else {})}
             if person:
                 row.update({"id": pid, "photo": person.get("photo_url", ""),
                             "category": person["category"], "category_kr": person["category_kr"]})
@@ -2034,6 +2046,7 @@ def capital_report(snapshot, bridge, profiles, aliases, holdings=None):
             continue
         holding_companies.append({
             "code": code, "name": hold.get("name") or "", "stock_code": hold.get("stock_code") or "",
+            **({"logo": logos[hold["name"]]} if hold.get("name") in logos else {}),
             "price": int(hold.get("price") or 0), "price_date": hold.get("price_date") or "",
             "holders": int(hold.get("holders") or len(top)),
             "max_rate": max(row["rate"] for row in top),
