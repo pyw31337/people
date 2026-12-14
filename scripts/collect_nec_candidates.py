@@ -157,6 +157,7 @@ def save(found: dict[str, list], state: dict) -> None:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--pages", type=int, default=600, help="한 번에 쓸 최대 API 호출 수(하루 한도 보호)")
+    ap.add_argument("--minutes", type=float, default=30, help="시간 예산(분). 넘기 전에 저장하고 멈춘다(워크플로우 제한시간 보호)")
     args = ap.parse_args(argv)
     if not os.environ.get("DATA_GO_KR_KEY"):
         print("선관위 후보자 수집: 키(DATA_GO_KR_KEY)가 없어 건너뜁니다")
@@ -164,8 +165,9 @@ def main(argv=None) -> int:
     state, index, left, matched, today = load_state(), person_index(), args.pages, {}, date.today().isoformat()
     todo = [(sg, code) for sg, codes in ELECTIONS.items() for code in codes if f"{sg}|{code}" not in state["done"]]
     finished = 0
+    deadline = time.monotonic() + args.minutes * 60
     for sg, code in todo:
-        if left <= 0:
+        if left <= 0 or time.monotonic() > deadline:
             break
         try:
             found, complete, used = fetch_election(sg, code, left, index)
@@ -178,7 +180,9 @@ def main(argv=None) -> int:
         if complete:
             state["done"][f"{sg}|{code}"] = today
             finished += 1
-    save(matched, state)
+        save(found, state)                      # 단위마다 저장: 중간에 끊겨도 받은 만큼은 남는다(RULE #79)
+    save({}, state)
+
     print(f"선관위 후보자 수집: (선거,종류) {finished}개 완료 / 남은 {len(todo) - finished}개 · 프로필에 연결된 사람 {len(matched):,}명 · API 호출 {args.pages - left}회")
     return 0
 
