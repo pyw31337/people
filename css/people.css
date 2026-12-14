@@ -470,7 +470,6 @@ a.mini:hover { background: var(--paper); }
 /* fact band — one rule, four labelled values, no boxes */
 .fact-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(26px, 3.4vw, 40px); border-top: 1px solid var(--line); }
 .fact-box { padding: 15px 24px 16px 0; min-width: 0; }
-.fact-box + .fact-box { border-left: 1px solid var(--line-2); padding-left: 24px; }
 .fact-box dt { font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--faint); margin-bottom: 3px; }
 .fact-box dd { font-size: var(--lds-fs-body, 15px); font-weight: 700; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; }
 .fact-box dd.na { color: #a9b1c0; font-weight: 600; }
@@ -541,7 +540,6 @@ a.mini:hover { background: var(--paper); }
 /* stats — a ruled row of numbers */
 .stat-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: var(--gap-section); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .stat-strip div { padding: 16px 18px 16px 0; display: grid; gap: 3px; }
-.stat-strip div + div { border-left: 1px solid var(--line-2); padding-left: 18px; }
 .stat-strip strong { font-size: 26px; font-weight: 800; letter-spacing: -.04em; line-height: 1.1; }
 .stat-strip span { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .01em; }
 
@@ -617,10 +615,7 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
   .who-copy h1 { font-size: clamp(30px, 4.6vw, 44px); }
   .fact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fact-box:nth-child(3), .fact-box:nth-child(4) { border-top: 1px solid var(--line-2); }
-  .fact-box:nth-child(3) { border-left: 0; padding-left: 0; }
   .stat-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .stat-strip div:nth-child(3n+1) { border-left: 0; padding-left: 0; }
-  .stat-strip div { padding-left: 18px; }
   .stat-strip div:nth-child(n+4) { border-top: 1px solid var(--line-2); }
   /* leads: feature on top, briefs side by side below */
   .leads { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 28px; }
@@ -722,8 +717,6 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
   .picks .ph { width: 46px; height: 46px; }
   .stat-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat-strip strong { font-size: 22px; }
-  .stat-strip div:nth-child(n) { border-left: 0; padding-left: 0; }
-  .stat-strip div:nth-child(even) { border-left: 1px solid var(--line-2); padding-left: 16px; }
   .stat-strip div:nth-child(n+3) { border-top: 1px solid var(--line-2); }
   .who-card { grid-template-columns: 128px minmax(0, 1fr); gap: 16px 16px; }
   .who-copy h1 { font-size: clamp(28px, 8vw, 36px); }

@@ -558,7 +558,7 @@ def apply_wikipedia_facts(profiles):
             if info.get("birthplace") and not profile.get("birth_places"):
                 place = info["birthplace"][:60]
                 # 잘못 채워진 인포박스(출생지 칸에 날짜 ‘1995-4-18’)를 출생지로 올리지 않는다.
-                if usable_cluster(place):
+                if usable_cluster(place) and not PLACE_NOISE.search(place):      # 병원·학교가 출생지로 들어오는 것도 막는다(검증 규칙과 같은 기준)
                     profile["birth_places"] = [place]
             if info.get("award") and not profile.get("awards"):
                 profile["awards"] = [part.strip() for part in re.split(r"[,;]", info["award"]) if part.strip()][:4]
@@ -770,7 +770,7 @@ def apply_tmdb(profiles):
                 continue
             merged += 1
             if rec.get("b") and not profile.get("birth_date"):
-                profile["birth_date"] = rec["b"]
+                profile["birth_date"] = str(rec["b"])[:4]
             have = {w.get("title") for w in profile.get("notable_works", [])}
             extra = [{"title": c[0], **({"year": c[1]} if c[1] else {}), "role": c[2]} for c in rec.get("c", []) if c[0] not in have]
             if extra:
