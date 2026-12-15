@@ -1,0 +1,33 @@
+name: sync-family-temp
+"on":
+  push:
+    branches: [fix/people-family-sync]
+    paths: [".github/workflows/sync-family-temp.yml"]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/people-family-sync
+      - name: Run sync_nbp
+        run: |
+          python3 scripts/sync_nbp.py
+          grep -q "가족 관계 표시 정규화" assets/nbp/person.js
+          grep -q "window.NB_BUNDLE" assets/nbp/person.js
+          grep -q "window.NB_SITE" assets/nbp/person.js
+          grep -q "window.NB_HOME" assets/nbp/person.js
+          grep -q "window.NB_FAIL_TEXT" assets/nbp/person.js
+          grep -q "window.NB_EXTRA" assets/nbp/person.js
+          git status --short
+          git diff --stat
+      - name: Commit sync
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/nbp
+          if git diff --cached --quiet; then echo "no sync changes"; exit 1; fi
+          git commit -m "fix(people): news 가족 관계 정규화 동기화"
+          git push origin HEAD:fix/people-family-sync
