@@ -84,9 +84,9 @@ def main(argv=None) -> int:
         print("KMDb 수집: KMDB_API_KEY가 없어 건너뜁니다")
         return 0
     state, today = L.load_state(OUT), date.today()
-    cands, known = {}, {}
+    cands, known, works = {}, {}, L.known_works()
     for pid, p in L.profiles(CATEGORIES, 1):
-        titles = {L.norm(w.get("title", "")) for w in p.get("notable_works") or []} - {""}
+        titles = works.get(pid)
         if titles:                                  # 겹침으로 확정하려면 알려진 작품이 있어야 한다
             cands[pid], known[pid] = int(p.get("sitelinks") or 0), (p["name"], titles)
     result, done = {}, 0
