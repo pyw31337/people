@@ -46,6 +46,17 @@ JOB = {
     "television personality": "방송인", "radio host": "라디오 진행자", "tv host": "방송 진행자", "scholar": "학자",
 }
 
+# 위키데이터에 흔하지만 사전에 없던 직업 — 위 목록과 같은 방식으로만 뜻을 적는다.
+JOB.update({
+    "association football player": "축구 선수", "athletics competitor": "육상 선수", "biathlete": "바이애슬론 선수",
+    "academic": "학자", "professional golfer": "프로 골프 선수", "bicycle racer": "사이클 선수", "racing cyclist": "사이클 선수",
+    "film producer": "영화 프로듀서", "cross-country skier": "크로스컨트리 스키 선수", "alpine skier": "알파인 스키 선수",
+    "freestyle skier": "프리스타일 스키 선수", "ski jumper": "스키 점프 선수", "snowboarder": "스노보드 선수",
+    "ice hockey player": "아이스하키 선수", "sledge hockey player": "아이스 슬레지하키 선수", "bobsledder": "봅슬레이 선수",
+    "classical singer": "성악가", "child actress": "아역 배우", "child actor": "아역 배우", "trade unionist": "노동운동가",
+    "computational chemist": "계산화학자", "pediatrician": "소아과 의사", "sportsperson": "운동선수",
+})
+
 ROLE = {
     "Knesset member": "이스라엘 크네세트 의원", "UNICEF Goodwill Ambassador": "유니세프 친선대사",
     "President of the Jury at the Cannes Festival": "칸 영화제 심사위원장", "People's Deputy of Ukraine": "우크라이나 최고회의 의원",
@@ -77,22 +88,60 @@ ROLE = {
 }
 
 _nat = "|".join(sorted(map(re.escape, NATION), key=len, reverse=True))
-_DESC = re.compile(rf"^(?P<nat>{_nat})(?:-(?P<nat2>[A-Za-z]+))?\s+(?P<job>[A-Za-z][A-Za-z\- ]+)$")
+_DESC = re.compile(rf"^(?P<nat>{_nat})(?:-(?P<nat2>[A-Za-z]+))?\s+(?P<job>[A-Za-z].*)$")
+# "lawyer and politician"·"lawyer, politician"·"singer & actor" — 위키데이터 설명에는
+# 직업이 여럿인 사람이 이렇게 이어진다.
+_JOB_SPLIT = re.compile(r",\s*|\s+and\s+|\s*&\s*")
+_PAREN = re.compile(r"\s*\(([^()]*)\)\s*$")
+# 위키데이터가 직업 앞에 붙이는 한정어 — 나머지가 사전에 있으면 함께 옮긴다.
+_QUALIFIER = re.compile(r"^(?:male|female)\s+", re.I)
+_OLYMPIC = re.compile(r"^Olympic\s+", re.I)
 
 
 def occupation(text):
-    return JOB.get(text.strip().lower())
+    raw = (text or "").strip()
+    return JOB.get(raw.lower()) or JOB.get(_QUALIFIER.sub("", raw).lower()) or JOB.get(_OLYMPIC.sub("", raw).lower())
+
+
+def _paren_ko(inner):
+    """"(born 1987)" → "(1987년생)", "(1934-2010)" → "(1934–2010)". 모르는 괄호는 None."""
+    inner = (inner or "").strip()
+    if re.fullmatch(r"born\s*\d{4}", inner, re.I):
+        return inner.split()[-1] + "년생"
+    if re.fullmatch(r"\d{4}\s*[-–]\s*(?:\d{4})?", inner):
+        return inner.replace("-", "–")
+    if inner.lower().startswith("orcid"):
+        return ""
+    return None
 
 
 def description(text):
-    """"South Korean singer" → "대한민국의 가수". 하나라도 모르는 말이면 원문 그대로."""
-    if (text or "").strip().lower() in JOB:
-        return JOB[text.strip().lower()]
-    m = _DESC.match((text or "").strip())
-    if not m or m.group("nat2"):
+    """"South Korean singer" → "대한민국의 가수", "South Korean lawyer and politician" →
+    "대한민국의 변호사·정치인". 하나라도 모르는 말이나 괄호가 있으면 원문 그대로(추측 번역 금지)."""
+    src = (text or "").strip()
+    low = src.lower()
+    if low in JOB:
+        return JOB[low]
+    base, suffix = src, ""
+    m = _PAREN.search(base)
+    if m:
+        inner = _paren_ko(m.group(1))
+        if inner is None:
+            return text
+        base = base[:m.start()].strip()
+        suffix = f" ({inner})" if inner else ""
+    nation = _DESC.match(base)
+    if nation and nation.group("nat2"):
         return text
-    job = occupation(m.group("job"))
-    return f"{NATION[m.group('nat')]}의 {job}" if job else text
+    jobs_text = nation.group("job") if nation else base
+    parts = [p.strip() for p in _JOB_SPLIT.split(jobs_text) if p.strip()]
+    jobs = [occupation(p) for p in parts]
+    if not parts or not all(jobs):
+        return text
+    joined = "·".join(jobs)
+    if nation:
+        return f"{NATION[nation.group('nat')]}의 {joined}" + suffix
+    return joined + suffix
 
 
 def role(text):

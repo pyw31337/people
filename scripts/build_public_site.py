@@ -2260,14 +2260,20 @@ def career_report(profiles: dict) -> dict:
 
 
 def stem_index(clusters, profiles, limit=8, member_limit=5):
+    """줄기별 대표 인물. 같은 이름(동명이인)이 나란히 서면 어느 쪽인지 알 수 없고 중복으로 보이므로,
+    한 줄기 안에서 이름이 겹치면 사진이 있는 쪽 하나만 남기고 그 아래 사람으로 자리를 채운다."""
     out = []
     for cluster in sorted(clusters, key=lambda row: -row["count"])[:limit]:
-        members = []
-        for member in cluster["members"][:member_limit]:
+        picked = {}
+        for member in cluster["members"]:
             person = profiles.get(member["id"])
-            if person:
-                members.append({"id": member["id"], "name": person["name"], "photo": person.get("photo_url", "")})
-        out.append({"name": cluster["cluster"], "count": cluster["count"], "members": members})
+            if not person:
+                continue
+            row = {"id": member["id"], "name": person["name"], "photo": person.get("photo_url", "")}
+            kept = picked.get(row["name"])
+            if kept is None or (not kept["photo"] and row["photo"]):
+                picked[row["name"]] = row   # 이름이 겹치면 사진 있는 쪽을 대표로
+        out.append({"name": cluster["cluster"], "count": cluster["count"], "members": list(picked.values())[:member_limit]})
     return out
 
 
