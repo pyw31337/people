@@ -55,6 +55,8 @@ JOB.update({
     "ice hockey player": "아이스하키 선수", "sledge hockey player": "아이스 슬레지하키 선수", "bobsledder": "봅슬레이 선수",
     "classical singer": "성악가", "child actress": "아역 배우", "child actor": "아역 배우", "trade unionist": "노동운동가",
     "computational chemist": "계산화학자", "pediatrician": "소아과 의사", "sportsperson": "운동선수",
+    "military personnel": "군인", "comics artist": "만화가", "literary critic": "문학평론가",
+    "educator": "교육자", "film editor": "영화 편집자",
 })
 
 ROLE = {
