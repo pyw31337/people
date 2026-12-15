@@ -1,9 +1,12 @@
 {
   "checked": {
+    "wd-Q100499624": "2026-12-15",
     "wd-Q101740": "2026-12-04",
     "wd-Q102166840": "2026-12-04",
     "wd-Q102167958": "2026-12-14",
+    "wd-Q102273796": "2026-12-15",
     "wd-Q102291377": "2026-12-13",
+    "wd-Q102310746": "2026-12-15",
     "wd-Q102340927": "2026-12-14",
     "wd-Q102432779": "2026-12-11",
     "wd-Q102441724": "2026-12-14",
@@ -37,6 +40,7 @@
     "wd-Q11362": "2026-12-04",
     "wd-Q115490": "2026-12-04",
     "wd-Q11628": "2026-12-04",
+    "wd-Q11677738": "2026-12-15",
     "wd-Q116937781": "2026-12-14",
     "wd-Q11753": "2026-12-04",
     "wd-Q11812": "2026-12-04",
@@ -56,6 +60,7 @@
     "wd-Q123876": "2026-12-10",
     "wd-Q123920": "2026-12-09",
     "wd-Q1242": "2026-12-04",
+    "wd-Q124407703": "2026-12-15",
     "wd-Q124570948": "2026-12-14",
     "wd-Q125139": "2026-12-11",
     "wd-Q125249": "2026-12-04",
@@ -65,10 +70,14 @@
     "wd-Q1255860": "2026-12-14",
     "wd-Q1257": "2026-12-04",
     "wd-Q12587360": "2026-12-14",
+    "wd-Q12588651": "2026-12-15",
     "wd-Q1259": "2026-12-04",
     "wd-Q12595696": "2026-12-14",
     "wd-Q1260": "2026-12-04",
+    "wd-Q12611647": "2026-12-15",
+    "wd-Q12611670": "2026-12-15",
     "wd-Q12612484": "2026-12-14",
+    "wd-Q12612709": "2026-12-15",
     "wd-Q12613080": "2026-12-13",
     "wd-Q12613410": "2026-12-14",
     "wd-Q12615962": "2026-12-13",
@@ -103,6 +112,7 @@
     "wd-Q13515": "2026-12-04",
     "wd-Q13575": "2026-12-04",
     "wd-Q13620485": "2026-12-14",
+    "wd-Q1363894": "2026-12-15",
     "wd-Q136526362": "2026-12-12",
     "wd-Q137106": "2026-12-04",
     "wd-Q137180950": "2026-12-14",
@@ -149,6 +159,7 @@
     "wd-Q157250": "2026-12-04",
     "wd-Q157701": "2026-12-04",
     "wd-Q158056": "2026-12-10",
+    "wd-Q15850993": "2026-12-15",
     "wd-Q1589": "2026-12-04",
     "wd-Q159542": "2026-12-07",
     "wd-Q15975": "2026-12-04",
@@ -161,6 +172,7 @@
     "wd-Q16080124": "2026-12-08",
     "wd-Q16080415": "2026-12-14",
     "wd-Q16080567": "2026-12-13",
+    "wd-Q16080684": "2026-12-15",
     "wd-Q160817": "2026-12-09",
     "wd-Q16090695": "2026-12-14",
     "wd-Q16091117": "2026-12-14",
@@ -201,6 +213,7 @@
     "wd-Q178106": "2026-12-04",
     "wd-Q178577": "2026-12-04",
     "wd-Q179059": "2026-12-04",
+    "wd-Q17964174": "2026-12-15",
     "wd-Q179759": "2026-12-04",
     "wd-Q180350": "2026-12-04",
     "wd-Q180385": "2026-12-11",
@@ -359,10 +372,12 @@
     "wd-Q239419": "2026-12-09",
     "wd-Q242169": "2026-12-04",
     "wd-Q24705947": "2026-12-14",
+    "wd-Q24857495": "2026-12-15",
     "wd-Q249228": "2026-12-14",
     "wd-Q2496": "2026-12-04",
     "wd-Q2518": "2026-12-04",
     "wd-Q25351": "2026-12-04",
+    "wd-Q2536660": "2026-12-15",
     "wd-Q2538": "2026-12-04",
     "wd-Q254720": "2026-12-13",
     "wd-Q2563": "2026-12-04",
@@ -398,6 +413,7 @@
     "wd-Q311665": "2026-12-09",
     "wd-Q311729": "2026-12-10",
     "wd-Q31176632": "2026-12-13",
+    "wd-Q31178872": "2026-12-15",
     "wd-Q312961": "2026-12-04",
     "wd-Q313210": "2026-12-09",
     "wd-Q313211": "2026-12-04",
@@ -471,6 +487,7 @@
     "wd-Q380134": "2026-12-10",
     "wd-Q381039": "2026-12-10",
     "wd-Q381845": "2026-12-11",
+    "wd-Q38359347": "2026-12-15",
     "wd-Q38484": "2026-12-04",
     "wd-Q38804569": "2026-12-13",
     "wd-Q39246": "2026-12-04",
@@ -479,6 +496,7 @@
     "wd-Q39837": "2026-12-04",
     "wd-Q39978": "2026-12-04",
     "wd-Q40319": "2026-12-09",
+    "wd-Q40616611": "2026-12-15",
     "wd-Q40688": "2026-12-04",
     "wd-Q40722": "2026-12-04",
     "wd-Q40852": "2026-12-04",
@@ -525,8 +543,10 @@
     "wd-Q469269": "2026-12-08",
     "wd-Q46928": "2026-12-04",
     "wd-Q469371": "2026-12-11",
+    "wd-Q4696245": "2026-12-15",
     "wd-Q471472": "2026-12-07",
     "wd-Q4715": "2026-12-05",
+    "wd-Q47387463": "2026-12-15",
     "wd-Q47480": "2026-12-04",
     "wd-Q47538220": "2026-12-14",
     "wd-Q4794782": "2026-12-10",
@@ -537,6 +557,9 @@
     "wd-Q483128": "2026-12-14",
     "wd-Q483382": "2026-12-04",
     "wd-Q483673": "2026-12-13",
+    "wd-Q48562652": "2026-12-15",
+    "wd-Q487187": "2026-12-15",
+    "wd-Q489271": "2026-12-15",
     "wd-Q489419": "2026-12-14",
     "wd-Q48965": "2026-12-12",
     "wd-Q490192": "2026-12-14",
@@ -550,8 +573,10 @@
     "wd-Q4956691": "2026-12-14",
     "wd-Q495875": "2026-12-11",
     "wd-Q495913": "2026-12-14",
+    "wd-Q496210": "2026-12-15",
     "wd-Q496679": "2026-12-13",
     "wd-Q497141": "2026-12-13",
+    "wd-Q498290": "2026-12-15",
     "wd-Q50020": "2026-12-04",
     "wd-Q503130": "2026-12-10",
     "wd-Q51008": "2026-12-04",
@@ -568,6 +593,7 @@
     "wd-Q539791": "2026-12-11",
     "wd-Q548185": "2026-12-11",
     "wd-Q548672": "2026-12-10",
+    "wd-Q55323121": "2026-12-15",
     "wd-Q55728136": "2026-12-14",
     "wd-Q55737329": "2026-12-14",
     "wd-Q55910": "2026-12-05",
@@ -620,6 +646,7 @@
     "wd-Q57684": "2026-12-09",
     "wd-Q57710": "2026-12-11",
     "wd-Q57758": "2026-12-04",
+    "wd-Q57788666": "2026-12-15",
     "wd-Q57789": "2026-12-10",
     "wd-Q57802": "2026-12-10",
     "wd-Q578036": "2026-12-10",
@@ -645,6 +672,7 @@
     "wd-Q58793": "2026-12-10",
     "wd-Q58828": "2026-12-11",
     "wd-Q58978": "2026-12-04",
+    "wd-Q5962488": "2026-12-15",
     "wd-Q596590": "2026-12-11",
     "wd-Q59698444": "2026-12-14",
     "wd-Q59736": "2026-12-04",
@@ -661,6 +689,7 @@
     "wd-Q60363": "2026-12-08",
     "wd-Q60469": "2026-12-08",
     "wd-Q60549": "2026-12-11",
+    "wd-Q60651417": "2026-12-15",
     "wd-Q60772": "2026-12-04",
     "wd-Q60804": "2026-12-12",
     "wd-Q60808": "2026-12-10",
@@ -695,6 +724,7 @@
     "wd-Q6409347": "2026-12-14",
     "wd-Q64268": "2026-12-11",
     "wd-Q65108": "2026-12-12",
+    "wd-Q6513165": "2026-12-15",
     "wd-Q65327": "2026-12-12",
     "wd-Q65807": "2026-12-04",
     "wd-Q65899": "2026-12-10",
@@ -715,11 +745,13 @@
     "wd-Q710721": "2026-12-11",
     "wd-Q7177": "2026-12-04",
     "wd-Q7186": "2026-12-04",
+    "wd-Q7189945": "2026-12-15",
     "wd-Q72194": "2026-12-04",
     "wd-Q72292": "2026-12-04",
     "wd-Q723519": "2026-12-11",
     "wd-Q73058": "2026-12-04",
     "wd-Q7406": "2026-12-11",
+    "wd-Q74241895": "2026-12-15",
     "wd-Q7426": "2026-12-04",
     "wd-Q7450": "2026-12-07",
     "wd-Q7468": "2026-12-09",
@@ -804,6 +836,7 @@
     "wd-Q78869": "2026-12-04",
     "wd-Q7906149": "2026-12-14",
     "wd-Q79833550": "2026-12-14",
+    "wd-Q799712": "2026-12-15",
     "wd-Q8011": "2026-12-04",
     "wd-Q80323": "2026-12-04",
     "wd-Q80907": "2026-12-04",
@@ -821,6 +854,7 @@
     "wd-Q83375": "2026-12-04",
     "wd-Q83428": "2026-12-04",
     "wd-Q835": "2026-12-04",
+    "wd-Q83508925": "2026-12-15",
     "wd-Q83557": "2026-12-04",
     "wd-Q83598": "2026-12-04",
     "wd-Q84024359": "2026-12-14",
@@ -829,6 +863,7 @@
     "wd-Q84412": "2026-12-04",
     "wd-Q84430": "2026-12-10",
     "wd-Q84497": "2026-12-09",
+    "wd-Q85383946": "2026-12-15",
     "wd-Q85617457": "2026-12-14",
     "wd-Q8573": "2026-12-04",
     "wd-Q85806": "2026-12-08",
@@ -841,13 +876,16 @@
     "wd-Q87825505": "2026-12-12",
     "wd-Q88060661": "2026-12-10",
     "wd-Q88060665": "2026-12-13",
+    "wd-Q88254547": "2026-12-15",
     "wd-Q88293450": "2026-12-14",
     "wd-Q88293458": "2026-12-14",
     "wd-Q88783662": "2026-12-12",
+    "wd-Q89299879": "2026-12-15",
     "wd-Q89390": "2026-12-11",
     "wd-Q89394": "2026-12-10",
     "wd-Q89466104": "2026-12-14",
     "wd-Q89806288": "2026-12-13",
+    "wd-Q90075623": "2026-12-15",
     "wd-Q90162631": "2026-12-14",
     "wd-Q903471": "2026-12-05",
     "wd-Q9041": "2026-12-04",
@@ -887,8 +925,86 @@
     "wd-Q983493": "2026-12-11",
     "wd-Q997": "2026-12-04"
   },
-  "generated_at": "2026-12-14",
+  "generated_at": "2026-12-15",
   "items": [
+    {
+      "id": "wd-Q100499624",
+      "name_ko": "이기택",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Gi Taek Yee",
+        "openalex_id": "https://openalex.org/A5002444374",
+        "orcid": "https://orcid.org/0000-0002-8706-7253",
+        "publications": [
+          {
+            "date": "2026-11-20",
+            "title": "Impact of MRI sequence heterogeneity on deep learning–based segmentation of brain metastases",
+            "url": "https://doi.org/10.1371/journal.pone.0363055"
+          },
+          {
+            "date": "2026-10-05",
+            "title": "Automatic Vertebral Body Segmentation Performance in Lateral Thoracic Spine X-Rays: A Comparative Analysis Based on Implant Presence and Subtype",
+            "url": "https://doi.org/10.1007/s10278-026-02343-x"
+          },
+          {
+            "date": "2026-05-21",
+            "title": "Imaging-based predictors of progression in brain abscess: the role of loculation and ADC gradient",
+            "url": "https://doi.org/10.1007/s00701-026-06915-2"
+          },
+          {
+            "date": "2025-12-17",
+            "title": "Feasibility of 5-aminolevulenic acid fluorescence for diagnostic guidance in intracranial lymphoma surgery: A case series and systematic review of 170 patients",
+            "url": "https://doi.org/10.1016/j.pdpdt.2025.105318"
+          },
+          {
+            "date": "2025-12-01",
+            "title": "1133P A phase I/IIa, open-label, multicentre study evaluating the safety, tolerability, and efficacy of RZ-001 in combination with valganciclovir (VGCV) in patients (pts) with human telomerase reverse transcriptase (hTERT)-positive glioblastoma multiforme (GBM)",
+            "url": "https://doi.org/10.1016/j.annonc.2025.10.325"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 61
+      }
+    },
+    {
+      "id": "wd-Q102310746",
+      "name_ko": "김정훈",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Jeong‐Hoon Kim",
+        "openalex_id": "https://openalex.org/A5100774490",
+        "orcid": "https://orcid.org/0000-0003-4424-7905",
+        "publications": [
+          {
+            "date": "2025-09-27",
+            "title": "Valuation of American put options under a modified 4/2 stochastic volatility model",
+            "url": "https://doi.org/10.1016/j.cam.2025.117101"
+          },
+          {
+            "date": "2025-06-12",
+            "title": "A unified model of SABR and mean-reverting stochastic volatility for derivative pricing",
+            "url": "https://doi.org/10.1016/j.amc.2025.129599"
+          },
+          {
+            "date": "2025-05-12",
+            "title": "Valuation of options subject to default risk under a mixed fractional and multiscale stochastic volatility model",
+            "url": "https://doi.org/10.1186/s13662-025-03953-5"
+          },
+          {
+            "date": "2025-04-01",
+            "title": "Mathematical Programming-Based Design Structure Matrix Clustering for Optimal Modular Architecture Design",
+            "url": "https://doi.org/10.1115/1.4068100"
+          },
+          {
+            "date": "2024-12-30",
+            "title": "Investment opportunity strategy in a double-mean-reverting 4/2 stochastic volatility environment",
+            "url": "https://doi.org/10.1016/j.najef.2024.102358"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 79
+      }
+    },
     {
       "id": "wd-Q102340927",
       "name_ko": "김상현",
@@ -2021,6 +2137,45 @@
       }
     },
     {
+      "id": "wd-Q38359347",
+      "name_ko": "김상수",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Sang Soo Kim",
+        "openalex_id": "https://openalex.org/A5100780594",
+        "orcid": "https://orcid.org/0000-0002-9687-8357",
+        "publications": [
+          {
+            "date": "2026-11-14",
+            "title": "Efficacy and safety of teneligliptin as add‐on therapy in patients with type 2 diabetes treated with empagliflozin and metformin: A 24‐week, randomized, double‐blind, placebo‐controlled phase 3 trial",
+            "url": "https://doi.org/10.1111/jdi.70491"
+          },
+          {
+            "date": "2026-08-07",
+            "title": "Single-vesicle heterogeneity and uptake of extracellular vesicles affected by oncogenic KRAS and BRAF revealed by proteomics and nano-flow cytometry",
+            "url": "https://doi.org/10.1038/s41598-026-65540-2"
+          },
+          {
+            "date": "2026-08-01",
+            "title": "ECE_2695 - Development of personalized postprandial glucose prediction models using machine learning: integrating clinical, metabolic, and nutritional variables",
+            "url": "https://doi.org/10.1093/ejendo/lvag096.1013"
+          },
+          {
+            "date": "2026-04-29",
+            "title": "Efficacy and Safety of Pregabalin and Alpha‐Lipoic Acid Combination in Patients With Painful Diabetic Peripheral Neuropathy: A Randomized, Open‐Label, Non‐Inferiority, Phase IV Clinical Trial and Subgroup Analysis (OPTIMUM Study)",
+            "url": "https://doi.org/10.1111/dom.70795"
+          },
+          {
+            "date": "2026-03-25",
+            "title": "Predicting 10-Year Diabetes Risk Through Physiological Acceleration: A Longitudinal Deep Learning Ensemble Approach",
+            "url": "https://doi.org/10.3390/diagnostics16070992"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 370
+      }
+    },
+    {
       "id": "wd-Q38804569",
       "name_ko": "김광수",
       "observed_at": "2026-12-13",
@@ -2057,6 +2212,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 862
+      }
+    },
+    {
+      "id": "wd-Q40616611",
+      "name_ko": "김상현",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Sang‐Hyun Kim",
+        "openalex_id": "https://openalex.org/A5100326306",
+        "orcid": "https://orcid.org/0000-0001-8026-1582",
+        "publications": [
+          {
+            "date": "2027-01-01",
+            "title": "Differential Prognostic Impact of Potent P2Y 12 Inhibitors in Patients With Acute Myocardial Infarction by Bleeding Risk",
+            "url": "https://doi.org/10.4070/kcj.2026.0033"
+          },
+          {
+            "date": "2026-08-29",
+            "title": "Restricted Loss of Life Expectancy in Patients With Acute Myocardial Infarction: A Nationwide KAMIR Registry Study",
+            "url": "https://doi.org/10.1161/jaha.126.050187"
+          },
+          {
+            "date": "2026-07-31",
+            "title": "Factors Associated with Safety Behaviors and Accident Experiences among Delivery Workers With and Without Assigned Delivery Times: A Multi-Group Path Analysis",
+            "url": "https://doi.org/10.14695/kjsos.2026.29.4.83"
+          },
+          {
+            "date": "2026-02-28",
+            "title": "Comprehensibility of Occupational Safety Pictograms for Foreign Workers: An ISO 9186-1-Based",
+            "url": "https://doi.org/10.5143/jesk.2026.45.1.13"
+          },
+          {
+            "date": "2025-12-01",
+            "title": "Effectiveness and Safety of CENTUM™, an Everolimus-Eluting Stent, in Patients With Coronary Artery Disease: A Prospective Multi-Center Observational Study",
+            "url": "https://doi.org/10.4070/kcj.2024.0400"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 573
       }
     },
     {
@@ -2135,6 +2329,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 20
+      }
+    },
+    {
+      "id": "wd-Q47387463",
+      "name_ko": "이동현",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Donghyeon Lee",
+        "openalex_id": "https://openalex.org/A5100724479",
+        "orcid": "https://orcid.org/0000-0002-6440-0236",
+        "publications": [
+          {
+            "date": "2026-06-23",
+            "title": "Characterization of PM 2.5 Levels by Time and Internal Zones in Thai Night Markets and Korean Traditional Markets",
+            "url": "https://doi.org/10.5668/jehs.2026.52.3.294"
+          },
+          {
+            "date": "2026-03-26",
+            "title": "Identification of critical factors governing the failure behavior of fiber-reinforced composites: Proposal of a weakness parameter",
+            "url": "https://doi.org/10.1016/j.compositesb.2026.113648"
+          },
+          {
+            "date": "2026-03-19",
+            "title": "Role of the orthorhombic phase in endurance degradation of Hf0.5Zr0.5O2 memristors",
+            "url": "https://doi.org/10.1016/j.jmat.2026.101212"
+          },
+          {
+            "date": "2026-03-15",
+            "title": "Enhanced interlaminar adhesion and stab resistance in recycled composites using waste prepreg and milled waste polyurethane foam",
+            "url": "https://doi.org/10.1016/j.compositesb.2026.113606"
+          },
+          {
+            "date": "2025-11-29",
+            "title": "Fast intraoperative 2D/3D head registration for image‐guided interventions using biplane x‐ray angiography",
+            "url": "https://doi.org/10.1002/mp.70175"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 44
       }
     },
     {
@@ -2255,6 +2488,45 @@
       }
     },
     {
+      "id": "wd-Q55323121",
+      "name_ko": "이동현",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Dong Hyeon Lee",
+        "openalex_id": "https://openalex.org/A5021188605",
+        "orcid": "https://orcid.org/0000-0003-0511-6910",
+        "publications": [
+          {
+            "date": "2026-03-01",
+            "title": "A binary dual-stain immunohistochemistry classifier to predict pathologic downstaging after neoadjuvant chemotherapy in muscle-invasive bladder cancer.",
+            "url": "https://doi.org/10.1200/jco.2026.44.7_suppl.842"
+          },
+          {
+            "date": "2026-03-01",
+            "title": "Effect of HER2 IHC on enfortumab vedotin (EV) or EV+pembrolizumab (EVP) benefit in metastatic urothelial carcinoma.",
+            "url": "https://doi.org/10.1200/jco.2026.44.7_suppl.780"
+          },
+          {
+            "date": "2025-11-28",
+            "title": "Paradigm for swift dual single-atom stabilization on MBene using a CO2 laser in trifecta energy with ammonia production",
+            "url": "https://doi.org/10.1016/j.apcatb.2025.126246"
+          },
+          {
+            "date": "2025-09-08",
+            "title": "It Is Time for Physician–Scientists to Lead Their Own Development",
+            "url": "https://doi.org/10.3346/jkms.2025.40.e257"
+          },
+          {
+            "date": "2025-08-29",
+            "title": "Needs analysis of leadership education based on the medical leadership competency framework in Korean medical schools",
+            "url": "https://doi.org/10.3946/kjme.2025.344"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 58
+      }
+    },
+    {
       "id": "wd-Q56481805",
       "name_ko": "황희",
       "observed_at": "2026-12-11",
@@ -2369,6 +2641,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 245
+      }
+    },
+    {
+      "id": "wd-Q57788666",
+      "name_ko": "이정현",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Jeong‐Hyun Lee",
+        "openalex_id": "https://openalex.org/A5007103526",
+        "orcid": "https://orcid.org/0000-0001-9361-1502",
+        "publications": [
+          {
+            "date": "2026-11-02",
+            "title": "A Visean (Mississippian) stress-tolerant microconchid reef bound by abiotic cement: palaeoecological and palaeoclimatic implications",
+            "url": "https://doi.org/10.1016/j.palaeo.2026.114320"
+          },
+          {
+            "date": "2026-11-01",
+            "title": "Crystallographic fingerprinting of biomineralization pathways in Permian calcified microproblematica Tubiphytes and Archaeolithoporella",
+            "url": "https://doi.org/10.1111/pala.70098"
+          },
+          {
+            "date": "2026-10-29",
+            "title": "Data from: Crystallographic fingerprinting of biomineralisation pathways in Permian calcified microproblematica Tubiphytes and Archaeolithoporella",
+            "url": "https://doi.org/10.5061/dryad.fqz612k6w"
+          },
+          {
+            "date": "2026-06-27",
+            "title": "Recognition of fossil keratose sponges in carbonates using petrographic and machine‐learning classification",
+            "url": "https://doi.org/10.1111/sed.70132"
+          },
+          {
+            "date": "2026-05-04",
+            "title": "First report of fossil Masturus (sharptail mola) from the Miocene Hagjeon Formation, Southeastern Korea",
+            "url": "https://doi.org/10.1080/02724634.2026.2671941"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 141
       }
     },
     {
@@ -2567,6 +2878,45 @@
       }
     },
     {
+      "id": "wd-Q60651417",
+      "name_ko": "김은수",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Eun Soo Kim",
+        "openalex_id": "https://openalex.org/A5020512513",
+        "orcid": "https://orcid.org/0000-0003-0806-9136",
+        "publications": [
+          {
+            "date": "2026-12-02",
+            "title": "KASID guidelines for the medical treatment of Crohn’s disease: 2026",
+            "url": "https://doi.org/10.5217/ir.2026.00328"
+          },
+          {
+            "date": "2026-10-31",
+            "title": "Experience and Operation of Establishing the Korea Biobank Network for Inflammatory Bowel Disease and Colorectal Cancer",
+            "url": "https://doi.org/10.3390/jcm15218485"
+          },
+          {
+            "date": "2026-10-06",
+            "title": "Disease characteristics, outcomes, and poor prognostic factors of perianal fistula in Korean patients with Crohn’s disease: a multicenter, retrospective observational study",
+            "url": "https://doi.org/10.5217/ir.2026.00036"
+          },
+          {
+            "date": "2026-10-05",
+            "title": "Enterotype-based stratification identifies clinically distinct microbial subtypes in inflammatory bowel disease",
+            "url": "https://doi.org/10.1093/ibd/izag176"
+          },
+          {
+            "date": "2026-07-29",
+            "title": "Venous thromboembolism prophylaxis in pregnant women with inflammatory bowel disease: evidence gaps and future directions from the KASID Guidelines Task Force Team",
+            "url": "https://doi.org/10.5217/ir.2026.00128"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 265
+      }
+    },
+    {
       "id": "wd-Q60973630",
       "name_ko": "김윤",
       "observed_at": "2026-12-14",
@@ -2720,6 +3070,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 1624
+      }
+    },
+    {
+      "id": "wd-Q74241895",
+      "name_ko": "김선태",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Sun Tae Kim",
+        "openalex_id": "https://openalex.org/A5060609681",
+        "orcid": "https://orcid.org/0000-0002-3853-1419",
+        "publications": [
+          {
+            "date": "2026-10-15",
+            "title": "A pair of chitosan receptors confer broad-spectrum fungal resistance",
+            "url": "https://doi.org/10.1126/science.ady7647"
+          },
+          {
+            "date": "2026-08-17",
+            "title": "Machine Learning Guided Meta-transcriptomics Reveals OsRPM1 as a Key Regulator of Rice Blast Resistance",
+            "url": "https://doi.org/10.1186/s12284-026-00944-2"
+          },
+          {
+            "date": "2026-07-23",
+            "title": "OsPLDα2 Contributes to Pollen Tube Growth and F-Actin Organization in Rice",
+            "url": "https://doi.org/10.1007/s12374-026-09522-x"
+          },
+          {
+            "date": "2025-12-25",
+            "title": "Probing cellular landscapes in plants via single-cell transcriptomics",
+            "url": "https://doi.org/10.1016/j.plantsci.2025.112964"
+          },
+          {
+            "date": "2025-12-12",
+            "title": "Root‑preferential OsPUB36 modulates ROS levels and regulates root development",
+            "url": "https://doi.org/10.1007/s00299-025-03687-4"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 318
       }
     },
     {
@@ -3035,6 +3424,45 @@
       }
     },
     {
+      "id": "wd-Q83508925",
+      "name_ko": "이정현",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Jung‐Hyun Lee",
+        "openalex_id": "https://openalex.org/A5100373417",
+        "orcid": "https://orcid.org/0000-0003-1913-0027",
+        "publications": [
+          {
+            "date": "2026-08-15",
+            "title": "Temporal Rewiring of Innate Immunity by Vector-Borne Viruses for Host-Directed Antiviral Therapy",
+            "url": "https://doi.org/10.3390/ijms27167292"
+          },
+          {
+            "date": "2025-12-01",
+            "title": "IMPACT OF MORPHOLOGICAL SPERM SELECTION ON EMBRYO EUPLOIDY AND PREGNANCY OUTCOMES: A PAIRED-CYCLE ANALYSIS IN TERATOZOOSPERMERIC PATIENTS",
+            "url": "https://doi.org/10.1016/j.fertnstert.2025.07.1128"
+          },
+          {
+            "date": "2025-12-01",
+            "title": "TIMING OF HYSTEROSCOPY MATTERS: OUTCOMES FROM 1,696 SINGLE EUPLOID EMBRYO TRANSFERS",
+            "url": "https://doi.org/10.1016/j.fertnstert.2025.07.607"
+          },
+          {
+            "date": "2025-12-01",
+            "title": "IMPROVED CLINICAL OUTCOMES WITH EUPLOID BLASTOCYST TRANSFER ON THE 6th VERSUS 7th DAY OF PROGESTERONE IN HRT CYCLES INVOLVING THAWED, BIOPSIED EMBRYOS WITHOUT PRIOR PGT-A",
+            "url": "https://doi.org/10.1016/j.fertnstert.2025.07.1137"
+          },
+          {
+            "date": "2025-12-01",
+            "title": "Statistical Analysis of Flight Crew Safety Behavior Using Fuzzy Set",
+            "url": "https://doi.org/10.12985/ksaa.2025.33.4.213"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 113
+      }
+    },
+    {
       "id": "wd-Q84024359",
       "name_ko": "김준환",
       "observed_at": "2026-12-14",
@@ -3071,6 +3499,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 31
+      }
+    },
+    {
+      "id": "wd-Q85383946",
+      "name_ko": "이철우",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Chul-Woo Lee",
+        "openalex_id": "https://openalex.org/A5026054163",
+        "orcid": "https://orcid.org/0000-0002-6562-977X",
+        "publications": [
+          {
+            "date": "2024-08-31",
+            "title": "The Eudaimonic Value and Present Meaning of Marriage in Kant",
+            "url": "https://doi.org/10.18694/kjp.2024.8.160.1"
+          },
+          {
+            "date": "2024-08-27",
+            "title": "Prospective comparative analysis of three types of decompressive surgery for lumbar central stenosis: conventional, full-endoscopic, and biportal endoscopic laminectomy",
+            "url": "https://doi.org/10.1038/s41598-024-65923-3"
+          },
+          {
+            "date": "2023-07-31",
+            "title": "Kant\"s Theory of Postulates from the Perspective of Justice",
+            "url": "https://doi.org/10.20433/jnkpa.2023.07.217"
+          },
+          {
+            "date": "2023-07-06",
+            "title": "Uniportal Cervical Posterior Foraminotomy and Discectomy",
+            "url": "https://doi.org/10.1007/978-981-99-1133-2_3"
+          },
+          {
+            "date": "2023-06-30",
+            "title": "The Effect of Authentic Leadership on the Individual Performance: Mediating Effect of Intrinsic Motivation",
+            "url": "https://doi.org/10.22143/hss21.14.3.159"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 91
       }
     },
     {
@@ -3342,6 +3809,45 @@
       }
     },
     {
+      "id": "wd-Q88254547",
+      "name_ko": "김희진",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Hee‐Jin Kim",
+        "openalex_id": "https://openalex.org/A5100692936",
+        "orcid": "https://orcid.org/0000-0002-1139-6261",
+        "publications": [
+          {
+            "date": "2026-11-27",
+            "title": "An Unusual Branching Pattern of the Zygomaticoorbital Artery in the Temporal Region and Its Implications for Temporal Augmentation: A Cadaveric Case Report",
+            "url": "https://doi.org/10.62691/jmuh.2026.8371"
+          },
+          {
+            "date": "2026-11-23",
+            "title": "Oblique Continuity of the Superficial Layer of the Deep Temporal Fascia Toward the Zygomaticus Major Muscle: A Multimodal Anatomical Study",
+            "url": "https://doi.org/10.1111/jocd.71315"
+          },
+          {
+            "date": "2026-11-05",
+            "title": "Similar discrimination, different behaviour under synthetic occlusion: confidence and attribution reproducibility of deep learning models for intraoral ultrasonography",
+            "url": "https://doi.org/10.64898/2026.11.03.26367069"
+          },
+          {
+            "date": "2026-10-13",
+            "title": "Sex determination through metric analysis of teeth crown",
+            "url": "https://doi.org/10.5115/acb.26.180"
+          },
+          {
+            "date": "2026-10-12",
+            "title": "Treatment delay and survival in patients with breast cancer by stage and cardiovascular comorbidity: a nationwide Korean cohort study",
+            "url": "https://doi.org/10.1186/s13058-026-02400-x"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 329
+      }
+    },
+    {
       "id": "wd-Q88293450",
       "name_ko": "이상호",
       "observed_at": "2026-12-14",
@@ -3459,6 +3965,45 @@
       }
     },
     {
+      "id": "wd-Q89299879",
+      "name_ko": "정해영",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Hae Young Chung",
+        "openalex_id": "https://openalex.org/A5054492574",
+        "orcid": "https://orcid.org/0000-0002-3215-8828",
+        "publications": [
+          {
+            "date": "2026-08-12",
+            "title": "MHY5535, a novel PPARα antagonist, sensitizes ovarian cancer stem cells to chemotherapy by disrupting fatty acid oxidation-dependent mitochondrial metabolism",
+            "url": "https://doi.org/10.1016/j.biopha.2026.119842"
+          },
+          {
+            "date": "2026-08-01",
+            "title": "Tyrosinase Inhibitors With Enhanced Potency in Mammalian and Vertebrate Models, N ‐(2‐Mercaptoethyl)benzamide Derivatives: Design, Synthesis, and Evaluation",
+            "url": "https://doi.org/10.1111/cbdd.70383"
+          },
+          {
+            "date": "2026-08-01",
+            "title": "Anti-inflammatory phytochemicals from medicinal herbs based on senoinflammation schema for healthy aging",
+            "url": "https://doi.org/10.1007/s12272-026-01632-x"
+          },
+          {
+            "date": "2026-07-08",
+            "title": "Chinese prescription Kangen-karyu attenuates neuronal damage and improves cognitive function in global cerebral ischemia/reperfusion by regulating ROS-mediated MAPK activation",
+            "url": "https://doi.org/10.3389/fphar.2026.1860305"
+          },
+          {
+            "date": "2026-05-23",
+            "title": "N-Phenylthiocarbamate analogs, Cu(II)-chelating tyrosinase inhibitors, show more potent anti-pigmenting activity in higher organisms",
+            "url": "https://doi.org/10.1016/j.dyepig.2026.113886"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 600
+      }
+    },
+    {
       "id": "wd-Q89466104",
       "name_ko": "안상훈",
       "observed_at": "2026-12-14",
@@ -3534,6 +4079,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 91
+      }
+    },
+    {
+      "id": "wd-Q90075623",
+      "name_ko": "김은수",
+      "observed_at": "2026-12-15",
+      "openalex": {
+        "display_name": "Eun Soo Kim",
+        "openalex_id": "https://openalex.org/A5101537902",
+        "orcid": "https://orcid.org/0000-0001-9173-5755",
+        "publications": [
+          {
+            "date": "2026-09-21",
+            "title": "Association Between Chronic Kidney Disease and Incident Ménière’s Disease Using 16 Years of Nationwide Longitudinal Data",
+            "url": "https://doi.org/10.3390/jcm15187328"
+          },
+          {
+            "date": "2026-09-01",
+            "title": "《백조의 호수》의 현대적 재해석 양상에 관한 안무음악학적 연구",
+            "url": "https://doi.org/10.23022/kdes.2026.37.3.119"
+          },
+          {
+            "date": "2026-08-10",
+            "title": "Orbital computed tomography biomarkers for the assessment of activity of Thyroid Eye Disease",
+            "url": "https://doi.org/10.1371/journal.pone.0349838"
+          },
+          {
+            "date": "2026-04-22",
+            "title": "“Tract-specific white matter microstructure associated with early cognitive development in infants” [Neuroimage Rep 6 (2026) 100336]",
+            "url": "https://doi.org/10.1016/j.ynirp.2026.100348"
+          },
+          {
+            "date": "2026-04-01",
+            "title": "Tract-specific white matter microstructure associated with early cognitive development in infants",
+            "url": "https://doi.org/10.1016/j.ynirp.2026.100336"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 85
       }
     },
     {
