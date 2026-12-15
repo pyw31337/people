@@ -7,6 +7,33 @@ import { getJSON, loadProfile } from './people-common.js';
 const NEWS = 'https://pyw31337.github.io/news/';
 const SITE = document.querySelector('meta[name=people-site-root]')?.content || 'https://pyw31337.github.io/people/';
 
+/* 긴 글 공통 표기 규칙(렛츠 공통): 한 줄로 이어 붙이지 않는다.
+   · 연도로 시작하는 항목 목록(학력·경력)은 한 항목에 한 줄, 기간은 왼쪽 칸에 둔다.
+   · 줄글이 3줄(약 150자)을 넘으면 문장 끝에서 문단을 나눈다. */
+const PERIOD = /^(\d{4}년(?:\s*\d{1,2}월)?(?:\s*[~∼–-]\s*(?:\d{4}년)?(?:\s*\d{1,2}월)?)?)\s*[:：]\s*(.+)$/;
+const YEAR_LEAD = /^(\d{4}년(?:\s*\d{1,2}월)?)\s+(.+)$/;
+const compactPeriod = (t) => t.replace(/(\d{4})년\s*(\d{1,2})월/g, '$1.$2').replace(/(\d{4})년/g, '$1').replace(/\s*[~∼–-]\s*/g, ' ~ ').trim();
+function itemLines(items) {
+  const rows = items.map((item) => {
+    const m = String(item).match(PERIOD) || String(item).match(YEAR_LEAD);
+    return m ? [compactPeriod(m[1]), m[2]] : ['', String(item)];
+  });
+  return '<ul class="plines">' + rows.map(([when, what]) =>
+    `<li><span class="pl-when">${esc(when)}</span><span class="pl-what">${esc(what)}</span></li>`).join('') + '</ul>';
+}
+function proseHtml(text, limit = 150, chunk = 110) {
+  const t = String(text || '').trim();
+  if (!t) return '';
+  if (t.length <= limit) return `<p>${esc(t)}</p>`;
+  const sentences = t.split(/(?<=[가-힣)”’"」』][.!?])\s+/);
+  const paras = []; let cur = '';
+  for (const sentence of sentences) {
+    if (cur && (cur + ' ' + sentence).length > chunk) { paras.push(cur); cur = sentence; } else cur = cur ? cur + ' ' + sentence : sentence;
+  }
+  if (cur) paras.push(cur);
+  return paras.map((para) => `<p>${esc(para)}</p>`).join('');
+}
+
 async function shardOf(key) {
   const bytes = new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(key)));
   return parseInt([...bytes.slice(0, 3)].map((x) => x.toString(16).padStart(2, '0')).join(''), 16) % 256;
@@ -233,9 +260,9 @@ async function extraSections(B) {
   }
   if (person.wiki && (person.wiki.s || person.wiki.x)) {
     const w = person.wiki, names = { career: '경력', edu: '학력', award: '수상', work: '작품' };
-    const lists = Object.entries(w.x || {}).map(([k, items]) => `<div class="arow"><time>${esc(names[k] || k)}</time><span class="arow-t">${items.map(esc).join(' · ')}</span></div>`).join('');
+    const lists = Object.entries(w.x || {}).map(([k, items]) => `<div class="arow"><time>${esc(names[k] || k)}</time><span class="arow-t">${itemLines(items)}</span></div>`).join('');
     out.push({ id: 's-wiki', title: '위키백과 요약', icon: 'book', count: '', html:
-      (w.s ? `<p>${esc(w.s)}</p>` : '') + (lists ? '<div class="rows">' + lists + '</div>' : '') +
+      proseHtml(w.s) + (lists ? '<div class="rows">' + lists + '</div>' : '') +
       `<p class="src">ⓘ ${anchor('한국어 위키백과', w.url)} 문서에서 추린 사실 · CC BY-SA 4.0</p>` });
   }
   if (B._history?.records?.length) {

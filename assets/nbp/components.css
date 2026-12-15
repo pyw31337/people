@@ -766,3 +766,11 @@ a.wk-card:hover .wk-t{text-decoration:underline}
 /* 세그먼트 필터: 한 줄이면 캡슐, 두 줄 이상으로 줄바꿈되면 둥근 사각형(lib.js가 .is-wrap 토글) */
 .seg.is-wrap{border-radius:var(--r-lg)}
 .seg.is-wrap .seg-i{border-radius:var(--r-md)}
+
+/* 긴 글 공통 표기: 연도 항목은 한 줄에 하나, 기간은 왼쪽 칸 */
+.plines{list-style:none;margin:0;padding:0;display:grid;gap:var(--s-1)}
+.plines li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:var(--s-3);align-items:baseline}
+.plines .pl-when{font-size:var(--fs-sm);color:var(--c-ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.plines li:not(:has(.pl-when:not(:empty))){grid-template-columns:minmax(0,1fr)}
+.plines li:not(:has(.pl-when:not(:empty))) .pl-when{display:none}
+@media (max-width:640px){.plines li{grid-template-columns:6.5em minmax(0,1fr)}}
