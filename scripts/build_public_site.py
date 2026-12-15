@@ -797,7 +797,7 @@ def apply_nec(profiles):
 
 
 def apply_ledger(profiles, folder_name, field, shape):
-    """KMDb·KCI·알리오 공식 원장 결과(data/<폴더>/<버킷>.json)를 프로필 field 에 붙인다. 확정된 사람만 들어 있다."""
+    """KMDb 공식 원장 결과(data/<폴더>/<버킷>.json)를 프로필 field 에 붙인다. 확정된 사람만 들어 있다."""
     merged = 0
     folder = DATA / folder_name
     for path in sorted(folder.glob("[0-9a-f][0-9a-f].json")) if folder.is_dir() else []:
@@ -813,16 +813,6 @@ def apply_ledger(profiles, folder_name, field, shape):
 def apply_kmdb(profiles):
     return apply_ledger(profiles, "kmdb", "kmdb_films", lambda rec: [
         {"title": t, **({"year": y} if y else {}), "role": r} for t, y, r in rec.get("f", [])][:30])
-
-
-def apply_kci(profiles):
-    return apply_ledger(profiles, "kci", "kci_papers", lambda rec: (
-        {"n": rec["n"], "items": [{"title": t, **({"year": y} if y else {}), "journal": j} for t, y, j in rec.get("p", [])]}
-        if rec.get("p") else None))
-
-
-def apply_alio(profiles):
-    return apply_ledger(profiles, "alio", "public_posts", lambda rows: rows[:10])
 
 
 # ── National Assembly roster (scripts/collect_assembly_roster.py) ────────────
@@ -2578,7 +2568,7 @@ def build(output, commit, spotlight=True, quick=False):
     edu_estimates = estimate_education_periods(profiles)
     tmdb_merged = apply_tmdb(profiles)
     nec_merged = apply_nec(profiles)
-    ledger_merged = {"kmdb": apply_kmdb(profiles), "kci": apply_kci(profiles), "alio": apply_alio(profiles)}
+    ledger_merged = {"kmdb": apply_kmdb(profiles)}
     careers_attached = apply_careers(profiles, aliases)
     newsboard_linked = apply_newsboard(profiles)
     # 인포박스·원천에서 온 출생지 목록에 날짜·국가명이 섞이지 않게 마지막으로 거른다.
@@ -2869,7 +2859,7 @@ def build(output, commit, spotlight=True, quick=False):
                                             for entry in profile.get("field_evidence", []) if entry.get("observed_at")),
                    "institutional_activities": sum(len(profile.get("activities", [])) for profile in profiles.values()),
                    "indexable_profiles": sum(bool(profile.get("static_profile")) for profile in profiles.values()),
-                   "wikidata_facts_profiles": facts_merged, "wikipedia_facts_profiles": wikipedia_merged, "tmdb_profiles": tmdb_merged, "nec_profiles": nec_merged, "kmdb_profiles": ledger_merged["kmdb"], "kci_profiles": ledger_merged["kci"], "alio_profiles": ledger_merged["alio"], "assembly_profiles": assembly_attached,
+                   "wikidata_facts_profiles": facts_merged, "wikipedia_facts_profiles": wikipedia_merged, "tmdb_profiles": tmdb_merged, "nec_profiles": nec_merged, "kmdb_profiles": ledger_merged["kmdb"], "assembly_profiles": assembly_attached,
                    "career_profiles": careers_attached, "career_firm_links": career["totals"]["firm_linked"],
                    "career_firms": career["totals"]["firms"],
                    "assembly_duplicates_absorbed": assembly_absorbed,
