@@ -226,6 +226,22 @@ async function extraSections(B) {
     out.push({ id: 's-election', title: '출마 이력', icon: 'building-bank', count: person.elections.length + '건', html:
       '<div class="rows">' + rows + '</div><p class="src">ⓘ 중앙선거관리위원회 후보자 정보(공공데이터포털)</p>' });
   }
+  if (person.kmdb_films?.length) {
+    const rows = person.kmdb_films.slice(0, 20).map((w) => `<div class="arow"><time>${esc(w.year || '')}</time><span class="arow-t">${esc(w.title)}</span><span class="arow-p">${esc(w.role)}</span></div>`).join('');
+    out.push({ id: 's-kmdb', title: '한국영화 작품', icon: 'movie', count: person.kmdb_films.length + '건', html:
+      '<div class="rows">' + rows + '</div><p class="src">ⓘ 한국영상자료원 한국영화데이터베이스(KMDb)</p>' });
+  }
+  if (person.kci_papers?.items?.length) {
+    const k = person.kci_papers;
+    const rows = k.items.slice(0, 15).map((w) => `<div class="arow"><time>${esc(w.year || '')}</time><span class="arow-t">${esc(w.title)}</span><span class="arow-p">${esc(w.journal || '')}</span></div>`).join('');
+    out.push({ id: 's-kci', title: '국내 학술 논문', icon: 'book', count: k.n + '편', html:
+      '<div class="rows">' + rows + '</div><p class="src">ⓘ 한국연구재단 한국학술지인용색인(KCI) · 저자 소속이 일치한 논문만</p>' });
+  }
+  if (person.public_posts?.length) {
+    const rows = person.public_posts.map((r) => `<div class="arow"><time>${esc(r.t || '')}</time><span class="arow-t">${esc(r.o)}</span><span class="arow-p">${esc(r.p || '')}</span></div>`).join('');
+    out.push({ id: 's-alio', title: '공공기관 임원', icon: 'building-bank', count: person.public_posts.length + '건', html:
+      '<div class="rows">' + rows + '</div><p class="src">ⓘ 공공기관 경영정보 공개시스템(알리오) 임원 현황 · 이름과 기관이 일치한 경우만</p>' });
+  }
   if (person.wiki && (person.wiki.s || person.wiki.x)) {
     const w = person.wiki, names = { career: '경력', edu: '학력', award: '수상', work: '작품' };
     const lists = Object.entries(w.x || {}).map(([k, items]) => `<div class="arow"><time>${esc(names[k] || k)}</time><span class="arow-t">${items.map(esc).join(' · ')}</span></div>`).join('');
