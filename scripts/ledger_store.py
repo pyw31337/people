@@ -59,3 +59,24 @@ def norm(text: str) -> str:
     """제목·기관 비교용: 공백·기호·대소문자를 걷어 낸 한글/영문/숫자만."""
     import re
     return re.sub(r"[^0-9a-z가-힣]", "", (text or "").lower())
+
+
+def known_works() -> dict[str, set[str]]:
+    """프로필별로 이미 확인된 작품 제목(정규화) — 위키데이터 사실·위키백과 작품 목록·TMDB 출연작.
+
+    프로필 원본에는 작품 목록이 없어서 수집 결과 파일에서 모은다. 동명이인 확정의 근거로 쓴다.
+    """
+    out: dict[str, set[str]] = {}
+
+    def add(pid: str, title) -> None:
+        if isinstance(title, str) and norm(title):
+            out.setdefault(pid, set()).add(norm(title))
+
+    for folder, getter in (("facts", lambda r: [w[0] for w in r.get("works") or [] if w]),
+                           ("wikipedia", lambda r: (r.get("x") or {}).get("work") or []),
+                           ("tmdb", lambda r: [c[0] for c in r.get("c") or [] if c])):
+        for path in sorted((DATA / folder).glob("[0-9a-f][0-9a-f].json")):
+            for pid, rec in json.loads(path.read_text(encoding="utf-8")).get("people", {}).items():
+                for title in getter(rec or {}):
+                    add(pid, title)
+    return out
