@@ -1,10 +1,10 @@
-name: Official ledgers (KMDb · KCI · ALIO quick run)
+name: Official ledgers (KMDb quick run)
 
 on:
   workflow_dispatch:
     inputs:
       limit:
-        description: 'KMDb·KCI 한 번에 확인할 사람 수'
+        description: 'KMDb 한 번에 확인할 사람 수'
         default: '400'
   schedule:
     - cron: '45 21 * * *'
@@ -30,24 +30,13 @@ jobs:
         env:
           KMDB_API_KEY: ${{ secrets.KMDB_API_KEY }}
         run: python3 scripts/collect_kmdb_films.py --limit "${{ inputs.limit || '400' }}"
-      - name: KCI Korean papers
-        continue-on-error: true
-        env:
-          KCI_API_KEY: ${{ secrets.KCI_API_KEY }}
-        run: python3 scripts/collect_kci_papers.py --limit "${{ inputs.limit || '400' }}"
-      - name: ALIO public institution executives
-        continue-on-error: true
-        env:
-          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-          ALIO_URL: ${{ vars.ALIO_URL }}
-        run: python3 scripts/collect_alio_executives.py --pages 60
       - name: Commit data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          for d in kmdb kci alio; do [ -d data/$d ] && git add -A data/$d; done
+          for d in kmdb; do [ -d data/$d ] && git add -A data/$d; done
           if ! git diff --cached --quiet; then
-            git commit -m "chore(ledgers): KMDb·KCI·알리오 수집 $(date -u +'%Y-%m-%d %H:%M')"
+            git commit -m "chore(ledgers): KMDb 수집 $(date -u +'%Y-%m-%d %H:%M')"
             for attempt in 1 2 3; do
               git pull --rebase -X ours origin main && git push origin HEAD:main && break
               git rebase --abort 2>/dev/null || true

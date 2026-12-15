@@ -1,4 +1,4 @@
-"""공식 원장 수집기가 함께 쓰는 저장·증분 도구(KMDb·KCI·알리오).
+"""공식 원장 수집기가 함께 쓰는 저장·증분 도구(KMDb).
 
 data/<이름>/<버킷>.json {"schema":1,"people":{pid:rec}} + state.json {"checked":{pid:날짜}}
 """

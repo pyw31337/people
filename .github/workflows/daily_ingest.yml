@@ -140,21 +140,6 @@ jobs:
           KMDB_API_KEY: ${{ secrets.KMDB_API_KEY }}
         run: python3 scripts/collect_kmdb_films.py --limit 400
 
-      - name: KCI Korean papers (confirmed by affiliation)
-        continue-on-error: true
-        timeout-minutes: 20
-        env:
-          KCI_API_KEY: ${{ secrets.KCI_API_KEY }}
-        run: python3 scripts/collect_kci_papers.py --limit 400
-
-      - name: ALIO public institution executives
-        continue-on-error: true
-        timeout-minutes: 20
-        env:
-          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-          ALIO_URL: ${{ vars.ALIO_URL }}
-        run: python3 scripts/collect_alio_executives.py --pages 60
-
       - name: Korean Wikipedia article facts (summary, infobox, career/award lists)
         continue-on-error: true
         timeout-minutes: 30
