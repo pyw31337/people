@@ -1,4 +1,4 @@
-/* NewsBoard 인물·엔티티 디자인 시스템(v2) 공통 모듈: 실제 데이터 → 컴포넌트(HTML 문자열). 문서: docs/design-system.md 「인물 페이지 v2」
+/* 렛츠뉴스 인물·엔티티 디자인 시스템(v2) 공통 모듈: 실제 데이터 → 컴포넌트(HTML 문자열). 문서: docs/design-system.md 「인물 페이지 v2」
    컴포넌트 클래스: .sh(섹션 헤더) .facts(사실 목록) .stat(수치) .tl(연대기) .era(생애 단계) .bars/.stack/.spark(차트)
    .pchip(인물 칩) .arow(기사 행) .acard(썸네일 기사) .quote(발언) .exp(펼치기) .seg(세그먼트 필터) */
 const NB = (() => {
@@ -342,7 +342,7 @@ const NB = (() => {
     return `<${tag} class="arow hrow${x.img ? ' has-thumb' : ''}"${attrs}${tip ? ` data-tip="${esc(tip)}"` : ''}${x.img ? ` data-thumb="${esc(x.img)}"` : ''}><time>${esc(md(x.d))}</time>${x.img ? `<img class="arow-img" src="${esc(x.img)}" alt="" loading="lazy" decoding="async">` : ''}<span class="arow-t">${esc(title)}</span><span class="arow-p">${x.press ? `<span>${esc(host(x.press))}</span>` : ''}<span class="tag ${['논란', '법적', '수상'].includes(x.cat) ? HCAT[x.cat] : ''}">${esc(x.cat)}</span></span></${tag}>`;
   };
   const ym = t => { const d = String(t).slice(0, 7).split('-'); return `${d[0]}년 ${+d[1]}월`; };
-  const load = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const load = (u, options) => fetch(u, options).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const openAll = () => { if (/[?&]open=1/.test(location.search)) document.querySelectorAll('.exp').forEach(x => { x.classList.add('is-open'); x.querySelector('.exp-b').setAttribute('aria-expanded', true); x.querySelector('.exp-c').hidden = false; }); };
   return { articleTip, ptl, ticks, href, gz, shard, RAW, BASE, swon, mini, table, grouper, more, HCAT, hrow, ym, toc, spy, vstack, span, gantt, rtree, agroup, esc, cleanText, ic, num, won, eok1, dot, md, ymd, dayLabel, titleClean, EVG, EVI, FILTERS, ERAS, yearOf, sh, facts, stat, exp, seg, pchip, arow, acard, quote, tl, tlItem, era, hbars, vbars, stack, spark, donut, assetParts, voteParts, bind, load, openAll };
 })();
