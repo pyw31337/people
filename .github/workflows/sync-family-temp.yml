@@ -2,7 +2,7 @@ name: sync-family-temp
 "on":
   push:
     branches: [fix/people-family-sync]
-    paths: [".github/workflows/sync-family-temp.yml"]
+    paths: [".github/workflows/sync-family-temp.yml", "scripts/sync_nbp.py"]
 permissions:
   contents: write
 jobs:
@@ -31,3 +31,4 @@ jobs:
           if git diff --cached --quiet; then echo "no sync changes"; exit 1; fi
           git commit -m "fix(people): news 가족 관계 정규화 동기화"
           git push origin HEAD:fix/people-family-sync
+
