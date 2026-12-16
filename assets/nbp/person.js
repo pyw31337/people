@@ -24,12 +24,35 @@
     if (!window.NB_BUNDLE && canonicalPeopleId && B?.id === id) try {
       const PL = (await loadOwner(`https://pyw31337.github.io/people/data/p/x/${String(await shard(id, 256)).padStart(3, '0')}.json`))[id];
       if (PL?.id === canonicalPeopleId) {
-        for (const k of ['n', 'k', 'o', 'd', 'b', 'dd', 'bp', 'src', 'ph', 'car', 'wk']) {
+        for (const k of ['n', 'k', 'o', 'd', 'b', 'dd', 'bp', 'src', 'ph', 'L', 'rel', 'car', 'wk']) {
           const v = PL[k];
           if (v == null || v === '') continue;
           if (k === 'src') B.src = { ...(B.src || {}), ...v };
           else if (k === 'ph') { if (!B.ph) B.ph = v; }
-          else if (k === 'car') {
+          else if (k === 'L') {
+          B.L = B.L || {};
+          for (const [key, label] of Object.entries(v)) {
+            const prev = B.L[key];
+            B.L[key] = [label[0], 'family', label[2], (prev && prev[3]) || label[3] || null,
+              prev && prev[4] != null ? prev[4] : label[4]];
+          }
+        } else if (k === 'rel') {
+          /* 원장 가족 먼저, 전체 rel 뒤에: 중복 가족만 빼고 학연·경력 등은 그대로 남긴다 */
+          const ledgerIds = new Set(v.map((row) => row[0]));
+          const ledgerNames = new Set(Object.values(PL.L || {}).map((label) => label[0]));
+          const rest = [];
+          for (const row of B.rel || []) {
+            if (!row || !row[0]) continue;
+            const newsLabel = (B.L || {})[row[0]] || [];
+            if (row[1] === 'family' && (ledgerIds.has(row[0]) || ledgerNames.has(newsLabel[0]))) {
+              const hit = v.find((item) => (PL.L || {})[item[0]] && PL.L[item[0]][0] === newsLabel[0]);
+              if (hit && B.L && B.L[hit[0]] && !B.L[hit[0]][3] && newsLabel[3]) B.L[hit[0]][3] = newsLabel[3];
+              continue;
+            }
+            rest.push(row);
+          }
+          B.rel = [...v, ...rest];
+        } else if (k === 'car') {
             const old = B.car || {};
             B.car = Object.fromEntries(Object.entries(v).map(([t, rows]) => {
               /* 렛츠피플 원장에는 연도가 없고 렛츠뉴스 수집본에는 있는 경우가 있다.
