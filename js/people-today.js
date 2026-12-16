@@ -75,8 +75,8 @@ function paintSummary(site, today) {
   byId('total-people').textContent = num(total);
   const stamp = kstStamp(site?.observed_at);
   const generated = kstStamp(today.generated_at);
-  byId('total-note').replaceChildren(
-    stamp ? infoTip('인물 원장 기준 ' + stamp + (generated ? ' · 화면 생성 ' + generated : ''), '데이터 기준일') : document.createTextNode('')
+  byId('total-note').remove(); if (stamp) byId('summary-heading').append(' ',
+    infoTip('인물 원장 기준 ' + stamp + (generated ? ' · 화면 생성 ' + generated : ''), '데이터 기준일')
   );
   const photos = Number(counts.photos || 0);
   const share = counts.photo_share != null ? Math.round(Number(counts.photo_share) * 1000) / 10 : 0;
@@ -326,7 +326,7 @@ async function renderTrending() {
     return;
   }
   const source = data.source || {};
-  byId('trend-sub').replaceChildren(infoTip(`${longDate(source.window_end)} 기준 최근 7일 동안 뉴스보드 이슈에 이름이 오른 기사 수로 줄을 세웠습니다. 화제도는 1위를 100으로 둔 비율이고, 증감은 직전 7일과 비교한 값입니다.`, '화제도 기준'));
+  byId('trend-sub').remove(); byId('trend-heading').append(' ', infoTip(`${longDate(source.window_end)} 기준 최근 7일 동안 뉴스보드 이슈에 이름이 오른 기사 수로 줄을 세웠습니다. 화제도는 1위를 100으로 둔 비율이고, 증감은 직전 7일과 비교한 값입니다.`, '화제도 기준'));
   byId('trend-list').replaceChildren(...people.map((person, index) => trendRow(person, index, data.dates || [])));
   const note = byId('trend-note');
   const gaps = (source.days_without_archive || []).length;
@@ -334,7 +334,7 @@ async function renderTrending() {
   const sourceLink = link(source.label || '뉴스보드', source.url || 'https://pyw31337.github.io/news/', 'trend-note-link');
   sourceLink.target = '_blank';
   sourceLink.rel = 'noopener';
-  note.replaceChildren(infoTip(text, '화제도 기준'), ' · ', sourceLink);
+  note.replaceChildren(sourceLink, ' ', infoTip(text, '화제도 기준'));
   band.hidden = false;
   band.dataset.state = 'ready';
 }

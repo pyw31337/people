@@ -196,7 +196,7 @@ function paintTotals() {
   byId('cap-method').textContent = roleLine;
   /* 데이터 기준·평가 방식 (i): 결산기준일·접수일 기준과 추정치라는 점을 함께 둔다. */
   const basis = totals.basis_latest ? `데이터 기준: 최근 결산기준일 ${totals.basis_latest}. ` : '';
-  byId('cap-note').replaceChildren(infoTip(
+  byId('cap-note').remove(); byId('capital-heading').append(' ', infoTip(
     basis + '임원 현황은 결산기준일, 보유 보고는 보고서 접수일 기준입니다. 오늘 기준의 실시간 지분이 아닙니다. ' +
     '지분율은 보고서의 보유비율, 평가액은 보유주식 수 × 마지막 체결가로 계산한 추정치이며, 공시된 금액이 아닙니다.',
     '지분 데이터 기준'

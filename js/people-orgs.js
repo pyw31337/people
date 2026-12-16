@@ -142,7 +142,7 @@ function start() {
 
   getJSON('data/orgs/index.json').then((rows) => {
     data = rows;
-    byId('org-scope').replaceChildren(infoTip(
+    byId('org-scope').remove(); byId('orgs-heading').append(' ', infoTip(
       rows.updated ? '데이터 기준 ' + rows.updated : '데이터 기준일을 확인할 수 없습니다.', '데이터 기준일'));
     render();
   }).catch(() => {

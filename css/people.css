@@ -272,7 +272,7 @@ a.mini:hover { background: var(--paper); }
 .mini-meta b { color: var(--ink-2); font-weight: 800; }
 
 .spot-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.7; color: var(--faint); }
-.spot-note .note-text { flex: 1 1 460px; min-width: 0; }
+.spot-note .note-text { flex: 0 1 auto; min-width: 0; }
 .spot-note .note-link { display: inline-flex; align-items: center; min-height: 28px; font-size: 12px; font-weight: 700; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 .spot-note .note-link:hover { color: var(--accent); }
 .spot-note .icon { color: var(--faint); }
@@ -1495,7 +1495,7 @@ html[data-theme="dark"] .gosearch .gosearch-go:hover { background: #E4E4E7; }
 .insight-title a:hover { color: var(--accent); }
 .insight-title { position: relative; }
 .insight-title .info-tip { position: static; }
-.insight-title .info-tip-bubble { left: 0; max-width: min(280px, 78vw, 100%); transform: none; }
+.insight-title .info-tip-bubble { left: 0; max-width: min(280px, 78vw, 100%); transform: none; } #orgs-heading, #capital-heading, #trend-heading, #summary-heading, .spot-note, .trend-note { position: relative; } #orgs-heading .info-tip, #capital-heading .info-tip, #trend-heading .info-tip, #summary-heading .info-tip, .spot-note .info-tip, .trend-note .info-tip { position: static; } #orgs-heading .info-tip-bubble, #capital-heading .info-tip-bubble, #trend-heading .info-tip-bubble, #summary-heading .info-tip-bubble, .spot-note .info-tip-bubble, .trend-note .info-tip-bubble { left: 0; max-width: min(280px, 78vw); transform: none; }
 .insight-num { display: grid; gap: 2px; margin-top: 4px; }
 .insight-num b { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -.05em; line-height: 1.1; }
 .insight-num span { font-size: 12px; font-weight: 600; color: var(--muted); }
