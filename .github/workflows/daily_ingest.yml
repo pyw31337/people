@@ -167,6 +167,11 @@ jobs:
         timeout-minutes: 15
         run: python3 scripts/collect_newsboard_index.py
 
+      - name: Move NewsBoard people_bio life events into the ledger (exact id match only)
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python3 scripts/import_bio_events.py
+
       - name: Keep Let's People's own copy of the NewsBoard person bundle
         continue-on-error: true
         timeout-minutes: 15

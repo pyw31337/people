@@ -423,6 +423,9 @@ def verify(root):
     check(all(path == "data/nbp/meta.json" or re.fullmatch(r"data/nbp/x/\d{3}\.json\.gz", path) for path in nbp),
           "Unexpected files under data/nbp")
     expected.update(nbp)
+    bioev = {path for path in public if path.startswith("data/bioev/")}
+    check(all(re.fullmatch(r"data/bioev/\d{2}\.json\.gz", path) for path in bioev), "Unexpected files under data/bioev")
+    expected.update(bioev)
 
     check(public == expected, f"Unexpected publication files: {public ^ expected}")
     print(f"Verified {len(indexed):,} search links in {len(shards['shards'])} shards, {len(aliases):,} aliases "
