@@ -272,7 +272,7 @@ a.mini:hover { background: var(--paper); }
 .mini-meta b { color: var(--ink-2); font-weight: 800; }
 
 .spot-note { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-top: 8px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 12px; line-height: 1.7; color: var(--faint); }
-.spot-note .note-text { flex: 1 1 460px; min-width: 0; }
+.spot-note .note-text { flex: 0 1 auto; min-width: 0; }
 .spot-note .note-link { display: inline-flex; align-items: center; min-height: 28px; font-size: 12px; font-weight: 700; color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; }
 .spot-note .note-link:hover { color: var(--accent); }
 .spot-note .icon { color: var(--faint); }
