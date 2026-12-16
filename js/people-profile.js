@@ -201,6 +201,22 @@ function assemblySection(person) {
       list.append(element('li', line));
     }
   }
+  if (row.election_22) {
+    const e = row.election_22;
+    block.append(element('h3', '제22대 국회의원선거'));
+    block.append(element('p', [e.kind, e.district, e.party, e.share != null ? '득표율 ' + e.share.toFixed(2) + '%' : '',
+      e.votes ? e.votes.toLocaleString('ko-KR') + '표' : ''].filter(Boolean).join(' · ') + ' (중앙선거관리위원회 당선인 정보)', 'prose'));
+  }
+  const simpleList = (title, rows, render) => {
+    if (!rows?.length) return;
+    block.append(element('h3', title));
+    const list = element('ul', null, 'fact-list');
+    for (const r of rows) list.append(element('li', render(r)));
+    block.append(list);
+  };
+  simpleList('위원회 경력', row.committee_careers, (r) => [r.title, [r.start, r.end || '현재'].filter(Boolean).join(' ~ ')].join(' · '));
+  simpleList('겸직 결정', row.concurrent_posts, (r) => [r.org, r.position, r.date, r.decision].filter(Boolean).join(' · '));
+  simpleList('직무상 국외활동 신고', row.overseas_trips, (r) => ['제' + r.term + '대', r.period, r.destination, r.purpose, r.funded_by && '경비 ' + r.funded_by].filter(Boolean).join(' · '));
   const links = element('p');
   const official = sourceLink('열린국회정보 국회의원 정보', 'https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439');
   if (official) links.append(official);
@@ -208,7 +224,54 @@ function assemblySection(person) {
     const home = sourceLink('의원 홈페이지', row.homepage);
     if (home) links.append(' · ', home);
   }
+  for (const [key, label] of [['youtube', '유튜브'], ['blog', '블로그'], ['facebook', '페이스북'], ['x', 'X']]) {
+    const url = row.sns?.[key];
+    const a = url && sourceLink('의원 ' + label, url);
+    if (a) links.append(' · ', a);
+  }
+  if (row.link?.basis?.length) block.append(element('p', '프로필 연결 근거 · ' + row.link.basis.join(', ') + ' (점수 ' + row.link.score + ')', 'quiet'));
   block.append(links, correctionLink(person, '국회 약력'));
+  return block;
+}
+
+/** DART 정기보고서 임원 현황: 회사·직위·등기 여부·담당 업무·주요 경력(공시 원문 링크). */
+function dartSection(person) {
+  const rows = person.dart;
+  if (!rows?.length) return null;
+  const block = section('s-dart', '공시 임원 기록', '금융감독원 전자공시(DART) 정기보고서의 임원 현황입니다. 결산기준일 기준이며 출생은 연도만 둡니다.');
+  const list = element('ul', null, 'fact-list');
+  for (const r of rows) {
+    const item = element('li');
+    item.append(element('b', [r.company, r.role].filter(Boolean).join(' · ')),
+      element('span', ' ' + [r.registered, r.fulltime, r.basis_date && r.basis_date + ' 기준', r.tenure_end && '임기 만료 ' + r.tenure_end].filter(Boolean).join(' · '), 'quiet'));
+    if (r.duty) item.append(element('div', '담당 · ' + r.duty, 'quiet'));
+    if (r.career) item.append(element('div', '주요 경력 · ' + r.career, 'quiet'));
+    const a = r.url && sourceLink('공시 원문', r.url);
+    if (a) item.append(' ', a);
+    list.append(item);
+  }
+  block.append(list);
+  const basis = rows[0].link?.basis;
+  if (basis?.length) block.append(element('p', '프로필 연결 근거 · ' + basis.join(', '), 'quiet'));
+  block.append(correctionLink(person, '공시 임원 기록'));
+  return block;
+}
+
+/** 국회 인사청문회 대상 기록(열린국회정보 인사청문회). */
+function hearingSection(person) {
+  const rows = person.hearings;
+  if (!rows?.length) return null;
+  const block = section('s-hearing', '인사청문', '국회 인사청문 요청안과 처리 결과입니다(열린국회정보).');
+  const list = element('ul', null, 'fact-list');
+  for (const r of rows) {
+    const item = element('li');
+    item.append(element('b', r.title + ' 후보자'),
+      element('span', ' ' + [r.committee, r.hearing && '청문 ' + r.hearing, r.decided && '처리 ' + r.decided, r.result].filter(Boolean).join(' · '), 'quiet'));
+    const a = r.url && sourceLink('의안 원문', r.url);
+    if (a) item.append(' ', a);
+    list.append(item);
+  }
+  block.append(list, correctionLink(person, '인사청문'));
   return block;
 }
 
@@ -607,7 +670,8 @@ function renderSections(person) {
   const meta = [];
   if (person.source) {
     const origin = person.source.startsWith('wikidata') ? '위키데이터' :
-      { newsboard_people_bio: 'NewsBoard 인물 원장', elite_network: '기존 인물 원장', wikipedia_medical: '위키백과 의료인 목록' }[person.source];
+      { newsboard_people_bio: 'NewsBoard 인물 원장', elite_network: '기존 인물 원장', wikipedia_medical: '위키백과 의료인 목록',
+        assembly_official: '열린국회정보 역대 국회의원 인적사항', assembly_hearing: '열린국회정보 인사청문회', dart_official: '금융감독원 전자공시(DART) 임원 현황' }[person.source];
     if (origin) meta.push('데이터 공급원 · ' + origin);
   }
   if (person.observed_at) {
@@ -636,6 +700,10 @@ function renderSections(person) {
   sections.push(career);
   const assembly = assemblySection(person);
   if (assembly) sections.push(assembly);
+  const hearing = hearingSection(person);
+  if (hearing) sections.push(hearing);
+  const dart = dartSection(person);
+  if (dart) sections.push(dart);
   if (person.history?.count) sections.push(historySection(person));
   if (person.activities?.length) {
     const activity = section('s-activity', '의정활동');
@@ -665,7 +733,7 @@ function renderSections(person) {
 
   const nav = element('nav', null, 'section-nav');
   nav.setAttribute('aria-label', '프로필 목차');
-  const names = { 's-bio': '이력', 's-career': '경력', 's-assembly': '국회 약력', 's-news': '뉴스', 's-timeline': '기록 타임라인', 's-activity': '의정활동',
+  const names = { 's-bio': '이력', 's-career': '경력', 's-assembly': '국회 약력', 's-hearing': '인사청문', 's-dart': '공시 임원', 's-news': '뉴스', 's-timeline': '기록 타임라인', 's-activity': '의정활동',
     's-works': '작품', 's-school': '학연', 's-region': '지연', 's-family': '인척', 's-sources': '출처', 's-private': '비공개 원장' };
   const links = sections.filter((node) => names[node.id]).map((node) => [names[node.id], node.id]);
   links.splice(links.findIndex(([, id]) => id === 's-sources'), 0, ['관계 지도', 'atlas']);

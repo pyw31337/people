@@ -1,0 +1,52 @@
+name: Official linkage sources (Assembly · NEC · DART)
+
+# 프로필 연결률을 높이는 공식 원장을 모아 data/official 에 커밋한다.
+# 열린국회정보(역대 의원·위원회 경력·겸직·국외활동·SNS·인사청문), 선관위 22대 당선인, DART 임원·최대주주·보수.
+# 키가 없는 단계는 건너뛰고 이미 커밋된 파일을 그대로 둔다. 응답이 크게 줄면 덮어쓰지 않는다.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: '일부 단계만(assembly,nec,dart)'
+        default: 'assembly,nec,dart'
+  schedule:
+    - cron: '30 21 * * 0'   # 매주 월요일 06:30 KST
+
+permissions:
+  contents: write
+
+concurrency:
+  group: people-official
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test linkage rules
+        run: python3 tests/test_profile_linkage.py
+      - name: Collect official sources
+        env:
+          ASSEMBLY_KEY: ${{ secrets.ASSEMBLY_KEY }}
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: python3 scripts/collect_linkage_sources.py --only "${{ inputs.only || 'assembly,nec,dart' }}"
+      - name: Commit data/official
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data/official
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(official): 국회·선관위·DART 원장 수집 $(date -u +'%Y-%m-%d %H:%M')"
+            for attempt in 1 2 3; do
+              git pull --rebase -X ours origin main && git push origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true
+              sleep $((attempt * 5))
+              [ "$attempt" = 3 ] && exit 1
+            done
+          fi

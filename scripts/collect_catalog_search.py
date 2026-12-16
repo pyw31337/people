@@ -119,7 +119,8 @@ def record(url, names, context):
 
 
 def main():
-    naver = (os.environ.get("NAVER_HUB_CLIENT_ID"), os.environ.get("NAVER_HUB_CLIENT_SECRET"))
+    naver = (os.environ.get("NAVER_HUB_CLIENT_ID") or os.environ.get("NAVER_CLIENT_ID"),
+             os.environ.get("NAVER_HUB_CLIENT_SECRET") or os.environ.get("NAVER_CLIENT_SECRET"))
     providers = ["gdelt"]
     if all(naver):
         providers.append("naver")

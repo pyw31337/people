@@ -46,6 +46,7 @@ from person_history import evidence_key, timeline
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
 import legal_careers  # noqa: E402  (판·검사 출신 이동 경로)
 from textclip import clip
+import profile_linkage as linkage  # noqa: E402  (공식 원장 기록 → 프로필 연결, 신뢰도 점수)
 CATEGORIES = {
     "politics": "정치·행정", "business": "기업·경제", "culture": "문화·예술",
     "science": "과학·연구", "legal": "법조·사법", "medical": "의료·보건",
@@ -861,6 +862,10 @@ def apply_kmdb(profiles):
 
 # ── National Assembly roster (scripts/collect_assembly_roster.py) ────────────
 
+OFFICIAL = linkage.load_official(Path(__file__).resolve().parents[1] / "data")
+LINKAGE = {"categories": {}, "review": {}, "new_profiles": {}}
+
+
 ABSORB_FIELDS = ("description", "primary_org", "primary_role", "occupations", "educations", "birth_places", "awards")
 
 
@@ -928,8 +933,168 @@ def apply_assembly(profiles, aliases, editorial):
             aliases[pid] = target
             del profiles[pid]
             absorbed += 1
-    return attached, absorbed
+    attached_before = attached
+    attached_ids = {row["assembly"]["id"] for row in profiles.values() if row.get("assembly")}
+    current_ids = {row["MONA_CD"] for row in linkage.official_rows(OFFICIAL, "members_22")}
+    before_22 = len(current_ids & attached_ids)
+    roster = {row["NAAS_CD"]: row for row in linkage.official_rows(OFFICIAL, "members_all")}
+    extras = linkage.assembly_extras(OFFICIAL)
+    review = []
+    created = 0
+    if roster:
+        # 2차 연결: 공식 인적사항의 생년·당적·대수를 점수로 더해, 1차 규칙이 놓친 의원을 잇는다(동점·근거 부족은 보류).
+        index = linkage.Index(profiles)
+        results = {m["id"]: linkage.resolve(index, linkage.member_record(roster.get(m["id"]), m))
+                   for m in members if m["id"] not in attached_ids}
+        targets = collections.Counter(r["id"] for r in results.values() if "id" in r)
+        by_id = {m["id"]: m for m in members}
+        for mid, result in sorted(results.items()):
+            member = by_id[mid]
+            target = result.get("id")
+            if target and (targets[target] > 1 or target in taken or target not in profiles):
+                result = {"review": "conflict", "candidates": [{"id": target, "score": result["score"]}]}
+                target = None
+            if target:
+                taken.add(target)
+                row = {k: member[k] for k in ("id", "current", "ages", "party", "district", "reelect", "switches", "lead", "passed", "co",
+                                              "votes", "committees", "homepage", "career", "terms") if member.get(k) not in (None, "", [])}
+                row["link"] = {"score": result["score"], "basis": result["basis"]}
+                profiles[target]["assembly"] = row
+                attached += 1
+                attached_ids.add(mid)
+                continue
+            if linkage.all_mismatch(result) and member.get("name"):
+                # 같은 이름의 프로필이 없거나 모두 생년이 달라(다른 사람) 이 의원의 프로필이 없음이 확인된 경우 —
+                # 국회 공식 인적사항만으로 새 프로필을 만든다(이름·출생연도·대수·정당·선거구).
+                pid = "na-" + mid
+                roster_row = roster.get(mid) or {}
+                terms = "·".join(str(a) for a in member.get("ages") or [])
+                year = (roster_row.get("BIRDY_DT") or "")[:4] or (member.get("birth_year") or "")
+                profiles[pid] = {"id": pid, "name": member["name"], "category": "politics", "category_kr": CATEGORIES["politics"],
+                                 "source": "assembly_official",
+                                 "description": " ".join(x for x in ((f"제{terms}대 국회의원" if terms else "국회의원"), member.get("party") or "") if x),
+                                 "primary_role": "국회의원", "occupations": ["정치인"],
+                                 "source_url": "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OBL7NF0011935G18076"}
+                if re.fullmatch(r"\d{4}", year or "") and year != "0000":
+                    profiles[pid]["birth_date"] = year
+                row = {k: member[k] for k in ("id", "current", "ages", "party", "district", "reelect", "switches", "lead", "passed", "co",
+                                              "votes", "committees", "homepage", "career", "terms") if member.get(k) not in (None, "", [])}
+                row["link"] = {"score": 100, "basis": ["국회 공식 인적사항으로 새 프로필"]}
+                profiles[pid]["assembly"] = row
+                attached_ids.add(mid)
+                created += 1
+                continue
+            review.append({"key": mid, "name": member.get("name"), "birth_year": member.get("birth_year") or "",
+                           "reason": result.get("review"), "candidates": [c["id"] for c in result.get("candidates", [])][:4]})
+    for row in profiles.values():
+        record = row.get("assembly")
+        if record and record.get("id") in extras:
+            record.update(extras[record["id"]])
+    LINKAGE["categories"]["assembly_all"] = {"label": "역대 국회의원(열린국회정보 3,296명)", "total": len(members),
+                                             "before": attached_before, "after": attached - 0, "created": created}
+    LINKAGE["categories"]["assembly_22"] = {"label": "제22대 국회의원", "total": len(current_ids), "before": before_22,
+                                            "after": len(current_ids & attached_ids), "created": len(current_ids & {k for k in attached_ids if ("na-" + k) in profiles})}
+    LINKAGE["review"]["assembly"] = review
+    LINKAGE["new_profiles"]["politics_assembly"] = created
+    return attached + created, absorbed
 
+
+
+def apply_hearings(profiles):
+    """국회 인사청문회(열린국회정보) 대상자 → 프로필. 현직 의원이면 그 의원 프로필에, 아니면 이름 + 청문 직책(예: 교육부장관)이
+    프로필에 적혀 있고 동명이인과 점수 차가 분명할 때만 잇는다. 같은 이름의 프로필이 아예 없으면 청문 기록만으로 새 프로필을 만든다."""
+    rows = linkage.official_rows(OFFICIAL, "hearings")
+    if not rows:
+        return 0
+    source = linkage.official_source(OFFICIAL, "hearings")
+    index = linkage.Index(profiles)
+    members_22 = {linkage.norm(r.get("HG_NM")): r["MONA_CD"] for r in linkage.official_rows(OFFICIAL, "members_22")}
+    by_member = {row["assembly"]["id"]: pid for pid, row in profiles.items() if (row.get("assembly") or {}).get("id")}
+    linked = created = 0
+    review = []
+    people = set()
+    for row in sorted(rows, key=lambda r: (r.get("PROC_DT") or r.get("PROPOSE_DT") or "")):
+        name = row.get("APPOINT_NAME") or ""
+        record = {"title": row.get("APPOINT_GRADE", ""), "bill": row.get("BILL_NAME", ""), "proposed": row.get("PROPOSE_DT", ""),
+                  "hearing": row.get("PRESENT_DT", ""), "decided": row.get("PROC_DT", ""), "result": row.get("PROC_RESULT", ""),
+                  "committee": row.get("CURR_COMMITTEE", ""), "term": row.get("AGE", ""), "url": row.get("LINK_URL", "")}
+        code = members_22.get(linkage.norm(name))
+        target, basis, score = None, [], 0
+        if code and code in by_member:
+            target, basis, score = by_member[code], ["현직 국회의원"], 90
+        else:
+            result = linkage.resolve(index, linkage.hearing_record(row), min_score=50)
+            if "id" in result and any(b.startswith("직책:") for b in result["basis"]):
+                target, basis, score = result["id"], result["basis"], result["score"]
+            elif result.get("review") == "no_profile":
+                target = "hr-" + (row.get("BILL_NO") or row.get("BILL_ID") or name)
+                legal = any(word in record["title"] for word in linkage.HEARING_LEGAL)
+                category = "legal" if legal else "politics"
+                if target not in profiles:
+                    profiles[target] = {"id": target, "name": name, "category": category, "category_kr": CATEGORIES[category],
+                                        "source": "assembly_hearing", "description": record["title"] + " 후보자(국회 인사청문)",
+                                        "primary_role": record["title"], "source_url": record["url"] or source}
+                    index.profiles[target] = profiles[target]
+                    index.by_name[linkage.norm(name)].append(target)
+                    created += 1
+                basis, score = ["국회 인사청문 기록으로 새 프로필"], 100
+            else:
+                review.append({"key": row.get("BILL_NO"), "name": name, "title": record["title"], "reason": result.get("review") if "id" not in result else "no_title_match",
+                               "candidates": [c["id"] for c in result.get("candidates", [])][:4] or ([result["id"]] if "id" in result else [])})
+                continue
+        record["link"] = {"score": score, "basis": basis}
+        profiles[target].setdefault("hearings", []).append(record)
+        refs = profiles[target].setdefault("references", [])
+        if record["url"] and not any(ref.get("url") == record["url"] for ref in refs):
+            refs.append({"title": "국회 의안정보 · " + record["bill"][:60], "url": record["url"]})
+        people.add(name)
+        linked += 1
+    LINKAGE["categories"]["hearings"] = {"label": "국회 인사청문 대상자", "total": len(rows), "before": 0, "after": linked - created,
+                                         "created": created}
+    LINKAGE["review"]["hearings"] = review
+    LINKAGE["new_profiles"]["hearings"] = created
+    return linked
+
+
+DART_REGISTERED = ("사내이사", "사외이사", "기타비상무이사")
+
+
+def link_dart_people(profiles):
+    """DART 정기보고서 임원 현황(출생연도·주요 경력) → 프로필. 생년 + (회사 일치 또는 기업인 직업·분야)일 때만 잇는다."""
+    reports = (OFFICIAL.get("dart_people") or {}).get("reports") or {}
+    index = linkage.Index(profiles)
+    links, rows_by_key, review = {}, collections.defaultdict(list), []
+    created = 0
+    for identity, report in sorted(reports.items()):
+        corp = identity.split(":")[0]
+        for row in report.get("executives") or []:
+            rows_by_key[corp + ":" + row["name"]].append(row)
+    for key, rows in rows_by_key.items():
+        latest = max(rows, key=lambda r: r.get("basis_date") or "")
+        result = linkage.resolve(index, linkage.dart_record(latest))
+        if "id" in result and linkage.dart_accept(result):
+            links[key] = {"id": result["id"], "score": result["score"], "basis": result["basis"]}
+        elif linkage.all_mismatch(result) and latest.get("registered") in DART_REGISTERED and latest.get("birth_year"):
+            # 같은 이름의 프로필이 없거나 모두 생년이 다른 경우(다른 사람) — 공시 의무가 있는 등기임원만 DART 기록으로 새 프로필을 만든다.
+            # 미등기 임원은 이름만 지분 화면에 남긴다. 출생은 연도만 둔다(공개 등급 limited).
+            digest = hashlib.sha1((key + ":" + latest["birth_year"]).encode("utf-8")).hexdigest()[:10]
+            pid = "dart-" + digest
+            if pid not in profiles:
+                profile = {"id": pid, "name": latest["name"], "category": "business", "category_kr": CATEGORIES["business"],
+                           "source": "dart_official", "birth_date": latest["birth_year"],
+                           "description": f"{latest.get('company', '')} {latest.get('registered', '')}".strip() + " (DART 정기보고서 임원 현황)",
+                           "primary_org": latest.get("company", ""), "primary_role": latest.get("role", ""), "occupations": ["기업인"],
+                           "source_url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + latest.get("receipt", "")}
+                profile["info_level"] = info_level(profile)
+                profiles[pid] = profile
+                created += 1
+            links[key] = {"id": pid, "score": 100, "basis": ["DART 임원 현황으로 새 프로필"]}
+        elif result.get("review") != "no_profile" and not linkage.all_mismatch(result):
+            review.append({"key": key, "name": latest["name"], "company": latest.get("company", ""), "birth_year": latest.get("birth_year", ""),
+                           "reason": result.get("review") or "weak_basis",
+                           "candidates": [c["id"] for c in result.get("candidates", [])][:4] or ([result["id"]] if "id" in result else [])})
+    LINKAGE["new_profiles"]["business_dart"] = created
+    return links, rows_by_key, review
 
 POLITICS_REGISTRY_PUBLIC = 300
 
@@ -974,6 +1139,24 @@ def politics_report(output: Path, profiles: dict) -> dict:
         if name == "registry":
             data["polls"] = data.get("polls", [])[:POLITICS_REGISTRY_PUBLIC]
             data["published_count"] = len(data["polls"])
+        if name == "assembly":
+            extras = linkage.assembly_extras(OFFICIAL)
+            for member in data.get("members", []):
+                extra = extras.get(member.get("id")) or {}
+                official = {}
+                if extra.get("election_22"):
+                    official["election"] = extra["election_22"]
+                if extra.get("sns"):
+                    official["sns"] = extra["sns"]
+                if extra.get("concurrent_posts"):
+                    official["concurrent"] = {"count": len(extra["concurrent_posts"]),
+                                              "recent": sorted(extra["concurrent_posts"], key=lambda r: r.get("date") or "", reverse=True)[:3]}
+                if extra.get("overseas_trips"):
+                    official["trips"] = {"count": len(extra["overseas_trips"]), "recent": extra["overseas_trips"][-2:]}
+                if extra.get("committee_careers"):
+                    official["committees"] = extra["committee_careers"][:4]
+                if official:
+                    member["official"] = official
         if name == "presidents":
             for p in data.get("presidents", []):
                 resolve(p["name"], "대통령")
@@ -2118,7 +2301,7 @@ def capital_holdings_index(holdings):
     return by_code, by_name
 
 
-def holder_profile(name, company, corp_code, profiles, people_by_name, bridge):
+def holder_profile(name, company, corp_code, profiles, people_by_name, bridge, dart_links=None):
     """보유자를 프로필에 잇는 기준 — 이름 + 회사가 함께 확인될 때만.
 
     보유 보고서에는 직업·생년이 없으므로 이름만으로 잇지 않는다. 회사 IR에서 확인한
@@ -2127,6 +2310,10 @@ def holder_profile(name, company, corp_code, profiles, people_by_name, bridge):
     match = (bridge.get("executives") or {}).get(corp_code + ":" + name)
     if match and match.get("company") == company and match.get("id") in profiles:
         return match["id"]
+    # 같은 회사 정기보고서 임원 현황에서 생년·소속으로 연결된 사람이면 그 프로필(최대주주 본인·특수관계인이 임원인 경우).
+    link = (dart_links or {}).get(corp_code + ":" + name) or {}
+    if link.get("id") in profiles:
+        return link["id"]
     candidates = [person for person in people_by_name.get(name, [])
                   if person.get("id") in profiles and company and person.get("primary_org") == company]
     ids = {person["id"] for person in candidates}
@@ -2157,7 +2344,7 @@ def company_logo_urls():
     return out
 
 
-def capital_report(snapshot, bridge, profiles, aliases, holdings=None):
+def capital_report(snapshot, bridge, profiles, aliases, holdings=None, dart_links=None):
     """DART executive filings plus the holding reports collected from DART.
 
     An executive is linked to a profile only when name, company, role and basis
@@ -2201,6 +2388,9 @@ def capital_report(snapshot, bridge, profiles, aliases, holdings=None):
             if url:
                 entry["sources"][url] = row.get("basis_date") or ""
             pid = verified.get((row["company"], row["name"], row["role"], row["basis_date"]))
+            if not pid:
+                link = (dart_links or {}).get(corp_code + ":" + row["name"]) or {}
+                pid = link.get("id") if link.get("id") in profiles else None
             entry["people"].append({"name": row["name"], "role": row["role"],
                                     "basis_date": row.get("basis_date") or "", **({"id": pid} if pid else {})})
             roles[row["role"]] += 1
@@ -2215,7 +2405,7 @@ def capital_report(snapshot, bridge, profiles, aliases, holdings=None):
         top = []
         for holder in (hold.get("top") or [])[:4]:
             pid = holder_profile(holder["name"], entry["name"], entry.get("corp_code") or "",
-                                 profiles, people_by_name, bridge)
+                                 profiles, people_by_name, bridge, dart_links)
             person = profiles.get(pid) if pid else None
             top.append({"name": holder["name"], "role": holder.get("role") or "",
                         "shares": int(holder.get("shares") or 0), "rate": float(holder.get("rate") or 0),
@@ -2248,7 +2438,7 @@ def capital_report(snapshot, bridge, profiles, aliases, holdings=None):
     for code, hold in hold_by_code.items():
         top = []
         for holder in (hold.get("top") or [])[:4]:
-            pid = holder_profile(holder["name"], hold.get("name") or "", code, profiles, people_by_name, bridge)
+            pid = holder_profile(holder["name"], hold.get("name") or "", code, profiles, people_by_name, bridge, dart_links)
             person = profiles.get(pid) if pid else None
             row = {"name": holder["name"], "role": holder.get("role") or "",
                    "shares": int(holder.get("shares") or 0), "rate": float(holder.get("rate") or 0),
@@ -2765,6 +2955,7 @@ def build(output, commit, spotlight=True, quick=False):
     ledger_merged = {"kmdb": apply_kmdb(profiles)}
     careers_attached = apply_careers(profiles, aliases)
     newsboard_linked = apply_newsboard(profiles)
+    hearings_linked = apply_hearings(profiles)
     # 인포박스·원천에서 온 출생지 목록에 날짜·국가명이 섞이지 않게 마지막으로 거른다.
     for profile in profiles.values():
         places = [place for place in profile.get("birth_places") or [] if usable_cluster(place)]
@@ -2785,7 +2976,44 @@ def build(output, commit, spotlight=True, quick=False):
         return
     _mark("works")
     works = catalog_works(load(DATA / "editorial_works.json"), catalog_snapshot, catalog_bridge, profiles, aliases, external)
-    disclosed = dart_history(catalog_snapshot, catalog_bridge, profiles)
+    disclosed = collections.defaultdict(list, dart_history(catalog_snapshot, catalog_bridge, profiles))
+    dart_links, dart_rows, dart_review = link_dart_people(profiles)
+    verified_pairs = {}
+    for match, row in verified_dart_rows(catalog_snapshot, catalog_bridge):
+        pid = aliases.get(match["id"], match["id"])
+        if pid in profiles:
+            corp = next((ident.split(":")[0] for ident, rep in catalog_snapshot.get("dart", {}).items() if row in rep["rows"]), "")
+            verified_pairs[corp + ":" + row["name"]] = pid
+    for key, pid in verified_pairs.items():
+        dart_links.setdefault(key, {"id": pid, "score": 100, "basis": ["회사 이사회 공개 명단"]})
+    dart_pairs = set(dart_rows)
+    for key, link in dart_links.items():
+        pid = link["id"]
+        if pid not in profiles:
+            continue
+        entries = profiles[pid].setdefault("dart", [])
+        for row in sorted(dart_rows.get(key, []), key=lambda r: r.get("basis_date") or "", reverse=True):
+            url = "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=" + row["receipt"] if row.get("receipt") else ""
+            entry = {k: row[k] for k in ("company", "role", "registered", "fulltime", "duty", "career", "relation", "tenure_end", "basis_date")
+                     if row.get(k)}
+            if url:
+                entry["url"] = url
+            entry["link"] = {"score": link["score"], "basis": link["basis"]}
+            if not any(e.get("company") == entry.get("company") and e.get("basis_date") == entry.get("basis_date") for e in entries):
+                entries.append(entry)
+            seen = {(r["title"], r["date"]) for r in disclosed.get(pid, [])}
+            title = " · ".join(x for x in (row.get("company"), row.get("role")) if x)
+            if url and (title, row.get("basis_date")) not in seen:
+                disclosed[pid].append({"title": title, "kind": "career", "date": row.get("basis_date"),
+                                       "detail": "사업보고서 임원 현황(결산기준일)",
+                                       "sources": [{"url": url, "publisher": "금융감독원 전자공시(DART)", "kind": "institution"}]})
+        if not entries:
+            profiles[pid].pop("dart", None)
+    LINKAGE["categories"]["dart_exec"] = {"label": "DART 임원(회사·이름 쌍)", "total": len(dart_pairs | set(verified_pairs)),
+                                          "before": len(verified_pairs),
+                                          "after": len({k for k, v in dart_links.items() if v["id"] in profiles and not v["id"].startswith("dart-")}),
+                                          "created": len({k for k, v in dart_links.items() if v["id"].startswith("dart-")})}
+    LINKAGE["review"]["dart_exec"] = dart_review
     for legacy, target in identity_redirects.items():
         if legacy in disclosed:
             disclosed[target].extend(disclosed.pop(legacy))
@@ -3012,11 +3240,33 @@ def build(output, commit, spotlight=True, quick=False):
     emit(output, "data/people_groups.json", {"kinds": group_index})
     holdings_path = DATA / "capital_holdings.json"
     capital = capital_report(catalog_snapshot, catalog_bridge, profiles, aliases,
-                             holdings=load(holdings_path) if holdings_path.exists() else {})
+                             holdings=load(holdings_path) if holdings_path.exists() else {}, dart_links=dart_links)
+    _holdings = load(holdings_path) if holdings_path.exists() else {}
+    _by_name = collections.defaultdict(list)
+    for _person in profiles.values():
+        _by_name[_person["name"]].append(_person)
+    _tops = [(code, hold.get("name") or "", holder["name"]) for code, hold in ((_holdings.get("companies") or {}).items())
+             if isinstance(hold, dict) for holder in (hold.get("top") or [])[:4]]
+    LINKAGE["categories"]["dart_holders"] = {
+        "label": "DART 대량보유·최대주주(상위 보유자)", "total": len(_tops),
+        "before": sum(1 for c, n, h in _tops if holder_profile(h, n, c, profiles, _by_name, catalog_bridge)),
+        "after": sum(1 for c, n, h in _tops if holder_profile(h, n, c, profiles, _by_name, catalog_bridge, dart_links)), "created": 0}
     emit(output, "data/capital.json", capital)
     career = career_report(profiles)
     emit(output, "data/careers.json", career)
     politics = politics_report(output, profiles)
+    nec_map = linkage.nec_member_map(OFFICIAL)
+    by_member = {row["assembly"]["id"]: pid for pid, row in profiles.items() if (row.get("assembly") or {}).get("id")}
+    if nec_map:
+        LINKAGE["categories"]["nec_22"] = {"label": "선관위 제22대 총선 당선인", "total": len(nec_map), "before": 0,
+                                           "after": sum(1 for code in nec_map.values() if code and code in by_member), "created": 0}
+    linkage_report = {"schema": 1, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                      "method": "이름만으로 잇지 않는다. 생년·소속·대수·직책·학력 점수 합이 60점 이상(인사청문은 직책 일치 50점 이상)이고 "
+                                "동명이인 2위와 20점 이상 차이 날 때만 연결한다. 나머지는 review 에 이유와 후보를 남긴다.",
+                      "categories": LINKAGE["categories"], "new_profiles": LINKAGE["new_profiles"],
+                      "review": {key: rows[:400] for key, rows in LINKAGE["review"].items()},
+                      "review_counts": {key: len(rows) for key, rows in LINKAGE["review"].items()}}
+    emit(output, "data/admin/linkage.json", linkage_report)
     print(f"politics: {len(politics['files'])} files, {politics.get('members_linked', 0)} members and "
           f"{politics.get('names_linked', 0)} poll names linked to profiles")
 

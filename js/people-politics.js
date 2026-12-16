@@ -798,11 +798,35 @@ function memberDetail(m, s) {
     for (const x of as.slice(-4).reverse()) { const li = element('li'); li.append(element('time', String(x.year), 'num'), element('b', eok(x.total), 'num'), x.url ? source(x.kind || '국회공보', x.url) : element('span', x.kind || '')); ul.append(li); }
     a.append(ul);
   } else a.append(element('p', '국회공보에서 확인된 신고 기록이 없습니다.', 'quiet'));
+  const o = m.official || {};
+  if (o.election || o.concurrent || o.trips || o.committees) {
+    const c = col('선거·겸직·국외활동');
+    const ul = element('ul');
+    if (o.election) {
+      const li = element('li');
+      const res = [o.election.kind, o.election.district, o.election.party].filter(Boolean).join(' · ');
+      li.append(element('b', '22대 총선', 'num'),
+        element('span', o.election.share != null ? '득표율 ' + o.election.share.toFixed(2) + '% · ' + (o.election.votes || 0).toLocaleString('ko-KR') + '표' : '비례대표 당선'),
+        element('span', res, 'm-sub'));
+      ul.append(li);
+    }
+    for (const x of o.committees || []) { const li = element('li'); li.append(element('time', x.start.slice(0, 7), 'num'), element('span', x.title), element('span', x.end ? '~' + x.end.slice(0, 7) : '현재', 'm-sub')); ul.append(li); }
+    for (const x of o.concurrent?.recent || []) { const li = element('li'); li.append(element('time', ymd(x.date), 'num'), element('span', x.org + (x.position ? ' · ' + x.position : '')), element('span', '겸직', 'm-sub')); ul.append(li); }
+    for (const x of o.trips?.recent || []) { const li = element('li'); li.append(element('time', x.period, 'num'), element('span', x.destination + ' · ' + x.purpose), element('span', '국외활동 · ' + x.funded_by, 'm-sub')); ul.append(li); }
+    c.append(ul);
+    const counts = [o.concurrent && '겸직 ' + o.concurrent.count + '건', o.trips && '직무상 국외활동 ' + o.trips.count + '건'].filter(Boolean);
+    if (counts.length) c.append(element('p', counts.join(' · '), 'm-sub num'));
+    c.append(source('열린국회정보 · 선관위', 'https://open.assembly.go.kr/portal/openapi/openApiNaListPage.do'));
+  }
   const pid = links.members[m.id];
   box.append(privateColumn(m, pid));
   const foot = element('p', null, 'm-links');
   if (pid) foot.append(link('인물 상세 · 경력 · 관계 보기', profileURL(pid)), ' · ');
   if (m.committees) foot.append(element('span', m.committees, 'm-sub'));
+  const sns = o.sns || {};
+  for (const [k, label] of [['youtube', '유튜브'], ['blog', '블로그'], ['facebook', '페이스북'], ['x', 'X']]) {
+    if (sns[k]) foot.append(' · ', source(label, sns[k]));
+  }
   box.append(foot);
   return box;
 }
