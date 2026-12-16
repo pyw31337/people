@@ -1,6 +1,6 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-16T12:31:17.597413+09:00",
+  "generated_at": "2026-12-16T18:06:09.308537+09:00",
   "total_people": 120275,
   "with_photo_count": 9970,
   "with_wikiquote_count": 1548,
@@ -14,11 +14,11 @@
     "science_nobel": 678,
     "corporate": 3342,
     "medical_professionals": 1466,
-    "public": 47553,
+    "public": 47558,
     "political": 20120,
     "sports": 2979,
     "science": 2625,
-    "legal": 2161,
+    "legal": 2156,
     "business": 1029,
     "academic": 189,
     "medical": 156
@@ -39798,7 +39798,7 @@
           "id": "wd-Q483089",
           "name": "박소희",
           "category": "writers_screenplay",
-          "role": "작가",
+          "role": "소설가, 작가",
           "org": "",
           "photo": ""
         },
@@ -61168,7 +61168,7 @@
           "id": "wd-Q483089",
           "name": "박소희",
           "category": "writers_screenplay",
-          "role": "작가",
+          "role": "소설가, 작가",
           "org": "",
           "photo": ""
         },
