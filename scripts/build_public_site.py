@@ -2377,6 +2377,7 @@ def capital_report(snapshot, bridge, profiles, aliases, holdings=None, dart_link
                            "basis_date": row["basis_date"], "photo": person.get("photo_url", ""),
                            "category": person["category"], "category_kr": person["category_kr"], "source_url": url})
     companies = {}
+    linked_keys = {(row["id"], row["company"]) for row in linked}
     roles = collections.Counter()
     names = set()
     records = 0
@@ -2397,6 +2398,13 @@ def capital_report(snapshot, bridge, profiles, aliases, holdings=None, dart_link
             if not pid:
                 link = (dart_links or {}).get(corp_code + ":" + row["name"]) or {}
                 pid = link.get("id") if link.get("id") in profiles else None
+                if pid and url and (pid, company) not in linked_keys:
+                    person = profiles[pid]
+                    linked.append({"id": pid, "name": person["name"], "company": company, "role": row["role"],
+                                   "basis_date": row["basis_date"], "photo": person.get("photo_url", ""),
+                                   "category": person["category"], "category_kr": person["category_kr"], "source_url": url})
+            if pid:
+                linked_keys.add((pid, company))
             entry["people"].append({"name": row["name"], "role": row["role"],
                                     "basis_date": row.get("basis_date") or "", **({"id": pid} if pid else {})})
             roles[row["role"]] += 1
@@ -2477,7 +2485,9 @@ def capital_report(snapshot, bridge, profiles, aliases, holdings=None, dart_link
     return {
         "schema": 2,
         "totals": {"companies": len(out), "records": records, "names": len(names),
-                   "linked_people": len({row["id"] for row in linked}), "linked_records": len(linked),
+                   "linked_people": len({pid for pid, _ in linked_keys}), "linked_records": len(linked),
+                   "linked_existing": len({pid for pid, _ in linked_keys if not pid.startswith("dart-")}),
+                   "dart_profiles": len({pid for pid, _ in linked_keys if pid.startswith("dart-")}),
                    "basis_latest": max(basis) if basis else "",
                    "holding_companies": len(holding_companies),
                    "holders": sum(int(row.get("holders") or 0) for row in holding_companies),

@@ -179,7 +179,7 @@ function paintInsights(today, facets) {
         ['보유자(기업별 합계)', num(capital.holders) + '명'],
         ['종가 기준', longDate(capital.price_date) || '—']
       ],
-      note: `평가액은 기업별 상위 보유자 ${num(capital.valued_holders)}명의 보유주식에 종가를 곱한 추정치의 합계로, 전체 보유자의 합이 아닙니다. 공시 임원 이름 ${num(capital.names)}개 중 프로필과 신원이 일치해 연결된 사람은 ${num(capital.linked_people)}명(${linkedShare}%)뿐입니다. 이름만으로는 잇지 않습니다.`
+      note: `평가액은 기업별 상위 보유자 ${num(capital.valued_holders)}명의 보유주식에 종가를 곱한 추정치의 합계로, 전체 보유자의 합이 아닙니다. 공시 임원 이름 ${num(capital.names)}개 중 프로필과 신원이 일치해 연결된 사람은 ${num(capital.linked_people)}명(${linkedShare}%)입니다${capital.dart_profiles ? '(기존 프로필 ' + num(capital.linked_existing) + '명 + 공시 임원 현황으로 새로 만든 등기임원 ' + num(capital.dart_profiles) + '명)' : ''}. 이름만으로는 잇지 않습니다.`
     }));
   }
   const categories = (facets?.categories || []).filter((row) => Number(row.count) > 0)
