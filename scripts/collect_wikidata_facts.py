@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sqlite3
 import sys
 import time
@@ -169,7 +170,9 @@ def raw_facts(entity: dict) -> dict:
             year = next((y for s in quals.get("P577", []) if (y := time_year(s))), None)
             out[key].append((item_id(claim["mainsnak"]), year))
     for claim in filter(usable, claims.get("P166", [])):
-        year = next((y for s in (claim.get("qualifiers") or {}).get("P585", []) if (y := time_year(s))), None)
+        quals = claim.get("qualifiers") or {}
+        # 수상 연도: 수여 시점(P585) → 시작(P580)·종료(P582) → 최초·최종 시점(P1319·P1326) 순으로 찾는다.
+        year = next((y for prop in ("P585", "P580", "P582", "P1319", "P1326") for s in quals.get(prop, []) if (y := time_year(s))), None)
         out["award"].append((item_id(claim["mainsnak"]), year))
     for prop, key in (("P27", "nat"), ("P118", "league"), ("P413", "spos")):
         for claim in filter(usable, claims.get(prop, [])):
@@ -245,6 +248,9 @@ def finish(raw: dict, names: dict, years: dict, this_year: int) -> dict:
             label = name(qid)
             if label and label not in seen:
                 seen.add(label)
+                if key == "award" and not year:   # 이름에 연도가 들어 있으면("제12회 … 2019") 그 연도를 쓴다
+                    found = re.search(r"(?<!\d)((?:19[5-9]|20[0-4])\d)(?!\d)", label)
+                    year = int(found.group(1)) if found else None
                 rows.append([label, year] if key in ("works", "award") else [label])
         if rows:
             rec[key] = rows[:LIMITS[key]]
