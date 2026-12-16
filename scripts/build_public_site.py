@@ -1020,11 +1020,17 @@ def apply_hearings(profiles):
                   "committee": row.get("CURR_COMMITTEE", ""), "term": row.get("AGE", ""), "url": row.get("LINK_URL", "")}
         code = members_22.get(linkage.norm(name))
         target, basis, score = None, [], 0
-        if code and code in by_member:
-            target, basis, score = by_member[code], ["현직 국회의원"], 90
+        result = linkage.resolve(index, linkage.hearing_record(row), min_score=50)
+        titled = "id" in result and any(b.startswith("직책:") for b in result["basis"])
+        same_name = set(index.by_name.get(linkage.norm(name), []))
+        # 청문 자료에는 생년이 없어, 현직 의원과 이름만 같다는 이유로는 잇지 않는다(예: 동명이인 장관·위원장 후보).
+        # 같은 이름의 현직 의원이 있으면 새 프로필도 만들지 않고 검토 목록에 남긴다.
+        if code and code in by_member and not titled:
+            review.append({"key": row.get("BILL_NO"), "name": name, "title": record["title"], "reason": "same_name_member",
+                           "candidates": sorted(same_name)[:4]})
+            continue
         else:
-            result = linkage.resolve(index, linkage.hearing_record(row), min_score=50)
-            if "id" in result and any(b.startswith("직책:") for b in result["basis"]):
+            if titled:
                 target, basis, score = result["id"], result["basis"], result["score"]
             elif result.get("review") == "no_profile":
                 target = "hr-" + (row.get("BILL_NO") or row.get("BILL_ID") or name)

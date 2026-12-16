@@ -249,6 +249,41 @@ const esc = (value) => String(value ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&
 const safe = (url) => { try { const u = new URL(url, location.href); return /^https?:$/.test(u.protocol) ? u.href : ''; } catch { return ''; } };
 const anchor = (text, url) => (safe(url) ? `<a class="lnk" href="${esc(safe(url))}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text));
 
+/* 공식 원장(열린국회정보·선관위·DART·인사청문)에서 붙인 기록. 출처 링크와 연결 근거를 함께 둔다. */
+const arow = (when, title, meta) => '<div class="arow"><time>' + esc(when || '') + '</time><span class="arow-t">' + title + '</span><span class="arow-p">' + esc(meta || '') + '</span></div>';
+const basisNote = (link) => (link?.basis?.length ? '<p class="src">ⓘ 프로필 연결 근거: ' + esc(link.basis.join(', ')) + '</p>' : '');
+function officialSections(person) {
+  const out = [];
+  const a = person.assembly;
+  if (a && (a.ages?.length || a.election_22 || a.committee_careers?.length)) {
+    const rows = [];
+    const terms = (a.ages || []).length ? '제' + a.ages.join('·') + '대 국회의원' : '국회의원';
+    rows.push(arow(a.current ? '현직' : '역대', esc(terms), [a.district, a.party, a.reelect].filter(Boolean).join(' · ')));
+    const e = a.election_22;
+    if (e) rows.push(arow('2024', '제22대 총선 ' + esc(e.kind || '') + ' 당선', [e.district, e.party, e.share != null ? '득표율 ' + Number(e.share).toFixed(2) + '%' : '', e.votes ? Number(e.votes).toLocaleString('ko-KR') + '표' : ''].filter(Boolean).join(' · ')));
+    for (const r of (a.committee_careers || []).slice(0, 12)) rows.push(arow((r.start || '').slice(0, 7), esc(r.title), r.end ? '~ ' + r.end.slice(0, 7) : '현재'));
+    for (const r of (a.concurrent_posts || []).slice(0, 10)) rows.push(arow(r.date, esc([r.org, r.position].filter(Boolean).join(' · ')), '겸직 · ' + (r.decision || '')));
+    for (const r of (a.overseas_trips || []).slice(-6).reverse()) rows.push(arow(r.period, esc([r.destination, r.purpose].filter(Boolean).join(' · ')), '직무상 국외활동' + (r.funded_by ? ' · 경비 ' + r.funded_by : '')));
+    const sns = Object.entries({ youtube: '유튜브', blog: '블로그', facebook: '페이스북', x: 'X' }).filter(([k]) => a.sns?.[k]).map(([k, label]) => anchor(label, a.sns[k]));
+    const count = [a.committee_careers?.length && '위원회 ' + a.committee_careers.length, a.concurrent_posts?.length && '겸직 ' + a.concurrent_posts.length, a.overseas_trips?.length && '국외 ' + a.overseas_trips.length].filter(Boolean).join(' · ');
+    out.push({ id: 's-assembly', title: '국회 기록', icon: 'building-bank', count, html:
+      '<div class="rows">' + rows.join('') + '</div>' + (sns.length ? '<p class="src">의원 채널 · ' + sns.join(' · ') + '</p>' : '') +
+      '<p class="src">ⓘ ' + anchor('열린국회정보', 'https://open.assembly.go.kr/portal/openapi/main.do') + ' · 중앙선거관리위원회 당선인 정보(공공데이터포털)</p>' + basisNote(a.link) });
+  }
+  if (person.hearings?.length) {
+    const rows = person.hearings.map((r) => arow(r.hearing || r.decided || '', anchor(r.title + ' 후보자', r.url), [r.committee, r.result].filter(Boolean).join(' · ')));
+    out.push({ id: 's-hearing', title: '국회 인사청문', icon: 'building-bank', count: person.hearings.length + '건', html:
+      '<div class="rows">' + rows.join('') + '</div><p class="src">ⓘ 열린국회정보 인사청문회 · 의안정보시스템</p>' + basisNote(person.hearings[0].link) });
+  }
+  if (person.dart?.length) {
+    const rows = person.dart.map((r) => arow(r.basis_date, anchor([r.company, r.role].filter(Boolean).join(' · '), r.url),
+      [r.registered, r.fulltime, r.duty, r.career && '경력 ' + r.career, r.tenure_end && '임기 ' + r.tenure_end].filter(Boolean).join(' · ')));
+    out.push({ id: 's-dart', title: '공시 임원 기록', icon: 'building', count: person.dart.length + '건', html:
+      '<div class="rows">' + rows.join('') + '</div><p class="src">ⓘ 금융감독원 전자공시(DART) 정기보고서 임원 현황 · 결산기준일 기준, 출생은 연도만 표시</p>' + basisNote(person.dart[0].link) });
+  }
+  return out;
+}
+
 /* People-owned sections that the NewsBoard layout has no slot for yet. */
 async function careerSection(person) {
   const career = person.career;
@@ -385,6 +420,8 @@ async function extraSections(B) {
   for (const section of [educationSection(person), agencySection(person), affiliationSection(person)]) {
     if (section) out.push(section);
   }
+  const official = officialSections(person);
+  out.push(...official);
   if (person.activities?.length) {
     const rows = [...person.activities].sort((a, b) => String(b.date).localeCompare(String(a.date)));
     out.push({ id: 's-activity', title: '의정활동', icon: 'building-bank', count: rows.length + '건', html:
