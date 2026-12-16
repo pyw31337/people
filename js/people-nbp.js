@@ -195,8 +195,29 @@ function mergeRel(person, news) {
   return { rel: [...ledger.rel, ...rest], labels };
 }
 
+/* 인물사전 생애 이력(data/bioev/NN.json.gz): 원장이 같은 사람으로 확인한 프로필에만 붙어 있다(이름으로 잇지 않는다). */
+async function bioEvents(personId) {
+  if (typeof DecompressionStream !== 'function') return [];
+  try {
+    const bytes = new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(personId)));
+    const slot = String(parseInt([...bytes.slice(0, 3)].map((x) => x.toString(16).padStart(2, '0')).join(''), 16) % 64).padStart(2, '0');
+    const response = await fetch(`${SITE}data/bioev/${slot}.json.gz`);
+    return response.ok ? (await gunzipJSON(response))[personId] || [] : [];
+  } catch { return []; }
+}
+const mergeEvents = (rows, extra) => {
+  const seen = new Set(rows.map((r) => `${String(r[0]).slice(0, 4)}|${String(r[1]).replace(/\s+/g, '')}`));
+  const out = rows.slice();
+  for (const r of extra) {
+    const k = `${String(r[0]).slice(0, 4)}|${String(r[1]).replace(/\s+/g, '')}`;
+    if (!seen.has(k)) { seen.add(k); out.push(r); }
+  }
+  return out.sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+};
+
 async function toBundle(person) {
   const news = (await newsBundle(person.id)) || {};
+  const bio = await bioEvents(person.id);
   const history = await getJSON('data/history/' + encodeURIComponent(person.id) + '.json').catch(() => null);
   const ev = events(history);
   const relMerge = mergeRel(person, news);
@@ -208,7 +229,7 @@ async function toBundle(person) {
       lic: person.photo_credit?.license || '', by: person.photo_credit?.author || '', o: 'wm' } : undefined,
     src: { wd: person.id.startsWith('wd-') ? 'https://www.wikidata.org/wiki/' + person.id.slice(3) : undefined,
       wiki: person.wikipedia_url || undefined, site: person.source_url || undefined },
-    car: career(person, knownKeys(news.car)), ev: ev.length ? ev : undefined, wk: workRows(person),
+    car: career(person, knownKeys(news.car)), ev: (() => { const all = mergeEvents(mergeEvents(Array.isArray(news.ev) ? news.ev : [], ev), bio); return all.length ? all : undefined; })(), wk: workRows(person),
     rel: relMerge.rel, L: relMerge.labels
   };
   const merged = { ...news };

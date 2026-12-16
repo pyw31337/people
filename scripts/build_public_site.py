@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import collections
+import gzip
 import hashlib
 import json
 import os
@@ -1682,6 +1683,37 @@ def copy_newsboard_bundle(output):
         shutil.copytree(src, output / "data" / "nbp", dirs_exist_ok=True)
 
 
+def write_bio_events(output, profiles, aliases):
+    """data/bioev/NN.json.gz: 인물사전 생애 이력(data/bio_events, scripts/import_bio_events.py)을 공개 프로필 id 로 모은다.
+    옛 id(p-…)는 원장이 같은 사람으로 확인해 합친 경우(aliases)에만 합친 프로필로 따라간다. 이름으로는 잇지 않는다."""
+    src = DATA / "bio_events"
+    if not src.is_dir():
+        return 0
+    def final(pid):
+        seen = set()
+        while pid in aliases and pid not in seen:
+            seen.add(pid)
+            pid = aliases[pid]
+        return pid
+    merged = collections.defaultdict(dict)
+    for path in sorted(src.glob("*.json.gz")):
+        for pid, rows in json.loads(gzip.decompress(path.read_bytes())).items():
+            target = pid if pid in profiles else final(pid)
+            if target not in profiles:
+                continue
+            for row in rows:
+                merged[target].setdefault((row[0], row[1]), row)
+    out = collections.defaultdict(dict)
+    for pid, rows in merged.items():
+        out[int(hashlib.sha1(pid.encode()).hexdigest()[:6], 16) % 64][pid] = sorted(rows.values(), key=lambda r: (str(r[0]), r[1]))
+    folder = output / "data" / "bioev"
+    folder.mkdir(parents=True, exist_ok=True)
+    for index in range(64):
+        text = json.dumps(out.get(index, {}), ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
+        (folder / f"{index:02d}.json.gz").write_bytes(gzip.compress(text, 9, mtime=0))
+    return len(merged)
+
+
 def write_person_bundles(output, profiles):
     """data/p/x/NNN.json: the ledger's side of the shared person page. Keys follow NewsBoard ids (wd:Q…)."""
     shards = collections.defaultdict(dict)
@@ -2787,6 +2819,7 @@ def build(output, commit, spotlight=True, quick=False):
     if not quick:
         write_person_bundles(output, profiles)
         copy_newsboard_bundle(output)
+        write_bio_events(output, profiles, aliases)
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
     # search-index.json은 묵은 스냅샷을 복사하지 않는다 — 아래 검색 색인 단계에서
     # 본문 검색과 같은 인물 목록으로 새로 만든다.
