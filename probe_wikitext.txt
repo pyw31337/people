@@ -1,0 +1,2292 @@
+이 문서는 '''대한민국의 대통령 지지율'''이다. <span style="color:red">'''빨간색 숫자'''</span>는 '임기 내 최고 지지율'이고, <span style="color:blue">'''파란색 숫자'''</span>는 '임기 내 최저 지지율'이다. 이전 조사보다 상승했을 경우 빨간 배경을, 하락했을 경우 파란 배경을 사용하였으며, 변화가 없다면 배경을 사용하지 않았다. 지지율은 조사 회사마다 차이가 있을 수 있다.<ref group="내용">한국갤럽은 화요일부터 목요일까지, 리얼미터는 주중은 월요일부터 수요일, 주간은 월요일부터 금요일까지 조사한다. 한국갤럽은 한국갤럽 자체에서 조사 의뢰하며, 리얼미터는 [[에너지경제신문]]에서 조사 의뢰한다. 또한 한국갤럽은 만 18세 이상 남녀 약 1,000명을 조사대상으로 하며 표본오차는 ±3.1%포인트(95% 신뢰수준)이고 응답률은 10%대~20%대 정도이다. 리얼미터는 주중에는 만 18세 이상 남녀 약 1,500명, 주간에는 만 18세 이상 남녀 약 2,500명을 조사대상으로 하며 표본오차는 ±2.0%포인트 ~ ±2.1%포인트(95% 신뢰수준)이고 응답률은 3%대~5%대 정도이다.</ref> 조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+<!-- 대통령 권한대행 지지율은 넣지 않습니다 -->
+{{막대그래프 표
+|정렬=right
+|설명=2026년 7월 4주차 이재명 대통령 지지율 ([[한국갤럽]])
+|막대폭=200px
+|bars=
+{{백분율 막대|긍정률|Blue|51}}
+{{백분율 막대|부정률|Red|38}}
+}}
+{{막대그래프 표
+|정렬=right
+|설명=2026년 7월 5주차 이재명 대통령 지지율 ([[리얼미터]])
+|막대폭=200px
+|bars=
+{{백분율 막대|긍정률|Blue|45.9}}
+{{백분율 막대|부정률|Red|50.5}}
+}}
+
+== 현재 정부 ==
+=== 이재명 정부 ===
+==== 대통령 직무 수행 평가 ====
+조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+{{Graph:Chart
+ | width = 700
+ | height= 200
+ | yAxisTitle = 지지율 (%, 한국갤럽)
+ | xAxisAngle=-70
+ | legend = 긍정 및 부정
+ | type = line
+ | xType = date
+ | year = 
+ | x = 2025/06/05,
+ | y1 = 64.00, 65.00<!-- 긍정 -->
+ | y2 = 21.00, 23.00<!-- 부정 -->
+| colors = #1870B9, #C9151E
+ | interpolate = monotone
+ | y1Title = 긍정
+ | y2Title = 부정
+}}
+[[파일:President Lee Jae Myung 20260306.jpg|섬네일|오른쪽|220px|[[대한민국]]의 [[대한민국의 대통령|제21대 대통령]] [[이재명]]]]
+{| class="wikitable" style="font-size:97%;"
+|+
+|- align="center"
+! 대통령 선거
+! colspan="8" | 득표율
+|- align="center"
+! '''[[대한민국 제21대 대통령 선거|2025년 대선]]'''
+| colspan="8" align="center" | '''49.4%'''
+|- align="center"
+! rowspan="2" | 조사 기간
+! colspan="2" | 지지율
+! rowspan="2" | 조사 기간
+! colspan="2" | 지지율
+! rowspan="2" | 조사 기간
+! colspan="2" | 지지율
+|- align="center"
+! [[한국갤럽]]<ref name="한국갤럽" />
+! [[리얼미터]]<ref name="리얼미터" />
+! [[한국갤럽]]<ref name="한국갤럽" />
+! [[리얼미터]]<ref name="리얼미터" />
+! [[한국갤럽]]<ref name="한국갤럽" />
+! [[리얼미터]]<ref name="리얼미터" />
+|- align="center"
+! '''2025년 6월 2주'''
+| rowspan="2" | <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="취임" />
+| 58.6%
+|- align="center"
+! '''2025년 6월 3주'''
+| style="background:#FFEAEA;" | 59.3%
+|- align="center"
+!'''2025년 6월 4주'''
+| 64%
+| style="background:#FFEAEA;" | 59.7%
+|- align="center"
+!'''2025년 7월 1주'''
+| style="background:#FFEAEA;" | <span style="color:red">'''65%'''</span>
+| style="background:#FFEAEA;" | 62.1%
+|- align="center"
+!'''2025년 7월 2주'''
+| style="background:#ECEBFF;" | 63%
+| style="background:#FFEAEA;" | <span style="color:red">'''64.6%'''</span>
+|- align="center"
+!'''2025년 7월 3주'''
+| style="background:#FFEAEA;" | 64%
+| style="background:#ECEBFF;" | 62.2%
+|- align="center"
+!'''2025년 7월 4주'''
+| rowspan="3" | <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div>
+| style="background:#ECEBFF;" | 61.5%
+|- align="center"
+!'''2025년 7월 5주'''
+| style="background:#FFEAEA;" | 63.3%
+|- align="center"
+!'''2025년 8월 1주'''
+| style="background:#ECEBFF;" | 56.5%
+|- align="center"
+!'''2025년 8월 2주'''
+| style="background:#ECEBFF;" | 59%
+| style="background:#ECEBFF;" | <span style="color:blue">'''51.1%'''</span>
+|- align="center"
+!'''2025년 8월 3주'''
+| style="background:#ECEBFF;" | 56%
+| style="background:#FFEAEA;" | 51.4%
+|- align="center"
+!'''2025년 8월 4주'''
+| style="background:#FFEAEA;" | 59%
+| style="background:#FFEAEA;" | 53.6%
+|- align="center"
+!'''2025년 9월 1주'''
+| style="background:#FFEAEA;" | 63%
+| style="background:#FFEAEA;" | 56.0%
+|- align="center"
+!'''2025년 9월 2주'''
+| style="background:#ECEBFF;" | 58%
+| style="background:#ECEBFF;" | 54.5%
+|- align="center"
+!'''2025년 9월 3주'''
+| style="background:#FFEAEA;" | 60%
+| style="background:#ECEBFF;" | 53.0%
+|- align="center"
+!'''2025년 9월 4주'''
+| style="background:#ECEBFF;" | 55%
+| style="background:#ECEBFF;" | 52.0%
+|- align="center"
+!'''2025년 10월 1주'''
+| rowspan="2" | <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div>
+| style="background:#FFEAEA;" | 53.5%
+|- align="center"
+!'''2025년 10월 2주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div>
+|- align="center"
+!'''2025년 10월 3주'''
+| style="background:#ECEBFF;" | <span style="color:blue">'''54%'''</span>
+| style="background:#ECEBFF;" | 52.2%
+|- align="center"
+!'''2025년 10월 4주'''
+| style="background:#FFEAEA;" | 56%
+| style="background:#ECEBFF;" | 51.2%
+|- align="center"
+!'''2025년 10월 5주'''
+| style="background:#FFEAEA;" | 57%
+| style="background:#FFEAEA;" | 53.0%
+|- align="center"
+!'''2025년 11월 1주'''
+| style="background:#FFEAEA;" | 63%
+| style="background:#FFEAEA;" | 56.7%
+|- align="center"
+!'''2025년 11월 2주'''
+| style="background:#ECEBFF;" | 59%
+|}
+
+==== 주요 분야별 정책 평가 ====
+조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+{| class="wikitable" style="font-size:97%;"
+|- align="center"
+! rowspan="3" | 조사 기간
+! 경제
+! 부동산
+! 복지
+! 노동
+! 대북
+! 외교
+! 공직자 인사
+|- align="center"
+! colspan="7" | 긍정률
+|- align="center"
+! colspan="7" | [[한국갤럽]]<ref name="한국갤럽"/>
+|- align="center"
+! 2025년 9월 2주
+| 43%
+| 32%
+| 52%
+| 43%
+| 35%
+| 47%
+| 34%
+|}
+
+== 과거 정부 ==
+=== 노태우 정부 ===
+==== 대통령 직무 수행 평가 ====
+조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+{{Graph:Chart
+ | width = 1000
+ | height= 200
+ | yAxisTitle = 지지율 (%, 한국갤럽)
+ | xAxisAngle=-85
+ | legend = 긍정 및 부정
+ | type = line
+ | xType = date
+ | xAxisFormat = %Y-%m
+ | year = 
+ | x = 1988/04/01, 1988/07/01, 1988/10/01, 1989/01/01, 1989/04/01, 1989/07/01, 1989/10/01, 1990/01/01, 1990/04/01, 1990/07/01, 1990/10/01, 1991/01/01, 1991/04/01, 1991/07/01, 1991/10/01, 1992/01/01, 1992/04/01, 1992/07/01, 1992/10/01, 1993/02/01
+ | y1 = 29.0, 57.0, 53.0, 41.0, 45.0, 28.0, 26.0, 26.0, 28.0, 18.0, 28.0, 25.0, 12.0, 12.0, 12.0, 15.0, 15.0, 12.0, 12.0, 12.0   <!-- 긍정 -->
+ | y2 = 46.0, 16.0, 25.0, 27.0, 25.0, 41.0, 45.0, 45.0, 40.0, 62.0, 55.0, 54.0, 40.0, 40.0, 40.0, 41.0, 41.0, 56.0, 56.0, 56.0 <!-- 부정 -->
+
+ | colors = #1870B9, #C9151E
+ | interpolate = monotone
+ | y1Title = 긍정
+ | y2Title = 부정
+
+}}
+[[파일:Roh Tae-woo (노태우 ) Presidential Potraits.jpg|섬네일|오른쪽|220px|[[대한민국]]의 [[대한민국의 대통령|제13대 대통령]] [[노태우]]]]
+{| class="wikitable" style="font-size:97%;"
+|- align="center"
+! 조사 날짜 !! colspan=11 | 지지율 / 득표율
+|- align="center"
+| '''[[대한민국 제13대 대통령 선거|1987년 대선]]''' || colspan=11 align=center | '''36.6%'''
+|- align="center"
+! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율
+|- align="center"
+! [[한국갤럽]]<ref name="한국갤럽">{{웹 인용 |url=https://www.gallup.co.kr/gallupdb/report.asp |제목=한국갤럽 갤럽리포트 데일리 오피니언 |확인날짜=2025-06-13 }}</ref> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/>
+|- align="center"
+| '''1988년 3월 ~ 5월''' || 29% || '''1989년 3월 ~ 5월''' || style="background:#FFEAEA;" | 45% || '''1990년 3월 ~ 5월''' || style="background:#FFEAEA;" | 28% || '''1991년 3월 ~ 5월''' || style="background:#ECEBFF;" | <span style="color:blue">'''12%'''</span> || '''1992년 3월 ~ 5월''' || <small>''<span style="color:gray">미조사</span>''</small>
+|- align="center"
+| '''1988년 6월 ~ 8월''' || style="background:#FFEAEA;" | <span style="color:red">'''57%'''</span> || '''1989년 6월 ~ 8월''' || style="background:#ECEBFF;" | 28% || '''1990년 6월 ~ 8월''' || style="background:#ECEBFF;" | 18% || '''1991년 6월 ~ 8월''' || rowspan=2 | <small>''<span style="color:gray">미조사</span>''</small> || '''1992년 6월 ~ 8월''' || style="background:#ECEBFF;" | 12%
+|- align="center"
+| '''1988년 9월 ~ 11월''' || style="background:#ECEBFF;" | 53% || '''1989년 9월 ~ 11월''' || style="background:#ECEBFF;" | 26% || '''1990년 9월 ~ 11월''' || style="background:#FFEAEA;" | 28% || '''1991년 9월 ~ 11월''' || '''1992년 9월 ~ 11월''' || rowspan=2 | <small>''<span style="color:gray">미조사</span>''</small>
+|- align="center"
+| '''1988년 12월 ~ 1989년 2월''' || style="background:#ECEBFF;" | 41% || '''1989년 12월 ~ 1990년 2월''' || <small>''<span style="color:gray">미조사</span>''</small> || '''1990년 12월 ~ 1991년 2월''' || style="background:#ECEBFF;" | 25% || '''1991년 12월 ~ 1992년 2월''' || style="background:#FFEAEA;" | 15% || '''1992년 12월 ~ 1993년 2월'''
+|}
+
+=== 김영삼 정부 ===
+==== 대통령 직무 수행 평가 ====
+조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+{{Graph:Chart
+ | width = 1000
+ | height= 200
+ | yAxisTitle = 지지율 (%, 한국갤럽)
+ | xAxisAngle=-85
+ | legend = 긍정 및 부정
+ | type = line
+ | xType = date
+ | year = 
+ | x = 1993/04/01, 1993/07/01, 1993/10/01, 1994/01/01, 1994/04/01, 1994/07/01, 1994/10/01, 1995/01/01, 1995/04/01, 1995/07/01, 1995/10/01, 1996/01/01, 1996/04/01, 1996/07/01, 1996/10/01, 1997/01/01, 1997/04/01, 1997/07/01, 1997/10/01, 1998/02/01
+ | y1 = 71.0, 83.0, 83.0, 59.0, 55.0, 55.0, 44.0, 36.0, 37.0, 28.0, 29.0, 32.0, 41.0, 41.0, 34.0, 28.0, 14.0, 7.0, 8.0, 6.0   <!-- 긍정 -->
+ | y2 = 7.0, 4.0, 6.0, 18.0, 24.0, 21.0, 25.0, 33.0, 34.0, 41.0, 45.0, 39.0, 33.0, 37.0, 40.0, 47.0, 65.0, 74.0, 78.0, 74.0 <!-- 부정 -->
+
+ | colors = #1870B9, #C9151E
+ | interpolate = monotone
+ | y1Title = 긍정
+ | y2Title = 부정
+
+}}
+[[파일:Kim Young-sam presidential portrait.jpg|섬네일|오른쪽|220px|[[대한민국]]의 [[대한민국의 대통령|제14대 대통령]] [[김영삼]]]]
+{| class="wikitable" style="font-size:97%;"
+|- align="center"
+! 조사 날짜 !! colspan=11 | 지지율 / 득표율
+|- align="center"
+| '''[[대한민국 제14대 대통령 선거|1992년 대선]]''' || colspan=11 align=center | '''42.0%'''
+|- align="center"
+! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율
+|- align="center"
+! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/>!! [[한국갤럽]]<ref name="한국갤럽"/>
+|- align="center"
+| '''1993년 3월 ~ 5월''' || 71% || '''1994년 3월 ~ 5월''' || style="background:#ECEBFF;" | 55% || '''1995년 3월 ~ 5월''' || style="background:#FFEAEA;" | 37% || '''1996년 3월 ~ 5월''' || style="background:#FFEAEA;" | 41% || '''1997년 3월 ~ 5월''' || style="background:#ECEBFF;" | 14%
+|- align="center"
+| '''1993년 6월 ~ 8월''' || style="background:#FFEAEA;" | <span style="color:red">'''83%'''</span> || '''1994년 6월 ~ 8월''' || 55% || '''1995년 6월 ~ 8월''' || style="background:#ECEBFF;" | 28% || '''1996년 6월 ~ 8월''' || 41% || '''1997년 6월 ~ 8월''' || style="background:#ECEBFF;" | 7%
+|- align="center"
+| '''1993년 9월 ~ 11월''' || 83%  || '''1994년 9월 ~ 11월''' || style="background:#ECEBFF;" | 44% || '''1995년 9월 ~ 11월''' || style="background:#FFEAEA;" | 29% || '''1996년 9월 ~ 11월''' || style="background:#ECEBFF;" | 34% || '''1997년 9월 ~ 11월''' || style="background:#FFEAEA;" | 8%
+|- align="center"
+| '''1993년 12월 ~ 1994년 2월''' || style="background:#ECEBFF;" | 59% || '''1994년 12월 ~ 1995년 2월''' || style="background:#ECEBFF;" | 36% || '''1995년 12월 ~ 1996년 2월''' || style="background:#FFEAEA;" | 32% || '''1996년 12월 ~ 1997년 2월''' || style="background:#ECEBFF;" | 28% || '''1997년 12월 ~ 1998년 2월''' || style="background:#ECEBFF;" | <span style="color:blue">'''6%'''</span>
+|- align="center"
+|}
+
+=== 김대중 정부 ===
+==== 대통령 직무 수행 평가 ====
+조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+{{Graph:Chart
+ | width = 1000
+ | height= 200
+ | yAxisTitle = 지지율 (%, 한국갤럽)
+ | xAxisAngle=-85
+ | legend = 긍정 및 부정
+ | type = line
+ | xType = date
+ | xAxisFormat = %Y-%m
+ | year = 
+ | x = 1998/04/01, 1998/07/01, 1998/10/01, 1999/01/01, 1999/04/01, 1999/07/01, 1999/10/01, 2000/01/01, 2000/04/01, 2000/07/01, 2000/10/01, 2001/01/01, 2001/04/01, 2001/07/01, 2001/10/01, 2002/01/01, 2002/04/01, 2002/07/01, 2002/10/01, 2003/02/01
+ | y1 = 71.0, 62.0, 56.0, 63.0, 60.0, 52.0, 46.0, 50.0, 49.0, 38.0, 54.0, 30.0, 27.0, 29.0, 28.0, 31.0, 33.0, 26.0, 28.0, 24.0  <!-- 긍정 -->
+ | y2 = 7.0, 11.0, 17.0, 14.0, 16.0, 22.0, 29.0, 24.0, 20.0, 26.0, 18.0, 51.0, 55.0, 52.0, 49.0, 49.0, 41.0, 53.0, 52.0, 56.0 <!-- 부정 -->
+
+ | colors = #1870B9, #C9151E
+ | interpolate = monotone
+ | y1Title = 긍정
+ | y2Title = 부정
+
+}}
+[[파일:Kim Dae-jung presidential portrait.jpg|섬네일|오른쪽|220px|[[대한민국]]의 [[대한민국의 대통령|제15대 대통령]] [[김대중]]]]
+{| class="wikitable" style="font-size:97%;"
+|- align="center"
+! 조사 날짜 !! colspan=11 | 지지율 / 득표율
+|- align="center"
+| '''[[대한민국 제15대 대통령 선거|1997년 대선]]''' || colspan=11 align=center | '''40.3%'''
+|- align="center"
+! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율
+|- align="center"
+! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/>!! [[한국갤럽]]<ref name="한국갤럽"/>
+|- align="center"
+| '''1998년 3월 ~ 5월''' || <span style="color:red">'''71%'''</span> || '''1999년 3월 ~ 5월''' || style="background:#ECEBFF;" | 60% || '''2000년 3월 ~ 5월''' || style="background:#ECEBFF;" | 49% || '''2001년 3월 ~ 5월''' || style="background:#ECEBFF;" | 27% || '''2002년 3월 ~ 5월''' || style="background:#FFEAEA;" | 33%
+|- align="center"
+| '''1998년 6월 ~ 8월''' || style="background:#ECEBFF;" | 62%''' || '''1999년 6월 ~ 8월''' || style="background:#ECEBFF;" | 52% || '''2000년 6월 ~ 8월''' || style="background:#ECEBFF;" | 38% || '''2001년 6월 ~ 8월''' || style="background:#FFEAEA;" | 29% || '''2002년 6월 ~ 8월''' || style="background:#ECEBFF;" | 26%
+|- align="center"
+| '''1998년 9월 ~ 11월''' || style="background:#ECEBFF;" | 56%  || '''1999년 9월 ~ 11월''' || style="background:#ECEBFF;" | 46% || '''2000년 9월 ~ 11월''' || style="background:#FFEAEA;" | 54% || '''2001년 9월 ~ 11월''' || style="background:#ECEBFF;" | 28% || '''2002년 9월 ~ 11월''' || style="background:#FFEAEA;" | 28%
+|- align="center"
+| '''1998년 12월 ~ 1999년 2월''' || style="background:#FFEAEA;" | 63% || '''1999년 12월 ~ 2000년 2월''' || style="background:#FFEAEA;" | 50% || '''2000년 12월 ~ 2001년 2월''' || style="background:#ECEBFF;" | 30% || '''2001년 12월 ~ 2002년 2월''' || style="background:#FFEAEA;" | 31% || '''2002년 12월 ~ 2003년 2월''' || style="background:#ECEBFF;" | <span style="color:blue">'''24%'''</span>
+|- align="center"
+|}
+
+=== 노무현 정부 ===
+==== 대통령 직무 수행 평가 ====
+조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+{{Graph:Chart
+ | width = 1000
+ | height= 200
+ | yAxisTitle = 지지율 (%, 한국갤럽)
+ | xAxisAngle=-85
+ | legend = 긍정 및 부정
+ | type = line
+ | xType = date
+ | xAxisFormat = %Y-%m
+ | year = 
+ | x = 2003/04/01, 2003/07/01, 2003/10/01, 2004/01/01, 2004/04/01, 2004/07/01, 2004/10/01, 2005/01/01, 2005/04/01, 2005/07/01, 2005/10/01, 2006/01/01, 2006/04/01, 2006/07/01, 2006/10/01, 2007/01/01, 2007/04/01, 2007/07/01, 2007/10/01, 2008/02/01
+ | y1 = 60.0, 40.0, 29.0, 22.0, 25.0, 34.0, 23.0, 27.0, 33.0, 34.0, 28.0, 23.0, 27.0, 20.0, 16.0, 12.0, 16.0, 24.0, 27.0, 27.0  <!-- 긍정 -->
+ | y2 = 19.0, 41.0, 53.0, 62.0, 57.0, 46.0, 60.0, 57.0, 55.0, 53.0, 61.0, 67.0, 63.0, 70.0, 74.0, 79.0, 78.0, 66.0, 64.0, 62.0 <!-- 부정 -->
+
+ | colors = #1870B9, #C9151E
+ | interpolate = monotone
+ | y1Title = 긍정
+ | y2Title = 부정
+
+}}
+[[파일:Roh Moo-hyun presidential portrait.jpg|섬네일|오른쪽|220px|[[대한민국]]의 [[대한민국의 대통령|제16대 대통령]] [[노무현]]]]
+{| class="wikitable" style="font-size:97%;"
+|- align="center"
+! 조사 날짜 !! colspan=11 | 지지율 / 득표율
+|- align="center"
+| '''[[대한민국 제16대 대통령 선거|2002년 대선]]''' || colspan=11 align=center | '''48.9%'''
+|- align="center"
+! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율
+|- align="center"
+! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/>!! [[한국갤럽]]<ref name="한국갤럽"/>
+|- align="center"
+| '''2003년 3월 ~ 5월''' || <span style="color:red">'''60%'''</span> || '''2004년 3월 ~ 5월''' || style="background:#FFEAEA;" | 25% || '''2005년 3월 ~ 5월''' || style="background:#FFEAEA;" | 33% || '''2006년 3월 ~ 5월''' || style="background:#FFEAEA;" | 27% || '''2007년 3월 ~ 5월''' || style="background:#FFEAEA;" | 16%
+|- align="center"
+| '''2003년 6월 ~ 8월''' || style="background:#ECEBFF;" | 40%''' || '''2004년 6월 ~ 8월''' || style="background:#FFEAEA;" | 34% || '''2005년 6월 ~ 8월''' || style="background:#FFEAEA;" | 34% || '''2006년 6월 ~ 8월''' || style="background:#ECEBFF;" | 20% || '''2007년 6월 ~ 8월''' || style="background:#FFEAEA;" | 24%
+|- align="center"
+| '''2003년 9월 ~ 11월''' || style="background:#ECEBFF;" | 29%  || '''2004년 9월 ~ 11월''' || style="background:#ECEBFF;" | 23% || '''2005년 9월 ~ 11월''' || style="background:#ECEBFF;" | 28% || '''2006년 9월 ~ 11월''' || style="background:#ECEBFF;" | 16% || '''2007년 9월 ~ 11월''' || style="background:#FFEAEA;" | 27%
+|- align="center"
+| '''2003년 12월 ~ 2004년 2월''' || style="background:#ECEBFF;" | 22% || '''2004년 12월 ~ 2005년 2월''' || style="background:#FFEAEA;" | 27% || '''2005년 12월 ~ 2006년 2월''' || style="background:#ECEBFF;" | 23% || '''2006년 12월 ~ 2007년 2월''' || style="background:#ECEBFF;" | <span style="color:blue">'''12%'''</span>  || '''2007년 12월 ~ 2008년 2월''' || 27%
+|- align="center"
+|}
+
+=== 이명박 정부 ===
+==== 대통령 직무 수행 평가 ====
+조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+{{Graph:Chart
+ | width = 1000
+ | height= 200
+ | yAxisTitle = 지지율 (%, 한국갤럽)
+ | xAxisAngle=-85
+ | legend = 긍정 및 부정
+ | type = line
+ | xType = date
+ | xAxisFormat = %Y-%m
+ | year = 
+ | x = 2008/04/01, 2008/07/01, 2008/10/01, 2009/01/01, 2009/04/01, 2009/07/01, 2009/10/01, 2010/01/01, 2010/04/01, 2010/07/01, 2010/10/01, 2011/01/01, 2011/04/01, 2011/07/01, 2011/10/01, 2012/01/01, 2012/04/01, 2012/07/01, 2012/10/01, 2013/02/01
+ | y1 = 52.0, 21.0, 24.0, 32.0, 34.0, 27.0, 36.0, 47.0, 44.0, 49.0, 44.0, 47.0, 43.0, 39.0, 37.0, 32.0, 24.0, 25.0, 23.0, 23.0  <!-- 긍정 -->
+ | y2 = 29.0, 69.0, 65.0, 55.0, 55.0, 55.0, 55.0, 45.0, 45.0, 41.0, 43.0, 41.0, 49.0, 54.0, 55.0, 60.0, 62.0, 58.0, 59.0, 61.0 <!-- 부정 -->
+
+ | colors = #1870B9, #C9151E
+ | interpolate = monotone
+ | y1Title = 긍정
+ | y2Title = 부정
+
+}}
+[[파일:Lee Myung-bak presidential portrait.jpg|섬네일|오른쪽|220px|[[대한민국]]의 [[대한민국의 대통령|제17대 대통령]] [[이명박]]]]
+{| class="wikitable" style="font-size:97%;"
+|- align="center"
+! 조사 날짜 !! colspan=11 | 지지율 / 득표율
+|- align="center"
+| '''[[대한민국 제17대 대통령 선거|2007년 대선]]''' || colspan=11 align=center | '''48.7%'''
+|- align="center"
+! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율 !! rowspan=2 | 조사 기간 !! 지지율
+|- align="center"
+! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[한국갤럽]]<ref name="한국갤럽"/>!! [[한국갤럽]]<ref name="한국갤럽"/>
+|- align="center"
+| '''2008년 3월 ~ 5월''' || <span style="color:red">'''52%'''</span> || '''2009년 3월 ~ 5월''' || style="background:#FFEAEA;" | 34% || '''2010년 3월 ~ 5월''' || style="background:#ECEBFF;" | 44% || '''2011년 3월 ~ 5월''' || style="background:#ECEBFF;"  | 43% || '''2012년 3월 ~ 5월''' || style="background:#ECEBFF;" | 24%
+|- align="center"
+| '''2008년 6월 ~ 8월''' || style="background:#ECEBFF;" | <span style="color:blue">'''21%'''</span> || '''2009년 6월 ~ 8월''' || style="background:#ECEBFF;" | 27% || '''2010년 6월 ~ 8월''' || style="background:#FFEAEA;" | 49% || '''2011년 6월 ~ 8월''' || style="background:#ECEBFF;" | 39% || '''2012년 6월 ~ 8월''' || style="background:#FFEAEA;" | 25%
+|- align="center"
+| '''2008년 9월 ~ 11월''' || style="background:#FFEAEA;" | 24%  || '''2009년 9월 ~ 11월''' || style="background:#FFEAEA;" | 36% || '''2010년 9월 ~ 11월''' || style="background:#ECEBFF;" | 44% || '''2011년 9월 ~ 11월''' || style="background:#ECEBFF;" | 37% || '''2012년 9월 ~ 11월''' || style="background:#ECEBFF;" | 23%
+|- align="center"
+| '''2008년 12월 ~ 2009년 2월''' || style="background:#FFEAEA;" | 32% || '''2009년 12월 ~ 2010년 2월''' || style="background:#FFEAEA;" | 47% || '''2010년 12월 ~ 2011년 2월''' || style="background:#FFEAEA;" | 47% || '''2011년 12월 ~ 2012년 2월''' || style="background:#ECEBFF;" | 32%  || '''2012년 12월 ~ 2013년 2월''' || 23%
+|- align="center"
+|}
+
+=== 박근혜 정부 ===
+==== 대통령 직무 수행 평가 ====
+조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+{{Graph:Chart
+ | width = 1000
+ | height= 200
+ | yAxisTitle = 지지율 (%, 한국갤럽)
+ | xAxisAngle=-85
+ | legend = 긍정 및 부정
+ | type = line
+ | xType = date
+ | xAxisFormat = %Y-%m
+ | year = 
+ | x = 2013/03/18, 2013/03/25, 2013/04/01, 2013/04/08, 2013/04/15, 2013/04/22, 2013/04/29, 2013/05/06, 2013/05/13, 2013/05/20, 2013/05/27, 2013/06/03, 2013/06/10, 2013/06/17, 2013/06/24, 2013/07/01, 2013/07/08, 2013/07/15, 2013/07/22, 2013/07/29, 2013/08/05, 2013/08/12, 2013/08/19, 2013/08/26, 2013/09/02, 2013/09/09, 2013/09/23, 2013/09/30, 2013/10/06, 2013/10/13, 2013/10/20, 2013/10/27, 2013/11/03, 2013/11/10, 2013/11/17, 2013/11/24, 2013/12/01, 2013/12/08, 2013/12/15, 2013/12/22, 2014/01/12, 2014/01/19, 2014/01/26, 2014/02/02, 2014/02/09, 2014/02/16, 2014/02/25, 2014/03/03, 2014/03/10, 2014/03/17, 2014/03/24, 2014/03/31, 2014/04/07, 2014/04/14, 2014/04/28, 2014/05/05, 2014/05/12, 2014/05/19, 2014/05/26, 2014/06/09, 2014/06/16, 2014/06/23, 2014/06/30, 2014/07/07, 2014/07/14, 2014/07/21, 2014/07/28, 2014/08/04, 2014/08/11, 2014/08/18, 2014/08/25, 2014/09/01, 2014/09/15, 2014/09/22, 2014/09/29, 2014/10/06, 2014/10/13, 2014/10/20, 2014/10/27, 2014/11/03, 2014/11/10, 2014/11/17, 2014/11/17, 2014/11/24, 2014/12/01, 2014/12/08, 2014/12/15, 2015/01/05, 2015/01/12, 2015/01/19, 2015/01/26, 2015/02/02, 2015/02/09, 2015/02/23, 2015/03/02, 2015/03/09, 2015/03/16, 2015/03/23, 2015/03/30, 2015/04/06, 2015/04/13, 2015/04/20, 2015/04/27, 2015/05/04, 2015/05/11, 2015/05/18, 2015/05/25, 2015/06/01, 2015/06/08, 2015/06/15, 2015/06/22, 2015/06/29, 2015/07/06, 2015/07/13, 2015/07/20, 2015/07/27, 2015/08/03, 2015/08/10, 2015/08/17, 2015/08/24, 2015/08/31, 2015/09/07, 2015/09/14, 2015/09/21, 2015/10/05, 2015/10/12, 2015/10/19, 2015/10/26, 2015/11/02, 2015/11/09, 2015/11/16, 2015/11/23, 2015/11/30, 2015/12/07, 2015/12/14, 2016/01/04, 2016/01/11, 2016/01/18, 2016/01/25, 2016/02/01, 2016/02/15, 2016/02/22, 2016/02/29, 2016/03/07, 2016/03/14, 2016/03/21, 2016/03/28, 2016/04/04, 2016/04/11, 2016/04/18, 2016/04/25, 2016/05/02, 2016/05/09, 2016/05/16, 2016/05/23, 2016/05/30, 2016/06/06, 2016/06/13, 2016/06/20, 2016/06/27, 2016/07/04, 2016/07/11, 2016/07/18, 2016/07/25, 2016/08/01, 2016/08/08, 2016/08/15, 2016/08/22, 2016/08/29, 2016/09/05, 2016/09/19, 2016/09/26, 2016/10/03, 2016/10/10, 2016/10/17, 2016/10/24, 2016/10/31, 2016/11/07, 2016/11/14, 2016/11/21, 2016/11/28, 2016/12/05, 2016/12/12
+ | y1 =
+<!-- 2013 --> 44, 41, 41, 44, 48, 46, 50, 56, 51, 53, 52, 53, 60, 59, 54, 63, 61, 59, 57, 57, 59, 54, 59, 61, 64, 67, 60, 56, 56, 56, 53, 53, 58, 57, 57, 53, 53, 54, 48,
+<!-- 2014 --> 53, 52, 54, 53, 55, 55, 56, 57, 55, 56, 59, 59, 61, 59, 59, 48, 46, 46, 48, 47, 47, 43, 42, 40, 43, 44, 40, 40, 46, 46, 46, 45, 45, 44, 49, 49, 48, 46, 46, 45, 44, 44, 42, 41, 37,
+<!-- 2015 --> 40, 35, 30, 29, 29, 30, 33, 37, 39, 36, 38, 40, 39, 34, 35, 39, 39, 40, 39, 40, 34, 33, 29, 33, 34, 32, 33, 32, 34, 33, 33, 34, 49, 54, 48, 47, 43, 42, 44, 41, 40, 42, 44, 44, 43, 43,
+<!-- 2016 --> 40, 43, 39, 39, 41, 43, 42, 39, 42, 40, 36, 38, 43, 39, 29, 30, 33, 32, 30, 32, 34, 31, 32, 30, 34, 31, 32, 32, 31, 33, 33, 33, 33, 30, 30, 33, 31, 30, 29, 26, 25, 17, 5, 5, 5, 4, 4, 5
+<!-- 긍정 -->
+ | y2 = 
+<!-- 2013 --> 19, 28, 29, 29, 25, 24, 23, 17, 27, 22, 23, 20, 17, 20, 21, 16, 17, 19, 16, 17, 21, 26, 25, 24, 22, 19, 29, 34, 31, 31, 34, 33, 29, 30, 31 ,33, 34, 35, 41,
+<!-- 2014 --> 39, 39, 37, 37, 35, 34, 34, 31, 35, 34, 31, 28, 28, 28, 28, 40, 41, 42, 41, 42, 43, 48, 47, 50, 49, 43, 45, 44, 45, 47, 44, 42, 42, 41, 45, 44, 42, 45, 44, 42, 45, 45, 48, 48, 52,
+<!-- 2015 --> 51, 55, 60, 63, 62, 58, 54, 52, 54, 51, 52, 52, 54, 57, 52, 52, 50, 51, 47, 55, 58, 61, 58, 58, 59, 58, 60, 57, 55, 56, 56, 44, 38, 42, 41, 43, 41, 44, 47, 44, 49, 48, 47, 45, 47, 46,
+<!-- 2016 --> 53, 47, 49, 49, 48, 46, 45, 49, 45, 49, 52, 51, 46, 48, 58, 56, 52, 53, 58, 53, 54, 54, 54, 56, 54, 52, 54, 55, 55, 52, 53, 54, 57, 55, 56, 56, 57, 59, 64, 74, 89, 90, 90, 93, 91, 91  <!-- 부정 -->
+ | colors = #1870B9, #C9151E
+ | interpolate = monotone
+ | y1Title = 긍정
+ | y2Title = 부정
+
+}}
+
+[[파일:Park Geun-hye presidential portrait.png|섬네일|오른쪽|220px|[[대한민국]]의 [[대한민국의 대통령|제18대 대통령]] [[박근혜]]]]
+{| class="wikitable" style="font-size:97%;"
+|- align="center"
+! 조사 날짜 !! colspan=11 | 지지율 / 득표율
+|- align="center"
+| '''[[대한민국 제18대 대통령 선거|2012년 대선]]''' || colspan=11 align=center | '''51.6%'''
+|- align="center"
+! rowspan=2 | 조사 기간 !! colspan=2 | 지지율 !! rowspan=2 | 조사 기간 !! colspan=2 | 지지율 !! rowspan=2 | 조사 기간 !! colspan=2 | 지지율 !! rowspan=2 | 조사 기간 !! colspan=2 | 지지율
+|- align="center"
+! [[한국갤럽]]<ref name="한국갤럽"/> !! [[리얼미터]]<ref name="리얼미터">{{웹 인용 |url=http://www.realmeter.net/category/politics/|제목=리얼미터 정치 주간동향 |확인날짜=2025-06-13}}</ref> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[리얼미터]]<ref name="리얼미터"/> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[리얼미터]]<ref name="리얼미터"/> !! [[한국갤럽]]<ref name="한국갤럽"/> !! [[리얼미터]]<ref name="리얼미터"/>
+|- align="center"
+|'''2013년 2월 4주''' || rowspan=3|<div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="취임">취임 4주차부터 조사함.</ref> || style="background:#FFEAEA;" | 54.8% || '''2014년 2월 4주''' || style="background:#FFEAEA;" | 57% || style="background:#FFEAEA;" | 59.6% || '''2015년 2월 4주''' || style="background:#FFEAEA;" | 33% || style="background:#ECEBFF;" | 35.3% || '''2016년 2월 4주''' || style="background:#ECEBFF;" | 42% || style="background:#FFEAEA;" | 46.1%
+|- align="center"
+|'''2013년 3월 1주''' || style="background:#ECEBFF;" | 50.4% || '''2014년 3월 1주''' || 57% || style="background:#ECEBFF;" | 57.6% || '''2015년 3월 1주''' || style="background:#FFEAEA;" | 37% || style="background:#FFEAEA;" | 39.3% || '''2016년 3월 1주''' || style="background:#ECEBFF;" | 39% || style="background:#FFEAEA;" | 46.7%
+|- align="center"
+|'''2013년 3월 2주''' || style="background:#FFEAEA;" | 51.3% || '''2014년 3월 2주''' || style="background:#ECEBFF;" | 55% || style="background:#FFEAEA;" | 59.0% || '''2015년 3월 2주''' || style="background:#FFEAEA;" | 39% || style="background:#FFEAEA;" | 42.8% || '''2016년 3월 2주''' || style="background:#FFEAEA;" | 42% || style="background:#ECEBFF;" | 46.4%
+|- align="center"
+|'''2013년 3월 3주''' || style="background:#ECEBFF;" | 44% || style="background:#FFEAEA;" | 51.9% || '''2014년 3월 3주''' || style="background:#FFEAEA;" | 56% || style="background:#FFEAEA;" | 61.6% || '''2015년 3월 3주''' || style="background:#ECEBFF;" | 36% || style="background:#ECEBFF;" | 42.7% || '''2016년 3월 3주''' || style="background:#ECEBFF;" | 40% || style="background:#ECEBFF;" | 41.9%
+|- align="center"
+|'''2013년 3월 4주''' || style="background:#ECEBFF;" | 41% || style="background:#ECEBFF;" | 45.0% || '''2014년 3월 4주''' || style="background:#FFEAEA;" | 59% || style="background:#FFEAEA;" | 62.6% || '''2015년 3월 4주''' || style="background:#FFEAEA;" | 38% || style="background:#ECEBFF;" | 40.8% || '''2016년 3월 4주''' || style="background:#ECEBFF;" | 36% || style="background:#ECEBFF;" | 40.1%
+|- align="center"
+|'''2013년 4월 1주''' || 41% || style="background:#FFEAEA;" | 45.3% || '''2014년 4월 1주''' || style="background:#FFEAEA;" | 61% || style="background:#ECEBFF;" | 60.5% || '''2015년 4월 1주''' || style="background:#FFEAEA;" | 40% || style="background:#FFEAEA;" |  41.8% || '''2016년 3월 5주''' || style="background:#FFEAEA;" | 38% || style="background:#ECEBFF;" | 39.1%
+|- align="center"
+|'''2013년 4월 2주''' || style="background:#FFEAEA;" | 44% || style="background:#FFEAEA;" | 47.2% || '''2014년 4월 2주''' || style="background:#ECEBFF;" | 59% || style="background:#FFEAEA;" | 63.1% || '''2015년 4월 2주''' || style="background:#ECEBFF;" | 39% || style="background:#ECEBFF;" | 39.7% || '''2016년 4월 1주''' || style="background:#FFEAEA;" | 43% || style="background:#FFEAEA;" | 39.6%
+|- align="center"
+|'''2013년 4월 3주''' || style="background:#FFEAEA;" | 48% || style="background:#FFEAEA;" | 47.6% || '''2014년 4월 3주''' || 59% || style="background:#FFEAEA;" | 64.7% || '''2015년 4월 3주''' || style="background:#ECEBFF;" | 34% || style="background:#ECEBFF;" | 38.2% || '''2016년 4월 2주''' || style="background:#ECEBFF;" | 39% || style="background:#ECEBFF;" | 31.5%
+|- align="center"
+|'''2013년 4월 4주''' || style="background:#ECEBFF;" | 46% || style="background:#FFEAEA;" | 49.9% || '''2014년 4월 4주''' || <div style="text-align: center;">''<small><span style="color:gray">미조사</span></small>''</div><ref group="내용">[[세월호 침몰 사고]]로 인하여 조사하지 않음.</ref> || style="background:#ECEBFF;" | 57.9% || '''2015년 4월 4주''' || style="background:#FFEAEA;" | 35% || style="background: #ECEBFF;" | 36.8% || '''2016년 4월 3주''' || style="background:#ECEBFF;" | 29% || style="background:#ECEBFF;" | 31.4%
+|- align="center"
+|'''2013년 5월 1주''' || style="background:#FFEAEA;" | 50% || style="background:#FFEAEA;" | 53.5% || '''2014년 4월 5주''' || style="background:#ECEBFF;" | 48% || style="background:#ECEBFF;" | 52.9% || '''2015년 4월 5주''' || style="background:#FFEAEA;" | 39% || style="background:#FFEAEA;" | 39.4% || '''2016년 4월 4주''' || style="background:#FFEAEA;" | 30% || style="background:#ECEBFF;" | 31.0%
+|- align="center"
+|'''2013년 5월 2주''' || style="background:#FFEAEA;" | 56% || style="background:#FFEAEA;" | 55.9% || '''2014년 5월 1주''' || style="background:#ECEBFF;" | 46% || style="background:#ECEBFF;" | 51.8% || '''2015년 5월 1주''' || 39% || style="background:#FFEAEA;" | 44.2% || '''2016년 5월 1주''' || style="background:#FFEAEA;" | 33% || style="background:#FFEAEA;" | 35.9%
+|- align="center"
+|'''2013년 5월 3주''' || style="background:#ECEBFF;" | 51% || style="background:#ECEBFF;" | 53.1% || '''2014년 5월 2주''' || 46% || style="background:#ECEBFF;" | 51.1% || '''2015년 5월 2주''' || style="background:#FFEAEA;" | 40% || style="background:#ECEBFF;" |  43.4% || '''2016년 5월 2주''' || style="background:#ECEBFF;" | 32% || style="background:#ECEBFF;" | 34.5%
+|- align="center"
+|'''2013년 5월 4주''' || style="background:#FFEAEA;" | 53% || style="background:#FFEAEA;" | 54.0% || '''2014년 5월 3주''' || style="background:#FFEAEA;" | 48% || 51.1% || '''2015년 5월 3주''' || style="background:#ECEBFF;" | 39% || style="background:#ECEBFF;" | 42.9% || '''2016년 5월 3주''' || style="background:#ECEBFF;" | 30% || style="background:#ECEBFF;" | 32.3%
+|- align="center"
+|'''2013년 5월 5주''' || style="background:#ECEBFF;" | 52% || style="background:#FFEAEA;" | 55.4% || '''2014년 5월 4주''' || style="background:#ECEBFF;" | 47% || style="background:#ECEBFF;" | 50.9% || '''2015년 5월 4주''' || style="background:#FFEAEA;" | 40% || style="background:#FFEAEA;" | 44.7% || '''2016년 5월 4주''' || style="background:#FFEAEA;" | 32% || style="background:#FFEAEA;" | 33.9%
+|- align="center"
+|'''2013년 6월 1주''' || style="background:#FFEAEA;" | 53% || style="background:#FFEAEA;" | 61.5% || '''2014년 6월 1주''' || <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용">지방선거로 인해 조사하지 않음.</ref> || style="background:#FFEAEA;" | 51.8% || '''2015년 6월 1주''' || style="background:#ECEBFF;" | 34% || style="background:#ECEBFF;" | 40.3% || '''2016년 6월 1주''' || style="background:#FFEAEA;" | 34% || style="background:#FFEAEA;" | 36.2%
+|- align="center"
+|'''2013년 6월 2주''' || style="background:#FFEAEA;" | 60% || style="background:#FFEAEA;" | 63.2% || '''2014년 6월 2주''' || 47% || style="background:#ECEBFF;" | 48.7% || '''2015년 6월 2주''' || style="background:#ECEBFF;" | 33% || style="background:#ECEBFF;" | 34.6% || '''2016년 6월 2주''' || style="background:#ECEBFF;" | 31% || style="background:#FFEAEA;" | 37.0%
+|- align="center"
+|'''2013년 6월 3주''' || style="background:#ECEBFF;" | 59% || style="background:#FFEAEA;" | 63.3% || '''2014년 6월 3주''' || style="background:#ECEBFF;" | 43% || style="background:#ECEBFF;" | 44.0% || '''2015년 6월 3주''' || style="background:#ECEBFF;" | 29% || style="background:#FFEAEA;" | 34.9% || '''2016년 6월 3주''' || style="background:#FFEAEA;" | 32% || style="background:#FFEAEA;" | 37.4%
+|- align="center"
+|'''2013년 6월 4주''' || style="background:#ECEBFF;" | 54% || style="background:#ECEBFF;" | 60.2% || '''2014년 6월 4주''' || style="background:#ECEBFF;" | 42% || style="background:#ECEBFF;" | 43.4% || '''2015년 6월 4주''' || style="background:#FFEAEA;" | 33% || style="background:#ECEBFF;" | 33.6% || '''2016년 6월 4주''' || style="background:#ECEBFF;" | 30% || style="background:#ECEBFF;" | 35.3%
+|- align="center"
+|'''2013년 7월 1주''' || style="background:#FFEAEA;" | 63% || style="background:#ECEBFF;" | 59.6% || '''2014년 7월 1주''' || style="background:#ECEBFF;" | 40% || style="background:#FFEAEA;" | 46.1% || '''2015년 7월 1주''' || style="background:#FFEAEA;" | 34% || style="background:#FFEAEA;" | 37.3% || '''2016년 7월 1주''' || style="background:#FFEAEA;" | 34% || style="background:#ECEBFF;" | 35.2%
+|- align="center"
+|'''2013년 7월 2주''' || style="background:#FFEAEA;" | 61% || style="background:#FFEAEA;" | 60.8% || '''2014년 7월 2주''' || style="background:#FFEAEA;" | 43% || style="background:#ECEBFF;" | 45.3% || '''2015년 7월 2주''' || style="background:#ECEBFF;" | 32% || style="background:#ECEBFF;" | 34.6% || '''2016년 7월 2주''' || style="background:#ECEBFF;" | 31% || style="background:#ECEBFF;" | 33.0%
+|- align="center"
+|'''2013년 7월 3주''' || style="background:#ECEBFF;" | 59% || style="background:#ECEBFF;" | 59.3% || '''2014년 7월 3주''' || style="background:#FFEAEA;" | 44% || style="background:#FFEAEA;" | 48.2% || '''2015년 7월 3주''' || style="background:#FFEAEA;" | 33% || style="background:#ECEBFF;" | 34.5% || '''2016년 7월 3주''' || style="background:#FFEAEA;" | 32% || style="background:#FFEAEA;" | 33.8%
+|- align="center"
+|'''2013년 7월 4주''' || style="background:#ECEBFF;" | 57% || style="background:#FFEAEA;" | 62.4% || '''2014년 7월 4주''' || style="background:#ECEBFF;" | 40% || style="background:#ECEBFF;" | 45.2% || '''2015년 7월 4주''' || style="background:#ECEBFF;" | 32% || style="background:#FFEAEA;" | 37.1% || '''2016년 7월 4주''' || 32% || style="background:#FFEAEA;" | 35.4%
+|- align="center"
+|'''2013년 7월 5주''' || 57% || 62.4% || '''2014년 7월 5주''' || 40% || style="background:#FFEAEA;" | 46.5% || '''2015년 7월 5주''' || style="background:#FFEAEA;" | 34% || style="background:#ECEBFF;" | 34.9% || '''2016년 7월 5주''' || style="background:#ECEBFF;" | 31% || style="background:#ECEBFF;" | 31.6%
+|- align="center"
+|'''2013년 8월 1주''' || style="background:#FFEAEA;" | 59% || style="background:#ECEBFF;" | 58.8% || '''2014년 8월 1주''' || style="background:#FFEAEA;" | 46% || style="background:#FFEAEA;" | 49.5% || '''2015년 8월 1주''' || style="background:#ECEBFF;" | 33% || style="background:#FFEAEA;" | 39.5% || '''2016년 8월 1주''' || style="background:#FFEAEA;" | 33% || style="background:#FFEAEA;" | 34.6%
+|- align="center"
+|'''2013년 8월 2주''' || style="background:#ECEBFF;" | 54% || style="background:#FFEAEA;" | 61.1% || '''2014년 8월 2주''' || 46% || style="background:#FFEAEA;" | 51.4% || '''2015년 8월 2주''' || 33% || style="background:#FFEAEA;" | 39.9% || '''2016년 8월 2주''' || style="background:#ECEBFF;" | 33% || style="background:#ECEBFF;" | 34.4%
+|- align="center"
+|'''2013년 8월 3주''' || style="background:#FFEAEA;" | 59% || style="background:#ECEBFF;" | 59.3% || '''2014년 8월 3주''' || 46% || style="background:#FFEAEA;" | 51.8% || '''2015년 8월 3주''' || style="background:#FFEAEA;" | 34% || style="background:#FFEAEA;" | 41.0% || '''2016년 8월 3주''' || 33% || style="background:#FFEAEA;" | 34.6%
+|- align="center"
+|'''2013년 8월 4주''' || style="background:#FFEAEA;" | 61% || style="background:#FFEAEA;" | 61.4% || '''2014년 8월 4주''' || style="background:#ECEBFF;" | 45% || style="background:#FFEAEA;" | 52.3% || '''2015년 8월 4주''' || style="background:#FFEAEA;" | 49% || style="background:#FFEAEA;" | 49.2% || '''2016년 8월 4주''' || style="background:#ECEBFF;" | 30% || style="background:#ECEBFF;" | 33.7%
+|- align="center"
+|'''2013년 9월 1주''' || style="background:#FFEAEA;" | 64% || style="background:#FFEAEA;" | <span style=color:red>'''67.0%''' || '''2014년 9월 1주''' || 45% || style="background:#ECEBFF;" | 52.1% || '''2015년 9월 1주''' || style="background:#FFEAEA;" | 54% || style="background:#FFEAEA;" | 50.4% || '''2016년 9월 1주''' || 30% || style="background:#ECEBFF;" | 31.0%
+|- align="center"
+|'''2013년 9월 2주''' || style="background:#FFEAEA;" | <span style=color:red>'''67%''' || style="background:#ECEBFF;" | 66.7% || '''2014년 9월 2주''' || <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석">추석 연휴 기간 미조사.</ref> || style="background:#ECEBFF;" | 50.3% || '''2015년 9월 2주''' || style="background:#ECEBFF;" | 50% || style="background:#FFEAEA;" | 51.7% || '''2016년 9월 2주''' || style="background:#FFEAEA;" | 33% || style="background:#FFEAEA;" | 34.0%
+|- align="center"
+|'''2013년 9월 3주''' || <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석"/> || style="background:#ECEBFF;" | 60.8% || '''2014년 9월 3주''' || style="background:#ECEBFF;" | 44% || style="background:#ECEBFF;" | 49.7% || '''2015년 9월 3주''' || 50% || style="background:#ECEBFF;" | 50.3% || '''2016년 9월 3주''' || <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석"/> || style="background:#ECEBFF;" | 31.9%
+|- align="center"
+|'''2013년 9월 4주''' || style="background:#ECEBFF;" | 60% || style="background:#FFEAEA;" | 61.3% || '''2014년 9월 4주''' || style="background:#FFEAEA;" | 49% || style="background:#FFEAEA;" | 51.8% || '''2015년 9월 4주''' || style="background:#ECEBFF;" | 48% || style="background:#ECEBFF;" | 46.6% || '''2016년 9월 4주''' || style="background:#ECEBFF;" | 31% || style="background:#FFEAEA;" | 33.9%
+|- align="center"
+|'''2013년 10월 1주''' || style="background:#ECEBFF;" | 56% || style="background:#ECEBFF;" | 59.0% || '''2014년 10월 1주''' || 49% || style="background:#ECEBFF;" | 51.0% || '''2015년 10월 1주''' || <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석"/> || style="background:#FFEAEA;" | 48.3% || '''2016년 10월 1주''' || style="background:#ECEBFF;" | 29% || style="background:#ECEBFF;" | 33.7%
+|- align="center"
+|'''2013년 10월 2주''' || 56% || style="background:#FFEAEA;" | 59.8% || '''2014년 10월 2주''' || style="background:#ECEBFF;" | 48% || style="background:#ECEBFF;" | 50.3% || '''2015년 10월 2주''' || style="background:#ECEBFF;" | 47% || style="background:#ECEBFF;" | 46.8% || '''2016년 10월 2주''' || style="background:#ECEBFF;" | 26% || style="background:#ECEBFF;" | 31.4%
+|- align="center"
+|'''2013년 10월 3주''' || 56% || style="background:#ECEBFF;" | 57.9% || '''2014년 10월 3주''' || style="background:#ECEBFF;" | 46% || style="background:#ECEBFF;" | 49.8% || '''2015년 10월 3주''' || style="background:#ECEBFF;" | 43% || style="background:#FFEAEA;" | 48.0% || '''2016년 10월 3주''' || style="background:#ECEBFF;" | 25% || style="background:#ECEBFF;" | 28.5%
+|- align="center"
+|'''2013년 10월 4주''' || style="background:#ECEBFF;" | 53% || style="background:#ECEBFF;" | 56.9% || '''2014년 10월 4주''' || 46% || style="background:#FFEAEA;" | 50.3% || '''2015년 10월 4주''' || style="background:#ECEBFF;" | 42% || style="background:#ECEBFF;" | 46.9% || '''2016년 10월 4주''' || style="background:#ECEBFF;" | 17% || style="background:#ECEBFF;" | 19.0%
+|- align="center"
+|'''2013년 10월 5주''' || 53% || style="background:#ECEBFF;" | 56.2% || '''2014년 10월 5주''' || 46% || style="background:#ECEBFF;" | 47.5% || '''2015년 10월 5주''' || style="background:#FFEAEA;" | 44% || style="background:#ECEBFF;" | 44.5% || '''2016년 11월 1주''' || style="background:#ECEBFF;" | 5% || style="background:#ECEBFF;" | 11.5%
+|- align="center"
+|'''2013년 11월 1주''' || style="background:#FFEAEA;" | 58% || style="background:#FFEAEA;" | 58.1% || '''2014년 11월 1주''' || 46% || style="background:#FFEAEA;" | 48.7% || '''2015년 11월 1주''' || style="background:#ECEBFF;" | 41% || style="background:#FFEAEA;" | 46.0% || '''2016년 11월 2주''' || 5% || 11.5%
+|- align="center"
+|'''2013년 11월 2주''' || style="background:#ECEBFF;" | 57% || style="background:#ECEBFF;" | 56.7% || '''2014년 11월 2주''' || style="background:#ECEBFF;" | 45% || style="background:#FFEAEA;" | 49.1% || '''2015년 11월 2주''' || style="background:#ECEBFF;" | 40% || style="background:#ECEBFF;" | 45.6%
+|'''2016년 11월 3주''' || 5% || style="background:#ECEBFF;" | <span style="color:blue">'''9.7%'''
+|- align="center"
+|'''2013년 11월 3주''' || 57% || style="background:#FFEAEA;" | 56.8% || '''2014년 11월 3주''' || style="background:#ECEBFF;" | 44% || style="background:#FFEAEA;" | 50.0% || '''2015년 11월 3주''' || style="background:#FFEAEA;" | 42% || style="background:#FFEAEA;" | 46.2% || '''2016년 11월 4주''' || style="background:#ECEBFF;" | <span style="color:blue">'''4%''' || 9.7%
+|- align="center"
+|'''2013년 11월 4주''' || style="background:#ECEBFF;" | 53% || style="background:#ECEBFF;" | 55.0% || '''2014년 11월 4주''' || 44% || style="background:#ECEBFF;" | 49.9% || '''2015년 11월 4주''' || style="background:#FFEAEA;" | 44% || style="background:#FFEAEA;" | 47.1% || '''2016년 11월 5주''' || <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small> || style="background:#FFEAEA;" | 10.5%
+|- align="center"
+|'''2013년 12월 1주''' || 53% || style="background:#ECEBFF;" | 53.2% || '''2014년 12월 1주''' || style="background:#ECEBFF;" | 42% || style="background:#ECEBFF;" | 46.3% || '''2015년 12월 1주''' || style="background:#FFEAEA;" | 44% || style="background:#FFEAEA;" | 47.8% || '''2016년 12월 1주''' || 4% || style="background:#FFEAEA;" | 10.9%
+|- align="center"
+|'''2013년 12월 2주''' || style="background:#FFEAEA;" | 54% || style="background:#FFEAEA;" | 54.8% || '''2014년 12월 2주''' || style="background:#ECEBFF;" | 41% || style="background:#ECEBFF;" | 39.7% || '''2015년 12월 2주''' || style="background:#ECEBFF;" | 43% || style="background:#ECEBFF;" | 46.0%
+ || '''2016년 12월 2주''' || style="background:#FFEAEA;" | 5% || <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용">[[박근혜 대통령 탄핵]] 소추로 인하여 조사하지 않음.</ref>
+|- align="center"
+|'''2013년 12월 3주''' || style="background:#ECEBFF;" | 48% || style="background:#ECEBFF;" | 51.8% || '''2014년 12월 3주''' || style="background:#ECEBFF;" | 37% || style="background:#FFEAEA;" | 39.9% || '''2015년 12월 3주''' || 43% || style="background:#ECEBFF;" | 44.0%
+|- align="center"
+|'''2013년 12월 4주''' || rowspan=2|<div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="연말">연말 연휴 기간 미조사.</ref> || style="background:#ECEBFF;" | 48.5% || '''2014년 12월 4주''' || rowspan=2|<div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="연말"/> || style="background:#FFEAEA;" | 43.0% || '''2015년 12월 4주''' || rowspan=2|<div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="연말"/> || style="background:#ECEBFF;" | 42.5%
+|- align="center"
+|'''2014년 1월 1주''' || style="background:#FFEAEA;" | 54.5% || '''2014년 12월 5주''' || style="background:#FFEAEA;" | 44.8% || '''2015년 12월 5주''' || 42.5%
+|- align="center"
+|'''2014년 1월 2주''' || style="background:#FFEAEA;" | 53% || style="background:#ECEBFF;" | 54.3% || '''2015년 1월 1주''' || style="background:#FFEAEA;" | 40% || style="background:#ECEBFF;" | 43.2% || '''2016년 1월 1주''' || style="background:#ECEBFF;" | 40% || style="background:#FFEAEA;" | 44.6%
+|- align="center"
+|'''2014년 1월 3주''' || style="background:#ECEBFF;" | 52% || style="background:#ECEBFF;" | 53.8% || '''2015년 1월 2주''' || style="background:#ECEBFF;" | 35% || style="background:#ECEBFF;" | 39.4% || '''2016년 1월 2주''' || style="background:#FFEAEA;" | 43% || style="background:#ECEBFF;" | 44.1%
+|- align="center"
+|'''2014년 1월 4주''' || style="background:#FFEAEA;" | 54% || style="background:#ECEBFF;" | 53.5% || '''2015년 1월 3주''' || style="background:#ECEBFF;" | 30% || style="background:#ECEBFF;" | 34.1% || '''2016년 1월 3주''' || style="background:#ECEBFF;" | 39% || 44.1%
+|- align="center"
+|'''2014년 1월 5주''' || style="background:#ECEBFF;" | 53% || style="background:#FFEAEA;" | 56.4% || '''2015년 1월 4주''' || style="background:#ECEBFF;" | 29% || style="background:#ECEBFF;" | 32.2% || '''2016년 1월 4주''' || 39% || style="background:#FFEAEA;" | 44,8%
+|- align="center"
+|'''2014년 2월 1주''' || style="background:#FFEAEA;" | 55% || style="background:#FFEAEA;" | 56.6% || '''2015년 2월 1주''' || 29% || style="background:#ECEBFF;" | 31.8% || '''2016년 2월 1주''' || style="background:#FFEAEA;" | 41% || style="background:#ECEBFF;" | 42.9%
+|- align="center"
+|'''2014년 2월 2주''' || 55% || style="background:#ECEBFF;" | 56.4% || '''2015년 2월 2주''' || style="background:#FFEAEA;" | 30% || style="background: #FFEAEA;" | 34.2% || '''2016년 2월 2주''' || <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="설날">설날 연휴 기간 미조사.</ref> || style="background:#ECEBFF;" | 42.2%
+|- align="center"
+|'''2014년 2월 3주''' || style="background:#FFEAEA;" | 56% || style="background:#ECEBFF;" | 55.1% || '''2015년 2월 3주''' || <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="설날"/> || style="background:#FFEAEA;" | 36.4% || '''2016년 2월 3주''' || style="background:#FFEAEA;" | 43% || style="background:#FFEAEA;" | 45.9%
+|}
+
+=== 문재인 정부 ===
+==== 대통령 직무 수행 평가 ====
+조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+{{Graph:Chart
+ | width = 1000
+ | height= 200
+ | yAxisTitle = 지지율 (%, 한국갤럽)
+ | xAxisAngle=-85
+ | legend = 긍정 및 부정
+ | type = line
+ | xType = date
+ | xAxisFormat = %Y-%m
+ | year = 
+ | x = 2017/06/05, 2017/06/12, 2017/06/19, 2017/06/26, 2017/07/03, 2017/07/10, 2017/07/17, 2017/07/24, 2017/08/01, 2017/08/06, 2017/08/13, 2017/08/20, 2017/08/27, 2017/09/04, 2017/09/11, 2017/09/18, 2017/09/25, 2017/10/09, 2017/10/16, 2017/10/23, 2017/11/01, 2017/11/06, 2017/11/13, 2017/11/20, 2017/11/27, 2017/12/04, 2017/12/11,
+2018/01/01, 2018/01/08, 2018/01/15, 2018/01/22, 2018/02/01, 2018/02/05, 2018/02/19, 2018/02/26, 2018/02/26, 2018/02/26, 2018/02/26, 2018/03/05, 2018/03/12, 2018/03/19, 2018/03/26, 2018/04/02, 2018/04/09, 2018/04/16, 2018/04/23, 2018/05/01, 2018/05/07, 2018/05/14, 2018/05/21, 2018/05/28, 2018/06/11, 2018/06/18, 2018/06/25, 2018/07/02, 2018/07/09, 2018/07/16, 2018/07/23, 2018/08/01, 2018/08/06, 2018/08/13, 2018/08/20, 2018/08/27, 2018/09/03, 2018/09/10, 2018/09/17, 2018/10/01, 2018/10/08, 2018/10/15, 2018/10/22, 2018/11/01, 2018/11/05, 2018/11/12, 2018/11/19, 2018/12/03, 2018/12/10, 2018/12/17,
+2019/01/08, 2019/01/15, 2019/01/22, 2019/01/29, 2019/02/05, 2019/02/12, 2019/02/19, 2019/03/05, 2019/03/12, 2019/03/19, 2019/03/26, 2019/04/02, 2019/04/09, 2019/04/16, 2019/04/23, 2019/05/01, 2019/05/07, 2019/05/14, 2019/05/21, 2019/05/28, 2019/06/04, 2019/06/11, 2019/06/18, 2019/06/25, 2019/07/02, 2019/07/09, 2019/07/16, 2019/07/23, 2019/08/01, 2019/08/06, 2019/08/20, 2019/08/27, 2019/09/03, 2019/09/17, 2019/09/24, 2019/10/01, 2019/10/08, 2019/10/15, 2019/10/22, 2019/10/29, 2019/11/05, 2019/11/12, 2019/11/19, 2019/11/26, 2019/12/03, 2019/12/10, 2019/12/17,
+2020/01/06, 2020/01/13, 2020/01/27, 2020/02/03, 2020/02/10, 2020/02/17, 2020/02/24, 2020/03/02, 2020/03/09, 2020/03/16, 2020/03/23, 2020/04/01, 2020/04/06, 2020/04/13, 2020/04/20, 2020/04/27, 2020/05/04, 2020/05/11, 2020/05/18, 2020/05/25, 2020/06/01, 2020/06/08, 2020/06/15, 2020/06/22, 2020/07/01, 2020/07/06, 2020/07/13, 2020/07/20, 2020/07/27, 2020/08/03, 2020/08/10, 2020/08/17, 2020/08/24, 2020/09/01, 2020/09/07, 2020/09/14, 2020/09/21, 2020/10/12, 2020/10/19, 2020/10/26, 2020/11/02, 2020/11/09, 2020/11/16, 2020/11/23, 2020/12/01, 2020/12/07, 2020/12/14,
+2021/01/05, 2021/01/12, 2021/01/19, 2021/01/26, 2021/02/02, 2021/02/16, 2021/02/23, 2021/03/02, 2021/03/09, 2021/03/16, 2021/03/23, 2021/04/01, 2021/04/13, 2021/04/20, 2021/04/27, 2021/05/04, 2021/05/11, 2021/05/18, 2021/05/25, 2021/06/01, 2021/06/08, 2021/06/15, 2021/06/22, 2021/07/01, 2021/07/06, 2021/07/13, 2021/07/20, 2021/07/27, 2021/08/03, 2021/08/10, 2021/08/17, 2021/08/24, 2021/09/01, 2021/09/07, 2021/09/14, 2021/09/28, 2021/10/05, 2021/10/12, 2021/10/19, 2021/10/26, 2021/11/02, 2021/11/09, 2021/11/16, 2021/11/23, 2021/12/01, 2021/12/07, 2021/12/14,
+2022/01/03, 2022/01/10, 2022/01/17, 2022/01/24,
+2022/01/31, 2022/02/07,
+2022/02/14, 2022/02/21,
+2022/02/28, 2022/03/07,
+2022/03/14, 2022/03/21,
+2022/03/28, 2022/04/04,
+2022/04/11, 2022/04/18,
+2022/04/25, 2022/05/02
+
+ | y1 = 
+<!-- 2017--> 84, 82, 83, 79, 80, 83, 80, 74, 77, 77, 78, 78, 79, 76, 72, 69, 70, 65, 73, 70, 73, 73, 74, 73, 72, 75, 74, 70,
+<!-- 2018--> 72, 73, 67, 64, 63, 63, 68, 64, 71, 74, 71, 70, 74, 72, 70, 73, 83, 78, 76, 76, 75, 79, 75, 73, 71, 69, 67, 62, 60, 58, 60, 56, 53, 49, 50, 61, 64, 65, 62, 58, 55, 54, 52, 53, 49, 45, 45,
+<!-- 2019--> 48, 47, 46, 47, 47, 45, 49, 46, 44, 45, 43, 41, 47, 48, 44, 45, 47, 44, 46, 45, 46, 47, 45, 46, 49, 45, 48, 48, 48, 47, 45, 44, 43, 40, 41, 42, 43, 39, 41, 44, 45, 46, 45, 46, 48, 49, 44,
+<!-- 2020--> 47, 45, 41, 44, 44, 45, 42, 44, 49, 49, 55, 56, 57, 59, 62, 64, 71, 65, 65, 65, 62, 60, 55, 52, 50, 47, 46, 45, 44, 44, 39, 47, 47, 45, 46, 45, 44, 47, 43, 43, 43, 46, 44, 40, 39, 38, 40,
+<!-- 2021--> 38, 38, 37, 38, 39, 39, 39, 40, 38, 37, 34, 32, 30, 31, 29, 34, 32, 34, 37, 38, 39, 38, 40, 38, 38, 38, 40, 40, 41, 36, 40, 38, 38, 41, 36, 38, 37, 36, 38, 37, 37, 37, 34, 37, 38, 38, 37,
+<!-- 2022--> 41, 42, 41, 42, 41, 40, 43, 45, 43, 42, 44, 42, 44, 43, 44, 45, 45
+
+ | y2 = 
+<!-- 2017--> 7, 10, 10, 14, 13, 9, 12, 16, 13, 15, 14, 15, 14, 16, 20, 23, 24, 26, 19, 23, 19, 18, 18, 20, 18, 17, 18, 21,
+<!-- 2018--> 21, 17, 24, 27, 30, 28, 22, 26, 22, 18, 19, 21, 17, 19, 21, 18, 10, 13, 14, 14, 15, 12, 16, 16, 18, 21, 25, 28, 29, 31, 32, 33, 38, 42, 39, 30, 26, 25, 27, 32, 35, 36, 40, 38, 41, 44, 46,
+<!-- 2019--> 44, 44, 45, 44, 44, 45, 42, 45, 46, 44, 46, 49, 45, 42, 47, 46, 45, 47, 44, 45, 46, 44, 45, 45, 40, 45, 44, 42, 41, 43, 49, 49, 49, 53, 50, 51, 51, 53, 50, 47, 47, 46, 48, 46, 45, 43, 46,
+<!-- 2020--> 43, 46, 50, 49, 49, 46, 51, 48, 45, 42, 39, 36, 35, 33, 30, 26, 21, 27, 26, 25, 27, 32, 35, 39, 39, 44, 43, 48, 45, 46, 53, 45, 43, 44, 45, 45, 48, 42, 45, 46, 47, 45, 45, 48, 51, 54, 52,
+<!-- 2021--> 55, 53, 54, 52, 52, 50, 52, 51, 54, 55, 59, 58, 62, 60, 60, 58, 61, 58, 52, 53, 52, 53, 51, 54, 53, 52, 51, 53, 51, 53, 52, 54, 52, 52, 57, 54, 54, 57, 54, 55, 56, 57, 59, 55, 55, 55, 54,
+<!-- 2022--> 50, 53, 53, 51, 52, 53, 51, 50, 50, 52, 51, 49, 49, 51, 50, 49, 51
+
+ | colors = #1870B9, #C9151E
+ | interpolate = monotone
+ | y1Title = 긍정
+ | y2Title = 부정
+
+}}
+
+[[파일:President Moon Jae In.jpg|섬네일|오른쪽|220px|[[대한민국]]의 [[대한민국의 대통령|제19대 대통령]] [[문재인]]]]
+{| class="wikitable" style="font-size:97%;"
+|+
+|- align="center"
+! 조사 날짜
+! colspan="20" | 득표율
+|- align="center"
+! '''[[대한민국 제19대 대통령 선거|2017년 대선]]'''
+| colspan="20" align="center" | '''41.1%'''
+|- align="center"
+! rowspan="2" | 조사 기간
+! colspan="2" | 지지율
+! rowspan="2" | 조사 기간
+! colspan="2" | 지지율
+! rowspan="2" | 조사 기간
+! colspan="2" | 지지율
+! rowspan="2" | 조사 기간
+! colspan="2" | 지지율
+! rowspan="2" | 조사 기간
+! colspan="2" | 지지율
+|- align="center"
+! [[한국갤럽]]<ref name="한국갤럽" />
+! [[리얼미터]]<ref name="리얼미터" />
+! [[한국갤럽]]<ref name="한국갤럽" />
+! [[리얼미터]]<ref name="리얼미터" />
+! [[한국갤럽]]<ref name="한국갤럽" />
+! [[리얼미터]]<ref name="리얼미터" />
+! [[한국갤럽]]<ref name="한국갤럽" />
+! [[리얼미터]]<ref name="리얼미터" />
+! [[한국갤럽]]<ref name="한국갤럽" />
+! [[리얼미터]]<ref name="리얼미터" />
+|- align="center"
+! '''2017년 5월 3주'''
+| rowspan="3" | <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="취임" />
+| 81.6%
+! '''2018년 5월 3주'''
+| style="background:#ECEBFF;" | 76%
+| style="background:#ECEBFF;" | 74.8%
+! '''2019년 5월 3주'''
+| style="background:#ECEBFF;" | 44%
+| style="background:#FFEAEA;" | 49.6%
+! '''2020년 5월 2주'''
+| style="background:#ECEBFF;" | 65%
+| style="background:#ECEBFF;" | 61.7%
+! '''2021년 5월 2주'''
+| style="background:#ECEBFF;" | 32%
+| 36.0%
+|- align="center"
+! '''2017년 5월 4주'''
+| style="background:#FFEAEA;" | <span style="color:red">'''84.1%'''</span>
+! '''2018년 5월 4주'''
+| 76%
+| style="background:#ECEBFF;" | 72.5%
+! '''2019년 5월 4주'''
+| style="background:#FFEAEA;" | 46%
+| style="background:#FFEAEA;" | 50.0%
+! '''2020년 5월 3주'''
+| 65%
+| style="background:#FFEAEA;" | 62.3%
+! '''2021년 5월 3주'''
+| style="background:#FFEAEA;" | 34%
+| style="background:#ECEBFF;" | 34.9%
+|- align="center"
+! '''2017년 5월 5주'''
+| style="background:#ECEBFF;" | 78.1%
+! '''2018년 5월 5주'''
+| style="background:#ECEBFF;" | 75%
+| style="background:#ECEBFF;" | 71.4%
+! '''2019년 5월 5주'''
+| style="background:#ECEBFF;" | 45%
+| style="background:#ECEBFF;" | 48.3%
+! '''2020년 5월 4주'''
+| 65%
+| style="background:#ECEBFF;" | 59.9%
+! '''2021년 5월 4주'''
+| style="background:#FFEAEA;" | 37%
+| style="background:#FFEAEA;" | 39.3%
+|- align="center"
+! '''2017년 6월 1주'''
+| <span style="color:red">'''84%'''</span>
+| style="background:#FFEAEA;" | 78.9%
+! '''2018년 6월 1주'''
+| colspan="2" | <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용">제7회 전국동시지방선거로 인한 여론조사 공표 금지 기간</ref>
+! '''2019년 6월 1주'''
+| style="background:#FFEAEA;" | 46%
+| style="background:#ECEBFF;" | 48.0%
+! '''2020년 6월 1주'''
+| style="background:#ECEBFF;" | 62%
+| style="background:#ECEBFF;" | 59.1%
+! '''2021년 6월 1주'''
+| style="background:#FFEAEA;" | 38%
+| style="background:#ECEBFF;" | 38.3%
+|- align="center"
+! '''2017년 6월 2주'''
+| style="background:#ECEBFF;" | 82%
+| style="background:#ECEBFF;" | 75.6%
+! '''2018년 6월 2주'''
+| style="background:#FFEAEA;" | 79%
+| style="background:#FFEAEA;" | 75.9%
+! '''2019년 6월 2주'''
+| style="background:#FFEAEA;" | 47%
+| style="background:#FFEAEA;" | 49.5%
+! '''2020년 6월 2주'''
+| style="background:#ECEBFF;" | 60%
+| style="background:#ECEBFF;" | 58.2%
+! '''2021년 6월 2주'''
+| style="background:#FFEAEA;" | 39%
+| style="background:#FFEAEA;" | 38.5%
+|- align="center"
+! '''2017년 6월 3주'''
+| style="background:#FFEAEA;" | 83%
+| style="background:#ECEBFF;" | 74.2%
+! '''2018년 6월 3주'''
+| style="background:#ECEBFF;" | 75%
+| style="background:#ECEBFF;" | 75.4%
+! '''2019년 6월 3주'''
+| style="background:#ECEBFF;" | 45%
+| style="background:#ECEBFF;" | 46.7%
+! '''2020년 6월 3주'''
+| style="background:#ECEBFF;" | 55%
+| style="background:#ECEBFF;" | 53.4%
+! '''2021년 6월 3주'''
+| style="background:#ECEBFF;" | 38%
+| style="background:#FFEAEA;" | 39.7%
+|- align="center"
+! '''2017년 6월 4주'''
+| style="background:#ECEBFF;" | 79%
+| style="background:#FFEAEA;" | 75.3%
+! '''2018년 6월 4주'''
+| style="background:#ECEBFF;" | 73%
+| style="background:#ECEBFF;" | 71.5%
+! '''2019년 6월 4주'''
+| style="background:#FFEAEA;" | 46%
+| style="background:#FFEAEA;" | 47.6%
+! '''2020년 6월 4주'''
+| style="background:#ECEBFF;" | 52%
+| style="background:#ECEBFF;" | 53.3%
+! '''2021년 6월 4주'''
+| style="background:#FFEAEA;" | 40%
+| 39.6%
+|- align="center"
+! '''2017년 7월 1주'''
+| style="background:#FFEAEA;" | 83%
+| style="background:#FFEAEA;" | 76.6%
+! '''2018년 7월 1주'''
+| style="background:#ECEBFF;" | 71%
+| style="background:#ECEBFF;" | 69.3%
+! '''2019년 7월 1주'''
+| style="background:#FFEAEA;" | 49%
+| style="background:#FFEAEA;" | 51.3%
+! '''2020년 7월 1주'''
+| style="background:#ECEBFF;" | 50%
+| style="background:#ECEBFF;" | 49.8%
+! '''2021년 7월 1주'''
+| style="background:#ECEBFF;" | 38%
+| style="background:#ECEBFF;" | 38.0%
+|- align="center"
+! '''2017년 7월 2주'''
+| style="background:#ECEBFF;" | 80%
+| style="background:#ECEBFF;" | 74.6%
+! '''2018년 7월 2주'''
+| style="background:#ECEBFF;" | 69%
+| style="background:#ECEBFF;" | 68.1%
+! '''2019년 7월 2주'''
+| style="background:#ECEBFF;" | 45%
+| style="background:#ECEBFF;" | 47.8%
+! '''2020년 7월 2주'''
+| style="background:#ECEBFF;" | 47%
+| style="background:#ECEBFF;" | 48.7%
+! '''2021년 7월 2주'''
+| 38%
+| style="background:#FFEAEA;" | 41.1%
+|- align="center"
+! '''2017년 7월 3주'''
+| style="background:#ECEBFF;" | 74%
+| style="background:#ECEBFF;" | 72.4%
+! '''2018년 7월 3주'''
+| style="background:#ECEBFF;" | 67%
+| style="background:#ECEBFF;" | 62.9%
+! '''2019년 7월 3주'''
+| style="background:#FFEAEA;" | 48%
+| style="background:#FFEAEA;" | 51.8%
+! '''2020년 7월 3주'''
+| style="background:#ECEBFF;" | 46%
+| style="background:#ECEBFF;" | 44.8%
+! '''2021년 7월 3주'''
+| 38%
+| style="background:#FFEAEA;" | 45.5%
+|- align="center"
+! '''2017년 7월 4주'''
+| style="background:#FFEAEA;" | 77%
+| style="background:#FFEAEA;" | 74.0%
+! '''2018년 7월 4주'''
+| style="background:#ECEBFF;" | 62%
+| style="background:#ECEBFF;" | 61.1%
+! '''2019년 7월 4주'''
+| 48%
+| style="background:#FFEAEA;" | 52.1%
+! '''2020년 7월 4주'''
+| style="background:#ECEBFF;" | 45%
+| style="background:#ECEBFF;" | 44.4%
+! '''2021년 7월 4주'''
+| style="background:#FFEAEA;" | 40%
+| style="background:#ECEBFF;" | 44.7%
+|- align="center"
+! '''2017년 8월 1주'''
+| 77%
+| style="background:#ECEBFF;" | 72.5%
+! '''2018년 8월 1주'''
+| style="background:#ECEBFF;" | 60%
+| style="background:#FFEAEA;" | 63.2%
+! '''2019년 7월 5주'''
+| 48%
+| style="background:#ECEBFF;" | 49.9%
+! '''2020년 7월 5주'''
+| style="background:#ECEBFF;" | 44%
+| style="background:#FFEAEA;" | 46.4%
+! '''2021년 7월 5주'''
+| 40%
+| style="background:#ECEBFF;" | 44.1%
+|- align="center"
+! '''2017년 8월 2주'''
+| style="background:#FFEAEA;" | 78%
+| style="background:#ECEBFF;" | 71.8%
+! '''2018년 8월 2주'''
+| style="background:#ECEBFF;" | 58%
+| style="background:#ECEBFF;" | 58.1%
+! '''2019년 8월 1주'''
+| style="background:#ECEBFF;" | 47%
+| style="background:#FFEAEA;" | 50.4%
+! '''2020년 8월 1주'''
+| 44%
+| style="background:#ECEBFF;" | 43.9%
+! '''2021년 8월 1주'''
+| style="background:#FFEAEA;" | 41%
+| style="background:#ECEBFF;" | 41.5%
+|- align="center"
+! '''2017년 8월 3주'''
+| 78%
+| style="background:#FFEAEA;" | 72.4%
+! '''2018년 8월 3주'''
+| style="background:#FFEAEA;" | 60%
+| style="background:#ECEBFF;" | 56.3%
+! '''2019년 8월 2주'''
+| <div style="text-align:center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용">한국갤럽 사옥 내부 재배치 공간 재배치와 시설 공개</ref>
+| style="background:#ECEBFF;" | 49.4%
+! '''2020년 8월 2주'''
+| style="background:#ECEBFF;" | 39%
+| style="background:#ECEBFF;" | 43.3%
+! '''2021년 8월 2주'''
+| style="background:#ECEBFF;" | 36%
+| style="background:#FFEAEA;" | 42.0%
+|- align="center"
+! '''2017년 8월 4주'''
+| style="background:#FFEAEA;" | 79%
+| style="background:#FFEAEA;" | 73.9%
+! '''2018년 8월 4주'''
+| style="background:#ECEBFF;" | 56%
+| style="background:#ECEBFF;" | 56.0%
+! '''2019년 8월 3주'''
+| style="background:#ECEBFF;" | 45%
+| style="background:#ECEBFF;" | 46.2%
+! '''2020년 8월 3주'''
+| style="background:#FFEAEA;" | 47%
+| style="background:#FFEAEA;" | 46.1%
+! '''2021년 8월 3주'''
+| style="background:#FFEAEA;" | 40%
+| style="background:#ECEBFF;" | 41.6%
+|- align="center"
+! '''2017년 8월 5주'''
+| style="background:#ECEBFF;" | 76%
+| style="background:#ECEBFF;" | 73.1%
+! '''2018년 8월 5주'''
+| style="background:#ECEBFF;" | 53%
+| style="background:#ECEBFF;" | 55.2%
+! '''2019년 8월 4주'''
+| style="background:#ECEBFF;" | 44%
+| style="background:#FFEAEA;" | 46.5%
+! '''2020년 8월 4주'''
+| 47%
+| style="background:#FFEAEA;" | 49.0%
+! '''2021년 8월 4주'''
+| style="background:#ECEBFF;" | 38%
+| style="background:#ECEBFF;" | 41.3%
+|- align="center"
+! '''2017년 9월 1주'''
+| style="background:#ECEBFF;" | 72%
+| style="background:#ECEBFF;" | 69.1%
+! '''2018년 9월 1주'''
+| style="background:#ECEBFF;" | 49%
+| style="background:#ECEBFF;" | 53.5%
+! '''2019년 9월 1주'''
+| style="background:#ECEBFF;" | 43%
+| style="background:#ECEBFF;" | 46.3%
+! '''2020년 9월 1주'''
+| style="background:#ECEBFF;" | 45%
+| style="background:#ECEBFF;" | 48.1%
+! '''2021년 9월 1주'''
+| 38%
+| style="background:#FFEAEA;" | 41.7%
+|- align="center"
+! '''2017년 9월 2주'''
+| style="background:#ECEBFF;" | 69%
+| style="background:#ECEBFF;" | 67.1%
+! '''2018년 9월 2주'''
+| style="background:#FFEAEA;" | 50%
+| style="background:#ECEBFF;" | 53.1%
+! '''2019년 9월 2주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석" />
+| style="background:#FFEAEA;" | 47.2%
+! '''2020년 9월 2주'''
+| style="background:#FFEAEA;" | 46%
+| style="background:#ECEBFF;" | 45.6%
+! '''2021년 9월 2주'''
+| style="background:#FFEAEA;" | 41%
+| style="background:#FFEAEA;" | 42.7%
+|- align="center"
+! '''2017년 9월 3주'''
+| style="background:#FFEAEA;" | 70%
+| style="background:#ECEBFF;" | 65.6%
+! '''2018년 9월 3주'''
+| style="background:#FFEAEA;" | 61%
+| style="background:#FFEAEA;" | 61.9%
+! '''2019년 9월 3주'''
+| style="background:#ECEBFF;" | 40%
+| style="background:#ECEBFF;" | 45.2%
+! '''2020년 9월 3주'''
+| style="background:#ECEBFF;" | 45%
+| style="background:#FFEAEA;" | 46.4%
+! '''2021년 9월 3주'''
+| style="background:#ECEBFF;" | 36%
+| style="background:#ECEBFF;" | 40.2%
+|- align="center"
+! '''2017년 9월 4주'''
+| style="background:#ECEBFF;" | 65%
+| style="background:#FFEAEA;" | 67.7%
+! '''2018년 9월 4주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석" />
+| style="background:#FFEAEA;" | 65.3%
+! '''2019년 9월 4주'''
+| style="background:#FFEAEA;" | 41%
+| style="background:#FFEAEA;" | 47.3%
+! '''2020년 9월 4주'''
+| style="background:#ECEBFF;" | 44%
+| style="background:#ECEBFF;" | 44.7%
+! '''2021년 9월 4주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석" />
+| 40.2%
+|- align="center"
+! '''2017년 10월 1주'''
+| colspan="2" | <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석" />
+! '''2018년 10월 1주'''
+| style="background:#FFEAEA;" | 64%
+| style="background:#ECEBFF;" | 62.7%
+! '''2019년 10월 1주'''
+| style="background:#FFEAEA;" | 42%
+| style="background:#ECEBFF;" | 44.4%
+! '''2020년 9월 5주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석" />
+| style="background:#ECEBFF;" | 44.2%
+! '''2021년 9월 5주'''
+| style="background:#FFEAEA;" | 38%
+| style="background:#FFEAEA;" | 40.4%
+|- align="center"
+! '''2017년 10월 2주'''
+| style="background:#FFEAEA;" | 73%
+| style="background:#FFEAEA;" | 68.5%
+! '''2018년 10월 2주'''
+| style="background:#FFEAEA;" | 65%
+| style="background:#ECEBFF;" | 61.9%
+! '''2019년 10월 2주'''
+| style="background:#FFEAEA;" | 43%
+| style="background:#ECEBFF;" | 41.4%
+! '''2020년 10월 1주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석" />
+| style="background:#FFEAEA;" | 44.8%
+! '''2021년 10월 1주'''
+| style="background:#ECEBFF;" | 37%
+| style="background:#ECEBFF;" | 40.0%
+|- align="center"
+! '''2017년 10월 3주'''
+| style="background:#ECEBFF;" | 70%
+| style="background:#ECEBFF;" | 67.8%
+! '''2018년 10월 3주'''
+| style="background:#ECEBFF;" | 62%
+| style="background:#ECEBFF;" | 60.4%
+! '''2019년 10월 3주'''
+| style="background:#ECEBFF;" | 39%
+| style="background:#FFEAEA;" | 45.0%
+! '''2020년 10월 2주'''
+| style="background:#FFEAEA;" | 47%
+| style="background:#FFEAEA;" | 45.8%
+! '''2021년 10월 2주'''
+| style="background:#ECEBFF;" | 36%
+| style="background:#ECEBFF;" | 39.2%
+|- align="center"
+! '''2017년 10월 4주'''
+| style="background:#FFEAEA;" | 73%
+| style="background:#ECEBFF;" | 67.2%
+! '''2018년 10월 4주'''
+| style="background:#ECEBFF;" | 58%
+| style="background:#ECEBFF;" | 58.7%
+! '''2019년 10월 4주'''
+| style="background:#FFEAEA;" | 41%
+| style="background:#FFEAEA;" | 45.7%
+! '''2020년 10월 3주'''
+| style="background:#ECEBFF;" | 43%
+| style="background:#ECEBFF;" | 45.6%
+! '''2021년 10월 3주'''
+| style="background:#FFEAEA;" | 38%
+| style="background:#FFEAEA;" | 40.0%
+|- align="center"
+! '''2017년 11월 1주'''
+| 73%
+| style="background:#FFEAEA;" | 70.3%
+! '''2018년 10월 5주'''
+| style="background:#ECEBFF;" | 55%
+| style="background:#ECEBFF;" | 55.6%
+! '''2019년 10월 5주'''
+| style="background:#FFEAEA;" | 44%
+| style="background:#FFEAEA;" | 47.5%
+! '''2020년 10월 4주'''
+| 43%
+| style="background:#ECEBFF;" | 44.9%
+! '''2021년 10월 4주'''
+| style="background:#ECEBFF;" | 37%
+| style="background:#ECEBFF;" | 38.7%
+|- align="center"
+! '''2017년 11월 2주'''
+| style="background:#FFEAEA;" | 74%
+| style="background:#ECEBFF;" | 70.1%
+! '''2018년 11월 1주'''
+| style="background:#ECEBFF;" | 54%
+| style="background:#ECEBFF;" | 55.4%
+! '''2019년 11월 1주'''
+| style="background:#FFEAEA;" | 45%
+| style="background:#ECEBFF;" | 44.5%
+! '''2020년 11월 1주'''
+| 43%
+| style="background:#ECEBFF;" | 44.4%
+! '''2021년 11월 1주'''
+| 37%
+| style="background:#ECEBFF;" | 34.2%
+|- align="center"
+! '''2017년 11월 3주'''
+| style="background:#ECEBFF;" | 73%
+| style="background:#FFEAEA;" | 71.6%
+! '''2018년 11월 2주'''
+| style="background:#ECEBFF;" | 52%
+| style="background:#ECEBFF;" | 53.7%
+! '''2019년 11월 2주'''
+| style="background:#FFEAEA;" | 46%
+| style="background:#FFEAEA;" | 47.8%
+! '''2020년 11월 2주'''
+| style="background:#FFEAEA;" | 46%
+| style="background:#ECEBFF;" | 44.3%
+! '''2021년 11월 2주'''
+| 37%
+| style="background:#FFEAEA;" | 37.3%
+|- align="center"
+! '''2017년 11월 4주'''
+| style="background:#ECEBFF;" | 72%
+| style="background:#FFEAEA;" | 73.0%
+! '''2018년 11월 3주'''
+| style="background:#FFEAEA;" | 53%
+| style="background:#ECEBFF;" | 52.0%
+! '''2019년 11월 3주'''
+| style="background:#ECEBFF;" | 45%
+| style="background:#ECEBFF;" | 46.9%
+! '''2020년 11월 3주'''
+| style="background:#ECEBFF;" | 44%
+| style="background:#ECEBFF;" | 42.7%
+! '''2021년 11월 3주'''
+| style="background:#ECEBFF;" | 34%
+| style="background:#FFEAEA;" | 39.5%
+|- align="center"
+! '''2017년 11월 5주'''
+| style="background:#FFEAEA;" | 75%
+| style="background:#ECEBFF;" | 71.5%
+! '''2018년 11월 4주'''
+| 53%
+| style="background:#ECEBFF;" | 48.4%
+! '''2019년 11월 4주'''
+| style="background:#FFEAEA;" | 46%
+| style="background:#FFEAEA;" | 47.6%
+! '''2020년 11월 4주'''
+| style="background:#ECEBFF;" | 40%
+| style="background:#FFEAEA;" | 43.8%
+! '''2021년 11월 4주'''
+| style="background:#FFEAEA;" | 37%
+| 39.5%
+|- align="center"
+! '''2017년 12월 1주'''
+| style="background:#ECEBFF;" | 74%
+| style="background:#ECEBFF;" | 70.8%
+! '''2018년 12월 1주'''
+| style="background:#ECEBFF;" | 49%
+| style="background:#FFEAEA;" | 49.5%
+! '''2019년 12월 1주'''
+| style="background:#FFEAEA;" | 48%
+| style="background:#ECEBFF;" | 47.5%
+! '''2020년 12월 1주'''
+| style="background:#ECEBFF;" | 39%
+| style="background:#ECEBFF;" | 37.4%
+! '''2021년 12월 1주'''
+| style="background:#FFEAEA;" | 38%
+| style="background:#FFEAEA;" | 40.5%
+|- align="center"
+! '''2017년 12월 2주'''
+| style="background:#ECEBFF;" | 70%
+| style="background:#ECEBFF;" | 68.6%
+! '''2018년 12월 2주'''
+| style="background:#ECEBFF;" | 45%
+| style="background:#ECEBFF;" | 48.5%
+! '''2019년 12월 2주'''
+| style="background:#FFEAEA;" | 49%
+| style="background:#FFEAEA;" | 49.3%
+! '''2020년 12월 2주'''
+| style="background:#ECEBFF;" | 38%
+| style="background:#ECEBFF;" | 36.7%
+! '''2021년 12월 2주'''
+| 38%
+| style="background:#ECEBFF;" | 40.4%
+|- align="center"
+! '''2017년 12월 3주'''
+| rowspan="2" | <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="연말" />
+| style="background:#FFEAEA;" | 69.9%
+! '''2018년 12월 3주'''
+| style="background:#ECEBFF;" | 45%
+| style="background:#ECEBFF;" | 47.1%
+! '''2019년 12월 3주'''
+| style="background:#ECEBFF;" | 44%
+| style="background:#ECEBFF;" | 47.6%
+! '''2020년 12월 3주'''
+| style="background:#FFEAEA;" | 40%
+| style="background:#FFEAEA;" | 39.5%
+! '''2021년 12월 3주'''
+| style="background:#ECEBFF;" | 37%
+| style="background:#ECEBFF;" | 40.2%
+|- align="center"
+! '''2017년 12월 4주'''
+| style="background:#ECEBFF;" | 68.5%
+! '''2018년 12월 4주'''
+| rowspan="2" | <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="연말" />
+| style="background:#ECEBFF;" | 45.9%
+! '''2019년 12월 4주'''
+| rowspan="2" | <div style="text-align: center;"> <small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="연말" />
+| style="background:#FFEAEA;" | 49.7%
+! '''2020년 12월 4주'''
+| rowspan="2" | <div style="text-align: center;"> <small>''<span style="color:gray">미조사 </span>''</small></div><ref group="내용" name="연말" />
+| style="background:#ECEBFF;" | 36.7%
+! '''2021년 12월 4주'''
+| rowspan="2" | <div style="text-align: center;"> <small>''<span style="color:gray">미조사 </span>''</small></div><ref group="내용" name="연말" />
+| style="background:#FFEAEA;" | 41.1%
+|- align="center"
+! '''2018년 1월 1주'''
+| style="background:#FFEAEA;" | 72%
+| style="background:#FFEAEA;" | 71.6%
+! '''2019년 1월 1주'''
+| style="background:#FFEAEA;" | 46.4%
+! '''2020년 1월 1주'''
+| style="background:#ECEBFF;" | 49.0%
+! '''2020년 12월 5주'''
+| style="background:#ECEBFF;" | 36.6%
+! '''2021년 12월 5주'''
+| style="background:#ECEBFF;" | 40.4%
+|- align="center"
+! '''2018년 1월 2주'''
+| style="background:#FFEAEA;" | 73%
+| style="background:#ECEBFF;" | 70.6%
+! '''2019년 1월 2주'''
+| style="background:#FFEAEA;" | 48%
+| style="background:#FFEAEA;" | 49.6%
+! '''2020년 1월 2주'''
+| style="background:#FFEAEA;" | 47%
+| style="background:#ECEBFF;" | 48.8%
+! '''2021년 1월 1주'''
+| style="background:#ECEBFF;" | 38%
+| style="background:#ECEBFF;" | 35.5%
+! '''2022년 1월 1주'''
+| style="background:#FFEAEA;" | 41%
+| style="background:#FFEAEA;" | 42.5%
+|- align="center"
+! '''2018년 1월 3주'''
+| style="background:#ECEBFF;" | 67%
+| style="background:#ECEBFF;" | 66.0%
+! '''2019년 1월 3주'''
+| style="background:#ECEBFF;" | 47%
+| style="background:#ECEBFF;" | 49.1%
+! '''2020년 1월 3주'''
+| style="background:#ECEBFF;" | 45%
+| style="background:#ECEBFF;" | 45.3%
+! '''2021년 1월 2주'''
+| 38%
+| style="background:#FFEAEA;" | 37.9%
+! '''2022년 1월 2주'''
+| style="background:#FFEAEA;" | 42%
+| style="background:#ECEBFF;" | 40.3%
+|- align="center"
+! '''2018년 1월 4주'''
+| style="background:#ECEBFF;" | 64%
+| style="background:#ECEBFF;" | 60.8%
+! '''2019년 1월 4주'''
+| style="background:#ECEBFF;" | 46%
+| style="background:#ECEBFF;" | 47.7%
+! '''2020년 1월 4주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="설날" />
+| style="background:#FFEAEA;" | 47.0%
+! '''2021년 1월 3주'''
+| style="background:#ECEBFF;" | 37%
+| style="background:#FFEAEA;" | 43.0%
+! '''2022년 1월 3주'''
+| style="background:#ECEBFF;" | 41%
+| style="background:#FFEAEA;" | 41.0%
+|- align="center"
+! '''2018년 2월 1주'''
+| style="background:#ECEBFF;" | 63%
+| style="background:#FFEAEA;" | 63.5%
+! '''2019년 1월 5주'''
+| style="background:#FFEAEA;" | 47%
+| style="background:#FFEAEA;" | 48.8%
+! '''2020년 1월 5주'''
+| style="background:#ECEBFF;" | 41%
+| style="background:#ECEBFF;" | 45.0%
+! '''2021년 1월 4주'''
+| style="background:#FFEAEA;" | 38%
+| style="background:#ECEBFF;" | 42.5%
+! '''2022년 1월 4주'''
+| style="background:#FFEAEA;" | 42%
+| style="background:#FFEAEA;" | 42.1%
+|- align="center"
+! '''2018년 2월 2주'''
+| 63%
+| 63.5%
+! '''2019년 2월 1주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="설날" />
+| style="background:#FFEAEA;" | 50.4%
+! '''2020년 2월 1주'''
+| style="background:#FFEAEA;" | 44%
+| style="background:#FFEAEA;" | 46.9%
+! '''2021년 2월 1주'''
+| style="background:#FFEAEA;" | 39%
+| style="background:#ECEBFF;" | 39.3%
+! '''2022년 2월 1주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="설날" />
+| style="background:#FFEAEA;" | 42.2%
+|- align="center"
+! '''2018년 2월 3주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="설날" />
+| style="background:#ECEBFF;" | 63.1%
+! '''2019년 2월 2주'''
+| 47%
+| style="background:#ECEBFF;" | 49.8%
+! '''2020년 2월 2주'''
+| 44%
+| style="background:#ECEBFF;" | 46.6%
+! '''2021년 2월 2주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="설날" />
+| style="background:#FFEAEA;" | 41.3%
+! '''2022년 2월 2주'''
+| style="background:#ECEBFF;" | 41%
+| style="background:#FFEAEA;" | 43.2%
+|- align="center"
+! '''2018년 2월 4주'''
+| style="background:#FFEAEA;" | 68%
+| style="background:#FFEAEA;" | 65.7%
+! '''2019년 2월 3주'''
+| style="background:#ECEBFF;" | 45%
+| style="background:#FFEAEA;" | 51.0%
+! '''2020년 2월 3주'''
+| style="background:#FFEAEA;" | 45%
+| style="background:#FFEAEA;" | 47.4%
+! '''2021년 2월 3주'''
+| 39%
+| style="background:#ECEBFF;" | 40.6%
+! '''2022년 2월 3주'''
+| style="background:#ECEBFF;" | 40%
+| style="background:#ECEBFF;" | 42.4%
+|- align="center"
+! '''2018년 2월 5주'''
+| style="background:#ECEBFF;" | 64%
+| style="background:#FFEAEA;" | 66.5%
+! '''2019년 2월 4주'''
+| style="background:#FFEAEA;" | 49%
+| style="background:#ECEBFF;" | 49.4%
+! '''2020년 2월 4주'''
+| style="background:#ECEBFF;" | 42%
+| style="background:#ECEBFF;" | 46.1%
+! '''2021년 2월 4주'''
+| 39%
+| style="background:#FFEAEA;" | 41.8%
+! '''2022년 2월 4주'''
+| style="background:#FFEAEA;" | 43%
+| style="background:#FFEAEA;" | 44.4%
+|- align="center"
+! '''2018년 3월 1주'''
+| style="background:#FFEAEA;" | 71%
+| style="background:#ECEBFF;" | 65.8%
+! '''2019년 3월 1주'''
+| style="background:#ECEBFF;" | 46%
+| style="background:#ECEBFF;" | 46.3%
+! '''2020년 3월 1주'''
+| style="background:#FFEAEA;" | 44%
+| style="background:#FFEAEA;" | 47.9%
+! '''2021년 3월 1주'''
+| style="background:#FFEAEA;" | 40%
+| style="background:#ECEBFF;" | 40.1%
+! '''2022년 3월 1주'''
+| style="background:#FFEAEA;" | 45%
+| style="background:#ECEBFF;" | 43.5%
+|- align="center"
+! '''2018년 3월 2주'''
+| style="background:#FFEAEA;" | 74%
+| style="background:#FFEAEA;" | 69.6%
+! '''2019년 3월 2주'''
+| style="background:#ECEBFF;" | 44%
+| style="background:#ECEBFF;" | 44.9%
+! '''2020년 3월 2주'''
+| style="background:#FFEAEA;" | 49%
+| style="background:#ECEBFF;" | 47.2%
+! '''2021년 3월 2주'''
+| style="background:#ECEBFF;" | 38%
+| style="background:#ECEBFF;" | 37.7%
+! '''2022년 3월 2주'''
+| style="background:#ECEBFF;" | 43%
+| style="background:#ECEBFF;" | 38.1%
+|- align="center"
+! '''2018년 3월 3주'''
+| style="background:#ECEBFF;" | 71%
+| style="background:#ECEBFF;" | 69.1%
+! '''2019년 3월 3주'''
+| style="background:#FFEAEA;" | 45%
+| style="background:#FFEAEA;" | 47.1%
+! '''2020년 3월 3주'''
+| 49%
+| style="background:#FFEAEA;" | 49.3%
+! '''2021년 3월 3주'''
+| style="background:#ECEBFF;" | 37%
+| style="background:#ECEBFF;" | 34.1%
+! '''2022년 3월 3주'''
+| style="background:#ECEBFF;" | 42%
+| style="background:#FFEAEA;" | 42.7%
+|- align="center"
+! '''2018년 3월 4주'''
+| style="background:#ECEBFF;" | 70%
+| style="background:#FFEAEA;" | 69.5%
+! '''2019년 3월 4주'''
+| style="background:#ECEBFF;" | 43%
+| style="background:#FFEAEA;" | 47.7%
+! '''2020년 3월 4주'''
+| style="background:#FFEAEA;" | 55%
+| style="background:#FFEAEA;" | 52.6%
+! '''2021년 3월 4주'''
+| style="background:#ECEBFF;" | 34%
+| style="background:#FFEAEA;" | 34.4%
+! '''2022년 3월 4주'''
+| style="background:#FFEAEA;" | 44%
+| style="background:#FFEAEA;" | 46.7%
+|- align="center"
+! '''2018년 4월 1주'''
+| style="background:#FFEAEA;" | 74%
+| style="background:#ECEBFF;" | 68.1%
+! '''2019년 4월 1주'''
+| style="background:#ECEBFF;" | 41%
+| style="background:#ECEBFF;" | 47.3%
+! '''2020년 4월 1주'''
+| style="background:#FFEAEA;" | 56%
+| style="background:#FFEAEA;" | 53.7%
+! '''2021년 4월 1주'''
+| style="background:#ECEBFF;" | 32%
+| style="background:#ECEBFF;" | 34.3%
+! '''2022년 3월 5주'''
+| style="background:#ECEBFF;" | 42%
+| style="background:#ECEBFF;" | 44.8%
+|- align="center"
+! '''2018년 4월 2주'''
+| style="background:#ECEBFF;" | 72%
+| style="background:#ECEBFF;" | 66.8%
+! '''2019년 4월 2주'''
+| style="background:#FFEAEA;" | 47%
+| style="background:#FFEAEA;" | 48.0%
+! '''2020년 4월 2주'''
+| style="background:#FFEAEA;" | 57%
+| style="background:#FFEAEA;" | 54.4%
+! '''2021년 4월 2주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용">재보궐 선거 실시로 인한 여론조사 공표 금지 기간</ref>
+| style="background:#ECEBFF;" | 33.4%
+! '''2022년 4월 1주'''
+| style="background:#FFEAEA;" | 44%
+| style="background:#ECEBFF;" | 43.2%
+|- align="center"
+! '''2018년 4월 3주'''
+| style="background:#ECEBFF;" | 70%
+| style="background:#FFEAEA;" | 67.8%
+! '''2019년 4월 3주'''
+| style="background:#FFEAEA;" | 48%
+| style="background:#FFEAEA;" | 48.2%
+! '''2020년 4월 3주'''
+| style="background:#FFEAEA;" | 59%
+| style="background:#FFEAEA;" | 58.3%
+! '''2021년 4월 3주'''
+| style="background:#ECEBFF;" | 30%
+| style="background:#FFEAEA;" | 34.7%
+! '''2022년 4월 2주'''
+| style="background:#ECEBFF;" | 43%
+| style="background:#ECEBFF;" | 42.5%
+|- align="center"
+! '''2018년 4월 4주'''
+| style="background:#FFEAEA;" | 73%
+| style="background:#FFEAEA;" | 70.0%
+! '''2019년 4월 4주'''
+| style="background:#ECEBFF;" | 44%
+| style="background:#ECEBFF;" | 47.4%
+! '''2020년 4월 4주'''
+| style="background:#FFEAEA;" | 62%
+| style="background:#FFEAEA;" | 63.7%
+! '''2021년 4월 4주'''
+| style="background:#FFEAEA;" | 31%
+| style="background:#ECEBFF;" | 33.8%
+! '''2022년 4월 3주'''
+| style="background:#FFEAEA;" | 44%
+| style="background:#ECEBFF;" | 42.1%
+|- align="center"
+! '''2018년 5월 1주'''
+| style="background:#FFEAEA;" | 83%
+| style="background:#FFEAEA;" | 77.4%
+! '''2019년 5월 1주'''
+| style="background:#FFEAEA;" | 45%
+| style="background:#FFEAEA;" | 49.1%
+! '''2020년 4월 5주'''
+| style="background:#FFEAEA;" | 64%
+| style="background:#ECEBFF;" | 60.6%
+! '''2021년 4월 5주'''
+| style="background:#ECEBFF;" | <span style="color:blue"> '''29%'''</span>
+| style="background:#ECEBFF;" | <span style="color:blue"> '''33.0%'''</span>
+! '''2022년 4월 4주'''
+| style="background:#FFEAEA;" | 45%
+| style="background:#FFEAEA;" | 42.8%
+|- align="center"
+! '''2018년 5월 2주'''
+| style="background:#ECEBFF;" | 78%
+| style="background:#ECEBFF;" | 76.3%
+! '''2019년 5월 2주'''
+| style="background:#FFEAEA;" | 47%
+| style="background:#ECEBFF;" | 48.6%
+! '''2020년 5월 1주'''
+| style="background:#FFEAEA;" | 71%
+| style="background:#FFEAEA;" | 62.0%
+! '''2021년 5월 1주'''
+| style="background:#FFEAEA;" | 34%
+| style="background:#FFEAEA;" | 36.0%
+! '''2022년 5월 1주'''
+| 45%
+| style="background:#ECEBFF;" | 41.4%
+|}
+
+==== 주요 분야별 정책 평가 ====
+조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+{| class="wikitable" style="font-size:97%;"
+|- align="center"
+! rowspan="3" | 조사 기간
+! 경제
+! 고용 노동
+! 복지
+! 교육
+! 대북
+! 외교
+! 공직자 인사
+! rowspan="3" | 조사 기간
+! 부동산
+|- align="center"
+! colspan="7" | 긍정률
+! 긍정률
+|- align="center"
+! colspan="7" | [[한국갤럽]]<ref name="한국갤럽"/>
+! [[한국갤럽]]<ref name="한국갤럽"/>
+|- align="center"
+! 2017년 8월 3주
+| <span style="color:red">'''54%'''</span>
+| rowspan="3" | <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small>
+| 65%
+| 35%
+| 53%
+| 65%
+| <span style="color:red">'''50%'''</span>
+! 2017년 8월 2주
+| <span style="color:red">'''44%'''</span>
+|- align="center"
+! 2017년 11월 1주
+| 52%
+| 62%
+| 35%
+| 45%
+| 62%
+| 44%
+! 2018년 1월 3주
+| 24%
+|- align="center"
+! 2018년 5월 1주
+| 47%
+| 55%
+| 30%
+| <span style="color:red">'''83%'''</span>
+| <span style="color:red">'''74%'''</span>
+| 48%
+! 2018년 4월 1주
+| 28%
+|- align="center"
+! 2018년 8월 5주
+| 26%
+| 30%
+| 52%
+| <span style="color:blue">'''26%'''</span>
+| 58%
+| 55%
+| 30%
+! 2018년 7월 1주
+| 24%
+|- align="center"
+! 2018년 11월 5주
+| 23%
+| 26%
+| 56%
+| 30%
+| 58%
+| 58%
+| 28%
+! 2018년 9월 2주
+| 16%
+|- align="center"
+! 2019년 2월 4주
+| 23%
+| 26%
+| 54%
+| 33%
+| 59%
+| 52%
+| 26%
+! 2018년 10월 1주
+| 23%
+|- align="center"
+! 2019년 5월 1주
+| 23%
+| 29%
+| 51%
+| 33%
+| 45%
+| 45%
+| 26%
+! 2019년 1월 2주
+| 32%
+|- align="center"
+! 2019년 8월 4주
+| 25%
+| 31%
+| 52%
+| 30%
+| 38%
+| 39%
+| 24%
+! 2019년 3월 3주
+| 32%
+|- align="center"
+! 2019년 11월 2주
+| 27%
+| 33%
+| 57%
+| 32%
+| 38%
+| 45%
+| 26%
+! 2019년 6월 2주
+| 26%
+|- align="center"
+! 2020년 5월 3주
+| 41%
+| <span style="color:red">'''37%'''</span>
+| <span style="color:red">'''69%'''</span>
+| <span style="color:red">'''41%'''</span>
+| 40%
+| 56%
+| 31%
+! 2019년 9월 3주
+| 26%
+|- align="center"
+! 2020년 11월 2주
+| 29%
+| 34%
+| 61%
+| 36%
+| 33%
+| 43%
+| 25%
+! 2019년 12월 1주
+| 20%
+|- align="center"
+! 2021년 4월 5주
+| 22%
+| 27%
+| <span style="color:blue">'''48%'''</span>
+| 29%
+| <span style="color:blue">'''24%'''</span>
+| <span style="color:blue">'''29%'''</span>
+| <span style="color:blue">'''14%'''</span>
+! 2020년 3월 1주
+| 19%
+|- align="center"
+! 2021년 10월 1주
+| <span style="color:blue">'''21%'''</span>
+| <span style="color:blue">'''25%'''</span>
+| 52%
+| 28%
+| 28%
+| 39%
+| 15%
+! 2020년 6월 1주
+| 24%
+|- align="center"
+! rowspan="7" | 
+| rowspan="7" colspan="7" | 
+! 2020년 7월 2주
+| 17%
+|- align="center"
+! 2020년 8월 2주
+| 18%
+|- align="center"
+! 2020년 11월 1주
+| 15%
+|- align="center"
+! 2021년 3월 1주
+| 11%
+|- align="center"
+! 2021년 4월 5주
+| 9%
+|- align="center"
+! 2021년 7월 1주
+| 9%
+|- align="center"
+! 2021년 9월 5주
+| <span style="color:blue">'''6%'''</span>
+|}
+
+=== 윤석열 정부 ===
+==== 대통령 직무 수행 평가 ====
+조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+{{Graph:Chart
+ | width = 700
+ | height= 200
+ | yAxisTitle = 지지율 (%, 한국갤럽)
+ | xAxisAngle=-70
+ | legend = 긍정 및 부정
+ | type = line
+ | xType = date
+ | year = 
+ | x = 2022/05/13, 2022/05/20, 2022/06/02, 2022/06/10, 2022/06/17, 2022/06/24, 2022/07/01, 2022/07/08, 2022/07/15, 2022/07/22, 2022/07/29, 2022/08/05, 2022/08/12, 2022/08/19, 2022/08/26, 2022/09/02,
+2022/09/16, 2022/09/23,
+2022/09/30, 2022/10/07,
+2022/10/14, 2022/10/21,
+2022/10/28, 2022/11/04,
+2022/11/11, 2022/11/18,
+2022/11/25, 2022/12/02,
+2022/12/09, 2022/12/16,
+2023/01/06, 2023/01/13,
+2023/01/20, 2023/01/27,
+2023/02/03, 2023/02/10,
+2023/02/17, 2023/02/24,
+2023/03/03, 2023/03/10,
+2023/03/17, 2023/03/24,
+2023/03/31. 2023/04/07
+2023/04/14, 2023/04/21
+2023/04/28, 2023/05/05
+2023/05/12, 2023/05/19
+ | y1 = 52.0, 51.0, 53.0, 53.0, 49.0, 47.0, 43.0, 37.0, 32.0, 32.0, 28.0, 24.0, 25.0, 28.0, 27.0, 27.0, 33.0, 28.0, 24.0, 29.0, 28.0, 27.0, 30.0, 29.0, 30.0, 29.0, 30.0, 31.0, 33.0, 36.0, 37.0, 35.0, 36.0, 34.0, 32.0, 35.0, 37.0, 36.0, 34.0, 33.0, 34.0, 30.0, 31.0, 27.0, 31.0, 30.0, 33.0, 35.0, 37.0 <!-- 긍정 -->
+ | y2 = 37.0, 34.0, 34.0, 33.0, 38.0, 38.0, 42.0, 49.0, 53.0, 60.0, 62.0, 66.0, 66.0, 64.0, 64.0, 63.0, 59.0, 61.0, 65.0, 63.0, 63.0, 65.0, 62.0, 63.0, 62.0, 61.0, 62.0, 60.0, 59.0, 56.0, 54.0, 57.0, 55.0, 56.0, 59.0, 58.0, 56.0, 55.0, 58.0, 60.0, 58.0, 60.0, 61.0, 65.0, 60.0, 63.0, 57.0, 59.0, 56.0 <!-- 부정 -->
+
+ | colors = #1870B9, #C9151E
+ | interpolate = monotone
+ | y1Title = 긍정
+ | y2Title = 부정
+}}
+[[파일:South Korea President Yoon Suk Yeol portrait (crop).jpg|섬네일|오른쪽|220px|[[대한민국]]의 [[대한민국의 대통령|제20대 대통령]] [[윤석열]]]]
+{| class="wikitable" style="font-size:97%;"
+|+
+|- align="center"
+! 대통령 선거
+! colspan="20" | 득표율
+|- align="center"
+! '''[[대한민국 제20대 대통령 선거|2022년 대선]]'''
+| colspan="20" align="center" | '''48.6%'''
+|- align="center"
+! rowspan="2" | 조사 기간
+! colspan="2" | 지지율
+! rowspan="2" | 조사 기간
+! colspan="2" | 지지율
+! rowspan="2" | 조사 기간
+! colspan="2" | 지지율
+|- align="center"
+! [[한국갤럽]]<ref name="한국갤럽" />
+! [[리얼미터]]<ref name="리얼미터" />
+! [[한국갤럽]]<ref name="한국갤럽" />
+! [[리얼미터]]<ref name="리얼미터" />
+! [[한국갤럽]]<ref name="한국갤럽" />
+! [[리얼미터]]<ref name="리얼미터" />
+|- align="center"
+! '''2022년 5월 2주'''
+| style="background:#FFEAEA;" | 52%
+| style="background:#ECEBFF;" | 51.2%
+! '''2023년 6월 1주'''
+| style="background:#ECEBFF;" | 35%
+| style="background:#ECEBFF;" | 39.8%
+! '''2024년 6월 2주
+| style="background:#ECEBFF;" | 26%
+| style="background:#ECEBFF;" | 30.1%
+|- align="center"
+! '''2022년 5월 3주'''
+| style="background:#ECEBFF;" | 51%
+| style="background:#FFEAEA;" | 52.1%
+! '''2023년 6월 2주'''
+| <small>''<span style="color:gray">미조사</span>''</small><ref>제8회 전국동시지방선거로 인한 여론조사 공표 금지 기간</ref>
+| style="background:#ECEBFF;" | 38.1%
+! '''2024년 6월 3주'''
+| 26%
+| style="background:#FFEAEA;" | 32.1%
+|- align="center"
+! '''2022년 5월 4주'''
+| <small>''<span style="color:gray">미조사</span>''</small><ref>제8회 전국동시지방선거로 인한 여론조사 공표 금지 기간</ref>
+| style="background:#FFEAEA;" | <span style="color:red">'''54.1%'''</span>
+! '''2023년 6월 3주'''
+| 35%
+| style="background:#FFEAEA;" | 38.7%
+! '''2024년 6월 4주'''
+| style="background:#ECEBFF;" | 25%
+| style="background:#ECEBFF;" | 31.6%
+|- align="center"
+! '''2022년 6월 1주'''
+| style="background:#FFEAEA;" | <span style="color:red">'''53%'''</span>
+| style="background:#ECEBFF;" | 52.1%
+! '''2023년 6월 4주'''
+| style="background:#FFEAEA;" | 36%
+| style="background:#FFEAEA;" | 39.0%
+! '''2024년 7월 1주'''
+| style="background:#FFEAEA;" | 26%
+| style="background:#ECEBFF;" | 31.1%
+|- align="center"
+! '''2022년 6월 2주'''
+| 53%
+| style="background:#ECEBFF;" | 48.0%
+! '''2023년 6월 5주'''
+| 36%
+| style="background:#FFEAEA;" | 42.0%
+! '''2024년 7월 2주'''
+| style="background:#ECEBFF;" | 25%
+| style="background:#FFEAEA;" | 32.3%
+|- align="center"
+! '''2022년 6월 3주'''
+| style="background:#ECEBFF;" | 49%
+| 48.0%
+! '''2023년 7월 1주'''
+| style="background:#FFEAEA;" | 38%
+| style="background:#ECEBFF;" | 39.1%
+! '''2024년 7월 3주'''
+| style="background:#FFEAEA;" | 29%
+| style="background:#FFEAEA;" | 34.5%
+|- align="center"
+! '''2022년 6월 4주'''
+| style="background:#ECEBFF;" | 47%
+| style="background:#ECEBFF;" | 46.6%
+! '''2023년 7월 2주'''
+| style="background:#ECEBFF;" | 32%
+| style="background:#ECEBFF;" | 38.1%
+! '''2024년 7월 4주'''
+| style="background:#ECEBFF;" | 28%
+| style="background:#FFEAEA;" | 34.7%
+|- align="center"
+! '''2022년 6월 5주'''
+| style="background:#ECEBFF;" | 43%
+| style="background:#ECEBFF;" | 44.4%
+! '''2023년 7월 3주'''
+| style="background:#FFEAEA;" | 33%
+| style="background:#ECEBFF;" | 36.6%
+! '''2024년 8월 1주'''
+| ''미조사''
+| style="background:#ECEBFF;" | 32.8%
+|- align="center"
+! '''2022년 7월 1주'''
+| style="background:#ECEBFF;" | 37%
+| style="background:#ECEBFF;" | 37.0%
+! '''2023년 7월 4주'''
+| style="background:#FFEAEA;" | 35%
+| style="background:#FFEAEA;" | 37.3%
+! '''2024년 8월 2주'''
+| ''미조사''
+| style="background:#FFEAEA;" | 33.6%
+|- align="center"
+! '''2022년 7월 2주'''
+| style="background:#ECEBFF;" | 32%
+| style="background:#ECEBFF;" | 33.4%
+! '''2023년 8월 1주'''
+| style="background:#ECEBFF;" | 33%
+| style="background:#FFEAEA;" | 37.5%
+! '''2024년 8월 3주'''
+| ''미조사''
+| style="background:#ECEBFF;" | 30.7%
+|- align="center"
+! '''2022년 7월 3주'''
+| 32%
+| style="background:#ECEBFF;" | 33.3%
+! '''2023년 8월 2주'''
+| style="background:#FFEAEA;" | 35%
+| style="background:#FFEAEA;" | 38.3%
+! '''2024년 8월 4주'''
+| style="background:#ECEBFF;" | 27%
+| style="background:#ECEBFF;" | 30.0%
+|- align="center"
+! '''2022년 7월 4주'''
+| style="background:#ECEBFF;" | 28%
+| style="background:#ECEBFF;" | 33.1%
+! '''2023년 8월 3주'''
+| ''미조사''
+| style="background:#ECEBFF;" | 35.6%
+! '''2024년 8월 5주'''
+| style="background:#ECEBFF;" | 23%
+| style="background:#ECEBFF;" | 29.6%
+|- align="center"
+! '''2022년 8월 1주'''
+| style="background:#ECEBFF;" | 24%
+| style="background:#ECEBFF;" | 29.3%
+! '''2023년 8월 4주'''
+| style="background:#ECEBFF;" | 34%
+| style="background:#FFEAEA;" | 37.6%
+! 2024년 9월 1주'''
+| 23%
+| style="background:#FFEAEA;" | 29.9%
+|- align="center"
+! '''2022년 8월 2주'''
+| style="background:#FFEAEA;" | 25%
+| style="background:#FFEAEA;" | 30.4%
+! '''2023년 8월 5주'''
+| style="background:#ECEBFF;" | 33%
+| style="background:#ECEBFF;" | 35.4%
+! '''2024년 9월 2주'''
+| style="background:#ECEBFF;" | 20%
+| style="background:#ECEBFF;" | 27.0%
+|- align="center"
+! '''2022년 8월 3주'''
+| style="background:#FFEAEA;" | 28%
+| style="background:#FFEAEA;" | 32.2%
+! '''2023년 9월 1주'''
+| 33%
+| style="background:#FFEAEA;" | 36.7%
+! '''2024년 9월 3주'''
+| ''미조사''
+| style="background:#FFEAEA;" | 30.3%
+|- align="center"
+! '''2022년 8월 4주'''
+| style="background:#ECEBFF;" | 27%
+| style="background:#FFEAEA;" | 33.6%
+! '''2023년 9월 2주'''
+| style="background:#ECEBFF;" | 31%
+| style="background:#ECEBFF;" | 35.5%
+! '''2024년 9월 4주'''
+| style="background:#FFEAEA;" | 23%
+| style="background:#ECEBFF;" | 25.8%
+|- align="center"
+! '''2022년 9월 1주'''
+| 27%
+| style="background:#FFEAEA;" | 32.6%
+! '''2023년 9월 3주'''
+| style="background:#FFEAEA;" | 32%
+| style="background:#FFEAEA;" | 37.8%
+! '''2024년 10월 1주'''
+| ''미조사''
+| style="background:#FFEAEA;" | 27.9%
+|- align="center"
+! '''2022년 9월 2주'''
+| | <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석" />
+| style="background:#FFEAEA;" | 34.4%
+! '''2023년 9월 4주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석" />
+| style="background:#ECEBFF;" | 36.0%
+! '''2024년 10월 2주'''
+| ''미조사''
+| style="background:#ECEBFF;" | 25.8%
+|- align="center"
+! '''2022년 9월 3주'''
+| style="background:#FFEAEA;" | 33%
+| style="background:#FFEAEA;" | 34.6%
+! '''2023년 10월 1주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="추석" />
+| style="background:#FFEAEA;" | 37.7%
+! 2024년 10월 3주'''
+| style="background:#ECEBFF;" | 22%
+| style="background:#ECEBFF;" | 24.1%
+|- align="center"
+! '''2022년 9월 4주'''
+| style="background:#ECEBFF;" | 28%
+| style="background:#ECEBFF;" | 31.2%
+! '''2023년 10월 2주'''
+| style="background:#FFEAEA;" | 33%
+| style="background:#ECEBFF;" | 34.0%
+! '''2024년 10월 4주'''
+| style="background:#ECEBFF;" | 20%
+| style="background:#FFEAEA;" | 24.6%
+|- align="center"
+! '''2022년 9월 5주'''
+| style="background:#ECEBFF;" | 24%
+| <small>''<span style="color:gray">미조사</span>''</small>
+! '''2023년 10월 3주'''
+| style="background:#ECEBFF;" | 30%
+| style="background:#ECEBFF;" | 32.5%
+! '''2024년 10월 5주'''
+| style="background:#ECEBFF;" | 17%
+| style="background:#ECEBFF;" | 22.4%
+|- align="center"
+! '''2022년 10월 1주'''
+| style="background:#FFEAEA;" | 29%
+| style="background:#FFEAEA;" | 32.0%
+! '''2023년 10월 4주'''
+| style="background:#FFEAEA;" | 33%
+| style="background:#FFEAEA;" | 35.7%
+! '''2024년 11월 1주'''
+| style="background:#FFEAEA;" | 19%
+| style="background:#ECEBFF;" | 22.3%
+|- align="center"
+! '''2022년 10월 2주'''
+| style="background:#ECEBFF;" | 28%
+| style="background:#FFEAEA;" | 33.1%
+! '''2023년 11월 1주'''
+| style="background:#FFEAEA;" | 34%
+| style="background:#FFEAEA;" | 36.8%
+! '''2024년 11월 2주'''
+| style="background:#FFEAEA;" | 20%
+| style="background:#FFEAEA;" | 23.7%
+|- align="center"
+! '''2022년 10월 3주'''
+| style="background:#ECEBFF;" | 27%
+| style="background:#ECEBFF;" | 32.9%
+! '''2023년 11월 2주'''
+| style="background:#FFEAEA;" | 36%
+| style="background:#ECEBFF;" | 34.7%
+! '''2024년 11월 3주'''
+| 20%
+| style="background:#FFEAEA;" | 25.7%
+|- align="center"
+! '''2022년 10월 4주'''
+| style="background:#FFEAEA;" | 30%
+| style="background:#FFEAEA;" | 35.7%
+! '''2023년 11월 3주'''
+| style="background:#ECEBFF;" | 34%
+| style="background:#FFEAEA;" | 35.6%
+! '''2024년 11월 4주
+| style="background:#ECEBFF;" | 19%
+| style="background:#ECEBFF;" | 25.0%
+|- align="center"
+! '''2022년 11월 1주'''
+| style="background:#ECEBFF;" | 29%
+| style="background:#ECEBFF;" | 34.2%
+! '''2023년 11월 4주'''
+| style="background:#ECEBFF;" | 33%
+| style="background:#FFEAEA;" | 38.1%
+! '''2024년 12월 1주'''
+| style="background:#ECEBFF;" | 16%
+| style="background:#ECEBFF;" | <span style="color:blue">'''17.3%'''</span>
+|- align="center"
+! '''2022년 11월 2주'''
+| style="background:#FFEAEA;" | 30%
+| style="background:#FFEAEA;" | 34.6%
+! '''2023년 11월 5주'''
+| style="background:#ECEBFF;" | 32%
+| style="background:#ECEBFF;" | 37.5%
+! 2024년 12월 2주'''
+| style="background:#ECEBFF;" | <span style="color:blue">'''11%'''</span>
+| style="background:#ECEBFF;" | 17.3%
+|- align="center"
+! '''2022년 11월 3주'''
+| style="background:#ECEBFF;" | 29%
+| style="background:#ECEBFF;" | 33.4%
+! '''2023년 12월 1주'''
+| 32%
+| style="background:#ECEBFF;" | 37.4%
+! '''2024년 12월 3주'''
+| <small>''<span style="color:gray">미조사</span>''</small><ref>탄핵소추로 인한 여론조사 공표 금지 기간</ref>
+|<small>''<span style="color:gray">미조사</span>''</small><ref>탄핵소추로 인한 여론조사 공표 금지 기간</ref>
+|- align="center"
+! '''2022년 11월 4주'''
+| style="background:#FFEAEA;" | 30%
+| style="background:#FFEAEA;" | 36.4%
+! '''2023년 12월 2주'''
+| style="background:#ECEBFF;" | 31%
+| style="background:#ECEBFF;" | 36.3%
+|- align="center"
+! '''2022년 12월 1주'''
+| style="background:#FFEAEA;" | 31%
+| style="background:#FFEAEA;" | 38.9%
+! '''2023년 12월 3주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="연말" />
+| 36.3%
+|- align="center"
+! '''2022년 12월 2주'''
+| style="background:#FFEAEA;" | 33%
+| style="background:#ECEBFF;" | 38.4%
+! '''2023년 12월 4주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="연말" />
+| style="background:#FFEAEA;" | 37.2%
+|- align="center"
+! '''2022년 12월 3주'''
+| style="background:#FFEAEA;" | 36%
+| style="background:#FFEAEA;" | 41.1%
+! '''2024년 1월 1주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="연말" />
+| style="background:#ECEBFF;" |35.7%
+|- align="center"
+! '''2022년 12월 4주'''
+| rowspan="2" | <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="연말" />
+| style="background:#FFEAEA;" | 41.2%
+! '''2024년 1월 2주'''
+| style="background:#FFEAEA;" | 33%
+| style="background:#FFEAEA;" | 36.3%
+|- align="center"
+! '''2022년 12월 5주'''
+| style="background:#ECEBFF;" | 40.0%
+! '''2024년 1월 3주'''
+| style="background:#ECEBFF;" | 32%
+| style="background:#FFEAEA;" | 36.8%
+|- align="center"
+! '''2023년 1월 1주'''
+| style="background:#FFEAEA;" | 37%
+| style="background:#FFEAEA;" | 40.9%
+! '''2024년 1월 4주'''
+| style="background:#ECEBFF;" | 31%
+| style="background:#ECEBFF;" | 36.2%
+|- align="center"
+! '''2023년 1월 2주'''
+| style="background:#ECEBFF;" | 35%
+| style="background:#ECEBFF;" | 39.3%
+! '''2024년 2월 1주'''
+| style="background:#ECEBFF;" | 29%
+| style="background:#FFEAEA;" | 37.3%
+|- align="center"
+! '''2023년 1월 3주'''
+| style="background:#FFEAEA;" | 36%
+| style="background:#ECEBFF;" | 38.7%
+! '''2024년 2월 2주'''
+|<div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="설날" />
+| style="background:#FFEAEA;" | 39.2%
+|- align="center"
+! '''2023년 1월 4주'''
+| <div style="text-align: center;"><small>''<span style="color:gray">미조사</span>''</small></div><ref group="내용" name="설날" />
+| style="background:#ECEBFF;" | 37.0%
+! '''2024년 2월 3주'''
+| style="background:#FFEAEA;" | 33%
+| style="background:#FFEAEA;" | 39.5%
+|- align="center"
+! '''2023년 2월 1주'''
+| style="background:#ECEBFF;" | 34%
+| style="background:#FFEAEA;" | 39.3%
+! '''2024년 2월 4주'''
+| style="background:#FFEAEA;" | 34%
+| style="background:#FFEAEA;" | 41.9%
+|- align="center"
+! '''2023년 2월 2주'''
+| style="background:#ECEBFF;" | 32%
+| style="background:#ECEBFF;" | 36.9%
+! '''2024년 2월 5주'''
+| style="background:#FFEAEA;" | 39%
+| style="background:#ECEBFF;" | 41.1%
+|- align="center"
+! '''2023년 2월 3주'''
+| style="background:#FFEAEA;" | 35%
+| style="background:#FFEAEA;" | 40.4%
+! '''2024년 3월 1주'''
+| 39%
+| style="background:#ECEBFF;" | 40.2%
+|- align="center"
+! '''2023년 2월 4주'''
+| style="background:#FFEAEA;" | 37%
+| 40.4%
+! '''2024년 3월 2주'''
+| style="background:#ECEBFF;" | 36%
+| style="background:#ECEBFF;" | 38.6%
+|- align="center"
+! '''2023년 3월 1주'''
+| style="background:#ECEBFF;" | 36%
+| style="background:#FFEAEA;" | 42.9%
+! '''2024년 3월 3주'''
+| style="background:#ECEBFF;" | 34%
+| style="background:#ECEBFF;" | 36.5%
+|- align="center"
+! '''2023년 3월 2주'''
+| style="background:#ECEBFF;" | 34%
+| style="background:#ECEBFF;" | 38.9%
+! '''2024년 3월 4주'''
+| 34%
+| style="background:#ECEBFF;" | 36.3%
+|- align="center"
+! '''2023년 3월 3주'''
+| style="background:#ECEBFF;" | 33%
+| style="background:#ECEBFF;" | 36.8%
+! '''2024년 3월 5주'''
+| ''미조사''
+| ''미조사''
+|- align="center"
+! '''2023년 3월 4주'''
+| style="background:#FFEAEA;" | 34%
+| style="background:#ECEBFF;" | 36.0%
+! '''2024년 4월 1주'''
+| ''미조사''
+| style="background:#FFEAEA;" | 38.0%
+|- align="center"
+! '''2023년 3월 5주'''
+| style="background:#ECEBFF;" | 30%
+| style="background:#FFEAEA;" | 36.7%
+! '''2024년 4월 2주'''
+| ''미조사''
+| style="background:#ECEBFF;" | 32.6%
+|- align="center"
+! '''2023년 4월 1주'''
+| style="background:#FFEAEA;" | 31%
+| style="background:#ECEBFF;" | 36.4%
+! '''2024년 4월 3주'''
+| style="background:#ECEBFF;" | 23%
+| style="background:#ECEBFF;" | 32.3%
+|- align="center"
+! '''2023년 4월 2주'''
+| style="background:#ECEBFF;" | 27%
+| style="background:#ECEBFF;" | 33.6%
+! 2024년 4월 4주'''
+| style="background:#ECEBFF;" | 24%
+| style="background:#ECEBFF;" | 30.2%
+|- align="center"
+! '''2023년 4월 3주'''
+| style="background:#FFEAEA;" | 31%
+| style="background:#ECEBFF;" | 32.6%
+! '''2024년 5월 1주'''
+| ''미조사''
+| style="background:#FFEAEA;" | 30.3%
+|- align="center"
+! '''2023년 4월 4주'''
+| style="background:#ECEBFF;" | 30%
+| style="background:#FFEAEA;" | 34.5%
+! '''2024년 5월 2주'''
+| 24%
+| style="background:#FFEAEA;" | 30.6%
+|- align="center"
+! '''2023년 5월 1주'''
+| style="background:#FFEAEA;" | 33%
+| style="background:#FFEAEA;" | 34.6%
+! '''2024년 5월 3주'''
+| ''미조사''
+| style="background:#FFEAEA;" | 31.4%
+|- align="center"
+! '''2023년 5월 2주'''
+| style="background:#FFEAEA;" | 35%
+| style="background:#FFEAEA;" | 36.8%
+! '''2024년 5월 4주'''
+| style="background:#ECEBFF;" | 24%
+| style="background:#ECEBFF;" | 30.3%
+|- align="center"
+! '''2023년 5월 3주'''
+| style="background:#FFEAEA;" | 37%
+| style="background:#FFEAEA;" | 39.0%
+! '''2024년 5월 5주'''
+| style="background:#ECEBFF;" | 21%
+| style="background:#FFEAEA;" | 30.6%
+|- align="center"
+! '''2023년 5월 4주
+| style="background:#ECEBFF;" | 36%
+| style="background:#FFEAEA;" | 40.0%
+! '''2024년 6월 1주'''
+| ''미조사''
+| style="background:#ECEBFF;" | 31.5%
+|}
+
+==== 주요 분야별 정책 평가 ====
+조사 방법을 비롯한 자세한 내용은 중앙선거여론조사심의위원회 홈페이지를 통해 확인할 수 있다.<ref>[http://www.nesdc.go.kr/portal/bbs/B0000005/list.do?menuNo=200467 중앙선거여론조사심의위원회 홈페이지]</ref>
+{| class="wikitable" style="font-size:97%;"
+|- align="center"
+! rowspan="3" | 조사 기간
+! 경제
+! 부동산
+! 복지
+! 교육
+! 대북
+! 외교
+! 공직자 인사
+! rowspan="3" | 조사 기간
+! 코로나19 대응
+|- align="center"
+! colspan="7" | 긍정률
+! 긍정률
+|- align="center"
+! colspan="7" | [[한국갤럽]]<ref name="한국갤럽"/>
+! [[한국갤럽]]<ref name="한국갤럽"/>
+|- align="center"
+! 2022년 8월 3주
+| 24%
+| 30%
+| <span style="color:blue">'''27%'''</span>
+| <span style="color:blue">'''11%'''</span>
+| 34%
+| 29%
+| 16%
+! 2022년 7월 2주
+| <span style="color:blue">'''41%'''</span>
+|- align="center"
+! 2022년 11월 1주
+| 21%
+| <span style="color:red">'''31%'''</span>
+| 27%
+| 17%
+| 33%
+| <span style="color:blue">'''25%'''</span>
+| 19%
+! 2022년 11월 1주
+| 43%
+|- align="center"
+! 2023년 2월 4주
+| <span style="color:red">'''29%'''</span>
+| 31%<ref>2023년 1월 2주의 조사 결과이다.</ref>
+| 33%
+| 23%
+| <span style="color:red">'''41%'''</span>
+| 34%
+| <span style="color:red">'''23%'''</span>
+! 2023년 2월 1주
+| <span style="color:red">'''57%'''</span>
+|- align="center"
+! 2023년 4월 4주
+| 25%
+| 27%<ref>2023년 4월 2주의 조사 결과이다.</ref>
+| 33%
+| 23%
+| 35%
+| 27%
+| 19%
+|- align="center"
+! 2023년 8월 2주
+| 27%
+| 31%<ref>2023년 7월 1주의 조사 결과이다.</ref>
+| <span style="color:red">'''37%'''</span>
+| 23%
+| 40%
+| 36%
+| 19%
+|- align="center"
+! 2023년 11월 1주
+| 25%
+| 26%
+| 33%
+| 24%
+| 36%
+| <span style="color:red">'''40%'''</span>
+| 17%
+|- align="center"
+! 2024년 2월 1주
+| 22%
+| 25%
+| 37%
+| 23%
+| 35%
+| 33%
+| 19%
+|- align="center"
+! 2024년 5월 2주
+| 19%
+| 23%
+| 31%
+| <span style="color:red">'''27%'''</span>
+| 33%
+| 30%
+| 14%
+|- align="center"
+! 2024년 11월 1주
+| <span style="color:blue">'''15%'''</span>
+| <span style="color:blue">'''17%'''</span>
+| 30%
+| 17%
+| <span style="color:blue">'''26%'''</span>
+| 27%
+| <span style="color:blue">'''10%'''</span>
+|}
+
+== 각주 ==
+=== 내용주 ===
+{{각주|group=내용}}
+
+=== 참조주 ===
+{{각주}}
+
+== 외부 링크 ==
+{{대한민국의 역대 대통령}}
+{{위키데이터 속성 추적}}
+
+[[분류:대한민국의 대통령|*]]
