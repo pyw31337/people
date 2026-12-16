@@ -275,7 +275,7 @@ async function privateSection(person) {
   try { data = await privateFetch('/private/person?' + new URLSearchParams({ id: person.id, name: person.name })); } catch { data = null; }
   if (!data) {
     return { id: 's-private', title: '비공개 원장', icon: 'lock', count: '비공개', html:
-      `<div class="arow"><time>${lock}비공개</time><span class="arow-t">재산 · 범죄 · 체납 · 가족 원장은 로그인하면 볼 수 있는 정보입니다.</span><span class="arow-p">머리말의 [로그인]으로 들어오시면 같은 자리에 표시됩니다.</span></div>` };
+      `<p class="src">${lock}<b>비공개</b> · 재산 · 범죄 · 체납 · 가족 원장은 로그인하면 볼 수 있는 정보입니다. 머리말의 [로그인]으로 들어오시면 같은 자리에 표시됩니다.</p>` };
   }
   const facts = data.facts || {};
   const parts = [];
