@@ -12,6 +12,18 @@ def item(title, day="2024-04-22", source="연합뉴스", link=None):
     return {"title": title, "date": day, "source": source, "link": link or f"https://news.example/{hash(title) & 0xffff}"}
 
 
+def name_noise() -> None:
+    for bad in ("한국판", "신상정보", "여대생", "김모씨", "방화범", "정인이", "윤성여", "조두순", "문신남", "현재"):
+        assert not cc.valid_name(bad), bad
+    for good in ("정유정", "김레아", "양광준", "박대성"):
+        assert cc.valid_name(good), good
+    links = {"a": {"label": "a", "url": "https://a.example", "date": "2026-01-01"}, "b": {"label": "b", "url": "https://b.example", "date": "2026-01-02"}}
+    g = {"name": "김훈", "links": links, "ages": [None], "dates": ["2026-01-01"], "titles": []}
+    assert cc.summarize_group(g) is None          # 두 글자 이름은 나이와 함께 보도된 경우만
+    g["ages"] = [44]
+    assert cc.summarize_group(g)["name"] == "김훈"
+
+
 def main():
     # 이름·나이 두 형태
     assert cc.names_in("이별통보 여친 흉기로 살해 26세 김레아…검찰, 머그샷 첫 공개") == [("김레아", 26)]
@@ -82,6 +94,7 @@ def main():
         assert not ({"photo", "mugshot", "victims", "address"} & set(c)), c["id"]
         assert all(p.get("qid", "").startswith("Q") for p in c["people"]), c["id"]
     assert not any("sexoffender" in json.dumps(c, ensure_ascii=False) for c in curated["cases"])
+    name_noise()
     print("crime parsers ok")
 
 

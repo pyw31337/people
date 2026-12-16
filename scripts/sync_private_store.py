@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import os
 import sys
 from pathlib import Path
@@ -96,13 +97,16 @@ def records() -> list[dict]:
 
     # 신상공개 피의자·피고인(로그인 전용). 연도별 키로 나눠 일일 실행이 올해·작년만 바꿔도 다른 해는 그대로 둔다.
     crime = load("crime_disclosures.json") or {}
-    index = []
-    for year, rows in sorted((crime.get("years") or {}).items()):
+    # 색인에는 2010년부터 올해까지 모든 해를 싣는다. 이번 실행이 모으지 않은 해는 count가 null(화면이 키를 직접 읽는다) —
+    # 일일 실행(올해·작년만)이 색인을 덮어써도 다른 해가 화면에서 사라지지 않게.
+    collected = {str(y): rows for y, rows in (crime.get("years") or {}).items()}
+    index = [{"year": str(y), "count": None} for y in range(2010, time.localtime().tm_year + 1) if str(y) not in collected]
+    for year, rows in sorted(collected.items()):
         rows = [r for r in rows if isinstance(r, dict) and r.get("name")]
         index.append({"year": str(year), "count": len(rows)})
         out.append({"key": f"id:crime-disclosures-{year}", "kind": "crime", "src": "신상공개 보도 목록 · 로그인 전용",
                     "items": rows[:200]})
-    if index:
+    if collected:
         out.append({"key": "id:crime-disclosures-index", "kind": "crime", "src": "신상공개 연도별 색인",
                     "items": [{"years": index, "updated": crime.get("updated", "")}]})
     for name, label in (("unverified", "위키백과 등재 · 확정 미확인"), ("sensitive", "위키데이터 성범죄 유죄")):

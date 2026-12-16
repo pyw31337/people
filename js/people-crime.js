@@ -173,7 +173,7 @@ async function renderDisclosed() {
   if (!account) { body.replaceChildren(lockCard()); return; }
   body.replaceChildren(element('p', '비공개 기록을 불러오는 중…', 'quiet'));
   const [index, unverified, sensitive] = await Promise.all([fetchKey('crime-disclosures-index'), fetchKey('crime-unverified'), fetchKey('crime-sensitive')]);
-  const years = (index[0]?.years || []).filter((y) => y.count).map((y) => y.year).sort().reverse();
+  const years = (index[0]?.years || []).filter((y) => y.count !== 0).map((y) => y.year).sort().reverse();
   body.replaceChildren();
   const note = element('p', '유죄 판결이 확정될 때까지는 무죄로 추정됩니다. 재판 단계와 형량은 보도 제목에서 자동으로 읽은 것이므로 출처 원문으로 확인해 주세요. 피해자 정보와 미성년자는 싣지 않습니다.', 'crime-presume');
   body.append(note);
@@ -191,6 +191,7 @@ async function renderDisclosed() {
     const lists = await Promise.all(batch.map((y) => fetchKey('crime-disclosures-' + y)));
     batch.forEach((y, i) => {
       const rows = lists[i];
+      if (!rows.length) return;
       const sec = element('section', null, 'crime-year');
       sec.append(element('h3', y + '년 · ' + rows.length + '명', 'num'));
       const ol = element('ol', null, 'crime-disc-list');
@@ -199,6 +200,7 @@ async function renderDisclosed() {
       yearsBox.append(sec);
     });
     more.hidden = shown >= years.length;
+    if (!more.hidden && !yearsBox.children.length) await loadNext();
   };
   more.addEventListener('click', loadNext);
   body.append(moreWrap);
