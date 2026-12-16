@@ -344,5 +344,13 @@ const NB = (() => {
   const ym = t => { const d = String(t).slice(0, 7).split('-'); return `${d[0]}년 ${+d[1]}월`; };
   const load = (u, options) => fetch(u, options).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   const openAll = () => { if (/[?&]open=1/.test(location.search)) document.querySelectorAll('.exp').forEach(x => { x.classList.add('is-open'); x.querySelector('.exp-b').setAttribute('aria-expanded', true); x.querySelector('.exp-c').hidden = false; }); };
+  /* 인물 사진 링크가 깨지면 깨진 아이콘 대신 기본 사람 아이콘으로 바꾼다(전 화면 공통). */
+  if (typeof document !== 'undefined') document.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG' || !img.closest('.pchip, .arow-img, .rt-n, .pc-ph, .av')) return;
+    const holder = document.createElement('span'); holder.className = 'pchip-av'; holder.innerHTML = ic('user');
+    img.replaceWith(holder);
+  }, true);
+
   return { articleTip, ptl, ticks, href, gz, shard, RAW, BASE, swon, mini, table, grouper, more, HCAT, hrow, ym, toc, spy, vstack, span, gantt, rtree, agroup, esc, cleanText, ic, num, won, eok1, dot, md, ymd, dayLabel, titleClean, EVG, EVI, FILTERS, ERAS, yearOf, sh, facts, stat, exp, seg, pchip, arow, acard, quote, tl, tlItem, era, hbars, vbars, stack, spark, donut, assetParts, voteParts, bind, load, openAll };
 })();
