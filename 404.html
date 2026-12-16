@@ -60,5 +60,19 @@
   <ul><li><a href="/people/people.html">인물</a></li><li><a href="/people/orgs.html">기업</a></li><li><a href="/people/">관계</a></li></ul>
   <footer>렛츠피플 · 잘못된 주소라면 이전 링크를 사용했을 수 있습니다.</footer>
 </main>
+
+<script>
+/* 서비스워커 등록 — /people/ 스코프. <base href="../../"> 가 붙은 프로필·작품 페이지에서도 document.baseURI 기준으로 같은 워커를 찾는다. */
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  var go = function () {
+    try {
+      var base = document.baseURI || location.href;
+      navigator.serviceWorker.register(new URL('sw.js', base).href, { scope: new URL('./', base).href }).catch(function () {});
+    } catch (e) {}
+  };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
+</script>
 </body>
 </html>

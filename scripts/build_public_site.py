@@ -2889,6 +2889,8 @@ def build(output, commit, spotlight=True, quick=False):
         copy_newsboard_bundle(output)
         write_bio_events(output, profiles, aliases)
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
+    # 서비스워커도 배포 산출물 루트에 포함한다(이전에는 로컬에만 있고 라이브 /people/sw.js 가 404였다, 2026-12-17)
+    shutil.copyfile(ROOT / "sw.js", output / "sw.js")
     # search-index.json은 묵은 스냅샷을 복사하지 않는다 — 아래 검색 색인 단계에서
     # 본문 검색과 같은 인물 목록으로 새로 만든다.
     (output / "css").mkdir(exist_ok=True)
