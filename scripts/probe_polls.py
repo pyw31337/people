@@ -14,11 +14,15 @@ for q in ["대통령 선거 여론조사", "차기 대통령 선거 여론조사
     hits = get({"action": "query", "list": "search", "srsearch": q, "srlimit": 8})["query"]["search"]
     print("검색", q, "->", [h["title"] for h in hits])
 
-titles = sys.argv[1:] or []
+titles = [t for t in sys.argv[1:] if t] or ["대한민국 제22대 대통령 선거"]
 for t in titles:
     page = get({"action": "parse", "page": t, "prop": "wikitext|sections"})
+    if "parse" not in page:
+        print("없음", t, page); continue
     wt = page["parse"]["wikitext"]
     print("==", t, len(wt), "bytes; 표", wt.count("{|"), "개")
     print([s["line"] for s in page["parse"]["sections"]][:40])
     i = wt.find("{|")
-    print(wt[i:i + 2500])
+    print(wt[i:i + 3000])
+    j = wt.find("여론조사")
+    print("--- 여론조사 첫 언급", j, wt[max(0,j-200):j+400])
