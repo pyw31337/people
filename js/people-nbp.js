@@ -176,7 +176,7 @@ function mergeRel(person, news) {
   const labels = { ...(news.L || {}) };
   for (const [key, label] of Object.entries(ledger.labels)) {
     const prev = labels[key];
-    labels[key] = [label[0], 'family', label[2], (prev && prev[3]) || label[3] || null,
+    labels[key] = [label[0], (prev && prev[1]) || 'family', label[2], (prev && prev[3]) || label[3] || null,
       prev && prev[4] != null ? prev[4] : label[4]];
   }
   const ledgerIds = new Set(ledger.rel.map((row) => row[0]));

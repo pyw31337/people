@@ -33,7 +33,7 @@
           B.L = B.L || {};
           for (const [key, label] of Object.entries(v)) {
             const prev = B.L[key];
-            B.L[key] = [label[0], 'family', label[2], (prev && prev[3]) || label[3] || null,
+            B.L[key] = [label[0], (prev && prev[1]) || 'family', label[2], (prev && prev[3]) || label[3] || null,
               prev && prev[4] != null ? prev[4] : label[4]];
           }
         } else if (k === 'rel') {
