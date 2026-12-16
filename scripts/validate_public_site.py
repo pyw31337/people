@@ -170,7 +170,7 @@ def verify(root):
 
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
-    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html",
+    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js",
                 "js/people-orgs.js", "js/people-org.js", "js/people-work.js", "js/people-taste.js", "js/mobile-320-p1p2.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
                 "assets/nbp/tokens.css", "assets/nbp/components.css", "assets/nbp/icons.js", "assets/nbp/lib.js", "assets/nbp/person.js",
                 "manifest.webmanifest", "search-index.json", "sitemap.xml", "assets/people.svg",
@@ -228,7 +228,7 @@ def verify(root):
                       f"Invalid exact name result: {row[0]}")
                 exact_people.add(row[0])
     check(exact_people == indexed, "Exact index and profile index differ")
-    canonical_urls = {SITE_URL, *work_urls, *(SITE_URL + name for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html"))}
+    canonical_urls = {SITE_URL, *work_urls, *(SITE_URL + name for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html"))}
     for pid, profile in profiles.items():
         if not profile.get("static_profile"):
             continue
@@ -396,6 +396,39 @@ def verify(root):
             check(bool(firm.get("name")) and external(profile["career"].get("source")),
                   f"Career firm without a source: {profile['id']}")
     expected.update({"data/today.json", "data/capital.json", "data/careers.json"})
+
+    # 정치·여론: 공개 파일은 원문 주소를 갖고, 비율은 0~100, 프로필 연결은 공개 프로필만 가리킨다.
+    if (root / "data" / "politics" / "links.json").exists():
+        links = read("data/politics/links.json")
+        expected.add("data/politics/links.json")
+        check(all(pid in profiles for pid in links["members"].values()), "Politics member link to an unpublished profile")
+        check(all(pid in profiles for pid in links["names"].values()), "Politics name link to an unpublished profile")
+        for name in ("registry", "weekly", "presidents", "assembly"):
+            if (root / "data" / "politics" / f"{name}.json").exists():
+                expected.add(f"data/politics/{name}.json")
+        pct = lambda v: v is None or (isinstance(v, (int, float)) and 0 <= v <= 100)
+        if "data/politics/registry.json" in expected:
+            for poll in read("data/politics/registry.json")["polls"]:
+                check(poll["url"].startswith("https://www.nesdc.go.kr/"), f"Poll without an NESDC link: {poll.get('ntt')}")
+        if "data/politics/weekly.json" in expected:
+            for week in read("data/politics/weekly.json")["weeks"]:
+                check(week["url"].startswith("https://www.nesdc.go.kr/"), "Weekly poll summary without a source")
+                for poll in week["polls"]:
+                    check(len(poll["values"]) == len(week["parties"]) and all(map(pct, poll["values"])),
+                          f"Invalid party support row: {poll.get('reg')}")
+        if "data/politics/presidents.json" in expected:
+            pres = read("data/politics/presidents.json")
+            for p in pres["presidents"]:
+                check(len(p["quarters"]) <= 20 and all(pct(q["pos"]) and pct(q["neg"]) for q in p["quarters"]),
+                      f"Invalid presidential approval row: {p.get('name')}")
+        for item in links["series"]:
+            expected.add(item["file"])
+            for rnd in read(item["file"])["rounds"]:
+                check(rnd["url"].startswith("https://www.nesdc.go.kr/"), f"Poll round without a source: {rnd.get('ntt')}")
+                for table in (rnd.get("approval"), rnd.get("candidates")):
+                    if table:
+                        check(table["rows"][0]["label"] == "전체", "Poll table without a total row")
+                        check(all(pct(v) for row in table["rows"] for v in row["values"]), "Poll value out of range")
 
     # 기업·단체 원장: 색인의 모든 조직에 상세 파일이 있고, 소속 인물은 공개 프로필 ID만 가리킨다.
     org_index = read("data/orgs/index.json")

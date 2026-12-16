@@ -293,6 +293,15 @@ async function runOnce(attempt) {
     await page.waitForFunction(() => new URLSearchParams(location.search).get('id') === 'wd-Q21001', { timeout: READY_TIMEOUT });
     assert.equal((await page.locator('#rel-current b').innerText()).trim(), '문재인');
 
+    /* ── politics: poll infographics and the Assembly roster render from data/politics ── */
+    await goto(page, base + 'politics.html');
+    await page.locator('#asm-list .pol-member').first().waitFor({ timeout: READY_TIMEOUT });
+    assert.ok(await page.locator('#asm-list .pol-member').count() >= 10, 'assembly members are listed');
+    assert.ok(await page.locator('#approval-body .pol-kpi').count() === 3, 'approval shows positive, negative and unknown');
+    assert.ok(await page.locator('#pres-chart svg path.ln').count() >= 5, 'presidential comparison chart is drawn');
+    assert.ok(await page.locator('#reg-list .pol-reg').count() >= 5, 'registered polls are listed');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, 'politics page does not overflow');
+
     /* ── capital: DART filings, holding ratios and estimated valuation ── */
     await goto(page, base + 'capital.html');
     await page.locator('#cap-list .cap-row').first().waitFor({ timeout: READY_TIMEOUT });

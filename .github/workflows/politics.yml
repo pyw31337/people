@@ -1,0 +1,56 @@
+name: Politics & polls (NESDC · Gallup · Assembly)
+
+# 중앙선거여론조사심의위원회 등록 여론조사·주간 주요 데이터·추적 조사 결과분석 PDF, 한국갤럽 역대 대통령 직무 평가,
+# 현직 국회의원 입법·표결·재산(뉴스보드 politicians 브랜치)을 모아 data/politics 에 커밋한다.
+# 결과분석 PDF는 공표 24~48시간 뒤에 열리므로 하루 두 번 돈다. 키는 필요 없다.
+on:
+  workflow_dispatch:
+    inputs:
+      backfill:
+        description: '과거 글까지 깊게 받기(처음 한 번)'
+        type: boolean
+        default: false
+      only:
+        description: '일부 단계만(registry,weekly,series,gallup,assembly)'
+        default: 'registry,weekly,series,gallup,assembly'
+  schedule:
+    - cron: '10 22 * * *'   # 07:10 KST
+    - cron: '10 9 * * *'    # 18:10 KST
+
+permissions:
+  contents: write
+
+concurrency:
+  group: people-politics
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install poppler (pdftotext)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - name: Test parsers
+        run: python3 tests/test_politics.py
+      - name: Collect politics data
+        run: |
+          python3 scripts/collect_politics.py --only "${{ inputs.only || 'registry,weekly,series,gallup,assembly' }}" ${{ inputs.backfill && '--backfill' || '' }}
+      - name: Commit data/politics
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data/politics
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(politics): 여론조사·국회 자료 수집 $(date -u +'%Y-%m-%d %H:%M')"
+            for attempt in 1 2 3; do
+              git pull --rebase -X ours origin main && git push origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true
+              sleep $((attempt * 5))
+              [ "$attempt" = 3 ] && exit 1
+            done
+          fi

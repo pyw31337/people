@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko" data-lets-app="people" data-lets-nobell>
+<head>
+<script>window.LETS_SEARCH={more:'people.html?q={q}'};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="대통령 국정운영 평가, 역대 대통령 같은 시기 지지율, 차기 대선 후보 적합도, 정당 지지도와 국회의원별 입법·표결·재산을 공식 원문과 함께 봅니다.">
+  <link rel="canonical" href="https://pyw31337.github.io/people/politics.html">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/nbp/tokens.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/lets-design-system.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/people.css?v=__BUILD__">
+  <title>정치 · 여론 · 렛츠피플</title>
+  <script type="module" src="js/people-politics.js?v=__BUILD__"></script>
+  <script>
+    window.__errors = [];
+    addEventListener('error', (event) => window.__errors.push(String(event.message)));
+    addEventListener('unhandledrejection', (event) => window.__errors.push('rejection: ' + String(event.reason)));
+  </script>
+<!-- brand:brand-2026-12-07 -->
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠피플">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="렛츠피플 · 인물로 읽는 오늘">
+<meta property="og:description" content="오늘 보도에 오른 인물과 그 이유. 이름·관계·지분으로 이어 읽는 인물 백과사전.">
+<meta property="og:url" content="https://pyw31337.github.io/people/">
+<meta property="og:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="렛츠피플 — 오늘 보도에 오른 인물과 그 이유. 이름·관계·지분으로 이어 읽는 인물 백과사전.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="렛츠피플 · 인물로 읽는 오늘">
+<meta name="twitter:description" content="오늘 보도에 오른 인물과 그 이유. 이름·관계·지분으로 이어 읽는 인물 백과사전.">
+<meta name="twitter:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- /brand:brand-2026-12-07 -->
+<link rel="stylesheet" href="css/mobile-320-p1p2.css"> </head>
+<body data-page="politics">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="lp-head">
+    <div class="wrap lp-head-in">
+      <a class="lp-brand" href="./" aria-label="렛츠피플 홈"><img class="brand-sym" src="assets/favicon-64.png" alt="" width="22" height="22" decoding="async"><b>Lets</b>People<i>.</i></a>
+      <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html">인물</a><a href="orgs.html">기업</a><a href="relations.html">관계</a><a href="capital.html">지분</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="band hero-band" aria-labelledby="politics-heading">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>정치 · 여론</p>
+      <h1 class="hero-title" id="politics-heading">숫자로 읽는 정치</h1>
+      <p class="cap-note" id="pol-note">중앙선거여론조사심의위원회에 등록된 여론조사와 국회 공개 자료를 같은 인물 ID로 잇습니다.</p>
+      <nav class="pol-jump" aria-label="이 화면의 절"><a href="#approval">국정운영 평가</a><a href="#presidents">역대 대통령</a><a href="#candidates">차기 대선 적합도</a><a href="#parties">정당 지지도</a><a href="#assembly">국회의원</a><a href="#registry">등록 여론조사</a></nav>
+    </section>
+
+    <section class="cap-section pol-section" id="approval" aria-labelledby="pol-approval-heading">
+      <div class="band-head">
+        <p class="eyebrow">대통령 국정운영 평가</p>
+        <h2 id="pol-approval-heading">국정운영, 잘하고 있나</h2>
+        <p class="pol-meta num" id="approval-meta"></p>
+      </div>
+      <div class="pol-approval" id="approval-body"><p class="quiet">조사 결과를 불러오는 중입니다.</p></div>
+      <div class="pol-chart-head"><h3>국정운영 평가 추이</h3><p class="pol-meta num" id="approval-trend-meta"></p></div>
+      <div class="pol-chart" id="approval-trend"></div>
+      <ul class="pol-segments" id="approval-segments"></ul>
+    </section>
+
+    <section class="cap-section pol-section" id="presidents" aria-labelledby="pol-pres-heading">
+      <div class="band-head">
+        <p class="eyebrow">역대 대통령 같은 시기</p>
+        <h2 id="pol-pres-heading">취임 후 같은 분기, 역대 대통령은</h2>
+        <p class="pol-meta" id="pres-meta"></p>
+      </div>
+      <div class="pol-pres" id="pres-body"><p class="quiet">한국갤럽 자료를 불러오는 중입니다.</p></div>
+      <div class="pol-chart-head"><h3>재임 분기별 직무 긍정률</h3><div class="pol-legend" id="pres-legend" role="group" aria-label="대통령 선택"></div></div>
+      <div class="pol-chart" id="pres-chart"></div>
+      <ul class="pol-notes" id="pres-notes"></ul>
+    </section>
+
+    <section class="cap-section pol-section" id="candidates" aria-labelledby="pol-cand-heading">
+      <div class="band-head">
+        <p class="eyebrow">차기 대선 후보 적합도</p>
+        <h2 id="pol-cand-heading">다음 대선, 누가 적합한가</h2>
+        <p class="pol-meta num" id="cand-meta"></p>
+      </div>
+      <ol class="pol-cands" id="cand-top"><li class="quiet">조사 결과를 불러오는 중입니다.</li></ol>
+      <div class="pol-chart-head"><h3>응답층별 적합도</h3><p class="pol-meta">가중 사례수 기준 · 단위 %</p></div>
+      <div class="pol-seg-bars" id="cand-segments"></div>
+    </section>
+
+    <section class="cap-section pol-section" id="parties" aria-labelledby="pol-party-heading">
+      <div class="band-head">
+        <p class="eyebrow">정당 지지도</p>
+        <h2 id="pol-party-heading">주간 등록 조사로 본 정당 지지도</h2>
+        <p class="pol-meta" id="party-meta"></p>
+      </div>
+      <div class="pol-chart" id="party-chart"></div>
+      <div class="pol-legend" id="party-legend"></div>
+      <div class="pol-table-wrap"><table class="pol-table num" id="party-table"></table></div>
+    </section>
+
+    <section class="cap-section pol-section" id="assembly" aria-labelledby="pol-asm-heading">
+      <div class="band-head">
+        <p class="eyebrow">제22대 국회의원</p>
+        <h2 id="pol-asm-heading">의원별 입법 · 표결 · 재산</h2>
+        <p class="pol-meta" id="asm-meta"></p>
+      </div>
+      <div class="cap-tools">
+        <label class="sr-only" for="asm-query">의원 이름·지역 검색</label>
+        <input type="search" id="asm-query" placeholder="의원 이름 · 지역구 · 위원회" maxlength="60" autocomplete="off">
+        <label class="sr-only" for="asm-party">정당</label>
+        <select id="asm-party"><option value="">모든 정당</option></select>
+        <label class="sr-only" for="asm-sort">정렬</label>
+        <select id="asm-sort">
+          <option value="lead">대표발의 많은 순</option>
+          <option value="passed">가결 많은 순</option>
+          <option value="dissent">반대·기권 많은 순</option>
+          <option value="absent">본회의 불참 많은 순</option>
+          <option value="assets">신고 재산 많은 순</option>
+          <option value="change">재산 증가 큰 순</option>
+          <option value="name">이름순</option>
+        </select>
+        <span class="cap-count num" id="asm-count"></span>
+      </div>
+      <ol class="pol-members" id="asm-list"><li class="quiet">의원 자료를 불러오는 중입니다.</li></ol>
+      <p class="cap-more"><button type="button" id="asm-more" hidden>의원 더 보기</button></p>
+      <p class="pol-policy quiet" id="asm-policy"></p>
+    </section>
+
+    <section class="cap-section pol-section" id="registry" aria-labelledby="pol-reg-heading">
+      <div class="band-head">
+        <p class="eyebrow">등록 여론조사</p>
+        <h2 id="pol-reg-heading">최근 등록된 선거여론조사</h2>
+        <p class="pol-meta" id="reg-meta"></p>
+      </div>
+      <div class="cap-tools">
+        <label class="sr-only" for="reg-query">조사기관·의뢰자·명칭 검색</label>
+        <input type="search" id="reg-query" placeholder="조사기관 · 의뢰자 · 지역 · 조사 명칭" maxlength="60" autocomplete="off">
+        <span class="cap-count num" id="reg-count"></span>
+      </div>
+      <ol class="pol-registry" id="reg-list"></ol>
+      <p class="cap-more"><button type="button" id="reg-more" hidden>더 보기</button></p>
+    </section>
+
+    <p class="sources-links" id="pol-sources"><a href="https://www.nesdc.go.kr/" target="_blank" rel="noopener">중앙선거여론조사심의위원회</a> · <a href="https://www.gallup.co.kr/gallupdb/report.asp" target="_blank" rel="noopener">한국갤럽 데일리 오피니언</a> · <a href="https://open.assembly.go.kr/" target="_blank" rel="noopener">열린국회정보</a> · <a href="https://github.com/pyw31337/people/issues/new">정정 요청</a></p>
+    <noscript><p>정치·여론 자료를 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
+  </main>
+
+  <footer class="foot"><div class="wrap foot-in"><span><b>렛츠피플</b> 정치 · 여론</span><a href="#main">맨 위로</a></div></footer>
+<script src="js/mobile-320-p1p2.js" defer><\/script> </body>
+</html>
