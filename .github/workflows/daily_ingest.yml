@@ -167,6 +167,11 @@ jobs:
         timeout-minutes: 15
         run: python3 scripts/collect_newsboard_index.py
 
+      - name: Keep Let's People's own copy of the NewsBoard person bundle
+        continue-on-error: true
+        timeout-minutes: 15
+        run: python3 scripts/collect_newsboard_bundle.py
+
       - name: Collect public NewsBoard history by canonical ID
         continue-on-error: true
         timeout-minutes: 25

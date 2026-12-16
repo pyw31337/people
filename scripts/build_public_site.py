@@ -1675,6 +1675,13 @@ def person_bundle(person):
     return {k: v for k, v in out.items() if v not in (None, "", [], {})}
 
 
+def copy_newsboard_bundle(output):
+    """data/nbp/x/NNN.json.gz — 뉴스보드 묶음의 자체 사본(scripts/collect_newsboard_bundle.py). 인물 페이지가 먼저 읽는다."""
+    src = DATA / "nbp"
+    if src.is_dir():
+        shutil.copytree(src, output / "data" / "nbp", dirs_exist_ok=True)
+
+
 def write_person_bundles(output, profiles):
     """data/p/x/NNN.json: the ledger's side of the shared person page. Keys follow NewsBoard ids (wd:Q…)."""
     shards = collections.defaultdict(dict)
@@ -2779,6 +2786,7 @@ def build(output, commit, spotlight=True, quick=False):
             static_urls.append(write_static_profile(output, template, person, name_count[person["name"]] > 1))
     if not quick:
         write_person_bundles(output, profiles)
+        copy_newsboard_bundle(output)
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
     # search-index.json은 묵은 스냅샷을 복사하지 않는다 — 아래 검색 색인 단계에서
     # 본문 검색과 같은 인물 목록으로 새로 만든다.

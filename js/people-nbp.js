@@ -65,11 +65,25 @@ async function shardOf(key) {
   return parseInt([...bytes.slice(0, 3)].map((x) => x.toString(16).padStart(2, '0')).join(''), 16) % 256;
 }
 
+/* 자체 사본(data/nbp/x/NNN.json.gz, scripts/collect_newsboard_bundle.py)을 먼저 읽고, 없거나 읽을 수 없을 때만 뉴스보드 공개 주소로 간다. */
+async function gunzipJSON(response) {
+  const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
+  return JSON.parse(await new Response(stream).text());
+}
 async function newsBundle(personId) {
   if (!/^wd-Q\d+$/.test(personId)) return null;
   const key = 'wd:' + personId.slice(3);
+  const slot = String(await shardOf(key)).padStart(3, '0');
+  if (typeof DecompressionStream === 'function') {
+    try {
+      const own = await fetch(`${SITE}data/nbp/x/${slot}.json.gz`);
+      if (own.ok) {
+        const hit = (await gunzipJSON(own))[key];
+        if (hit) return hit;
+      }
+    } catch { /* 사본을 못 읽으면 아래 공개 주소로 */ }
+  }
   try {
-    const slot = String(await shardOf(key)).padStart(3, '0');
     const response = await fetch(`${NEWS}data/p/x/${slot}.json`);
     return response.ok ? (await response.json())[key] || null : null;
   } catch { return null; }
