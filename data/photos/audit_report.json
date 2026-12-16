@@ -1,0 +1,17 @@
+{
+ "date": "2026-12-16",
+ "profiles": 120274,
+ "with_photo": 9970,
+ "urls": 9901,
+ "checked": 2146,
+ "unchecked": 7755,
+ "broken": 0,
+ "broken_by_status": {},
+ "no_photo_reasons": {
+  "가짜 위키 주소(wd:Q…)라 사진 보강 불가": 26145,
+  "위키 문서 있음(문서 대표 사진 보강 대상)": 63552,
+  "위키데이터만(P18 없음)": 5271,
+  "위키 연결 없음": 15336
+ },
+ "broken_list": []
+}
