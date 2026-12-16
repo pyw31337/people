@@ -666,7 +666,10 @@ def apply_career_timeline(profiles):
 
     법조 경력(`career`)과 겹치지 않게 이미 읽은 줄은 건너뛰고, 연도가 없는 줄은 연도 없이 남긴다.
     """
-    SPAN = re.compile(r"^\s*((?:1[89]\d{2}|20\d{2})(?:\s*년)?(?:\s*\d{1,2}\s*월)?(?:\s*[~\-–]\s*(?:1[89]\d{2}|20\d{2}))?)\s*[:：]?\s*(.+)$")
+    # 기간 표기: "1994년 2월~1996년 2월: …"(기간) · "1991년: …"(한 시점) · "2002년 2월~: …"(진행 중).
+    # 연·월을 각각 읽어 "년 2월:" 같은 찌꺼기가 글자에 남지 않게 한다.
+    DATE = r"((?:1[5-9]\d{2}|20\d{2}))(?:\s*년)?(?:\s*(\d{1,2})\s*월)?"
+    SPAN = re.compile(r"^\s*" + DATE + r"(?:\s*([~∼\-–])\s*(?:" + DATE + r")?)?\s*[:：]?\s*(.+)$")
     attached = 0
     for profile in profiles.values():
         lines = ((profile.get("wiki") or {}).get("x") or {}).get("career") or []
@@ -678,21 +681,24 @@ def apply_career_timeline(profiles):
             text = clean(raw)
             if not text:
                 continue
-            start = end = None
+            extra = {}
             label = text
             if m := SPAN.match(text):
-                span, label = m.group(1), m.group(2).strip()
-                years = YEAR.findall(span)
-                if years:
-                    start = years[0]
-                    end = years[1] if len(years) > 1 else None
-                if span.count("~") or span.count("–") or span.count("-"):
-                    end = years[-1] if len(years) > 1 else None
+                y1, m1, sep, y2, m2, label = m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(6).strip()
+                extra["start"] = y1
+                if m1 and 1 <= int(m1) <= 12:
+                    extra["start_month"] = int(m1)
+                if sep and y2:
+                    extra["end"] = y2
+                    if m2 and 1 <= int(m2) <= 12:
+                        extra["end_month"] = int(m2)
+                elif sep:
+                    extra["open"] = True
             label = re.sub(r"\s{2,}", " ", label).strip(" :：,;")
             if len(label) < 2 or label in seen or (label and label in known):
                 continue
             seen.add(label)
-            rows.append({"label": label[:180], **({"start": start} if start else {}), **({"end": end} if end else {})})
+            rows.append({"label": clip(label, 180), **extra})
         if rows:
             profile["career_timeline"] = rows[:16]
             attached += 1
