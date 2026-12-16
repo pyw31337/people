@@ -29,8 +29,21 @@
   var MARGIN = 8; // 뷰포트 가장자리 여백(px)
 
   // 말풍선을 뷰포트 안에 클램프 + 위/아래 뒤집기
+  //
+  // 주의: getBoundingClientRect()는 '뷰포트' 좌표인데, 말풍선에 넣는 left/top은
+  // '절대 위치 기준 상자(offsetParent)' 기준 좌표다. 두 좌표계를 섞으면
+  // (예전 구현) 기준 상자가 화면 왼쪽에서 떨어져 있을수록 말풍선이 오히려
+  // 더 오른쪽으로 밀려나 화면 밖으로 나갔다. 그래서 항상 기준 상자의
+  // 위치를 빼서 CSS 좌표로 되돌려 놓는다.
   function clampBubble(bubble) {
     if (!bubble) return;
+
+    // 이전에 넣어 둔 인라인 위치를 지우고 CSS가 정한 원래 자리에서 다시 잰다.
+    bubble.style.transform = '';
+    bubble.style.left = '';
+    bubble.style.top = '';
+    bubble.style.bottom = '';
+
     var rect = bubble.getBoundingClientRect();
     if (!rect.width) return;
     var vw = window.innerWidth;
@@ -40,19 +53,22 @@
 
     // 좌우 클램프: 우단이 뷰포트를 넘으면 왼쪽으로, 좌단이 넘으면 오른쪽으로
     if (rect.right > vw - MARGIN) left -= (rect.right - (vw - MARGIN));
+    if (left + rect.width > vw - MARGIN) left = vw - MARGIN - rect.width;
     if (left < MARGIN) left = MARGIN;
     // 세로: 아래가 넘치면 위로 뒤집고, 위가 넘치면 아래로
     if (rect.bottom > vh - MARGIN) top -= (rect.bottom - (vh - MARGIN));
     if (top < MARGIN) top = MARGIN;
 
-    // CSS가 left:50% + translateX(-50%) 형태면, 클램프는 transform 해제 후
-    // 절대 left로 고정하는 편이 예측 가능하다.
-    if (Math.abs(left - rect.left) > 1 || Math.abs(top - rect.top) > 1) {
-      bubble.style.transform = 'none';
-      bubble.style.left = left + 'px';
-      bubble.style.top = top + 'px';
-      bubble.style.bottom = 'auto';
-    }
+    // 뷰포트 좌표 → 기준 상자(패딩 박스) 기준 CSS 좌표
+    var parent = bubble.offsetParent || document.body;
+    var origin = parent.getBoundingClientRect();
+    var originLeft = origin.left + (parent.clientLeft || 0);
+    var originTop = origin.top + (parent.clientTop || 0);
+
+    bubble.style.transform = 'none';
+    bubble.style.left = Math.round(left - originLeft) + 'px';
+    bubble.style.top = Math.round(top - originTop) + 'px';
+    bubble.style.bottom = 'auto';
   }
 
   // (i) 트리거가 클릭·터치·포커스로 말풍선을 연 직후 클램프
@@ -82,6 +98,8 @@
 
   document.addEventListener('click', onOpen, true);
   document.addEventListener('focusin', onOpen, true);
+  // :hover 로만 열리는 말풍선도 마우스가 올라간 순간 자리를 잡게 한다.
+  document.addEventListener('mouseover', onOpen, true);
   // .nb-tip 감시: style/class 변경으로 나타날 때 클램프
   if ('MutationObserver' in window) {
     var observer = new MutationObserver(function () { clampNbTip(); });

@@ -1496,6 +1496,11 @@ html[data-theme="dark"] .gosearch .gosearch-go:hover { background: #E4E4E7; }
 .insight-title { position: relative; }
 .insight-title .info-tip { position: static; }
 .insight-title .info-tip-bubble { left: 0; max-width: min(280px, 78vw, 100%); transform: none; } #orgs-heading, #capital-heading, #trend-heading, #summary-heading, .spot-note, .trend-note { position: relative; } #orgs-heading .info-tip, #capital-heading .info-tip, #trend-heading .info-tip, #summary-heading .info-tip, .spot-note .info-tip, .trend-note .info-tip { position: static; } #orgs-heading .info-tip-bubble, #capital-heading .info-tip-bubble, #trend-heading .info-tip-bubble, #summary-heading .info-tip-bubble, .spot-note .info-tip-bubble, .trend-note .info-tip-bubble { left: 0; max-width: min(280px, 78vw); transform: none; }
+/* 인물 목록 머리말(#scope)의 (i)는 줄 끝에 붙어 있어 말풍선을 가운데 정렬하면
+   320px에서 오른쪽으로 4px 넘친다. 제목 옆 (i)와 같이 줄 상자 왼쪽에 붙인다. */
+#scope { position: relative; }
+#scope .info-tip { position: static; }
+#scope .info-tip-bubble { left: 0; max-width: min(280px, calc(100vw - 40px)); transform: none; }
 .insight-num { display: grid; gap: 2px; margin-top: 4px; }
 .insight-num b { font-size: clamp(26px, 3vw, 36px); font-weight: 800; letter-spacing: -.05em; line-height: 1.1; }
 .insight-num span { font-size: 12px; font-weight: 600; color: var(--muted); }

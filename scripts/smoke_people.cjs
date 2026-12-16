@@ -124,6 +124,19 @@ async function runOnce(attempt) {
     assert.ok(await page.locator('#list .row').count() >= 20, 'list is pre-filled on first paint');
     assert.equal(await page.locator('select').count(), 0, 'no OS native select controls');
     assert.equal(await page.locator('#scope').textContent().then((text) => /\d/.test(text)), true, 'scope shows the published count');
+    // 320px에서 (i) 말풍선이 문서를 넓히지 않고, 열어도 화면 안에 머물러야 한다.
+    await page.setViewportSize({ width: 320, height: 900 });
+    await page.waitForTimeout(200);
+    assert.ok(await noOverflow(page), 'directory must not overflow at 320px');
+    const scopeTipBtn = page.locator('#scope .info-tip-btn');
+    if (await scopeTipBtn.count()) {
+      await scopeTipBtn.first().click();
+      const scopeBox = await page.locator('#scope .info-tip-bubble').first().boundingBox();
+      assert.ok(scopeBox && scopeBox.x >= 0 && scopeBox.x + scopeBox.width <= 320,
+        'directory tooltip stays inside the 320px page: ' + JSON.stringify(scopeBox));
+      await page.keyboard.press('Escape');
+    }
+    await page.setViewportSize({ width: 1280, height: 900 });
     assert.ok(await page.locator('#school-clusters .cluster-row').count() >= 6, 'the directory head lists school stems');
     assert.ok(await page.locator('#region-clusters .cluster-row').count() >= 6, 'the directory head lists region stems');
     await page.locator('#school-clusters .cluster-name').first().click();
