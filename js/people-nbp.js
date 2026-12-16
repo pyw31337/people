@@ -12,14 +12,40 @@ const SITE = document.querySelector('meta[name=people-site-root]')?.content || '
    · 줄글이 3줄(약 150자)을 넘으면 문장 끝에서 문단을 나눈다. */
 const PERIOD = /^(\d{4}년(?:\s*\d{1,2}월)?(?:\s*[~∼–-]\s*(?:\d{4}년)?(?:\s*\d{1,2}월)?)?)\s*[:：]\s*(.+)$/;
 const YEAR_LEAD = /^(\d{4}년(?:\s*\d{1,2}월)?)\s+(.+)$/;
-const compactPeriod = (t) => t.replace(/(\d{4})년\s*(\d{1,2})월/g, '$1.$2').replace(/(\d{4})년/g, '$1').replace(/\s*[~∼–-]\s*/g, ' ~ ').trim();
+/* 기간 표기 규칙: 기간은 "1994.2 ~ 1996.2"로 쓰고 오른쪽에 일한 기간("2년", "3년 2개월")을 붙인다.
+   한 시점이면 연도만 두고 월은 글 앞에 "2월 …"로 붙인다. 진행 중이면 "2002.2 ~". */
+const monthsLabel = (months) => {
+  if (!(months >= 1)) return '';
+  const y = Math.floor(months / 12), m = months % 12;
+  return [y ? y + '년' : '', m ? m + '개월' : ''].filter(Boolean).join(' ');
+};
+function periodView({ sy, sm, ey, em, open }) {
+  const dot = (y, m) => (m ? `${y}.${m}` : `${y}`);
+  if (ey) {
+    const months = sm && em ? (ey - sy) * 12 + (em - sm) : 0;
+    return { when: `${dot(sy, sm)} ~ ${dot(ey, em)}`, note: monthsLabel(months), prefix: '' };
+  }
+  if (open) return { when: `${dot(sy, sm)} ~`, note: '', prefix: '' };
+  return { when: String(sy), note: '', prefix: sm ? `${sm}월 ` : '' };
+}
+const DATE_RX = /(\d{4})년?(?:\s*(\d{1,2})월)?/;
+function parsePeriodText(text) {
+  const [a, b] = String(text).split(/\s*[~∼–-]\s*/);
+  const s1 = DATE_RX.exec(a || '');
+  if (!s1) return null;
+  const e1 = b ? DATE_RX.exec(b) : null;
+  return { sy: +s1[1], sm: s1[2] ? +s1[2] : 0, ey: e1 ? +e1[1] : 0, em: e1 && e1[2] ? +e1[2] : 0, open: /[~∼–-]/.test(String(text)) && !e1 };
+}
 function itemLines(items) {
   const rows = items.map((item) => {
     const m = String(item).match(PERIOD) || String(item).match(YEAR_LEAD);
-    return m ? [compactPeriod(m[1]), m[2]] : ['', String(item)];
+    const parsed = m && parsePeriodText(m[1]);
+    if (!parsed) return ['', '', String(item)];
+    const view = periodView(parsed);
+    return [view.when, view.note, view.prefix + m[2]];
   });
-  return '<ul class="plines">' + rows.map(([when, what]) =>
-    `<li><span class="pl-when">${esc(when)}</span><span class="pl-what">${esc(what)}</span></li>`).join('') + '</ul>';
+  return '<ul class="plines">' + rows.map(([when, note, what]) =>
+    `<li><span class="pl-when">${esc(when)}</span><span class="pl-what">${esc(what)}${note ? ` <small class="pl-note">${esc(note)}</small>` : ''}</span></li>`).join('') + '</ul>';
 }
 function proseHtml(text, limit = 150, chunk = 110) {
   const t = String(text || '').trim();
@@ -146,7 +172,10 @@ async function careerSection(person) {
   }
   const timeline = (career.timeline || []).slice(0, 12);
   if (timeline.length) {
-    parts.push('<div class="rows">' + timeline.map((row) => `<div class="arow"><time>${esc(row.year || '')}</time><span class="arow-t">${esc(row.label)}</span></div>`).join('') + '</div>');
+    parts.push('<div class="rows">' + timeline.map((row) => {
+      const m = String(row.label).match(PERIOD), parsed = m && parsePeriodText(m[1]), view = parsed ? periodView(parsed) : null;
+      return `<div class="arow"><time>${esc(view ? view.when : (row.year || ''))}</time><span class="arow-t">${esc(view ? view.prefix + m[2] : row.label)}</span>${view && view.note ? `<span class="arow-p">${esc(view.note)}</span>` : ''}</div>`;
+    }).join('') + '</div>');
   }
   if (career.corporate?.length) {
     parts.push(`<p class="arow-p">${esc(career.corporate.map((row) => `${row.company} ${row.role}`.trim()).join(' · '))}</p>`);
@@ -220,8 +249,10 @@ function affiliationSection(person) {
   }
   const timeline = person.career_timeline || [];
   if (timeline.length) {
-    parts.push('<h3>경력 기록</h3><div class="rows">' + timeline.map((row) => `<div class="arow"><time>${esc(row.start ? row.start + (row.end ? '~' + row.end : '~') : '')}</time>` +
-      `<span class="arow-t">${esc(row.label)}</span></div>`).join('') + '</div>');
+    parts.push('<h3>경력 기록</h3><div class="rows">' + timeline.map((row) => {
+      const view = row.start ? periodView({ sy: +row.start, sm: row.start_month || 0, ey: row.end ? +row.end : 0, em: row.end_month || 0, open: !!row.open }) : { when: '', note: '', prefix: '' };
+      return `<div class="arow"><time>${esc(view.when)}</time><span class="arow-t">${esc(view.prefix + row.label)}</span>${view.note ? `<span class="arow-p">${esc(view.note)}</span>` : ''}</div>`;
+    }).join('') + '</div>');
   }
   if (!parts.length) return null;
   parts.push('<p class="src">ⓘ 위키데이터 고용주·직위·소속 팀과 위키백과 경력 절에서 읽은 기록입니다.</p>');
