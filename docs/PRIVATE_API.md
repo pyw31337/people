@@ -92,6 +92,20 @@ git push --force --mirror
 - 원장 파일: `data/nec_criminal_records.json` (git 제외 · `policy/tiers.json` private_files). 형식은 `scripts/sync_private_store.py` 주석 참고.
 - 올리기: 원장을 볼트에서 `data/`에 두고 7번(`sync_private_store.py`)을 실행합니다.
 
+## 신상공개 피의자·피고인 (사건 기록 화면)
+
+사건 기록 화면(`crime.html`)은 판결이 확정된 중대 강력사건(`data/crime/cases.json`, 공개)과 로그인 전용 칸으로 나뉩니다.
+로그인 전용 칸은 `/private/person?id=crime-disclosures-index` 로 연도 목록을 받고, 연도별로 `id=crime-disclosures-<연도>`,
+확정 미확인 위키백과 등재 사건 `id=crime-unverified`, 위키데이터 성범죄 유죄 기록 `id=crime-sensitive` 를 받습니다(모두 `crime` 종류).
+
+- 수집: `scripts/collect_crime.py` (워크플로 `crime.yml`, 매일 06:40 작년·올해 · 매월 1일 2010년부터 전체). 경찰청 공식 게시는
+  공개일부터 30일만 올라오고 해외 접속이 막혀 있어, 보도 목록(구글 뉴스 RSS)에서 '이름(나이)' 형태로 공개된 사람을 찾고,
+  후속 보도 제목에서 재판 단계(수사중·재판중·1심·2심·확정)와 형량을 읽습니다. 읽지 못하면 '확인 안 됨'입니다.
+- 원장 파일: `data/crime_disclosures.json` (git 제외 · `policy/tiers.json` private_files). 보도 제목·본문은 저장하지 않고 이름·나이·
+  날짜·혐의 분류·공개 기관·출처 주소만 남깁니다. 피해자 정보와 미성년자(공개 당시 19세 미만)는 싣지 않습니다.
+- 성범죄자 알림e 자료는 받지 않습니다(청소년성보호법 제55조 재게시 금지). 관련 보도도 수집 단계에서 걸러 냅니다.
+- 올리기: 워크플로가 main 브랜치 OIDC로 `sync_private_store.py` 를 돌립니다. 연도별 키라 일일 실행이 다른 해를 지우지 않습니다.
+
 ## 접근 관리
 
 - **허용 계정 추가·삭제**: `ALLOWED_EMAILS`를 다시 넣습니다. 목록에서 빠진 계정은 기존 세션도 즉시 막힙니다.

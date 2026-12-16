@@ -1,0 +1,1544 @@
+{
+ "schema": 1,
+ "updated": "2026-12-17T06:25:36+09:00",
+ "about": "판결이 확정된 중대 강력사건(공개 등급). 사건 개요는 출처를 읽고 새로 쓴 요약이며 피해자 신상은 싣지 않는다.",
+ "cases": [
+  {
+   "id": "kang-hosun",
+   "name": "강호순",
+   "qid": "Q3192637",
+   "kind": "연쇄살인",
+   "period": "2005–2008",
+   "summary": "경기 서남부 일대에서 여성 10명을 차례로 납치해 살해했다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "상고 포기로 확정",
+    "date": "",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B0%95%ED%98%B8%EC%88%9C"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B0%95%ED%98%B8%EC%88%9C"
+    }
+   ],
+   "people": [
+    {
+     "name": "강호순",
+     "qid": "Q3192637",
+     "role": "가해자",
+     "birth": "1969",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "ko-yujeong",
+   "name": "고유정",
+   "qid": "Q66685012",
+   "kind": "살인",
+   "period": "2019",
+   "summary": "제주에서 전 남편을 살해하고 시신을 훼손·유기했다. 의붓아들 살해 혐의는 증거 부족으로 무죄가 확정됐다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2020-11-05",
+    "note": "",
+    "source": {
+     "label": "KBS 뉴스 · 2020-11-05",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1UQTN4TEVJQUI0THJvM2M4WTBOYmFiSlBTTnJiUzBQbjM4aVM2SGpGdXFKSGg4RUVGMW5vWEFUWGRuREhNV20ydThYVnZaQ0JaMnBNTWJ2cjVweEk?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%9C%A0%EC%A0%95_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "고유정",
+     "qid": "Q66685012",
+     "role": "가해자",
+     "birth": "1983",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kwon-hiro",
+   "name": "권희로",
+   "qid": "Q623705",
+   "kind": "살인",
+   "period": "",
+   "summary": "재일 한국인 2세로, 일본에서 일본인 조직폭력배를 살해했다. 일본 법원 판결이며 24년 복역 뒤 1999년 한국으로 돌아왔다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "일본 최고재판소 확정",
+    "date": "1975-11",
+    "note": "일본 법원 판결",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B6%8C%ED%9D%AC%EB%A1%9C"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B6%8C%ED%9D%AC%EB%A1%9C"
+    }
+   ],
+   "people": [
+    {
+     "name": "권희로",
+     "qid": "Q623705",
+     "role": "가해자",
+     "birth": "1928",
+     "death": "2010"
+    }
+   ]
+  },
+  {
+   "id": "kim-gwangbok",
+   "name": "김광복",
+   "qid": "Q117434616",
+   "kind": "존속살해",
+   "period": "1959",
+   "summary": "무당 집안 출신으로 친부모를 살해했다. 군인 신분이라 군사재판을 받았다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "군사재판 · 사형 집행",
+    "date": "1959",
+    "note": "사형 집행",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EA%B4%91%EB%B3%B5_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EA%B4%91%EB%B3%B5_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "김광복",
+     "qid": "Q117434616",
+     "role": "가해자",
+     "birth": "",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "jijonpa",
+   "name": "지존파 (김기환 등)",
+   "qid": "Q625033",
+   "kind": "연쇄살인",
+   "period": "1993–1994",
+   "summary": "두목 김기환 등 폭력조직 지존파 일당이 5명을 연쇄 살해했다. 일당 6명에게 사형이 선고됐다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "항소심·상고심 확정, 1995년 집행",
+    "date": "1995-11-02",
+    "note": "사형 집행",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A7%80%EC%A1%B4%ED%8C%8C_%EC%82%AC%EA%B1%B4"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A7%80%EC%A1%B4%ED%8C%8C_%EC%82%AC%EA%B1%B4"
+    }
+   ],
+   "people": [
+    {
+     "name": "김기환",
+     "qid": "Q16173347",
+     "role": "두목",
+     "birth": "1968",
+     "death": "1995"
+    }
+   ]
+  },
+  {
+   "id": "kim-giltae",
+   "name": "김길태",
+   "qid": "Q16173373",
+   "kind": "강간살인",
+   "period": "2010",
+   "summary": "부산 사상구에서 미성년자를 납치해 성폭행·살해하고 유기했다. 1심 사형이 항소심에서 무기징역으로 바뀌었다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2011",
+    "note": "",
+    "source": {
+     "label": "연합뉴스 · 2011-04-28",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBlajluY3laTGpfYlNoOW93WVBuUzFVbkFIRERyOU1tT3c3TXZMbklha0RfLWNNQ0V2cnZoUnNFRHJtOV9kd1VpcXJEWnE1OHh1UERTZjV0TXQxdEXSAWBBVV95cUxQOGZiaFJJclVaT0tGcW9aUndiRUc2RTFXQndmdWcwd1V1dEFQQzZXLUMtUWtyeHV6MWZUXzNGbkxPTkxZWmY0VGpvU25fM1BMcW1td2ZPUjVvZjUyRWRRSFA?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EA%B8%B8%ED%83%9C"
+    }
+   ],
+   "people": [
+    {
+     "name": "김길태",
+     "qid": "Q16173373",
+     "role": "가해자",
+     "birth": "1977",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kim-dawoon",
+   "name": "김다운",
+   "qid": "Q117133825",
+   "kind": "강도살인",
+   "period": "",
+   "summary": "이른바 이희진 부모 살해 사건의 범인이다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2021-10",
+    "note": "",
+    "source": {
+     "label": "KBS 뉴스 · 2021-10-29",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9WeXREMm53cXJScWJ0Y1RfdFlIVEs1eWd4b0QxaWRsakJvY2FydFJ2a3cyUE9ET1lyclhHRHhDdnFNVnUyUWpXcGZlT3k5VlRsTlVBZElKVjFpeFU?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8B%A4%EC%9A%B4"
+    }
+   ],
+   "people": [
+    {
+     "name": "김다운",
+     "qid": "Q117133825",
+     "role": "가해자",
+     "birth": "1984",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kim-daedu",
+   "name": "김대두",
+   "qid": "Q12587130",
+   "kind": "연쇄살인",
+   "period": "1975",
+   "summary": "55일 동안 전남·경기·서울 등을 돌며 17명을 살해했다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "1976년 사형 집행",
+    "date": "1976-12-28",
+    "note": "사형 집행",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8C%80%EB%91%90"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8C%80%EB%91%90"
+    }
+   ],
+   "people": [
+    {
+     "name": "김대두",
+     "qid": "Q12587130",
+     "role": "가해자",
+     "birth": "1949",
+     "death": "1976"
+    }
+   ]
+  },
+  {
+   "id": "kim-daehan",
+   "name": "김대한",
+   "qid": "Q16173707",
+   "kind": "방화",
+   "period": "2003",
+   "summary": "대구 지하철 열차에 불을 질러 대구 지하철 화재 참사를 일으켰다. 2004년 수감 중 숨졌다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "항소 기각 뒤 상고 포기로 확정",
+    "date": "2003-12-05",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8C%80%ED%95%9C_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8C%80%ED%95%9C_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "김대한",
+     "qid": "Q16173707",
+     "role": "가해자",
+     "birth": "1947",
+     "death": "2004"
+    }
+   ]
+  },
+  {
+   "id": "kim-doryong",
+   "name": "김도룡",
+   "qid": "Q55728031",
+   "kind": "강간살인",
+   "period": "2001",
+   "summary": "강도살인으로 무기수였던 중, 2001년 전남 나주 드들강 여고생 살인 사건의 범인으로 뒤늦게 기소됐다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2017-12-22",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8F%84%EB%A3%A1"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8F%84%EB%A3%A1"
+    }
+   ],
+   "people": [
+    {
+     "name": "김도룡",
+     "qid": "Q55728031",
+     "role": "가해자",
+     "birth": "1977",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kim-byeongchan",
+   "name": "김병찬",
+   "qid": "Q123156645",
+   "kind": "보복살인",
+   "period": "2021",
+   "summary": "스토킹으로 신고한 전 연인을 서울 중구 오피스텔에서 살해했다.",
+   "verdict": {
+    "sentence": "징역 40년",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2023-01-10",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%B3%91%EC%B0%AC_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%B3%91%EC%B0%AC_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "김병찬",
+     "qid": "Q123156645",
+     "role": "가해자",
+     "birth": "1986",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kim-seongyeong",
+   "name": "김선경",
+   "qid": "Q117434663",
+   "kind": "강도살인",
+   "period": "",
+   "summary": "부산 국제시장 상인 살해 사건의 범인이다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "대법원 판결",
+    "date": "1958-04",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%A0%EA%B2%BD_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%A0%EA%B2%BD_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "김선경",
+     "qid": "Q117434663",
+     "role": "가해자",
+     "birth": "",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kim-seonja",
+   "name": "김선자",
+   "qid": "Q30609440",
+   "kind": "연쇄살인",
+   "period": "1986–1988",
+   "summary": "청산가리를 넣은 음료로 채권자·친구·가족 6명 중 5명을 살해했다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "대법원 판결",
+    "date": "1989",
+    "note": "사형 집행(1997)",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%A0%EC%9E%90_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%A0%EC%9E%90_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "김선자",
+     "qid": "Q30609440",
+     "role": "가해자",
+     "birth": "1939",
+     "death": "1997"
+    }
+   ]
+  },
+  {
+   "id": "kim-seonggwan",
+   "name": "김성관",
+   "qid": "Q55736735",
+   "kind": "존속살해",
+   "period": "2017",
+   "summary": "재가한 어머니의 일가족을 살해하고 계좌에서 돈을 빼낸 뒤 해외로 달아났다(용인 일가족 살인 사건).",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "상고 포기로 확정",
+    "date": "2018-11",
+    "note": "",
+    "source": {
+     "label": "경인일보 · 2018-11-06",
+     "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE90N2FIX0FCMkpjQTFIUW84YmNaRF82d3ZSUEpDMWFLZ0YyTDlJLXNlZ0U0amc1RmdDQjVMZmg4dVkyRDNGZDVTUVJkWEN4QXdodmc?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%EA%B4%80_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "김성관",
+     "qid": "Q55736735",
+     "role": "가해자",
+     "birth": "1983",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kim-seongmin",
+   "name": "김성민",
+   "qid": "Q105705088",
+   "kind": "살인",
+   "period": "2016",
+   "summary": "서울 강남역 인근 건물 화장실에서 처음 본 여성을 살해했다(2016년 강남역 살인 사건).",
+   "verdict": {
+    "sentence": "징역 30년",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2017-04-13",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%EB%AF%BC_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%EB%AF%BC_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "김성민",
+     "qid": "Q105705088",
+     "role": "가해자",
+     "birth": "",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kim-seongsu",
+   "name": "김성수",
+   "qid": "Q105705090",
+   "kind": "살인",
+   "period": "2018",
+   "summary": "서울 강서구 PC방에서 아르바이트 직원을 살해했다.",
+   "verdict": {
+    "sentence": "징역 30년",
+    "status": "확정",
+    "text": "상고 취하로 확정",
+    "date": "2019",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%EC%88%98_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%EC%88%98_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "김성수",
+     "qid": "Q105705090",
+     "role": "가해자",
+     "birth": "",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kim-ilgon",
+   "name": "김일곤",
+   "qid": "Q21057705",
+   "kind": "강도살인",
+   "period": "2015",
+   "summary": "충남 아산의 대형마트에서 여성을 납치해 살해했다. 강도·특수절도 등 전과 22범이었다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "최종 확정",
+    "date": "",
+    "note": "",
+    "source": {
+     "label": "programs.sbs.co.kr · 2025-04-10",
+     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBvSjIzMWFnVndLVi1jNEF4NEwxZ3NMSFdMaFVyZnd4aHRvWU5ZVVBKUi1Nc0E0S0ZMUXR6OE5UNVE5azRMbUJDNEo2WnBYNE1rUkxBcDFtR21VSUlKS3JtRzhWeHZfcDlFUWI5MTZ4bnlnbmR0cktQTFpwRWs?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%9D%BC%EA%B3%A4"
+    }
+   ],
+   "people": [
+    {
+     "name": "김일곤",
+     "qid": "Q21057705",
+     "role": "가해자",
+     "birth": "1967",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kim-taehyun",
+   "name": "김태현",
+   "qid": "Q134604732",
+   "kind": "살인",
+   "period": "2021",
+   "summary": "서울 노원구에서 일가족 3명을 살해했다(노원 일가족 살인사건).",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2022-04-14",
+    "note": "",
+    "source": {
+     "label": "경향신문 · 2022-04-14",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9uX1lUZ2swYnY1LXYzRVIycG9SaDVIZXl5TDFnbjR3ZVJVdmhsTVRnZExvV09uQXBOWU5ZSHl2WFkzS1FJRUF0cjNJNno0bWlkUlJKanFoS0xlZ9IBX0FVX3lxTE9TQkdPOWwwYXZWSlRmV0pIOW8xeEFPLV94TzU0a01MS2JDSnJBMVhMQ0VyXzRSVk9Pc2xGRXd5dTN3YW9CdkNXeExEeG0xUkQ3LTZ4VkRia3o2TTFYZU1R?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%83%9C%ED%98%84_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "김태현",
+     "qid": "Q134604732",
+     "role": "가해자",
+     "birth": "1996",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kim-haeseon",
+   "name": "김해선",
+   "qid": "Q16180087",
+   "kind": "강간살인",
+   "period": "2000",
+   "summary": "전북 고창에서 미성년자 3명을 성폭행하고 살해했다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2001-12-24",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%95%B4%EC%84%A0"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%95%B4%EC%84%A0"
+    }
+   ],
+   "people": [
+    {
+     "name": "김해선",
+     "qid": "Q16180087",
+     "role": "가해자",
+     "birth": "1969",
+     "death": "2001"
+    }
+   ]
+  },
+  {
+   "id": "kim-hyeonhui",
+   "name": "김현희",
+   "qid": "Q488561",
+   "kind": "테러",
+   "period": "1987",
+   "summary": "북한 공작원으로 대한항공 858편을 폭파했다(KAL기 폭파 사건). 사형 확정 뒤 특별사면됐다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "대법원 확정 · 특별사면",
+    "date": "1990-03-27",
+    "note": "특별사면",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%98%84%ED%9D%AC"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%98%84%ED%9D%AC"
+    }
+   ],
+   "people": [
+    {
+     "name": "김현희",
+     "qid": "Q488561",
+     "role": "가해자",
+     "birth": "1962",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kim-hyeongsik",
+   "name": "김형식",
+   "qid": "Q17304814",
+   "kind": "살인교사",
+   "period": "",
+   "summary": "서울시의원 재직 중 살인을 교사한 혐의로 기소됐다. 확정과 함께 시의원직을 잃었다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2015-08-19",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%98%95%EC%8B%9D_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%98%95%EC%8B%9D_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "김형식",
+     "qid": "Q17304814",
+     "role": "가해자",
+     "birth": "1970",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "kim-hongil",
+   "name": "김홍일",
+   "qid": "Q107109113",
+   "kind": "살인",
+   "period": "",
+   "summary": "울산 자매 살인 사건의 범인이다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2013-07",
+    "note": "",
+    "source": {
+     "label": "법률신문 · 2013-07-26",
+     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5Bd3dDc2ExX3dCWi1LVUZDTlZld194TkpkT3JOYVZ3b3dSTnlRUmRrcjRhZjNmcVFHYngxa1U3LU1uZm02eW5hYmlueUtYVV94Zm9zUDMwNjlvbTZSMmFSYVNpWlBTUDl3LUQ2ZdIBcEFVX3lxTFBWTmUtbHZBeTR1MHoxbmJLX0tPZEtRRkRQanJCanYwS1VMemNKOUxXRzhwb1Q2aXFiY1Vsa3J3Rng0S2hGbGcxZzBjcWUwYUlIZzFramhOSHJ4eFpyNjVWTTdmQzNqTnFWd0NSOWJ0VEs?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%99%8D%EC%9D%BC_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "김홍일",
+     "qid": "Q107109113",
+     "role": "가해자",
+     "birth": "1986",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "park-hansang",
+   "name": "박한상",
+   "qid": "Q12597304",
+   "kind": "존속살해",
+   "period": "1994",
+   "summary": "부모를 살해한 뒤 집에 불을 질렀다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "상고 기각으로 확정",
+    "date": "1995-08-26",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EB%B0%95%ED%95%9C%EC%83%81"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EB%B0%95%ED%95%9C%EC%83%81"
+    }
+   ],
+   "people": [
+    {
+     "name": "박한상",
+     "qid": "Q12597304",
+     "role": "가해자",
+     "birth": "1971",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "park-heungsuk",
+   "name": "박흥숙",
+   "qid": "Q22973891",
+   "kind": "살인",
+   "period": "1977",
+   "summary": "무등산 무허가 움막 철거 과정에서 집이 불타자 철거반원들을 살해했다(무등산 타잔 사건). 구명운동이 있었으나 1980년 사형이 집행됐다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "사형 집행",
+    "date": "1980",
+    "note": "사형 집행",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EB%B0%95%ED%9D%A5%EC%88%99"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EB%B0%95%ED%9D%A5%EC%88%99"
+    }
+   ],
+   "people": [
+    {
+     "name": "박흥숙",
+     "qid": "Q22973891",
+     "role": "가해자",
+     "birth": "1957",
+     "death": "1980"
+    }
+   ]
+  },
+  {
+   "id": "sim-yeonggu",
+   "name": "심영구",
+   "qid": "Q111450518",
+   "kind": "연쇄살인",
+   "period": "1989",
+   "summary": "서울·경기 등지에서 강도를 벌이며 11명을 흉기로 찔러 8명을 살해했다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "사형 집행",
+    "date": "1992",
+    "note": "사형 집행",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%8B%AC%EC%98%81%EA%B5%AC"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%8B%AC%EC%98%81%EA%B5%AC"
+    }
+   ],
+   "people": [
+    {
+     "name": "심영구",
+     "qid": "Q111450518",
+     "role": "가해자",
+     "birth": "1961",
+     "death": "1992"
+    }
+   ]
+  },
+  {
+   "id": "an-indeuk",
+   "name": "안인득",
+   "qid": "Q107109392",
+   "kind": "방화·살인",
+   "period": "2019",
+   "summary": "경남 진주의 아파트에 불을 지르고 대피하는 주민들에게 흉기를 휘둘렀다. 항소심에서 심신미약이 인정돼 사형이 무기징역으로 바뀌었다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 상고기각으로 확정",
+    "date": "2020-10-28",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%9D%B8%EB%93%9D"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%9D%B8%EB%93%9D"
+    }
+   ],
+   "people": [
+    {
+     "name": "안인득",
+     "qid": "Q107109392",
+     "role": "가해자",
+     "birth": "",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "on-bohyeon",
+   "name": "온보현",
+   "qid": "Q28699798",
+   "kind": "연쇄 강간살인",
+   "period": "",
+   "summary": "택시를 이용해 여성을 납치·성폭행하고 살해했다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "사형 집행",
+    "date": "1995-11-02",
+    "note": "사형 집행",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%98%A8%EB%B3%B4%ED%98%84"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%98%A8%EB%B3%B4%ED%98%84"
+    }
+   ],
+   "people": [
+    {
+     "name": "온보현",
+     "qid": "Q28699798",
+     "role": "가해자",
+     "birth": "1957",
+     "death": "1995"
+    }
+   ]
+  },
+  {
+   "id": "yu-seunghyeon",
+   "name": "유승현",
+   "qid": "Q65279684",
+   "kind": "상해치사",
+   "period": "",
+   "summary": "김포시의회 의장 출신으로, 아내를 폭행해 숨지게 했다. 살인죄 대신 상해치사가 적용됐다.",
+   "verdict": {
+    "sentence": "징역 7년",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2020-10-22",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%8A%B9%ED%98%84"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%8A%B9%ED%98%84"
+    }
+   ],
+   "people": [
+    {
+     "name": "유승현",
+     "qid": "Q65279684",
+     "role": "가해자",
+     "birth": "1964",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "yu-yeongcheol",
+   "name": "유영철",
+   "qid": "Q483939",
+   "kind": "연쇄살인",
+   "period": "2003–2004",
+   "summary": "서울 등지에서 20명을 살해했다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2005-06",
+    "note": "",
+    "source": {
+     "label": "KBS 뉴스 · 2005-06-09",
+     "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5pVGZFMkxkNHFsUTlYQ1ZzQlBIUDA0cnptazQyUElIRTl5a2Q1OElMQUUxWjRwNklLcG1Ganc4TFpvZWlZNGxlWnZIR2dCMWtXUGV2OVpOWjg2dw?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%98%81%EC%B2%A0"
+    }
+   ],
+   "people": [
+    {
+     "name": "유영철",
+     "qid": "Q483939",
+     "role": "가해자",
+     "birth": "1970",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "lee-yeonghak",
+   "name": "이영학",
+   "qid": "Q42851879",
+   "kind": "살인",
+   "period": "2017",
+   "summary": "미성년자를 집으로 유인해 살해하고 시신을 유기했다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "상고심 확정",
+    "date": "2018-11-29",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%98%81%ED%95%99"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%98%81%ED%95%99"
+    }
+   ],
+   "people": [
+    {
+     "name": "이영학",
+     "qid": "Q42851879",
+     "role": "가해자",
+     "birth": "1982",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "lee-junseok",
+   "name": "이준석 (세월호 선장)",
+   "qid": "Q16745754",
+   "kind": "살인(부작위)",
+   "period": "2014",
+   "summary": "세월호 침몰 당시 승객 구조 조치 없이 먼저 배를 떠났다. 항소심에서 살인죄가 인정됐다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2015-11-12",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A4%80%EC%84%9D_%28%EC%84%A0%EC%9E%A5%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A4%80%EC%84%9D_%28%EC%84%A0%EC%9E%A5%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "이준석 (세월호 선장)",
+     "qid": "Q16745754",
+     "role": "가해자",
+     "birth": "1945",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "lee-chunjae",
+   "name": "이춘재",
+   "qid": "Q67987668",
+   "kind": "강간살인",
+   "period": "1994",
+   "summary": "1994년 처제를 강간·살해해 무기징역을 받았다. 2020년 경찰은 그를 화성 연쇄 살인 사건의 범인으로 발표했으나 공소시효가 지나 기소되지 않았다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "복역 중(처제 살인 사건)",
+    "date": "",
+    "note": "",
+    "source": {
+     "label": "공공뉴스 · 2019-09-19",
+     "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBjdm80NjJGMXZoS3ppXzkxZ2xBRmVSWWZlZVZ2UXl4dDVuYlY4OEVVVDFTLUF3OXd2RGhwRC1LUVVmSl84YzlfM3V6ajFUU3ZpNXVxWVFfRU54MGN1Y3FRZGVZanJiWlht0gFsQVVfeXFMTjI0U3drZGUtR2FxZC1JLXhzS0xkUUczaDJUbk5yVzVCQlVRNjlkTUNNaXJQYlpCMFd6S3R1N19ZdFhNaF9Zdlp2NEk3NDhZeVVJblktMHdXeTNPaVhSSXVlNTNOUzZUV2xEN041?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%B6%98%EC%9E%AC"
+    }
+   ],
+   "people": [
+    {
+     "name": "이춘재",
+     "qid": "Q67987668",
+     "role": "가해자",
+     "birth": "1963",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "jeong-namgyu",
+   "name": "정남규",
+   "qid": "Q11269938",
+   "kind": "연쇄살인",
+   "period": "2004–2006",
+   "summary": "서울 서남부 일대에서 13명을 살해했다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2007-04-12",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%82%A8%EA%B7%9C_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%82%A8%EA%B7%9C_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "정남규",
+     "qid": "Q11269938",
+     "role": "가해자",
+     "birth": "1969",
+     "death": "2009"
+    }
+   ]
+  },
+  {
+   "id": "jeong-duyeong",
+   "name": "정두영",
+   "qid": "Q16175369",
+   "kind": "연쇄살인",
+   "period": "1999–2000",
+   "summary": "9명을 살해했다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "상고 포기로 확정",
+    "date": "",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%91%90%EC%98%81"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%91%90%EC%98%81"
+    }
+   ],
+   "people": [
+    {
+     "name": "정두영",
+     "qid": "Q16175369",
+     "role": "가해자",
+     "birth": "1968",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "jeong-sangheon",
+   "name": "정상헌",
+   "qid": "Q16091626",
+   "kind": "살인",
+   "period": "2013",
+   "summary": "전 프로농구 선수로, 처형을 살해하고 시신을 야산에 묻었다.",
+   "verdict": {
+    "sentence": "징역 20년",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2014-07",
+    "note": "",
+    "source": {
+     "label": "경인일보 · 2014-07-21",
+     "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE96V1N2OGV4Ymd6VjcxejBXak5Dem9jT3hPUWFZRnRnNVpUV1ZzMHZYSFBkRWxtaGRoczRRSWVkQ1otLThESnBYbWFNOG9PZGtx?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%83%81%ED%97%8C_%28%EB%86%8D%EA%B5%AC_%EC%84%A0%EC%88%98%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "정상헌",
+     "qid": "Q16091626",
+     "role": "가해자",
+     "birth": "1982",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "jeong-seonghyeon",
+   "name": "정성현",
+   "qid": "Q31180676",
+   "kind": "살인",
+   "period": "2005·2008",
+   "summary": "2005년 군포 부녀자 살인과 2008년 안양 초등학생 납치 살해 사건의 범인이다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "대법원 상고기각으로 확정",
+    "date": "2011-12-29",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%84%B1%ED%98%84_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%84%B1%ED%98%84_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "정성현",
+     "qid": "Q31180676",
+     "role": "가해자",
+     "birth": "1969",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "jeong-yujeong",
+   "name": "정유정",
+   "qid": "Q123157035",
+   "kind": "살인",
+   "period": "2023",
+   "summary": "부산에서 또래 여성을 살해했다(부산 또래 여성 살인 사건).",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "상고심 확정",
+    "date": "2024-06-13",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%9C%A0%EC%A0%95_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%9C%A0%EC%A0%95_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "정유정",
+     "qid": "Q123157035",
+     "role": "가해자",
+     "birth": "1999",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "jo-myeonghun",
+   "name": "조명훈",
+   "qid": "Q16181640",
+   "kind": "강간살인",
+   "period": "2013",
+   "summary": "대구에서 여성을 납치해 성폭행·살해하고 저수지에 유기했다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2014-07",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EB%AA%85%ED%9B%88"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EB%AA%85%ED%9B%88"
+    }
+   ],
+   "people": [
+    {
+     "name": "조명훈",
+     "qid": "Q16181640",
+     "role": "가해자",
+     "birth": "1988",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "ju-yeonghyeong",
+   "name": "주영형",
+   "qid": "Q113490484",
+   "kind": "유괴살인",
+   "period": "",
+   "summary": "체육교사로 재직하며 제자를 유괴해 살해했다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "사형 집행",
+    "date": "1983-07-09",
+    "note": "사형 집행",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EC%98%81%ED%98%95"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EC%98%81%ED%98%95"
+    }
+   ],
+   "people": [
+    {
+     "name": "주영형",
+     "qid": "Q113490484",
+     "role": "가해자",
+     "birth": "",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "choi-sinjong",
+   "name": "최신종",
+   "qid": "Q97213412",
+   "kind": "연쇄살인",
+   "period": "2020",
+   "summary": "여성 2명을 살해했다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2021-07",
+    "note": "",
+    "source": {
+     "label": "프레시안 · 2021-07-15",
+     "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5XTWw2V2UycVdLOUFUdnUzSFBpWUdQNEtfczZwWkQ4anNUY1BkSVlJTHAwRnlfU1h1RHd6MXE0WXdvZ2FWZ25nRUV1eDJjZ0dzZ2NCOFZQcHJKelkwdkVsbDRpZ1lNdGstWkRr?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%8B%A0%EC%A2%85"
+    }
+   ],
+   "people": [
+    {
+     "name": "최신종",
+     "qid": "Q97213412",
+     "role": "가해자",
+     "birth": "1989",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "choi-wonjong",
+   "name": "최원종",
+   "qid": "Q123157229",
+   "kind": "흉기 난동",
+   "period": "2023",
+   "summary": "성남 서현역 일대에서 차량 돌진과 흉기 난동을 벌였다(서현역 흉기 난동).",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2024-11-20",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%9B%90%EC%A2%85_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%9B%90%EC%A2%85_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "최원종",
+     "qid": "Q123157229",
+     "role": "가해자",
+     "birth": "2001",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "hong-sunyeong",
+   "name": "홍순영",
+   "qid": "Q113490472",
+   "kind": "유괴살인",
+   "period": "1990",
+   "summary": "어린이를 유괴해 살해했다.",
+   "verdict": {
+    "sentence": "사형",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "1991-09-13",
+    "note": "",
+    "source": {
+     "label": "위키백과 (판결 서술)",
+     "url": "https://ko.wikipedia.org/wiki/%ED%99%8D%EC%88%9C%EC%98%81_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%ED%99%8D%EC%88%9C%EC%98%81_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+    }
+   ],
+   "people": [
+    {
+     "name": "홍순영",
+     "qid": "Q113490472",
+     "role": "가해자",
+     "birth": "",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "jeon-hyeonju",
+   "name": "전현주",
+   "qid": "Q115528214",
+   "kind": "유괴살인",
+   "period": "",
+   "summary": "초등학생을 유괴해 살해했다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "확정",
+    "date": "1998-11",
+    "note": "",
+    "source": {
+     "label": "MBC 뉴스 · 1998-11-16",
+     "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9kYzNzaDdqYzJPNlFBbmxtak0wTkc1OFJhWkh5ZkIwMEQxQlFOMW1hNzR0OFlqcHBGdXpVMVV5TjAyMkt1dkJuREZISEdSWXpzUVhBQ21wYUNseGtUR2VHR215WU1GaDZDWjVVd1NEd1VrTFkwRkJjWA?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%A0%84%ED%98%84%EC%A3%BC"
+    }
+   ],
+   "people": [
+    {
+     "name": "전현주",
+     "qid": "Q115528214",
+     "role": "가해자",
+     "birth": "1969",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "jang-daeho",
+   "name": "장대호",
+   "qid": "Q112020791",
+   "kind": "살인",
+   "period": "",
+   "summary": "모텔 투숙객을 살해하고 시신을 훼손해 한강에 버렸다(한강 몸통 시신 사건).",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "대법원 확정",
+    "date": "2020-07-29",
+    "note": "",
+    "source": {
+     "label": "연합뉴스 · 2020-07-29",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBWTldQWFVGTEx1a0ZjMDBSb3JlN2sydDZneHd0LUNMSGJLeDlrZ2lpMjhwNlplNnhhcXd5YWZPU1VlSmdUOTZkWTdLUlJ5MlBBMWJlZWRWdlRqbkHSAWBBVV95cUxNNnhXQ01MVXpvdWlsWnZqQXlTUUJnR1VweFlxb3NoOV9iR2lkcVpwUXNQNE9Odm5FV3YyUHUwU1poMmllMDU3N3BnWm5LZWRmQUk4Tl9iUjRZOVlPajM4bjM?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EB%8C%80%ED%98%B8"
+    }
+   ],
+   "people": [
+    {
+     "name": "장대호",
+     "qid": "Q112020791",
+     "role": "가해자",
+     "birth": "1980",
+     "death": ""
+    }
+   ]
+  },
+  {
+   "id": "sin-changwon",
+   "name": "신창원",
+   "qid": "Q624316",
+   "kind": "강도치사·탈옥",
+   "period": "1989",
+   "summary": "공범과 강도 중 집주인이 숨진 강도치사로 무기징역을 받고, 1997년 부산교도소에서 탈옥해 도피했다.",
+   "verdict": {
+    "sentence": "무기징역",
+    "status": "확정",
+    "text": "복역 중",
+    "date": "",
+    "note": "",
+    "source": {
+     "label": "연합뉴스 · 2011-08-18",
+     "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBFNUFqWVB4cGVfMWpBSTQ3SEltY2wzUlkycTdETk9lVWtURmZPWmFxc1IxbV9Za3ZsVWhBT2hYWVBtWWVQcGhzS0tqaXpoRklLc0QxbzhHTk8xU2s?oc=5"
+    }
+   },
+   "sources": [
+    {
+     "label": "위키백과",
+     "url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%B0%BD%EC%9B%90"
+    }
+   ],
+   "people": [
+    {
+     "name": "신창원",
+     "qid": "Q624316",
+     "role": "가해자",
+     "birth": "1967",
+     "death": ""
+    }
+   ]
+  }
+ ],
+ "pending_count": 34,
+ "excluded_count": 11,
+ "sources": [
+  "위키백과",
+  "위키데이터",
+  "언론 보도(판결 확정 기사)"
+ ]
+}

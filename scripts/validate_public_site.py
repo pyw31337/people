@@ -170,7 +170,7 @@ def verify(root):
 
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
-    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js",
+    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "css/people-crime.css",
                 "js/people-orgs.js", "js/people-org.js", "js/people-work.js", "js/people-taste.js", "js/mobile-320-p1p2.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
                 "assets/nbp/tokens.css", "assets/nbp/components.css", "assets/nbp/icons.js", "assets/nbp/lib.js", "assets/nbp/person.js",
                 "manifest.webmanifest", "sw.js", "search-index.json", "sitemap.xml", "assets/people.svg",
@@ -228,7 +228,7 @@ def verify(root):
                       f"Invalid exact name result: {row[0]}")
                 exact_people.add(row[0])
     check(exact_people == indexed, "Exact index and profile index differ")
-    canonical_urls = {SITE_URL, *work_urls, *(SITE_URL + name for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html"))}
+    canonical_urls = {SITE_URL, *work_urls, *(SITE_URL + name for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html", "crime.html"))}
     for pid, profile in profiles.items():
         if not profile.get("static_profile"):
             continue
@@ -438,6 +438,20 @@ def verify(root):
                     if table:
                         check(table["rows"][0]["label"] == "전체", "Poll table without a total row")
                         check(all(pct(v) for row in table["rows"] for v in row["values"]), "Poll value out of range")
+
+    # 사건 기록: 공개 파일에는 판결이 확정된 사건만 있고, 모든 사건에 출처가 있으며, 피의자 신상공개 원장은 배포되지 않는다.
+    check(not (root / "data" / "crime_disclosures.json").exists(), "Private crime disclosures must not be published")
+    if (root / "data" / "crime" / "cases.json").exists():
+        expected.add("data/crime/cases.json")
+        crime = read("data/crime/cases.json")
+        for case in crime["cases"]:
+            verdict = case.get("verdict") or {}
+            check(verdict.get("status") == "확정" and bool(verdict.get("sentence")), f"Unconfirmed crime case in public data: {case.get('id')}")
+            check(external(verdict.get("source", {}).get("url")) and all(external(s.get("url")) for s in case.get("sources", [])),
+                  f"Crime case without a source: {case.get('id')}")
+            check(bool(case.get("summary")) and len(case["summary"]) <= 240, f"Crime case summary missing or too long: {case.get('id')}")
+            check(all(p.get("pid") in profiles for p in case.get("people", []) if p.get("pid")), f"Crime case linked to an unpublished profile: {case.get('id')}")
+            check(not any(k in case for k in ("photo", "mugshot", "address", "victims")), f"Crime case carries a private field: {case.get('id')}")
 
     # 기업·단체 원장: 색인의 모든 조직에 상세 파일이 있고, 소속 인물은 공개 프로필 ID만 가리킨다.
     org_index = read("data/orgs/index.json")

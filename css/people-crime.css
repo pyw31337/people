@@ -1,0 +1,59 @@
+/* 사건 기록(crime.html) — 정치·여론 화면의 절 구조(.pol-section)를 그대로 쓰고 사건 카드만 더한다. */
+.crime-section { --death: #7f1d1d; --life: #b45309; --term: #64748b; --final: #166534; --trial: #1d4ed8; --probe: #6b21a8; }
+.crime-section .chips { margin-top: 18px; }
+.crime-list, .crime-disc-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+.crime-case, .crime-disc { display: flex; flex-direction: column; gap: 10px; padding: 18px; border: 1px solid var(--line); border-radius: var(--lds-r-md, 10px); background: var(--lds-surface-1, #fff); scroll-margin-top: 80px; }
+.crime-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.crime-kind { display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border-radius: 999px; background: var(--page); font-size: 12px; font-weight: 700; color: var(--ink-2); }
+.crime-period { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.crime-people { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.crime-title { width: 100%; font-size: 17px; font-weight: 800; letter-spacing: -.03em; }
+.crime-who { display: inline-flex; align-items: center; gap: 8px; --av: 30px; }
+.crime-name { font-size: 18px; font-weight: 800; letter-spacing: -.035em; color: var(--ink); }
+a.crime-name { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+a.crime-name:hover { color: var(--accent); text-decoration-color: currentColor; }
+.crime-section .m-sub { font-size: 12px; color: var(--muted); }
+.crime-summary { font-size: 14.5px; line-height: 1.62; color: var(--ink-2); }
+.crime-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.crime-sentence { display: inline-flex; align-items: center; min-height: 26px; padding: 0 10px; border-radius: 6px; font-size: 13px; font-weight: 800; color: #fff; background: var(--term); }
+.crime-sentence.death { background: var(--death); }
+.crime-sentence.life { background: var(--life); }
+.crime-final { font-size: 12px; font-weight: 800; color: var(--final); }
+.crime-note { font-size: 12px; font-weight: 700; color: var(--ink-2); background: var(--page); border-radius: 4px; padding: 2px 7px; }
+.crime-sources { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12.5px; margin-top: auto; }
+.crime-src { color: var(--ink-2); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; gap: 3px; min-height: 28px; }
+.crime-src .icon { opacity: .55; }
+.crime-src:hover { color: var(--accent); }
+.crime-dec { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; max-width: 860px; }
+.crime-dec li { display: grid; grid-template-columns: 76px minmax(0, 1fr) 44px; align-items: center; gap: 12px; }
+.crime-dec-l { font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.crime-dec-bar { display: flex; width: var(--w, 0%); min-width: 6px; height: 18px; border-radius: 4px; overflow: hidden; }
+.crime-dec-bar i, .crime-legend i { display: block; height: 100%; }
+.crime-dec-bar i.death, .crime-legend i.death { background: var(--death); }
+.crime-dec-bar i.life, .crime-legend i.life { background: var(--life); }
+.crime-dec-bar i.term, .crime-legend i.term { background: var(--term); }
+.crime-dec-n { font-size: 12.5px; color: var(--muted); text-align: right; }
+.crime-legend { display: flex; gap: 14px; margin-top: 12px; font-size: 12.5px; color: var(--muted); }
+.crime-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.crime-legend i { width: 12px; height: 12px; border-radius: 3px; }
+.crime-lock { margin-top: 18px; padding: clamp(18px, 3vw, 28px); border: 1px dashed var(--ink-2); border-radius: var(--lds-r-md, 10px); background: var(--paper); display: grid; gap: 10px; max-width: 860px; }
+.crime-lock-h { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+.crime-login { justify-self: start; min-height: 40px; padding: 0 16px; background: var(--ink); color: var(--lds-canvas-1, #fff); }
+.crime-login:hover { background: var(--ink-2); color: var(--lds-canvas-1, #fff); }
+.crime-presume { margin-top: 16px; padding: 10px 14px; border-left: 3px solid var(--trial); background: var(--page); font-size: 13px; line-height: 1.6; color: var(--ink-2); }
+.crime-year { margin-top: 24px; }
+.crime-year h3 { font-size: 17px; font-weight: 800; letter-spacing: -.03em; }
+.crime-disc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.crime-stage { margin-left: auto; display: inline-flex; align-items: center; min-height: 24px; padding: 0 9px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #fff; background: var(--term); }
+.crime-stage.final { background: var(--final); }
+.crime-stage.trial { background: var(--trial); }
+.crime-stage.probe { background: var(--probe); }
+.crime-stage.unknown { background: var(--page); color: var(--ink-2); }
+.crime-disc-meta { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--ink-2); }
+.crime-rules { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; max-width: 860px; }
+.crime-rules li { font-size: 14px; line-height: 1.65; color: var(--ink-2); padding-left: 14px; border-left: 3px solid var(--line); }
+.crime-rules b { margin-right: 6px; color: var(--ink); }
+@media (max-width: 560px) {
+  .crime-dec li { grid-template-columns: 62px minmax(0, 1fr) 36px; gap: 8px; }
+  .crime-stage { margin-left: 0; }
+}

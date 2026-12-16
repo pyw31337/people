@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko" data-lets-app="people" data-lets-nobell>
+<head>
+<script>window.LETS_SEARCH={more:'people.html?q={q}'};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="판결이 확정된 중대 강력사건의 개요·확정 판결·출처와, 로그인 회원 전용 경찰·검찰 신상공개 피의자 기록을 봅니다.">
+  <link rel="canonical" href="https://pyw31337.github.io/people/crime.html">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/nbp/tokens.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/lets-design-system.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/people.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/people-crime.css?v=__BUILD__">
+  <title>사건 기록 · 렛츠피플</title>
+  <script type="module" src="js/people-crime.js?v=__BUILD__"></script>
+  <script>
+    window.__errors = [];
+    addEventListener('error', (event) => window.__errors.push(String(event.message)));
+    addEventListener('unhandledrejection', (event) => window.__errors.push('rejection: ' + String(event.reason)));
+  </script>
+<!-- brand:brand-2026-12-07 -->
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="렛츠피플">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="렛츠피플 · 인물로 읽는 오늘">
+<meta property="og:description" content="오늘 보도에 오른 인물과 그 이유. 이름·관계·지분으로 이어 읽는 인물 백과사전.">
+<meta property="og:url" content="https://pyw31337.github.io/people/">
+<meta property="og:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="렛츠피플 — 오늘 보도에 오른 인물과 그 이유. 이름·관계·지분으로 이어 읽는 인물 백과사전.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="렛츠피플 · 인물로 읽는 오늘">
+<meta name="twitter:description" content="오늘 보도에 오른 인물과 그 이유. 이름·관계·지분으로 이어 읽는 인물 백과사전.">
+<meta name="twitter:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
+<link rel="manifest" href="manifest.webmanifest">
+<!-- /brand:brand-2026-12-07 -->
+<link rel="stylesheet" href="css/mobile-320-p1p2.css"> </head>
+<body data-page="crime">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="lp-head">
+    <div class="wrap lp-head-in">
+      <a class="lp-brand" href="./" aria-label="렛츠피플 홈"><img class="brand-sym" src="assets/favicon-64.png" alt="" width="22" height="22" decoding="async"><b>Lets</b>People<i>.</i></a>
+      <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html">인물</a><a href="orgs.html">기업</a><a href="relations.html">관계</a><a href="capital.html">지분</a></nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <section class="band hero-band" aria-labelledby="crime-heading">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>사건 기록</p>
+      <h1 class="hero-title" id="crime-heading">판결로 남은 중대 강력사건</h1>
+      <p class="cap-note" id="crime-note">판결이 확정된 중대 강력사건만 공개합니다. 사건 개요는 위키백과와 판결 보도를 읽고 새로 쓴 짧은 요약이며, 피해자 이름과 신상은 싣지 않습니다.</p>
+      <nav class="pol-jump" aria-label="이 화면의 절"><a href="#cases">확정 사건</a><a href="#decades">시기별</a><a href="#disclosed">신상공개 피의자 · 로그인</a><a href="#crime-policy">수록 기준</a></nav>
+    </section>
+
+    <section class="cap-section pol-section crime-section" id="cases" aria-labelledby="crime-cases-heading">
+      <div class="band-head">
+        <p class="eyebrow">확정 판결 사건</p>
+        <h2 id="crime-cases-heading">사건 개요 · 확정 판결 · 출처</h2>
+        <p class="pol-meta num" id="cases-meta"></p>
+      </div>
+      <div class="chips" id="crime-kinds" role="group" aria-label="사건 유형"></div>
+      <div class="cap-tools">
+        <label class="sr-only" for="crime-query">이름·사건 검색</label>
+        <input type="search" id="crime-query" placeholder="이름 · 사건 · 지역" maxlength="60" autocomplete="off">
+        <label class="sr-only" for="crime-sort">정렬</label>
+        <select id="crime-sort">
+          <option value="recent">최근 사건부터</option>
+          <option value="old">오래된 사건부터</option>
+          <option value="name">이름순</option>
+        </select>
+        <span class="cap-count num" id="crime-count"></span>
+      </div>
+      <ol class="crime-list" id="crime-list"><li class="quiet">사건 기록을 불러오는 중입니다.</li></ol>
+    </section>
+
+    <section class="cap-section pol-section crime-section" id="decades" aria-labelledby="crime-dec-heading">
+      <div class="band-head">
+        <p class="eyebrow">시기별</p>
+        <h2 id="crime-dec-heading">시기와 형량으로 본 확정 사건</h2>
+        <p class="pol-meta">사건이 일어난 해 기준 · 막대 색은 확정 형량</p>
+      </div>
+      <div class="crime-decades" id="crime-decades"></div>
+    </section>
+
+    <section class="cap-section pol-section crime-section" id="disclosed" aria-labelledby="crime-disc-heading">
+      <div class="band-head">
+        <p class="eyebrow">로그인 전용</p>
+        <h2 id="crime-disc-heading">경찰·검찰 신상공개 피의자 · 피고인</h2>
+        <p class="pol-meta" id="disc-meta">재판 중인 사건이 섞여 있어 로그인한 계정에만 보입니다. 유죄 판결이 확정될 때까지는 무죄로 추정됩니다.</p>
+      </div>
+      <div id="disc-body"><p class="quiet">로그인 상태를 확인하는 중입니다.</p></div>
+    </section>
+
+    <section class="cap-section pol-section crime-section" id="crime-policy" aria-labelledby="crime-policy-heading">
+      <div class="band-head">
+        <p class="eyebrow">수록 기준</p>
+        <h2 id="crime-policy-heading">무엇을 싣고, 무엇을 싣지 않나</h2>
+      </div>
+      <ul class="crime-rules">
+        <li><b>공개</b> 판결이 확정된 살인·강도살인·방화·유괴살인·테러 등 중대 강력사건. 확정 판결은 위키백과 서술이나 판결 확정 보도로 확인한 것만 씁니다.</li>
+        <li><b>로그인 전용</b> 경찰·검찰이 신상정보를 공개한 피의자·피고인, 확정 여부를 확인하지 못한 사건, 성범죄 유죄 기록. 재판 단계는 보도 제목에서 읽은 것이라 원문 확인이 필요하며, 읽지 못하면 '확인 안 됨'으로 둡니다.</li>
+        <li><b>싣지 않음</b> 성범죄자 알림e 정보(법으로 재게시 금지), 피해자 이름·신상, 미성년자, 보도 본문과 사진.</li>
+      </ul>
+      <p class="pol-meta" id="crime-updated"></p>
+    </section>
+
+    <p class="sources-links"><a href="https://ko.wikipedia.org/wiki/%EB%B6%84%EB%A5%98:%EB%8C%80%ED%95%9C%EB%AF%BC%EA%B5%AD%EC%9D%98_%EC%82%B4%EC%9D%B8%EC%9E%90" target="_blank" rel="noopener">위키백과</a> · <a href="https://www.wikidata.org/" target="_blank" rel="noopener">위키데이터</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%ED%8A%B9%EC%A0%95%EC%A4%91%EB%8C%80%EB%B2%94%EC%A3%84%ED%94%BC%EC%9D%98%EC%9E%90%EB%93%B1%EC%8B%A0%EC%83%81%EC%A0%95%EB%B3%B4%EA%B3%B5%EA%B0%9C%EC%97%90%EA%B4%80%ED%95%9C%EB%B2%95%EB%A5%A0" target="_blank" rel="noopener">중대범죄신상공개법</a> · <a href="https://github.com/pyw31337/people/issues/new">정정 요청</a></p>
+    <noscript><p>사건 기록을 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
+  </main>
+
+  <footer class="foot"><div class="wrap foot-in"><span><b>렛츠피플</b> 사건 기록</span><a href="#main">맨 위로</a></div></footer>
+<script src="js/mobile-320-p1p2.js" defer></script> </body>
+</html>
