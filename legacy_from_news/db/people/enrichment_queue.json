@@ -1,0 +1,326 @@
+{
+ "schema": 1,
+ "updated": "2026-12-16T15:23:41+09:00",
+ "policy": "Tier-1, non-minor, stable Wikidata ID only",
+ "items": [
+  {
+   "id": "wd:Q16183018",
+   "name": "조희준",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q16183018",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q12618322",
+   "name": "진재영",
+   "kind": "연예",
+   "wikidata": "https://www.wikidata.org/wiki/Q12618322",
+   "needs": [
+    "verified_portrait",
+    "structured_profile"
+   ]
+  },
+  {
+   "id": "wd:Q59793398",
+   "name": "주경애",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q59793398",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q16092589",
+   "name": "홍서범",
+   "kind": "연예",
+   "wikidata": "https://www.wikidata.org/wiki/Q16092589",
+   "needs": [
+    "verified_portrait",
+    "structured_profile"
+   ]
+  },
+  {
+   "id": "wd:Q61094926",
+   "name": "진천규",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q61094926",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q139882751",
+   "name": "이메일",
+   "kind": "연예",
+   "wikidata": "https://www.wikidata.org/wiki/Q139882751",
+   "needs": [
+    "verified_portrait",
+    "structured_profile"
+   ]
+  },
+  {
+   "id": "wd:Q105706634",
+   "name": "채승민",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q105706634",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q139962992",
+   "name": "한마음",
+   "kind": "연예",
+   "wikidata": "https://www.wikidata.org/wiki/Q139962992",
+   "needs": [
+    "verified_portrait",
+    "structured_profile"
+   ]
+  },
+  {
+   "id": "wd:Q12618827",
+   "name": "천관우",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q12618827",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q12619447",
+   "name": "최경영",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q12619447",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q16092127",
+   "name": "최문종",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q16092127",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q55735006",
+   "name": "최석채",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q55735006",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q16172852",
+   "name": "최우철",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q16172852",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q18512132",
+   "name": "최창봉",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q18512132",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q21060478",
+   "name": "추광영",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q21060478",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q12622412",
+   "name": "하동근",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q12622412",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q60609028",
+   "name": "한승연",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q60609028",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q12625067",
+   "name": "현소환",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q12625067",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q12625329",
+   "name": "홍기섭",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q12625329",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q22975367",
+   "name": "홍두표",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q22975367",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q12625493",
+   "name": "홍종인",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q12625493",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q81226478",
+   "name": "황용주",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q81226478",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q136193015",
+   "name": "강갑생",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q136193015",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q141859074",
+   "name": "류석란",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q141859074",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q116200249",
+   "name": "석진환",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q116200249",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q141642799",
+   "name": "신우식",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q141642799",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q139889891",
+   "name": "심상중",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q139889891",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q16090270",
+   "name": "안영배",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q16090270",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q134126610",
+   "name": "이다솔",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q134126610",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q130333065",
+   "name": "이무경",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q130333065",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q108865317",
+   "name": "이혜린",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q108865317",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q123399365",
+   "name": "제재형",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q123399365",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q134873454",
+   "name": "조경이",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q134873454",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q111838952",
+   "name": "최혁곤",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q111838952",
+   "needs": [
+    "verified_portrait"
+   ]
+  },
+  {
+   "id": "wd:Q131299639",
+   "name": "홍은택",
+   "kind": "언론",
+   "wikidata": "https://www.wikidata.org/wiki/Q131299639",
+   "needs": [
+    "verified_portrait"
+   ]
+  }
+ ]
+}

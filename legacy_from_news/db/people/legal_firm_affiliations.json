@@ -1,0 +1,412 @@
+{
+  "schema": 1,
+  "updated": "2026-12-15T14:39:45+00:00",
+  "affiliations": [
+    {
+      "firm": "합동법률사무소",
+      "date": "1982",
+      "title": "노무현·문재인 합동법률사무소 설립",
+      "source_status": "needs_source",
+      "source_url": "",
+      "person_key": "wd:a8D298611",
+      "name": "문재인"
+    },
+    {
+      "firm": "법무법인 이공",
+      "date": "",
+      "title": "- 전) 법무법인 이공 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:a6AU2417B",
+      "name": "박주민"
+    },
+    {
+      "firm": "법무법인 호민",
+      "date": "",
+      "title": "- 전) 법무법인 호민 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aATB59635",
+      "name": "김승원"
+    },
+    {
+      "firm": "법무법인 오늘",
+      "date": "",
+      "title": "- 전) 법무법인 오늘 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aATB59635",
+      "name": "김승원"
+    },
+    {
+      "firm": "법무법인 해마루",
+      "date": "2001",
+      "title": "2001. 01 ~ 2004. 05 법무법인 해마루 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aBM63269Y",
+      "name": "전해철"
+    },
+    {
+      "firm": "법무법인 해마루",
+      "date": "2007",
+      "title": "2007. 12 ~ 2012. 05 법무법인 해마루 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aBM63269Y",
+      "name": "전해철"
+    },
+    {
+      "firm": "법무법인 인강",
+      "date": "",
+      "title": "- 前) 법무법인 인강 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aFIE6569O",
+      "name": "곽상언"
+    },
+    {
+      "firm": "법무법인 삼성",
+      "date": "2015",
+      "title": "법무법인 삼성 등 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aFYG6302V",
+      "name": "전은수"
+    },
+    {
+      "firm": "주진우법률사무소",
+      "date": "",
+      "title": "前 주진우법률사무소 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aIRT9826E",
+      "name": "주진우"
+    },
+    {
+      "firm": "박상혁법률사무소",
+      "date": "2024",
+      "title": "제22대 총선 국회의원 당선 · 경기도 김포시을 (더불어민주당)",
+      "source_status": "cited",
+      "source_url": "https://info.nec.go.kr/",
+      "person_key": "wd:aHXT76735",
+      "name": "박상혁"
+    },
+    {
+      "firm": "박상혁 법률사무소",
+      "date": "",
+      "title": "(전)김포와더불어 박상혁 법률사무소 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aHXT76735",
+      "name": "박상혁"
+    },
+    {
+      "firm": "법무법인 창조",
+      "date": "",
+      "title": "(전)법무법인 창조 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aHXT76735",
+      "name": "박상혁"
+    },
+    {
+      "firm": "법무법인 광산",
+      "date": "",
+      "title": "전) 법무법인 광산 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aIWR8966I",
+      "name": "박균택"
+    },
+    {
+      "firm": "법무법인 중앙법률원",
+      "date": "2020",
+      "title": "제21대 총선 국회의원 당선 · 경상북도 안동시예천군 (미래통합당)",
+      "source_status": "cited",
+      "source_url": "https://info.nec.go.kr/",
+      "person_key": "wd:aJEZ3130Q",
+      "name": "김형동"
+    },
+    {
+      "firm": "법무법인 중앙법률원",
+      "date": "",
+      "title": "○ 전) 법무법인 중앙법률원 대표 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aJEZ3130Q",
+      "name": "김형동"
+    },
+    {
+      "firm": "김앤장 법률사무소",
+      "date": "",
+      "title": "전)김앤장 법률사무소 변호사(사법연수원 31기)",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aKBJ1842L",
+      "name": "김한규"
+    },
+    {
+      "firm": "김도읍법률사무소",
+      "date": "2011",
+      "title": "2011~2012 변호사 김도읍법률사무소 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aLH97552Q",
+      "name": "김도읍"
+    },
+    {
+      "firm": "법무법인(유한) 태평양",
+      "date": "",
+      "title": "전) 법무법인(유한) 태평양 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aMIS62075",
+      "name": "김동아"
+    },
+    {
+      "firm": "여민합동법률사무소",
+      "date": "2022",
+      "title": "제8회 지방선거 광역의원(비례) 당선 · 세종특별자치시 세종특별자치시 (국민의힘)",
+      "source_status": "cited",
+      "source_url": "https://info.nec.go.kr/",
+      "person_key": "wd:aMRS4949T",
+      "name": "이소희"
+    },
+    {
+      "firm": "여민합동법률사무소",
+      "date": "",
+      "title": "전) 여민합동법률사무소 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aMRS4949T",
+      "name": "이소희"
+    },
+    {
+      "firm": "법무법인 민본",
+      "date": "",
+      "title": "前) 법무법인 민본 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aNPD75153",
+      "name": "신장식"
+    },
+    {
+      "firm": "법무법인 태평양",
+      "date": "",
+      "title": "(전) 법무법인 태평양 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aNXB3178C",
+      "name": "김남희"
+    },
+    {
+      "firm": "법무법인 양재",
+      "date": "",
+      "title": "- (전) 법무법인 양재 대표 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aOFE45081",
+      "name": "김용민"
+    },
+    {
+      "firm": "법무법인 서울중앙",
+      "date": "",
+      "title": "- (전) 법무법인 서울중앙 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aPZA4062H",
+      "name": "양정숙"
+    },
+    {
+      "firm": "법무법인 다산",
+      "date": "",
+      "title": "- 법무법인 다산 변호사(전)",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aRBM5454A",
+      "name": "이주희"
+    },
+    {
+      "firm": "송기헌 법률사무소",
+      "date": "",
+      "title": "▷ 변호사 송기헌 법률사무소 (대표 변호사)",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aSQ36001H",
+      "name": "송기헌"
+    },
+    {
+      "firm": "법무법인 민본",
+      "date": "2020",
+      "title": "제21대 총선 국회의원 당선 · 경기도 안양시동안구갑 (더불어민주당)",
+      "source_status": "cited",
+      "source_url": "https://info.nec.go.kr/",
+      "person_key": "wd:aTZ228122",
+      "name": "민병덕"
+    },
+    {
+      "firm": "법무법인 한솔종합법률사무소",
+      "date": "",
+      "title": "▶법무법인 한솔종합법률사무소 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aV2R7430Z",
+      "name": "이춘석"
+    },
+    {
+      "firm": "법무법인 더정성",
+      "date": "2024",
+      "title": "제22대 총선 국회의원 당선 · 울산광역시 남구갑 (국민의힘)",
+      "source_status": "cited",
+      "source_url": "https://info.nec.go.kr/",
+      "person_key": "wd:aVDN5593C",
+      "name": "김상욱"
+    },
+    {
+      "firm": "법무법인 더정성",
+      "date": "",
+      "title": "前 법무법인 더정성 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aVDN5593C",
+      "name": "김상욱"
+    },
+    {
+      "firm": "법무법인 엘플러스",
+      "date": "",
+      "title": "전) 법무법인 엘플러스 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aW0154979",
+      "name": "윤용근"
+    },
+    {
+      "firm": "김앤장 법률사무소",
+      "date": "",
+      "title": "- 김앤장 법률사무소 변호사",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aWTR5885Y",
+      "name": "이소영"
+    },
+    {
+      "firm": "법무법인 백제",
+      "date": "",
+      "title": "-법무법인 백제 대표변호사(전)",
+      "source_status": "cited",
+      "source_url": "https://open.assembly.go.kr/",
+      "person_key": "wd:aXEF29171",
+      "name": "안호영"
+    },
+    {
+      "firm": "이수희 법률사무소",
+      "date": "2026",
+      "title": "제9회 지방선거 구·시·군의 장 당선 · 서울특별시 강동구 (국민의힘)",
+      "source_status": "cited",
+      "source_url": "https://info.nec.go.kr/",
+      "person_key": "wd:Q113490226",
+      "name": "이수희"
+    },
+    {
+      "firm": "정지욱 법률사무소",
+      "date": "2026",
+      "title": "제9회 지방선거 시·도의원 당선 · 강원특별자치도 원주시제4선거구 (더불어민주당)",
+      "source_status": "cited",
+      "source_url": "https://info.nec.go.kr/",
+      "person_key": "정지욱",
+      "name": "정지욱"
+    },
+    {
+      "firm": "법무법인 송담",
+      "date": "2026",
+      "title": "제9회 지방선거 구·시·군의원 당선 · 서울특별시 서대문구나선거구 (국민의힘)",
+      "source_status": "cited",
+      "source_url": "https://info.nec.go.kr/",
+      "person_key": "wd:Q137863596",
+      "name": "최은정"
+    },
+    {
+      "firm": "법무법인(유한)대륙아주",
+      "date": "2026",
+      "title": "제9회 지방선거 구·시·군의원 당선 · 서울특별시 강남구가선거구 (국민의힘)",
+      "source_status": "cited",
+      "source_url": "https://info.nec.go.kr/",
+      "person_key": "wd:Q138017418",
+      "name": "김지웅"
+    },
+    {
+      "firm": "법무법인 대한중앙",
+      "date": "",
+      "title": "대한민국의 변호사이자 법무법인 대한중앙 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://www.wikidata.org/wiki/Q141382085",
+      "person_key": "조기현",
+      "name": "조기현"
+    },
+    {
+      "firm": "법무법인 대한중앙",
+      "date": "",
+      "title": "대한민국의 변호사이자 법무법인 대한중앙 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://www.wikidata.org/wiki/Q141382085",
+      "person_key": "wd:Q141382085",
+      "name": "wd:Q141382085"
+    },
+    {
+      "firm": "법무법인 화온",
+      "date": "",
+      "title": "대한민국의 변호사, 법무법인 화온 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://www.wikidata.org/wiki/Q141325075",
+      "person_key": "천재필",
+      "name": "천재필"
+    },
+    {
+      "firm": "법무법인 화온",
+      "date": "",
+      "title": "대한민국의 변호사, 법무법인 화온 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://www.wikidata.org/wiki/Q141325075",
+      "person_key": "wd:Q141325075",
+      "name": "wd:Q141325075"
+    },
+    {
+      "firm": "법무법인 화온",
+      "date": "",
+      "title": "대한민국의 변호사, 법무법인 화온 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://www.wikidata.org/wiki/Q141325073",
+      "person_key": "오정환",
+      "name": "오정환"
+    },
+    {
+      "firm": "법무법인 화온",
+      "date": "",
+      "title": "대한민국의 변호사, 법무법인 화온 대표변호사",
+      "source_status": "cited",
+      "source_url": "https://www.wikidata.org/wiki/Q141325073",
+      "person_key": "wd:Q141325073",
+      "name": "wd:Q141325073"
+    },
+    {
+      "firm": "소백 법률사무소",
+      "date": "",
+      "title": "대한민국의 변호사. 소백 법률사무소 대표. 근로복지공단 업무상질병판정위원회 위원.",
+      "source_status": "cited",
+      "source_url": "https://www.wikidata.org/wiki/Q140893567",
+      "person_key": "채현주",
+      "name": "채현주"
+    },
+    {
+      "firm": "소백 법률사무소",
+      "date": "",
+      "title": "대한민국의 변호사. 소백 법률사무소 대표. 근로복지공단 업무상질병판정위원회 위원.",
+      "source_status": "cited",
+      "source_url": "https://www.wikidata.org/wiki/Q140893567",
+      "person_key": "wd:Q140893567",
+      "name": "wd:Q140893567"
+    }
+  ],
+  "policy": "로펌·법률사무소명은 원문 경력 이벤트에서 추출한 후보이며 공식 출처 확인 전에는 확정 경력으로 표시하지 않음"
+}
