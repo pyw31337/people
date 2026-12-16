@@ -1,5 +1,8 @@
 name: Probe polls (research)
 on:
+  push:
+    branches: [feat/polls-probe]
+    paths: [scripts/probe_polls.py, .github/workflows/probe_polls.yml]
   workflow_dispatch:
     inputs:
       titles:
