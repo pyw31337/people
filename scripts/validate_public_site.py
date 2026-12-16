@@ -418,6 +418,12 @@ def verify(root):
         for member in org["members"]:
             check(member["id"] in profiles, f"Org member is not published: {row['id']} -> {member.get('id')}")
 
+    # 뉴스보드 인물 묶음의 자체 사본(scripts/collect_newsboard_bundle.py): 조각 번호 규칙을 지킨 파일만 허용한다.
+    nbp = {path for path in public if path.startswith("data/nbp/")}
+    check(all(path == "data/nbp/meta.json" or re.fullmatch(r"data/nbp/x/\d{3}\.json\.gz", path) for path in nbp),
+          "Unexpected files under data/nbp")
+    expected.update(nbp)
+
     check(public == expected, f"Unexpected publication files: {public ^ expected}")
     print(f"Verified {len(indexed):,} search links in {len(shards['shards'])} shards, {len(aliases):,} aliases "
           f"and the public file list")
