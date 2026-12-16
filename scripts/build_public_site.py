@@ -661,6 +661,42 @@ def apply_agencies(profiles):
     return attached
 
 
+def fill_award_years(profiles):
+    """수상 연도가 비어 있는 수상 이름에 연도를 채운다(출처가 있는 것만).
+
+    1) 이름에 연도가 들어 있으면("제12회 … 2019") 그 연도, 2) 위키백과 수상 줄에 같은 수상 이름과 연도가 함께 있으면 그 연도.
+    어느 쪽도 없으면 비워 둔다(화면은 '연도 미상' 대신 연도 칸을 비운다).
+    """
+    LABEL_YEAR = re.compile(r"(?<!\d)((?:19[5-9]|20[0-4])\d)(?!\d)")
+    norm = lambda t: re.sub(r"[\s·・\-_.,()\[\]'\"]", "", t or "").lower()
+    filled = 0
+    for profile in profiles.values():
+        awards = profile.get("awards") or []
+        if not awards:
+            continue
+        years = dict(profile.get("award_years") or {})
+        wiki_lines = ((profile.get("wiki") or {}).get("x") or {}).get("award") or []
+        for award in awards:
+            if years.get(award):
+                continue
+            year = None
+            if m := LABEL_YEAR.search(award):
+                year = int(m.group(1))
+            else:
+                key = norm(award)
+                if len(key) >= 3:
+                    for line in wiki_lines:
+                        if key in norm(line) and (m := LABEL_YEAR.search(line)):
+                            year = int(m.group(1))
+                            break
+            if year:
+                years[award] = year
+                filled += 1
+        if years:
+            profile["award_years"] = years
+    return filled
+
+
 def apply_career_timeline(profiles):
     """위키백과 경력 절의 ‘연도: 조직·직책’ 줄을 기간이 있는 경력 행으로 만든다.
 
@@ -2578,6 +2614,7 @@ def build(output, commit, spotlight=True, quick=False):
     wikipedia_merged = apply_wikipedia_facts(profiles)
     agencies = apply_agencies(profiles)
     career_rows = apply_career_timeline(profiles)
+    award_year_fills = fill_award_years(profiles)
     edu_estimates = estimate_education_periods(profiles)
     tmdb_merged = apply_tmdb(profiles)
     nec_merged = apply_nec(profiles)

@@ -95,7 +95,11 @@ function career(person, known = {}) {
       const span = person.edu_periods?.[name] || [];
       return [name, span[0] ?? null, span[1] ?? null, known[name] || ''];
     }),
-    award: rows('awards', ['name']),
+    /* 수상 연도: 원장의 award_years(위키데이터 수여 시점)를 우선, 없으면 이름에 든 연도. 모르면 비워 둔다. */
+    award: rows('awards', ['name']).map((row) => {
+      const known = person.award_years?.[row[0]] || (String(row[0]).match(/(?<!\d)((?:19[5-9]|20[0-4])\d)(?!\d)/) || [])[1] || row[1];
+      return [row[0], known ? Number(known) : null, row[2], row[3]];
+    }),
     occ: rows('occupations', ['name'])
   };
   return Object.fromEntries(Object.entries(out).filter(([, value]) => value.length));
