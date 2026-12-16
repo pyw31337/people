@@ -1,0 +1,16 @@
+name: Probe polls (research)
+on:
+  workflow_dispatch:
+    inputs:
+      titles:
+        description: '위키백과 문서 제목(공백으로 구분하지 않고 한 개)'
+        default: ''
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/probe_polls.py "${{ github.event.inputs.titles }}"
