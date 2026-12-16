@@ -36,6 +36,7 @@ import email.utils
 import hashlib
 import html as htmlmod
 import json
+import os
 import re
 import sys
 import time
@@ -78,7 +79,11 @@ NOT_NAMES = set("""피의자 피고인 남성 여성 남자 여자 대학생 고
 살인범 살해범 강도 범인 용의자 흉기 난동 묻지마 신상 공개 결정 머그샷 얼굴 이름 실명 사건 혐의 구속 기소 송치 체포 검거
 공개된 공개한 이별 교제 연인 스토킹 보복 존속 살해 살인 방화 성폭행 강간 마약 유괴 납치 시신 유기 훼손 토막 정체 누구
 이번 첫번째 첫 두번째 처음 최초 결국 끝내 오늘 어제 전국 서울 부산 대구 인천 광주 대전 울산 세종 경기 강원 충북 충남 전북 전남 경북 경남
-제주 경찰청 검찰청 지검 지청 법원 대법 재판 선고 징역 무기 사형 확정 항소 상고 단독 속보 종합 영상 포토 사진""".split())
+제주 경찰청 검찰청 지검 지청 법원 대법 재판 선고 징역 무기 사형 확정 항소 상고 단독 속보 종합 영상 포토 사진
+한국판 강력범 신상정보 엄여인 여성들 여대생 여교사 여고생 한달간 한국인 한인여성 방화범 김모씨 이모씨 박모씨 문신남 마약왕 부기장
+조선 공식 강사 현재 인조 배후 이게 소령 장교 사위 부사관 중위 대위 상사 하사 병장 정체는 그놈 그녀 노인 청년 주부 무직""".split())
+# 피해자·재심 무죄·성범죄자 알림e 대상으로 알려진 이름은 신상공개 피의자 목록에 넣지 않는다.
+NEVER_LIST = {"정인이", "윤성여", "조두순"}
 CHARGES = (("강도살인", r"강도\s?살인|강도\s?살해"), ("보복살인", r"보복\s?살인|보복\s?살해|보복\s?범죄"),
            ("교제살인", r"교제\s?(살인|폭력)|이별\s?통보|연인\s?살해|여친\s?살해|여자\s?친구\s?살해|전\s?여친|전\s?연인"),
            ("존속살해", r"존속|부모\s?살해|어머니\s?살해|아버지\s?살해|친모|친부"),
@@ -299,7 +304,9 @@ def gnews(query: str) -> list[dict]:
 
 
 def valid_name(name: str) -> bool:
-    if not 2 <= len(name) <= 4 or name in NOT_NAMES:
+    if not 2 <= len(name) <= 4 or name in NOT_NAMES or name in NEVER_LIST:
+        return False
+    if name[-1] in "씨들범생녀왕판" or any(w in name for w in ("여성", "여인", "모씨")):
         return False
     if any(w in name for w in ("살해", "살인", "공개", "검찰", "경찰", "피의", "피고", "혐의", "사건")):
         return False
@@ -412,6 +419,8 @@ def summarize_group(g: dict) -> dict | None:
     age = collections.Counter(ages).most_common(1)[0][0] if ages else None
     if age is not None and age < 19:
         return None
+    if len(g["name"]) == 2 and age is None:  # 두 글자는 낱말과 헷갈리기 쉬워 나이와 함께 보도된 경우만 받는다
+        return None
     first = min(g["dates"])
     sources = sorted(g["links"].values(), key=lambda s: s["date"])[:4]
     key = hashlib.sha1(f"{g['name']}|{age}|{first[:7]}".encode()).hexdigest()[:10]
@@ -457,7 +466,13 @@ def run_disclosures(years: list[int], public: dict | None) -> None:
     out = {"schema": 1, "updated": now_kst(), "tier": "private",
            "about": "경찰·검찰 신상공개 피의자·피고인(로그인 전용). 유죄 판결이 확정될 때까지는 무죄로 추정된다. 재판 단계는 보도 제목에서 읽은 것이며 원문 확인이 필요하다.",
            "years": dict(prev.get("years") or {}), "unverified": prev.get("unverified") or [], "sensitive": prev.get("sensitive") or []}
-    for year in years:
+    # 최근 연도부터 모은다. CRIME_BUDGET_MIN(분)을 넘기면 남은 (오래된) 연도는 다음 실행으로 미룬다 — 작업 시간 제한 안에서 끝내려고.
+    budget = float(os.environ.get("CRIME_BUDGET_MIN") or 0) * 60
+    started = time.monotonic()
+    for year in sorted(years, reverse=True):
+        if budget and time.monotonic() - started > budget:
+            print(f"budget reached; skipped {year} and earlier", file=sys.stderr)
+            break
         groups = collect_year(year, today)
         rows = []
         for g in groups.values():
