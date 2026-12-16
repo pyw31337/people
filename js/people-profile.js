@@ -463,9 +463,9 @@ function renderSections(person) {
   const sections = [];
 
   const bio = section('s-bio', '이력');
-  bio.append(element('p', person.description || '공개 원문으로 확인된 소개 문장이 아직 없습니다.', 'prose'));
-  if (person.description) bio.append(evidenceBlock(person, '인물 소개', person.description,
-    evidenceFor(person, 'description', person.description)));
+  const bioText = element('p', person.description || '공개 원문으로 확인된 소개 문장이 아직 없습니다.', 'prose'));
+  if (person.description) bioText.append(' ', evidenceBlock(person, '인물 소개', person.description,
+    evidenceFor(person, 'description', person.description))); bio.append(bioText);
   const life = [
     person.birth_date && person.birth_date + ' 출생',
     person.death_date && person.death_date + ' 사망',
