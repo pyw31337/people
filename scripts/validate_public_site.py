@@ -403,7 +403,7 @@ def verify(root):
         expected.add("data/politics/links.json")
         check(all(pid in profiles for pid in links["members"].values()), "Politics member link to an unpublished profile")
         check(all(pid in profiles for pid in links["names"].values()), "Politics name link to an unpublished profile")
-        for name in ("registry", "weekly", "presidents", "assembly"):
+        for name in ("registry", "weekly", "presidents", "assembly", "orgpolls"):
             if (root / "data" / "politics" / f"{name}.json").exists():
                 expected.add(f"data/politics/{name}.json")
         pct = lambda v: v is None or (isinstance(v, (int, float)) and 0 <= v <= 100)
@@ -416,6 +416,15 @@ def verify(root):
                 for poll in week["polls"]:
                     check(len(poll["values"]) == len(week["parties"]) and all(map(pct, poll["values"])),
                           f"Invalid party support row: {poll.get('reg')}")
+        if "data/politics/orgpolls.json" in expected:
+            for poll in read("data/politics/orgpolls.json")["polls"]:
+                check(poll["url"].startswith("https://www.nesdc.go.kr/") and poll["report"]["url"].startswith("https://www.nesdc.go.kr/"),
+                      f"Org poll without an NESDC source: {poll.get('ntt')}")
+                a = poll.get("approval")
+                if a:
+                    check(pct(a["pos"]) and pct(a["neg"]) and 84 <= a["pos"] + a["neg"] <= 100.6, f"Invalid org approval: {poll.get('ntt')}")
+                for c in poll.get("candidates") or []:
+                    check(pct(c["v"]), f"Invalid org candidate value: {poll.get('ntt')}")
         if "data/politics/presidents.json" in expected:
             pres = read("data/politics/presidents.json")
             for p in pres["presidents"]:

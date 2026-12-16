@@ -14,3 +14,4 @@ data/people_master.db*
 data/raw/
 
 .wrangler/
+data/nec_criminal_records.json

@@ -60,7 +60,7 @@
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>정치 · 여론</p>
       <h1 class="hero-title" id="politics-heading">숫자로 읽는 정치</h1>
       <p class="cap-note" id="pol-note">중앙선거여론조사심의위원회에 등록된 여론조사와 국회 공개 자료를 같은 인물 ID로 잇습니다.</p>
-      <nav class="pol-jump" aria-label="이 화면의 절"><a href="#approval">국정운영 평가</a><a href="#presidents">역대 대통령</a><a href="#candidates">차기 대선 적합도</a><a href="#parties">정당 지지도</a><a href="#assembly">국회의원</a><a href="#registry">등록 여론조사</a></nav>
+      <nav class="pol-jump" aria-label="이 화면의 절"><a href="#approval">국정운영 평가</a><a href="#presidents">역대 대통령</a><a href="#orgs">기관별 비교</a><a href="#candidates">차기 대선 적합도</a><a href="#parties">정당 지지도</a><a href="#assembly">국회의원</a><a href="#registry">등록 여론조사</a></nav>
     </section>
 
     <section class="cap-section pol-section" id="approval" aria-labelledby="pol-approval-heading">
@@ -85,6 +85,31 @@
       <div class="pol-chart-head"><h3>재임 분기별 직무 긍정률</h3><div class="pol-legend" id="pres-legend" role="group" aria-label="대통령 선택"></div></div>
       <div class="pol-chart" id="pres-chart"></div>
       <ul class="pol-notes" id="pres-notes"></ul>
+    </section>
+
+    <section class="cap-section pol-section" id="orgs" aria-labelledby="pol-orgs-heading">
+      <div class="band-head">
+        <p class="eyebrow">조사기관별 비교</p>
+        <h2 id="pol-orgs-heading">기관마다 다르게 나오는 숫자, 한 번에</h2>
+        <p class="pol-meta">여심위에 등록된 전국 조사의 결과분석 PDF를 기관 형식에 맞춰 읽었습니다. 조사방법·문항이 달라 기관끼리 수치가 다르며, 굵은 선은 기관을 같은 비중으로 묶은 종합입니다.</p>
+      </div>
+      <div class="pol-chart-head"><h3>국정운영 평가 · 기관별 추이</h3><div class="chips" id="org-approval-metric" role="group" aria-label="평가 선택"></div></div>
+      <p class="pol-meta num" id="org-approval-meta"></p>
+      <div class="pol-legend" id="org-approval-legend" role="group" aria-label="조사기관 선택"></div>
+      <div class="pol-chart" id="org-approval-chart"></div>
+      <div class="pol-chart-head"><h3>기관별 최신 조사</h3><p class="pol-meta">최근 45일 · 막대: 긍정 · 모름 · 부정</p></div>
+      <ul class="pol-orgcards" id="org-approval-cards"></ul>
+      <div class="pol-chart-head"><h3>하우스 효과 · 긍정 평가</h3></div>
+      <div id="org-approval-house"></div>
+      <div class="pol-chart-head"><h3>정당 지지도 · 기관별 추이</h3><div class="chips" id="org-party-metric" role="group" aria-label="정당 선택"></div></div>
+      <p class="pol-meta num" id="org-party-meta"></p>
+      <div class="pol-legend" id="org-party-legend" role="group" aria-label="조사기관 선택"></div>
+      <div class="pol-chart" id="org-party-chart"></div>
+      <div class="pol-chart-head"><h3>하우스 효과 · 정당 지지도</h3></div>
+      <div id="org-party-house"></div>
+      <div class="pol-chart-head"><h3>차기 대선 적합도 · 기관별 최신</h3></div>
+      <p class="pol-meta" id="org-cand-meta"></p>
+      <div id="org-cand"></div>
     </section>
 
     <section class="cap-section pol-section" id="candidates" aria-labelledby="pol-cand-heading">

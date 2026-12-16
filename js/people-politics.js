@@ -1,7 +1,7 @@
 /* Politics — polls and the National Assembly, every number from its source file.
    Data: data/politics/*.json (scripts/collect_politics.py → build_public_site.politics_report).
    Charts are hand-drawn SVG (no chart library) so they share the page's type and colours. */
-import { avatar, consumeLoginFragment, element, getJSON, icon, link, profileURL, sourceLink } from './people-common.js';
+import { avatar, consumeLoginFragment, element, getJSON, icon, link, privateFetch, profileURL, renderAccount, sourceLink } from './people-common.js';
 
 const byId = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -66,11 +66,11 @@ function lineChart(host, { labels, series, min = 0, max = 100, height = 260, tic
   });
   const ends = [];
   for (const line of series) {
-    const pts = line.values.map((v, i) => (v == null ? null : [x(i), y(v), v, i]));
+    const pts = (line.values || []).map((v, i) => (v == null ? null : [x(i), y(v), v, i]));
     let d = '';
     let pen = false;
     for (const p of pts) {
-      if (!p) { pen = false; continue; }
+      if (!p) { if (!line.connect) pen = false; continue; }
       d += (pen ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
       pen = true;
     }
@@ -276,6 +276,271 @@ function renderPresidents(data) {
     element('li', '현재 분기(' + qLabel(k) + ')는 진행 중인 분기로, 이후 주간 조사가 더해지면 값이 바뀔 수 있습니다.'));
 }
 
+
+/* ── 3. 조사기관별 비교: 여러 기관의 결과분석 PDF(orgpolls.json) + 여심위 주간 정당 표(weekly.json) ── */
+const ORG_COLORS = ['#1d4ed8', '#d6334a', '#0b8bd0', '#f08c00', '#3c8d5a', '#7c3aed', '#c2185b', '#0e7490', '#a16207', '#4b5563', '#db2777', '#65a30d', '#9333ea', '#0891b2'];
+const DAY = 86400000;
+const weekKey = (d) => { // 조사 종료일이 속한 주의 월요일(YYYY-MM-DD)
+  const t = new Date(String(d).slice(0, 10) + 'T00:00:00Z');
+  if (Number.isNaN(t.getTime())) return '';
+  const back = (t.getUTCDay() + 6) % 7;
+  return new Date(t.getTime() - back * DAY).toISOString().slice(0, 10);
+};
+const mean = (xs) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null);
+const round1 = (v) => (v == null ? null : Math.round(v * 10) / 10);
+
+/** 기관×주 평균 표와, 기관 가중치를 같게 둔 주별 종합(3주 이동평균). */
+function weekGrid(points, weeks) {
+  const by = new Map(); // org -> week -> [values]
+  for (const p of points) {
+    if (!p.org || !weeks.includes(p.week)) continue;
+    if (!by.has(p.org)) by.set(p.org, new Map());
+    const m = by.get(p.org);
+    if (!m.has(p.week)) m.set(p.week, []);
+    m.get(p.week).push(p.v);
+  }
+  const grid = new Map([...by].map(([org, m]) => [org, weeks.map((w) => round1(mean(m.get(w) || [])))]));
+  const raw = weeks.map((_, i) => mean([...grid.values()].map((vs) => vs[i]).filter((v) => v != null)));
+  const agg = raw.map((_, i) => round1(mean(raw.slice(Math.max(0, i - 2), i + 1).filter((v) => v != null))));
+  return { grid, agg, raw };
+}
+
+/** 하우스 효과: 같은 주에 다른 기관들이 낸 평균과 비교해 이 기관이 평균 몇 %p 높게/낮게 나오는가. */
+function houseEffects(grid, minWeeks = 3) {
+  const out = [];
+  for (const [org, vs] of grid) {
+    const diffs = [];
+    vs.forEach((v, i) => {
+      if (v == null) return;
+      const others = [...grid].filter(([o]) => o !== org).map(([, xs]) => xs[i]).filter((x) => x != null);
+      if (others.length >= 2) diffs.push(v - mean(others));
+    });
+    if (diffs.length >= minWeeks) out.push({ org, d: mean(diffs), n: diffs.length });
+  }
+  return out.sort((a, b) => b.d - a.d);
+}
+
+function houseBars(host, effects, { unit = '%p', caption = '' } = {}) {
+  host.replaceChildren();
+  if (!effects.length) { host.append(element('p', '비교할 만큼 겹치는 주가 아직 적습니다.', 'quiet')); return; }
+  const max = Math.max(2, ...effects.map((e) => Math.abs(e.d)));
+  const ul = element('ul', null, 'pol-house');
+  for (const e of effects) {
+    const li = element('li');
+    const bar = element('span', null, 'hb');
+    const fill = element('i', null, e.d >= 0 ? 'up' : 'down');
+    fill.style.width = (Math.abs(e.d) / max) * 50 + '%';
+    fill.style[e.d >= 0 ? 'left' : 'right'] = '50%';
+    bar.append(fill);
+    li.append(element('span', e.org, 'nm'), bar, element('b', (e.d > 0 ? '+' : e.d < 0 ? '−' : '±') + Math.abs(e.d).toFixed(1) + unit, 'num'), element('span', e.n + '주', 'num m-sub'));
+    ul.append(li);
+  }
+  host.append(ul);
+  if (caption) host.append(element('p', caption, 'pol-meta'));
+}
+
+function orgChips(host, orgs, active, colorOf, onChange) {
+  host.replaceChildren();
+  for (const org of orgs) {
+    const b = element('button', null, 'chip org-chip' + (active.has(org) ? ' on' : ''));
+    b.type = 'button';
+    const dot = element('i'); dot.style.background = colorOf(org);
+    b.append(dot, org);
+    b.setAttribute('aria-pressed', String(active.has(org)));
+    b.addEventListener('click', () => {
+      if (active.has(org)) active.delete(org); else active.add(org);
+      b.setAttribute('aria-pressed', String(active.has(org)));
+      onChange();
+    });
+    host.append(b);
+  }
+}
+
+function spanWeeks(first, last, cap) {
+  const n = Math.round((new Date(weekKey(last)) - new Date(weekKey(first))) / (7 * DAY)) + 1;
+  return Math.max(8, Math.min(cap, n));
+}
+function weeksBack(n, lastDay) {
+  const end = new Date(weekKey(lastDay) + 'T00:00:00Z').getTime();
+  return Array.from({ length: n }, (_, i) => new Date(end - (n - 1 - i) * 7 * DAY).toISOString().slice(0, 10));
+}
+
+function renderOrgApproval(data) {
+  const polls = (data?.polls || []).filter((p) => p.approval && p.org && p.dates?.length);
+  const host = byId('org-approval-chart');
+  if (!polls.length) { host.replaceChildren(element('p', '기관별 결과를 아직 읽지 못했습니다.', 'quiet')); return; }
+  const days = polls.map((p) => p.dates[1] || p.dates[0]).sort();
+  const lastDay = days[days.length - 1];
+  const weeks = weeksBack(spanWeeks(days[0], lastDay, 52), lastDay);
+  const pts = (key) => polls.map((p) => ({ org: p.org, week: weekKey(p.dates[1] || p.dates[0]), v: p.approval[key] }));
+  const pos = weekGrid(pts('pos'), weeks), neg = weekGrid(pts('neg'), weeks);
+  const count = new Map();
+  for (const p of polls) if (weeks.includes(weekKey(p.dates[1] || p.dates[0]))) count.set(p.org, (count.get(p.org) || 0) + 1);
+  const orgs = [...count.keys()].sort((a, b) => count.get(b) - count.get(a));
+  const colorOf = (o) => ORG_COLORS[orgs.indexOf(o) % ORG_COLORS.length];
+  const active = new Set(orgs.slice(0, 5));
+  let metric = 'pos';
+  const labels = weeks.map((w) => yy(w));
+  const draw = () => {
+    const g = metric === 'pos' ? pos : neg;
+    lineChart(host, {
+      labels,
+      series: [
+        ...orgs.map((o) => ({ name: active.has(o) ? o : '', color: colorOf(o), values: g.grid.get(o), dim: !active.has(o), connect: true, valueLabels: 'none', dots: false })),
+        { name: '종합', color: metric === 'pos' ? '#111827' : '#7f1d1d', values: g.agg, bold: true, connect: true, valueLabels: 'none', dots: false }
+      ].sort((a, b) => (a.dim === b.dim ? 0 : a.dim ? -1 : 1)),
+      min: 20, max: 80, ticks: [30, 40, 50, 60, 70], label: '조사기관별 대통령 국정운영 ' + (metric === 'pos' ? '긍정' : '부정') + ' 평가 추이', height: 300
+    });
+  };
+  const tabs = byId('org-approval-metric');
+  tabs.replaceChildren();
+  for (const [k, t] of [['pos', '긍정 평가'], ['neg', '부정 평가']]) {
+    const b = element('button', t, 'chip');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(metric === k));
+    b.addEventListener('click', () => { metric = k; [...tabs.children].forEach((c) => c.setAttribute('aria-pressed', String(c === b))); draw(); });
+    tabs.append(b);
+  }
+  orgChips(byId('org-approval-legend'), orgs, active, colorOf, draw);
+  draw();
+  const span = polls.filter((p) => weeks.includes(weekKey(p.dates[1] || p.dates[0])));
+  const lastAgg = [...pos.agg].reverse().find((v) => v != null), lastNeg = [...neg.agg].reverse().find((v) => v != null);
+  byId('org-approval-meta').textContent = orgs.length + '개 기관 · 조사 ' + span.length + '건 · ' + ymd(weeks[0]) + ' 주 ~ ' + ymd(lastDay) +
+    ' · 종합은 주마다 기관별 평균을 같은 비중으로 낸 뒤 3주 이동평균' + (lastAgg != null ? ' · 최근 종합 긍정 ' + pct(lastAgg) + '% / 부정 ' + pct(lastNeg) + '%' : '');
+
+  // 기관별 최신 카드
+  const cards = byId('org-approval-cards');
+  cards.replaceChildren();
+  const latest = new Map();
+  const prevOf = new Map();
+  for (const p of [...polls].sort((a, b) => String(a.dates[1] || a.dates[0]).localeCompare(String(b.dates[1] || b.dates[0])))) {
+    if (latest.has(p.org)) prevOf.set(p.org, latest.get(p.org));
+    latest.set(p.org, p);
+  }
+  const fresh = [...latest.values()].filter((p) => (new Date(lastDay) - new Date(p.dates[1] || p.dates[0])) / DAY <= 45)
+    .sort((a, b) => String(b.dates[1] || b.dates[0]).localeCompare(String(a.dates[1] || a.dates[0])));
+  for (const p of fresh) {
+    const prev = prevOf.get(p.org);
+    const li = element('li', null, 'pol-orgcard');
+    const h = element('p', null, 'oc-h');
+    const dot = element('i'); dot.style.background = colorOf(p.org);
+    h.append(dot, element('b', p.org), element('span', ymd(p.dates[0]).slice(2) + '~' + md(p.dates[1]), 'num m-sub'));
+    const bar = element('span', null, 'oc-bar');
+    for (const [k, cls] of [['pos', 'y'], ['dk', 'x'], ['neg', 'n']]) { const i = element('i', null, cls); i.style.width = (p.approval[k] || 0) + '%'; bar.append(i); }
+    const nums = element('p', null, 'oc-n num');
+    const dp = prev ? p.approval.pos - prev.approval.pos : null;
+    nums.append(element('b', '긍정 ' + pct(p.approval.pos) + '%', 'y'), element('b', '부정 ' + pct(p.approval.neg) + '%', 'n'));
+    if (dp != null) nums.append(element('span', '긍정 ' + signed(dp), 'm-sub ' + (dp > 0 ? 'up' : dp < 0 ? 'down' : '')));
+    const who = p.org === 'NBS' ? 'NBS 전국지표조사(4사 공동)' : p.client && p.client !== p.agency ? p.client : '';
+    if (p.approval.q) li.title = '문항: ' + p.approval.q;
+    const meta = element('p', [who, p.method, p.n ? p.n.toLocaleString('ko-KR') + '명' : '', p.moe ? '±' + p.moe + '%p' : ''].filter(Boolean).join(' · '), 'm-sub');
+    const links2 = element('p', null, 'm-sub');
+    links2.append(source('결과표', p.report?.url), ' · ', source('여심위', p.url));
+    li.append(h, bar, nums, meta, links2);
+    cards.append(li);
+  }
+  houseBars(byId('org-approval-house'), houseEffects(pos.grid), { caption: '최근 ' + weeks.length + '주 · 같은 주에 조사한 다른 기관 평균과의 차이(긍정 평가). 조사방법(ARS·전화면접)·질문 문구·가중 방식 차이가 함께 담깁니다.' });
+}
+
+const PARTY_KEYS = [['더불어민주당', /민주/], ['국민의힘', /국민의힘|국힘/], ['조국혁신당', /조국/], ['개혁신당', /개혁/], ['진보당', /진보당/], ['무당층', /없음|무당/]];
+function renderOrgParties(weekly) {
+  const host = byId('org-party-chart');
+  const rows = [];
+  for (const wk of weekly?.weeks || []) {
+    const idx = PARTY_KEYS.map(([, re]) => wk.parties.findIndex((p) => re.test(p)));
+    for (const p of wk.polls || []) {
+      if (!p.org) continue;
+      const end = p.dates?.[1] || p.dates?.[0] || wk.period?.[1];
+      const vals = Object.fromEntries(PARTY_KEYS.map(([k], j) => [k, idx[j] >= 0 ? p.values[idx[j]] : null]));
+      rows.push({ org: p.org, week: weekKey(end), vals });
+    }
+  }
+  if (!rows.length) { host.replaceChildren(element('p', '기관 정보가 붙은 주간 표가 아직 없습니다.', 'quiet')); return; }
+  const allWeeks = rows.map((r) => r.week).sort();
+  const lastWeek = allWeeks[allWeeks.length - 1];
+  const weeks = weeksBack(spanWeeks(allWeeks[0], lastWeek, 52), lastWeek);
+  const count = new Map();
+  for (const r of rows) if (weeks.includes(r.week)) count.set(r.org, (count.get(r.org) || 0) + 1);
+  const orgs = [...count.keys()].sort((a, b) => count.get(b) - count.get(a));
+  const colorOf = (o) => ORG_COLORS[orgs.indexOf(o) % ORG_COLORS.length];
+  const active = new Set(orgs.slice(0, 5));
+  let party = '더불어민주당';
+  const metricOf = (r) => (party === '격차' ? (r.vals['더불어민주당'] != null && r.vals['국민의힘'] != null ? r.vals['더불어민주당'] - r.vals['국민의힘'] : null) : r.vals[party]);
+  const draw = () => {
+    const g = weekGrid(rows.map((r) => ({ org: r.org, week: r.week, v: metricOf(r) })).filter((r) => r.v != null), weeks);
+    const gap = party === '격차';
+    const all = [...g.grid.values()].flat().filter((v) => v != null);
+    const lo = gap ? Math.floor(Math.min(-10, ...all) / 10) * 10 : 0, hi = gap ? Math.ceil(Math.max(10, ...all) / 10) * 10 : Math.ceil(Math.max(50, ...all) / 10) * 10;
+    const ticks = []; for (let t = lo + 10; t < hi; t += 10) ticks.push(t);
+    lineChart(host, {
+      labels: weeks.map((w) => yy(w)),
+      series: [
+        ...orgs.map((o) => ({ name: active.has(o) ? o : '', color: colorOf(o), values: g.grid.get(o), dim: !active.has(o), connect: true, valueLabels: 'none', dots: false })),
+        { name: '종합', color: gap ? '#111827' : partyColor(party), values: g.agg, bold: true, connect: true, valueLabels: 'none', dots: false }
+      ].sort((a, b) => (a.dim === b.dim ? 0 : a.dim ? -1 : 1)),
+      min: lo, max: hi, ticks, label: '조사기관별 ' + (gap ? '민주당−국민의힘 격차' : party + ' 지지도') + ' 추이', height: 300
+    });
+    houseBars(byId('org-party-house'), houseEffects(g.grid), { caption: (gap ? '민주당−국민의힘 격차' : party + ' 지지도') + ' 기준 · 같은 주 다른 기관 평균과의 차이' });
+  };
+  const tabs = byId('org-party-metric');
+  tabs.replaceChildren();
+  for (const k of ['더불어민주당', '국민의힘', '격차', '조국혁신당', '개혁신당', '무당층']) {
+    const b = element('button', k === '격차' ? '민주−국힘 격차' : k, 'chip');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(party === k));
+    b.addEventListener('click', () => { party = k; [...tabs.children].forEach((c) => c.setAttribute('aria-pressed', String(c === b))); draw(); });
+    tabs.append(b);
+  }
+  orgChips(byId('org-party-legend'), orgs, active, colorOf, draw);
+  byId('org-party-meta').textContent = orgs.length + '개 기관 · 주간 표 ' + rows.filter((r) => weeks.includes(r.week)).length + '건 · ' + ymd(weeks[0]) + ' 주부터 · 종합은 기관 동일 비중 3주 이동평균';
+  draw();
+}
+
+function renderOrgCandidates(data) {
+  const host = byId('org-cand');
+  const polls = (data?.polls || []).filter((p) => p.candidates?.length && p.org && p.dates?.length)
+    .sort((a, b) => String(a.dates[1] || a.dates[0]).localeCompare(String(b.dates[1] || b.dates[0])));
+  if (!polls.length) { host.replaceChildren(element('p', '기관별 후보 적합도 결과를 아직 읽지 못했습니다.', 'quiet')); return; }
+  const lastDay = polls[polls.length - 1].dates[1];
+  const latest = new Map();
+  for (const p of polls) if ((new Date(lastDay) - new Date(p.dates[1] || p.dates[0])) / DAY <= 60) latest.set(p.org, p);
+  const cols = [...latest.values()].sort((a, b) => String(b.dates[1]).localeCompare(String(a.dates[1])));
+  const names = new Map();
+  for (const p of cols) for (const c of p.candidates) { if (!names.has(c.name)) names.set(c.name, []); names.get(c.name).push(c.v); }
+  const rowsN = [...names].map(([name, vs]) => ({ name, avg: mean(vs), n: vs.length })).filter((r) => r.n >= Math.min(2, cols.length)).sort((a, b) => b.avg - a.avg).slice(0, 10);
+  const max = Math.max(...cols.flatMap((p) => p.candidates.map((c) => c.v)), 1);
+  const table = element('table', null, 'pol-table pol-matrix num');
+  const thead = element('thead');
+  const hr = element('tr');
+  hr.append(element('th', '후보'), element('th', '평균'));
+  for (const p of cols) { const th = element('th'); th.append(element('b', p.org), element('span', yy(p.dates[1]).slice(3), 'm-sub')); hr.append(th); }
+  thead.append(hr);
+  const tbody = element('tbody');
+  for (const r of rowsN) {
+    const tr = element('tr');
+    const th = element('th'); th.append(personLink(r.name, 'nm')); tr.append(th);
+    tr.append(element('td', pct(r.avg), 'avg'));
+    for (const p of cols) {
+      const c = p.candidates.find((x) => x.name === r.name);
+      const td = element('td', c ? pct(c.v) : '—', c ? 'heat' : 'none');
+      if (c) td.style.setProperty('--a', String(0.08 + (c.v / max) * 0.62));
+      const rank = c ? p.candidates.indexOf(c) : -1;
+      if (rank === 0) td.classList.add('top');
+      tr.append(td);
+    }
+    tbody.append(tr);
+  }
+  const tf = element('tr', null, 'src');
+  tf.append(element('th', '원문'), element('td', ''));
+  for (const p of cols) { const td = element('td'); td.append(source('결과표', p.report?.url)); tf.append(td); }
+  tbody.append(tf);
+  table.append(thead, tbody);
+  const wrap = element('div', null, 'pol-table-wrap');
+  wrap.append(table);
+  host.replaceChildren(wrap);
+  byId('org-cand-meta').textContent = '최근 60일 안의 기관별 최신 조사 ' + cols.length + '건 · 후보 구성과 질문(적합도·선호도·지지도)이 기관마다 달라 칸끼리 바로 비교하기보다 순위와 흐름을 보세요 · 굵은 칸은 그 조사 1위';
+}
+
 /* ── 3. candidates ─────────────────────────────────────── */
 const OTHER = /그\s*외|없음|모름|기타/;
 function renderCandidates(series) {
@@ -408,7 +673,7 @@ function renderAssembly(data, candidates) {
   for (const p of parties) sel.append(new Option(p + ' (' + members.filter((m) => m.party === p).length + ')', p));
   byId('asm-meta').textContent = '현직 ' + members.length + '명 · 열린국회정보 의원·의안·본회의 표결, 국회공보 재산공개 · 갱신 ' + ymd(data.updated);
   const pol = byId('asm-policy');
-  pol.replaceChildren(document.createTextNode('재산은 국회공보에 실린 본인 신고 총액과 연도만 싣습니다(렛츠피플 공개 등급). 가족별 내역과 범죄·전과 기록은 공개 배포에 넣지 않으며, 로그인한 사용자는 인물 상세의 비공개 원장에서 확인합니다. 출처: '),
+  pol.replaceChildren(document.createTextNode('재산은 국회공보에 실린 본인 신고 총액과 연도만 싣습니다(렛츠피플 공개 등급). 가족별 내역과 범죄·전과 기록은 비공개 등급이라 공개 배포에 넣지 않습니다. 로그인하면 의원을 펼쳤을 때 비공개 원장에서 바로 보입니다. 출처: '),
     source('열린국회정보', data.source?.url), ' · ', source('정리 원장(뉴스보드)', data.source?.mirror));
   const candMap = new Map();
   if (candidates) candidates.columns.forEach((c, i) => candMap.set(c, candidates.rows[0].values[i]));
@@ -455,6 +720,56 @@ function memberItem(m, s, candMap) {
   li.append(det);
   return li;
 }
+
+/* 비공개 등급(로그인 전용): 범죄·전과, 가족별 재산. 공개 배포에는 없고, 로그인한 허용 계정만
+   렛츠피플 비공개 API(/private/person, 인물 상세와 같은 경로)에서 받아 그린다. */
+let account = null; // null: 아직 모름, '': 로그인 안 함/허용 안 됨, 'email': 로그인
+function privateColumn(m, pid) {
+  const c = element('div', null, 'm-dcol m-private');
+  const h = element('h4');
+  h.append(icon('lock', 13), ' 범죄·전과 · 가족 재산');
+  c.append(h);
+  if (!account) {
+    c.append(element('p', '비공개 등급 정보입니다. 렛츠피플에 로그인하면 선관위 후보자 전과 기록과 가족별 재산 신고 내역을 볼 수 있습니다.', 'quiet'));
+    if (window.LetsAuth?.login) {
+      const b = element('button', '로그인하고 보기', 'chip');
+      b.type = 'button';
+      b.addEventListener('click', () => window.LetsAuth.login());
+      c.append(b);
+    }
+    return c;
+  }
+  const body = element('div', '불러오는 중…', 'quiet');
+  c.append(body);
+  privateFetch('/private/person?' + new URLSearchParams({ id: pid || m.id, name: m.name })).then((res) => {
+    const facts = res?.facts || {};
+    const pick = (rows) => (rows || []).filter((r) => r.match === 'id' || !r.birth || !m.birth || String(r.birth).slice(0, 4) === String(m.birth).slice(0, 4));
+    const crime = pick(facts.crime), asset = facts.asset || [];
+    body.className = '';
+    body.replaceChildren();
+    if (crime.length) {
+      const ul = element('ul');
+      for (const r of crime) {
+        const li = element('li');
+        const text = [r.crime || r.category, r.sentence || r.role, r.date].filter(Boolean).join(' · ') || r.summary || '';
+        li.append(element('span', text), r.url ? source(r.src || '출처', r.url) : element('span', r.src || '', 'm-sub'));
+        if (r.match === 'name') li.append(element('span', '이름 일치 · 동명이인 확인 필요', 'm-sub'));
+        ul.append(li);
+      }
+      body.append(element('p', '전과·사건 ' + crime.length + '건', 'm-sub num'), ul);
+    } else body.append(element('p', '비공개 원장에 이 의원의 전과·사건 기록이 없습니다. 선관위 전과 자료는 선거일 뒤 비공개라, 선거 기간에 옮겨 둔 원장만 보입니다.', 'quiet'));
+    if (asset.length) {
+      const fam = asset.flatMap((a) => (Array.isArray(a.items) ? a.items : [a]));
+      body.append(element('p', '가족별 재산 신고 ' + asset.length + '건' + (asset[0]?.year ? ' · ' + asset[0].year + '년' : ''), 'm-sub num'));
+      const ul = element('ul');
+      for (const a of asset.slice(0, 6)) { const li = element('li'); li.append(element('b', a.rel || '본인'), element('span', (a.assets || []).slice(0, 3).join(' · ') || (a.refused ? '고지거부' : ''), 'm-sub')); ul.append(li); }
+      body.append(ul);
+      void fam;
+    }
+  }).catch(() => { body.className = 'quiet'; body.textContent = '비공개 기록을 불러오지 못했습니다.'; });
+  return c;
+}
+
 function memberDetail(m, s) {
   const box = element('div', null, 'm-detail');
   const col = (title) => { const c = element('div', null, 'm-dcol'); c.append(element('h4', title)); box.append(c); return c; };
@@ -483,6 +798,7 @@ function memberDetail(m, s) {
     a.append(ul);
   } else a.append(element('p', '국회공보에서 확인된 신고 기록이 없습니다.', 'quiet'));
   const pid = links.members[m.id];
+  box.append(privateColumn(m, pid));
   const foot = element('p', null, 'm-links');
   if (pid) foot.append(link('인물 상세 · 경력 · 관계 보기', profileURL(pid)), ' · ');
   if (m.committees) foot.append(element('span', m.committees, 'm-sub'));
@@ -528,9 +844,10 @@ async function start() {
   const opt = (path) => getJSON(path).catch(() => null);
   links = (await opt('data/politics/links.json')) || links;
   const seriesFile = links.series?.[0]?.file;
-  const [series, presidents, weekly, assembly, registry] = await Promise.all([
+  const [series, presidents, weekly, assembly, registry, orgpolls] = await Promise.all([
     seriesFile ? opt(seriesFile) : null, opt('data/politics/presidents.json'), opt('data/politics/weekly.json'),
-    opt('data/politics/assembly.json'), opt('data/politics/registry.json')]);
+    opt('data/politics/assembly.json'), opt('data/politics/registry.json'), opt('data/politics/orgpolls.json')]);
+  try { account = (await renderAccount(null, (next) => { account = next; })) || ''; } catch { account = ''; }
   const lastCand = (series?.rounds || []).filter((r) => r.candidates).slice(-1)[0]?.candidates;
   const run = (fn, ...args) => { try { fn(...args); } catch (error) { console.error(error); window.__errors?.push(String(error)); } };
   run(renderAssembly, assembly, lastCand);
@@ -538,6 +855,9 @@ async function start() {
   run(renderPresidents, presidents);
   run(renderCandidates, series);
   run(renderParties, weekly);
+  run(renderOrgApproval, orgpolls);
+  run(renderOrgParties, weekly);
+  run(renderOrgCandidates, orgpolls);
   run(renderRegistry, registry);
   const upd = [series?.updated, weekly?.updated, presidents?.updated].filter(Boolean).sort().pop();
   if (upd) byId('pol-note').textContent = '중앙선거여론조사심의위원회에 등록된 여론조사와 국회 공개 자료를 같은 인물 ID로 잇습니다. 매일 자동 수집 · 마지막 갱신 ' + ymd(upd) + '.';

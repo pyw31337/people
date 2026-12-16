@@ -5,6 +5,7 @@ Sources (local copies only — not in the public repo since 2026-11-30; keep the
 vault and run this on the Mac mini; nothing here is printed except counts):
 - data/elite_network.json      assembly_families → asset (per family member), curated_families → family,
                                crime_underworld → crime
+- data/nec_criminal_records.json  선관위 후보자 전과기록(국회의원) → crime, key id:<국회 의원코드>
 
 Auth: GitHub Actions OIDC (audience ``lets-people-private``, main branch only) or the
 ``PEOPLE_INGEST_KEY`` environment variable for runs on the Mac mini.
@@ -69,6 +70,26 @@ def records() -> list[dict]:
         if isinstance(row, dict) and row.get("name"):
             item = {k: row.get(k) for k in ("category", "faction", "role", "summary", "birth", "death") if row.get(k)}
             out.append({"key": "name:" + str(row["name"]).strip(), "kind": "crime", "src": "사건·조직 원장 (검증 필요)", "items": [item]})
+
+    # 선관위 후보자 전과기록(국회의원 선거 후보자 정보공개 자료). 공직선거법 제49조제12항·정보공개법 제9조에 따라 선관위는
+    # 선거일 뒤에는 이 자료를 공개하지 않는다 — 선거 기간에 공개 자료에서 옮겨 둔 로컬 원장(볼트)만 쓴다. git에는 두지 않는다.
+    # 형식: {"records":[{"assembly_id":"29V4537Y","name":"홍길동","birth":"1965","election":"제22대 국회의원선거",
+    #                    "items":[{"crime":"죄명","sentence":"형량","date":"선고일"}], "count":2, "url":"원문 주소"}]}
+    nec = load("nec_criminal_records.json") or {}
+    for row in nec.get("records") or []:
+        if not isinstance(row, dict) or not row.get("name"):
+            continue
+        items = [{k: str(it.get(k)) for k in ("crime", "sentence", "date") if it.get(k)}
+                 for it in (row.get("items") or []) if isinstance(it, dict)]
+        if not items and row.get("count"):
+            items = [{"crime": f"전과 {int(row['count'])}건(세부 내역 미기재)"}]
+        if not items:
+            continue
+        for it in items:
+            it.update({"birth": str(row.get("birth") or "")[:4], "url": row.get("url") or "", "category": "전과(선관위)"})
+        src = "중앙선관위 후보자 정보공개 · " + str(row.get("election") or "")
+        key = "id:" + row["assembly_id"] if row.get("assembly_id") else "name:" + str(row["name"]).strip()
+        out.append({"key": key, "kind": "crime", "src": src.strip(" ·"), "items": items})
 
     # One record per (key, kind): merge duplicates so a replace never drops half of them.
     merged: dict[tuple[str, str], dict] = {}

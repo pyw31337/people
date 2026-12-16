@@ -1702,3 +1702,48 @@ a.insight-row-name:hover { color: var(--accent); }
   .pol-svg .end { font-size: 12px; }
   .pol-rank li { grid-template-columns: 32px 52px minmax(0, 1fr) 40px; gap: 8px; }
 }
+
+/* ── 정치·여론: 조사기관별 비교 ── */
+.org-chip i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.org-chip[aria-pressed="false"] i { opacity: .45; }
+#org-approval-metric, #org-party-metric { gap: 4px; }
+.pol-orgcards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+.pol-orgcard { display: grid; gap: 6px; padding: 14px 16px; border-radius: var(--lds-r-md, 10px); background: var(--page); }
+.pol-orgcard .oc-h { display: flex; align-items: center; gap: 7px; font-size: 14px; }
+.pol-orgcard .oc-h i { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.pol-orgcard .oc-h .m-sub { margin-left: auto; }
+.oc-bar { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--line-2); }
+.oc-bar i { display: block; height: 100%; }
+.oc-bar .y { background: #1d4ed8; } .oc-bar .n { background: #d6334a; } .oc-bar .x { background: #cfd4dc; }
+.oc-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 15px; }
+.oc-n .y { color: #1d4ed8; } .oc-n .n { color: #d6334a; }
+.oc-n .up { color: #1d4ed8; } .oc-n .down { color: #d6334a; }
+.pol-orgcard .m-sub { font-size: 12px; color: var(--muted); }
+.pol-house { list-style: none; display: grid; gap: 6px; margin-top: 10px; max-width: 720px; }
+.pol-house li { display: grid; grid-template-columns: 120px minmax(0, 1fr) 64px 40px; align-items: center; gap: 10px; font-size: 13px; }
+.pol-house .nm { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pol-house .hb { position: relative; height: 12px; background: var(--line-2); border-radius: 3px; }
+.pol-house .hb::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--ink-2); }
+.pol-house .hb i { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.pol-house .hb .up { background: #1d4ed8; } .pol-house .hb .down { background: #d6334a; }
+.pol-house b { text-align: right; }
+#org-approval-house > .pol-meta, #org-party-house > .pol-meta { margin-top: 8px; }
+.pol-matrix th, .pol-matrix td { text-align: center; white-space: nowrap; }
+.pol-matrix thead th { vertical-align: bottom; }
+.pol-matrix thead th b { display: block; font-size: 12px; }
+.pol-matrix thead th .m-sub { font-size: 11px; color: var(--faint); font-weight: 500; }
+.pol-matrix tbody th { text-align: left; }
+.pol-matrix td.avg { font-weight: 800; }
+.pol-matrix td.heat { background: rgba(29, 78, 216, var(--a, .1)); }
+.pol-matrix td.top { font-weight: 800; box-shadow: inset 0 0 0 2px #1d4ed8; }
+.pol-matrix td.none { color: var(--faint); }
+.pol-matrix tr.src td, .pol-matrix tr.src th { font-size: 12px; }
+.m-private { grid-column: 1 / -1; padding: 12px 14px; border-radius: var(--lds-r-md, 10px); background: var(--page); }
+.m-private h4 { display: flex; align-items: center; gap: 5px; }
+.m-private li { grid-template-columns: minmax(0, 1fr) auto; }
+.m-private .chip { margin-top: 8px; }
+@media (max-width: 720px) {
+  .pol-house li { grid-template-columns: 88px minmax(0, 1fr) 56px; }
+  .pol-house li .m-sub { display: none; }
+  .pol-orgcards { grid-template-columns: minmax(0, 1fr); }
+}

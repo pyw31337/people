@@ -54,7 +54,7 @@ WEEK_VIEW = NESDC + "/portal/bbs/B0000025/view.do?nttId={ntt}&menuNo=200500"
 GALLUP = "https://www.gallup.co.kr/gallupdb/"
 NEWS_RAW = "https://raw.githubusercontent.com/pyw31337/news/politicians/"
 ASSEMBLY_SRC = "https://open.assembly.go.kr/portal/data/service/selectAPIServicePage.do/OOWY4R001216HX11439"
-REGISTRY_KEEP = 1500
+REGISTRY_KEEP = 3000
 SLEEP = 0.4
 
 # 회차별 결과분석 PDF를 교차표까지 읽는 정례 조사. 의뢰자 검색으로 글을 찾고, 조사기관이 같을 때만 쓴다.
@@ -177,7 +177,7 @@ def parse_detail(body: str, ntt: int) -> dict:
     return rec
 
 
-def run_registry(state: dict, pages: int) -> dict:
+def run_registry(state: dict, pages: int, deep: bool = False) -> dict:
     data = load("registry.json", {"schema": 1, "polls": []})
     have = {p["ntt"]: p for p in data["polls"]}
     pending = state.setdefault("registry_pending", {})
@@ -192,6 +192,8 @@ def run_registry(state: dict, pages: int) -> dict:
             break
         fresh = 0
         for row in rows:
+            if deep and row["area"] != "전국" and row["ntt"] not in have:
+                continue  # 과거로 깊게 받을 때는 전국 조사만(기관별 추이에 쓰는 것) 상세를 연다
             old = have.get(row["ntt"])
             if old and (old.get("files") and any(f["kind"] == "result" for f in old["files"]) or old.get("final")):
                 continue
@@ -211,7 +213,7 @@ def run_registry(state: dict, pages: int) -> dict:
             have[row["ntt"]] = rec
             added += 1
             fresh += 1
-        if not fresh and page > 2:
+        if not fresh and page > 2 and not deep:
             break
     polls = sorted(have.values(), key=lambda p: p["ntt"], reverse=True)[:REGISTRY_KEEP]
     data = {"schema": 1, "source": {"name": "중앙선거여론조사심의위원회 여론조사결과 등록현황",
@@ -306,10 +308,13 @@ def run_weekly(state: dict, pages: int, limit: int, registry: dict, deep: bool =
         done[str(row["ntt"])] = date.today().isoformat()
     # fill agency/client for weeks parsed before the registry knew the poll
     for w in weeks.values():
+        prev_org = ""
         for p in w["polls"]:
             reg = by_reg.get(p["reg"])
             if reg and not p.get("agency"):
                 p.update({"agency": reg.get("agency"), "client": reg.get("client"), "dates": reg.get("dates") or [], "url": reg.get("url")})
+            p["org"] = weekly_org(p, prev_org)
+            prev_org = p["org"]
     out = sorted(weeks.values(), key=lambda w: w["ntt"], reverse=True)
     save("weekly.json", {"schema": 1, "source": {"name": "중앙선거여론조사심의위원회 선거여론조사결과 주요 데이터",
                                                  "url": WEEK_LIST + "?menuNo=200500"},
@@ -580,13 +585,206 @@ def member_row(row: dict, person: dict) -> dict:
     }
 
 
+
+# ── 여러 조사기관: 결과분석 PDF에서 국정 평가·차기 적합도를 읽는다 ───────────────────
+# 등록현황(registry.json)의 전국 조사마다 결과분석 PDF를 한 번 받아, 기관 형식과 무관한 교차표 읽기
+# (poll_pdf.find_tables)로 '전체' 행을 찾는다. 열 이름으로 긍정/부정 합계를 고르고, 합이 맞지 않으면 버린다.
+ORGS = [
+    ("한국갤럽", r"갤럽"), ("리얼미터", r"리얼미터"), ("여론조사꽃", r"여론조사꽃"),
+    ("코리아정보리서치", r"코리아정보리서치"), ("미디어토마토", r"미디어토마토|뉴스토마토"),
+    ("KSOI", r"케이에스오아이|한국사회여론연구소|KSOI"), ("조원씨앤아이", r"조원씨앤아이"),
+    ("여론조사공정", r"여론조사공정"), ("비전코리아", r"비전코리아|올리서치"), ("한길리서치", r"한길리서치"),
+    ("에브리리서치", r"에브리리서치"), ("리서치뷰", r"리서치뷰"), ("리서치웰", r"리서치웰"),
+    ("에이스리서치", r"에이스리서치"), ("에스티아이", r"에스티아이"), ("피앰아이", r"피앰아이|PMI"),
+    ("KOPRA", r"KOPRA"), ("모노리서치", r"모노커뮤니케이션즈|모노리서치"),
+    ("한국리서치", r"한국리서치"), ("엠브레인퍼블릭", r"엠브레인"), ("코리아리서치", r"코리아리서치인"), ("입소스", r"입소스"),
+    ("케이스탯리서치", r"케이스탯"),
+]
+NBS_MEMBERS = ("한국리서치", "엠브레인", "코리아리서치", "케이스탯")
+
+
+def weekly_org(p: dict, prev_org: str) -> str:
+    """주간 표의 기관명. 한 기관이 그 주에 조사를 둘 이상 냈으면 PDF에서 기관 칸이 합쳐져 원문이 날짜로 시작한다 — 앞 행 기관을 잇는다."""
+    raw = (p.get("raw") or "").strip()
+    org = org_of(p.get("agency") or "", p.get("client") or "", raw)
+    if org:
+        return org
+    if re.match(r"^\d", raw) or not raw:
+        return prev_org
+    if re.match(r"^[A-Z]{2,5}\s", raw) and prev_org:  # 기관 칸이 합쳐지고 의뢰자(JTBC 등)만 남은 행
+        return prev_org
+    return re.sub(r"^\(주\)|^㈜|^주식회사\s*", "", raw.split()[0])
+
+
+def org_of(*texts: str) -> str:
+    """조사기관 문자열(등록현황·주간 표 원문·파일명)을 짧은 기관명으로. 4사 공동 전국지표조사는 'NBS'."""
+    text = " ".join(t for t in texts if t)
+    if "NBS" in text or sum(1 for m in NBS_MEMBERS if m in text) >= 2:
+        return "NBS"
+    for name, pat in ORGS:
+        if re.search(pat, text):
+            return name
+    return ""
+
+
+APPROVAL_ANY = re.compile(r"(국정|직무)\s*(운영|수행)|(국정|직무)\s*(평가|지지도|지지율)|대통령\s*(직무|국정)")
+APPROVAL_SKIP = re.compile(r"이유|분야|전망|기대|잘한\s*점|잘못한\s*점|영향|표본|신뢰구간|오차|추이|그림|도표|방향|과제|목차|[·.]{6,}")
+CAND_ANY = re.compile(r"(차기|다음).{0,12}(대통령|대선|대권)|대선\s*(후보|주자)\s*(적합|선호|지지)|대권\s*(주자|후보)|대통령\s*(후보|감)\s*(적합|선호|지지)")
+CAND_SKIP = re.compile(r"이유|그림|추이|도표|양자|가상\s*대결|대결|[·.]{6,}")
+POS_KEYS = ("긍정", "①+②", "(1)+(2)", "1+2", "T2", "잘함")
+NEG_KEYS = ("부정", "③+④", "(3)+(4)", "3+4", "B2", "잘못함", "못함")
+NOT_A_NAME = re.compile(r"없[음다]|모름|모르|기타|그\s*외|이외|부동층|무응답|다른|계$|합계|적합후보")
+
+
+def _pick(cols: list[str], keys, avoid=()) -> int | None:
+    for i, c in enumerate(cols):
+        c2 = c.replace(" ", "")
+        if any(k in c2 for k in keys) and not any(a in c2 for a in avoid):
+            return i
+    return None
+
+
+def approval_from(table: dict) -> dict | None:
+    cols = table["columns"]
+    total = table["rows"][0]["values"]
+    pos = _pick(cols, POS_KEYS, ("부정",))
+    neg = _pick(cols, NEG_KEYS, ("긍정",))
+    if pos is None or neg is None:  # 한국갤럽형: '잘하고 있다' / '잘못하고 있다' 두 칸이 곧 합계
+        pos = next((i for i, c in enumerate(cols) if re.search(r"잘하고있다$", c.replace(" ", "")) and not re.search(r"매우|아주|다소|대체로|편|①|②", c)), None)
+        neg = next((i for i, c in enumerate(cols) if re.search(r"잘못하고있다$", c.replace(" ", "")) and not re.search(r"매우|아주|다소|대체로|편|③|④", c)), None)
+    if pos is None or neg is None or pos == neg:
+        return None
+    p, n = total[pos], total[neg]
+    if p is None or n is None or not (84 <= p + n <= 100.6):
+        return None  # 모름이 16%를 넘으면 국정 평가가 아니라 기대·전망 같은 다른 문항일 가능성이 크다
+    dk_i = max((i for i, c in enumerate(cols) if re.search(r"모름|모르겠|유보|무응답", c) and i not in (pos, neg)), default=None)
+    dk = total[dk_i] if dk_i is not None else None
+    if dk is None or dk > 30 or abs(p + n + dk - 100) > 1.6:
+        dk = round(max(0.0, 100 - p - n), 1)
+    seg = {}
+    for row in table["rows"][1:]:
+        lab = row["label"].replace(" ", "")
+        key = ("중도층" if re.search(r"^(성향별|이념성향|이념)?중도(층|적)?$", lab) else
+               "무당층" if re.search(r"무당|지지정당없|^없음(/모름)?(/무응답)?$", lab) else "")
+        if key and key not in seg and row["values"][pos] is not None and row["values"][neg] is not None:
+            seg[key] = [row["values"][pos], row["values"][neg]]
+    return {"pos": p, "neg": n, "dk": dk, "seg": seg, "q": re.sub(r"\s+", " ", table.get("title", ""))[:90]}
+
+
+def _clean_name(col: str, known: set[str]) -> str:
+    c = re.sub(r"[①-⑳%\s()\[\]?:.,*★·\-]|단위", "", col)
+    for size in (4, 3, 2):
+        if len(c) >= size and c[-size:] in known:
+            return c[-size:]
+    m = re.search(r"([가-힣]{2,3})$", c)
+    return m.group(1) if m else ""
+
+
+def candidates_from(table: dict, known: set[str]) -> list[dict] | None:
+    total = table["rows"][0]["values"]
+    out = []
+    for col, v in zip(table["columns"], total):
+        if v is None or NOT_A_NAME.search(col.replace(" ", "")[-8:]):
+            continue
+        name = _clean_name(col, known)
+        if name and name in known:
+            out.append({"name": name, "v": v})
+    if len(out) < 3 or sum(x["v"] for x in out) > 100.5:
+        return None
+    return sorted(out, key=lambda x: -x["v"])
+
+
+def parse_org_pdf(blob: bytes, known: set[str]) -> dict:
+    from poll_pdf import find_tables  # noqa: E402 — 같은 모듈, 지연 import 로 테스트에서 바꿔 끼우기 쉽게
+    with tempfile.NamedTemporaryFile(suffix=".pdf") as tmp:
+        tmp.write(blob)
+        tmp.flush()
+        pages = pdf_pages(Path(tmp.name))
+    out = {}
+    for table in find_tables(pages, APPROVAL_ANY, APPROVAL_SKIP):
+        a = approval_from(table)
+        if a:
+            out["approval"] = a
+            break
+    for table in find_tables(pages, CAND_ANY, CAND_SKIP):
+        c = candidates_from(table, known)
+        if c:
+            out["candidates"] = c
+            out["candidates_q"] = re.sub(r"\s+", " ", table.get("title", ""))[:90]
+            break
+    return out
+
+
+def known_names() -> set[str]:
+    names = set(EXTRA_NAMES)
+    for m in load("assembly.json", {"members": []}).get("members", []):
+        names.add(m["name"])
+    for p in load("presidents.json", {"presidents": []}).get("presidents", []):
+        names.add(p["name"])
+    return names
+
+
+# 국회의원이 아닌 주요 대선 주자(지자체장·전직 등). 이름이 여기 또는 현직 의원 명단에 있어야 후보 열로 인정한다.
+EXTRA_NAMES = ["오세훈", "한동훈", "조국", "김부겸", "김동연", "홍준표", "유승민", "안철수", "원희룡", "이낙연", "김문수",
+               "이진숙", "김두관", "강훈식", "추미애", "송영길", "김경수", "우원식", "박형준", "이준석", "장동혁", "정청래",
+               "김민석", "나경원", "조경태", "안철수", "유정복", "박주민", "임종석", "이철우", "김영록", "강기정", "황교안",
+               "전한길", "고민정", "조희대", "이언주", "윤희숙", "주호영", "권영세", "김태흠", "박지원", "정원오"]
+
+
+def run_orgpolls(state: dict, limit: int) -> None:
+    registry = load("registry.json", {"polls": []})
+    data = load("orgpolls.json", {"schema": 1, "polls": []})
+    have = {p["ntt"]: p for p in data["polls"]}
+    done = state.setdefault("orgpolls_done", {})
+    known = known_names()
+    todo = [p for p in registry["polls"] if p.get("area") == "전국" and str(p["ntt"]) not in done
+            and str(p.get("region") or "전국").startswith("전국")  # 목록엔 '전국'이어도 호남권 등 권역 조사는 뺀다
+            and any(f["kind"] == "result" and f["name"].lower().endswith(".pdf") for f in p.get("files", []))]
+    todo.sort(key=lambda p: p["ntt"], reverse=True)
+    read = 0
+    for p in todo[:limit]:
+        f = next(f for f in p["files"] if f["kind"] == "result" and f["name"].lower().endswith(".pdf"))
+        try:
+            blob = fetch(f["url"], binary=True, timeout=120)
+        except RuntimeError as exc:
+            log("orgpolls file skipped:", exc)
+            continue
+        read += 1
+        if not blob.startswith(b"%PDF"):
+            done[str(p["ntt"])] = "not-pdf"
+            continue
+        try:
+            parsed = parse_org_pdf(blob, known)
+        except Exception as exc:  # noqa: BLE001 — 한 파일의 이상한 형식이 전체를 멈추지 않게
+            log("orgpolls parse error:", p["ntt"], repr(exc))
+            parsed = {}
+        done[str(p["ntt"])] = date.today().isoformat() if parsed else "unparsed"
+        if not parsed:
+            continue
+        have[p["ntt"]] = {"ntt": p["ntt"], "reg": p.get("reg"), "org": org_of(p.get("agency", ""), p.get("client", ""), f["name"]),
+                          "agency": p.get("agency"), "client": p.get("client"), "dates": p.get("dates"), "n": p.get("n"),
+                          "method": p.get("method_short") or "", "moe": p.get("moe"), "response": p.get("response"),
+                          "url": p["url"], "report": {"name": f["name"], "url": f["url"]}, **parsed}
+    polls = sorted(have.values(), key=lambda r: ((r.get("dates") or [""])[-1], r["ntt"]))
+    orgs = sorted({r["org"] for r in polls if r["org"]})
+    save("orgpolls.json", {"schema": 1, "source": {"name": "중앙선거여론조사심의위원회 여론조사결과 등록현황(조사기관별 결과분석 자료)",
+                                                   "url": REG_LIST + "?menuNo=200467"},
+                           "updated": now_kst(), "count": len(polls), "orgs": orgs, "polls": polls})
+    status = {}
+    for v in done.values():
+        k = v if v in ("unparsed", "not-pdf") else "parsed"
+        status[k] = status.get(k, 0) + 1
+    log(f"orgpolls: {len(polls)} polls from {len(orgs)} orgs, {read} reports read, status {status}")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--only", default="registry,weekly,series,gallup,assembly")
+    ap.add_argument("--only", default="registry,weekly,series,gallup,assembly,orgpolls")
     ap.add_argument("--backfill", action="store_true", help="과거 글까지 깊게 받는다(처음 한 번)")
     ap.add_argument("--registry-pages", type=int, default=None)
     ap.add_argument("--weekly-limit", type=int, default=None)
     ap.add_argument("--series-limit", type=int, default=None)
+    ap.add_argument("--orgpolls-limit", type=int, default=None)
     ap.add_argument("--assembly-refresh-days", type=int, default=7)
     ap.add_argument("--retry-failed", action="store_true", help="읽지 못해 건너뛴 PDF를 다시 시도(파서를 고친 뒤)")
     args = ap.parse_args()
@@ -595,17 +793,21 @@ def main() -> int:
     state = load("state.json", {"schema": 1})
     if args.retry_failed:
         state.pop("weekly_failed", None)
+        done = state.get("orgpolls_done", {})
+        for key in [k for k, v in done.items() if v == "unparsed"]:
+            del done[key]
         for done in state.get("series_done", {}).values():
             for key in [k for k, v in done.items() if v == "unparsed"]:
                 del done[key]
     registry = load("registry.json", {"polls": []})
     steps = [
-        ("registry", lambda: run_registry(state, args.registry_pages or (30 if args.backfill else 5))),
+        ("registry", lambda: run_registry(state, args.registry_pages or (30 if args.backfill else 5), args.backfill)),
         ("weekly", lambda: run_weekly(state, 20 if args.backfill else 2, args.weekly_limit or (200 if args.backfill else 10),
                                       load("registry.json", {"polls": []}), args.backfill)),
         ("series", lambda: run_series(state, 16 if args.backfill else 2, args.series_limit or (60 if args.backfill else 6))),
         ("gallup", lambda: run_gallup(state)),
         ("assembly", lambda: run_assembly(state, args.assembly_refresh_days)),
+        ("orgpolls", lambda: run_orgpolls(state, args.orgpolls_limit or (400 if args.backfill else 40))),
     ]
     failures = 0
     for name, step in steps:

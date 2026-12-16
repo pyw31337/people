@@ -965,7 +965,7 @@ def politics_report(output: Path, profiles: dict) -> dict:
         elif len(same) == 1:
             names[name] = same[0]
 
-    for name in ("registry", "weekly", "presidents", "assembly"):
+    for name in ("registry", "weekly", "presidents", "assembly", "orgpolls"):
         path = src / f"{name}.json"
         if not path.exists():
             continue
@@ -976,6 +976,10 @@ def politics_report(output: Path, profiles: dict) -> dict:
         if name == "presidents":
             for p in data.get("presidents", []):
                 resolve(p["name"], "대통령")
+        if name == "orgpolls":
+            for poll in data.get("polls", []):
+                for c in poll.get("candidates") or []:
+                    resolve(c["name"], "정치")
         emit(output, f"data/politics/{name}.json", data)
         files.append(f"data/politics/{name}.json")
     series = []

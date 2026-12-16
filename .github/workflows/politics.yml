@@ -11,8 +11,8 @@ on:
         type: boolean
         default: false
       only:
-        description: '일부 단계만(registry,weekly,series,gallup,assembly)'
-        default: 'registry,weekly,series,gallup,assembly'
+        description: '일부 단계만(registry,weekly,series,gallup,assembly,orgpolls)'
+        default: 'registry,weekly,series,gallup,assembly,orgpolls'
   schedule:
     - cron: '10 22 * * *'   # 07:10 KST
     - cron: '10 9 * * *'    # 18:10 KST
@@ -39,7 +39,7 @@ jobs:
         run: python3 tests/test_politics.py
       - name: Collect politics data
         run: |
-          python3 scripts/collect_politics.py --only "${{ inputs.only || 'registry,weekly,series,gallup,assembly' }}" ${{ inputs.backfill && '--backfill' || '' }}
+          python3 scripts/collect_politics.py --only "${{ inputs.only || 'registry,weekly,series,gallup,assembly,orgpolls' }}" ${{ inputs.backfill && '--backfill' || '' }}
       - name: Commit data/politics
         run: |
           git config user.name "github-actions[bot]"
