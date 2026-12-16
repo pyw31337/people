@@ -173,7 +173,7 @@ def verify(root):
     expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js",
                 "js/people-orgs.js", "js/people-org.js", "js/people-work.js", "js/people-taste.js", "js/mobile-320-p1p2.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
                 "assets/nbp/tokens.css", "assets/nbp/components.css", "assets/nbp/icons.js", "assets/nbp/lib.js", "assets/nbp/person.js",
-                "manifest.webmanifest", "search-index.json", "sitemap.xml", "assets/people.svg",
+                "manifest.webmanifest", "sw.js", "search-index.json", "sitemap.xml", "assets/people.svg",
                 "assets/favicon.ico", "assets/favicon.svg", "assets/favicon-16.png", "assets/favicon-32.png",
                 "assets/favicon-48.png", "assets/favicon-64.png", "assets/apple-touch-icon-180.png",
                 "assets/icon-192.png", "assets/icon-512.png", "assets/maskable-512.png", "assets/og-1200x630.png",
