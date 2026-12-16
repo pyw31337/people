@@ -34,6 +34,7 @@ import sqlite3
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from textclip import clip
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -81,7 +82,7 @@ def usable_description(value) -> str:
     text = clean(clean(value).split(" | ", 1)[0]).strip(" ·|-")
     if len(text) < 4 or DATE.match(text) or "None" in text or text.startswith(("19", "20")):
         return ""
-    return text[:180]
+    return clip(text, 180)
 
 
 def merge_lists(base, extra, field) -> list:

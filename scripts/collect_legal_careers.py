@@ -23,7 +23,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import legal_careers as lc  # noqa: E402
+import legal_careers as lc
+from textclip import is_midcut as midcut  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -117,13 +118,16 @@ def run(limit: int, ids: list[str], every: float = PAUSE) -> dict:
     records = lc.load_careers()
     checked = load_state()["checked"]
     fresh_after = (date.today() - timedelta(days=RECHECK_DAYS)).isoformat()
+    # 예전 수집에서 문장 중간이 잘린 기록은 신선도와 상관없이 먼저 다시 읽는다(자가 치유).
+    damaged = {pid for pid, rec in records.items() if pid in pool and any(
+        midcut(row.get("label", ""), 160) or midcut(row.get("label", ""), 300) for row in rec.get("timeline", []))}
     todo = []
     for pid, (name, title) in pool.items():
         last = checked.get(pid, "")
-        if not ids and last >= fresh_after:
+        if not ids and last >= fresh_after and pid not in damaged:
             continue
         todo.append(pid)
-    todo.sort()
+    todo.sort(key=lambda pid: (pid not in damaged, pid))
     if limit:
         todo = todo[:limit]
     print(f"대상 {len(pool):,}명 · 이번에 읽을 {len(todo):,}명 · 기존 기록 {len(records):,}명", flush=True)

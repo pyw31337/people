@@ -30,6 +30,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlencode
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
+from textclip import clip
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -166,7 +167,7 @@ def parse_infobox(wikitext: str) -> dict[str, str]:
         mapped = INFOBOX_KEYS.get(key.strip().lower()) or INFOBOX_KEYS.get(key.strip())
         value = strip_markup(value)
         if mapped and value and mapped not in out:
-            out[mapped] = value[:ITEM_MAX * 2]
+            out[mapped] = clip(value, ITEM_MAX * 2)
     return out
 
 
@@ -182,7 +183,7 @@ def parse_sections(wikitext: str) -> dict[str, list[str]]:
         if kind and re.match(r"^[*#]+", line):
             item = strip_markup(re.sub(r"^[*#:]+\s*", "", line))
             if 2 <= len(item) and item not in out.get(kind, []) and len(out.get(kind, [])) < ITEMS_PER_SECTION:
-                out.setdefault(kind, []).append(item[:ITEM_MAX])
+                out.setdefault(kind, []).append(clip(item, ITEM_MAX))
     return out
 
 

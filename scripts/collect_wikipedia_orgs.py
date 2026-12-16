@@ -40,6 +40,7 @@ RECHECK_DAYS = 45
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from collect_wikipedia_facts import find_template, strip_markup  # noqa: E402
+from textclip import clip
 
 ORG_KEYS = {
     "종류": "kind", "형태": "kind", "회사 형태": "kind", "업종": "industry", "산업": "industry", "사업 분야": "industry",
@@ -132,7 +133,7 @@ def org_info(values: dict[str, str], lists: dict[str, list[str]]) -> dict:
             if items:
                 info.setdefault(mapped, items)
         elif mapped not in info:
-            info[mapped] = value[:160]
+            info[mapped] = clip(value, 160)
     return info
 
 
@@ -166,7 +167,7 @@ def history_lines(wikitext: str) -> list[dict]:
             if body.startswith("|") or body.startswith("분류") or "=" in body[:16]:
                 continue
             if body and len(rows) < 40:
-                rows.append({"year": year.group(1) if year else "", "text": body[:180]})
+                rows.append({"year": year.group(1) if year else "", "text": clip(body, 180)})
     return rows
 
 
@@ -199,10 +200,10 @@ def events_of(wikitext: str) -> tuple[list[dict], list[dict]]:
             if EVENT_WORDS[kind].search(sentence):
                 if kind in ("name", "ceo") and re.search(r"설립|창립", sentence) and not re.search(r"사명|상호|대표", sentence):
                     continue
-                changes.append({"year": year.group(1), "kind": kind, "text": sentence[:240]})
+                changes.append({"year": year.group(1), "kind": kind, "text": clip(sentence, 240)})
                 break
         if len(history) < 40 and re.search(r"(설립|창립|개업|출범|개국|개원|분사|합병|인수|상장)", sentence):
-            history.append({"year": year.group(1), "text": sentence[:200]})
+            history.append({"year": year.group(1), "text": clip(sentence, 200)})
     seen, unique = set(), []
     for row in changes:
         key = (row["kind"], row["year"], row["text"][:60])
