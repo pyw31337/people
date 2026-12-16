@@ -300,6 +300,9 @@ async function runOnce(attempt) {
     assert.ok(await page.locator('#approval-body .pol-kpi').count() === 3, 'approval shows positive, negative and unknown');
     assert.ok(await page.locator('#pres-chart svg path.ln').count() >= 5, 'presidential comparison chart is drawn');
     assert.ok(await page.locator('#reg-list .pol-reg').count() >= 5, 'registered polls are listed');
+    assert.ok(await page.locator('#org-approval-cards .pol-orgcard').count() >= 3, 'latest poll per organization is shown');
+    assert.ok(await page.locator('#org-approval-chart svg path.ln').count() >= 3, 'multi-organization approval trend is drawn');
+    assert.ok(await page.locator('#org-cand table tbody tr').count() >= 3, 'candidate fit across organizations is tabled');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, 'politics page does not overflow');
 
     /* ── capital: DART filings, holding ratios and estimated valuation ── */

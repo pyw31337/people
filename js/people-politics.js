@@ -357,6 +357,7 @@ function orgChips(host, orgs, active, colorOf, onChange) {
 }
 
 function spanWeeks(first, last, cap) {
+  if (!first || !last) return cap;
   const n = Math.round((new Date(weekKey(last)) - new Date(weekKey(first))) / (7 * DAY)) + 1;
   return Math.max(8, Math.min(cap, n));
 }
@@ -456,7 +457,7 @@ function renderOrgParties(weekly) {
     }
   }
   if (!rows.length) { host.replaceChildren(element('p', '기관 정보가 붙은 주간 표가 아직 없습니다.', 'quiet')); return; }
-  const allWeeks = rows.map((r) => r.week).sort();
+  const allWeeks = rows.map((r) => r.week).filter(Boolean).sort();
   const lastWeek = allWeeks[allWeeks.length - 1];
   const weeks = weeksBack(spanWeeks(allWeeks[0], lastWeek, 52), lastWeek);
   const count = new Map();
