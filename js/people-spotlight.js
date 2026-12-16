@@ -255,7 +255,7 @@ export async function renderSpotlight() {
   explain.append(infoTip(
     '‘왜 지금’은 수집된 기사 제목입니다. 분야별 목록은 헤드라인 수에 매체 수의 두 배를 더한 값으로 정렬합니다. ' +
     '대표 카드에는 서로 다른 분야와 이슈를 우선 표시합니다. 출처 · ' + (news.label || '렛츠뉴스'), '왜 지금'));
-  out.append(explain, ' ', source, icon('external', 11));
+  out.append(source, ' ', explain, icon('external', 11));
   note.replaceChildren(out);
 
   root.hidden = false;
