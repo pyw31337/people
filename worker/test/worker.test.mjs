@@ -33,6 +33,13 @@ globalThis.fetch = async (url, init) => {
     const claims = Buffer.from(JSON.stringify({ aud: 'cid', email: googleEmail, email_verified: true })).toString('base64url');
     return new Response(JSON.stringify({ id_token: 'h.' + claims + '.s' }));
   }
+  if (String(url).startsWith('https://lets-account.pages.dev/auth/me')) {
+    const t = (init.headers.Authorization || '').replace('Bearer ', '');
+    const who = { goodgoodgoodgoodgoodgoodgoodgoodgoodgood: { email: 'owner@example.com', providers: ['google'] },
+      passpasspasspasspasspasspasspasspasspasspass: { email: 'owner@example.com', providers: [] },
+      strangerstrangerstrangerstrangerstrangerstr: { email: 'x@example.com', providers: ['google'] } }[t];
+    return who ? new Response(JSON.stringify({ user: { email: who.email }, providers: who.providers })) : new Response('{}', { status: 401 });
+  }
   return realFetch(url, init);
 };
 
@@ -141,4 +148,11 @@ test('only the main ingestion workflow can read the private ledger', async () =>
     globalThis.fetch = fakeNetwork;
     delete env.LEDGER;
   }
+});
+
+test('통합 계정 토큰: 구글로 확인된 허용 계정만 열린다', async () => {
+  const me = (t) => call('/me', { headers: { Authorization: 'Bearer ' + t } });
+  assert.equal((await me('goodgoodgoodgoodgoodgoodgoodgoodgoodgood')).status, 200);
+  assert.equal((await me('passpasspasspasspasspasspasspasspasspasspass')).status, 401);
+  assert.equal((await me('strangerstrangerstrangerstrangerstrangerstr')).status, 401);
 });

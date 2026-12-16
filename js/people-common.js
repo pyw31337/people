@@ -378,7 +378,7 @@ export function consumeLoginFragment() {
 
 export async function privateFetch(path, init = {}) {
   const api = await privateApi();
-  const token = memoryToken || readToken();
+  const token = (window.LetsAuth && window.LetsAuth.token) || memoryToken || readToken();
   if (!api || !token) return null;
   const response = await fetch(api + path, { ...init, headers: { ...(init.headers || {}), Authorization: 'Bearer ' + token } });
   if (response.status === 401) {
@@ -390,47 +390,23 @@ export async function privateFetch(path, init = {}) {
   return response.json();
 }
 
-/** Render the sign-in control into the masthead; resolves to the signed-in email or ''. */
+/* 로그인은 렛츠 통합 계정(머리말의 로그인·마이페이지) 하나뿐이다. 로그인한 사람은 비공개 기록까지 함께 본다.
+   이 함수는 화면을 그리지 않고, 로그인한 이메일(허용된 계정이면)을 돌려주고 로그인 상태가 바뀌면 onChange를 부른다. */
 export async function renderAccount(container, onChange) {
   const api = await privateApi();
-  if (!container || !api) return '';
-  container.hidden = false;
-  let email = '';
-  try {
-    email = (await privateFetch('/me'))?.email || '';
-  } catch {
-    email = '';
-  }
-  container.replaceChildren();
-  if (email) {
-    const who = element('span', email, 'account-email');
-    const out = element('button', '로그아웃', 'account-button');
-    out.type = 'button';
-    out.addEventListener('click', async () => {
-      try { await privateFetch('/logout', { method: 'POST' }); } catch { /* the token is dropped either way */ }
-      memoryToken = '';
-      writeToken('');
-      renderAccount(container, onChange);
-      onChange?.('');
+  if (!api) return '';
+  let last = null;
+  const check = async () => {
+    try { return (await privateFetch('/me'))?.email || ''; } catch { return ''; }
+  };
+  const email = await check();
+  last = email;
+  const A = window.LetsAuth;
+  if (A?.on && onChange) {
+    A.on('auth', async () => {
+      const next = await check();
+      if (next !== last) { last = next; onChange(next); }
     });
-    const badge = element('span', null, 'account-badge');
-    badge.append(icon('lock', 14), '전체 열람');
-    container.append(badge, who, out);
-  } else {
-    const login = element('button', null, 'account-button primary-outline');
-    login.type = 'button';
-    // 머리말에는 통합 계정의 [로그인]이 이미 있다 — 이 버튼은 비공개 기록(전체 열람)용임을 이름으로 구분한다.
-    login.setAttribute('aria-label', '전체 열람 로그인(비공개 기록)');
-    login.append(icon('lock', 16), '전체 열람');
-    login.addEventListener('click', () => {
-      location.href = api + '/auth/google/start?' + new URLSearchParams({ ret: location.href.split('#')[0] });
-    });
-    container.append(login);
-    if (loginError) {
-      const msg = loginError === 'not_allowed' ? '이 계정은 열람 허용 목록에 없습니다.' : '로그인을 마치지 못했습니다. 다시 시도해 주세요.';
-      container.append(element('span', msg, 'account-error'));
-      loginError = '';
-    }
   }
   return email;
 }

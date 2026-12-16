@@ -2,7 +2,7 @@
    The ledger is Let's People's: every field the ledger has wins. Parts it does not hold yet
    (news bundle, dated photos, relations, parliament id) are filled from NewsBoard's published
    bundle and are marked for migration into the ledger. */
-import { getJSON, loadProfile } from './people-common.js';
+import { getJSON, loadProfile, privateFetch, renderAccount } from './people-common.js';
 
 const NEWS = 'https://pyw31337.github.io/news/';
 const SITE = document.querySelector('meta[name=people-site-root]')?.content || 'https://pyw31337.github.io/people/';
@@ -263,6 +263,34 @@ function affiliationSection(person) {
   return { id: 's-affiliation', title: '소속·경력', icon: 'building', count: '', html: parts.join('') };
 }
 
+/* 비공개 원장: 같은 자리에 로그인하면 내용, 아니면 잠금 안내를 둔다(재산·범죄·체납·가족 원장). */
+const PRIVATE_FIELDS = [
+  ['crime', '범죄 · 사건 기록', [['category', '분류'], ['faction', '소속'], ['role', '역할'], ['summary', '내용']]],
+  ['tax', '체납', [['category_kr', '구분'], ['delinquent_item', '세목'], ['delinquent_amount_fmt', '체납액'], ['overdue_period', '체납 기간'], ['jurisdiction', '관할'], ['due_date', '납기']]],
+  ['family', '가족 원장', [['name', '이름'], ['sub', '관계'], ['role', '설명'], ['birth', '출생'], ['summary', '요약']]]
+];
+const lock = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+async function privateSection(person) {
+  let data = null;
+  try { data = await privateFetch('/private/person?' + new URLSearchParams({ id: person.id, name: person.name })); } catch { data = null; }
+  if (!data) {
+    return { id: 's-private', title: '비공개 원장', icon: 'lock', count: '비공개', html:
+      `<div class="arow"><time>${lock}비공개</time><span class="arow-t">재산 · 범죄 · 체납 · 가족 원장은 로그인하면 볼 수 있는 정보입니다.</span><span class="arow-p">머리말의 [로그인]으로 들어오시면 같은 자리에 표시됩니다.</span></div>` };
+  }
+  const facts = data.facts || {};
+  const parts = [];
+  if ((facts.asset || []).length) {
+    parts.push('<h3>재산 · 가족별 신고 내역</h3><div class="rows">' + facts.asset.map((r) => `<div class="arow"><time>${esc(r.rel || '본인')}</time><span class="arow-t">${esc([r.year ? r.year + '년 신고' : '', ...(r.assets || [])].filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>');
+  }
+  for (const [key, title, fields] of PRIVATE_FIELDS) {
+    const rows = facts[key] || [];
+    if (!rows.length) continue;
+    parts.push(`<h3>${title}</h3><div class="rows">` + rows.map((r) => `<div class="arow"><time>${esc(r[fields[0][0]] || '')}</time><span class="arow-t">${esc(fields.slice(1).map(([k, l]) => (r[k] ? l + ' ' + r[k] : '')).filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>');
+  }
+  if (!parts.length) parts.push('<p class="src">이 인물의 재산·범죄·체납 기록은 비공개 원장에도 없습니다.</p>');
+  return { id: 's-private', title: '비공개 원장', icon: 'lock', count: '로그인 열람', html: parts.join('') };
+}
+
 async function extraSections(B) {
   const person = B._profile;
   const out = [];
@@ -305,6 +333,7 @@ async function extraSections(B) {
     out.push({ id: 's-timeline', title: '기록 타임라인', icon: 'history', count: rows.length + '건', html:
       '<div class="rows">' + rows.slice(0, 60).map((r) => `<div class="arow"><time>${esc(r.start || r.date || '')}</time><span class="arow-t">${esc(r.title)}</span><span class="arow-p">${(r.sources || []).slice(0, 2).map((src) => anchor(src.publisher || '출처', src.url)).join(' · ')}</span></div>`).join('') + '</div>' });
   }
+  out.push(await privateSection(person));
   return out;
 }
 
@@ -333,3 +362,6 @@ const start = () => {
   document.body.append(script);
 };
 start();
+
+/* 로그인·로그아웃하면 같은 화면에서 비공개 원장이 열리거나 잠긴다. */
+renderAccount(null, () => location.reload());

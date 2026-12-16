@@ -137,12 +137,34 @@ async function authCallback(env, url) {
   return backTo(ret, { lpt: token });
 }
 
+const accountCache = new Map();
+/* 통합 계정(렛츠 계정) 토큰: 구글로 연결·확인된 계정의 이메일이 허용 목록에 있을 때만 인정한다.
+   이메일·비밀번호만으로 만든 계정은 이메일 소유가 확인되지 않아 제외한다. */
+async function accountEmail(env, token) {
+  const hit = accountCache.get(token);
+  if (hit && hit.exp > now()) return hit.email;
+  let email = null;
+  try {
+    const base = (env.ACCOUNT_API || 'https://lets-account.pages.dev').replace(/\/$/, '');
+    const res = await fetch(base + '/auth/me', { headers: { Authorization: 'Bearer ' + token, Accept: 'application/json' } });
+    if (res.ok) {
+      const body = await res.json();
+      const mail = String(body?.user?.email || '').toLowerCase();
+      if (mail && (body.providers || []).includes('google') && allowed(env, mail)) email = mail;
+    }
+  } catch { /* 계정 서비스 장애 시 비공개 기록은 열지 않는다 */ }
+  if (accountCache.size > 200) accountCache.clear();
+  accountCache.set(token, { email, exp: now() + 60000 });
+  return email;
+}
+
 async function who(env, req) {
   const t = (req.headers.get('Authorization') || '').replace(/^Bearer\s+/i, '');
   if (t.length < 40) return null;
   const row = await env.DB.prepare('SELECT email, exp FROM sessions WHERE th=?').bind(await sha(t)).first();
   // Removing an address from ALLOWED_EMAILS revokes its sessions immediately.
-  return row && row.exp > now() && allowed(env, row.email) ? row.email : null;
+  if (row && row.exp > now() && allowed(env, row.email)) return row.email;
+  return await accountEmail(env, t);
 }
 
 /* ── Collectors (GitHub Actions OIDC or INGEST_KEY) ─────── */
