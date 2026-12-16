@@ -1606,6 +1606,42 @@ def work_rows(person):
     return rows
 
 
+FAMILY_KIND_LABEL = {"spouse": "배우자", "father": "부친", "mother": "모친", "child": "자녀",
+                     "sibling": "형제자매", "brother": "형제", "sister": "자매", "relative": "친척"}
+
+
+def family_rel(person):
+    """원장 가족을 번들 rel/L 모양으로: facts rel(relatives)이 먼저, family 이름이 뒤를 채운다.
+
+    행은 [대상 키, "family", 관계, 1, 출처, 1], L은 대상 키->[이름, "family", 관계명, 사진, 페이지 여부].
+    출처가 본인 위키데이터 주소인 것은 관계 문장의 주어가 본인이라는 뜻이라 방향을 뒤집지 않는다.
+    """
+    rel, labels, seen = [], {}, set()
+
+    def add(kind, name, target_id, source):
+        name = clean(name)
+        if not name or name == person.get("name") or name in seen:
+            return
+        if target_id and target_id == person.get("id"):
+            return
+        seen.add(name)
+        key = "wd:" + target_id[3:] if target_id and target_id.startswith("wd-") else target_id or "fam:" + name
+        kind = kind if kind in FAMILY_KIND_LABEL else "relative"
+        rel.append([key, "family", kind, 1, source, 1])
+        labels[key] = [name, "family", FAMILY_KIND_LABEL[kind], None, 1 if target_id else 0]
+
+    pid = person.get("id") or ""
+    source = "https://www.wikidata.org/wiki/" + pid[3:] if pid.startswith("wd-") else "렛츠피플 원장"
+    for row in person.get("relatives") or []:
+        if isinstance(row, dict):
+            add(row.get("kind"), row.get("name"), row.get("id"), source)
+    family = person.get("family") if isinstance(person.get("family"), dict) else {}
+    for kind in ("spouse", "father", "mother"):
+        for name in family.get(kind) or []:
+            add(kind, name, None, "렛츠피플 원장")
+    return rel, labels
+
+
 def person_bundle(person):
     """Ledger-owned person fields in the NewsBoard person-page bundle shape (see assets/nbp/person.js)."""
     def rows(field, key):
@@ -1624,6 +1660,7 @@ def person_bundle(person):
     if photo and not external(photo):
         photo = SITE_URL + photo.lstrip("/")
     credit = person.get("photo_credit") or {}
+    rel, labels = family_rel(person)
     out = {
         "id": person["id"], "n": person.get("name"), "k": person.get("category_kr"),
         "o": person.get("primary_role") or person.get("primary_org") or "", "d": person.get("description") or "",
@@ -1634,7 +1671,7 @@ def person_bundle(person):
         "src": {k: v for k, v in {
             "wd": "https://www.wikidata.org/wiki/" + person["id"][3:] if person["id"].startswith("wd-") else None,
             "wiki": person.get("wikipedia_url") or None, "site": person.get("source_url") or None}.items() if v},
-        "car": car, "wk": work_rows(person)}
+        "car": car, "wk": work_rows(person), "rel": rel, "L": labels}
     return {k: v for k, v in out.items() if v not in (None, "", [], {})}
 
 

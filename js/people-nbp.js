@@ -132,10 +132,60 @@ function workRows(person) {
   return rows;
 }
 
+const FAMILY_KIND_LABEL = { spouse: '배우자', father: '부친', mother: '모친', child: '자녀',
+  sibling: '형제자매', brother: '형제', sister: '자매', relative: '친척' };
+
+/* 원장 가족(facts rel→relatives 먼저, family 이름 뒤)을 번들 rel/L 모양으로. 생성기 family_rel과 같은 모양. */
+function familyRel(person) {
+  const rel = [], labels = {}, seen = new Set();
+  const add = (kind, name, targetId, source) => {
+    name = String(name || '').trim();
+    if (!name || name === person.name || seen.has(name)) return;
+    if (targetId && targetId === person.id) return;
+    seen.add(name);
+    const key = targetId && targetId.startsWith('wd-') ? 'wd:' + targetId.slice(3) : targetId || 'fam:' + name;
+    const sub = FAMILY_KIND_LABEL[kind] ? kind : 'relative';
+    rel.push([key, 'family', sub, 1, source, 1]);
+    labels[key] = [name, 'family', FAMILY_KIND_LABEL[sub], null, targetId ? 1 : 0];
+  };
+  const source = person.id.startsWith('wd-') ? 'https://www.wikidata.org/wiki/' + person.id.slice(3) : '렛츠피플 원장';
+  for (const row of person.relatives || []) if (row && typeof row === 'object') add(row.kind, row.name, row.id, source);
+  const family = person.family && typeof person.family === 'object' ? person.family : {};
+  for (const kind of ['spouse', 'father', 'mother']) for (const name of family[kind] || []) add(kind, name, null, '렛츠피플 원장');
+  return { rel, labels };
+}
+
+/* 원장 가족을 먼저 놓고, 뉴스 번들의 전체 rel을 뒤에 잇는다. 중복 가족만 빼고
+   학연(school)·경력(career)·지연·정당·사건·테마와 원장에 없는 가족은 그대로 남긴다. */
+function mergeRel(person, news) {
+  const ledger = familyRel(person);
+  const labels = { ...(news.L || {}) };
+  for (const [key, label] of Object.entries(ledger.labels)) {
+    const prev = labels[key];
+    labels[key] = [label[0], 'family', label[2], (prev && prev[3]) || label[3] || null,
+      prev && prev[4] != null ? prev[4] : label[4]];
+  }
+  const ledgerIds = new Set(ledger.rel.map((row) => row[0]));
+  const ledgerNames = new Set(Object.values(ledger.labels).map((label) => label[0]));
+  const rest = [];
+  for (const row of news.rel || []) {
+    if (!row || !row[0]) continue;
+    const newsLabel = (news.L || {})[row[0]] || [];
+    if (row[1] === 'family' && (ledgerIds.has(row[0]) || ledgerNames.has(newsLabel[0]))) {
+      const hit = ledger.rel.find((item) => ledger.labels[item[0]][0] === newsLabel[0]);
+      if (hit && !labels[hit[0]][3] && newsLabel[3]) labels[hit[0]][3] = newsLabel[3];
+      continue;
+    }
+    rest.push(row);
+  }
+  return { rel: [...ledger.rel, ...rest], labels };
+}
+
 async function toBundle(person) {
   const news = (await newsBundle(person.id)) || {};
   const history = await getJSON('data/history/' + encodeURIComponent(person.id) + '.json').catch(() => null);
   const ev = events(history);
+  const relMerge = mergeRel(person, news);
   const own = {
     id: person.id, n: person.name, k: person.category_kr, o: person.primary_role || person.primary_org || '',
     d: person.description || '', b: year(person.birth_date) ? Number(year(person.birth_date)) : undefined,
@@ -144,7 +194,8 @@ async function toBundle(person) {
       lic: person.photo_credit?.license || '', by: person.photo_credit?.author || '', o: 'wm' } : undefined,
     src: { wd: person.id.startsWith('wd-') ? 'https://www.wikidata.org/wiki/' + person.id.slice(3) : undefined,
       wiki: person.wikipedia_url || undefined, site: person.source_url || undefined },
-    car: career(person, knownKeys(news.car)), ev: ev.length ? ev : undefined, wk: workRows(person)
+    car: career(person, knownKeys(news.car)), ev: ev.length ? ev : undefined, wk: workRows(person),
+    rel: relMerge.rel, L: relMerge.labels
   };
   const merged = { ...news };
   for (const [key, value] of Object.entries(own)) {
