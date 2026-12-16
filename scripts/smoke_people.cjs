@@ -318,6 +318,21 @@ async function runOnce(attempt) {
     assert.ok(await page.locator('#org-cand table tbody tr').count() >= 3, 'candidate fit across organizations is tabled');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, 'politics page does not overflow');
 
+    /* ── crime: confirmed cases are public, police/prosecution disclosures stay behind login ── */
+    await goto(page, base + 'crime.html');
+    await page.locator('#crime-list .crime-case').first().waitFor({ timeout: READY_TIMEOUT });
+    assert.ok(await page.locator('#crime-list .crime-case').count() >= 20, 'confirmed crime cases are listed');
+    assert.equal(await page.locator('#crime-list .crime-case .crime-final').count(), await page.locator('#crime-list .crime-case').count(), 'every public case is marked final');
+    assert.ok(await page.locator('#crime-list .crime-case .crime-sources a').count() >= 20, 'cases link to their sources');
+    assert.ok(await page.locator('#crime-list a.crime-name').count() >= 5, 'cases link to existing profiles');
+    assert.ok(await page.locator('#crime-decades .crime-dec li').count() >= 3, 'cases are charted by decade');
+    await page.locator('#disc-body .crime-lock').waitFor({ timeout: READY_TIMEOUT });
+    assert.equal(await page.locator('#disc-body .crime-disc').count(), 0, 'disclosed suspects are not shown without login');
+    assert.ok(!requests.some((path) => path.includes('crime_disclosures')), 'the private disclosure file is never requested');
+    await page.fill('#crime-query', '유영철');
+    await page.waitForFunction(() => document.querySelectorAll('#crime-list .crime-case').length === 1, { timeout: READY_TIMEOUT });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, 'crime page does not overflow');
+
     /* ── capital: DART filings, holding ratios and estimated valuation ── */
     await goto(page, base + 'capital.html');
     await page.locator('#cap-list .cap-row').first().waitFor({ timeout: READY_TIMEOUT });

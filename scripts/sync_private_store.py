@@ -6,6 +6,9 @@ vault and run this on the Mac mini; nothing here is printed except counts):
 - data/elite_network.json      assembly_families → asset (per family member), curated_families → family,
                                crime_underworld → crime
 - data/nec_criminal_records.json  선관위 후보자 전과기록(국회의원) → crime, key id:<국회 의원코드>
+- data/crime_disclosures.json     scripts/collect_crime.py 의 신상공개 피의자·피고인(연도별), 확정 미확인 사건, 성범죄 유죄
+                               → crime, key id:crime-disclosures-<연도> · id:crime-disclosures-index · id:crime-unverified ·
+                               id:crime-sensitive (사건 기록 화면 crime.html 의 로그인 전용 칸)
 
 Auth: GitHub Actions OIDC (audience ``lets-people-private``, main branch only) or the
 ``PEOPLE_INGEST_KEY`` environment variable for runs on the Mac mini.
@@ -90,6 +93,22 @@ def records() -> list[dict]:
         src = "중앙선관위 후보자 정보공개 · " + str(row.get("election") or "")
         key = "id:" + row["assembly_id"] if row.get("assembly_id") else "name:" + str(row["name"]).strip()
         out.append({"key": key, "kind": "crime", "src": src.strip(" ·"), "items": items})
+
+    # 신상공개 피의자·피고인(로그인 전용). 연도별 키로 나눠 일일 실행이 올해·작년만 바꿔도 다른 해는 그대로 둔다.
+    crime = load("crime_disclosures.json") or {}
+    index = []
+    for year, rows in sorted((crime.get("years") or {}).items()):
+        rows = [r for r in rows if isinstance(r, dict) and r.get("name")]
+        index.append({"year": str(year), "count": len(rows)})
+        out.append({"key": f"id:crime-disclosures-{year}", "kind": "crime", "src": "신상공개 보도 목록 · 로그인 전용",
+                    "items": rows[:200]})
+    if index:
+        out.append({"key": "id:crime-disclosures-index", "kind": "crime", "src": "신상공개 연도별 색인",
+                    "items": [{"years": index, "updated": crime.get("updated", "")}]})
+    for name, label in (("unverified", "위키백과 등재 · 확정 미확인"), ("sensitive", "위키데이터 성범죄 유죄")):
+        rows = [r for r in (crime.get(name) or []) if isinstance(r, dict) and r.get("name")]
+        if rows:
+            out.append({"key": f"id:crime-{name}", "kind": "crime", "src": label, "items": rows[:200]})
 
     # One record per (key, kind): merge duplicates so a replace never drops half of them.
     merged: dict[tuple[str, str], dict] = {}

@@ -1,0 +1,239 @@
+/* 사건 기록 — 판결이 확정된 중대 강력사건(공개)과 경찰·검찰 신상공개 피의자·피고인(로그인 전용).
+   공개 자료: data/crime/cases.json (scripts/collect_crime.py → build_public_site.crime_report).
+   로그인 자료: 렛츠피플 비공개 API /private/person?id=crime-disclosures-<연도> 등(sync_private_store.py 가 올린 것). */
+import { avatar, consumeLoginFragment, element, getJSON, icon, link, privateFetch, profileURL, renderAccount, sourceLink } from './people-common.js';
+
+const byId = (id) => document.getElementById(id);
+const ymd = (d) => String(d || '').slice(0, 10).replace(/-/g, '.');
+const firstYear = (c) => { const m = String(c.period || c.verdict?.date || '').match(/\d{4}/); return m ? Number(m[0]) : null; };
+const SENT_TONE = (s) => (/사형/.test(s) ? 'death' : /무기/.test(s) ? 'life' : 'term');
+const STAGE_TONE = { '확정': 'final', '2심': 'trial', '1심': 'trial', '재판중': 'trial', '수사중': 'probe', '확인 안 됨': 'unknown' };
+let account = null;
+/* 사건 유형 칩은 몇 갈래로 묶는다(카드에는 원래 유형을 그대로 쓴다). */
+const GROUPS = [['연쇄살인', /연쇄/], ['강간살인', /강간/], ['강도살인', /강도/], ['유괴살인', /유괴/], ['방화', /방화/], ['테러', /테러/], ['살인·치사', /./]];
+const group = (kind) => GROUPS.find(([, re]) => re.test(kind || ''))[0];
+
+function src(label, url, cls = 'crime-src') {
+  const a = sourceLink(label, url, cls);
+  if (!a) return element('span', label, 'm-sub');
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.append(icon('external', 11));
+  return a;
+}
+
+function personNode(p) {
+  const wrap = element('span', null, 'crime-who');
+  const name = p.pid ? link(p.name, profileURL(p.pid), 'crime-name') : element('b', p.name, 'crime-name');
+  wrap.append(avatar(p.name, ''), name);
+  const life = [p.birth, p.death].some(Boolean) ? (p.birth || '?') + '–' + (p.death || '') : '';
+  if (life) wrap.append(element('span', life, 'm-sub num'));
+  if (p.role && p.role !== '가해자') wrap.append(element('span', p.role, 'm-sub'));
+  return wrap;
+}
+
+function caseCard(c) {
+  const li = element('li', null, 'crime-case');
+  li.id = 'case-' + c.id;
+  const top = element('div', null, 'crime-top');
+  top.append(element('span', c.kind, 'crime-kind'));
+  if (c.period) top.append(element('span', c.period, 'crime-period num'));
+  li.append(top);
+  const who = element('div', null, 'crime-people');
+  for (const p of c.people || []) who.append(personNode(p));
+  if ((c.people || []).length === 1 && c.name !== c.people[0].name) who.prepend(element('b', c.name, 'crime-title'));
+  if ((c.people || []).length !== 1) who.prepend(element('b', c.name, 'crime-title'));
+  li.append(who);
+  li.append(element('p', c.summary, 'crime-summary'));
+  const v = c.verdict || {};
+  const verdict = element('div', null, 'crime-verdict');
+  const chip = element('span', v.sentence, 'crime-sentence ' + SENT_TONE(v.sentence || ''));
+  verdict.append(chip, element('span', '확정', 'crime-final'));
+  const vt = [v.text, v.date ? ymd(v.date) : ''].filter(Boolean).join(' · ');
+  if (vt) verdict.append(element('span', vt, 'm-sub num'));
+  if (v.note) verdict.append(element('span', v.note, 'crime-note'));
+  li.append(verdict);
+  const foot = element('p', null, 'crime-sources');
+  foot.append(element('span', '출처', 'm-sub'));
+  const seen = new Set();
+  for (const s of [...(c.sources || []), v.source].filter(Boolean)) {
+    if (seen.has(s.url)) continue;
+    seen.add(s.url);
+    foot.append(src(s.label, s.url));
+  }
+  li.append(foot);
+  return li;
+}
+
+function renderCases(data) {
+  const cases = data?.cases || [];
+  const kinds = new Map();
+  for (const c of cases) { const k = group(c.kind); kinds.set(k, (kinds.get(k) || 0) + 1); }
+  let kind = '';
+  const chips = byId('crime-kinds');
+  const mk = (label, value, n) => {
+    const b = element('button', label, 'chip');
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(value === kind));
+    if (n != null) b.append(element('span', String(n), 'c'));
+    b.addEventListener('click', () => { kind = value; chips.querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); draw(); });
+    return b;
+  };
+  chips.append(mk('전체', '', cases.length), ...[...kinds.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => mk(k, k, n)));
+  const linked = cases.filter((c) => (c.people || []).some((p) => p.pid)).length;
+  byId('cases-meta').textContent = '확정 사건 ' + cases.length + '건 · 인물 프로필 연결 ' + linked + '건' +
+    (data?.pending_count ? ' · 확정 확인을 기다리는 후보 ' + data.pending_count + '건(로그인 전용)' : '');
+  const list = byId('crime-list');
+  const draw = () => {
+    const q = byId('crime-query').value.trim();
+    const sort = byId('crime-sort').value;
+    let rows = cases.filter((c) => (!kind || group(c.kind) === kind) &&
+      (!q || [c.name, c.summary, c.kind, ...(c.people || []).map((p) => p.name)].join(' ').includes(q)));
+    rows = rows.slice().sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name, 'ko')
+      : ((firstYear(sort === 'old' ? a : b) ?? 0) - (firstYear(sort === 'old' ? b : a) ?? 0)) * 1);
+    list.replaceChildren(...(rows.length ? rows.map(caseCard) : [element('li', '조건에 맞는 사건이 없습니다.', 'quiet')]));
+    byId('crime-count').textContent = rows.length + '건';
+  };
+  byId('crime-query').addEventListener('input', draw);
+  byId('crime-sort').addEventListener('change', draw);
+  draw();
+  if (data?.updated) byId('crime-updated').textContent = '공개 자료 마지막 갱신 ' + ymd(data.updated) + ' · 매일 자동 수집(신상공개는 매일, 전체 재확인은 매월).';
+}
+
+function renderDecades(data) {
+  const box = byId('crime-decades');
+  const cases = (data?.cases || []).filter((c) => firstYear(c));
+  if (!cases.length) { box.append(element('p', '시기 정보가 있는 사건이 없습니다.', 'quiet')); return; }
+  const by = new Map();
+  for (const c of cases) { const d = Math.floor(firstYear(c) / 10) * 10; (by.get(d) || by.set(d, []).get(d)).push(c); }
+  const max = Math.max(...[...by.values()].map((v) => v.length));
+  const ul = element('ul', null, 'crime-dec');
+  for (const d of [...by.keys()].sort()) {
+    const rows = by.get(d);
+    const li = element('li');
+    li.append(element('span', d + '년대', 'crime-dec-l num'));
+    const bar = element('span', null, 'crime-dec-bar');
+    bar.style.setProperty('--w', (rows.length / max * 100).toFixed(1) + '%');
+    for (const tone of ['death', 'life', 'term']) {
+      const n = rows.filter((c) => SENT_TONE(c.verdict?.sentence || '') === tone).length;
+      if (!n) continue;
+      const seg = element('i', null, tone);
+      seg.style.flex = String(n);
+      seg.title = { death: '사형', life: '무기징역', term: '유기징역' }[tone] + ' ' + n + '건';
+      bar.append(seg);
+    }
+    li.append(bar, element('span', rows.length + '건', 'crime-dec-n num'));
+    ul.append(li);
+  }
+  const legend = element('p', null, 'crime-legend');
+  for (const [tone, label] of [['death', '사형'], ['life', '무기징역'], ['term', '유기징역']]) { const s = element('span', label); s.prepend(element('i', null, tone)); legend.append(s); }
+  box.append(ul, legend);
+}
+
+/* ── 로그인 전용 ── */
+function lockCard() {
+  const c = element('div', null, 'crime-lock');
+  const h = element('p', null, 'crime-lock-h');
+  h.append(icon('lock', 16), ' 로그인한 렛츠피플 계정에만 보입니다');
+  c.append(h, element('p', '경찰·검찰이 신상을 공개한 피의자·피고인의 이름, 공개일, 혐의, 공개 기관, 재판 단계(수사중·재판중·1심·2심·확정)와 출처 보도를 연도별로 모았습니다. 확정이 확인되지 않은 위키백과 등재 사건과 성범죄 유죄 기록도 이곳에 있습니다.', 'quiet'));
+  if (window.LetsAuth?.login) {
+    const b = element('button', '로그인하고 보기', 'chip crime-login');
+    b.type = 'button';
+    b.addEventListener('click', () => window.LetsAuth.login());
+    c.append(b);
+  }
+  return c;
+}
+
+const fetchKey = (id) => privateFetch('/private/person?' + new URLSearchParams({ id })).then((r) => r?.facts?.crime || []).catch(() => []);
+
+function discRow(r) {
+  const li = element('li', null, 'crime-disc');
+  const top = element('div', null, 'crime-disc-top');
+  top.append(element('b', r.name, 'crime-name'));
+  if (r.age) top.append(element('span', r.age + '세(공개 당시 보도)', 'm-sub num'));
+  const st = r.status || {};
+  const stage = st.stage || '확인 안 됨';
+  top.append(element('span', stage + (st.sentence ? ' · ' + st.sentence : ''), 'crime-stage ' + (STAGE_TONE[stage] || 'unknown')));
+  li.append(top);
+  const meta = element('p', null, 'crime-disc-meta');
+  meta.append(element('span', '공개 ' + ymd(r.disclosed) + ' (보도 기준)', 'num'), element('span', '공개 기관 ' + (r.agency || '확인 안 됨')),
+    element('span', '혐의 ' + ((r.charges || []).join(' · ') || '확인 안 됨')));
+  li.append(meta);
+  const foot = element('p', null, 'crime-sources');
+  foot.append(element('span', '출처', 'm-sub'));
+  for (const s of r.sources || []) foot.append(src(s.label, s.url));
+  if (st.source) { foot.append(element('span', '재판 단계', 'm-sub')); foot.append(src(st.source.label, st.source.url)); }
+  li.append(foot);
+  return li;
+}
+
+async function renderDisclosed() {
+  const body = byId('disc-body');
+  if (!account) { body.replaceChildren(lockCard()); return; }
+  body.replaceChildren(element('p', '비공개 기록을 불러오는 중…', 'quiet'));
+  const [index, unverified, sensitive] = await Promise.all([fetchKey('crime-disclosures-index'), fetchKey('crime-unverified'), fetchKey('crime-sensitive')]);
+  const years = (index[0]?.years || []).filter((y) => y.count).map((y) => y.year).sort().reverse();
+  body.replaceChildren();
+  const note = element('p', '유죄 판결이 확정될 때까지는 무죄로 추정됩니다. 재판 단계와 형량은 보도 제목에서 자동으로 읽은 것이므로 출처 원문으로 확인해 주세요. 피해자 정보와 미성년자는 싣지 않습니다.', 'crime-presume');
+  body.append(note);
+  if (!years.length) body.append(element('p', '아직 올라온 신상공개 기록이 없습니다. 일일 수집이 끝나면 이곳에 연도별로 나타납니다.', 'quiet'));
+  const yearsBox = element('div', null, 'crime-years');
+  body.append(yearsBox);
+  let shown = 0;
+  const more = element('button', '이전 연도 더 보기', null);
+  more.type = 'button';
+  const moreWrap = element('p', null, 'cap-more');
+  moreWrap.append(more);
+  const loadNext = async () => {
+    const batch = years.slice(shown, shown + 2);
+    shown += batch.length;
+    const lists = await Promise.all(batch.map((y) => fetchKey('crime-disclosures-' + y)));
+    batch.forEach((y, i) => {
+      const rows = lists[i];
+      const sec = element('section', null, 'crime-year');
+      sec.append(element('h3', y + '년 · ' + rows.length + '명', 'num'));
+      const ol = element('ol', null, 'crime-disc-list');
+      rows.forEach((r) => ol.append(discRow(r)));
+      sec.append(ol);
+      yearsBox.append(sec);
+    });
+    more.hidden = shown >= years.length;
+  };
+  more.addEventListener('click', loadNext);
+  body.append(moreWrap);
+  await loadNext();
+  const side = (title, rows, label) => {
+    if (!rows.length) return;
+    const sec = element('section', null, 'crime-year');
+    sec.append(element('h3', title + ' · ' + rows.length + '건', 'num'));
+    const ol = element('ol', null, 'crime-disc-list');
+    for (const r of rows) {
+      const li = element('li', null, 'crime-disc');
+      const top = element('div', null, 'crime-disc-top');
+      top.append(element('b', r.name, 'crime-name'), element('span', label, 'crime-stage unknown'));
+      li.append(top);
+      if ((r.convictions || []).length) li.append(element('p', '유죄 판결 죄명(위키데이터) ' + r.convictions.join(' · '), 'crime-disc-meta'));
+      const foot = element('p', null, 'crime-sources');
+      if (r.wiki) foot.append(src('위키백과', r.wiki));
+      if (r.qid) foot.append(src('위키데이터', 'https://www.wikidata.org/wiki/' + r.qid));
+      li.append(foot);
+      ol.append(li);
+    }
+    sec.append(ol);
+    body.append(sec);
+  };
+  side('위키백과 등재 · 확정 여부 확인 안 됨', unverified, '확인 안 됨');
+  side('성범죄 유죄 기록(위키데이터)', sensitive, '유죄 판결');
+}
+
+async function start() {
+  consumeLoginFragment();
+  const data = await getJSON('data/crime/cases.json').catch(() => null);
+  const run = (fn, ...args) => { try { fn(...args); } catch (error) { console.error(error); window.__errors?.push(String(error)); } };
+  run(renderCases, data);
+  run(renderDecades, data);
+  try { account = (await renderAccount(null, (next) => { account = next; renderDisclosed(); })) || ''; } catch { account = ''; }
+  renderDisclosed().catch((error) => { console.error(error); byId('disc-body').textContent = '비공개 기록을 불러오지 못했습니다.'; });
+}
+start();

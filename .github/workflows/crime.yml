@@ -1,0 +1,61 @@
+name: Crime cases & disclosures (사건 기록)
+
+# 판결이 확정된 중대 강력사건 원장(data/crime/cases.json, 공개)을 위키백과·위키데이터로 다시 확인하고,
+# 경찰·검찰 신상공개 피의자·피고인(로그인 전용)을 보도 목록에서 모아 렛츠피플 비공개 API로만 올린다.
+# 비공개 원장(data/crime_disclosures.json)은 git에 커밋하지 않는다. 성범죄자 알림e 자료는 받지 않는다.
+# 매일: 공개 원장 + 작년·올해 신상공개. 매월 1일: 2010년부터 전부 다시 만든다. 키는 필요 없다.
+on:
+  workflow_dispatch:
+    inputs:
+      years:
+        description: '신상공개 연도(예: 2010-2026). 비우면 작년·올해'
+        default: ''
+  schedule:
+    - cron: '40 21 * * *'   # 06:40 KST 매일
+    - cron: '20 19 1 * *'   # 04:20 KST 매월 1일 — 전체 연도 다시 만들기
+
+permissions:
+  contents: write
+  id-token: write   # GitHub OIDC 토큰으로 비공개 API에 쓴다(저장된 비밀값 없음)
+
+concurrency:
+  group: people-crime
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test parsers
+        run: python3 tests/test_crime.py
+      - name: Collect crime cases and disclosures
+        run: |
+          YEARS="${{ inputs.years }}"
+          if [ -z "$YEARS" ] && [ "${{ github.event.schedule }}" = "20 19 1 * *" ]; then YEARS="2010-$(date +%Y)"; fi
+          python3 scripts/collect_crime.py --years "$YEARS"
+      - name: Private-tier disclosures to the private API (not git)
+        if: vars.PEOPLE_PRIVATE_API != '' && github.ref == 'refs/heads/main'
+        env:
+          PEOPLE_PRIVATE_API: ${{ vars.PEOPLE_PRIVATE_API }}
+        run: python3 scripts/sync_private_store.py
+      - name: Commit data/crime (public tier only)
+        if: github.ref == 'refs/heads/main'
+        run: |
+          rm -f data/crime_disclosures.json
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data/crime
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(crime): 확정 사건 원장 갱신 $(date -u +'%Y-%m-%d %H:%M')"
+            for attempt in 1 2 3; do
+              git pull --rebase -X ours origin main && git push origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true
+              sleep $((attempt * 5))
+              [ "$attempt" = 3 ] && exit 1
+            done
+          fi

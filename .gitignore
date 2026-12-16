@@ -15,3 +15,5 @@ data/raw/
 
 .wrangler/
 data/nec_criminal_records.json
+# 신상공개 피의자·피고인(로그인 전용): scripts/collect_crime.py 가 만들고 sync_private_store.py 가 비공개 API로만 올린다.
+data/crime_disclosures.json

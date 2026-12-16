@@ -1103,6 +1103,60 @@ def link_dart_people(profiles):
     return links, rows_by_key, review
 
 POLITICS_REGISTRY_PUBLIC = 300
+CRIME_PUBLIC_STATUS = "확정"
+
+
+def add_crime_profiles(raw_profiles: dict) -> int:
+    """사건 기록(data/crime/cases.json)의 확정 판결 인물 중 아직 프로필이 없는 사람을 위키데이터 QID(wd-Q…)로 만든다.
+    공개 등급 사실(이름, 사건 유형, 확정 형량, 위키백과 주소)만 담는다. 이미 있는 프로필은 건드리지 않는다."""
+    path = DATA / "crime" / "cases.json"
+    if not path.exists():
+        return 0
+    added = 0
+    for case in load(path).get("cases", []):
+        verdict = case.get("verdict") or {}
+        if verdict.get("status") != CRIME_PUBLIC_STATUS:
+            continue
+        wiki = next((s["url"] for s in case.get("sources", []) if str(s.get("url", "")).startswith("https://ko.wikipedia.org/")), "")
+        for person in case.get("people", []):
+            qid = person.get("qid") or ""
+            pid = "wd-" + qid
+            if not CANONICAL_QID.fullmatch(pid) or pid in raw_profiles or not person.get("name"):
+                continue
+            raw_profiles[pid] = {
+                "id": pid, "name": person["name"], "source": "crime_cases", "category": "public",
+                "description": f"{case['kind']} 사건 · 확정 판결 {verdict.get('sentence', '')}".strip(),
+                "occupations": ["범죄인"], "country": "대한민국", "wikipedia_url": wiki,
+                "death_date": "", "birth_date": "", "crime_case": case["id"],
+            }
+            added += 1
+    return added
+
+
+def crime_report(output: Path, profiles: dict) -> dict:
+    """사건 기록 화면(crime.html)의 공개 데이터. scripts/collect_crime.py 가 만든 data/crime/cases.json 에서
+    판결이 확정된 사건만 옮기고, 인물을 위키데이터 QID(wd-Q…) 프로필에 잇는다. 비공개 등급(신상공개 피의자 등)은
+    data/crime_disclosures.json(git 제외)에만 있고 여기서 읽지 않는다."""
+    path = DATA / "crime" / "cases.json"
+    if not path.exists():
+        return {"files": [], "cases": 0, "linked": 0}
+    data = load(path)
+    cases, linked = [], 0
+    for case in data.get("cases", []):
+        if (case.get("verdict") or {}).get("status") != CRIME_PUBLIC_STATUS:
+            continue  # 확정되지 않은 사건은 공개 배포에 싣지 않는다
+        hit = False
+        for person in case.get("people", []):
+            pid = "wd-" + person["qid"] if person.get("qid") else ""
+            if pid in profiles:
+                person["pid"] = pid
+                hit = True
+        linked += hit
+        cases.append(case)
+    data["cases"] = cases
+    data["linked_count"] = linked
+    emit(output, "data/crime/cases.json", data)
+    return {"files": ["data/crime/cases.json"], "cases": len(cases), "linked": linked}
 
 
 def politics_report(output: Path, profiles: dict) -> dict:
@@ -2755,6 +2809,7 @@ def build(output, commit, spotlight=True, quick=False):
     for person_id, item in editorial.items():
         raw_profiles[person_id] = {**raw_profiles.get(person_id, {}), **item}
         raw_profiles[person_id].setdefault("source", "wikidata_editorial")
+    crime_added = add_crime_profiles(raw_profiles)
 
     # 원천 라벨 훼손(예: 위키데이터 한국어 라벨이 비하 표현으로 바뀐 경우)을 사람이
     # 원문으로 확인해 바로잡은 이름을 적용한다. 옛 이름은 별칭으로 남긴다.
@@ -3102,7 +3157,7 @@ def build(output, commit, spotlight=True, quick=False):
     # the commit keeps a fresh HTML document from pairing with stale scripts.
     _mark("pages")
     version = commit[:12]
-    for name in ("index.html", "person.html", "work.html", "404.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html"):
+    for name in ("index.html", "person.html", "work.html", "404.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "crime.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
@@ -3121,7 +3176,7 @@ def build(output, commit, spotlight=True, quick=False):
         path.write_text(html, encoding="utf-8")
         static_urls.append(canonical)
     static_urls.append(SITE_URL + "work.html")
-    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html"):
+    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html", "crime.html"):
         static_urls.append(SITE_URL + name)
     name_count = collections.Counter(person.get("name") for person in profiles.values())
     for pid, person in sorted(profiles.items()):
@@ -3138,11 +3193,11 @@ def build(output, commit, spotlight=True, quick=False):
     # search-index.json은 묵은 스냅샷을 복사하지 않는다 — 아래 검색 색인 단계에서
     # 본문 검색과 같은 인물 목록으로 새로 만든다.
     (output / "css").mkdir(exist_ok=True)
-    for name in ("lets-design-system.css", "people.css", "mobile-320-p1p2.css"):
+    for name in ("lets-design-system.css", "people.css", "mobile-320-p1p2.css", "people-crime.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-politics.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-politics.js", "people-crime.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
@@ -3270,6 +3325,8 @@ def build(output, commit, spotlight=True, quick=False):
     emit(output, "data/capital.json", capital)
     career = career_report(profiles)
     emit(output, "data/careers.json", career)
+    crime = crime_report(output, profiles)
+    print(f"crime: {crime['cases']} confirmed cases, {crime['linked']} linked to profiles")
     politics = politics_report(output, profiles)
     nec_map = linkage.nec_member_map(OFFICIAL)
     by_member = {row["assembly"]["id"]: pid for pid, row in profiles.items() if (row.get("assembly") or {}).get("id")}
