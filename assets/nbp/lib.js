@@ -15,9 +15,10 @@ const NB = (() => {
   const eok1 = k => (k / 100000).toFixed(1).replace(/\.0$/, '') + '억';
   const dot = s => String(s || '').replace(/~/g, '–').replace(/-/g, '.');
   const md = t => { const d = String(t || '').slice(0, 10).split('-'); return d.length < 3 ? '' : `${+d[1]}.${+d[2]}`; };
-  const ymd = t => String(t).slice(0, 10).replace(/-/g, '.');
   const DOW = '일월화수목금토';
-  const dayLabel = t => { const d = new Date(String(t || '').slice(0, 10) + 'T00:00:00+09:00'); if (isNaN(d)) return '날짜 미상'; return `${d.getMonth() + 1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일`; };
+  /* LDS §27: 2026.12.16 (수) — 요일은 실제 날짜로 계산 */
+  const ymd = t => { const s = String(t).slice(0, 10), m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[1]}.${m[2]}.${m[3]} (${DOW[new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).getUTCDay()]})` : s.replace(/-/g, '.'); };
+  const dayLabel = t => { const d = new Date(String(t || '').slice(0, 10) + 'T00:00:00+09:00'); if (isNaN(d)) return '날짜 미상'; return ymd(String(t).slice(0, 10)); };
   const titleClean = s => String(s).replace(/\s+-\s+[^-]{2,30}$/, '').trim();
 
   /* 생애 이벤트 분류 */
