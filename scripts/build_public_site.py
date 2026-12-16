@@ -44,6 +44,7 @@ from public_catalog import catalog_works, dart_history, verified_dart_rows
 from person_history import evidence_key, timeline
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
 import legal_careers  # noqa: E402  (판·검사 출신 이동 경로)
+from textclip import clip
 CATEGORIES = {
     "politics": "정치·행정", "business": "기업·경제", "culture": "문화·예술",
     "science": "과학·연구", "legal": "법조·사법", "medical": "의료·보건",
@@ -181,7 +182,7 @@ def clean_description(value) -> str:
     text = DESC_NOISE.sub(" ", text)
     text = NONE_WORD.sub(" ", text)
     text = re.sub(r"\s+", " ", text).strip(" ·|-,;")
-    return "" if text.lower() in {"none", "null", "미상", "없음"} else text[:180]
+    return "" if text.lower() in {"none", "null", "미상", "없음"} else clip(text, 180)
 
 
 def place_year(value) -> str:

@@ -22,6 +22,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
+from textclip import clip
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -144,7 +145,7 @@ def career_lines(wikitext: str) -> list[str]:
             for sentence in re.split(r"(?<=다\.)\s+|(?<=\.)\s+|\n", clean_markup(stripped)):
                 sentence = sentence.strip()
                 if sentence and CAREER_HINT.search(sentence):
-                    lines.append(sentence[:300])
+                    lines.append(clip(sentence, 300))
     seen, out = set(), []
     for line in lines:
         key = line[:120]
@@ -162,7 +163,7 @@ def snippet(line: str, token: str, width: int = 55) -> str:
     """근거는 문장 전체가 아니라 그 이름이 나온 자리 주변만 남긴다."""
     index = line.find(token) if token else -1
     if index < 0:
-        return line[:170]
+        return clip(line, 170)
     start = max(0, index - width)
     end = min(len(line), index + len(token) + width)
     return ("…" if start else "") + line[start:end].strip() + ("…" if end < len(line) else "")
@@ -298,7 +299,7 @@ def build_record(pid: str, name: str, wikitext: str, source_url: str, companies:
         return None
     text = clean_markup(wikitext)
     lines = career_lines(wikitext)
-    summary = clean_markup(wikitext.strip().split("\n\n")[0])[:400] if wikitext.strip() else ""
+    summary = clip(clean_markup(wikitext.strip().split("\n\n")[0]), 400) if wikitext.strip() else ""
     summary_added = bool(summary and CAREER_HINT.search(summary))
     if summary_added:
         lines = [summary] + lines
@@ -316,7 +317,7 @@ def build_record(pid: str, name: str, wikitext: str, source_url: str, companies:
             if role == "대표변호사" and row["role"] != "대표변호사":
                 row.update({"role": role, "evidence": evidence})
         if index > 0 and (matched or re.search(r"판사|법관|검사|검찰|법무부|공수처|장관|차관|국회의원|경찰청장|사외이사|감사", line)):
-            item = {"label": line[:160], "kind": "career"}
+            item = {"label": clip(line, 300), "kind": "career"}
             year = year_of(line)
             if year:
                 item["year"] = year
