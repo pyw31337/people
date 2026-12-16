@@ -17,7 +17,8 @@
   ],
   "private_files": [
     "data/public_defaulters_people_db.json",
-    "data/elite_network.json"
+    "data/elite_network.json",
+    "data/nec_criminal_records.json"
   ],
   "limited_fields": {
     "birth_date": "year"

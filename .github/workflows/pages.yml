@@ -11,6 +11,7 @@ on:
       - Daily People and Works Catalog
       - DART Capital Holdings
       - NEC candidates (quick run)
+      - Politics & polls (NESDC · Gallup · Assembly)
     types: [completed]
     branches: [main]
   # Fallback if a collector's workflow_run trigger is ever missed.
@@ -94,6 +95,7 @@ jobs:
           python3 tests/test_identity_guard.py
           python3 tests/test_identity_corrections.py
           python3 tests/test_capital_holdings.py
+          python3 tests/test_politics.py
       - name: Check search, profiles and responsive layout
         # 스모크 테스트 자체가 최대 3회까지 재시도하므로(일시적 타이밍 실패만),
         # 설치·브라우저 준비까지 합쳐 단계 제한을 30분으로 둔다.

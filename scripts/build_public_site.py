@@ -931,6 +931,74 @@ def apply_assembly(profiles, aliases, editorial):
     return attached, absorbed
 
 
+POLITICS_REGISTRY_PUBLIC = 300
+
+
+def politics_report(output: Path, profiles: dict) -> dict:
+    """정치·여론 화면(politics.html)의 데이터. scripts/collect_politics.py 가 모은 data/politics/*.json 을 공개 크기로
+    줄여 옮기고, 의원 국회 ID·여론조사 인물 이름을 공개 프로필 ID로 잇는 links.json 을 만든다.
+    이름 연결은 국회 ID가 붙은 프로필이 정확히 1명이거나, 같은 이름의 정치·행정 프로필이 정확히 1명일 때만 한다."""
+    src = DATA / "politics"
+    files = []
+    if not src.exists():
+        return {"files": files}
+    by_assembly, by_name = {}, collections.defaultdict(list)
+    for pid, person in profiles.items():
+        if (person.get("assembly") or {}).get("id"):
+            by_assembly[person["assembly"]["id"]] = pid
+        if person.get("category") == "politics":
+            by_name[person["name"]].append(pid)
+    assembly = load(src / "assembly.json") if (src / "assembly.json").exists() else {"members": []}
+    member_names = collections.Counter(m["name"] for m in assembly.get("members", []))
+    names: dict[str, str] = {}
+
+    def resolve(name: str, hint: str = ""):
+        if not name or name in names:
+            return
+        current = [m for m in assembly.get("members", []) if m["name"] == name]
+        same = by_name.get(name, [])
+        if hint and len(same) > 1:  # 같은 이름이 여럿이면 설명에 직함(예: 대통령)이 있는 1명만
+            same = [pid for pid in same if hint in (profiles[pid].get("description") or "")] or same
+        if len(same) > 1:  # 그래도 여럿이면 위키데이터 ID가 있는 프로필이 정확히 1명일 때만
+            same = [pid for pid in same if pid.startswith("wd-Q")]
+        if member_names[name] == 1 and current and current[0]["id"] in by_assembly:
+            names[name] = by_assembly[current[0]["id"]]
+        elif len(same) == 1:
+            names[name] = same[0]
+
+    for name in ("registry", "weekly", "presidents", "assembly", "orgpolls"):
+        path = src / f"{name}.json"
+        if not path.exists():
+            continue
+        data = load(path)
+        if name == "registry":
+            data["polls"] = data.get("polls", [])[:POLITICS_REGISTRY_PUBLIC]
+            data["published_count"] = len(data["polls"])
+        if name == "presidents":
+            for p in data.get("presidents", []):
+                resolve(p["name"], "대통령")
+        if name == "orgpolls":
+            for poll in data.get("polls", []):
+                for c in poll.get("candidates") or []:
+                    resolve(c["name"], "정치")
+        emit(output, f"data/politics/{name}.json", data)
+        files.append(f"data/politics/{name}.json")
+    series = []
+    for path in sorted((src / "series").glob("*.json")) if (src / "series").exists() else []:
+        data = load(path)
+        for rnd in data.get("rounds", []):
+            for col in (rnd.get("candidates") or {}).get("columns", []):
+                resolve(col, "정치")
+        emit(output, f"data/politics/series/{path.name}", data)
+        files.append(f"data/politics/series/{path.name}")
+        series.append({"id": data["id"], "name": data["name"], "rounds": len(data.get("rounds", [])),
+                       "file": f"data/politics/series/{path.name}"})
+    members = {m["id"]: by_assembly[m["id"]] for m in assembly.get("members", []) if m["id"] in by_assembly}
+    emit(output, "data/politics/links.json", {"schema": 1, "members": members, "names": names, "series": series})
+    files.append("data/politics/links.json")
+    return {"files": files, "members_linked": len(members), "names_linked": len(names)}
+
+
 def apply_newsboard(profiles):
     """Mark profiles that have a NewsBoard person page and carry its coverage summary (count, latest date)."""
     path = DATA / "newsboard" / "index.json"
@@ -2790,7 +2858,7 @@ def build(output, commit, spotlight=True, quick=False):
     # the commit keeps a fresh HTML document from pairing with stale scripts.
     _mark("pages")
     version = commit[:12]
-    for name in ("index.html", "person.html", "work.html", "404.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html"):
+    for name in ("index.html", "person.html", "work.html", "404.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
@@ -2809,7 +2877,7 @@ def build(output, commit, spotlight=True, quick=False):
         path.write_text(html, encoding="utf-8")
         static_urls.append(canonical)
     static_urls.append(SITE_URL + "work.html")
-    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html"):
+    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html"):
         static_urls.append(SITE_URL + name)
     name_count = collections.Counter(person.get("name") for person in profiles.values())
     for pid, person in sorted(profiles.items()):
@@ -2828,7 +2896,7 @@ def build(output, commit, spotlight=True, quick=False):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-politics.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
@@ -2946,6 +3014,9 @@ def build(output, commit, spotlight=True, quick=False):
     emit(output, "data/capital.json", capital)
     career = career_report(profiles)
     emit(output, "data/careers.json", career)
+    politics = politics_report(output, profiles)
+    print(f"politics: {len(politics['files'])} files, {politics.get('members_linked', 0)} members and "
+          f"{politics.get('names_linked', 0)} poll names linked to profiles")
 
     observed = load(DATA / "observability" / "latest.json")
     checked = load(DATA / "collection_health_pulse.json")
