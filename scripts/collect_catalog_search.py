@@ -84,9 +84,9 @@ class Article(HTMLParser):
 
 def links(provider, query, naver):
     if provider == "naver":
-        url = "https://naverapihub.apigw.ntruss.com/search/v1/news?"
-        params = {"query": query, "display": 10, "format": "json"}
-        headers = {"X-NCP-APIGW-API-KEY-ID": naver[0], "X-NCP-APIGW-API-KEY": naver[1]}
+        url = "https://openapi.naver.com/v1/search/news.json?"
+        params = {"query": query, "display": 10}
+        headers = {"X-Naver-Client-Id": naver[0], "X-Naver-Client-Secret": naver[1]}
     else:
         url = "https://api.gdeltproject.org/api/v2/doc/doc?"
         params = {"query": query, "maxrecords": 10, "mode": "ArtList", "timespan": "3months", "format": "json"}
@@ -119,8 +119,8 @@ def record(url, names, context):
 
 
 def main():
-    naver = (os.environ.get("NAVER_HUB_CLIENT_ID") or os.environ.get("NAVER_CLIENT_ID"),
-             os.environ.get("NAVER_HUB_CLIENT_SECRET") or os.environ.get("NAVER_CLIENT_SECRET"))
+    naver = (os.environ.get("NAVER_CLIENT_ID") or os.environ.get("NAVER_HUB_CLIENT_ID"),
+             os.environ.get("NAVER_CLIENT_SECRET") or os.environ.get("NAVER_HUB_CLIENT_SECRET"))
     providers = ["gdelt"]
     if all(naver):
         providers.append("naver")
