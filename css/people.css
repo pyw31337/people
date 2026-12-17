@@ -1512,3 +1512,28 @@ a.insight-row-name:hover { color: var(--accent); }
   .insight-card { padding: 16px 0; }
   .insight-card + .insight-card { border-left: 0; padding-left: 0; border-top: 1px solid var(--line-2); }
 }
+
+/* 대통령 지지율 (approval.html) — NBP 토큰만 사용 */
+.ap-wrap { padding-bottom: 80px; }
+.ap-sec { padding: 32px 0 8px; }
+.ap-sec h2 { margin: 0 0 8px; font-size: var(--fs-2xl, 24px); font-weight: 800; letter-spacing: -.03em; color: var(--c-ink-1, var(--ink)); }
+.ap-sub { margin: 0 0 14px; font-size: var(--fs-sm, 13px); color: var(--c-ink-3, #64748b); line-height: 1.6; }
+.ap-note { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 16px; padding: 10px 12px; border-radius: var(--r-md, 10px); background: var(--c-warn-soft, #faf0dc); color: var(--c-ink-2, #334155); font-size: var(--fs-sm, 13px); line-height: 1.6; }
+.ap-note i, .ap-note svg { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+.ap-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.ap-card { padding: 16px; border: 1px solid var(--c-line, #e2e8f0); border-radius: var(--r-lg, 16px); background: var(--c-surface, #fff); min-width: 0; }
+.ap-card header { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+.ap-card h3 { margin: 0; font-size: var(--fs-lg, 17px); font-weight: 800; color: var(--c-ink-1, var(--ink)); }
+.ap-now { margin: 0; display: grid; justify-items: end; }
+.ap-now b { font-size: 24px; font-weight: 800; letter-spacing: -.04em; color: var(--c-accent, #2450e0); }
+.ap-now span { font-size: var(--fs-xs, 12px); color: var(--c-ink-3, #64748b); }
+.ap-svg { display: block; width: 100%; height: auto; }
+.ap-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.ap-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--c-line-strong, #cbd5e1); border-radius: var(--r-full, 999px); background: var(--c-surface, #fff); color: var(--c-ink-2, #334155); font: inherit; font-size: var(--fs-sm, 13px); font-weight: 600; cursor: pointer; }
+.ap-chip[aria-pressed="true"] { border-color: var(--c-accent, #2450e0); color: var(--c-ink-1, var(--ink)); background: var(--c-accent-soft, rgba(36,80,224,.1)); }
+.ap-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.ap-dot-off { background: var(--c-mute, #cbd5e1); }
+.ap-src { margin: 32px 0 0; font-size: var(--fs-xs, 12px); line-height: 1.7; color: var(--c-ink-3, #64748b); }
+.ap-src a { color: inherit; text-decoration: underline; }
+.ap-bar { height: 10px; margin-top: 14px; border-radius: var(--r-full, 999px); background: var(--c-sunken, #f1f5f9); overflow: hidden; }
+.ap-bar i { display: block; height: 100%; background: var(--c-accent, #2450e0); border-radius: inherit; }

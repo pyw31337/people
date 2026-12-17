@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko" data-lets-app="people" data-lets-nobell>
+<head>
+<script>window.LETS_SEARCH={more:'people.html?q={q}'};</script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="역대 대통령의 한국갤럽·리얼미터 지지율을 취임 후 개월 기준으로 겹쳐 보고, 분야별 긍정률을 확인합니다. 조사 기관별로 따로 보여 드립니다.">
+  <link rel="canonical" href="https://pyw31337.github.io/people/approval.html">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+  <link rel="stylesheet" href="assets/nbp/tokens.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/lets-design-system.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/people.css?v=__BUILD__">
+  <title>대통령 지지율 · 렛츠피플</title>
+  <script>
+    window.__errors = [];
+    addEventListener('error', (event) => window.__errors.push(String(event.message)));
+    addEventListener('unhandledrejection', (event) => window.__errors.push('rejection: ' + String(event.reason)));
+  </script>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="렛츠피플">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="대통령 지지율 · 렛츠피플">
+  <meta property="og:description" content="역대 대통령 지지율을 조사 기관별로 비교합니다.">
+  <meta property="og:url" content="https://pyw31337.github.io/people/approval.html">
+  <meta property="og:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
+  <link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/mobile-320-p1p2.css"> </head>
+<body data-page="approval">
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+  <header class="lp-head">
+    <div class="wrap lp-head-in">
+      <a class="lp-brand" href="./" aria-label="렛츠피플 홈"><img class="brand-sym" src="assets/favicon-64.png" alt="" width="22" height="22" decoding="async"><b>Lets</b>People<i>.</i></a>
+      <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html">인물</a><a href="orgs.html">기업</a><a href="relations.html">관계</a><a href="capital.html">지분</a></nav>
+      <div data-lets-account></div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap ap-wrap">
+    <section class="t-head">
+      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>APPROVAL</p>
+      <h1>대통령 지지율</h1>
+      <p class="t-lede">역대 대통령의 지지율을 <b>취임 후 개월</b> 기준으로 겹쳐 봅니다. 한국갤럽과 리얼미터는 조사 방식이 달라 <b>합치거나 평균내지 않고</b> 따로 보여 드립니다.</p>
+    </section>
+    <div id="approval-root"><p class="t-loading">지지율을 불러오는 중…</p></div>
+  </main>
+
+  <footer class="foot"><div class="wrap foot-in"><span><b>렛츠피플</b> 대통령 지지율</span><a href="#main">맨 위로</a></div></footer>
+
+  <script type="module" src="js/people-approval.js?v=__BUILD__"></script>
+<script src="js/mobile-320-p1p2.js" defer></script> </body>
+</html>

@@ -2714,7 +2714,7 @@ def build(output, commit, spotlight=True, quick=False):
     # the commit keeps a fresh HTML document from pairing with stale scripts.
     _mark("pages")
     version = commit[:12]
-    for name in ("index.html", "person.html", "work.html", "404.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html"):
+    for name in ("index.html", "person.html", "work.html", "404.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "approval.html", "me.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
@@ -2733,7 +2733,7 @@ def build(output, commit, spotlight=True, quick=False):
         path.write_text(html, encoding="utf-8")
         static_urls.append(canonical)
     static_urls.append(SITE_URL + "work.html")
-    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html"):
+    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "approval.html"):
         static_urls.append(SITE_URL + name)
     name_count = collections.Counter(person.get("name") for person in profiles.values())
     for pid, person in sorted(profiles.items()):
@@ -2750,7 +2750,7 @@ def build(output, commit, spotlight=True, quick=False):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "people-approval.js", "mobile-320-p1p2.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
@@ -2833,6 +2833,10 @@ def build(output, commit, spotlight=True, quick=False):
             "rank": search_row(person, editorial_ids)[7],
         })
     emit(output, "data/taste_pool.json", taste_pool)
+    approval_src = ROOT / "data" / "approval" / "approval.json"
+    if approval_src.exists():
+        (output / "data" / "approval").mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(approval_src, output / "data" / "approval" / "approval.json")
     per_category = collections.Counter()
     browse = []
     for person in ranked:

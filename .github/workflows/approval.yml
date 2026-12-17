@@ -1,0 +1,37 @@
+name: Approval ratings (weekly)
+
+# 외부 의존 지점: ko.wikipedia.org API (대통령 지지율 문서). 실패하면 직전 data/approval/approval.json을 그대로 둔다.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 19 * * 0'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: people-approval
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: 지지율 수집
+        run: python3 scripts/collect_approval.py
+      - name: 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data/approval/approval.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(approval): 대통령 지지율 갱신 $(date -u +'%Y-%m-%d')"
+            for i in 1 2 3; do
+              git pull --rebase -X ours origin main && git push origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true
+            done
+          fi
