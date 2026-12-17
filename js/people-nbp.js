@@ -412,6 +412,8 @@ async function privateSection(person) {
   return { id: 's-private', title: '비공개 원장', icon: 'lock', count: '로그인 열람', html: parts.join('') };
 }
 
+const PRESIDENTS = new Set(['노태우', '김영삼', '김대중', '노무현', '이명박', '박근혜', '문재인', '윤석열', '이재명']);
+
 async function extraSections(B) {
   const person = B._profile;
   const out = [];
@@ -455,6 +457,11 @@ async function extraSections(B) {
     const rows = B._history.records;
     out.push({ id: 's-timeline', title: '기록 타임라인', icon: 'history', count: rows.length + '건', html:
       '<div class="rows">' + rows.slice(0, 60).map((r) => `<div class="arow"><time>${esc(r.start || r.date || '')}</time><span class="arow-t">${esc(r.title)}</span><span class="arow-p">${(r.sources || []).slice(0, 2).map((src) => anchor(src.publisher || '출처', src.url)).join(' · ')}</span></div>`).join('') + '</div>' });
+  }
+  const presidentTerm = PRESIDENTS.has(person.name) && /제\d+대 대통령/.test(`${person.profile_summary || ''} ${person.summary || ''}`);
+  if (presidentTerm) {
+    out.push({ id: 's-approval', title: '지지율', icon: 'chart', count: '', html:
+      `<p class="src"><a class="lnk" href="politics.html#pol-pres-heading">정치·여론</a>에서 역대 대통령의 취임 후 분기별 국정운영 평가(한국갤럽)를 같은 기준으로 겹쳐 볼 수 있습니다. 조사 기관별 값은 합치거나 평균내지 않습니다.</p>` });
   }
   out.push(await privateSection(person));
   return out;
