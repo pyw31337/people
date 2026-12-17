@@ -1,17 +1,38 @@
 {
- "date": "2026-12-16",
- "profiles": 120274,
+ "date": "2026-12-17",
+ "profiles": 120276,
  "with_photo": 9970,
  "urls": 9901,
- "checked": 2146,
- "unchecked": 7755,
- "broken": 0,
- "broken_by_status": {},
+ "checked": 4646,
+ "unchecked": 5255,
+ "broken": 3,
+ "broken_by_status": {
+  "404": 3
+ },
  "no_photo_reasons": {
   "가짜 위키 주소(wd:Q…)라 사진 보강 불가": 26145,
   "위키 문서 있음(문서 대표 사진 보강 대상)": 63552,
-  "위키데이터만(P18 없음)": 5271,
+  "위키데이터만(P18 없음)": 5273,
   "위키 연결 없음": 15336
  },
- "broken_list": []
+ "broken_list": [
+  {
+   "id": "wd-Q41117",
+   "name": "김일성",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Il_Sung_Portrait-3.jpg?width=320",
+   "status": 404
+  },
+  {
+   "id": "wd-Q624486",
+   "name": "이종석",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/%E6%9D%8E%E9%92%9F%E5%A5%AD%E7%85%A7%E7%89%87.jpg?width=320",
+   "status": 404
+  },
+  {
+   "id": "wd-Q10665",
+   "name": "김정일",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Jong_il_Portrait-2.jpg?width=320",
+   "status": 404
+  }
+ ]
 }
