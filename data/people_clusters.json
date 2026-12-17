@@ -1,7 +1,7 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-17T10:17:08.213003+09:00",
-  "total_people": 120276,
+  "generated_at": "2026-12-17T23:56:47.031873+09:00",
+  "total_people": 120278,
   "with_photo_count": 9970,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
@@ -13,13 +13,13 @@
     "politics_policy": 18514,
     "science_nobel": 678,
     "corporate": 3342,
-    "medical_professionals": 1466,
+    "medical_professionals": 1467,
     "public": 47558,
     "political": 20120,
     "sports": 2979,
     "science": 2625,
     "legal": 2156,
-    "business": 1029,
+    "business": 1030,
     "academic": 189,
     "medical": 156
   },
@@ -440,7 +440,7 @@
     },
     {
       "cluster": "연세대학교",
-      "count": 879,
+      "count": 880,
       "members": [
         {
           "id": "wd-Q495980",
