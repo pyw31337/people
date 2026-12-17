@@ -463,6 +463,10 @@ async function extraSections(B) {
     out.push({ id: 's-approval', title: '지지율', icon: 'chart', count: '', html:
       `<p class="src"><a class="lnk" href="politics.html#pol-pres-heading">정치·여론</a>에서 역대 대통령의 취임 후 분기별 국정운영 평가(한국갤럽)를 같은 기준으로 겹쳐 볼 수 있습니다. 조사 기관별 값은 합치거나 평균내지 않습니다.</p>` });
   }
+  if (person.assembly?.id && !presidentTerm) {
+    out.push({ id: 's-politics', title: '정치·여론', icon: 'chart', count: '', html:
+      '<p class="src"><a class="lnk" href="politics.html#pol-asm-heading">정치·여론</a>에서 의원별 대표발의·가결·표결과 재산을 다른 의원과 나란히 볼 수 있고, 대선 후보 적합도 조사에 이름이 오른 경우 기관별 수치도 함께 나옵니다.</p>' });
+  }
   out.push(await privateSection(person));
   return out;
 }
