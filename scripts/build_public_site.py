@@ -1171,7 +1171,7 @@ def politics_report(output: Path, profiles: dict) -> dict:
     for pid, person in profiles.items():
         if (person.get("assembly") or {}).get("id"):
             by_assembly[person["assembly"]["id"]] = pid
-        if person.get("category") == "politics":
+        if person.get("category") == "politics" or "정치인" in (person.get("primary_role") or ""):
             by_name[person["name"]].append(pid)
     assembly = load(src / "assembly.json") if (src / "assembly.json").exists() else {"members": []}
     member_names = collections.Counter(m["name"] for m in assembly.get("members", []))
@@ -1184,6 +1184,8 @@ def politics_report(output: Path, profiles: dict) -> dict:
         same = by_name.get(name, [])
         if hint and len(same) > 1:  # 같은 이름이 여럿이면 설명에 직함(예: 대통령)이 있는 1명만
             same = [pid for pid in same if hint in (profiles[pid].get("description") or "")] or same
+        if len(same) > 1:  # 직군이 '정치인'인 프로필이 정확히 1명이면 그 사람(분야 오분류된 동명이인 제외)
+            same = [pid for pid in same if "정치인" in (profiles[pid].get("primary_role") or "")] or same
         if len(same) > 1:  # 그래도 여럿이면 위키데이터 ID가 있는 프로필이 정확히 1명일 때만
             same = [pid for pid in same if pid.startswith("wd-Q")]
         if member_names[name] == 1 and current and current[0]["id"] in by_assembly:
