@@ -1,18 +1,18 @@
 {
- "date": "2026-12-17",
- "profiles": 120276,
+ "date": "2026-12-18",
+ "profiles": 120278,
  "with_photo": 9970,
  "urls": 9901,
- "checked": 4646,
- "unchecked": 5255,
- "broken": 3,
+ "checked": 6933,
+ "unchecked": 2968,
+ "broken": 4,
  "broken_by_status": {
-  "404": 3
+  "404": 4
  },
  "no_photo_reasons": {
   "가짜 위키 주소(wd:Q…)라 사진 보강 불가": 26145,
-  "위키 문서 있음(문서 대표 사진 보강 대상)": 63552,
-  "위키데이터만(P18 없음)": 5273,
+  "위키 문서 있음(문서 대표 사진 보강 대상)": 63553,
+  "위키데이터만(P18 없음)": 5274,
   "위키 연결 없음": 15336
  },
  "broken_list": [
@@ -32,6 +32,12 @@
    "id": "wd-Q10665",
    "name": "김정일",
    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Jong_il_Portrait-2.jpg?width=320",
+   "status": 404
+  },
+  {
+   "id": "wd-Q138573306",
+   "name": "선종표",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/SUN_JONG_PYO.jpg?width=320",
    "status": 404
   }
  ]
