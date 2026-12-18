@@ -235,6 +235,11 @@ def classify(profile) -> str:
     if not scores:
         legacy = CATEGORY_MAP.get(profile.get("category"), profile.get("category"))
         return legacy if legacy in CATEGORIES else "public"
+    # 설명이 운동선수라고 밝히는데 정치 점수가 직업 목록(의원 경력 한 줄)에서만 나왔다면 설명을 따른다.
+    # 선수가 지방의원·국회의원을 겸한 기록이 직업란에 섞여도 분야는 스포츠다.
+    if "politics" in scores and "sports" in scores and not any(w.lower() in description for w in CATEGORY_KEYWORDS["politics"]) \
+            and any(w in description for w in ("선수", "탁구인", "athlete", "wrestler", "player")):
+        scores.pop("politics")
     best = max(scores.values())
     tied = [category for category, score in scores.items() if score == best]
     if len(tied) == 1:
