@@ -1,18 +1,18 @@
 {
- "date": "2026-12-18",
- "profiles": 120278,
+ "date": "2026-12-19",
+ "profiles": 120280,
  "with_photo": 9970,
  "urls": 9901,
- "checked": 6933,
- "unchecked": 2968,
- "broken": 4,
+ "checked": 8681,
+ "unchecked": 1220,
+ "broken": 5,
  "broken_by_status": {
-  "404": 4
+  "404": 5
  },
  "no_photo_reasons": {
   "가짜 위키 주소(wd:Q…)라 사진 보강 불가": 26145,
   "위키 문서 있음(문서 대표 사진 보강 대상)": 63553,
-  "위키데이터만(P18 없음)": 5274,
+  "위키데이터만(P18 없음)": 5276,
   "위키 연결 없음": 15336
  },
  "broken_list": [
@@ -38,6 +38,12 @@
    "id": "wd-Q138573306",
    "name": "선종표",
    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/SUN_JONG_PYO.jpg?width=320",
+   "status": 404
+  },
+  {
+   "id": "wd-Q140397719",
+   "name": "김단",
+   "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Daan_kim_photo1.png?width=320",
    "status": 404
   }
  ]
