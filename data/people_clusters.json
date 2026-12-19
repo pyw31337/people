@@ -1,24 +1,24 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-19T22:55:39.264424+09:00",
-  "total_people": 120281,
-  "with_photo_count": 9970,
+  "generated_at": "2026-12-20T07:44:30.584894+09:00",
+  "total_people": 120283,
+  "with_photo_count": 9971,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
   "domain_breakdown": {
     "writers_screenplay": 1430,
     "showrunners_pds": 1934,
-    "culture": 14663,
+    "culture": 14666,
     "broadcasters_mcs": 1438,
     "politics_policy": 18514,
     "science_nobel": 678,
     "corporate": 3342,
     "medical_professionals": 1468,
-    "public": 47552,
+    "public": 47558,
     "political": 20120,
     "sports": 2979,
     "science": 2625,
-    "legal": 2163,
+    "legal": 2156,
     "business": 1030,
     "academic": 189,
     "medical": 156
@@ -28,7 +28,7 @@
   "alumni_clusters": [
     {
       "cluster": "서울대학교",
-      "count": 1378,
+      "count": 1379,
       "members": [
         {
           "id": "wd-Q16090635",
@@ -2752,7 +2752,7 @@
           "id": "wd-Q13452254",
           "name": "김광수 (교수)",
           "category": "science",
-          "role": "연구원",
+          "role": "생물학자, 연구원",
           "org": "하버드 대학교",
           "photo": ""
         },
@@ -4408,7 +4408,7 @@
           "id": "wd-Q487546",
           "name": "이불",
           "category": "public",
-          "role": "예술가",
+          "role": "시각 예술가, 조각가",
           "org": "",
           "photo": ""
         },
@@ -4472,7 +4472,7 @@
           "id": "wd-Q485152",
           "name": "조한선",
           "category": "culture",
-          "role": "가수",
+          "role": "배우, 가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Han-seon_in_Feb_2020.jpg?width=320"
         },
@@ -4488,7 +4488,7 @@
           "id": "wd-Q799712",
           "name": "배병우",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "사진가, 대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -5700,7 +5700,7 @@
           "id": "wd-Q489095",
           "name": "김태균",
           "category": "showrunners_pds",
-          "role": "영화 감독",
+          "role": "영화 감독, 각본가",
           "org": "더불어민주당",
           "photo": ""
         },
@@ -8830,8 +8830,8 @@
           "id": "wd-Q8057843",
           "name": "장영태",
           "category": "science",
-          "role": "연구원",
-          "org": "National University of Singapore Faculty of Science",
+          "role": "화학자, 연구원",
+          "org": "싱가포르 국립 대학, National University of Singapore Faculty of Science",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Young-Tae_Chang_%EC%9E%A5%EC%98%81%ED%83%9C.jpg?width=320"
         },
         {
@@ -10414,7 +10414,7 @@
           "id": "wd-Q2598021",
           "name": "황준묵",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "수학자, 대학 교수",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hwang_Jun-muk.jpg?width=320"
         },
@@ -10422,7 +10422,7 @@
           "id": "wd-Q2536660",
           "name": "김위찬",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "경제학자, 대학 교수",
           "org": "미시간 대학교",
           "photo": ""
         },
@@ -12466,7 +12466,7 @@
           "id": "wd-Q493100",
           "name": "김기덕",
           "category": "showrunners_pds",
-          "role": "영화 감독",
+          "role": "영화 감독, 대학 교수",
           "org": "서울예술대학교",
           "photo": ""
         },
@@ -14256,7 +14256,7 @@
           "id": "wd-Q2536660",
           "name": "김위찬",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "경제학자, 대학 교수",
           "org": "미시간 대학교",
           "photo": ""
         },
@@ -17624,7 +17624,7 @@
           "id": "wd-Q129471",
           "name": "김무영",
           "category": "culture",
-          "role": "가수",
+          "role": "가수, 작사가",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EC%A4%80%EC%88%98%2C_2024_%EB%B8%8C%EB%9E%9C%EB%93%9C_%EA%B3%A0%EA%B0%9D%EC%B6%A9%EC%84%B1%EB%8F%84_%EB%8C%80%EC%83%81_%28Kim_Junsu_Brand_Customer_Loyalty_Awards_2024%29.jpg?width=320"
         },
@@ -18044,8 +18044,8 @@
           "id": "wd-Q11266650",
           "name": "이종원",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "릿쿄 대학",
+          "role": "정치학자, 역사가",
+          "org": "도호쿠 대학, 릿쿄 대학",
           "photo": ""
         },
         {
@@ -18274,8 +18274,8 @@
           "id": "wd-Q6450012",
           "name": "곽경섭",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "인하대학교",
+          "role": "학자, 전기공학자",
+          "org": "Hughes Communications, 인하대학교",
           "photo": ""
         },
         {
@@ -22790,7 +22790,7 @@
           "id": "wd-Q12625846",
           "name": "황선혜",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "대학 교수, 문학자",
           "org": "숙명여자대학교",
           "photo": ""
         },
@@ -29604,7 +29604,7 @@
           "id": "wd-Q16080034",
           "name": "강인숙",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "문학 평론가, 대학 교수",
           "org": "건국대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B0%95%EC%9D%B8%EC%88%99_%EC%9E%91%EA%B0%80.jpg?width=320"
         },
@@ -32832,8 +32832,8 @@
           "id": "wd-Q11487592",
           "name": "장용철",
           "category": "science",
-          "role": "연구원",
-          "org": "무로란 공업대학",
+          "role": "학자, 연구원",
+          "org": "무로란 공업대학, 센트럴 플로리다 대학교",
           "photo": ""
         },
         {
@@ -33306,7 +33306,7 @@
           "id": "wd-Q6362166",
           "name": "신강근",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "과학자, 대학 교수",
           "org": "미시간 대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KangShinImg.gif?width=320"
         },
@@ -37640,8 +37640,8 @@
           "id": "wd-Q15995240",
           "name": "김성호",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "Duke University Department of Biochemistry",
+          "role": "crystallographer, biophysicist",
+          "org": "매사추세츠 공과대학교, 캘리포니아 대학교 버클리",
           "photo": ""
         },
         {
@@ -40704,8 +40704,8 @@
           "id": "wd-Q5962488",
           "name": "신현송",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "런던 정치경제대학교",
+          "role": "경제학자, 대학 교수",
+          "org": "프린스턴 대학교, 사우샘프턴 대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hyun_Song_Shin%2C_deputy_del_Banco_de_Pagos_Internacionales_-_D%C3%ADa_2_-_3era_reuni%C3%B3n_de_ministros_de_Finanzas_y_Presidentes_de_Bancos_Centrales_%28cropped%29.jpg?width=320"
         },
         {
@@ -42222,8 +42222,8 @@
           "id": "wd-Q6450012",
           "name": "곽경섭",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "인하대학교",
+          "role": "학자, 전기공학자",
+          "org": "Hughes Communications, 인하대학교",
           "photo": ""
         },
         {
@@ -43016,8 +43016,8 @@
           "id": "wd-Q12601620",
           "name": "석주선",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "세종대학교",
+          "role": "folklorist, 대학 교수",
+          "org": "동덕여자대학교, 단국대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%84%9D%EC%A3%BC%EC%84%A0_%EC%84%A0%EC%83%9D.jpg?width=320"
         },
         {
@@ -51850,7 +51850,7 @@
           "id": "wd-Q489361",
           "name": "강우석",
           "category": "showrunners_pds",
-          "role": "영화 감독",
+          "role": "영화 감독, 각본가",
           "org": "",
           "photo": ""
         },
@@ -53300,7 +53300,7 @@
           "id": "wd-Q488294",
           "name": "강제규",
           "category": "showrunners_pds",
-          "role": "영화 감독",
+          "role": "영화 감독, 각본가",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kang_Je-gyu.jpg?width=320"
         },
@@ -55686,7 +55686,7 @@
           "id": "wd-Q485773",
           "name": "류덕환",
           "category": "showrunners_pds",
-          "role": "영화 감독",
+          "role": "영화 배우, 배우",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/190408_%EB%A5%98%EB%8D%95%ED%99%98.jpg?width=320"
         },
@@ -57840,7 +57840,7 @@
           "id": "wd-Q799712",
           "name": "배병우",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "사진가, 대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -57912,7 +57912,7 @@
           "id": "wd-Q533532",
           "name": "유지연",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "대학 교수, 피아노 연주자",
           "org": "Hochschule für Musik Carl Maria von Weber",
           "photo": ""
         },
@@ -58198,7 +58198,7 @@
     },
     {
       "cluster": "익산시",
-      "count": 36,
+      "count": 37,
       "members": [
         {
           "id": "wd-Q624995",
@@ -58353,6 +58353,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%B0%95%EC%A7%84%EC%84%B1_2021.jpg?width=320"
         },
         {
+          "id": "wd-Q110116185",
+          "name": "장명서",
+          "category": "culture",
+          "role": "가수, 음악가",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Myeong-seo_2026.jpg?width=320"
+        },
+        {
           "id": "wd-Q63378133",
           "name": "김하경",
           "category": "culture",
@@ -58390,14 +58398,6 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "바른미래당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16182820",
-          "name": "전정희",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주통합당",
           "photo": ""
         }
       ]
@@ -63292,8 +63292,8 @@
           "id": "wd-Q12613065",
           "name": "이항녕",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "동아대학교",
+          "role": "대학 교수, 법학자",
+          "org": "동아대학교, 고려대학교",
           "photo": ""
         },
         {
@@ -64280,7 +64280,7 @@
           "id": "wd-Q5071680",
           "name": "장욱진",
           "category": "culture",
-          "role": "대학 교수",
+          "role": "화가, 대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -66652,8 +66652,8 @@
           "id": "wd-Q15995240",
           "name": "김성호",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "Duke University Department of Biochemistry",
+          "role": "crystallographer, biophysicist",
+          "org": "매사추세츠 공과대학교, 캘리포니아 대학교 버클리",
           "photo": ""
         },
         {
@@ -66762,7 +66762,7 @@
           "id": "wd-Q487546",
           "name": "이불",
           "category": "public",
-          "role": "예술가",
+          "role": "시각 예술가, 조각가",
           "org": "",
           "photo": ""
         },
@@ -77900,7 +77900,7 @@
           "id": "wd-Q10855896",
           "name": "김진의",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "물리학자, 이론물리학자",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KimJE.JPG?width=320"
         },
