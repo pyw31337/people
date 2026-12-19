@@ -1,31 +1,13 @@
 /* The portal band on the directory home: today's most-reported people.
    Everything here is drawn from data/spotlight.json, which the build fills from
    the newsboard's live collection — no client-side ranking of its own. */
-import { avatar, profileURL, element, getJSON, icon, infoTip, link, monogram } from './people-common.js';
+import { avatar, profileURL, element, getJSON, icon, infoTip, ldsDate, link, monogram } from './people-common.js';
 
 const count = (value) => Number(value || 0).toLocaleString('ko-KR');
 
-function clock(value) {
-  const date = value ? new Date(value) : null;
-  if (!date || !Number.isFinite(date.valueOf())) return '';
-  const parts = new Intl.DateTimeFormat('ko-KR', {
-    timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false
-  }).formatToParts(date).reduce((out, part) => ({ ...out, [part.type]: part.value }), {});
-  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(new Date());
-  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Seoul' }).format(date);
-  const time = `${parts.hour}:${parts.minute}`;
-  return day === today ? `오늘 ${time}` : `${Number(parts.month)}월 ${Number(parts.day)}일 ${time}`;
-}
+function clock(value) { return ldsDate(value); }
 
-function stamp(value) {
-  const date = value ? new Date(value) : null;
-  if (!date || !Number.isFinite(date.valueOf())) return '';
-  const parts = new Intl.DateTimeFormat('ko-KR', {
-    timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'short',
-    hour: '2-digit', minute: '2-digit', hour12: false
-  }).formatToParts(date).reduce((out, part) => ({ ...out, [part.type]: part.value }), {});
-  return `${parts.year}년 ${parts.month} ${parts.day}일 (${parts.weekday}) ${parts.hour}:${parts.minute}`;
-}
+function stamp(value) { return ldsDate(value); }
 
 function portrait(person) {
   const frame = element('span', null, 'face');

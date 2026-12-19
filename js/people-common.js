@@ -194,6 +194,23 @@ export async function clusterMembers(kind, names, exceptId) {
   return { members: [...out.values()], total };
 }
 
+/* LDS §27 — 화면에 보이는 날짜·시각은 2026.12.19 () 형식. 공통 lds-date.js(window.LdsDate)를 우선 쓰고,
+   아직 로드되지 않았으면 같은 규칙을 그대로 계산한다. dateOnly:true 면 시각 없이 날짜만. */
+export function ldsDate(value, opts) {
+  if (value == null || value === '') return '';
+  const o = opts || {};
+  const LD = window.LdsDate;
+  if (LD) {
+    if (o.dateOnly) return LD.dateOnly(value);
+    if (o.short) return LD.short(value);
+    return LD.format(value);
+  }
+  const m = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return String(value);
+  const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+  return `${m[1]}.${m[2]}.${m[3]} (${'일월화수목금토'[d.getUTCDay()]})`;
+}
+
 /* Watchlist is a per-viewer convenience kept in this browser only. */
 const WATCH_KEY = 'lets-people.watch.v1';
 export function readWatch() {
@@ -501,8 +518,8 @@ export function evidenceBlock(person, label, value, records) {
     if (source) item.append(source);
     const metadata = [
       SOURCE_KIND[entry.kind], entry.period,
-      entry.checked_at && '확인일 ' + entry.checked_at,
-      !entry.checked_at && entry.observed_at && '수집일 ' + String(entry.observed_at).slice(0, 10)
+      entry.checked_at && '확인일 ' + ldsDate(entry.checked_at, { dateOnly: true }),
+      !entry.checked_at && entry.observed_at && '수집일 ' + ldsDate(String(entry.observed_at).slice(0, 10), { dateOnly: true })
     ].filter(Boolean);
     if (metadata.length) item.append(element('span', metadata.join(' · '), 'quiet'));
     list.append(item);

@@ -45,13 +45,17 @@
 <meta name="twitter:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
-<link rel="stylesheet" href="css/mobile-320-p1p2.css"> </head>
+<link rel="stylesheet" href="css/mobile-320-p1p2.css"> <link rel="stylesheet" href="css/people-mnav.css?v=__BUILD__">
+<script src="js/people-mnav.js?v=__BUILD__" defer></script>
+</head>
 <body data-page="orgs">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="lp-head">
     <div class="wrap lp-head-in">
       <a class="lp-brand" href="./" aria-label="렛츠피플 홈"><img class="brand-sym" src="assets/favicon-64.png" alt="" width="22" height="22" decoding="async"><b>Lets</b>People<i>.</i></a>
       <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html">인물</a><a href="orgs.html" aria-current="page">기업</a><a href="relations.html">관계</a><a href="capital.html">지분</a></nav>
+      <div data-lets-account></div>
+      <button class="lp-menu-btn" type="button" aria-label="메뉴" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </header>
 
@@ -63,7 +67,7 @@
       <form class="gosearch" id="org-search" role="search" autocomplete="off">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <label class="sr-only" for="org-query">기업·단체 이름 검색</label>
-        <input type="search" id="org-query" name="q" placeholder="회사·소속사·기관 이름으로 찾기" maxlength="80" autocomplete="off">
+        <input type="search" id="org-query" name="q" placeholder="기관·회사 이름으로 찾기" maxlength="80" autocomplete="off">
         <button class="clear" id="clear-org-query" type="button" aria-label="검색어 지우기">✕</button>
         <button class="gosearch-go" type="submit">찾기</button>
       </form>

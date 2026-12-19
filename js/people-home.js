@@ -1,6 +1,6 @@
 import {
   atlasURL, avatar, categoryClass, consumeLoginFragment, element, getJSON, icon, infoTip, link, loadSite,
-  monogram, profileURL, readWatch, removeWatch, renderAccount, sourceLink, toggleWatch
+  monogram, profileURL, readWatch, removeWatch, renderAccount, sourceLink, toggleWatch, ldsDate
 } from './people-common.js';
 import { ROW, SearchIndex } from './people-search.js';
 
@@ -78,7 +78,7 @@ function appendUpdates(group, watched) {
       archive[id].find((record) => record.url === item.url).read = true;
       try { localStorage.setItem(UPDATE_KEY, JSON.stringify(archive)); } catch { /* storage unavailable */ }
     });
-    entry.append(element('span', [name, item.type, item.source, String(item.date || '').slice(0, 10)].filter(Boolean).join(' · '), 'quiet'), anchor);
+    entry.append(element('span', [name, item.type, item.source, item.date ? ldsDate(item.date, { dateOnly: true }) : ''].filter(Boolean).join(' · '), 'quiet'), anchor);
     list.append(entry);
   }
   panel.append(list);

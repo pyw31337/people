@@ -2,20 +2,13 @@
    Everything is read from data/today.json, data/site.json, data/spotlight.json and
    data/trending_people.json (counted 뉴스보드 archive mentions);
    no number is computed in the browser. */
-import { avatar, consumeLoginFragment, element, getJSON, icon, infoTip, link, loadSite, profileURL, renderAccount } from './people-common.js';
+import { avatar, consumeLoginFragment, element, getJSON, icon, infoTip, ldsDate, link, loadSite, profileURL, renderAccount } from './people-common.js';
 import { renderSpotlight } from './people-spotlight.js';
 
 const byId = (id) => document.getElementById(id);
 const num = (value) => Number(value || 0).toLocaleString('ko-KR');
 
-function kstStamp(value) {
-  const date = value ? new Date(value) : null;
-  if (!date || !Number.isFinite(date.valueOf())) return '';
-  // dateStyle은 hour/minute 같은 개별 요소와 함께 쓸 수 없다(함께 쓰면
-  // Intl.DateTimeFormat 생성자에서 TypeError). 'long' 날짜와 같은 모양을
-  // 개별 요소로 적는다: "2026년 12월 10일 18:14".
-  return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(date);
-}
+function kstStamp(value) { return ldsDate(value); }
 
 /* Old shared links pointed at the directory on the home page (/#list, ?q=…#list).
    The directory now lives at people.html, so those links keep working. */
@@ -205,9 +198,7 @@ function paintInsights(today, facets) {
 }
 
 function paintHero(site) {
-  const today = new Date();
-  const label = new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', weekday: 'long', timeZone: 'Asia/Seoul' }).format(today);
-  byId('today-date').textContent = label;
+  byId('today-date').textContent = ldsDate(new Date(), { dateOnly: true });
 }
 
 /* ── 오늘의 화제 인물: counted 뉴스보드 archive mentions, drawn as published ── */
@@ -267,13 +258,11 @@ function changeMark(person) {
 }
 
 function shortDate(value) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
-  return match ? `${Number(match[2])}.${Number(match[3])}` : '';
+  return /^\d{4}-\d{2}-\d{2}$/.test(value || '') ? ldsDate(value, { dateOnly: true }) : '';
 }
 
 function longDate(value) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value || '');
-  return match ? `${Number(match[2])}월 ${Number(match[3])}일` : '';
+  return /^\d{4}-\d{2}-\d{2}$/.test(value || '') ? ldsDate(value, { dateOnly: true }) : '';
 }
 
 function trendRow(person, index, dates) {
@@ -304,11 +293,7 @@ function trendRow(person, index, dates) {
   return li;
 }
 
-function stampKST(value) {
-  const date = value ? new Date(value) : null;
-  if (!date || !Number.isFinite(date.valueOf())) return '';
-  return new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(date);
-}
+function stampKST(value) { return ldsDate(value); }
 
 async function renderTrending() {
   const band = byId('trend');

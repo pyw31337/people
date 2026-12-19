@@ -1,5 +1,5 @@
 /* 기업·단체 디렉터리 — 인물 소속 기록에서 만든 조직 색인(data/orgs/index.json)을 읽는다. */
-import { element, getJSON, infoTip, link, monogram, normalize } from './people-common.js';
+import { element, getJSON, infoTip, ldsDate, link, monogram, normalize } from './people-common.js';
 
 const byId = (id) => document.getElementById(id);
 const PAGE = 60;
@@ -25,20 +25,26 @@ function matches(org) {
     || String(org.stock_code || '').includes(needle);
 }
 
+let typesExpanded = false;
 function renderTypes() {
   const wrap = byId('org-types');
   const counts = data.types || {};
-  const total = data.total || 0;
-  const chips = [['', '전체', total], ...Object.entries(counts)
+  const chips = [['', '전체'], ...Object.entries(counts)
     .sort((a, b) => b[1] - a[1])
-    .map(([type, count]) => [type, TYPE_LABEL[type] || type, count])];
+    .map(([type]) => [type, TYPE_LABEL[type] || type])];
+  /* LDS §23.1·§23.4 — 칩에 개수는 쓰지 않고, 8개를 넘으면 주요 항목만 보이고 나머지는 더 보기로 접는다 */
+  const LIMIT = 8;
+  let visible = typesExpanded ? chips : chips.slice(0, LIMIT);
+  if (!typesExpanded && state.type && !visible.some(([t]) => t === state.type)) {
+    visible = [...visible, chips.find(([t]) => t === state.type)].filter(Boolean);
+  }
   wrap.replaceChildren();
-  for (const [type, label, count] of chips) {
+  for (const [type, label] of visible) {
     const chip = element('button', null, 'chip');
     chip.type = 'button';
     chip.dataset.type = type;
     chip.setAttribute('aria-pressed', String(state.type === type));
-    chip.append(document.createTextNode(label), element('span', String(count), 'num'));
+    chip.append(document.createTextNode(label));
     chip.addEventListener('click', () => {
       state.type = state.type === type && type ? '' : type;
       state.page = 1;
@@ -46,6 +52,13 @@ function renderTypes() {
       render();
     });
     wrap.append(chip);
+  }
+  if (chips.length > LIMIT) {
+    const more = element('button', typesExpanded ? '접기' : `더 보기 (${chips.length - LIMIT})`, 'chip chip-more');
+    more.type = 'button';
+    more.setAttribute('aria-expanded', String(typesExpanded));
+    more.addEventListener('click', () => { typesExpanded = !typesExpanded; renderTypes(); });
+    wrap.append(more);
   }
 }
 
@@ -143,7 +156,7 @@ function start() {
   getJSON('data/orgs/index.json').then((rows) => {
     data = rows;
     byId('org-scope').remove(); byId('orgs-heading').append(' ', infoTip(
-      rows.updated ? '데이터 기준 ' + rows.updated : '데이터 기준일을 확인할 수 없습니다.', '데이터 기준일'));
+      rows.updated ? '데이터 기준 ' + ldsDate(rows.updated, { dateOnly: true }) : '데이터 기준일을 확인할 수 없습니다.', '데이터 기준일'));
     render();
   }).catch(() => {
     byId('org-scope').textContent = '기업·단체 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.';

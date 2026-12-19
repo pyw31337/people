@@ -1,10 +1,10 @@
 /* 사건 기록 — 판결이 확정된 중대 강력사건(공개)과 경찰·검찰 신상공개 피의자·피고인(로그인 전용).
    공개 자료: data/crime/cases.json (scripts/collect_crime.py → build_public_site.crime_report).
    로그인 자료: 렛츠피플 비공개 API /private/person?id=crime-disclosures-<연도> 등(sync_private_store.py 가 올린 것). */
-import { avatar, consumeLoginFragment, element, getJSON, icon, link, privateFetch, profileURL, renderAccount, sourceLink } from './people-common.js';
+import { avatar, consumeLoginFragment, element, getJSON, icon, ldsDate, link, privateFetch, profileURL, renderAccount, sourceLink } from './people-common.js';
 
 const byId = (id) => document.getElementById(id);
-const ymd = (d) => String(d || '').slice(0, 10).replace(/-/g, '.');
+const ymd = (d) => (d ? ldsDate(String(d).slice(0, 10), { dateOnly: true }) : '');
 const firstYear = (c) => { const m = String(c.period || c.verdict?.date || '').match(/\d{4}/); return m ? Number(m[0]) : null; };
 const SENT_TONE = (s) => (/사형/.test(s) ? 'death' : /무기/.test(s) ? 'life' : 'term');
 const STAGE_TONE = { '확정': 'final', '2심': 'trial', '1심': 'trial', '재판중': 'trial', '수사중': 'probe', '확인 안 됨': 'unknown' };

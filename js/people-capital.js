@@ -3,12 +3,13 @@
    profiles whose identity matched. Percentages and amounts are absent because
    they are not collected yet, and the page says so. */
 import {
-  avatar, consumeLoginFragment, element, getJSON, icon, infoTip, link, loadSite, profileURL, renderAccount, sourceLink
+  avatar, consumeLoginFragment, element, getJSON, icon, infoTip, ldsDate, link, loadSite, profileURL, renderAccount, sourceLink
 } from './people-common.js';
 
 const byId = (id) => document.getElementById(id);
 const num = (value) => Number(value || 0).toLocaleString('ko-KR');
 const PAGE = 12;
+const dOnly = (v) => (v ? ldsDate(v, { dateOnly: true }) : '');
 let data = null;
 let filtered = [];
 let shown = PAGE;
@@ -102,10 +103,10 @@ function companyRow(company) {
       'cap-holdline'));
   }
   const meta = element('div', null, 'cap-meta num');
-  meta.append(element('b', num(company.records) + '건'), element('span', company.latest ? '최근 ' + company.latest : '기준일 미상'));
+  meta.append(element('b', num(company.records) + '건'), element('span', company.latest ? '최근 ' + dOnly(company.latest) : '기준일 미상'));
   const sources = element('div', null, 'cap-src');
   for (const source of (company.sources || []).slice(-1)) {
-    const anchor = sourceLink('DART 원문' + (source.basis_date ? ' · ' + source.basis_date : ''), source.url, 'cap-source');
+    const anchor = sourceLink('DART 원문' + (source.basis_date ? ' · ' + dOnly(source.basis_date) : ''), source.url, 'cap-source');
     if (anchor) {
       anchor.target = '_blank';
       anchor.rel = 'noopener';
@@ -126,13 +127,13 @@ function companyRow(company) {
     } else {
       item.append(element('b', person.name, 'cap-name plain'));
     }
-    item.append(element('span', [person.role, person.basis_date].filter(Boolean).join(' · '), 'quiet'));
+    item.append(element('span', [person.role, dOnly(person.basis_date)].filter(Boolean).join(' · '), 'quiet'));
     list.append(item);
   }
   details.append(summary, list);
   if (corp && (corp.top || []).length) {
     const holdBox = element('div', null, 'cap-holds');
-    holdBox.append(element('p', `보유 보고 · 종가 ${corp.price_date || '기준일 미상'}`, 'cap-holds-head'));
+    holdBox.append(element('p', `보유 보고 · 종가 ${corp.price_date ? dOnly(corp.price_date) : '기준일 미상'}`, 'cap-holds-head'));
     for (const holder of corp.top) {
       const line = element('div', null, 'cap-hold-line');
       if (holder.id) {
@@ -187,7 +188,7 @@ function paintTotals() {
     cell(num(totals.companies) + '곳', '공시 기업', '임원 현황 보고서'),
     cell(num(totals.holding_companies) + '곳', '지분 보고 기업', '소유상황·대량보유'),
     cell(num(totals.holders) + '명', '지분 보유자', '보고서 기준'),
-    cell(won(totals.value_krw), '평가액 합계', totals.price_date ? '상위 보유자 · 종가 ' + totals.price_date : '상위 보유자 기준')
+    cell(won(totals.value_krw), '평가액 합계', totals.price_date ? '상위 보유자 · 종가 ' + dOnly(totals.price_date) : '상위 보유자 기준')
   );
   /* 직책 분포만 문장으로 남기고, 기준일·출처·평가 방식은 (i) 뒤로 옮긴다. */
   const roleLine = (data.roles || []).length
@@ -195,7 +196,7 @@ function paintTotals() {
     : '';
   byId('cap-method').textContent = roleLine;
   /* 데이터 기준·평가 방식 (i): 결산기준일·접수일 기준과 추정치라는 점을 함께 둔다. */
-  const basis = totals.basis_latest ? `데이터 기준: 최근 결산기준일 ${totals.basis_latest}. ` : '';
+  const basis = totals.basis_latest ? `데이터 기준: 최근 결산기준일 ${dOnly(totals.basis_latest)}. ` : '';
   byId('cap-note').remove(); byId('capital-heading').append(' ', infoTip(
     basis + '임원 현황은 결산기준일, 보유 보고는 보고서 접수일 기준입니다. 오늘 기준의 실시간 지분이 아닙니다. ' +
     '지분율은 보고서의 보유비율, 평가액은 보유주식 수 × 마지막 체결가로 계산한 추정치이며, 공시된 금액이 아닙니다.',
@@ -249,7 +250,7 @@ function holdingCompanyRow(company) {
   meta.append(element('b', num(company.holders) + '명'), element('span', '최대 ' + rate(company.max_rate)));
   const sources = element('div', null, 'cap-src');
   const first = (company.top || []).find((holder) => holder.receipt);
-  const source = first ? dartLink(first.receipt, 'DART 원문' + (company.price_date ? ' · ' + company.price_date : '')) : null;
+  const source = first ? dartLink(first.receipt, 'DART 원문' + (company.price_date ? ' · ' + dOnly(company.price_date) : '')) : null;
   if (source) sources.append(source);
   const details = element('details', null, 'cap-people');
   const summary = element('summary');
@@ -315,7 +316,7 @@ function paintLinked() {
     if (source) {
       source.target = '_blank';
       source.rel = 'noopener';
-      li.append(source, element('span', row.basis_date, 'quiet num'));
+      li.append(source, element('span', dOnly(row.basis_date), 'quiet num'));
     }
     list.append(li);
   }

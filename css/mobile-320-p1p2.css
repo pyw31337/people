@@ -146,3 +146,38 @@ dialog:is(#work-dialog, #record-dialog) {
    L193-197). 따라서 이 JS의 clampNbTip은 중복 안전망이다. CSS에서는
    폭만 재확인(max-width 304px는 296px 폭에 닿지 않는 no-op에 가깝다). */
 .nb-tip { max-width: calc(100vw - 16px); }
+
+/* ---------- 2026-12-19 UI 감사 4조 — 320 결함 보완 ---------- */
+/* 취향 👍/👎 버튼: 시각 아이콘은 그대로 두고 히트 영역(44px)만 키우면서 서로 겹치지 않게 */
+.t-pref { gap: 6px; }
+.t-pref-b { padding: 9px; margin: 0; box-sizing: content-box; }
+
+/* 필터 시트(320): '결과 보기' 버튼이 칩 행을 덮지 않게 — 본문만 스크롤하고 버튼은 하단 고정 띠로 분리 */
+.sheet .panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+.sheet .sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-bottom: 12px;
+  overscroll-behavior: contain;
+}
+.sheet .apply {
+  position: static;
+  flex: none;
+  margin: 0 calc(var(--pad) * -1);
+  padding: 12px var(--pad) max(16px, env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--line);
+  background: var(--lds-surface-1);
+}
+.sheet .sheet-head button { width: 44px; height: 44px; }
+
+/* 지분 KPI — 숫자와 단위가 한 줄에 (LDS §31-7) */
+.cap-totals b { white-space: nowrap; }
+@media (max-width: 380px) {
+  .cap-totals b { font-size: 21px; }
+}

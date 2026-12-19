@@ -3202,11 +3202,11 @@ def build(output, commit, spotlight=True, quick=False):
     # search-index.json은 묵은 스냅샷을 복사하지 않는다 — 아래 검색 색인 단계에서
     # 본문 검색과 같은 인물 목록으로 새로 만든다.
     (output / "css").mkdir(exist_ok=True)
-    for name in ("lets-design-system.css", "people.css", "mobile-320-p1p2.css", "people-crime.css"):
+    for name in ("lets-design-system.css", "people.css", "mobile-320-p1p2.css", "people-crime.css", "people-mnav.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-politics.js", "people-crime.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-me-ext.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
@@ -3332,6 +3332,17 @@ def build(output, commit, spotlight=True, quick=False):
         "before": sum(1 for c, n, h in _tops if holder_profile(h, n, c, profiles, _by_name, catalog_bridge)),
         "after": sum(1 for c, n, h in _tops if holder_profile(h, n, c, profiles, _by_name, catalog_bridge, dart_links)), "created": 0}
     emit(output, "data/capital.json", capital)
+    # 마이페이지 전용 지분 요약(작게) — capital.json(2.6MB)을 통째로 읽지 않도록 핵심만 따로 발행한다.
+    _cap_totals = capital.get("totals") or {}
+    emit(output, "data/capital_summary.json", {
+        "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "totals": {k: _cap_totals.get(k) for k in ("companies", "holding_companies", "holders", "value_krw", "basis_latest", "price_date")},
+        "top": [
+            {"id": h.get("id"), "name": h.get("name"), "company": h.get("company"),
+             "rate": h.get("rate"), "value": h.get("value")}
+            for h in (capital.get("holdings") or {}).get("top") or [] if h.get("id") and h.get("company")
+        ][:8],
+    })
     career = career_report(profiles)
     emit(output, "data/careers.json", career)
     crime = crime_report(output, profiles)

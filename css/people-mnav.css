@@ -1,0 +1,125 @@
+/* ============================================================
+   people — 모바일 머리말과 이동 메뉴 (LDS §14.2 · 2026-12-19)
+   320~768px: 워드마크는 한 줄, 공용 메뉴는 ☰ 메뉴로 옮긴다.
+   헤더 높이 56px 고정. 머리말의 오른쪽 끝은 ☰.
+   ============================================================ */
+
+/* 워드마크는 어느 폭에서도 한 줄 */
+.lp-brand,
+header.top .brand {
+  white-space: nowrap;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+}
+.lp-brand .brand-sym,
+header.top .brand .brand-sym {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  flex: none;
+  margin-right: 8px;
+}
+.lp-nav,
+header.top nav {
+  white-space: nowrap;
+}
+
+/* ☰ 버튼은 데스크톱에서 숨긴다 */
+.lp-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--c-ink-1, var(--ink, #16181d));
+  cursor: pointer;
+  flex: none;
+  order: 1000;
+}
+.lp-menu-btn:hover { background: rgba(0, 0, 0, .05); }
+.lp-menu-btn:focus-visible { outline: 2px solid var(--c-accent, #2563eb); outline-offset: 2px; }
+.lp-menu-btn svg { width: 22px; height: 22px; display: block; }
+
+/* 모바일 헤더 우측 통합 계정 버튼(검색·로그인)의 터치 영역 44px (§31-4) */
+.lp-head .lauth-btn,
+header.top .lauth-btn {
+  position: relative;
+  min-width: 44px;
+  min-height: 44px;
+}
+.lp-head .lauth-btn::after,
+header.top .lauth-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+
+@media (max-width: 768px) {
+  .lp-head-in,
+  header.top {
+    position: relative;
+    height: 56px;
+    gap: 8px;
+  }
+
+  /* 공용 메뉴는 ☰ 메뉴 안으로 */
+  .lp-nav,
+  header.top nav {
+    display: none;
+  }
+  .lp-head.is-open .lp-nav,
+  header.top.is-open nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    margin: 0;
+    padding: 4px 16px 10px;
+    background: var(--c-bg, var(--bg, #fff));
+    border: 1px solid var(--c-line, var(--line, #e6e8ec));
+    border-radius: 0 0 14px 14px;
+    box-shadow: 0 14px 30px -18px rgba(11, 18, 32, .35);
+    z-index: 80;
+    overflow: visible;
+  }
+  .lp-head.is-open .lp-nav a,
+  header.top.is-open nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--c-ink-2, var(--ink-2, #2b3648));
+    border-top: 1px solid var(--c-line, var(--line, #eef0f3));
+    text-decoration: none;
+  }
+  .lp-head.is-open .lp-nav a:first-child,
+  header.top.is-open nav a:first-child { border-top: 0; }
+  .lp-head.is-open .lp-nav a[aria-current="page"],
+  header.top.is-open nav a.on { color: var(--c-accent, var(--accent, #1a56db)); font-weight: 800; }
+
+  .lp-menu-btn { display: inline-flex; }
+
+  /* 계정 슬롯(order 999) 다음에 ☰ 가 오도록 */
+  .lp-head-in > .lauth-slot,
+  header.top > .lauth-slot { order: 999; margin-left: auto; }
+  .lp-head-in > .filter-open { order: 998; }
+}
+
+@media (max-width: 359px) {
+  .lp-brand { font-size: 14px; }
+  .lp-brand .brand-sym { margin-right: 6px; }
+  .lp-head-in { gap: 4px; }
+  .lp-head-in > .lauth-slot { gap: 0; }
+  .lp-head .lauth-btn, header.top .lauth-btn { min-width: 40px; padding: 0 4px; }
+}

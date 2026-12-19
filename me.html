@@ -9,11 +9,21 @@
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://pyw31337.github.io/people/me.html">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261213a"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261219a"></script>
+<script defer src="js/people-me-ext.js?v=__BUILD__"></script>
+<style>
+/* 렛츠피플 전용 [data-ext] 블록 — SDK의 .mp-ext 서체·구분선을 그대로 쓰고 링크 목록만 다듬는다 */
+.lp-me-ext .mp-extlist li a { display:flex; align-items:center; gap:12px; flex:1; min-width:0; min-height:44px; text-decoration:none; color:inherit; }
+.lp-me-ext .mp-extlist li a .n { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:650; }
+.lp-me-ext .mp-extlist li a .n small { font-weight:500; color:var(--mp-mut, #6b7280); font-size:12.5px; }
+.lp-me-ext .mp-extlist li a .c { flex:none; color:var(--mp-mut, #6b7280); font-size:12.5px; font-variant-numeric:tabular-nums; }
+.lp-me-ext .mp-extlist li a:hover .n { text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:360px) { .lp-me-ext .mp-extlist li a .c { display:none; } }
+</style>
 </head>
 <body>
 <main id="lets-mypage"></main>
-<script src="https://pyw31337.github.io/lets/sdk/lets-mypage.js?v=20261211b"></script>
+<script src="https://pyw31337.github.io/lets/sdk/lets-mypage.js?v=20261219a"></script>
 
 <script>
 /* 서비스워커 등록 — /people/ 스코프. <base href="../../"> 가 붙은 프로필·작품 페이지에서도 document.baseURI 기준으로 같은 워커를 찾는다. */

@@ -3,8 +3,7 @@ import {
   avatar, canonicalProfileURL, categoryClass, clusterMembers, consumeLoginFragment, correctionLink,
   directoryURL, element, evidenceBlock, evidenceFor, getJSON, icon, infoTip, link,
   loadProfile, monogram, periodText, portrait, privateFetch, profileURL, readWatch, renderAccount, searchURL, sourceLink,
-  toggleWatch, validId, workButton, workURL
-} from './people-common.js';
+  toggleWatch, validId, workButton, workURL, ldsDate } from './people-common.js';
 import { TYPES, relationsOf, renderAtlas, renderDetail } from './people-atlas.js';
 
 const area = document.getElementById('profile');
@@ -517,7 +516,7 @@ function openActivity(row) {
   if (row.summary) content.append(summary);
   const official = sourceLink('국회 회의록 열기', row.url, 'source-link');
   if (official) content.append(official);
-  content.append(element('p', 'ⓘ ' + row.publisher + ' · 확인일 ' + row.checked_at, 'quiet'));
+  content.append(element('p', 'ⓘ ' + row.publisher + ' · 확인일 ' + ldsDate(row.checked_at, { dateOnly: true }), 'quiet'));
   dialog.showModal();
 }
 

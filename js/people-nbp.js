@@ -2,7 +2,7 @@
    The ledger is Let's People's: every field the ledger has wins. Parts it does not hold yet
    (news bundle, dated photos, relations, parliament id) are filled from NewsBoard's published
    bundle and are marked for migration into the ledger. */
-import { getJSON, loadProfile, privateFetch, renderAccount } from './people-common.js';
+import { getJSON, ldsDate, loadProfile, privateFetch, renderAccount } from './people-common.js';
 
 const NEWS = 'https://pyw31337.github.io/news/';
 const SITE = document.querySelector('meta[name=people-site-root]')?.content || 'https://pyw31337.github.io/people/';
@@ -309,7 +309,7 @@ async function careerSection(person) {
     parts.push(`<p class="arow-p"><a class="lnk" href="capital.html?firm=${encodeURIComponent(career.firms[0].name)}">같은 로펌 사람 모아 보기 →</a></p>`);
   }
   if (career.source) {
-    parts.push(`<p class="src">ⓘ ${anchor('한국어 위키백과 경력 항목', career.source)} · ${esc(career.checked_at || '')} 확인 · CC BY-SA 4.0</p>`);
+    parts.push(`<p class="src">ⓘ ${anchor('한국어 위키백과 경력 항목', career.source)} · ${esc(career.checked_at ? ldsDate(career.checked_at, { dateOnly: true }) : '')} 확인 · CC BY-SA 4.0</p>`);
   }
   return { id: 's-career', title: '경력 이동', icon: 'briefcase', count: career.firms?.length ? career.firms.length + '곳' : '', html: parts.join('') };
 }

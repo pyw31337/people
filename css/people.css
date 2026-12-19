@@ -597,7 +597,7 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 @media (max-width: 1180px) {
   .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
   .results[data-view="grid"] .list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cols, .row { grid-template-columns: 44px minmax(0, 1fr) 78px 108px 112px; }
+  .cols, .row { grid-template-columns: 44px minmax(0, 1fr) 78px 108px 124px; }
   .cols span:nth-child(5), .row .meta.birth { display: none; }
   .picks ul { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 4px; }
   .picks li:nth-child(3n+1) { border-left: 0; }

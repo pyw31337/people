@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="assets/nbp/tokens.css?v=__BUILD__">
   <link rel="stylesheet" href="assets/nbp/components.css?v=__BUILD__">
   <title>인물 프로필 · 렛츠피플</title>
-  <style>.rows .arow{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0}.rows .arow time{font-variant-numeric:tabular-nums}.rows .arow-t,.rows .arow-p{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}@media(min-width:700px){.rows .arow{grid-template-columns:90px minmax(0,1fr) minmax(0,.6fr);gap:var(--s-4,16px)}}</style>
+  <style>.rows .arow{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0}.rows .arow time{font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}.rows .arow-t,.rows .arow-p{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}.rows .arow>.arow-p{grid-column:auto;text-align:left}.rows .arow>.arow-t,.rows .arow>.arow-p{grid-column:auto}@media(min-width:700px){.rows .arow{grid-template-columns:minmax(90px,max-content) minmax(0,1fr) minmax(0,.6fr);gap:var(--s-4,16px)}}</style>
   <script>
     window.__errors = [];
     addEventListener('error', (event) => window.__errors.push(String(event.message)));
@@ -48,9 +48,11 @@
 <meta name="twitter:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
+<link rel="stylesheet" href="css/people-mnav.css?v=__BUILD__">
+<script src="js/people-mnav.js?v=__BUILD__" defer></script>
 </head>
 <body>
-<div class="wrap"><header class="top"><a class="brand" href="./"><b>Lets</b>People<i>.</i></a><nav><a href="people.html" class="on">인물</a><a href="orgs.html">기업</a><a href="relations.html">관계</a><a href="capital.html">지분</a></nav></header></div>
+<div class="wrap"><header class="top"><a class="brand" href="./" aria-label="렛츠피플 홈"><img class="brand-sym" src="assets/favicon-64.png" alt="" width="22" height="22" decoding="async"><b>Lets</b>People<i>.</i></a><nav aria-label="주 메뉴"><a href="people.html" class="on">인물</a><a href="orgs.html">기업</a><a href="relations.html">관계</a><a href="capital.html">지분</a></nav><div data-lets-account></div><button class="lp-menu-btn" type="button" aria-label="메뉴" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></header></div>
 <main id="app" class="wrap"><h1 class="status-heading">프로필을 불러오는 중입니다</h1></main>
 <noscript><p>프로필을 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
 <script src="assets/nbp/icons.js?v=__BUILD__"></script>
