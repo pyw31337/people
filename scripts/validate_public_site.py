@@ -181,6 +181,7 @@ def verify(root):
                 "assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp",
                 "css/lets-design-system.css", "css/people.css", "css/mobile-320-p1p2.css", "js/people-common.js", "js/people-atlas.js",
                 "js/people-home.js", "js/people-search.js", "js/people-profile.js", "js/people-spotlight.js",
+                "css/people-mnav.css", "js/people-mnav.js", "js/people-me-ext.js",
                 "data/site.json", "data/facets.json", "data/browse.json", "data/taste_pool.json", "data/search/meta.json",
                 "data/observability/latest.json", "data/people_clusters.json", "data/people_groups.json",
                 "admin/index.html", "admin/admin.css", "admin/admin.js",
@@ -395,7 +396,7 @@ def verify(root):
         for firm in profile["career"].get("firms") or []:
             check(bool(firm.get("name")) and external(profile["career"].get("source")),
                   f"Career firm without a source: {profile['id']}")
-    expected.update({"data/today.json", "data/capital.json", "data/careers.json"})
+    expected.update({"data/today.json", "data/capital.json", "data/capital_summary.json", "data/careers.json"})
 
     # 정치·여론: 공개 파일은 원문 주소를 갖고, 비율은 0~100, 프로필 연결은 공개 프로필만 가리킨다.
     if (root / "data" / "politics" / "links.json").exists():
