@@ -1,18 +1,18 @@
 {
  "date": "2026-12-19",
- "profiles": 120280,
+ "profiles": 120281,
  "with_photo": 9970,
  "urls": 9901,
- "checked": 8681,
- "unchecked": 1220,
- "broken": 5,
+ "checked": 9901,
+ "unchecked": 0,
+ "broken": 6,
  "broken_by_status": {
-  "404": 5
+  "404": 6
  },
  "no_photo_reasons": {
   "가짜 위키 주소(wd:Q…)라 사진 보강 불가": 26145,
   "위키 문서 있음(문서 대표 사진 보강 대상)": 63553,
-  "위키데이터만(P18 없음)": 5276,
+  "위키데이터만(P18 없음)": 5277,
   "위키 연결 없음": 15336
  },
  "broken_list": [
@@ -44,6 +44,12 @@
    "id": "wd-Q140397719",
    "name": "김단",
    "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Daan_kim_photo1.png?width=320",
+   "status": 404
+  },
+  {
+   "id": "wd-Q12588209",
+   "name": "김용주",
+   "url": "https://upload.wikimedia.org/wikipedia/commons/6/61/%EA%B9%80%EC%9A%A9%EC%A3%BC_%EC%B0%B8%EC%9D%98%EC%9B%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
    "status": 404
   }
  ]
