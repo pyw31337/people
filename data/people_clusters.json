@@ -1,6 +1,6 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-19T08:19:56.070907+09:00",
+  "generated_at": "2026-12-19T22:55:39.264424+09:00",
   "total_people": 120281,
   "with_photo_count": 9970,
   "with_wikiquote_count": 1548,
@@ -8,13 +8,13 @@
   "domain_breakdown": {
     "writers_screenplay": 1430,
     "showrunners_pds": 1934,
-    "culture": 14664,
+    "culture": 14663,
     "broadcasters_mcs": 1438,
     "politics_policy": 18514,
     "science_nobel": 678,
     "corporate": 3342,
     "medical_professionals": 1468,
-    "public": 47551,
+    "public": 47552,
     "political": 20120,
     "sports": 2979,
     "science": 2625,
@@ -4408,7 +4408,7 @@
           "id": "wd-Q487546",
           "name": "이불",
           "category": "public",
-          "role": "시각 예술가, 조각가",
+          "role": "예술가",
           "org": "",
           "photo": ""
         },
@@ -4472,7 +4472,7 @@
           "id": "wd-Q485152",
           "name": "조한선",
           "category": "culture",
-          "role": "배우, 가수",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jo_Han-seon_in_Feb_2020.jpg?width=320"
         },
@@ -5700,7 +5700,7 @@
           "id": "wd-Q489095",
           "name": "김태균",
           "category": "showrunners_pds",
-          "role": "영화 감독, 각본가",
+          "role": "영화 감독",
           "org": "더불어민주당",
           "photo": ""
         },
@@ -12466,7 +12466,7 @@
           "id": "wd-Q493100",
           "name": "김기덕",
           "category": "showrunners_pds",
-          "role": "영화 감독, 대학 교수",
+          "role": "영화 감독",
           "org": "서울예술대학교",
           "photo": ""
         },
@@ -17624,7 +17624,7 @@
           "id": "wd-Q129471",
           "name": "김무영",
           "category": "culture",
-          "role": "가수, 작사가",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EC%A4%80%EC%88%98%2C_2024_%EB%B8%8C%EB%9E%9C%EB%93%9C_%EA%B3%A0%EA%B0%9D%EC%B6%A9%EC%84%B1%EB%8F%84_%EB%8C%80%EC%83%81_%28Kim_Junsu_Brand_Customer_Loyalty_Awards_2024%29.jpg?width=320"
         },
@@ -51850,7 +51850,7 @@
           "id": "wd-Q489361",
           "name": "강우석",
           "category": "showrunners_pds",
-          "role": "영화 감독, 각본가",
+          "role": "영화 감독",
           "org": "",
           "photo": ""
         },
@@ -53300,7 +53300,7 @@
           "id": "wd-Q488294",
           "name": "강제규",
           "category": "showrunners_pds",
-          "role": "영화 감독, 각본가",
+          "role": "영화 감독",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kang_Je-gyu.jpg?width=320"
         },
@@ -55686,7 +55686,7 @@
           "id": "wd-Q485773",
           "name": "류덕환",
           "category": "showrunners_pds",
-          "role": "영화 배우, 배우",
+          "role": "영화 감독",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/190408_%EB%A5%98%EB%8D%95%ED%99%98.jpg?width=320"
         },
@@ -66762,7 +66762,7 @@
           "id": "wd-Q487546",
           "name": "이불",
           "category": "public",
-          "role": "시각 예술가, 조각가",
+          "role": "예술가",
           "org": "",
           "photo": ""
         },
