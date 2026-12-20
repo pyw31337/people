@@ -123,3 +123,5 @@ header.top .lauth-btn::after {
   .lp-head-in > .lauth-slot { gap: 0; }
   .lp-head .lauth-btn, header.top .lauth-btn { min-width: 40px; padding: 0 4px; }
 }
+
+@media (max-width: 719px) { .lp-brand { min-height: 40px; display: inline-flex; align-items: center; } }
