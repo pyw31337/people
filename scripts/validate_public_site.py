@@ -483,6 +483,12 @@ def verify(root):
     bioev = {path for path in public if path.startswith("data/bioev/")}
     check(all(re.fullmatch(r"data/bioev/\d{2}\.json\.gz", path) for path in bioev), "Unexpected files under data/bioev")
     expected.update(bioev)
+    # 관계 인물 사진 색인(256조각)과 공식 국회의원 사진(build_public_site.photo_lookup)
+    photo_index = {path for path in public if path.startswith("data/ph/") or path.startswith("data/photos/politicians/")}
+    check(all(re.fullmatch(r"data/ph/\d{3}\.json", path) or re.fullmatch(r"data/photos/politicians/[0-9A-Z]+\.webp", path)
+              for path in photo_index), "Unexpected files under data/ph or data/photos")
+    check({f"data/ph/{i:03d}.json" for i in range(256)} <= photo_index, "Photo index shards missing")
+    expected.update(photo_index)
 
     check(public == expected, f"Unexpected publication files: {public ^ expected}")
     print(f"Verified {len(indexed):,} search links in {len(shards['shards'])} shards, {len(aliases):,} aliases "

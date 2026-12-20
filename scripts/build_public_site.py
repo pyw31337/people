@@ -1931,7 +1931,7 @@ FAMILY_KIND_LABEL = {"spouse": "배우자", "father": "부친", "mother": "모�
                      "sibling": "형제자매", "brother": "형제", "sister": "자매", "relative": "친척"}
 
 
-def family_rel(person):
+def family_rel(person, photos=None):
     """원장 가족을 번들 rel/L 모양으로: facts rel(relatives)이 먼저, family 이름이 뒤를 채운다.
 
     행은 [대상 키, "family", 관계, 1, 출처, 1], L은 대상 키->[이름, "family", 관계명, 사진, 페이지 여부].
@@ -1949,7 +1949,7 @@ def family_rel(person):
         key = "wd:" + target_id[3:] if target_id and target_id.startswith("wd-") else target_id or "fam:" + name
         kind = kind if kind in FAMILY_KIND_LABEL else "relative"
         rel.append([key, "family", kind, 1, source, 1])
-        labels[key] = [name, "family", FAMILY_KIND_LABEL[kind], None, 1 if target_id else 0]
+        labels[key] = [name, "family", FAMILY_KIND_LABEL[kind], (photos or {}).get(key), 1 if target_id else 0]
 
     pid = person.get("id") or ""
     source = "https://www.wikidata.org/wiki/" + pid[3:] if pid.startswith("wd-") else "렛츠피플 원장"
@@ -1963,7 +1963,7 @@ def family_rel(person):
     return rel, labels
 
 
-def person_bundle(person):
+def person_bundle(person, photos=None):
     """Ledger-owned person fields in the NewsBoard person-page bundle shape (see assets/nbp/person.js)."""
     def rows(field, key):
         out = []
@@ -1981,7 +1981,7 @@ def person_bundle(person):
     if photo and not external(photo):
         photo = SITE_URL + photo.lstrip("/")
     credit = person.get("photo_credit") or {}
-    rel, labels = family_rel(person)
+    rel, labels = family_rel(person, photos or {})
     out = {
         "id": person["id"], "n": person.get("name"), "k": person.get("category_kr"),
         "o": person.get("primary_role") or person.get("primary_org") or "", "d": person.get("description") or "",
@@ -2034,14 +2034,48 @@ def write_bio_events(output, profiles, aliases):
     return len(merged)
 
 
+def photo_lookup(output, profiles):
+    """wd:Q… -> 사진 주소. 프로필 사진이 없는 현직 국회의원은 공식 사진(data/photos/politicians)을 배포본에 복사해 쓴다."""
+    out, folder = {}, ROOT / "data" / "photos" / "politicians"
+    for pid, person in profiles.items():
+        if not re.fullmatch(r"wd-Q\d+", pid):
+            continue
+        photo = person.get("photo_url") or ""
+        if photo and not external(photo):
+            photo = SITE_URL + photo.lstrip("/")
+        member = (person.get("assembly") or {}).get("id")
+        if not photo and member and (folder / f"{member}.webp").exists():
+            target = output / "data" / "photos" / "politicians"
+            target.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(folder / f"{member}.webp", target / f"{member}.webp")
+            photo = f"{SITE_URL}data/photos/politicians/{member}.webp"
+        if photo:
+            out["wd:" + pid[3:]] = photo
+    return out
+
+
+def write_photo_index(output, lookup):
+    """data/ph/NNN.json — 인물 페이지가 사진 없는 관계 인물을 런타임에 채우는 색인(NB.shard(id,256) 규칙)."""
+    shards = collections.defaultdict(dict)
+    for key, url in lookup.items():
+        shards[int(hashlib.sha1(key.encode()).hexdigest()[:6], 16) % 256][key] = url
+    folder = output / "data" / "ph"
+    folder.mkdir(parents=True, exist_ok=True)
+    for index in range(256):
+        (folder / f"{index:03d}.json").write_text(
+            json.dumps(shards.get(index, {}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def write_person_bundles(output, profiles):
     """data/p/x/NNN.json: the ledger's side of the shared person page. Keys follow NewsBoard ids (wd:Q…)."""
     shards = collections.defaultdict(dict)
+    lookup = photo_lookup(output, profiles)
+    write_photo_index(output, lookup)
     for pid, person in profiles.items():
         if not re.fullmatch(r"wd-Q\d+", pid):
             continue
         key = "wd:" + pid[3:]
-        shards[int(hashlib.sha1(key.encode()).hexdigest()[:6], 16) % 256][key] = person_bundle(person)
+        shards[int(hashlib.sha1(key.encode()).hexdigest()[:6], 16) % 256][key] = person_bundle(person, lookup)
     folder = output / "data" / "p" / "x"
     folder.mkdir(parents=True, exist_ok=True)
     for index in range(256):

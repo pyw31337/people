@@ -689,7 +689,8 @@
     const peerName = c[0];
     const subLabel = getChipSub(nm, peerName, groupKey, defaultSub, o, c);
     const tipHtml = buildRelationTooltip(nm, peerName, groupKey, subLabel, o, c);
-    return NB.pchip({ name: peerName, photo: c[3] ? (/^https?:/.test(c[3]) ? c[3] : B0 + c[3]) : null }, subLabel, c[4] ? href.p(o) : null, tipHtml);
+    const chip = NB.pchip({ name: peerName, photo: c[3] ? (/^https?:/.test(c[3]) ? c[3] : B0 + c[3]) : null }, subLabel, c[4] ? href.p(o) : null, tipHtml);
+    return !c[3] && /^wd:Q\d+$/.test(o) ? chip.replace('class="pchip"', `class="pchip" data-ph-id="${o}"`) : chip;
   };
   const photo = u => /^https?:/.test(u) ? u : B0 + u;
 
@@ -1452,6 +1453,7 @@
     const normalized = String(title).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
     return normalized ? normalized + ':' + year : '';
   };
+  const titleKey = title => title ? String(title).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '') : '';
   const cultureBase = 'https://pyw31337.github.io/culture/';
   const workURL = (u, base = location.href) => {
     if (!u) return '';
@@ -1461,13 +1463,13 @@
     } catch (e) { return ''; }
   };
   const renderWorks = posters => works.map(work => {
-    const match = posters.get(workKey(work.t, work.y));
+    const match = posters.get(workKey(work.t, work.y)) || (work.y ? null : posters.get('t:' + titleKey(work.t)));
     const link = workURL(work.u) || workURL(match?.link, cultureBase);
     const poster = workURL(match?.poster, cultureBase) || workURL(match?.poster_remote, cultureBase);
     const fallback = workURL(match?.poster_remote, cultureBase);
     const art = poster
-      ? `<img src="${esc(poster)}" ${fallback ? `data-alt="${esc(fallback)}" ` : ''}alt="${esc(work.t)} 포스터" loading="lazy" decoding="async" data-lds-blur onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'wk-ph',textContent:this.alt.slice(0,2)}))}">`
-      : `<span class="wk-ph">${esc(String(work.t).slice(0, 2))}</span>`;
+      ? `<img src="${esc(poster)}" ${fallback ? `data-alt="${esc(fallback)}" ` : ''}alt="${esc(work.t)} 포스터" loading="lazy" decoding="async" data-lds-blur data-ph="${esc(ic('movie'))}" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'wk-ph',innerHTML:this.dataset.ph||''}))}">`
+      : `<span class="wk-ph">${ic('movie')}</span>`;
     const body = `<div class="wk-art">${art}</div><div class="wk-t">${esc(work.t)}</div><div class="wk-m">${esc([work.y, work.r].filter(Boolean).join(' · '))}</div>`;
     return link ? `<a class="wk-card" href="${esc(link)}"${new URL(link).host === location.host ? '' : ' target="_blank" rel="noopener"'}>${body}</a>` : `<div class="wk-card">${body}</div>`;
   }).join('');
@@ -1585,17 +1587,42 @@
   NB.openAll();
   const workCards = document.getElementById('work-credits');
   const workKeys = new Set(works.map(work => workKey(work.t, work.y)).filter(Boolean));
-  if (workCards && workKeys.size) {
+  const yearless = new Set(works.filter(work => !work.y).map(work => titleKey(work.t)).filter(Boolean));
+  if (workCards && (workKeys.size || yearless.size)) {
     loadOwner(cultureBase + 'data/works.json').then(reg => {
       const posters = new Map();
-      for (const work of reg?.works || []) {
+      const put = (key, work) => posters.set(key, posters.has(key) ? null : work);
+      for (const work of (Array.isArray(reg) ? reg : reg?.works) || []) {
+        if (!(work.poster || work.poster_remote)) continue;
         const key = workKey(work.title, work.year);
-        if (!workKeys.has(key) || !(work.poster || work.poster_remote)) continue;
-        posters.set(key, posters.has(key) ? null : work);
+        if (workKeys.has(key)) put(key, work);
+        const tk = titleKey(work.title);
+        if (yearless.has(tk)) put('t:' + tk, work);   // 연도 없는 크레딧은 제목이 하나로 정해질 때만 연결
       }
       if ([...posters.values()].some(Boolean)) { workCards.innerHTML = renderWorks(posters); if (window.PeopleMotion) window.PeopleMotion.refreshBlur(workCards); }
     }).catch(() => { /* 확인된 인물 크레딧은 포스터 없이 유지한다. */ });
   }
   if (/[?&]open=1/.test(location.search)) await arts();
+  /* 사진이 없는 관계 인물(위키데이터 ID가 있는 칩)을 렛츠피플 사진 색인으로 런타임에 채운다 */
+  (async () => {
+    try {
+      const chips = [...document.querySelectorAll('.pchip[data-ph-id]')];
+      const ids = [...new Set(chips.map(c => c.dataset.phId))];
+      const groups = {};
+      for (const id of ids) (groups[String(await shard(id, 256)).padStart(3, '0')] ||= []).push(id);
+      await Promise.all(Object.entries(groups).map(async ([n, list]) => {
+        const map = await NB.load(`https://pyw31337.github.io/people/data/ph/${n}.json`).catch(() => null);
+        if (!map) return;
+        for (const c of chips) {
+          const u = list.includes(c.dataset.phId) && map[c.dataset.phId];
+          const av = c.querySelector('.pchip-av');
+          if (!u || !av) continue;
+          const img = new Image(); img.width = img.height = 32; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+          img.onload = () => av.replaceWith(img);
+        img.src = u;
+        }
+      }));
+    } catch (e) { /* 색인이 없으면 기본 아이콘 유지 */ }
+  })();
   document.body.dataset.ready = '1';
 })();
