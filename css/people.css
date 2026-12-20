@@ -1775,3 +1775,9 @@ a.insight-row-name:hover { color: var(--accent); }
 /* 스켈레톤이 들어가는 자리들이 줄바꿈·넘침 없이 자리를 잡는다 */
 #summary .statgrid .lds-skeleton-group, #cap-totals .lds-skeleton-group { min-width: 0; }
 .org-list > .lds-skel-li { list-style: none; }
+
+/* 모바일 320px 기준(LDS §31): 터치 40px·글자 12px */
+@media (max-width: 719px) {
+  .cap-source, .cap-name { min-height: 40px; }
+  .co-logo.sm .ini { font-size: 12px; }
+}
