@@ -757,7 +757,8 @@ body[data-ready="1"] .gantt-b{animation:chart-reveal .7s cubic-bezier(.2,.8,.2,1
 .wk-card{display:block;min-width:0;color:inherit;text-decoration:none}
 .wk-art{aspect-ratio:2/3;border-radius:var(--r-md);overflow:hidden;background:var(--c-sunken);display:flex;align-items:center;justify-content:center}
 .wk-art img{width:100%;height:100%;object-fit:cover;display:block}
-.wk-ph{font-weight:var(--fw-semibold);font-size:var(--fs-lg);color:var(--c-ink-4)}
+.wk-ph{display:flex;align-items:center;justify-content:center;color:var(--c-ink-4)}
+.wk-ph svg{width:28px;height:28px}
 .wk-t{margin-top:var(--s-2);font-size:var(--fs-sm);font-weight:var(--fw-semibold);line-height:var(--lh-snug);overflow-wrap:anywhere}
 .wk-m{margin-top:2px;font-size:var(--fs-xs);color:var(--c-ink-3);overflow-wrap:anywhere}
 .wk-src{margin:var(--s-4) 0 0;font-size:var(--fs-xs);color:var(--c-ink-3)}
