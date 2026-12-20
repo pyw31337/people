@@ -173,13 +173,13 @@ button{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:
 }
 /* 가로 막대 */
 .hbars{display:grid;gap:var(--s-2)}
-.hbars-i{display:grid;grid-template-columns:var(--hb-l,6em) 1fr auto;gap:var(--s-3);align-items:center;font-size:var(--fs-sm);border-radius:var(--r-sm);outline:none;transition:background .15s,transform .15s}
+.hbars-i{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l v" "t t";gap:var(--s-1) var(--s-3);align-items:center;font-size:var(--fs-sm);border-radius:var(--r-sm);outline:none;transition:background .15s,transform .15s}
 .hbars-i:hover,.hbars-i:focus-visible{background:var(--c-accent-soft);transform:translateX(2px)}
-.hbars-l{color:var(--c-ink-2);font-weight:var(--fw-medium);white-space:nowrap}
-.hbars-tr{height:8px;border-radius:var(--r-full);background:var(--c-sunken);overflow:hidden}
+.hbars-l{grid-area:l;min-width:0;color:var(--c-ink-2);font-weight:var(--fw-medium);overflow-wrap:anywhere}
+.hbars-tr{grid-area:t;height:8px;border-radius:var(--r-full);background:var(--c-sunken);overflow:hidden}
 .hbars-f{display:block;height:100%;border-radius:inherit;background:var(--c-ink-4)}
 .hbars-i:first-child .hbars-f{background:var(--c-accent)}
-.hbars-v{font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums;color:var(--c-ink-2);min-width:2.5em;text-align:right}
+.hbars-v{grid-area:v;font-weight:var(--fw-semibold);font-variant-numeric:tabular-nums;color:var(--c-ink-2);min-width:2.5em;text-align:right}
 
 /* 세로 막대(연도) */
 .vbars{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--vb-gap,6px);align-items:end;height:var(--vb-h,140px);padding-bottom:22px;position:relative}

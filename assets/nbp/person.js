@@ -689,7 +689,8 @@
     const peerName = c[0];
     const subLabel = getChipSub(nm, peerName, groupKey, defaultSub, o, c);
     const tipHtml = buildRelationTooltip(nm, peerName, groupKey, subLabel, o, c);
-    return NB.pchip({ name: peerName, photo: c[3] ? (/^https?:/.test(c[3]) ? c[3] : B0 + c[3]) : null }, subLabel, c[4] ? href.p(o) : null, tipHtml);
+    const chip = NB.pchip({ name: peerName, photo: c[3] ? (/^https?:/.test(c[3]) ? c[3] : B0 + c[3]) : null }, subLabel, c[4] ? href.p(o) : null, tipHtml);
+    return !c[3] && /^wd:Q\d+$/.test(o) ? chip.replace('class="pchip"', `class="pchip" data-ph-id="${o}"`) : chip;
   };
   const photo = u => /^https?:/.test(u) ? u : B0 + u;
 
@@ -1597,5 +1598,26 @@
     }).catch(() => { /* 확인된 인물 크레딧은 포스터 없이 유지한다. */ });
   }
   if (/[?&]open=1/.test(location.search)) await arts();
+  /* 사진이 없는 관계 인물(위키데이터 ID가 있는 칩)을 렛츠피플 사진 색인으로 런타임에 채운다 */
+  (async () => {
+    try {
+      const chips = [...document.querySelectorAll('.pchip[data-ph-id]')];
+      const ids = [...new Set(chips.map(c => c.dataset.phId))];
+      const groups = {};
+      for (const id of ids) (groups[String(await shard(id, 256)).padStart(3, '0')] ||= []).push(id);
+      await Promise.all(Object.entries(groups).map(async ([n, list]) => {
+        const map = await NB.load(`https://pyw31337.github.io/people/data/ph/${n}.json`).catch(() => null);
+        if (!map) return;
+        for (const c of chips) {
+          const u = list.includes(c.dataset.phId) && map[c.dataset.phId];
+          const av = c.querySelector('.pchip-av');
+          if (!u || !av) continue;
+          const img = new Image(); img.width = img.height = 32; img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+          img.onload = () => av.replaceWith(img);
+        img.src = u;
+        }
+      }));
+    } catch (e) { /* 색인이 없으면 기본 아이콘 유지 */ }
+  })();
   document.body.dataset.ready = '1';
 })();
