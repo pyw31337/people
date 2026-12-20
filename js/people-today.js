@@ -4,6 +4,7 @@
    no number is computed in the browser. */
 import { avatar, bindPullDoc, consumeLoginFragment, element, getJSON, icon, infoTip, ldsDate, link, loadSite, profileURL, renderAccount, rollNumbers, shakeEl, skel } from './people-common.js';
 import { renderSpotlight } from './people-spotlight.js';
+import { exploreURL } from './people-weave.js';
 
 const byId = (id) => document.getElementById(id);
 const num = (value) => Number(value || 0).toLocaleString('ko-KR');
@@ -53,9 +54,9 @@ function renderStems(stems) {
   byId('region-total').textContent = total(stems.region_total, stems.region_listed);
 }
 
-function statCell(label, value, note) {
+function statCell(label, value, note, href) {
   const cell = element('div');
-  const name = element('span', label);
+  const name = href ? link(label, href, 'stat-link') : element('span', label);
   if (note) name.append(' ', infoTip(note, label));
   const big = element('b', value, 'num');
   big.setAttribute('data-roll', String(value)); // §32-5 숫자 굴리기
@@ -81,12 +82,12 @@ function paintSummary(site, today) {
   const capital = today.capital || {};
   const stats = byId('today-stats');
   stats.replaceChildren(
-    statCell('사진 보유', num(photos) + '명', `${share}% · 다음 수집 ${num(total - photos)}명`),
-    statCell('동문 줄기', num(today.stems?.school_total), '공개 프로필 기준 · 상위 ' + num(today.stems?.school_listed) + '개 표시'),
-    statCell('지역 줄기', num(today.stems?.region_total), '출생지 기준 · 상위 ' + num(today.stems?.region_listed) + '개 표시'),
-    statCell('관계 노드', num(relations.nodes), `${num(relations.people)}명에게서 확인`),
-    statCell('공시 기업', num(capital.companies), '지분 보유 ' + num(capital.holding_companies) + '곳'),
-    statCell('공시-프로필 연결', num(capital.linked_people) + '명', '신원이 일치한 경우만')
+    statCell('사진 보유', num(photos) + '명', `${share}% · 다음 수집 ${num(total - photos)}명`, 'people.html#list'),
+    statCell('동문 줄기', num(today.stems?.school_total), '공개 프로필 기준 · 상위 ' + num(today.stems?.school_listed) + '개 표시', exploreURL('type', 'school')),
+    statCell('지역 줄기', num(today.stems?.region_total), '출생지 기준 · 상위 ' + num(today.stems?.region_listed) + '개 표시', exploreURL('type', 'region')),
+    statCell('관계 노드', num(relations.nodes), `${num(relations.people)}명에게서 확인`, 'relations.html'),
+    statCell('공시 기업', num(capital.companies), '지분 보유 ' + num(capital.holding_companies) + '곳', 'orgs.html'),
+    statCell('공시-프로필 연결', num(capital.linked_people) + '명', '신원이 일치한 경우만', 'capital.html')
   );
   const next = element('p', null, 'next-collect');
   next.append(element('b', '다음 수집'), infoTip(`사진 없는 ${num(total - photos)}명 · 동명이인 페이지`, '다음 수집'));
@@ -145,7 +146,7 @@ function paintInsights(today, facets) {
       href: 'relations.html#rel-careers',
       headline: num(career.people) + '명',
       headlineLabel: '경력 이동이 확인된 법조 출신',
-      rows: topEntries(career.by_path, 3).map(([path, count]) => [path, num(count) + '명']),
+      rows: topEntries(career.by_path, 3).map(([path, count]) => [path, num(count) + '명', exploreURL('career_path', path)]),
       note: `이동한 로펌은 ${num(career.firms)}곳입니다. 한 사람이 여러 경로에 셀 수 있어 경로별 인원의 합은 전체 인원과 다릅니다.`
     }));
   }
@@ -158,7 +159,7 @@ function paintInsights(today, facets) {
       headline: num(relations.nodes) + '개',
       headlineLabel: '확인된 관계 노드',
       rows: topEntries(relations.by_type, 4)
-        .map(([kind, count]) => [RELATION_LABELS[kind] || kind, num(count) + '개']),
+        .map(([kind, count]) => [RELATION_LABELS[kind] || kind, num(count) + '개', exploreURL('type', kind)]),
       note: `관계가 확인된 ${num(relations.people)}명에게서 센 노드입니다. 한 사람의 같은 학교·기관은 하나로 셉니다.`
     }));
   }
@@ -175,8 +176,8 @@ function paintInsights(today, facets) {
       headline: trillion + '조 원',
       headlineLabel: '기업별 상위 보유자 평가액 합계',
       rows: [
-        ['보유 기업', num(capital.holding_companies) + '곳'],
-        ['보유자(기업별 합계)', num(capital.holders) + '명'],
+        ['보유 기업', num(capital.holding_companies) + '곳', 'capital.html'],
+        ['보유자(기업별 합계)', num(capital.holders) + '명', 'capital.html'],
         ['종가 기준', longDate(capital.price_date) || '—']
       ],
       note: `평가액은 기업별 상위 보유자 ${num(capital.valued_holders)}명의 보유주식에 종가를 곱한 추정치의 합계로, 전체 보유자의 합이 아닙니다. 공시 임원 이름 ${num(capital.names)}개 중 프로필과 신원이 일치해 연결된 사람은 ${num(capital.linked_people)}명(${linkedShare}%)입니다${capital.dart_profiles ? '(기존 프로필 ' + num(capital.linked_existing) + '명 + 공시 임원 현황으로 새로 만든 등기임원 ' + num(capital.dart_profiles) + '명)' : ''}. 이름만으로는 잇지 않습니다.`

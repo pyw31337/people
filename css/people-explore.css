@@ -1,0 +1,55 @@
+/* 모아보기(explore.html) + 메인 「다양한 관계로 엮어 보기」 — 새 색을 만들지 않고 people.css 토큰만 쓴다. */
+.wv-faces { display: inline-flex; --av: 30px; }
+.wv-faces .stem-face + .stem-face { margin-left: -8px; }
+.wv-names { font-size: 13px; color: var(--ink-2); }
+.wv-names a:hover { color: var(--accent); text-decoration: underline; }
+.wv-chip { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12.5px; color: var(--ink-2); background: var(--lds-surface-1, #fff); min-width: 0; max-width: 100%; }
+.wv-chip i { font-style: normal; color: var(--muted); font-weight: 600; }
+.wv-chip b { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.wv-chip em { font-style: normal; color: var(--muted); }
+a.wv-chip:hover { border-color: var(--accent); color: var(--accent); }
+a.wv-chip:hover b { color: var(--accent); }
+
+.weave-band { margin-top: var(--gap-section); padding-top: clamp(24px, 3vw, 36px); border-top: 2px solid var(--rule); }
+.weave-band[hidden] { display: none; }
+.weave-lead { margin: 8px 0 0; max-width: 62ch; font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+.weave-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.weave-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.weave-item { display: grid; gap: 10px; align-content: start; padding: 18px 22px 20px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.weave-item:nth-child(even) { padding-left: 22px; padding-right: 0; border-left: 1px solid var(--line); }
+.weave-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.weave-head b { font-size: 16px; font-weight: 800; letter-spacing: -.03em; }
+.weave-head a:hover { color: var(--accent); }
+.weave-meta { font-size: 12.5px; color: var(--muted); }
+.weave-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.weave-more { display: inline-flex; align-items: center; min-height: 32px; font-size: 13px; font-weight: 700; color: var(--accent); }
+.weave-more:hover { text-decoration: underline; }
+.weave-news .weave-item { padding-right: 22px; }
+.weave-peers { font-size: 13px; color: var(--ink-2); display: grid; gap: 4px; }
+.weave-why { font-size: 13.5px; line-height: 1.55; color: var(--ink-2); }
+.weave-links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; }
+.weave-links a { color: var(--accent); font-weight: 700; min-height: 28px; display: inline-flex; align-items: center; }
+.weave-links a:hover { text-decoration: underline; }
+
+/* 모아보기 페이지 */
+.ex-grid { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 0 18px; border-top: 1px solid var(--line); }
+.ex-card { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); min-width: 0; --av: 40px; }
+.ex-card .ex-copy { display: grid; gap: 2px; min-width: 0; }
+.ex-card b { font-size: 15px; font-weight: 800; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.ex-card a:hover b { color: var(--accent); }
+.ex-card .ex-sub { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.ex-rows { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.ex-rows li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.ex-rows a { font-weight: 700; overflow-wrap: anywhere; }
+.ex-rows a:hover { color: var(--accent); text-decoration: underline; }
+.ex-rows .num { color: var(--muted); font-size: 13px; }
+.ex-crumb { font-size: 13px; color: var(--muted); }
+.ex-crumb a:hover { color: var(--accent); text-decoration: underline; }
+.ex-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+.ex-more { margin-top: 16px; }
+@media (max-width: 760px) {
+  .weave-list { grid-template-columns: minmax(0, 1fr); }
+  .weave-item, .weave-item:nth-child(even) { padding: 16px 0 18px; border-left: 0; }
+}
+.stat-link { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; }
+.stat-link:hover { color: var(--accent); text-decoration-color: currentColor; }
