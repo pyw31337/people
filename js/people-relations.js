@@ -2,7 +2,7 @@
    next people all come from published profile records; a DART disclosure adds
    co-executive nodes only when the identity was verified at build time. */
 import {
-  avatar, clusterMembers, groupMembers, consumeLoginFragment, element, getJSON, icon, link, loadProfile, profileURL, renderAccount
+  avatar, bindPullDoc, clusterMembers, flipOpen, groupMembers, consumeLoginFragment, element, getJSON, icon, link, loadProfile, profileURL, renderAccount, rollNumbers, skel
 } from './people-common.js';
 import { GROUP_KINDS, SCHOOL_KINDS, TYPES, relationSummary, relationsOf, renderAtlas, renderDetail } from './people-atlas.js';
 import { ROW, SearchIndex } from './people-search.js';
@@ -200,17 +200,22 @@ function paint() {
   const nodes = currentNodes();
   paintCurrent(person);
   paintTypes(nodes);
-  const result = renderAtlas(byId('atlas'), person, state, (key) => {
-    state.selected = key;
-    paint();
+  const result = renderAtlas(byId('atlas'), person, state, (key, src) => {
+    /* §32-2 그 자리에서 펼치기 — 누른 노드에서 상세 카드가 이어서 펼쳐진다 */
+    const select = () => { state.selected = key; paint(); };
+    if (key && src) flipOpen(src, select, { target: '#rel-detail' });
+    else select();
   });
   const selected = nodes.find((node) => node.key === state.selected) || null;
   const extra = result.nodes.length;
+  const extraNum = element('b', String(extra));
+  extraNum.setAttribute('data-roll', String(extra));
   byId('rel-counts').replaceChildren(
-    element('b', String(extra)), '개 관계',
+    extraNum, '개 관계',
     result.hidden ? ` · 화면에 ${Math.max(extra - result.hidden, 0)}개` : '',
     extra !== nodes.length ? ` · 전체 노드 ${nodes.length}개` : ''
   );
+  rollNumbers(byId('rel-counts'));
   renderDetail(byId('rel-detail'), person, selected, paint);
   paintNext(selected);
 }
@@ -257,7 +262,8 @@ function suggestions(rows) {
     button.addEventListener('click', () => {
       byId('rel-query').value = '';
       list.replaceChildren();
-      show(row[ROW.ID], true);
+      /* §32-2 그 자리에서 펼치기 — 누른 결과에서 관계도가 이어서 펼쳐진다 */
+      flipOpen(button, () => show(row[ROW.ID], true), { target: '#atlas' });
     });
     li.append(button);
     list.append(li);
@@ -389,12 +395,14 @@ async function paintStats() {
   try {
     const today = await getJSON('data/today.json');
     const relations = today.relations || {};
+    const roll = (n) => { const b = element('b', Number(n || 0).toLocaleString('ko-KR')); b.setAttribute('data-roll', b.textContent); return b; };
     byId('rel-stats').replaceChildren(
-      '공개 인물 ', element('b', Number(today.counts?.profiles || 0).toLocaleString('ko-KR')), '명 · 관계 노드 ',
-      element('b', Number(relations.nodes || 0).toLocaleString('ko-KR')), '개 · ',
-      '학연 줄기 ', element('b', Number(today.stems?.school_total || 0).toLocaleString('ko-KR')), ' · 지역 줄기 ',
-      element('b', Number(today.stems?.region_total || 0).toLocaleString('ko-KR'))
+      '공개 인물 ', roll(today.counts?.profiles), '명 · 관계 노드 ',
+      roll(relations.nodes), '개 · ',
+      '학연 줄기 ', roll(today.stems?.school_total), ' · 지역 줄기 ',
+      roll(today.stems?.region_total)
     );
+    rollNumbers(byId('rel-stats'));
   } catch {
     byId('rel-stats').textContent = '';
   }
@@ -403,11 +411,16 @@ async function paintStats() {
 async function init() {
   consumeLoginFragment();
   renderAccount(byId('account'));
+  /* §32-6 뼈대 먼저 보이기 */
+  byId('atlas').innerHTML = `<div class="atlas-skel">${skel(4, { avatar: true })}</div>`;
+  byId('rel-detail').innerHTML = skel(2);
   bindSearch();
   paintStats();
   paintStems();
   paintCareerBand();
   paintToday();
+  /* §32-7 당기면 늘어나기 — 맨 위에서 당기면 지금 인물의 관계를 다시 그린다 */
+  bindPullDoc(() => { if (state.id) show(state.id, false); });
   const params = new URLSearchParams(location.search);
   const requested = params.get('id');
   const start = /^[a-zA-Z0-9_-]{1,90}$/.test(requested || '') ? requested : 'wd-Q495980';

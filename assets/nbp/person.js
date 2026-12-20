@@ -718,7 +718,7 @@
       ${facts.length ? NB.facts(facts) : ''}
       ${chips.length ? `<div class="hero-src">${chips.map(([u, i, t]) => `<a class="src-chip" href="${esc(u)}" target="_blank" rel="noopener">${ic(i)}${t}</a>`).join('')}</div>` : ''}
     </div>
-    ${ph ? `<figure class="hero-ph" style="--ph-max:${phW}px"><img src="${esc(photo(ph.u))}" alt="${esc(nm)}" width="${ph.w}" height="${ph.h}"><figcaption><a href="${esc(ph.src)}" target="_blank" rel="noopener">${esc([ph.by, ph.lic].filter(Boolean).join(' · '))}</a></figcaption></figure>`
+    ${ph ? `<figure class="hero-ph" style="--ph-max:${phW}px"><img src="${esc(photo(ph.u))}" alt="${esc(nm)}" width="${ph.w}" height="${ph.h}" data-lds-blur><figcaption><a href="${esc(ph.src)}" target="_blank" rel="noopener">${esc([ph.by, ph.lic].filter(Boolean).join(' · '))}</a></figcaption></figure>`
       : `<figure class="hero-ph hero-ph--none" aria-hidden="true">${ic('user')}</figure>`}
   </section>`;
   /* 생애 단계: 연도가 있는 직위 */
@@ -1466,7 +1466,7 @@
     const poster = workURL(match?.poster, cultureBase) || workURL(match?.poster_remote, cultureBase);
     const fallback = workURL(match?.poster_remote, cultureBase);
     const art = poster
-      ? `<img src="${esc(poster)}" ${fallback ? `data-alt="${esc(fallback)}" ` : ''}alt="${esc(work.t)} 포스터" loading="lazy" decoding="async" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'wk-ph',textContent:this.alt.slice(0,2)}))}">`
+      ? `<img src="${esc(poster)}" ${fallback ? `data-alt="${esc(fallback)}" ` : ''}alt="${esc(work.t)} 포스터" loading="lazy" decoding="async" data-lds-blur onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'wk-ph',textContent:this.alt.slice(0,2)}))}">`
       : `<span class="wk-ph">${esc(String(work.t).slice(0, 2))}</span>`;
     const body = `<div class="wk-art">${art}</div><div class="wk-t">${esc(work.t)}</div><div class="wk-m">${esc([work.y, work.r].filter(Boolean).join(' · '))}</div>`;
     return link ? `<a class="wk-card" href="${esc(link)}"${new URL(link).host === location.host ? '' : ' target="_blank" rel="noopener"'}>${body}</a>` : `<div class="wk-card">${body}</div>`;
@@ -1479,6 +1479,8 @@
   if (window.NB_EXTRA) { for (const x of await window.NB_EXTRA(B, NB)) add(x.id, x.title, x.icon, x.count, x.html); }
   app.innerHTML = top + (SEC.length ? `<div class="body"><aside>${NB.toc(SEC)}${NB.toc(SEC, 'toc--bar')}</aside><div class="main">${SEC.map(x => x.html).join('')}</div></div>` : '');
   NB.bind();
+  /* §32-5 숫자 굴리기 · §32-10 흐림에서 선명하게 — 공용 SDK는 lets-auth가 싣는다 */
+  if (window.PeopleMotion) { try { window.PeopleMotion.rollNumbers(app); } catch (e) { /* noop */ } }
   /* 상호작용 */
   const gt = i => document.querySelectorAll('#gt .gantt-r').forEach((r, k) => r.hidden = i === 0 && !MAIN.has(rows[k].typ));
   if (main.length && main.length < rows.length) gt(0);
@@ -1591,7 +1593,7 @@
         if (!workKeys.has(key) || !(work.poster || work.poster_remote)) continue;
         posters.set(key, posters.has(key) ? null : work);
       }
-      if ([...posters.values()].some(Boolean)) workCards.innerHTML = renderWorks(posters);
+      if ([...posters.values()].some(Boolean)) { workCards.innerHTML = renderWorks(posters); if (window.PeopleMotion) window.PeopleMotion.refreshBlur(workCards); }
     }).catch(() => { /* 확인된 인물 크레딧은 포스터 없이 유지한다. */ });
   }
   if (/[?&]open=1/.test(location.search)) await arts();

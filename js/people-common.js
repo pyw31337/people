@@ -5,6 +5,112 @@ export function element(tag, value, className) {
   return node;
 }
 
+/* ── LDS v5.9 §32 마이크로인터랙션 ─────────────────────────────────────
+   애니메이션 CSS/JS는 서비스에 복제하지 않고 공용 SDK(window.LDSMotion)만 부른다.
+   SDK(lds-motion.js)는 lets-auth.js가 뒤늦게 싣기 때문에 whenMotion 재시도로 기다린다. */
+export const motion = () => window.LDSMotion || window.LdsMotion || null;
+const motionWaiters = [];
+let motionTimer = 0;
+export function whenMotion(fn) {
+  const m = motion();
+  if (m) { try { return fn(m); } catch (e) { /* SDK 오류는 화면을 막지 않는다 */ } return; }
+  motionWaiters.push(fn);
+  if (motionTimer) return;
+  let tries = 0;
+  motionTimer = setInterval(() => {
+    const mm = motion();
+    if (mm || ++tries > 100) {
+      clearInterval(motionTimer); motionTimer = 0;
+      if (!mm) { motionWaiters.length = 0; return; }
+      motionWaiters.splice(0).forEach((f) => { try { f(mm); } catch (e) { /* noop */ } });
+    }
+  }, 60);
+}
+/* 32-1 하트 터뜨리기 — 좋아요가 새로 켜질 때만 부른다(끄기 클릭에서는 터뜨리지 않는다). */
+export function heartFor(el, opts) {
+  if (!el) return;
+  whenMotion((m) => { if (m.heartBurst) m.heartBurst(el, opts || { size: 64 }); });
+}
+/* 32-2 그 자리에서 펼치기 — 누른 항목의 자리에서 상세·시트가 이어서 펼쳐진다. */
+export function flipOpen(source, update, opts = {}) {
+  const m = motion();
+  if (m && m.expandInPlace && source && source.getBoundingClientRect) {
+    try { return m.expandInPlace(source, update, opts); } catch (e) { /* SDK 오류 시 바로 연다 */ }
+  }
+  return Promise.resolve().then(update);
+}
+/* 32-5 숫자 굴리기 — [data-roll] 자리의 숫자를 0에서 목표값으로 굴린다. */
+export function rollNumbers(root = document) {
+  if (!root || !root.querySelectorAll) return;
+  whenMotion((m) => {
+    if (!m.rollNumber) return;
+    root.querySelectorAll('[data-roll]').forEach((el) => {
+      if (el.dataset.rolled) return;
+      el.dataset.rolled = '1';
+      const to = el.getAttribute('data-roll');
+      if (to == null || to === '' || !/\d/.test(to)) return;
+      el.textContent = '0';
+      m.rollNumber(el, to);
+    });
+  });
+}
+/* 같은 자리의 숫자가 바뀔 때 — 이전 값에서 새 값으로 굴린다. */
+export function rollTo(el, text) {
+  if (!el) return;
+  const value = String(text);
+  whenMotion((m) => {
+    if (!m.rollNumber) { el.textContent = value; return; }
+    if (!el.__ldsRollInit) { el.__ldsRollInit = 1; el.textContent = '0'; }
+    m.rollNumber(el, value);
+  });
+}
+/* 32-6 뼈대 먼저 보이기 — 공용 .lds-skeleton 그룹 마크업 */
+export function skel(rows = 4, opts = {}) {
+  const parts = [];
+  if (opts.title !== false) parts.push('<span class="lds-skeleton lds-skeleton--title" aria-hidden="true"></span>');
+  if (opts.avatar) parts.push('<span class="lds-skeleton lds-skeleton--avatar" aria-hidden="true"></span>');
+  if (opts.block) parts.push('<span class="lds-skeleton lds-skeleton--block" aria-hidden="true"></span>');
+  for (let i = 0; i < rows; i++) parts.push('<span class="lds-skeleton lds-skeleton--text" aria-hidden="true"></span>');
+  return '<div class="lds-skeleton-group" aria-busy="true" aria-label="불러오는 중">' + parts.join('') + '</div>';
+}
+export function skelList(rows = 4) {
+  return Array.from({ length: rows }, () => '<li class="lds-skel-li" aria-hidden="true">' + skel(2, { title: false }) + '</li>').join('');
+}
+/* 32-7 당기면 늘어나기 — 문서 스크롤 맨 위에서 당기면 onRefresh() */
+export function bindPullDoc(onRefresh, threshold = 64) {
+  whenMotion((m) => {
+    const el = document.documentElement;
+    if (!el || !m.bindPull || el.__ldsPullBound) return;
+    m.bindPull(el, { threshold, content: el, onRefresh });
+  });
+}
+export function bindPullEl(el, onRefresh, threshold = 64) {
+  if (!el) return;
+  whenMotion((m) => {
+    if (!m.bindPull || el.__ldsPullBound) return;
+    el.classList.add('lds-pull__content');
+    el.setAttribute('data-lds-pull', String(threshold));
+    m.bindPull(el, { threshold, content: el, onRefresh });
+  });
+}
+/* 32-4 흔들어 알리기 */
+export function shakeEl(el) {
+  if (el) whenMotion((m) => { if (m.shake) m.shake(el); });
+}
+/* 32-8 버튼 안 로딩 · 32-9 체크로 끝내기 */
+export function btnLoading(btn, on) {
+  if (btn) whenMotion((m) => { if (m.setButtonLoading) m.setButtonLoading(btn, !!on); });
+}
+export function btnDone(btn, opts) {
+  if (btn) whenMotion((m) => { if (m.setButtonDone) m.setButtonDone(btn, opts || { resetAfter: 1600 }); });
+}
+export function btnReset(btn) {
+  if (btn) whenMotion((m) => { if (m.setButtonDone && m.setButtonDone.reset) m.setButtonDone.reset(btn); });
+}
+export function refreshBlur(root = document) {
+  whenMotion((m) => { if (m.blurImages) m.blurImages(root); });
+}
+
 export function link(value, href, className) {
   const node = element('a', value, className);
   node.href = href;
@@ -94,6 +200,7 @@ export function avatar(name, photoURL, className = 'avatar') {
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
+    img.setAttribute('data-lds-blur', ''); // §32-10 흐림에서 선명하게
     img.addEventListener('error', () => img.remove(), { once: true });
     img.src = photoURL;
     frame.append(img);
@@ -499,6 +606,19 @@ export function infoTip(text, label = '설명') {
   return wrap;
 }
 if (typeof document !== 'undefined') {
+  /* 클래식 스크립트(assets/nbp/person.js)에서도 같은 헬퍼를 쓰게 한다 */
+  window.PeopleMotion = {
+    motion, whenMotion, heartFor, flipOpen, rollNumbers, rollTo, skel, skelList,
+    bindPullDoc, bindPullEl, shakeEl, btnLoading, btnDone, btnReset, refreshBlur
+  };
+  /* 통합 로그인 좋아요 버튼([data-lets-like] + data-lds-heart)은 lets-auth.js의 캡처 처리기가
+     전파를 멈추므로, 그 전에 공용 하트 버스트를 터뜨린다. 이미 켜진 좋아요를 끄는 클릭·로그아웃은 건넌다. */
+  document.addEventListener('click', (event) => {
+    const hb = event.target && event.target.closest ? event.target.closest('[data-lds-heart][data-lets-like]') : null;
+    if (!hb || hb.getAttribute('aria-pressed') === 'true') return;
+    if (window.LetsAuth && !window.LetsAuth.token) return;
+    heartFor(hb, { size: 64 });
+  }, true);
   document.addEventListener('click', () => document.querySelectorAll('.info-tip.open').forEach((node) => node.classList.remove('open')));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') document.querySelectorAll('.info-tip.open').forEach((node) => node.classList.remove('open'));

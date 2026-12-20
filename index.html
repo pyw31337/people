@@ -2,15 +2,15 @@
 <html lang="ko" data-lets-app="people" data-lets-nobell>
 <head>
 <script>window.LETS_SEARCH={more:'people.html?q={q}'};</script>
-<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261215a"></script>
+<script defer src="https://pyw31337.github.io/lets/sdk/lets-auth.js?v=20261220a"></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="오늘 보도에 오른 인물과 그 이유, 그리고 렛츠피플이 공개한 인물·관계·지분 데이터의 요약을 한 화면에서 봅니다.">
   <link rel="canonical" href="https://pyw31337.github.io/people/">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=1.0.0">
-  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=1.0.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-tokens.css?v=5.9.0">
+  <link rel="stylesheet" href="https://pyw31337.github.io/lets/sdk/lds-base.css?v=5.9.0">
   <link rel="stylesheet" href="assets/nbp/tokens.css?v=__BUILD__">
   <link rel="stylesheet" href="css/lets-design-system.css?v=__BUILD__">
   <link rel="stylesheet" href="css/people.css?v=__BUILD__">
@@ -69,6 +69,10 @@
         <input type="search" id="today-query" name="q" placeholder="인물 이름으로 찾기" maxlength="120" autocomplete="off">
         <button class="gosearch-go" type="submit">찾기</button>
       </form>
+    </section>
+
+    <section class="band today-skel" id="today-skel" aria-hidden="true">
+      <div class="lds-skeleton-group"><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--block"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--text"></span></div>
     </section>
 
     <section class="spot" id="spot" aria-labelledby="spot-heading" hidden>

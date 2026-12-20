@@ -2,7 +2,7 @@
    Everything is read from data/today.json, data/site.json, data/spotlight.json and
    data/trending_people.json (counted 뉴스보드 archive mentions);
    no number is computed in the browser. */
-import { avatar, consumeLoginFragment, element, getJSON, icon, infoTip, ldsDate, link, loadSite, profileURL, renderAccount } from './people-common.js';
+import { avatar, bindPullDoc, consumeLoginFragment, element, getJSON, icon, infoTip, ldsDate, link, loadSite, profileURL, renderAccount, rollNumbers, shakeEl, skel } from './people-common.js';
 import { renderSpotlight } from './people-spotlight.js';
 
 const byId = (id) => document.getElementById(id);
@@ -57,7 +57,9 @@ function statCell(label, value, note) {
   const cell = element('div');
   const name = element('span', label);
   if (note) name.append(' ', infoTip(note, label));
-  cell.append(element('b', value, 'num'), name);
+  const big = element('b', value, 'num');
+  big.setAttribute('data-roll', String(value)); // §32-5 숫자 굴리기
+  cell.append(big, name);
   return cell;
 }
 
@@ -65,7 +67,9 @@ function paintSummary(site, today) {
   const counts = today.counts || {};
   const total = Number(counts.profiles || 0);
   if (!total) return;
+  /* #total-people 은 스모크 검사가 정확한 숫자를 바로 읽는다 — 굴리지 않고 최종값을 바로 넣는다. */
   byId('total-people').textContent = num(total);
+  byId('today-skel')?.remove();
   const stamp = kstStamp(site?.observed_at);
   const generated = kstStamp(today.generated_at);
   byId('total-note').remove(); if (stamp) byId('summary-heading').append(' ',
@@ -88,6 +92,7 @@ function paintSummary(site, today) {
   next.append(element('b', '다음 수집'), infoTip(`사진 없는 ${num(total - photos)}명 · 동명이인 페이지`, '다음 수집'));
   byId('next-collect').replaceWith(next);
   byId('summary').hidden = false;
+  rollNumbers(byId('summary'));
   byId('portal-people').textContent = num(total);
   byId('portal-relations').textContent = num(relations.nodes) + ' 노드';
   byId('portal-capital').textContent = num(capital.companies) + '곳';
@@ -111,7 +116,9 @@ function insightCard({ kicker, title, href, headline, headlineLabel, rows, note 
   head.append(link(title, href));
   if (note) head.append(' ', infoTip(note, title + ' 기준'));
   const big = element('p', null, 'insight-num num');
-  big.append(element('b', headline), element('span', headlineLabel));
+  const headNum = element('b', headline);
+  headNum.setAttribute('data-roll', String(headline));
+  big.append(headNum, element('span', headlineLabel));
   const list = element('ul', null, 'insight-rows');
   for (const [label, value, rowHref] of rows) {
     const li = element('li');
@@ -194,6 +201,7 @@ function paintInsights(today, facets) {
   }
   if (!cards.length) return;
   byId('insight-grid').replaceChildren(...cards);
+  rollNumbers(byId('insight-grid'));
   byId('insights').hidden = false;
 }
 
@@ -276,6 +284,7 @@ function trendRow(person, index, dates) {
 
   const score = element('span', null, 'trend-score');
   const value = element('b', String(person.trend_score), 'num');
+  value.setAttribute('data-roll', String(person.trend_score));
   value.setAttribute('aria-label', `화제도 ${person.trend_score}`);
   score.append(value, changeMark(person));
 
@@ -313,6 +322,7 @@ async function renderTrending() {
   const source = data.source || {};
   byId('trend-sub').remove(); byId('trend-heading').append(' ', infoTip(`${longDate(source.window_end)} 기준 최근 7일 동안 뉴스보드 이슈에 이름이 오른 기사 수로 줄을 세웠습니다. 화제도는 1위를 100으로 둔 비율이고, 증감은 직전 7일과 비교한 값입니다.`, '화제도 기준'));
   byId('trend-list').replaceChildren(...people.map((person, index) => trendRow(person, index, data.dates || [])));
+  rollNumbers(byId('trend-list'));
   const note = byId('trend-note');
   const gaps = (source.days_without_archive || []).length;
   const text = `뉴스보드 기사 언급 수 기준 · 측정 ${stampKST(data.measured_at)} · 그래프는 최근 ${num((data.dates || []).length)}일 일별 건수` + (gaps ? `(아카이브가 없는 ${num(gaps)}일은 점선)` : '');
@@ -329,7 +339,23 @@ async function init() {
   if (redirectFocus()) return;
   consumeLoginFragment();
   renderAccount(byId('account'));
+  /* §32-6 뼈대 먼저 보이기 — 데이터가 오기 전에는 본문 상단(#today-skel)에 뼈대를 보여 줍니다.
+     #summary·#today-stats 는 스모크 검사가 실제 값만 있는 상태로 기다리므로 미리 채우거나 열지 않는다. */
+  /* §32-4 빈 검색어는 흔들어 알린다 */
+  const todaySearch = byId('today-search');
+  const todayQuery = byId('today-query');
+  if (todaySearch && todayQuery) {
+    todaySearch.addEventListener('submit', (event) => {
+      if (todayQuery.value.trim()) return;
+      event.preventDefault();
+      shakeEl(todayQuery.closest('.gosearch') || todayQuery);
+      todayQuery.focus();
+    });
+  }
+  /* §32-7 당기면 늘어나기 — 맨 위에서 당기면 최신 자료로 새로고침 */
+  bindPullDoc(() => location.reload());
   const bands = Promise.allSettled([renderSpotlight(), renderTrending()]);  // the newsroom band loads on its own
+  bands.then(() => byId('today-skel')?.remove());
   try {
     const [site, today, facets] = await Promise.all([
       loadSite(), getJSON('data/today.json'), getJSON('data/facets.json').catch(() => null)
@@ -351,6 +377,7 @@ async function init() {
 /* 오늘 화면의 자료가 하나도 오지 않았을 때: 빈 화면 대신 이유·다시 시도·마지막 자료 시각 */
 function showTodayError() {
   if (byId('today-error')) return;
+  byId('today-skel')?.remove();
   const hero = document.querySelector('.today-hero');
   if (!hero) return;
   const box = element('section', null, 'band today-error');

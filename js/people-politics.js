@@ -1,7 +1,7 @@
 /* Politics — polls and the National Assembly, every number from its source file.
    Data: data/politics/*.json (scripts/collect_politics.py → build_public_site.politics_report).
    Charts are hand-drawn SVG (no chart library) so they share the page's type and colours. */
-import { avatar, consumeLoginFragment, element, getJSON, icon, link, privateFetch, profileURL, renderAccount, sourceLink } from './people-common.js';
+import { avatar, bindPullDoc, consumeLoginFragment, element, getJSON, icon, link, privateFetch, profileURL, refreshBlur, renderAccount, rollTo, skel, sourceLink } from './people-common.js';
 
 const byId = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -687,6 +687,7 @@ function renderAssembly(data, candidates) {
       assets: (r) => r.s.last?.total ?? -Infinity, change: (r) => r.s.change ?? -Infinity }[sort];
     rows.sort(sort === 'name' ? (a, b) => a.m.name.localeCompare(b.m.name, 'ko') : (a, b) => key(b) - key(a) || a.m.name.localeCompare(b.m.name, 'ko'));
     byId('asm-count').textContent = rows.length + '명';
+    rollTo(byId('asm-count'), rows.length + '명');
     list.replaceChildren();
     for (const { m, s } of rows.slice(0, asmShown)) list.append(memberItem(m, s, candMap));
     byId('asm-more').hidden = rows.length <= asmShown;
@@ -841,6 +842,7 @@ function renderRegistry(data) {
     const q = byId('reg-query').value.trim().toLowerCase();
     const rows = polls.filter((p) => !q || [p.agency, p.client, p.title, p.region, p.area, p.election].join(' ').toLowerCase().includes(q));
     byId('reg-count').textContent = rows.length + '건';
+    rollTo(byId('reg-count'), rows.length + '건');
     list.replaceChildren();
     for (const p of rows.slice(0, regShown)) {
       const li = element('li', null, 'pol-reg');
@@ -866,6 +868,13 @@ function renderRegistry(data) {
 
 async function start() {
   consumeLoginFragment();
+  /* §32-6 뼈대 먼저 보이기 — 자료를 기다리는 자리에 뼈대를 먼저 채운다 */
+  ['approval-body', 'pres-body', 'cand-top', 'org-approval-cards', 'org-cand', 'party-chart', 'asm-list', 'reg-list', 'pres-chart'].forEach((id) => {
+    const el = byId(id);
+    if (el) el.innerHTML = id.endsWith('list') || id.endsWith('-top') ? '<li class="lds-skel-li" aria-hidden="true">' + skel(2, { title: false }) + '</li>' : skel(3, { title: false });
+  });
+  /* §32-7 당기면 늘어나기 */
+  bindPullDoc(() => location.reload());
   const opt = (path) => getJSON(path).catch(() => null);
   links = (await opt('data/politics/links.json')) || links;
   const seriesFile = links.series?.[0]?.file;
@@ -886,5 +895,6 @@ async function start() {
   run(renderRegistry, registry);
   const upd = [series?.updated, weekly?.updated, presidents?.updated].filter(Boolean).sort().pop();
   if (upd) byId('pol-note').textContent = '중앙선거여론조사심의위원회에 등록된 여론조사와 국회 공개 자료를 같은 인물 ID로 잇습니다. 매일 자동 수집 · 마지막 갱신 ' + ymd(upd) + '.';
+  refreshBlur(document.getElementById('main'));
 }
 start();

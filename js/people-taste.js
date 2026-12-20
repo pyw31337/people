@@ -2,7 +2,7 @@
 // 👍 추천해요 · 👎 별로예요로 표시한 인물을 직군·국가·시대·소속·학력·역할로 겹쳐 보고,
 // 왜 추천하는지 이유를 붙여 인물을 골라 준다. ♥ 좋아요는 마이페이지에 모으는 목록으로 따로 둔다.
 // 계산은 브라우저에서 한다.
-import { infoTip, readWatch, toggleWatch, mergeAccountWatch, profileURL, monogram, validId } from './people-common.js';
+import { bindPullDoc, infoTip, readWatch, refreshBlur, rollNumbers, skel, toggleWatch, mergeAccountWatch, profileURL, monogram, validId } from './people-common.js';
 
 const KIND_W = { 직군: 1.0, 소속: 0.6, 역할: 0.55, 시대: 0.5, 학력: 0.45, 국가: 0.4 };
 const DOWN_W = 1.5;   // 별로예요는 같은 축에서 1.5배로 덜어낸다
@@ -121,7 +121,7 @@ function sentence(t) {
 }
 
 function photoHTML(p) {
-  if (p.photo) return `<img src="${esc(p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
+  if (p.photo) return `<img src="${esc(p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-lds-blur onerror="this.remove()">`;
   return `<span class="mono">${esc(monogram(p.name || '?'))}</span>`;
 }
 
@@ -152,7 +152,7 @@ function cardHTML(p, x) {
       ${x ? reasonsHTML(x.reasons) : ''}
     </div>
     <div class="t-acts">
-      <button type="button" class="t-like${fav ? ' on' : ''}" data-lets-like="p:${esc(p.id)}" data-lets-title="${esc(p.name)}" data-lets-url="${esc('https://pyw31337.github.io' + profileURL(p.id))}" data-lets-image="${esc(p.photo || '')}" aria-pressed="${fav}" aria-label="${esc(p.name)} 좋아요" title="좋아요 — 마이페이지에 모읍니다">${HEART}</button>
+      <button type="button" class="t-like${fav ? ' on' : ''}" data-lets-like="p:${esc(p.id)}" data-lds-heart="true" data-lets-title="${esc(p.name)}" data-lets-url="${esc('https://pyw31337.github.io' + profileURL(p.id))}" data-lets-image="${esc(p.photo || '')}" aria-pressed="${fav}" aria-label="${esc(p.name)} 좋아요" title="좋아요 — 마이페이지에 모읍니다">${HEART}</button>
       ${prefBar(p)}
     </div>
   </article>`;
@@ -197,7 +197,12 @@ function render() {
     });
   }
   const liked = new Set(prefs.map((r) => r.id).concat(watched.map((p) => p.id)));
-  if (summary) summary.innerHTML = `<b>♥ ${watched.length}</b> · 취향 <b>${prefs.filter((r) => r.value === 1).length}👍 ${prefs.filter((r) => r.value === -1).length}👎</b>`;
+  if (summary) {
+    const up = prefs.filter((r) => r.value === 1).length;
+    const down = prefs.filter((r) => r.value === -1).length;
+    summary.innerHTML = `<b>♥ <span data-roll="${watched.length}">0</span></b> · 취향 <b><span data-roll="${up}">0</span>👍 <span data-roll="${down}">0</span>👎</b>`;
+    rollNumbers(summary);
+  }
 
   if (!prefs.length) {
     const popular = pool.slice().sort((a, b) => (Math.log10((b.rank || 0) + 10) + dailyNoise(b.id) * 1.6) - (Math.log10((a.rank || 0) + 10) + dailyNoise(a.id) * 1.6)).slice(0, 8);
@@ -226,9 +231,14 @@ function render() {
     ${watched.length ? `<section class="t-sec"><div class="t-sec-h"><h2>♥ 좋아요로 모은 인물</h2><span><a href="https://pyw31337.github.io/lets/me.html">마이페이지에서 전체 보기</a></span></div>
       <div class="t-liked">${watched.slice(0, 16).map((p) => `<a class="t-lrow" href="${esc(profileURL(p.id))}"><b>${esc(p.name)}</b><span>${esc([p.role, p.org].filter(Boolean).join(' · '))}</span></a>`).join('')}</div></section>` : ''}`;
   // 추천 카드의 ♥/👍/👎는 SDK가 토글한다 — 바뀌면 목록과 취향을 다시 읽어 화면을 갱신한다.
+  refreshBlur(root);
 }
 
 async function boot() {
+  /* §32-6 뼈대 먼저 보이기 */
+  if (root) root.innerHTML = skel(4, { avatar: true });
+  /* §32-7 당기면 늘어나기 */
+  bindPullDoc(() => location.reload());
   /* 취향 표시(👍👎/♥)의 뜻은 (i) 뒤에 둔다. */
   document.querySelector('.t-head h1')?.append(' ', infoTip('👍 추천해요·👎 별로예요로 표시한 인물을 직군·국가·시대·소속·학력·역할로 겹쳐 봅니다. 취향이 쌓일수록 추천이 또렷해지고, 왜 골랐는지도 함께 보여 줍니다. ♥ 좋아요는 마이페이지에 모읍니다.', '내 취향'));
   try {

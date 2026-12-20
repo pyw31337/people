@@ -435,7 +435,7 @@ a.mini:hover { background: var(--paper); }
 /* mobile filter sheet */
 .sheet { position: fixed; inset: 0; z-index: 60; display: none; }
 .sheet.open { display: block; }
-.sheet .scrim { position: absolute; inset: 0; background: rgba(11, 18, 32, .45); backdrop-filter: blur(2px); }
+.sheet .scrim { position: absolute; inset: 0; background: var(--lds-scrim, rgba(11, 18, 32, .5)); -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px)); backdrop-filter: blur(var(--lds-scrim-blur, 2px)); transition: opacity var(--lds-dur-micro, 180ms) ease; }
 .sheet .panel { position: absolute; left: 0; right: 0; bottom: 0; max-height: 86vh; overflow: auto; background:var(--lds-surface-1); border-radius: 18px 18px 0 0; padding: 8px var(--pad) 18px; box-shadow: 0 -20px 50px -20px rgba(11, 18, 32, .4); }
 .sheet .grip { width: 38px; height: 4px; border-radius: var(--lds-r-full, 999px); background: #d7dbe4; margin: 8px auto 12px; }
 .sheet .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
@@ -589,7 +589,7 @@ a.mini:hover { background: var(--paper); }
 
 /* work dialog */
 dialog:is(#work-dialog, #record-dialog) { border: 0; border-radius: 6px; padding: 24px 26px; max-width: min(560px, 92vw); width: 100%; box-shadow: 0 30px 70px -30px rgba(11, 18, 32, .5); }
-dialog:is(#work-dialog, #record-dialog)::backdrop { background: rgba(11, 18, 32, .45); }
+dialog:is(#work-dialog, #record-dialog)::backdrop { background: var(--lds-scrim, rgba(11, 18, 32, .5)); -webkit-backdrop-filter: blur(var(--lds-scrim-blur, 2px)); backdrop-filter: blur(var(--lds-scrim-blur, 2px)); }
 dialog:is(#work-dialog, #record-dialog) h2 { font-size: 22px; font-weight: 800; letter-spacing: -.03em; margin-bottom: 8px; }
 dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top: 12px; right: 12px; min-height: 36px; padding: 0 12px; border-radius: var(--lds-r-sm, 6px); border: 0; background: var(--page); font-size: 12px; font-weight: 700; }
 
@@ -1756,3 +1756,22 @@ a.insight-row-name:hover { color: var(--accent); }
   .pol-house li .m-sub { display: none; }
   .pol-orgcards { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ── LDS v5.9 §32 마이크로인터랙션 보조 (2026-12-20) ─────────────────────
+   애니메이션 자체는 공용 sdk/lds-common.css §32 블록에 있다. 여기에는 각 서비스
+   레이아웃에 맞춘 크기·히트영역·스켈레톤 자리만 둔다. */
+.lds-skel-li { list-style: none; padding: 14px 0; border-bottom: 1px solid var(--line-2, var(--line)); }
+.lds-skel-li .lds-skeleton-group { gap: 0; }
+.atlas-skel { padding: 28px 12px; }
+.person-skel { max-width: 560px; padding: 12px 0; }
+.org-year-error { flex-basis: 100%; font-size: 12px; font-weight: 700; color: var(--lds-danger, #d33a3a); }
+/* 01 하트 44px 터치 */
+.row .act .star { position: relative; }
+.row .act .star::after { content: ""; position: absolute; inset: -5px; }
+.t-like { position: relative; }
+.t-like::after { content: ""; position: absolute; inset: -5px; }
+.atlas-detail .go { min-height: 44px; }
+#work-dialog::backdrop, #record-dialog::backdrop { transition: opacity var(--lds-dur-micro, 180ms) ease; }
+/* 스켈레톤이 들어가는 자리들이 줄바꿈·넘침 없이 자리를 잡는다 */
+#summary .statgrid .lds-skeleton-group, #cap-totals .lds-skeleton-group { min-width: 0; }
+.org-list > .lds-skel-li { list-style: none; }

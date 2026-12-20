@@ -1,5 +1,5 @@
 /* 기업·단체 디렉터리 — 인물 소속 기록에서 만든 조직 색인(data/orgs/index.json)을 읽는다. */
-import { element, getJSON, infoTip, ldsDate, link, monogram, normalize } from './people-common.js';
+import { bindPullDoc, element, getJSON, infoTip, ldsDate, link, monogram, normalize, rollTo, shakeEl, skelList } from './people-common.js';
 
 const byId = (id) => document.getElementById(id);
 const PAGE = 60;
@@ -92,7 +92,7 @@ function renderList() {
     list.append(li);
   }
   byId('org-empty').hidden = rows.length > 0;
-  byId('org-count').textContent = (data.total || 0).toLocaleString('ko-KR');
+  rollTo(byId('org-count'), (data.total || 0).toLocaleString('ko-KR'));
   byId('org-note').textContent = state.q || state.type
     ? `${rows.length.toLocaleString('ko-KR')}곳이 조건에 맞습니다 · 전체 ${(data.total || 0).toLocaleString('ko-KR')}곳`
     : `소속 인물 기록이 있는 ${(data.total || 0).toLocaleString('ko-KR')}곳 · 인물 수가 많은 순`;
@@ -135,6 +135,12 @@ function start() {
   });
   byId('org-search').addEventListener('submit', (event) => {
     event.preventDefault();
+    if (!input.value.trim() && !state.q) {
+      /* §32-4 흔들어 알리기 — 빈 검색어 */
+      shakeEl(byId('org-search'));
+      input.focus();
+      return;
+    }
     state.q = input.value.trim();
     state.page = 1;
     syncURL();
@@ -153,6 +159,9 @@ function start() {
     renderList();
   });
 
+  /* §32-6 뼈대 먼저 보이기 · §32-7 당기면 늘어나기 */
+  byId('org-list').innerHTML = skelList(4);
+  bindPullDoc(() => location.reload());
   getJSON('data/orgs/index.json').then((rows) => {
     data = rows;
     byId('org-scope').remove(); byId('orgs-heading').append(' ', infoTip(

@@ -36,7 +36,7 @@ const NB = (() => {
   /* ── 컴포넌트 ── */
   const sh = (title, opt = {}) => `<header class="sh"><h2 class="sh-t">${opt.icon ? ic(opt.icon) : ''}${esc(title)}</h2>${opt.count != null ? `<span class="sh-n">${esc(opt.count)}</span>` : ''}${opt.aside ? `<div class="sh-a">${opt.aside}</div>` : ''}</header>`;
   const facts = rows => `<dl class="facts">${rows.map(([k, v, icon]) => `<div class="facts-r"><dt>${icon ? ic(icon) : ''}${esc(k)}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
-  const stat = (label, value, unit = '', sub = '', extra = '') => `<div class="stat"><div class="stat-l">${esc(label)}</div><div class="stat-v">${esc(value)}<small>${esc(unit)}</small></div>${sub ? `<div class="stat-s">${sub}</div>` : ''}${extra}</div>`;
+  const stat = (label, value, unit = '', sub = '', extra = '') => { const plain = String(value == null ? '' : value).trim(); const rollable = /^[\d,]+(?:\.\d+)?(?:억|만|조)?$/.test(plain); return `<div class="stat"><div class="stat-l">${esc(label)}</div><div class="stat-v">${rollable ? `<span data-roll="${esc(plain)}">0</span>` : esc(value)}<small>${esc(unit)}</small></div>${sub ? `<div class="stat-s">${sub}</div>` : ''}${extra}</div>`; };
   const exp = (label, count, body, open = false, id = '') => `<div class="exp${open ? ' is-open' : ''}"${id ? ` id="${id}"` : ''}><button class="exp-b" type="button" aria-expanded="${open}"><span>${esc(label)}</span>${count != null ? `<span class="exp-n">${esc(count)}</span>` : ''}${ic('chevron-down')}</button><div class="exp-c"${open ? '' : ' hidden'}>${body}</div></div>`;
   const seg = (name, items, cur = 0) => `<div class="seg" role="tablist" data-seg="${name}">${items.map((t, i) => `<button type="button" role="tab" class="seg-i${i === cur ? ' is-on' : ''}" aria-selected="${i === cur}" data-i="${i}">${esc(t[0] ?? t)}${t[1] != null ? `<span class="seg-n">${t[1]}</span>` : ''}</button>`).join('')}</div>`;
   const pchip = (p, sub = '', href = p.href, customTip = null) => {
@@ -50,7 +50,7 @@ const NB = (() => {
     } else if (sub && sub !== p.name) {
       tipAttr = ` data-tip="${esc(sub)}"`;
     }
-    return `<${tag} class="pchip"${href ? ` href="${esc(href)}"` : ''}${tipAttr}>${p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" width="32" height="32">` : `<span class="pchip-av">${ic('user')}</span>`}<span class="pchip-t"><b>${esc(p.name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></${tag}>`;
+    return `<${tag} class="pchip"${href ? ` href="${esc(href)}"` : ''}${tipAttr}>${p.photo ? `<img src="${esc(p.photo)}" alt="" loading="lazy" width="32" height="32" data-lds-blur>` : `<span class="pchip-av">${ic('user')}</span>`}<span class="pchip-t"><b>${esc(p.name)}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></${tag}>`;
   };
   /* 행에는 제목이 이미 보인다. 실제 수집한 요약이 있을 때만 미리보기를
      띄워 같은 제목을 말풍선에 되풀이하지 않는다. */
@@ -60,7 +60,7 @@ const NB = (() => {
   };
   const arow = a => {
     const title = titleClean(a.title), tip = articleTip(a);
-    return `<a class="arow${a.img ? ' has-thumb' : ''}" href="${esc(a.url)}" target="_blank" rel="noopener"${tip ? ` data-tip="${esc(tip)}"` : ''}${a.img ? ` data-thumb="${esc(a.img)}"` : ''}><time>${esc(md(a.t))}</time>${a.img ? `<img class="arow-img" src="${esc(a.img)}" alt="" loading="lazy" decoding="async">` : ''}<span class="arow-t">${esc(title)}</span><span class="arow-p">${esc(a.press)}</span></a>`;
+    return `<a class="arow${a.img ? ' has-thumb' : ''}" href="${esc(a.url)}" target="_blank" rel="noopener"${tip ? ` data-tip="${esc(tip)}"` : ''}${a.img ? ` data-thumb="${esc(a.img)}"` : ''}><time>${esc(md(a.t))}</time>${a.img ? `<img class="arow-img" src="${esc(a.img)}" alt="" loading="lazy" decoding="async" data-lds-blur>` : ''}<span class="arow-t">${esc(title)}</span><span class="arow-p">${esc(a.press)}</span></a>`;
   };
   const BASE = (document.querySelector('meta[name=nb-base]') || {}).content || '../';
   const href = { p: id => `${BASE}person/?id=${encodeURIComponent(id)}`, g: k => `${BASE}e/?k=${encodeURIComponent(k)}`, e: k => `${BASE}e/?k=${encodeURIComponent(k)}` };
@@ -68,7 +68,7 @@ const NB = (() => {
   const gz = async url => { const r = await fetch(url); if (!r.ok) throw new Error(r.status); if (!('DecompressionStream' in window)) throw new Error('no gzip'); return JSON.parse(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()); };
   const shard = async (s, n) => { const b = new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(s))); return parseInt([...b.slice(0, 3)].map(x => x.toString(16).padStart(2, '0')).join(''), 16) % n; };
   const RAW = 'https://raw.githubusercontent.com/pyw31337/news/';
-  const acard = a => `<a class="acard" href="${esc(a.url)}" target="_blank" rel="noopener"><span class="acard-img"><img src="${esc(a.img)}" alt="" loading="lazy" decoding="async"><span class="acard-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span><span class="acard-t">${esc(titleClean(a.title))}</span><span class="acard-m"><span class="acard-src">${esc(a.press)}</span><time>${esc(ymd(a.t))}</time></span></a>`;
+  const acard = a => `<a class="acard" href="${esc(a.url)}" target="_blank" rel="noopener"><span class="acard-img"><img src="${esc(a.img)}" alt="" loading="lazy" decoding="async" data-lds-blur><span class="acard-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span></span><span class="acard-t">${esc(titleClean(a.title))}</span><span class="acard-m"><span class="acard-src">${esc(a.press)}</span><time>${esc(ymd(a.t))}</time></span></a>`;
   const quote = q => {
     const evidence = [q.press, ymd(q.d)].filter(Boolean).join(' · '), tip = [q.quote, evidence].filter(Boolean).join('\n');
     return `<figure class="quote${q.hot ? ' is-hot' : ''}"${q.heat ? ` data-heat="${q.heat}"` : ''}${tip ? ` data-tip="${esc(tip)}"` : ''}><blockquote>${q.hot ? `<span class="quote-hot">${ic('flame')}화제 ${q.heat}</span>` : ''}${esc(q.quote)}</blockquote><figcaption>${q.url ? `<a href="${esc(q.url)}" target="_blank" rel="noopener" class="quote-src">${esc(evidence || '원문 보기')}${ic('external-link')}</a>` : esc(evidence)}</figcaption></figure>`;
@@ -102,7 +102,7 @@ const NB = (() => {
   /* 축 눈금: 양 끝 + 10년 단위, 너비의 7% 안쪽으로 붙는 눈금은 뺌 */
   const ticks = (y0, y1) => { const g = Math.max(4, (y1 - y0) * .07), t = [y0]; for (let y = Math.ceil(y0 / 10) * 10; y < y1; y += 10) if (y - y0 >= g && y1 - y >= g) t.push(y); t.push(y1); return t; };
   /* 연도별 사진: items=[{y,u,w,h,src,cap}] — 오래된 것부터, 'N년 전' 표기 */
-  const ptl = items => { const Y = new Date().getFullYear(); return `<ol class="ptl" style="--ptl-n:${items.length}">${items.map(x => `<li class="ptl-i"><a class="ptl-ph" href="${esc(x.src)}" target="_blank" rel="noopener"><img src="${esc(x.u)}" alt="" width="${x.w}" height="${x.h}" loading="lazy"></a><b class="ptl-y">${x.y}</b><small class="ptl-a">${Y - x.y ? (Y - x.y) + '년 전' : '올해'}</small><span class="ptl-c">${esc(x.cap)}</span></li>`).join('')}</ol>`; };
+  const ptl = items => { const Y = new Date().getFullYear(); return `<ol class="ptl" style="--ptl-n:${items.length}">${items.map(x => `<li class="ptl-i"><a class="ptl-ph" href="${esc(x.src)}" target="_blank" rel="noopener"><img src="${esc(x.u)}" alt="" width="${x.w}" height="${x.h}" loading="lazy" data-lds-blur></a><b class="ptl-y">${x.y}</b><small class="ptl-a">${Y - x.y ? (Y - x.y) + '년 전' : '올해'}</small><span class="ptl-c">${esc(x.cap)}</span></li>`).join('')}</ol>`; };
   /* 관계 나무: 가운데 인물 → 분류 → 노드 */
   const rtree = (center, cats) => `<div class="rtree"><div class="rt-c">${center}</div><ul class="rt-br">${cats.map(([c, rs]) => `<li><span class="rt-cat">${esc(c)}<small>${rs.length}</small></span><div class="rt-n">${rs.map(r => r.kind === 'person' ? pchip(r.people[0], r.role) : `<span class="rt-g"><b>${esc(r.name)}</b><small>${esc(r.role)}</small></span>`).join('')}</div></li>`).join('')}</ul></div>`;
   /* 섹션 목차 + 스크롤 위치 표시 */
@@ -287,7 +287,15 @@ const NB = (() => {
 
     root.addEventListener('click', ev => {
       const b = ev.target.closest('.exp-b');
-      if (b) { const x = b.parentElement, o = !x.classList.contains('is-open'); x.classList.toggle('is-open', o); b.setAttribute('aria-expanded', o); x.querySelector('.exp-c').hidden = !o; return; }
+      if (b) {
+        const x = b.parentElement, o = !x.classList.contains('is-open');
+        const toggle = () => { x.classList.toggle('is-open', o); b.setAttribute('aria-expanded', o); x.querySelector('.exp-c').hidden = !o; };
+        /* §32-2 그 자리에서 펼치기 — 연 버튼의 자리에서 내용이 이어서 펼쳐진다 */
+        const PM = typeof window !== 'undefined' && window.PeopleMotion;
+        if (o && PM && PM.flipOpen) PM.flipOpen(x, toggle, { target: x.querySelector('.exp-c') });
+        else toggle();
+        return;
+      }
       const s = ev.target.closest('.seg-i');
       if (s) { const g = s.parentElement; g.querySelectorAll('.seg-i').forEach(x => { const on = x === s; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); }); g.dispatchEvent(new CustomEvent('seg', { bubbles: true, detail: { name: g.dataset.seg, i: +s.dataset.i } })); }
     });
@@ -340,7 +348,7 @@ const NB = (() => {
   const hrow = x => {
     const tag = x.url ? 'a' : 'div', attrs = x.url ? ` href="${esc(x.url)}" target="_blank" rel="noopener"` : '';
     const title = titleClean(x.title), tip = articleTip(x);
-    return `<${tag} class="arow hrow${x.img ? ' has-thumb' : ''}"${attrs}${tip ? ` data-tip="${esc(tip)}"` : ''}${x.img ? ` data-thumb="${esc(x.img)}"` : ''}><time>${esc(md(x.d))}</time>${x.img ? `<img class="arow-img" src="${esc(x.img)}" alt="" loading="lazy" decoding="async">` : ''}<span class="arow-t">${esc(title)}</span><span class="arow-p">${x.press ? `<span>${esc(host(x.press))}</span>` : ''}<span class="tag ${['논란', '법적', '수상'].includes(x.cat) ? HCAT[x.cat] : ''}">${esc(x.cat)}</span></span></${tag}>`;
+    return `<${tag} class="arow hrow${x.img ? ' has-thumb' : ''}"${attrs}${tip ? ` data-tip="${esc(tip)}"` : ''}${x.img ? ` data-thumb="${esc(x.img)}"` : ''}><time>${esc(md(x.d))}</time>${x.img ? `<img class="arow-img" src="${esc(x.img)}" alt="" loading="lazy" decoding="async" data-lds-blur>` : ''}<span class="arow-t">${esc(title)}</span><span class="arow-p">${x.press ? `<span>${esc(host(x.press))}</span>` : ''}<span class="tag ${['논란', '법적', '수상'].includes(x.cat) ? HCAT[x.cat] : ''}">${esc(x.cat)}</span></span></${tag}>`;
   };
   const ym = t => { const d = String(t).slice(0, 7).split('-'); return `${d[0]}년 ${+d[1]}월`; };
   const load = (u, options) => fetch(u, options).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });

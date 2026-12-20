@@ -1,5 +1,5 @@
 import {
-  element, directoryURL, evidenceBlock, evidenceFor, icon, link, monogram, openWorkDialog, readWatch, searchURL, toggleWatch
+  element, directoryURL, evidenceBlock, evidenceFor, heartFor, icon, link, monogram, openWorkDialog, readWatch, searchURL, toggleWatch
 } from './people-common.js';
 
 /* Relation types follow the LDS people ontology words. */
@@ -136,7 +136,7 @@ export function renderAtlas(root, person, state, onSelect) {
     const copy = element('span', null, 't');
     copy.append(element('b', node.label), element('span', TYPES[node.type].label + ' · ' + node.sub));
     button.append(mark, copy);
-    button.addEventListener('click', () => onSelect(node.key));
+    button.addEventListener('click', () => onSelect(node.key, button));
     return button;
   };
 
@@ -186,7 +186,9 @@ export function renderDetail(container, person, node, onWatch) {
     watch.setAttribute('aria-pressed', String(watched));
     watch.append(icon('star', 15), watched ? '좋아요 해제' : '좋아요');
     watch.addEventListener('click', () => {
-      toggleWatch(person);
+      const on = toggleWatch(person);
+      /* §32-1 하트 터부리기 — 켤 때만 */
+      if (on) heartFor(watch, { size: 64 });
       onWatch?.();
     });
     container.append(head, watch);

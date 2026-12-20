@@ -1,4 +1,4 @@
-import { element, getJSON, link, profileURL, sourceLink, workURL } from './people-common.js';
+import { bindPullDoc, element, getJSON, link, profileURL, rollTo, skel, sourceLink, workURL } from './people-common.js';
 
 const main = document.getElementById('main');
 const id = document.body.dataset.workId || new URLSearchParams(location.search).get('id');
@@ -83,6 +83,9 @@ async function showCatalog() {
   render();
 }
 
+/* §32-6 뼈대 먼저 보이기 · §32-7 당기면 늘어나기 */
+if (main) main.innerHTML = skel(4);
+bindPullDoc(() => location.reload());
 (id ? showWork(id) : showCatalog()).catch(() => {
   main.replaceChildren(element('h1', '작품 정보를 불러오지 못했습니다'), link('작품 목록', 'work.html'));
 });

@@ -2,7 +2,11 @@
    The ledger is Let's People's: every field the ledger has wins. Parts it does not hold yet
    (news bundle, dated photos, relations, parliament id) are filled from NewsBoard's published
    bundle and are marked for migration into the ledger. */
-import { getJSON, ldsDate, loadProfile, privateFetch, renderAccount } from './people-common.js';
+import { getJSON, ldsDate, loadProfile, privateFetch, renderAccount, skel } from './people-common.js';
+
+/* §32-6 데이터를 기다리는 동안 프로필 자리에 뼈대를 먼저 보여 준다 */
+const personSkel = document.getElementById('person-skel');
+if (personSkel) personSkel.innerHTML = skel(4, { avatar: true });
 
 const NEWS = 'https://pyw31337.github.io/news/';
 const SITE = document.querySelector('meta[name=people-site-root]')?.content || 'https://pyw31337.github.io/people/';

@@ -1,7 +1,7 @@
 /* 사건 기록 — 판결이 확정된 중대 강력사건(공개)과 경찰·검찰 신상공개 피의자·피고인(로그인 전용).
    공개 자료: data/crime/cases.json (scripts/collect_crime.py → build_public_site.crime_report).
    로그인 자료: 렛츠피플 비공개 API /private/person?id=crime-disclosures-<연도> 등(sync_private_store.py 가 올린 것). */
-import { avatar, consumeLoginFragment, element, getJSON, icon, ldsDate, link, privateFetch, profileURL, renderAccount, sourceLink } from './people-common.js';
+import { avatar, bindPullDoc, btnDone, btnLoading, consumeLoginFragment, element, getJSON, icon, ldsDate, link, privateFetch, profileURL, refreshBlur, renderAccount, rollTo, skel, skelList, sourceLink } from './people-common.js';
 
 const byId = (id) => document.getElementById(id);
 const ymd = (d) => (d ? ldsDate(String(d).slice(0, 10), { dateOnly: true }) : '');
@@ -81,8 +81,8 @@ function renderCases(data) {
   };
   chips.append(mk('전체', '', cases.length), ...[...kinds.entries()].sort((a, b) => b[1] - a[1]).map(([k, n]) => mk(k, k, n)));
   const linked = cases.filter((c) => (c.people || []).some((p) => p.pid)).length;
-  byId('cases-meta').textContent = '확정 사건 ' + cases.length + '건 · 인물 프로필 연결 ' + linked + '건' +
-    (data?.pending_count ? ' · 확정 확인을 기다리는 후보 ' + data.pending_count + '건(로그인 전용)' : '');
+  rollTo(byId('cases-meta'), '확정 사건 ' + cases.length + '건 · 인물 프로필 연결 ' + linked + '건' +
+    (data?.pending_count ? ' · 확정 확인을 기다리는 후보 ' + data.pending_count + '건(로그인 전용)' : ''));
   const list = byId('crime-list');
   const draw = () => {
     const q = byId('crime-query').value.trim();
@@ -92,7 +92,8 @@ function renderCases(data) {
     rows = rows.slice().sort((a, b) => sort === 'name' ? a.name.localeCompare(b.name, 'ko')
       : ((firstYear(sort === 'old' ? a : b) ?? 0) - (firstYear(sort === 'old' ? b : a) ?? 0)) * 1);
     list.replaceChildren(...(rows.length ? rows.map(caseCard) : [element('li', '조건에 맞는 사건이 없습니다.', 'quiet')]));
-    byId('crime-count').textContent = rows.length + '건';
+    rollTo(byId('crime-count'), rows.length + '건');
+    refreshBlur(list);
   };
   byId('crime-query').addEventListener('input', draw);
   byId('crime-sort').addEventListener('change', draw);
@@ -172,6 +173,7 @@ async function renderDisclosed() {
   const body = byId('disc-body');
   if (!account) { body.replaceChildren(lockCard()); return; }
   body.replaceChildren(element('p', '비공개 기록을 불러오는 중…', 'quiet'));
+  body.innerHTML = skel(3);
   const [index, unverified, sensitive] = await Promise.all([fetchKey('crime-disclosures-index'), fetchKey('crime-unverified'), fetchKey('crime-sensitive')]);
   const years = (index[0]?.years || []).filter((y) => y.count !== 0).map((y) => y.year).sort().reverse();
   body.replaceChildren();
@@ -186,9 +188,12 @@ async function renderDisclosed() {
   const moreWrap = element('p', null, 'cap-more');
   moreWrap.append(more);
   const loadNext = async () => {
+    btnLoading(more, true); // §32-8 버튼 안 로딩
     const batch = years.slice(shown, shown + 2);
     shown += batch.length;
-    const lists = await Promise.all(batch.map((y) => fetchKey('crime-disclosures-' + y)));
+    let lists = [];
+    try { lists = await Promise.all(batch.map((y) => fetchKey('crime-disclosures-' + y))); }
+    finally { btnLoading(more, false); }
     batch.forEach((y, i) => {
       const rows = lists[i];
       if (!rows.length) return;
@@ -199,7 +204,13 @@ async function renderDisclosed() {
       sec.append(ol);
       yearsBox.append(sec);
     });
-    more.hidden = shown >= years.length;
+    if (shown >= years.length) {
+      /* §32-9 체크로 끝내기 — 마지막 연도까지 불러온 것을 체크로 보여 주고 버튼을 감춘다 */
+      btnDone(more, { resetAfter: 1400 });
+      setTimeout(() => { more.hidden = true; }, 520);
+    } else {
+      more.hidden = false;
+    }
     if (!more.hidden && !yearsBox.children.length) await loadNext();
   };
   more.addEventListener('click', loadNext);
@@ -231,6 +242,10 @@ async function renderDisclosed() {
 
 async function start() {
   consumeLoginFragment();
+  /* §32-6 뼈대 먼저 보이기 */
+  byId('crime-list').innerHTML = skelList(4);
+  /* §32-7 당기면 늘어나기 */
+  bindPullDoc(() => location.reload());
   const data = await getJSON('data/crime/cases.json').catch(() => null);
   const run = (fn, ...args) => { try { fn(...args); } catch (error) { console.error(error); window.__errors?.push(String(error)); } };
   run(renderCases, data);

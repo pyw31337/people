@@ -1,6 +1,6 @@
 import {
-  atlasURL, avatar, categoryClass, consumeLoginFragment, element, getJSON, icon, infoTip, link, loadSite,
-  monogram, profileURL, readWatch, removeWatch, renderAccount, sourceLink, toggleWatch, ldsDate
+  atlasURL, avatar, bindPullDoc, btnDone, btnLoading, categoryClass, consumeLoginFragment, element, getJSON, heartFor, icon, infoTip, link, loadSite,
+  monogram, profileURL, readWatch, refreshBlur, removeWatch, renderAccount, rollNumbers, rollTo, shakeEl, skelList, sourceLink, toggleWatch, ldsDate
 } from './people-common.js';
 import { ROW, SearchIndex } from './people-search.js';
 
@@ -116,6 +116,8 @@ async function init() {
   renderAccount(byId('account'));
   bindChrome();
   restoreFromURL();
+  /* §32-6 뼈대 먼저 보이기 — 목록을 불러오는 동안 행 뼈대를 먼저 보여 준다 */
+  list.innerHTML = skelList(5);
   try {
     const [siteData, facetsData, browseData] = await Promise.all([
       loadSite(), getJSON('data/facets.json'), getJSON('data/browse.json')
@@ -155,7 +157,22 @@ function showScope() {
   scope.append('이름이 확인된 공개 인물 ', element('b', total.toLocaleString('ko-KR')), '명');
   if (stamp) scope.append(' ', infoTip('인물 원장 기준 ' + stamp, '데이터 기준일'));
   const hero = byId('hero-count');
-  if (hero && total) hero.textContent = total.toLocaleString('ko-KR');
+  if (hero && total) rollTo(hero, total.toLocaleString('ko-KR'));
+}
+
+/* §32-7 당기면 늘어나기 — 맨 위에서 당기면 최신 목록·집계를 다시 받아 그린다. */
+async function refreshDirectory() {
+  try {
+    const [siteData, facetsData, browseData] = await Promise.all([
+      loadSite(), getJSON('data/facets.json'), getJSON('data/browse.json')
+    ]);
+    site = siteData; facets = facetsData; browse = browseData;
+    showScope();
+    loadUpdates();
+    renderFilters();
+    renderPicks();
+    render();
+  } catch { /* 새로고침 실패는 기존 화면을 유지한다 */ }
 }
 
 /* ── filters ──────────────────────────────────────────── */
@@ -228,6 +245,7 @@ function filterMarkup() {
   wrap.append(schoolGroup);
 
   const orgGroup = element('form', null, 'fgroup org-filter');
+  orgGroup.noValidate = true; // §32-4 — 네이티브 검증 대신 직접 흔들어 알리고 문구를 남긴다
   orgGroup.append(element('h2', '소속 기관'));
   const org = element('input');
   org.type = 'search';
@@ -244,11 +262,28 @@ function filterMarkup() {
   year.value = state.orgYear;
   const apply = element('button', '적용', 'btn');
   apply.type = 'submit';
-  orgGroup.append(org, year, apply);
+  const yearError = element('span', '', 'org-year-error');
+  yearError.setAttribute('role', 'alert');
+  yearError.hidden = true;
+  year.setAttribute('aria-describedby', 'org-year-error');
+  yearError.id = 'org-year-error';
+  orgGroup.append(org, year, apply, yearError);
   orgGroup.addEventListener('submit', (event) => {
     event.preventDefault();
+    const yv = year.value.trim();
+    if (yv && !/^\d{4}$/.test(yv)) {
+      /* §32-4 흔들어 알리기 — 4자리 연도가 아니면 적용하지 않고 흔든다 */
+      year.setAttribute('aria-invalid', 'true');
+      yearError.textContent = '재직 연도는 숫자 4자리로 입력해 주세요.';
+      yearError.hidden = false;
+      shakeEl(year);
+      year.focus();
+      return;
+    }
+    year.removeAttribute('aria-invalid');
+    yearError.hidden = true;
     state.org = org.value.trim();
-    state.orgYear = year.value;
+    state.orgYear = yv;
     state.page = 1;
     renderFilters();
     syncURL();
@@ -583,6 +618,7 @@ async function renderOrgHits() {
 function render() {
   syncBands();
   picks.hidden = searching() || state.page !== 1;
+  if (!searching()) setSearchLoading(false);
   renderOrgHits();
   const visible = renderList();
   byId('empty').hidden = visible === null || visible !== 0;
@@ -635,7 +671,7 @@ function renderBrowseList() {
   const shown = ordered.slice(0, state.page * PAGE);
   renderRows(shown);
   const total = facets?.total ?? ordered.length;
-  countLine.textContent = shown.length.toLocaleString('ko-KR') + '명';
+  rollTo(countLine, shown.length.toLocaleString('ko-KR') + '명');
   countNote.textContent = `추천 목록 ${ordered.length.toLocaleString('ko-KR')}명 중 · 전체 ${total.toLocaleString('ko-KR')}명`;
   const left = ordered.length - shown.length;
   more.hidden = left <= 0;
@@ -662,19 +698,21 @@ function renderSearchList() {
     });
   }
   if (!searchResult) {
+    setSearchLoading(true);
     countLine.textContent = '검색 중';
     countNote.textContent = '';
-    list.replaceChildren();
+    list.innerHTML = skelList(5);
     more.hidden = true;
     load(loadNote, '검색 목록을 불러오고 있습니다.');
     return null;
   }
+  setSearchLoading(false);
   const rows = searchResult.items.map(({row, points}) => ({ ...rowFromIndex(row), score: Number(points) }));
   const ordered = sortRows(rows);
   const shown = ordered.slice(0, state.page * PAGE);
   renderRows(shown);
   const total = facets?.total ?? index.meta?.total ?? 0;
-  countLine.textContent = ordered.length.toLocaleString('ko-KR') + '명';
+  rollTo(countLine, ordered.length.toLocaleString('ko-KR') + '명');
   countNote.textContent = `표시 중 · 전체 ${total.toLocaleString('ko-KR')}명`;
   more.hidden = ordered.length <= shown.length;
   more.textContent = `다음 인물 보기 (${Math.min(PAGE, Math.max(ordered.length - shown.length, 0))}명)`;
@@ -704,6 +742,13 @@ function renderRows(items) {
   const watched = new Set(readWatch().map((row) => row.id));
   for (const item of items) fragment.append(renderRow(item, watched));
   list.replaceChildren(fragment);
+  refreshBlur(list);
+}
+
+/* §32-8 버튼 안 로딩 — 검색 색인을 받는 동안 찾기 버튼 안에서 스피너가 돈다. */
+function setSearchLoading(on) {
+  const btn = form?.querySelector('.gosearch-go');
+  if (btn) btnLoading(btn, on);
 }
 
 function renderRow(item, watched) {
@@ -715,6 +760,7 @@ function renderRow(item, watched) {
   if (item.photo) {
     const img = element('img');
     img.src = item.photo; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+    img.setAttribute('data-lds-blur', ''); // §32-10
     img.addEventListener('error', () => img.remove(), { once: true });
     photo.append(img);
   }
@@ -741,6 +787,7 @@ function renderRow(item, watched) {
     const now = toggleWatch({ id: item.id, name: item.name, description: item.role, photo: item.photo });
     star.setAttribute('aria-pressed', String(now));
     star.setAttribute('aria-label', item.name + (now ? ' 좋아요 해제' : ' 좋아요'));
+    if (now) heartFor(star, { size: 64 }); // §32-1 하트 터부리기 — 켤 때만
     renderFilters();
   });
   act.append(atlas, star);
@@ -866,6 +913,12 @@ function bindChrome() {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     clearTimeout(timer);
+    if (!query.value.trim()) {
+      /* §32-4 흔들어 알리기 — 빈 검색어 */
+      shakeEl(form.querySelector('.gosearch') || query);
+      query.focus();
+      return;
+    }
     state.q = query.value.trim().slice(0, 120);
     state.details = false;
     state.page = 1;
@@ -940,7 +993,12 @@ function bindChrome() {
     document.body.style.overflow = '';
   };
   byId('filter-open').addEventListener('click', openSheet);
-  byId('apply-filters').addEventListener('click', closeSheet);
+  const applyFilters = byId('apply-filters');
+  applyFilters.addEventListener('click', () => {
+    /* §32-9 체크로 끝내기 — 적용을 마쳤다는 체크를 보여 주고 시트를 닫는다 */
+    btnDone(applyFilters, { resetAfter: 1400 });
+    setTimeout(closeSheet, 380);
+  });
   sheet.addEventListener('click', (event) => {
     if (event.target.hasAttribute('data-close')) closeSheet();
   });
@@ -956,6 +1014,9 @@ function bindChrome() {
     renderFilters();
     render();
   });
+
+  /* §32-7 당기면 늘어나기 — 맨 위에서 당기면 목록·집계를 다시 받아 그린다 */
+  bindPullDoc(refreshDirectory);
 }
 
 init();

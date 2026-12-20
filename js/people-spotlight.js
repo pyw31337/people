@@ -17,6 +17,7 @@ function portrait(person) {
     img.alt = '';
     img.loading = 'lazy';
     img.decoding = 'async';
+    img.setAttribute('data-lds-blur', ''); // §32-10 흐림에서 선명하게
     img.src = person.photo_url;
     img.addEventListener('error', () => img.remove(), { once: true });
     frame.append(img);

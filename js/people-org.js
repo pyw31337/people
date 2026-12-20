@@ -1,5 +1,5 @@
 /* 기업·단체 상세 — 소속 인물 타임라인과 사명·대표 변천(위키백과·DART 연계). */
-import { element, getJSON, link, monogram, profileURL } from './people-common.js';
+import { bindPullDoc, element, getJSON, link, monogram, profileURL, skel } from './people-common.js';
 
 const app = document.getElementById('org-app');
 const params = new URLSearchParams(location.search);
@@ -172,6 +172,9 @@ function fail(message) {
     link('기업·단체 목록으로', 'orgs.html', 'inline-link'));
 }
 
+/* §32-6 뼈대 먼저 보이기 · §32-7 당기면 늘어나기 */
+app.innerHTML = skel(4, { avatar: true });
+bindPullDoc(() => location.reload());
 if (!/^org-[0-9a-f]{12}$/.test(id)) {
   fail('주소에 조직 ID가 없습니다.');
 } else {

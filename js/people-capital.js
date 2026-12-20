@@ -3,7 +3,7 @@
    profiles whose identity matched. Percentages and amounts are absent because
    they are not collected yet, and the page says so. */
 import {
-  avatar, consumeLoginFragment, element, getJSON, icon, infoTip, ldsDate, link, loadSite, profileURL, renderAccount, sourceLink
+  avatar, bindPullDoc, consumeLoginFragment, element, getJSON, icon, infoTip, ldsDate, link, loadSite, profileURL, refreshBlur, renderAccount, rollNumbers, rollTo, skel, skelList, sourceLink
 } from './people-common.js';
 
 const byId = (id) => document.getElementById(id);
@@ -159,7 +159,8 @@ function paintList() {
   const list = byId('cap-list');
   list.replaceChildren(...filtered.slice(0, shown).map(companyRow));
   if (!filtered.length) list.append(element('p', '조건에 맞는 기업이나 임원이 없습니다.', 'quiet'));
-  byId('cap-count').textContent = `${num(filtered.length)}곳 · 공시 ${num(filtered.reduce((sum, row) => sum + row.records, 0))}건`;
+  rollTo(byId('cap-count'), `${num(filtered.length)}곳 · 공시 ${num(filtered.reduce((sum, row) => sum + row.records, 0))}건`);
+  refreshBlur(list);
   const more = byId('cap-more');
   more.hidden = filtered.length <= shown;
   more.textContent = `기업 더 보기 (${num(Math.max(filtered.length - shown, 0))}곳)`;
@@ -180,7 +181,9 @@ function paintTotals() {
   const box = byId('cap-totals');
   const cell = (value, label, note) => {
     const div = element('div');
-    div.append(element('b', value, 'num'), element('span', label));
+    const b = element('b', value, 'num');
+    b.setAttribute('data-roll', String(value)); // §32-5 숫자 굴리기
+    div.append(b, element('span', label));
     if (note) div.append(element('span', note, 'stat-note'));
     return div;
   };
@@ -190,6 +193,7 @@ function paintTotals() {
     cell(num(totals.holders) + '명', '지분 보유자', '보고서 기준'),
     cell(won(totals.value_krw), '평가액 합계', totals.price_date ? '상위 보유자 · 종가 ' + dOnly(totals.price_date) : '상위 보유자 기준')
   );
+  rollNumbers(box);
   /* 직책 분포만 문장으로 남기고, 기준일·출처·평가 방식은 (i) 뒤로 옮긴다. */
   const roleLine = (data.roles || []).length
     ? '직책 분포 ' + data.roles.slice(0, 5).map(([role, count]) => `${role} ${num(count)}`).join(' · ')
@@ -234,7 +238,8 @@ function paintHoldings() {
   const rows = holders.slice(0, holdShown);
   list.replaceChildren(...rows.map(holderRow));
   if (!rows.length) list.append(element('li', '조건에 맞는 지분 기록이 없습니다.', 'quiet'));
-  byId('hold-count').textContent = `${num(holders.length)}명 · 평가액 ${won(holders.reduce((sum, row) => sum + row.value, 0))}`;
+  rollTo(byId('hold-count'), `${num(holders.length)}명 · 평가액 ${won(holders.reduce((sum, row) => sum + row.value, 0))}`);
+  refreshBlur(list);
   const more = byId('hold-more');
   more.hidden = holders.length <= holdShown;
   more.textContent = `지분 보유자 더 보기 (${num(Math.max(holders.length - holdShown, 0))}명)`;
@@ -447,9 +452,12 @@ function paintCareerTotals() {
   ];
   box.replaceChildren(...items.map(([value, label, note]) => {
     const cell = element('div');
-    cell.append(element('b', value, 'num'), element('span', label), element('span', note, 'stat-note'));
+    const b = element('b', value, 'num');
+    b.setAttribute('data-roll', String(value));
+    cell.append(b, element('span', label), element('span', note, 'stat-note'));
     return cell;
   }));
+  rollNumbers(box);
 }
 
 function paintCareers() {
@@ -460,6 +468,12 @@ function paintCareers() {
 async function init() {
   consumeLoginFragment();
   renderAccount(byId('account'));
+  /* §32-6 뼈대 먼저 보이기 */
+  byId('cap-hold-top').innerHTML = skelList(4);
+  byId('cap-hold-companies').innerHTML = skel(3, { title: false });
+  byId('cap-list').innerHTML = skel(3, { title: false });
+  /* §32-7 당기면 늘어나기 */
+  bindPullDoc(() => location.reload());
   try {
     const [, capital, careers] = await Promise.all([
       loadSite(), getJSON('data/capital.json'), getJSON('data/careers.json').catch(() => null)
