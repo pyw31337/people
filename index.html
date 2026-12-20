@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="css/lets-design-system.css?v=__BUILD__">
   <link rel="stylesheet" href="css/people.css?v=__BUILD__">
   <title>오늘 · 렛츠피플</title>
+  <link rel="stylesheet" href="css/people-explore.css?v=__BUILD__">
   <script type="module" src="js/people-today.js?v=__BUILD__"></script>
+  <script type="module" src="js/people-weave-home.js?v=__BUILD__"></script>
   <script>
     window.__errors = [];
     addEventListener('error', (event) => window.__errors.push(String(event.message)));
@@ -132,6 +134,29 @@
       <div class="insight-grid" id="insight-grid"></div>
     </section>
 
+    <section class="weave-band" id="weave-ties" aria-labelledby="weave-ties-heading" hidden>
+      <p class="eyebrow">관계 관점 1 · 접점</p>
+      <h2 id="weave-ties-heading" class="portal-title">함께 겹치는 접점이 많은 사람들</h2>
+      <p class="weave-lead">같은 연수원·학과·정당·직위·단체·기관·수상·작품 가운데 서로 다른 종류의 접점을 두 곳, 세 곳 이상 함께 가진 사람들입니다. 묶음을 눌러 모두 모아 봅니다.</p>
+      <div class="weave-tabs" id="weave-ties-tabs" role="group" aria-label="접점 수"></div>
+      <ul class="weave-list" id="weave-ties-list"></ul>
+    </section>
+
+    <section class="weave-band" id="weave-shelves" aria-labelledby="weave-shelves-heading" hidden>
+      <p class="eyebrow">관계 관점 2 · 기관·단체·경력</p>
+      <h2 id="weave-shelves-heading" class="portal-title">같은 곳을 거친 사람들</h2>
+      <p class="weave-lead">이력과 경력, 소속 기관, 단체·학회 회원, 상, 팀으로 묶었습니다. 이름을 누르면 프로필로, 묶음을 누르면 사람 전체로 이어집니다.</p>
+      <div class="weave-tabs" id="weave-shelf-tabs" role="group" aria-label="묶음 종류"></div>
+      <ul class="weave-list" id="weave-shelf-list"></ul>
+    </section>
+
+    <section class="weave-band weave-news" id="weave-news" aria-labelledby="weave-news-heading" hidden>
+      <p class="eyebrow">관계 관점 3 · 렛츠뉴스</p>
+      <h2 id="weave-news-heading" class="portal-title">오늘의 화제 인물을 관계로 엮어 읽기</h2>
+      <p class="weave-lead">렛츠뉴스가 센 오늘의 화제 인물이 어떤 사람들과 어디서 이어지는지, 같은 직위·기관·연수원으로 묶었습니다. 사건 보도는 렛츠뉴스 인물 페이지에서 이어 읽습니다.</p>
+      <ul class="weave-list" id="weave-news-list"></ul>
+    </section>
+
     <section class="portal-band" aria-labelledby="portal-heading">
       <p class="eyebrow">이어 읽기</p>
       <h2 id="portal-heading" class="portal-title">사람에서 관계로, 관계에서 지분으로</h2>
@@ -151,6 +176,10 @@
         <a href="politics.html">
           <b>정치 · 여론</b>
           <span class="portal-sub">국정운영 평가 · 역대 대통령 비교 · 대선 적합도 · 국회의원 입법·표결·재산</span>
+        </a>
+        <a href="explore.html?k=type&amp;g=career_path">
+          <b>모아보기</b>
+          <span class="portal-sub">경력 경로 · 기관 · 직위 · 정당 · 동문 · 출신 지역별로 사람을 모아 봅니다</span>
         </a>
         <a href="crime.html">
           <b>사건 기록</b>

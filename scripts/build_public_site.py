@@ -2034,6 +2034,144 @@ def write_bio_events(output, profiles, aliases):
     return len(merged)
 
 
+EXPLORE_KIND_LABEL = {"training": "연수원", "dept": "학과", "cohort": "입학 동기", "party": "정당", "award": "수상", "team": "팀",
+                      "member": "단체 회원", "office": "직위", "org": "기관", "role": "역할", "career_path": "경력 경로", "work": "작품"}
+TIE_KINDS = tuple(EXPLORE_KIND_LABEL)
+
+
+def explore_report(group_index, profiles, rank, trending_ids, work_titles):
+    """메인 화면 「다양한 관계로 엮어 보기」 자료(data/explore.json).
+
+    접점 = 같은 연수원·학과·입학 동기·정당·수상·팀·단체·직위·기관·역할·경력 경로·작품(2~40명 규모의 묶음만).
+    서로 다른 종류의 접점을 2곳 이상 함께 가진 사람들만 묶고, 숫자는 원장에서 센 값 그대로 둔다.
+    """
+    def keep(pid):
+        return pid in profiles
+
+    groups = {}
+    for kind in TIE_KINDS:
+        for row in group_index.get(kind) or []:
+            ids = [m["id"] for m in row["members"] if keep(m["id"])]
+            if len(ids) >= 2:
+                groups[(kind, row["group"])] = (ids, row["count"])
+    # 사람 쌍별 공유 묶음
+    shared = collections.defaultdict(set)
+    for key, (ids, _count) in groups.items():
+        if len(ids) > 40:
+            continue
+        ids = sorted(set(ids))
+        for i, a in enumerate(ids):
+            for b in ids[i + 1:]:
+                shared[(a, b)].add(key)
+    def distinct(keys):
+        # 같은 직위가 office·role 두 묶음으로 잡힌 것은 한 접점으로 센다
+        return sorted({(k, l) for k, l in keys if not (k == "role" and ("office", l) in keys)})
+    by_people = {}
+    for (a, b), keys in shared.items():
+        keys = distinct(keys)
+        if len({k for k, _ in keys}) < 2:
+            continue
+        by_people.setdefault(frozenset(keys), set()).update((a, b))
+
+    def korean(pid):
+        person = profiles[pid]
+        # country 칸은 믿을 수 없어(외국 인물도 '대한민국'으로 찍힌 경우가 있다) 설명문의 국적 표현으로 가른다
+        text = (person.get("description") or "") + " " + (person.get("primary_role") or "")
+        return bool(re.search(r"한국|대한민국|국회의원|서울|부산", text)) and not re.search(r"북한|조선민주주의|중화|일본|미국|영국|프랑스|독일|러시아|중국", text[:30])
+
+    entries = []
+    for signature, people in by_people.items():
+        people = sorted(people, key=lambda x: rank.get(x, 10**9))
+        entries.append({"strength": len({k for k, _ in signature}), "keys": sorted(signature), "people": people,
+                        "ko": sum(korean(x) for x in people) * 2 >= len(people)})
+    best = {}
+    for e in entries:
+        mark = tuple(sorted(e["people"]))
+        if mark not in best or (e["strength"], len(e["keys"])) > (best[mark]["strength"], len(best[mark]["keys"])):
+            best[mark] = e
+    entries = list(best.values())
+    for e in entries:
+        e["score"] = (e["ko"], e["strength"], len(e["people"]), -min(rank.get(x, 10**9) for x in e["people"]))
+    entries.sort(key=lambda e: e["score"], reverse=True)
+
+    def pick(rows, limit, per_person=2, per_group=3):
+        used, labels, out = collections.Counter(), collections.Counter(), []
+        for e in rows:
+            if any(used[x] >= per_person for x in e["people"][:6]) or any(labels[k] >= per_group for k in e["keys"]):
+                continue
+            used.update(e["people"][:6])
+            labels.update(e["keys"])
+            out.append(e)
+            if len(out) >= limit:
+                break
+        return out
+
+    def card(e):
+        works_in = [l for k, l in e["keys"] if k == "work"]
+        out = [{"kind": k, "label": label, "count": groups[(k, label)][1]} for k, label in e["keys"] if k != "work"]
+        if works_in:
+            titles = [work_titles[w] for w in works_in if w in work_titles]
+            out.append({"kind": "work", "label": f"함께한 작품 {len(works_in)}편", "count": len(works_in), "detail": titles[:3]})
+        return {"strength": e["strength"], "people": [{"id": x, "name": profiles[x]["name"]} for x in e["people"][:12]],
+                "total": len(e["people"]), "groups": out}
+    triple = pick([e for e in entries if e["strength"] >= 3], 12)
+    double = pick([e for e in entries if e["strength"] == 2 and len(e["people"]) >= 3], 18) \
+        + pick([e for e in entries if e["strength"] == 2 and len(e["people"]) == 2], 12)
+    ties = [card(e) for e in triple + double]
+
+    def members(ids, limit=6):
+        return [{"id": x, "name": profiles[x]["name"]} for x in sorted(set(ids), key=lambda y: rank.get(y, 10**9))[:limit]]
+    shelves = []
+    def shelf(key, title, kind, lo, hi, limit, skip=()):
+        rows = [r for r in group_index.get(kind) or [] if lo <= r["count"] <= hi and r["group"] not in skip]
+        rows.sort(key=lambda r: -r["count"])
+        items = [{"label": r["group"], "count": r["count"], "members": members([m["id"] for m in r["members"] if keep(m["id"])])}
+                 for r in rows[:limit]]
+        if items:
+            shelves.append({"key": key, "title": title, "kind": kind, "items": items})
+    shelf("career", "이력 경로로 묶인 사람들", "career_path", 1, 10**6, 6)
+    shelf("org", "같은 기관을 거친 사람들", "org", 8, 600, 10)
+    shelf("society", "같은 단체·학회 회원", "member", 12, 400, 8)
+    shelf("training", "연수원·학과로 묶인 사람들", "dept", 4, 100, 6)
+    shelf("honor", "같은 상을 받은 사람들", "award", 8, 200, 6)
+    shelf("team", "같은 팀·대표팀", "team", 20, 2000, 6, skip={"대한민국"})
+    # 화제 인물 × 접점(렛츠뉴스 연결)
+    trending_ids = [x for x in trending_ids if keep(x)]
+    news_ties = []
+    where = collections.defaultdict(list)
+    for (kind, label), (ids, count) in groups.items():
+        if count <= 800 and kind != "work":
+            for x in ids:
+                where[x].append((kind, label, count))
+    for pid in trending_ids:
+        mine = sorted(where.get(pid, []), key=lambda g: (g[2] < 3, g[2]))
+        cards = []
+        for kind, label, count in mine:
+            if not (3 <= count <= 120) or len(cards) >= 3 or (kind == "role" and ("office", label, count) in mine):
+                continue
+            others = [m["id"] for m in group_index_lookup(group_index, kind, label) if m["id"] != pid and keep(m["id"])]
+            if others:
+                cards.append({"kind": kind, "label": label, "count": count, "members": members(others, 5)})
+        peers = []
+        for other in trending_ids:
+            if other == pid:
+                continue
+            common = [(k, l, c) for (k, l, c) in mine if other in groups[(k, l)][0]]
+            if common:
+                common.sort(key=lambda g: g[2])
+                peers.append({"id": other, "name": profiles[other]["name"], "groups": [{"kind": k, "label": l, "count": c} for k, l, c in common[:2]]})
+        if cards or peers:
+            news_ties.append({"id": pid, "name": profiles[pid]["name"], "groups": cards, "peers": peers[:4]})
+    return {"kinds": EXPLORE_KIND_LABEL, "ties": ties, "shelves": shelves, "news": news_ties}
+
+
+def group_index_lookup(group_index, kind, label):
+    for row in group_index.get(kind) or []:
+        if row["group"] == label:
+            return row["members"]
+    return []
+
+
 def photo_lookup(output, profiles):
     """wd:Q… -> 사진 주소. 프로필 사진이 없는 현직 국회의원은 공식 사진(data/photos/politicians)을 배포본에 복사해 쓴다."""
     out, folder = {}, ROOT / "data" / "photos" / "politicians"
@@ -3200,7 +3338,7 @@ def build(output, commit, spotlight=True, quick=False):
     # the commit keeps a fresh HTML document from pairing with stale scripts.
     _mark("pages")
     version = commit[:12]
-    for name in ("index.html", "person.html", "work.html", "404.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "crime.html"):
+    for name in ("index.html", "person.html", "work.html", "404.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "crime.html", "explore.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
@@ -3219,7 +3357,7 @@ def build(output, commit, spotlight=True, quick=False):
         path.write_text(html, encoding="utf-8")
         static_urls.append(canonical)
     static_urls.append(SITE_URL + "work.html")
-    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html", "crime.html"):
+    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html", "crime.html", "explore.html"):
         static_urls.append(SITE_URL + name)
     name_count = collections.Counter(person.get("name") for person in profiles.values())
     for pid, person in sorted(profiles.items()):
@@ -3236,11 +3374,11 @@ def build(output, commit, spotlight=True, quick=False):
     # search-index.json은 묵은 스냅샷을 복사하지 않는다 — 아래 검색 색인 단계에서
     # 본문 검색과 같은 인물 목록으로 새로 만든다.
     (output / "css").mkdir(exist_ok=True)
-    for name in ("lets-design-system.css", "people.css", "mobile-320-p1p2.css", "people-crime.css", "people-mnav.css"):
+    for name in ("lets-design-system.css", "people.css", "mobile-320-p1p2.css", "people-crime.css", "people-explore.css", "people-mnav.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-me-ext.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-explore.js", "people-weave.js", "people-weave-home.js", "people-me-ext.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
@@ -3352,6 +3490,11 @@ def build(output, commit, spotlight=True, quick=False):
                                              "members": list(linked.values())})
     emit(output, "data/people_clusters.json", public_clusters)
     emit(output, "data/people_groups.json", {"kinds": group_index})
+    _rank = {person["id"]: index for index, person in enumerate(ranked)}
+    _trend_path = DATA / "trending_people.json"
+    _trend = json.loads(_trend_path.read_text(encoding="utf-8")) if _trend_path.exists() else []
+    _trend_ids = [row["id"] for row in (_trend.get("people") if isinstance(_trend, dict) else _trend) or [] if isinstance(row, dict) and row.get("id")]
+    emit(output, "data/explore.json", explore_report(group_index, profiles, _rank, _trend_ids, {w["id"]: w.get("title") for w in works if w.get("title")}))
     holdings_path = DATA / "capital_holdings.json"
     capital = capital_report(catalog_snapshot, catalog_bridge, profiles, aliases,
                              holdings=load(holdings_path) if holdings_path.exists() else {}, dart_links=dart_links)
