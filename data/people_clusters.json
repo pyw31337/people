@@ -1,24 +1,24 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-20T23:09:28.620539+09:00",
-  "total_people": 120284,
+  "generated_at": "2026-12-21T08:02:11.443849+09:00",
+  "total_people": 120285,
   "with_photo_count": 9972,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
   "domain_breakdown": {
     "writers_screenplay": 1430,
     "showrunners_pds": 1934,
-    "culture": 14665,
+    "culture": 14667,
     "broadcasters_mcs": 1439,
     "politics_policy": 18514,
     "science_nobel": 678,
     "corporate": 3342,
     "medical_professionals": 1468,
-    "public": 47554,
+    "public": 47557,
     "political": 20120,
     "sports": 2979,
-    "science": 2625,
-    "legal": 2161,
+    "science": 2624,
+    "legal": 2158,
     "business": 1030,
     "academic": 189,
     "medical": 156
@@ -2752,7 +2752,7 @@
           "id": "wd-Q13452254",
           "name": "김광수 (교수)",
           "category": "science",
-          "role": "생물학자, 연구원",
+          "role": "연구원",
           "org": "하버드 대학교",
           "photo": ""
         },
@@ -4488,7 +4488,7 @@
           "id": "wd-Q799712",
           "name": "배병우",
           "category": "science_nobel",
-          "role": "사진가, 대학 교수",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -8830,8 +8830,8 @@
           "id": "wd-Q8057843",
           "name": "장영태",
           "category": "science",
-          "role": "화학자, 연구원",
-          "org": "싱가포르 국립 대학, National University of Singapore Faculty of Science",
+          "role": "연구원",
+          "org": "National University of Singapore Faculty of Science",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Young-Tae_Chang_%EC%9E%A5%EC%98%81%ED%83%9C.jpg?width=320"
         },
         {
@@ -10414,7 +10414,7 @@
           "id": "wd-Q2598021",
           "name": "황준묵",
           "category": "science_nobel",
-          "role": "수학자, 대학 교수",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hwang_Jun-muk.jpg?width=320"
         },
@@ -10422,7 +10422,7 @@
           "id": "wd-Q2536660",
           "name": "김위찬",
           "category": "science_nobel",
-          "role": "경제학자, 대학 교수",
+          "role": "대학 교수",
           "org": "미시간 대학교",
           "photo": ""
         },
@@ -14256,7 +14256,7 @@
           "id": "wd-Q2536660",
           "name": "김위찬",
           "category": "science_nobel",
-          "role": "경제학자, 대학 교수",
+          "role": "대학 교수",
           "org": "미시간 대학교",
           "photo": ""
         },
@@ -18044,8 +18044,8 @@
           "id": "wd-Q11266650",
           "name": "이종원",
           "category": "science_nobel",
-          "role": "정치학자, 역사가",
-          "org": "도호쿠 대학, 릿쿄 대학",
+          "role": "대학 교수",
+          "org": "릿쿄 대학",
           "photo": ""
         },
         {
@@ -18274,8 +18274,8 @@
           "id": "wd-Q6450012",
           "name": "곽경섭",
           "category": "science_nobel",
-          "role": "학자, 전기공학자",
-          "org": "Hughes Communications, 인하대학교",
+          "role": "대학 교수",
+          "org": "인하대학교",
           "photo": ""
         },
         {
@@ -22790,7 +22790,7 @@
           "id": "wd-Q12625846",
           "name": "황선혜",
           "category": "science_nobel",
-          "role": "대학 교수, 문학자",
+          "role": "대학 교수",
           "org": "숙명여자대학교",
           "photo": ""
         },
@@ -29706,7 +29706,7 @@
           "id": "wd-Q484216",
           "name": "나훈아",
           "category": "showrunners_pds",
-          "role": "가수",
+          "role": "가수, 영화 배우",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%82%98%ED%9B%88%EC%95%84_%EC%BD%98%EC%84%9C%ED%8A%B8_%ED%9B%84%EA%B8%B0.jpg?width=320"
         },
@@ -32832,8 +32832,8 @@
           "id": "wd-Q11487592",
           "name": "장용철",
           "category": "science",
-          "role": "학자, 연구원",
-          "org": "무로란 공업대학, 센트럴 플로리다 대학교",
+          "role": "연구원",
+          "org": "무로란 공업대학",
           "photo": ""
         },
         {
@@ -33306,7 +33306,7 @@
           "id": "wd-Q6362166",
           "name": "신강근",
           "category": "science_nobel",
-          "role": "과학자, 대학 교수",
+          "role": "대학 교수",
           "org": "미시간 대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KangShinImg.gif?width=320"
         },
@@ -36780,7 +36780,7 @@
           "id": "wd-Q196073",
           "name": "임형주",
           "category": "culture",
-          "role": "가수, 오페라 가수",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Popera_Tenor_Singer_Lim_Hyung-joo_%EC%9E%84%ED%98%95%EC%A3%BC.jpg?width=320"
         },
@@ -37640,8 +37640,8 @@
           "id": "wd-Q15995240",
           "name": "김성호",
           "category": "science_nobel",
-          "role": "crystallographer, biophysicist",
-          "org": "매사추세츠 공과대학교, 캘리포니아 대학교 버클리",
+          "role": "대학 교수",
+          "org": "매사추세츠 공과대학교",
           "photo": ""
         },
         {
@@ -40704,8 +40704,8 @@
           "id": "wd-Q5962488",
           "name": "신현송",
           "category": "science_nobel",
-          "role": "경제학자, 대학 교수",
-          "org": "프린스턴 대학교, 사우샘프턴 대학교",
+          "role": "대학 교수",
+          "org": "런던 정치경제대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hyun_Song_Shin%2C_deputy_del_Banco_de_Pagos_Internacionales_-_D%C3%ADa_2_-_3era_reuni%C3%B3n_de_ministros_de_Finanzas_y_Presidentes_de_Bancos_Centrales_%28cropped%29.jpg?width=320"
         },
         {
@@ -40939,7 +40939,7 @@
         {
           "id": "wd-Q10559428",
           "name": "김정한",
-          "category": "science",
+          "category": "public",
           "role": "수학자",
           "org": "연세대학교",
           "photo": ""
@@ -42222,8 +42222,8 @@
           "id": "wd-Q6450012",
           "name": "곽경섭",
           "category": "science_nobel",
-          "role": "학자, 전기공학자",
-          "org": "Hughes Communications, 인하대학교",
+          "role": "대학 교수",
+          "org": "인하대학교",
           "photo": ""
         },
         {
@@ -43016,8 +43016,8 @@
           "id": "wd-Q12601620",
           "name": "석주선",
           "category": "science_nobel",
-          "role": "folklorist, 대학 교수",
-          "org": "동덕여자대학교, 단국대학교",
+          "role": "대학 교수",
+          "org": "세종대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%84%9D%EC%A3%BC%EC%84%A0_%EC%84%A0%EC%83%9D.jpg?width=320"
         },
         {
@@ -57840,7 +57840,7 @@
           "id": "wd-Q799712",
           "name": "배병우",
           "category": "science_nobel",
-          "role": "사진가, 대학 교수",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -63292,8 +63292,8 @@
           "id": "wd-Q12613065",
           "name": "이항녕",
           "category": "science_nobel",
-          "role": "대학 교수, 법학자",
-          "org": "동아대학교, 고려대학교",
+          "role": "대학 교수",
+          "org": "동아대학교",
           "photo": ""
         },
         {
@@ -66652,8 +66652,8 @@
           "id": "wd-Q15995240",
           "name": "김성호",
           "category": "science_nobel",
-          "role": "crystallographer, biophysicist",
-          "org": "매사추세츠 공과대학교, 캘리포니아 대학교 버클리",
+          "role": "대학 교수",
+          "org": "매사추세츠 공과대학교",
           "photo": ""
         },
         {
@@ -70713,6 +70713,124 @@
       ]
     },
     {
+      "cluster": "샌프란시스코",
+      "count": 14,
+      "members": [
+        {
+          "id": "wd-Q19837",
+          "name": "스티브 잡스",
+          "category": "showrunners_pds",
+          "role": "디자이너, 총괄 프로듀서",
+          "org": "애플, 픽사",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Steve_Jobs_Headshot_2010-CROP2.jpg?width=320"
+        },
+        {
+          "id": "wd-Q43203",
+          "name": "클린트 이스트우드",
+          "category": "showrunners_pds",
+          "role": "영화 프로듀서, 영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Clint_Eastwood_at_2010_New_York_Film_Festival.jpg?width=320"
+        },
+        {
+          "id": "wd-Q180919",
+          "name": "내털리 우드",
+          "category": "culture",
+          "role": "영화 배우, 아역 배우",
+          "org": "워너 브로스",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Natalie_Wood_Allan_Warren.jpg?width=320"
+        },
+        {
+          "id": "wd-Q212659",
+          "name": "모니카 르윈스키",
+          "category": "corporate",
+          "role": "social psychologist, 사업가",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/MonicaLewinsky-byPhilipRomano.jpg?width=320"
+        },
+        {
+          "id": "wd-Q1677099",
+          "name": "잭 라랜",
+          "category": "corporate",
+          "role": "사업가",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jack_LaLanne.jpg?width=320"
+        },
+        {
+          "id": "wd-Q44473",
+          "name": "O. J. 심프슨",
+          "category": "culture",
+          "role": "American football player, 영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/O.J._Simpson_1990_%C2%B7_DN-ST-91-03444_crop.JPEG?width=320"
+        },
+        {
+          "id": "wd-Q243969",
+          "name": "고든 무어",
+          "category": "corporate",
+          "role": "글로벌 인물",
+          "org": "캘리포니아 대학교 버클리",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Former_Intel_CEO_Gordon_Moore_in_his_cubicle.jpg?width=320"
+        },
+        {
+          "id": "wd-Q233911",
+          "name": "제시카",
+          "category": "corporate",
+          "role": "글로벌 인물",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jessica_Jung_W_Korea_October_2024.jpg?width=320"
+        },
+        {
+          "id": "wd-Q464623",
+          "name": "정수정",
+          "category": "culture",
+          "role": "영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Krystal_in_2026.png?width=320"
+        },
+        {
+          "id": "wd-Q236355",
+          "name": "티파니 영",
+          "category": "corporate",
+          "role": "글로벌 인물",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pelham_Bay_Park-bound_R142A_6_train_arriving_at_Buhre_Av.jpg?width=320"
+        },
+        {
+          "id": "wd-Q879247",
+          "name": "비즈 스톤",
+          "category": "corporate",
+          "role": "크리에이티브 디렉터, 사업가",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Biz_Stone_2025.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12592896",
+          "name": "데이비드 오",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%28DAVID_OH%28%EB%8D%B0%EC%9D%B4%EB%B9%84%EB%93%9C_%EC%98%A4%29%29_Free_Hug%28%ED%94%84%EB%A6%AC%ED%97%88%EA%B7%B8%29_Campaign_Teaser.jpg?width=320"
+        },
+        {
+          "id": "wd-Q113490295",
+          "name": "김나윤",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q136749973",
+          "name": "Kim Nayoon",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "군포시",
       "count": 14,
       "members": [
@@ -71297,116 +71415,6 @@
           "name": "현근택",
           "category": "politics_policy",
           "role": "변호사, 정치인",
-          "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "샌프란시스코",
-      "count": 13,
-      "members": [
-        {
-          "id": "wd-Q19837",
-          "name": "스티브 잡스",
-          "category": "showrunners_pds",
-          "role": "디자이너, 총괄 프로듀서",
-          "org": "애플, 픽사",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Steve_Jobs_Headshot_2010-CROP2.jpg?width=320"
-        },
-        {
-          "id": "wd-Q43203",
-          "name": "클린트 이스트우드",
-          "category": "showrunners_pds",
-          "role": "영화 프로듀서, 영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Clint_Eastwood_at_2010_New_York_Film_Festival.jpg?width=320"
-        },
-        {
-          "id": "wd-Q180919",
-          "name": "내털리 우드",
-          "category": "culture",
-          "role": "영화 배우, 아역 배우",
-          "org": "워너 브로스",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Natalie_Wood_Allan_Warren.jpg?width=320"
-        },
-        {
-          "id": "wd-Q212659",
-          "name": "모니카 르윈스키",
-          "category": "corporate",
-          "role": "social psychologist, 사업가",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/MonicaLewinsky-byPhilipRomano.jpg?width=320"
-        },
-        {
-          "id": "wd-Q1677099",
-          "name": "잭 라랜",
-          "category": "corporate",
-          "role": "사업가",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jack_LaLanne.jpg?width=320"
-        },
-        {
-          "id": "wd-Q44473",
-          "name": "O. J. 심프슨",
-          "category": "culture",
-          "role": "American football player, 영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/O.J._Simpson_1990_%C2%B7_DN-ST-91-03444_crop.JPEG?width=320"
-        },
-        {
-          "id": "wd-Q243969",
-          "name": "고든 무어",
-          "category": "corporate",
-          "role": "글로벌 인물",
-          "org": "캘리포니아 대학교 버클리",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Former_Intel_CEO_Gordon_Moore_in_his_cubicle.jpg?width=320"
-        },
-        {
-          "id": "wd-Q233911",
-          "name": "제시카",
-          "category": "corporate",
-          "role": "글로벌 인물",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jessica_Jung_W_Korea_October_2024.jpg?width=320"
-        },
-        {
-          "id": "wd-Q464623",
-          "name": "정수정",
-          "category": "culture",
-          "role": "영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Krystal_in_2026.png?width=320"
-        },
-        {
-          "id": "wd-Q236355",
-          "name": "티파니 영",
-          "category": "corporate",
-          "role": "글로벌 인물",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pelham_Bay_Park-bound_R142A_6_train_arriving_at_Buhre_Av.jpg?width=320"
-        },
-        {
-          "id": "wd-Q879247",
-          "name": "비즈 스톤",
-          "category": "corporate",
-          "role": "크리에이티브 디렉터, 사업가",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Biz_Stone_2025.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12592896",
-          "name": "데이비드 오",
-          "category": "culture",
-          "role": "가수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%28DAVID_OH%28%EB%8D%B0%EC%9D%B4%EB%B9%84%EB%93%9C_%EC%98%A4%29%29_Free_Hug%28%ED%94%84%EB%A6%AC%ED%97%88%EA%B7%B8%29_Campaign_Teaser.jpg?width=320"
-        },
-        {
-          "id": "wd-Q136749973",
-          "name": "Kim Nayoon",
-          "category": "culture",
-          "role": "가수",
           "org": "",
           "photo": ""
         }
@@ -77900,7 +77908,7 @@
           "id": "wd-Q10855896",
           "name": "김진의",
           "category": "science_nobel",
-          "role": "물리학자, 이론물리학자",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KimJE.JPG?width=320"
         },
