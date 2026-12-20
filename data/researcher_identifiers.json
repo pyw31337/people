@@ -53,12 +53,20 @@
     "wd-Q108886": "2026-12-08",
     "wd-Q109588": "2026-12-04",
     "wd-Q109649306": "2026-12-14",
+    "wd-Q109653122": "2026-12-20",
     "wd-Q110106": "2026-12-04",
+    "wd-Q110165411": "2026-12-20",
     "wd-Q110269888": "2026-12-14",
     "wd-Q111175072": "2026-12-18",
+    "wd-Q111738319": "2026-12-20",
+    "wd-Q111904272": "2026-12-20",
+    "wd-Q112189953": "2026-12-20",
     "wd-Q112239829": "2026-12-18",
     "wd-Q112239965": "2026-12-18",
     "wd-Q112240606": "2026-12-17",
+    "wd-Q112506386": "2026-12-20",
+    "wd-Q11257458": "2026-12-20",
+    "wd-Q11265767": "2026-12-20",
     "wd-Q11266208": "2026-12-18",
     "wd-Q11266309": "2026-12-14",
     "wd-Q11266353": "2026-12-14",
@@ -68,20 +76,37 @@
     "wd-Q11267981": "2026-12-17",
     "wd-Q11269471": "2026-12-18",
     "wd-Q11271326": "2026-12-18",
+    "wd-Q112736705": "2026-12-20",
     "wd-Q11287847": "2026-12-18",
     "wd-Q113020415": "2026-12-14",
+    "wd-Q113490239": "2026-12-20",
+    "wd-Q113490303": "2026-12-20",
+    "wd-Q113567229": "2026-12-20",
     "wd-Q11362": "2026-12-04",
+    "wd-Q114601171": "2026-12-20",
     "wd-Q115490": "2026-12-04",
+    "wd-Q115528293": "2026-12-20",
+    "wd-Q115784993": "2026-12-20",
+    "wd-Q115920631": "2026-12-20",
     "wd-Q116045067": "2026-12-17",
     "wd-Q11628": "2026-12-04",
+    "wd-Q11646918": "2026-12-20",
+    "wd-Q116485843": "2026-12-20",
     "wd-Q11677738": "2026-12-15",
+    "wd-Q116783266": "2026-12-20",
+    "wd-Q116784347": "2026-12-20",
+    "wd-Q116784364": "2026-12-20",
     "wd-Q116937729": "2026-12-18",
     "wd-Q116937781": "2026-12-14",
     "wd-Q11753": "2026-12-04",
     "wd-Q11812": "2026-12-04",
     "wd-Q1186827": "2026-12-18",
+    "wd-Q118697344": "2026-12-20",
+    "wd-Q118697531": "2026-12-20",
     "wd-Q11964294": "2026-12-10",
+    "wd-Q11986047": "2026-12-20",
     "wd-Q120984053": "2026-12-17",
+    "wd-Q120994094": "2026-12-20",
     "wd-Q122290": "2026-12-04",
     "wd-Q122335146": "2026-12-17",
     "wd-Q122366": "2026-12-04",
@@ -96,6 +121,7 @@
     "wd-Q123557": "2026-12-09",
     "wd-Q1235614": "2026-12-05",
     "wd-Q123612": "2026-12-11",
+    "wd-Q123746202": "2026-12-20",
     "wd-Q123811": "2026-12-07",
     "wd-Q123876": "2026-12-10",
     "wd-Q123920": "2026-12-09",
@@ -109,19 +135,29 @@
     "wd-Q125515": "2026-12-08",
     "wd-Q1255834": "2026-12-14",
     "wd-Q1255860": "2026-12-14",
+    "wd-Q1256804": "2026-12-20",
     "wd-Q1257": "2026-12-04",
+    "wd-Q12584502": "2026-12-20",
     "wd-Q12587360": "2026-12-14",
     "wd-Q12587474": "2026-12-18",
+    "wd-Q12587647": "2026-12-20",
+    "wd-Q12588184": "2026-12-20",
+    "wd-Q12588512": "2026-12-20",
     "wd-Q12588651": "2026-12-15",
+    "wd-Q12589263": "2026-12-20",
     "wd-Q1259": "2026-12-04",
     "wd-Q12594301": "2026-12-17",
     "wd-Q12594707": "2026-12-17",
     "wd-Q12595696": "2026-12-14",
     "wd-Q12595793": "2026-12-18",
+    "wd-Q12597033": "2026-12-20",
     "wd-Q12597600": "2026-12-17",
+    "wd-Q12597735": "2026-12-20",
     "wd-Q1260": "2026-12-04",
+    "wd-Q12602697": "2026-12-20",
     "wd-Q12604324": "2026-12-18",
     "wd-Q12605590": "2026-12-17",
+    "wd-Q12605658": "2026-12-20",
     "wd-Q12607906": "2026-12-18",
     "wd-Q12610512": "2026-12-18",
     "wd-Q12611089": "2026-12-17",
@@ -1111,7 +1147,7 @@
     "wd-Q98391467": "2026-12-19",
     "wd-Q997": "2026-12-04"
   },
-  "generated_at": "2026-12-19",
+  "generated_at": "2026-12-20",
   "items": [
     {
       "id": "wd-Q100499624",
@@ -1657,6 +1693,84 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 458
+      }
+    },
+    {
+      "id": "wd-Q112736705",
+      "name_ko": "조정희",
+      "observed_at": "2026-12-20",
+      "openalex": {
+        "display_name": "Jeonghee Jo",
+        "openalex_id": "https://openalex.org/A5021872109",
+        "orcid": "https://orcid.org/0000-0003-1154-1761",
+        "publications": [
+          {
+            "date": "2026-09-04",
+            "title": "Hessian-Informed Conformation Augmentation for Potential Energy Surface Curvature in Machine Learning Interatomic Potentials",
+            "url": "https://doi.org/10.48550/arxiv.2609.05233"
+          },
+          {
+            "date": "2025-11-28",
+            "title": "Unbiased microRNA –Disease Association Prediction Using ICD ‐11 Codes and Negative Sampling",
+            "url": "https://doi.org/10.1002/prp2.70192"
+          },
+          {
+            "date": "2025-08-25",
+            "title": "Introducing Virtual Points in Equivariant Networks by Extending Atom Representation for Effective Prediction",
+            "url": "https://doi.org/10.1021/acs.jctc.5c00701"
+          },
+          {
+            "date": "2024-08-19",
+            "title": "A More Accurate Approximation of Activation Function with Few Spikes Neurons",
+            "url": "https://doi.org/10.48550/arxiv.2409.00044"
+          },
+          {
+            "date": "2024-01-16",
+            "title": "Mass spectra prediction with structural motif-based graph neural networks",
+            "url": "https://doi.org/10.1038/s41598-024-51760-x"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 21
+      }
+    },
+    {
+      "id": "wd-Q116784364",
+      "name_ko": "이홍희",
+      "observed_at": "2026-12-20",
+      "openalex": {
+        "display_name": "Hong‐Hee Lee",
+        "openalex_id": "https://openalex.org/A5005209199",
+        "orcid": "https://orcid.org/0000-0001-6576-6048",
+        "publications": [
+          {
+            "date": "2023-12-28",
+            "title": "A Centralized Shifted Power Control Scheme for Isolated Bidirectional DC-DC Converter in Standalone DC Distribution System",
+            "url": "https://doi.org/10.24084/repqj20.212"
+          },
+          {
+            "date": "2023-07-21",
+            "title": "Multi-task Learning Based Re-ranker for External Knowledge Retrieval in Document-grounded Dialogue Systems",
+            "url": "https://doi.org/10.5626/jok.2023.50.7.606"
+          },
+          {
+            "date": "2023-01-01",
+            "title": "Dynamic Persona Generation Through Commonsense Inference in Dialogues",
+            "url": "https://doi.org/10.2139/ssrn.4690824"
+          },
+          {
+            "date": "2022-12-30",
+            "title": "Comprehensive Control Strategy and Verification for PEM Fuel Cell/Battery/Supercapacitor Hybrid Power Source",
+            "url": "https://doi.org/10.1007/s40684-022-00498-w"
+          },
+          {
+            "date": "2022-11-23",
+            "title": "Enhanced distributed secondary control method for DC microgrids against heterogeneous communication time delays",
+            "url": "https://doi.org/10.1007/s43236-022-00559-y"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 311
       }
     },
     {

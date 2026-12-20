@@ -1,24 +1,24 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-20T07:44:30.584894+09:00",
-  "total_people": 120283,
-  "with_photo_count": 9971,
+  "generated_at": "2026-12-20T23:09:28.620539+09:00",
+  "total_people": 120284,
+  "with_photo_count": 9972,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
   "domain_breakdown": {
     "writers_screenplay": 1430,
     "showrunners_pds": 1934,
-    "culture": 14666,
-    "broadcasters_mcs": 1438,
+    "culture": 14665,
+    "broadcasters_mcs": 1439,
     "politics_policy": 18514,
     "science_nobel": 678,
     "corporate": 3342,
     "medical_professionals": 1468,
-    "public": 47558,
+    "public": 47554,
     "political": 20120,
     "sports": 2979,
     "science": 2625,
-    "legal": 2156,
+    "legal": 2161,
     "business": 1030,
     "academic": 189,
     "medical": 156
@@ -29706,7 +29706,7 @@
           "id": "wd-Q484216",
           "name": "나훈아",
           "category": "showrunners_pds",
-          "role": "가수, 영화 배우",
+          "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%82%98%ED%9B%88%EC%95%84_%EC%BD%98%EC%84%9C%ED%8A%B8_%ED%9B%84%EA%B8%B0.jpg?width=320"
         },
@@ -49340,7 +49340,7 @@
     },
     {
       "cluster": "대한민국",
-      "count": 2568,
+      "count": 2569,
       "members": [
         {
           "id": "wd-Q22773838",
