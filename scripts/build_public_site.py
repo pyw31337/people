@@ -2162,8 +2162,21 @@ def explore_report(group_index, profiles, rank, trending_ids, work_titles):
                 peers.append({"id": other, "name": profiles[other]["name"], "groups": [{"kind": k, "label": l, "count": c} for k, l, c in common[:2]]})
         if cards or peers:
             news_ties.append({"id": pid, "name": profiles[pid]["name"], "groups": cards, "peers": peers[:4]})
-    return {"kinds": EXPLORE_KIND_LABEL, "ties": ties, "shelves": shelves, "news": news_ties,
-            "crime": crime_groups(profiles, group_index, rank)}
+    crime = crime_groups(profiles, group_index, rank)
+    # 사건·사법 선반: 확정 판결 사건 묶음 + 같은 직위·기관·경력의 사법·수사 인물(피해자 미수록)
+    items = []
+    for g in sorted([g for g in crime["groups"] if g["kind"] in ("crime_kind", "crime_sentence")], key=lambda g: -g["count"])[:4]:
+        items.append({"kind": g["kind"], "label": g["label"], "count": g["count"], "members": [{"id": m["id"], "name": m["name"]} for m in g["members"][:6]]})
+    for j in crime["justice"]:
+        for g in j["groups"][:1]:
+            if any(i["kind"] == g["kind"] and i["label"] == g["label"] for i in items):
+                continue
+            rows = [r for r in group_index.get(g["kind"]) or [] if r["group"] == g["label"]]
+            if rows:
+                items.append({"kind": g["kind"], "label": g["label"], "count": g["count"], "members": members([m["id"] for m in rows[0]["members"] if keep(m["id"])])})
+    if items:
+        shelves.append({"key": "crime", "title": "사건·사법 인물", "kind": "crime_kind", "items": items})
+    return {"kinds": EXPLORE_KIND_LABEL, "ties": ties, "shelves": shelves, "news": news_ties, "crime": crime}
 
 
 def group_index_lookup(group_index, kind, label):

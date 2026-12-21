@@ -60,13 +60,13 @@ function paintShelves(data) {
       const head = element('div', null, 'weave-head');
       head.append(faces(item.members, 4));
       const title = element('span');
-      title.append(link(null, exploreURL(shelf.kind, item.label)));
+      title.append(link(null, exploreURL(item.kind || shelf.kind, item.label)));
       title.firstChild.append(element('b', item.label));
       head.append(title);
       li.append(head,
-        element('p', `${KIND_LABEL[shelf.kind] || ''} · ${num(item.count)}명`, 'weave-meta'),
+        element('p', `${KIND_LABEL[item.kind || shelf.kind] || ''} · ${num(item.count)}명`, 'weave-meta'),
         nameLinks(item.members, 5),
-        link(`${num(item.count)}명 모두 보기 →`, exploreURL(shelf.kind, item.label), 'weave-more'));
+        link(`${num(item.count)}명 모두 보기 →`, exploreURL(item.kind || shelf.kind, item.label), 'weave-more'));
       return li;
     }));
     fillPhotos(list);
