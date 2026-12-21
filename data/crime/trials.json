@@ -1,0 +1,1066 @@
+{
+ "schema": 1,
+ "about": "사건별 재판 심급 경과(1심·2심·3심·집행). 위키백과 본문에 적힌 선고만 옮기고, 적히지 않은 단계는 비워 '확인 안 됨'으로 둔다. 피해자·재판관·검사·변호인 이름은 담지 않는다.",
+ "trials": {
+  "kang-hosun": {
+   "stages": [
+    {
+     "stage": "1심",
+     "court": "수원지법 안산지원",
+     "date": "2009-04-22",
+     "sentence": "사형",
+     "result": "선고"
+    },
+    {
+     "stage": "2심",
+     "court": "서울고법",
+     "date": "2009-07-23",
+     "sentence": "사형",
+     "result": "항소기각"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "sentence": "사형",
+     "result": "상고 포기로 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B0%95%ED%98%B8%EC%88%9C"
+   },
+   "checked": "2026-12-21"
+  },
+  "ko-yujeong": {
+   "stages": [
+    {
+     "stage": "1심"
+    },
+    {
+     "stage": "2심"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2020-11-05",
+     "sentence": "무기징역",
+     "result": "확정",
+     "note": "의붓아들 사건은 무죄"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%9C%A0%EC%A0%95_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "kwon-hiro": {
+   "stages": [
+    {
+     "stage": "1심",
+     "court": "일본 법원",
+     "date": "1971"
+    },
+    {
+     "stage": "2심",
+     "court": "일본 법원",
+     "date": "1974"
+    },
+    {
+     "stage": "3심",
+     "court": "일본 최고재판소",
+     "date": "1975-11",
+     "sentence": "무기징역",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B6%8C%ED%9D%AC%EB%A1%9C"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-gwangbok": {
+   "stages": [
+    {
+     "stage": "군사재판",
+     "court": "군사법원",
+     "sentence": "사형",
+     "result": "선고",
+     "note": "같은 해 사형 집행(6월 24일 판결)"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EA%B4%91%EB%B3%B5_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "jijonpa": {
+   "stages": [
+    {
+     "stage": "1심",
+     "date": "1994-10-31",
+     "sentence": "사형",
+     "result": "선고",
+     "note": "6명 전원 사형, 1명은 징역 3년·집행유예 4년"
+    },
+    {
+     "stage": "2심",
+     "sentence": "사형",
+     "result": "항소 기각"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "sentence": "사형",
+     "result": "상고 기각으로 확정"
+    },
+    {
+     "stage": "집행",
+     "court": "서울구치소",
+     "date": "1995-11-02",
+     "result": "사형 집행"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A7%80%EC%A1%B4%ED%8C%8C_%EC%82%AC%EA%B1%B4"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-giltae": {
+   "stages": [
+    {
+     "stage": "1심",
+     "court": "부산지법",
+     "date": "2010-06-25",
+     "sentence": "사형",
+     "result": "선고"
+    },
+    {
+     "stage": "2심",
+     "court": "부산고법",
+     "date": "2010-12-15",
+     "sentence": "무기징역",
+     "result": "감형",
+     "note": "1심 사형 파기, 무기징역"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "sentence": "무기징역",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EA%B8%B8%ED%83%9C"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-dawoon": {
+   "stages": [
+    {
+     "stage": "1심"
+    },
+    {
+     "stage": "2심"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "sentence": "무기징역",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8B%A4%EC%9A%B4"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-daedu": {
+   "stages": [
+    {
+     "stage": "재판",
+     "date": "1976-12",
+     "sentence": "사형",
+     "result": "선고",
+     "note": "심급은 확인되지 않음"
+    },
+    {
+     "stage": "집행",
+     "date": "1976-12-28",
+     "result": "사형 집행"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8C%80%EB%91%90"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-daehan": {
+   "stages": [
+    {
+     "stage": "1심"
+    },
+    {
+     "stage": "2심",
+     "court": "대구고법",
+     "date": "2003-12-05",
+     "sentence": "무기징역",
+     "result": "항소 기각"
+    },
+    {
+     "stage": "3심",
+     "sentence": "무기징역",
+     "result": "상고 포기로 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8C%80%ED%95%9C_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-doryong": {
+   "stages": [
+    {
+     "stage": "1심",
+     "result": "유죄",
+     "note": "1·2심 모두 혐의를 유죄로 인정(형량 미확인)"
+    },
+    {
+     "stage": "2심",
+     "result": "유죄"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2017-12-22",
+     "sentence": "무기징역",
+     "result": "확정",
+     "note": "앞선 강도살인 무기징역 복역 중 기소"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8F%84%EB%A3%A1"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-byeongchan": {
+   "stages": [
+    {
+     "stage": "1심",
+     "sentence": "징역 35년",
+     "result": "선고",
+     "note": "전자발찌 15년"
+    },
+    {
+     "stage": "2심",
+     "sentence": "징역 40년",
+     "result": "가중",
+     "note": "1심보다 5년 늘어남"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2023-01-10",
+     "sentence": "징역 40년",
+     "result": "상고 기각으로 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%B3%91%EC%B0%AC_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-seongyeong": {
+   "stages": [
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "1958-07-18",
+     "sentence": "사형",
+     "result": "상고 기각으로 확정"
+    },
+    {
+     "stage": "집행",
+     "court": "대구형무소",
+     "date": "1959-01-17",
+     "result": "사형 집행"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%A0%EA%B2%BD_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-seonja": {
+   "stages": [
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "1989",
+     "sentence": "사형",
+     "result": "선고"
+    },
+    {
+     "stage": "집행",
+     "court": "대전교도소",
+     "date": "1997-12-30",
+     "result": "사형 집행"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%A0%EC%9E%90_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-seonggwan": {
+   "stages": [
+    {
+     "stage": "1심",
+     "court": "수원지법",
+     "date": "2018-05-24",
+     "sentence": "무기징역",
+     "result": "선고",
+     "note": "검찰 구형 사형"
+    },
+    {
+     "stage": "3심",
+     "sentence": "무기징역",
+     "result": "상고 포기로 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%EA%B4%80_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-seongmin": {
+   "stages": [
+    {
+     "stage": "2심",
+     "sentence": "징역 30년",
+     "result": "선고"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2017-04-13",
+     "sentence": "징역 30년",
+     "result": "원심 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%EB%AF%BC_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-seongsu": {
+   "stages": [
+    {
+     "stage": "1심",
+     "date": "2019",
+     "sentence": "징역 30년",
+     "result": "선고"
+    },
+    {
+     "stage": "2심",
+     "date": "2019",
+     "sentence": "징역 30년",
+     "result": "선고"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "sentence": "징역 30년",
+     "result": "상고 취하로 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%EC%88%98_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-ilgon": {
+   "stages": [
+    {
+     "stage": "1심",
+     "date": "2016-06-04",
+     "sentence": "무기징역",
+     "result": "선고"
+    },
+    {
+     "stage": "2심",
+     "court": "서울고법",
+     "date": "2016-08-31",
+     "sentence": "무기징역",
+     "result": "1심 유지"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%9D%BC%EA%B3%A4"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-taehyun": {
+   "stages": [
+    {
+     "stage": "1심",
+     "sentence": "무기징역",
+     "result": "선고",
+     "note": "사형 대신 무기징역 선택"
+    },
+    {
+     "stage": "2심",
+     "court": "서울고법",
+     "date": "2022-01-19",
+     "sentence": "무기징역",
+     "result": "1심 유지"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "sentence": "무기징역",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%83%9C%ED%98%84_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-haeseon": {
+   "stages": [
+    {
+     "stage": "1심",
+     "court": "전주지법 정읍지원",
+     "date": "2001-07-11",
+     "sentence": "사형",
+     "result": "선고"
+    },
+    {
+     "stage": "2심",
+     "court": "광주고법",
+     "date": "2001-09-27",
+     "sentence": "사형",
+     "result": "항소 기각"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2001-12-24",
+     "sentence": "사형",
+     "result": "원심 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%95%B4%EC%84%A0"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-hyeonhui": {
+   "stages": [
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "1990-03-27",
+     "sentence": "사형",
+     "result": "확정",
+     "note": "이후 특별사면으로 석방(1·2심 단계는 확인되지 않음)"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%98%84%ED%9D%AC"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-hyeongsik": {
+   "stages": [
+    {
+     "stage": "1심",
+     "date": "2014-10-27",
+     "sentence": "무기징역",
+     "result": "선고",
+     "note": "국민참여재판, 만장일치 유죄 평결"
+    },
+    {
+     "stage": "2심",
+     "court": "서울고법",
+     "date": "2015-04-30",
+     "sentence": "무기징역",
+     "result": "1심 유지"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2015-08-19",
+     "sentence": "무기징역",
+     "result": "원심 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%98%95%EC%8B%9D_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "kim-hongil": {
+   "stages": [
+    {
+     "stage": "1심"
+    },
+    {
+     "stage": "2심"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "sentence": "무기징역",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%99%8D%EC%9D%BC_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "park-hansang": {
+   "stages": [
+    {
+     "stage": "1심",
+     "sentence": "사형",
+     "result": "선고"
+    },
+    {
+     "stage": "2심",
+     "sentence": "사형",
+     "result": "항소 기각"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "1995-08-26",
+     "sentence": "사형",
+     "result": "상고 기각으로 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EB%B0%95%ED%95%9C%EC%83%81"
+   },
+   "checked": "2026-12-21"
+  },
+  "park-heungsuk": {
+   "stages": [
+    {
+     "stage": "재판",
+     "sentence": "사형",
+     "result": "선고",
+     "note": "구명운동이 있었음"
+    },
+    {
+     "stage": "집행",
+     "court": "광주교도소",
+     "date": "1980-12",
+     "result": "사형 집행"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EB%B0%95%ED%9D%A5%EC%88%99"
+   },
+   "checked": "2026-12-21"
+  },
+  "sim-yeonggu": {
+   "stages": [
+    {
+     "stage": "재판",
+     "sentence": "사형",
+     "result": "선고",
+     "note": "심급은 확인되지 않음"
+    },
+    {
+     "stage": "집행",
+     "date": "1992",
+     "result": "사형 집행"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%8B%AC%EC%98%81%EA%B5%AC"
+   },
+   "checked": "2026-12-21"
+  },
+  "an-indeuk": {
+   "stages": [
+    {
+     "stage": "1심",
+     "date": "2019-11-27",
+     "sentence": "사형",
+     "result": "선고"
+    },
+    {
+     "stage": "2심",
+     "court": "부산고법",
+     "date": "2020-06-24",
+     "sentence": "무기징역",
+     "result": "감형",
+     "note": "심신미약 인정"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2020-10-28",
+     "sentence": "무기징역",
+     "result": "상고 기각으로 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%9D%B8%EB%93%9D"
+   },
+   "checked": "2026-12-21"
+  },
+  "on-bohyeon": {
+   "stages": [
+    {
+     "stage": "재판",
+     "sentence": "사형",
+     "result": "선고",
+     "note": "심급은 확인되지 않음"
+    },
+    {
+     "stage": "집행",
+     "date": "1995-11-02",
+     "result": "사형 집행"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%98%A8%EB%B3%B4%ED%98%84"
+   },
+   "checked": "2026-12-21"
+  },
+  "yu-seunghyeon": {
+   "stages": [
+    {
+     "stage": "1심",
+     "sentence": "징역 15년",
+     "result": "선고",
+     "note": "살인 유죄, 자격정지 1년"
+    },
+    {
+     "stage": "2심",
+     "sentence": "징역 7년",
+     "result": "감형",
+     "note": "상해치사 적용, 자격정지 1년"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2020-10-22",
+     "sentence": "징역 7년",
+     "result": "원심 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%8A%B9%ED%98%84"
+   },
+   "checked": "2026-12-21"
+  },
+  "yu-yeongcheol": {
+   "stages": [
+    {
+     "stage": "1심",
+     "date": "2004-12-13",
+     "sentence": "사형",
+     "result": "선고",
+     "note": "1·2심 모두 사형으로 서술되나 심급별 날짜는 확인되지 않음"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2005-06-09",
+     "sentence": "사형",
+     "result": "상고 기각으로 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%98%81%EC%B2%A0"
+   },
+   "checked": "2026-12-21"
+  },
+  "lee-yeonghak": {
+   "stages": [
+    {
+     "stage": "1심",
+     "date": "2018-02-21",
+     "sentence": "사형",
+     "result": "선고",
+     "note": "검찰 구형 사형"
+    },
+    {
+     "stage": "2심",
+     "date": "2018-09-06",
+     "sentence": "무기징역",
+     "result": "감형"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2018-11-29",
+     "sentence": "무기징역",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%98%81%ED%95%99"
+   },
+   "checked": "2026-12-21"
+  },
+  "lee-junseok": {
+   "stages": [
+    {
+     "stage": "1심",
+     "sentence": "징역 36년",
+     "result": "선고",
+     "note": "살인죄 불인정"
+    },
+    {
+     "stage": "2심",
+     "date": "2015-04-28",
+     "sentence": "무기징역",
+     "result": "가중",
+     "note": "살인죄 인정"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2015-11-12",
+     "sentence": "무기징역",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A4%80%EC%84%9D_%28%EC%84%A0%EC%9E%A5%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "lee-chunjae": {
+   "stages": [
+    {
+     "stage": "재판",
+     "date": "1994",
+     "sentence": "무기징역",
+     "result": "선고",
+     "note": "처제 살인 사건. 심급은 확인되지 않음"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%B6%98%EC%9E%AC"
+   },
+   "checked": "2026-12-21"
+  },
+  "jeong-namgyu": {
+   "stages": [
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2007-04-12",
+     "sentence": "사형",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%82%A8%EA%B7%9C_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "jeong-duyeong": {
+   "stages": [
+    {
+     "stage": "1심",
+     "court": "부산지법",
+     "sentence": "사형",
+     "result": "선고"
+    },
+    {
+     "stage": "2심",
+     "court": "부산고법",
+     "date": "2000-11-30",
+     "sentence": "사형",
+     "result": "항소 기각"
+    },
+    {
+     "stage": "3심",
+     "sentence": "사형",
+     "result": "상고 포기로 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%91%90%EC%98%81"
+   },
+   "checked": "2026-12-21"
+  },
+  "jeong-sangheon": {
+   "stages": [
+    {
+     "stage": "재판",
+     "sentence": "징역 20년",
+     "result": "선고",
+     "note": "심급은 확인되지 않음"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%83%81%ED%97%8C_%28%EB%86%8D%EA%B5%AC_%EC%84%A0%EC%88%98%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "jeong-seonghyeon": {
+   "stages": [
+    {
+     "stage": "1심",
+     "court": "수원지법",
+     "date": "2010-07-19",
+     "sentence": "사형",
+     "result": "선고"
+    },
+    {
+     "stage": "2심",
+     "court": "서울고법",
+     "date": "2010-12-17",
+     "sentence": "사형",
+     "result": "항소 기각"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2011-12-29",
+     "sentence": "사형",
+     "result": "상고 기각으로 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%84%B1%ED%98%84_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "jeong-yujeong": {
+   "stages": [
+    {
+     "stage": "1심"
+    },
+    {
+     "stage": "2심"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2024-06-13",
+     "sentence": "무기징역",
+     "result": "상고 기각으로 확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%9C%A0%EC%A0%95_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "jo-myeonghun": {
+   "stages": [
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2014-07",
+     "sentence": "무기징역",
+     "result": "확정",
+     "note": "신상정보 공개 10년, 위치추적 전자장치 30년"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EB%AA%85%ED%9B%88"
+   },
+   "checked": "2026-12-21"
+  },
+  "ju-yeonghyeong": {
+   "stages": [
+    {
+     "stage": "재판",
+     "sentence": "사형",
+     "result": "선고",
+     "note": "심급은 확인되지 않음"
+    },
+    {
+     "stage": "집행",
+     "court": "서대문구치소",
+     "result": "사형 집행",
+     "note": "선고 2년 뒤"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EC%98%81%ED%98%95"
+   },
+   "checked": "2026-12-21"
+  },
+  "choi-sinjong": {
+   "stages": [
+    {
+     "stage": "재판",
+     "date": "2020-11-05",
+     "sentence": "무기징역",
+     "result": "선고",
+     "note": "심급은 확인되지 않음"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "sentence": "무기징역",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%8B%A0%EC%A2%85"
+   },
+   "checked": "2026-12-21"
+  },
+  "choi-wonjong": {
+   "stages": [
+    {
+     "stage": "1심",
+     "sentence": "무기징역",
+     "result": "선고"
+    },
+    {
+     "stage": "2심",
+     "sentence": "무기징역",
+     "result": "1심 유지"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2024-11-20",
+     "sentence": "무기징역",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%9B%90%EC%A2%85_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "hong-sunyeong": {
+   "stages": [
+    {
+     "stage": "1심",
+     "date": "1990-12",
+     "sentence": "사형",
+     "result": "선고"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "1991-09-13",
+     "sentence": "사형",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%ED%99%8D%EC%88%9C%EC%98%81_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
+   },
+   "checked": "2026-12-21"
+  },
+  "jeon-hyeonju": {
+   "stages": [
+    {
+     "stage": "1심"
+    },
+    {
+     "stage": "2심"
+    },
+    {
+     "stage": "3심",
+     "sentence": "무기징역",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%A0%84%ED%98%84%EC%A3%BC"
+   },
+   "checked": "2026-12-21"
+  },
+  "jang-daeho": {
+   "stages": [
+    {
+     "stage": "1심"
+    },
+    {
+     "stage": "2심"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "sentence": "무기징역",
+     "result": "확정"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EB%8C%80%ED%98%B8"
+   },
+   "checked": "2026-12-21"
+  },
+  "sin-changwon": {
+   "stages": [
+    {
+     "stage": "재판",
+     "sentence": "무기징역",
+     "result": "선고"
+    },
+    {
+     "stage": "재판",
+     "sentence": "징역 22년 6개월",
+     "result": "추가 선고",
+     "note": "재검거 이후 별도 사건"
+    }
+   ],
+   "source": {
+    "label": "위키백과 (재판 서술)",
+    "url": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%B0%BD%EC%9B%90"
+   },
+   "checked": "2026-12-21"
+  }
+ }
+}
