@@ -11,10 +11,13 @@
   const num = (v) => (v == null ? "—" : Number(v).toLocaleString("ko-KR"));
   const pct = (v, digits) => (v == null ? "—" : (100 * v).toFixed(digits == null ? (v < 0.1 && v > 0 ? 1 : 0) : digits) + "%");
   const kst = (iso, short) => {
+    /* LDS §27: 2026.12.16 (수) 17:02:21 / 축약 26.12.16 (수) 17:02:21 (한국 시간 기준) */
     const d = new Date(iso);
     if (!iso || isNaN(d)) return "—";
-    return d.toLocaleString("ko-KR", short ? { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }
-      : { timeZone: "Asia/Seoul", year: "numeric", month: "long", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }) + (short ? "" : " (한국 시간)");
+    const f = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit", weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    const o = {}; f.formatToParts(d).forEach((p) => { o[p.type] = p.value; });
+    const hh = o.hour === "24" ? "00" : o.hour;
+    return (short ? o.year.slice(2) : o.year) + "." + o.month + "." + o.day + " (" + o.weekday + ") " + hh + ":" + o.minute + ":" + o.second;
   };
   const ago = (iso) => {
     const d = new Date(iso);
