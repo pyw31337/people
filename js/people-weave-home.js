@@ -55,6 +55,13 @@ function paintShelves(data) {
   const list = byId('weave-shelf-list');
   tabs(byId('weave-shelf-tabs'), shelves.map((s) => [s.title.replace(/로 묶인 사람들|사람들|를 거친|을 거친/g, '').trim() || s.title, s.items.length]), (index) => {
     const shelf = shelves[index];
+    const lead = byId('weave-shelf-lead');
+    if (lead) {
+      lead.dataset.base = lead.dataset.base || lead.textContent;
+      lead.textContent = shelf.key === 'crime'
+        ? '판결이 확정된 사건 기록의 형량·유형 묶음과, 같은 직위·기관·경력으로 묶인 판사·검사·변호사·법무 인물입니다. 사건을 맡은 사람이 아니며, 피해자는 싣지 않습니다.'
+        : lead.dataset.base;
+    }
     list.replaceChildren(...shelf.items.map((item) => {
       const li = element('li', null, 'weave-item');
       const head = element('div', null, 'weave-head');
