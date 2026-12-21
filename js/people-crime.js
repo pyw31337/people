@@ -81,6 +81,7 @@ function trialBlock(c) {
   const ol = element('ol', null, 'trial-steps');
   for (const s of tr.stages) ol.append(trialLine(s));
   box.append(ol);
+  if (tr.news_check?.outlets?.length) box.append(element('p', '선고일·형량 보도 대조: ' + tr.news_check.outlets.join(' · '), 'm-sub'));
   return box;
 }
 
@@ -322,7 +323,7 @@ function renderTrials(data) {
     list.append(li);
   }
   box.replaceChildren(tiles, element('h3', '형량이 달라진 사건'), list,
-    element('p', '위키백과 본문에 선고가 적힌 단계만 옮겼습니다. 적히지 않은 단계는 추측하지 않고 확인 안 됨으로 둡니다.', 'pol-meta'));
+    element('p', '위키백과 본문과 언론 보도에서 선고가 확인된 단계만 옮겼습니다. 적히지 않은 단계는 추측하지 않고 확인 안 됨으로 둡니다.', 'pol-meta'));
 }
 
 const KIND_TITLE = { career_path: '경력 경로', office: '직위', org: '기관', role: '역할', training: '연수원' };

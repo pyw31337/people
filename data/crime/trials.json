@@ -34,25 +34,41 @@
   "ko-yujeong": {
    "stages": [
     {
-     "stage": "1심"
+     "stage": "1심",
+     "date": "2020-02-20",
+     "sentence": "무기징역",
+     "result": "선고",
+     "note": "의붓아들 살해 혐의는 무죄"
     },
     {
-     "stage": "2심"
+     "stage": "2심",
+     "date": "2020-07-15",
+     "sentence": "무기징역",
+     "result": "1심 유지",
+     "note": "의붓아들 살해 혐의는 무죄"
     },
     {
      "stage": "3심",
      "court": "대법원",
      "date": "2020-11-05",
      "sentence": "무기징역",
-     "result": "확정",
-     "note": "의붓아들 사건은 무죄"
+     "result": "확정"
     }
    ],
    "source": {
     "label": "위키백과 (재판 서술)",
     "url": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%9C%A0%EC%A0%95_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
    },
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "news_check": {
+    "label": "언론 보도 대조 (선고일·형량만, 제목·본문 미저장)",
+    "outlets": [
+     "연합뉴스",
+     "경향신문",
+     "YTN"
+    ],
+    "checked": "2026-12-21"
+   }
   },
   "kwon-hiro": {
    "stages": [
@@ -162,14 +178,21 @@
   "kim-dawoon": {
    "stages": [
     {
-     "stage": "1심"
+     "stage": "1심",
+     "date": "2020-10",
+     "result": "재판 다시 시작",
+     "note": "법원 착오로 1심부터 다시 진행"
     },
     {
-     "stage": "2심"
+     "stage": "2심",
+     "date": "2021-07-14",
+     "sentence": "무기징역",
+     "result": "항소 기각"
     },
     {
      "stage": "3심",
      "court": "대법원",
+     "date": "2021-10-29",
      "sentence": "무기징역",
      "result": "확정"
     }
@@ -178,7 +201,16 @@
     "label": "위키백과 (재판 서술)",
     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8B%A4%EC%9A%B4"
    },
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "news_check": {
+    "label": "언론 보도 대조 (선고일·형량만, 제목·본문 미저장)",
+    "outlets": [
+     "연합뉴스",
+     "조선일보",
+     "법률신문"
+    ],
+    "checked": "2026-12-21"
+   }
   },
   "kim-daedu": {
    "stages": [
@@ -334,6 +366,12 @@
      "note": "검찰 구형 사형"
     },
     {
+     "stage": "2심",
+     "date": "2018-10-18",
+     "sentence": "무기징역",
+     "result": "항소 기각"
+    },
+    {
      "stage": "3심",
      "sentence": "무기징역",
      "result": "상고 포기로 확정"
@@ -343,7 +381,15 @@
     "label": "위키백과 (재판 서술)",
     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%EA%B4%80_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
    },
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "news_check": {
+    "label": "언론 보도 대조 (선고일·형량만, 제목·본문 미저장)",
+    "outlets": [
+     "연합뉴스",
+     "뉴시스"
+    ],
+    "checked": "2026-12-21"
+   }
   },
   "kim-seongmin": {
    "stages": [
@@ -523,10 +569,17 @@
   "kim-hongil": {
    "stages": [
     {
-     "stage": "1심"
+     "stage": "1심",
+     "date": "2013-01",
+     "sentence": "사형",
+     "result": "선고",
+     "note": "항소 2013-01-28 보도"
     },
     {
-     "stage": "2심"
+     "stage": "2심",
+     "date": "2013-05-15",
+     "sentence": "무기징역",
+     "result": "감형"
     },
     {
      "stage": "3심",
@@ -539,7 +592,16 @@
     "label": "위키백과 (재판 서술)",
     "url": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%99%8D%EC%9D%BC_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
    },
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "news_check": {
+    "label": "언론 보도 대조 (선고일·형량만, 제목·본문 미저장)",
+    "outlets": [
+     "연합뉴스",
+     "법률신문",
+     "KBS"
+    ],
+    "checked": "2026-12-21"
+   }
   },
   "park-hansang": {
    "stages": [
@@ -829,17 +891,35 @@
   "jeong-sangheon": {
    "stages": [
     {
-     "stage": "재판",
+     "stage": "1심",
+     "sentence": "징역 25년",
+     "result": "선고"
+    },
+    {
+     "stage": "2심"
+    },
+    {
+     "stage": "3심",
+     "court": "대법원",
+     "date": "2014-07-21",
      "sentence": "징역 20년",
-     "result": "선고",
-     "note": "심급은 확인되지 않음"
+     "result": "확정",
+     "note": "1심보다 5년 줄어든 형으로 확정"
     }
    ],
    "source": {
     "label": "위키백과 (재판 서술)",
     "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%83%81%ED%97%8C_%28%EB%86%8D%EA%B5%AC_%EC%84%A0%EC%88%98%29"
    },
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "news_check": {
+    "label": "언론 보도 대조 (선고일·형량만, 제목·본문 미저장)",
+    "outlets": [
+     "아주경제",
+     "인터뷰365"
+    ],
+    "checked": "2026-12-21"
+   }
   },
   "jeong-seonghyeon": {
    "stages": [
@@ -874,10 +954,18 @@
   "jeong-yujeong": {
    "stages": [
     {
-     "stage": "1심"
+     "stage": "1심",
+     "date": "2023-11-24",
+     "sentence": "무기징역",
+     "result": "선고",
+     "note": "검찰 구형 사형"
     },
     {
-     "stage": "2심"
+     "stage": "2심",
+     "date": "2024-03-27",
+     "sentence": "무기징역",
+     "result": "항소 기각",
+     "note": "검찰 구형 사형"
     },
     {
      "stage": "3심",
@@ -891,14 +979,35 @@
     "label": "위키백과 (재판 서술)",
     "url": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%9C%A0%EC%A0%95_%28%EB%B2%94%EC%A3%84%EC%9D%B8%29"
    },
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "news_check": {
+    "label": "언론 보도 대조 (선고일·형량만, 제목·본문 미저장)",
+    "outlets": [
+     "연합뉴스",
+     "KBS",
+     "YTN"
+    ],
+    "checked": "2026-12-21"
+   }
   },
   "jo-myeonghun": {
    "stages": [
     {
+     "stage": "1심",
+     "date": "2013-11-22",
+     "sentence": "무기징역",
+     "result": "선고"
+    },
+    {
+     "stage": "2심",
+     "date": "2014-04-04",
+     "sentence": "무기징역",
+     "result": "항소 기각"
+    },
+    {
      "stage": "3심",
      "court": "대법원",
-     "date": "2014-07",
+     "date": "2014-07-24",
      "sentence": "무기징역",
      "result": "확정",
      "note": "신상정보 공개 10년, 위치추적 전자장치 30년"
@@ -908,7 +1017,15 @@
     "label": "위키백과 (재판 서술)",
     "url": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EB%AA%85%ED%9B%88"
    },
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "news_check": {
+    "label": "언론 보도 대조 (선고일·형량만, 제목·본문 미저장)",
+    "outlets": [
+     "연합뉴스",
+     "조선일보"
+    ],
+    "checked": "2026-12-21"
+   }
   },
   "ju-yeonghyeong": {
    "stages": [
@@ -934,11 +1051,16 @@
   "choi-sinjong": {
    "stages": [
     {
-     "stage": "재판",
+     "stage": "1심",
      "date": "2020-11-05",
      "sentence": "무기징역",
-     "result": "선고",
-     "note": "심급은 확인되지 않음"
+     "result": "선고"
+    },
+    {
+     "stage": "2심",
+     "date": "2021-04-07",
+     "sentence": "무기징역",
+     "result": "항소 기각"
     },
     {
      "stage": "3심",
@@ -951,7 +1073,14 @@
     "label": "위키백과 (재판 서술)",
     "url": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%8B%A0%EC%A2%85"
    },
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "news_check": {
+    "label": "언론 보도 대조 (선고일·형량만, 제목·본문 미저장)",
+    "outlets": [
+     "경향신문"
+    ],
+    "checked": "2026-12-21"
+   }
   },
   "choi-wonjong": {
    "stages": [
@@ -1024,10 +1153,16 @@
   "jang-daeho": {
    "stages": [
     {
-     "stage": "1심"
+     "stage": "1심",
+     "date": "2019-11-05",
+     "sentence": "무기징역",
+     "result": "선고"
     },
     {
-     "stage": "2심"
+     "stage": "2심",
+     "date": "2020-04-16",
+     "sentence": "무기징역",
+     "result": "항소 기각"
     },
     {
      "stage": "3심",
@@ -1040,7 +1175,16 @@
     "label": "위키백과 (재판 서술)",
     "url": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EB%8C%80%ED%98%B8"
    },
-   "checked": "2026-12-21"
+   "checked": "2026-12-21",
+   "news_check": {
+    "label": "언론 보도 대조 (선고일·형량만, 제목·본문 미저장)",
+    "outlets": [
+     "연합뉴스TV",
+     "KBS",
+     "법률신문"
+    ],
+    "checked": "2026-12-21"
+   }
   },
   "sin-changwon": {
    "stages": [
