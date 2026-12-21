@@ -1776,6 +1776,11 @@ def write_header_search_index(output, shards):
     items.sort(key=lambda item: (-item["_rank"], item["t"]))
     for item in items:
         del item["_rank"]
+    issues_path = DATA / "crime" / "issues.json"
+    if issues_path.exists():  # 사건 이력 페이지: '이태원'·'오송' 같은 사건 이름으로 헤더 검색에서 바로 찾는다
+        found = [{"t": i["title"] + " (사건 이력)", "u": "case.html?id=" + i["id"], "d": f"{i['kind']} · {i['status']} · {i['date']}",
+                  "k": i.get("keywords", "")} for i in load(issues_path).get("issues", [])]
+        items = found + items
     today = (datetime.now(timezone.utc) + timedelta(hours=9)).date().isoformat()
     emit(output, "search-index.json", {
         "app": "people", "label": "인물", "updated": today,
@@ -3462,7 +3467,7 @@ def build(output, commit, spotlight=True, quick=False):
     # the commit keeps a fresh HTML document from pairing with stale scripts.
     _mark("pages")
     version = commit[:12]
-    for name in ("index.html", "person.html", "work.html", "404.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "crime.html", "explore.html"):
+    for name in ("index.html", "person.html", "work.html", "404.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "crime.html", "explore.html", "case.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
@@ -3481,7 +3486,7 @@ def build(output, commit, spotlight=True, quick=False):
         path.write_text(html, encoding="utf-8")
         static_urls.append(canonical)
     static_urls.append(SITE_URL + "work.html")
-    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html", "crime.html", "explore.html"):
+    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html", "crime.html", "explore.html", "case.html"):
         static_urls.append(SITE_URL + name)
     name_count = collections.Counter(person.get("name") for person in profiles.values())
     for pid, person in sorted(profiles.items()):
@@ -3502,7 +3507,7 @@ def build(output, commit, spotlight=True, quick=False):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-explore.js", "people-weave.js", "people-weave-home.js", "people-me-ext.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-case.js", "people-explore.js", "people-weave.js", "people-weave-home.js", "people-me-ext.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
