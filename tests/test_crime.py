@@ -95,6 +95,12 @@ def main():
         assert all(p.get("qid", "").startswith("Q") for p in c["people"]), c["id"]
     assert not any("sexoffender" in json.dumps(c, ensure_ascii=False) for c in curated["cases"])
     name_noise()
+    trials = json.loads((ROOT / "data" / "crime" / "trials.json").read_text(encoding="utf8"))["trials"]
+    assert set(trials) == ids, set(trials) ^ ids
+    for cid, tr in trials.items():
+        assert tr["source"]["url"].startswith("https://ko.wikipedia.org/"), cid
+        assert all(s["stage"] in ("1심", "2심", "3심", "재판", "군사재판", "집행") for s in tr["stages"]), cid
+        assert not ({"victim", "judge", "prosecutor", "lawyer"} & {k for s in tr["stages"] for k in s}), cid
     print("crime parsers ok")
 
 

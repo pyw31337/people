@@ -1140,6 +1140,29 @@ def add_crime_profiles(raw_profiles: dict) -> int:
     return added
 
 
+def sentence_rank(text: str) -> int:
+    """형량 문구를 무겁기 순서 숫자로 바꾼다(사형 > 무기징역 > 징역 N년 M개월). 읽지 못하면 0."""
+    text = text or ""
+    if "사형" in text:
+        return 10**6
+    if "무기" in text:
+        return 10**5
+    year = re.search(r"(\d+)\s*년", text)
+    month = re.search(r"(\d+)\s*(?:개월|월)", text)
+    return (int(year.group(1)) * 12 if year else 0) + (int(month.group(1)) if month else 0)
+
+
+def trial_shift(stages: list, final: str) -> str:
+    """심급별 형량이 처음 선고에서 확정까지 어떻게 달라졌는지: 감형·가중·유지, 두 단계 이상 형량을 모르면 단계 미확인."""
+    ranks = [sentence_rank(s.get("sentence", "")) for s in stages
+             if s.get("stage") in ("1심", "2심", "3심", "재판", "군사재판") and s.get("sentence") and s.get("result") != "추가 선고"]
+    ranks = [r for r in ranks if r]
+    if len(ranks) < 2:
+        return "단계 미확인"
+    first, last = ranks[0], ranks[-1]
+    return "감형" if last < first else "가중" if last > first else ("유지" if all(r == first for r in ranks) else "등락 후 유지")
+
+
 def crime_report(output: Path, profiles: dict) -> dict:
     """사건 기록 화면(crime.html)의 공개 데이터. scripts/collect_crime.py 가 만든 data/crime/cases.json 에서
     판결이 확정된 사건만 옮기고, 인물을 위키데이터 QID(wd-Q…) 프로필에 잇는다. 비공개 등급(신상공개 피의자 등)은
@@ -1149,6 +1172,8 @@ def crime_report(output: Path, profiles: dict) -> dict:
         return {"files": [], "cases": 0, "linked": 0}
     data = load(path)
     cases, linked = [], 0
+    trials = (load(DATA / "crime" / "trials.json") if (DATA / "crime" / "trials.json").exists() else {}).get("trials", {})
+    shifts = collections.Counter()
     for case in data.get("cases", []):
         if (case.get("verdict") or {}).get("status") != CRIME_PUBLIC_STATUS:
             continue  # 확정되지 않은 사건은 공개 배포에 싣지 않는다
@@ -1159,7 +1184,14 @@ def crime_report(output: Path, profiles: dict) -> dict:
                 person["pid"] = pid
                 hit = True
         linked += hit
+        trial = trials.get(case.get("id"))
+        if trial:
+            trial = dict(trial)
+            trial["shift"] = trial_shift(trial.get("stages", []), case["verdict"].get("sentence", ""))
+            shifts[trial["shift"]] += 1
+            case["trial"] = trial
         cases.append(case)
+    data["trial_summary"] = dict(shifts)
     data["cases"] = cases
     data["linked_count"] = linked
     emit(output, "data/crime/cases.json", data)
@@ -2202,6 +2234,7 @@ def crime_groups(profiles, group_index, rank):
     path = DATA / "crime" / "cases.json"
     cases = [c for c in (load(path).get("cases", []) if path.exists() else []) if (c.get("verdict") or {}).get("status") == CRIME_PUBLIC_STATUS]
     buckets = collections.defaultdict(dict)
+    trials = (load(DATA / "crime" / "trials.json") if (DATA / "crime" / "trials.json").exists() else {}).get("trials", {})
 
     def put(kind, label, pid, note):
         if pid in profiles:
@@ -2222,6 +2255,12 @@ def crime_groups(profiles, group_index, rank):
                 put("crime_sentence", f"확정 형량 · {sent}", pid, note)
             if era:
                 put("crime_era", f"{era} 사건", pid, note)
+            trial = trials.get(case.get("id"))
+            if trial:
+                shift = trial_shift(trial.get("stages", []), sentence)
+                if shift != "단계 미확인":
+                    path_text = "→".join(dict.fromkeys(s["sentence"] for s in trial["stages"] if s.get("sentence") and s.get("result") != "추가 선고"))
+                    put("crime_shift", f"재판 경과 · {shift}", pid, f"{case.get('kind')} · {path_text}")
         for official in case.get("officials", []):  # 출처(source)가 있는 항목만
             if not official.get("source") or not official.get("qid"):
                 continue

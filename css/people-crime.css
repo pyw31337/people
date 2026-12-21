@@ -64,3 +64,19 @@ a.crime-name:hover { color: var(--accent); text-decoration-color: currentColor; 
 .crime-tie:hover { border-color: var(--accent); color: var(--accent); }
 .crime-just { padding: 16px 0; border-bottom: 1px solid var(--line); }
 .crime-just h3 { font-size: 15px; font-weight: 800; letter-spacing: -.03em; margin: 0; }
+.crime-trial { display: grid; gap: 6px; margin-top: 10px; }
+.crime-trial-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.trial-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-left: 2px solid var(--line); }
+.trial-step { display: grid; gap: 2px; padding: 6px 0 6px 12px; position: relative; }
+.trial-step::before { content: ""; position: absolute; left: -6px; top: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg, #fff); border: 2px solid var(--ink-2); }
+.trial-stage { font-size: 13px; }
+.trial-body { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.trial-result { font-style: normal; font-size: 12.5px; color: var(--ink-2); }
+.trial-unknown { font-size: 12.5px; color: var(--muted); }
+.trial-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 8px 0 16px; }
+.trial-tile { display: grid; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 8px; min-height: 40px; }
+.trial-tile b { font-size: 26px; letter-spacing: -.03em; }
+.trial-tile span { font-size: 13px; color: var(--ink-2); }
+a.trial-tile:hover { border-color: var(--accent); }
+.trial-moved { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.trial-moved li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); }

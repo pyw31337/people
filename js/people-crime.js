@@ -52,6 +52,38 @@ function personNode(p) {
   return wrap;
 }
 
+/* 재판 경과: 1심·2심·3심(대법원)·집행을 한 줄에 하나씩 세로로 쌓는다. 기록에 없는 단계는 '확인 안 됨'. */
+function trialLine(s) {
+  const li = element('li', null, 'trial-step');
+  li.append(element('b', s.stage, 'trial-stage'));
+  const bits = [s.court, s.date ? ymd(s.date) : ''].filter(Boolean).join(' · ');
+  const body = element('span', null, 'trial-body');
+  if (s.sentence || s.result) {
+    if (s.sentence) body.append(element('strong', s.sentence, 'crime-sentence ' + SENT_TONE(s.sentence)));
+    if (s.result) body.append(element('em', s.result, 'trial-result'));
+  } else body.append(element('span', '확인 안 됨', 'trial-unknown'));
+  li.append(body);
+  if (bits) li.append(element('span', bits, 'm-sub num'));
+  if (s.note) li.append(element('span', s.note, 'crime-note'));
+  return li;
+}
+
+function trialBlock(c) {
+  const tr = c.trial;
+  if (!tr) return null;
+  const box = element('div', null, 'crime-trial');
+  const head = element('p', null, 'crime-trial-head');
+  head.append(element('span', '재판 경과', 'm-sub'));
+  const a = link(null, exploreHref('crime_shift', '재판 경과 · ' + tr.shift), 'crime-tie');
+  if (tr.shift !== '단계 미확인') { a.append(element('b', tr.shift)); head.append(a); }
+  else head.append(element('span', '심급별 형량 일부 확인 안 됨', 'trial-unknown'));
+  box.append(head);
+  const ol = element('ol', null, 'trial-steps');
+  for (const s of tr.stages) ol.append(trialLine(s));
+  box.append(ol);
+  return box;
+}
+
 function caseCard(c) {
   const li = element('li', null, 'crime-case');
   li.id = 'case-' + c.id;
@@ -73,6 +105,8 @@ function caseCard(c) {
   if (vt) verdict.append(element('span', vt, 'm-sub num'));
   if (v.note) verdict.append(element('span', v.note, 'crime-note'));
   li.append(verdict);
+  const tb = trialBlock(c);
+  if (tb) li.append(tb);
   li.append(ties(c));
   const foot = element('p', null, 'crime-sources');
   foot.append(element('span', '출처', 'm-sub'));
@@ -261,6 +295,36 @@ async function renderDisclosed() {
   side('성범죄 유죄 기록(위키데이터)', sensitive, '유죄 판결');
 }
 
+/* 심급별 형량 추적: 처음 선고에서 확정까지 형량이 어떻게 바뀌었는지 */
+function renderTrials(data) {
+  const box = byId('trials-body');
+  if (!box) return;
+  const sum = data?.trial_summary || {};
+  const cases = (data?.cases || []).filter((c) => c.trial);
+  if (!cases.length) { box.closest('section').hidden = true; return; }
+  const order = ['감형', '가중', '유지', '단계 미확인'];
+  const tiles = element('div', null, 'trial-tiles');
+  for (const k of order) {
+    if (!sum[k]) continue;
+    const tile = k === '단계 미확인' ? element('div', null, 'trial-tile') : link(null, exploreHref('crime_shift', '재판 경과 · ' + k), 'trial-tile');
+    tile.append(element('b', String(sum[k]), 'num'), element('span', k === '단계 미확인' ? '일부 단계 확인 안 됨' : k));
+    tiles.append(tile);
+  }
+  const moved = cases.filter((c) => ['감형', '가중'].includes(c.trial.shift));
+  const list = element('ul', null, 'trial-moved');
+  for (const c of moved) {
+    const li = element('li');
+    const a = link(null, '#case-' + c.id);
+    a.append(element('b', c.name));
+    li.append(a, element('span', c.trial.shift, 'trial-result'));
+    const path = [...new Set(c.trial.stages.filter((s) => s.sentence && s.result !== '추가 선고').map((s) => s.sentence))].join(' → ');
+    li.append(element('span', path, 'm-sub'));
+    list.append(li);
+  }
+  box.replaceChildren(tiles, element('h3', '형량이 달라진 사건'), list,
+    element('p', '위키백과 본문에 선고가 적힌 단계만 옮겼습니다. 적히지 않은 단계는 추측하지 않고 확인 안 됨으로 둡니다.', 'pol-meta'));
+}
+
 const KIND_TITLE = { career_path: '경력 경로', office: '직위', org: '기관', role: '역할', training: '연수원' };
 
 /* 사법·수사 인물: 같은 직위·기관·경력으로 묶인 판사·검사·경찰·변호사·법무 인물(사건 관여자가 아니다) */
@@ -298,6 +362,7 @@ async function start() {
   const run = (fn, ...args) => { try { fn(...args); } catch (error) { console.error(error); window.__errors?.push(String(error)); } };
   run(renderCases, data);
   run(renderDecades, data);
+  run(renderTrials, data);
   renderJustice().catch(() => {});
   try { account = (await renderAccount(null, (next) => { account = next; renderDisclosed(); })) || ''; } catch { account = ''; }
   renderDisclosed().catch((error) => { console.error(error); byId('disc-body').textContent = '비공개 기록을 불러오지 못했습니다.'; });
