@@ -1195,7 +1195,12 @@ def crime_report(output: Path, profiles: dict) -> dict:
     data["cases"] = cases
     data["linked_count"] = linked
     emit(output, "data/crime/cases.json", data)
-    return {"files": ["data/crime/cases.json"], "cases": len(cases), "linked": linked}
+    files = ["data/crime/cases.json"]
+    issues_path = DATA / "crime" / "issues.json"
+    if issues_path.exists():  # 사회적 이슈 사건 추적(미제·진행 중 재판 포함). 이름은 확정 판결을 받은 사람만(validate_public_site 가 검사)
+        emit(output, "data/crime/issues.json", load(issues_path))
+        files.append("data/crime/issues.json")
+    return {"files": files, "cases": len(cases), "linked": linked}
 
 
 def politics_report(output: Path, profiles: dict) -> dict:

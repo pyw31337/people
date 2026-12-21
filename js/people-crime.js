@@ -328,6 +328,62 @@ function renderTrials(data) {
 
 const KIND_TITLE = { career_path: '경력 경로', office: '직위', org: '기관', role: '역할', training: '연수원' };
 
+/* 사회적 이슈 사건: 범인이 특정되지 않았거나 재판이 진행 중인 사건까지, 대상별 1심·2심·3심 경과를 쌓아 보여 준다. */
+function issueCard(i) {
+  const li = element('li', null, 'crime-case issue-card');
+  li.id = 'issue-' + i.id;
+  const top = element('div', null, 'crime-top');
+  top.append(element('span', i.kind, 'crime-kind'), element('span', i.date, 'crime-period num'), element('span', i.status, 'issue-status'));
+  li.append(top, element('b', i.title, 'crime-title'), element('p', i.summary, 'crime-summary'));
+  for (const f of i.figures) {
+    const box = element('div', null, 'crime-trial');
+    const head = element('p', null, 'crime-trial-head');
+    head.append(element('span', f.name ? f.label + ' · ' + f.name : f.label, 'issue-figure'));
+    if (f.status) head.append(element('span', f.status, 'issue-status'));
+    const ol = element('ol', null, 'trial-steps');
+    for (const s of f.stages) ol.append(trialLine(s));
+    box.append(head, ol);
+    if (f.note) box.append(element('p', f.note, 'crime-note'));
+    li.append(box);
+  }
+  if (i.note) li.append(element('p', i.note, 'crime-note'));
+  const foot = element('p', null, 'crime-sources');
+  foot.append(element('span', '출처', 'm-sub'));
+  for (const s of i.sources || []) foot.append(src(s.label, s.url));
+  if (i.outlets?.length) foot.append(element('span', '보도 대조: ' + i.outlets.join(' · '), 'm-sub'));
+  foot.append(element('span', '기준: ' + i.as_of, 'm-sub'));
+  li.append(foot);
+  return li;
+}
+
+async function renderIssues() {
+  const box = byId('issues-body');
+  if (!box) return;
+  const data = await getJSON('data/crime/issues.json').catch(() => null);
+  const issues = data?.issues || [];
+  if (!issues.length) { box.closest('section').hidden = true; return; }
+  const groupOf = (s) => (/미제|시효/.test(s) ? '미제·시효 만료' : /진행/.test(s) ? '재판 진행 중' : '재판 종료');
+  const names = ['전체', '재판 진행 중', '재판 종료', '미제·시효 만료'];
+  let cur = '전체';
+  const chips = element('div', null, 'chips');
+  const list = element('ul', null, 'crime-list');
+  const draw = () => {
+    list.replaceChildren(...issues.filter((i) => cur === '전체' || groupOf(i.status) === cur).map(issueCard));
+    chips.querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.k === cur)));
+  };
+  for (const n of names) {
+    const c = n === '전체' ? issues.length : issues.filter((i) => groupOf(i.status) === n).length;
+    if (!c) continue;
+    const b = element('button', n, 'chip');
+    b.type = 'button'; b.dataset.k = n;
+    b.append(element('span', String(c), 'c'));
+    b.addEventListener('click', () => { cur = n; draw(); });
+    chips.append(b);
+  }
+  box.replaceChildren(chips, list);
+  draw();
+}
+
 /* 사법·수사 인물: 같은 직위·기관·경력으로 묶인 판사·검사·경찰·변호사·법무 인물(사건 관여자가 아니다) */
 async function renderJustice() {
   const box = byId('justice-body');
@@ -364,6 +420,7 @@ async function start() {
   run(renderCases, data);
   run(renderDecades, data);
   run(renderTrials, data);
+  renderIssues().catch(() => {});
   renderJustice().catch(() => {});
   try { account = (await renderAccount(null, (next) => { account = next; renderDisclosed(); })) || ''; } catch { account = ''; }
   renderDisclosed().catch((error) => { console.error(error); byId('disc-body').textContent = '비공개 기록을 불러오지 못했습니다.'; });
