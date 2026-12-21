@@ -334,7 +334,9 @@ function issueCard(i) {
   li.id = 'issue-' + i.id;
   const top = element('div', null, 'crime-top');
   top.append(element('span', i.kind, 'crime-kind'), element('span', i.date, 'crime-period num'), element('span', i.status, 'issue-status'));
-  li.append(top, element('b', i.title, 'crime-title'), element('p', i.summary, 'crime-summary'));
+  const titleLink = link(null, 'case.html?id=' + i.id);
+  titleLink.append(element('b', i.title, 'crime-title'));
+  li.append(top, titleLink, element('p', i.summary, 'crime-summary'));
   for (const f of i.figures) {
     const box = element('div', null, 'crime-trial');
     const head = element('p', null, 'crime-trial-head');
@@ -347,6 +349,7 @@ function issueCard(i) {
     li.append(box);
   }
   if (i.note) li.append(element('p', i.note, 'crime-note'));
+  li.append(link('사건 전체 이력 보기 →', 'case.html?id=' + i.id, 'weave-more'));
   const foot = element('p', null, 'crime-sources');
   foot.append(element('span', '출처', 'm-sub'));
   for (const s of i.sources || []) foot.append(src(s.label, s.url));

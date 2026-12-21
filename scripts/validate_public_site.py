@@ -170,7 +170,7 @@ def verify(root):
 
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
-    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "css/people-crime.css", "explore.html", "js/people-explore.js", "js/people-weave.js", "js/people-weave-home.js", "css/people-explore.css", "data/explore.json",
+    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "case.html", "js/people-case.js", "css/people-crime.css", "explore.html", "js/people-explore.js", "js/people-weave.js", "js/people-weave-home.js", "css/people-explore.css", "data/explore.json",
                 "js/people-orgs.js", "js/people-org.js", "js/people-work.js", "js/people-taste.js", "js/mobile-320-p1p2.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
                 "assets/nbp/tokens.css", "assets/nbp/components.css", "assets/nbp/icons.js", "assets/nbp/lib.js", "assets/nbp/person.js",
                 "manifest.webmanifest", "sw.js", "search-index.json", "sitemap.xml", "assets/people.svg",
@@ -229,7 +229,7 @@ def verify(root):
                       f"Invalid exact name result: {row[0]}")
                 exact_people.add(row[0])
     check(exact_people == indexed, "Exact index and profile index differ")
-    canonical_urls = {SITE_URL, *work_urls, *(SITE_URL + name for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html", "crime.html", "explore.html"))}
+    canonical_urls = {SITE_URL, *work_urls, *(SITE_URL + name for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html", "crime.html", "explore.html", "case.html"))}
     for pid, profile in profiles.items():
         if not profile.get("static_profile"):
             continue
@@ -460,6 +460,9 @@ def verify(root):
             check(bool(issue.get("title")) and bool(issue.get("summary")) and bool(issue.get("figures")), f"Incomplete crime issue: {issue.get('id')}")
             check(bool(issue.get("sources")) or bool(issue.get("outlets")), f"Crime issue without a source: {issue.get('id')}")
             check(all(external(x.get("url")) for x in issue.get("sources", [])), f"Crime issue with a bad source: {issue.get('id')}")
+            for off in issue.get("officials", []):
+                check(off.get("role") in ("검사", "판사", "변호인", "로펌", "담당") and external((off.get("source") or {}).get("url")),
+                      f"Crime official without a role or source: {issue.get('id')}")
             for fig in issue["figures"]:
                 final = any("확정" in (st.get("result") or "") for st in fig.get("stages", []))
                 check(not fig.get("name") or final, f"Named person without a final verdict: {issue.get('id')}")
