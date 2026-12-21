@@ -454,6 +454,17 @@ def verify(root):
             check(all(p.get("pid") in profiles for p in case.get("people", []) if p.get("pid")), f"Crime case linked to an unpublished profile: {case.get('id')}")
             check(not any(k in case for k in ("photo", "mugshot", "address", "victims")), f"Crime case carries a private field: {case.get('id')}")
 
+    if (root / "data" / "crime" / "issues.json").exists():
+        expected.add("data/crime/issues.json")
+        for issue in read("data/crime/issues.json")["issues"]:
+            check(bool(issue.get("title")) and bool(issue.get("summary")) and bool(issue.get("figures")), f"Incomplete crime issue: {issue.get('id')}")
+            check(bool(issue.get("sources")) or bool(issue.get("outlets")), f"Crime issue without a source: {issue.get('id')}")
+            check(all(external(x.get("url")) for x in issue.get("sources", [])), f"Crime issue with a bad source: {issue.get('id')}")
+            for fig in issue["figures"]:
+                final = any("확정" in (st.get("result") or "") for st in fig.get("stages", []))
+                check(not fig.get("name") or final, f"Named person without a final verdict: {issue.get('id')}")
+                check(not any(k in fig for k in ("victim", "photo", "address")), f"Crime issue carries a private field: {issue.get('id')}")
+
     # 기업·단체 원장: 색인의 모든 조직에 상세 파일이 있고, 소속 인물은 공개 프로필 ID만 가리킨다.
     org_index = read("data/orgs/index.json")
     check(org_index["schema"] == 1 and org_index["total"] == len(org_index["orgs"]), "Invalid org index")

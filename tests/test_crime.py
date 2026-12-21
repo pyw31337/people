@@ -101,6 +101,13 @@ def main():
         assert tr["source"]["url"].startswith("https://ko.wikipedia.org/"), cid
         assert all(s["stage"] in ("1심", "2심", "3심", "재판", "군사재판", "집행") for s in tr["stages"]), cid
         assert not ({"victim", "judge", "prosecutor", "lawyer"} & {k for s in tr["stages"] for k in s}), cid
+    issues = json.loads((ROOT / "data" / "crime" / "issues.json").read_text(encoding="utf8"))["issues"]
+    assert len({i["id"] for i in issues}) == len(issues)
+    for i in issues:
+        assert i["sources"] or i["outlets"], i["id"]
+        for fig in i["figures"]:
+            final = any("확정" in (st.get("result") or "") for st in fig["stages"])
+            assert not fig.get("name") or final, (i["id"], fig.get("name"))
     print("crime parsers ok")
 
 
