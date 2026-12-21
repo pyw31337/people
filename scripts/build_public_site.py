@@ -2162,7 +2162,8 @@ def explore_report(group_index, profiles, rank, trending_ids, work_titles):
                 peers.append({"id": other, "name": profiles[other]["name"], "groups": [{"kind": k, "label": l, "count": c} for k, l, c in common[:2]]})
         if cards or peers:
             news_ties.append({"id": pid, "name": profiles[pid]["name"], "groups": cards, "peers": peers[:4]})
-    return {"kinds": EXPLORE_KIND_LABEL, "ties": ties, "shelves": shelves, "news": news_ties}
+    return {"kinds": EXPLORE_KIND_LABEL, "ties": ties, "shelves": shelves, "news": news_ties,
+            "crime": crime_groups(profiles, group_index, rank)}
 
 
 def group_index_lookup(group_index, kind, label):
@@ -2170,6 +2171,72 @@ def group_index_lookup(group_index, kind, label):
         if row["group"] == label:
             return row["members"]
     return []
+
+
+JUSTICE_PATTERNS = [
+    ("판사·법원", re.compile(r"대법원장|대법관|헌법재판|재판관|법원장|판사")),
+    ("검사·검찰", re.compile(r"검찰총장|검사장|검사|검찰")),
+    ("경찰·수사", re.compile(r"경찰청장|경찰|형사|수사")),
+    ("변호사·로펌", re.compile(r"법무법인|로펌|변호사")),
+    ("법무·교정", re.compile(r"법무부|교정|감찰")),
+]
+
+
+def crime_groups(profiles, group_index, rank):
+    """사건 기록 ↔ 인물 접점. (1) 확정 사건 가해자를 유형·형량·시기별 묶음으로, (2) 선택 필드 officials(판사·검사·변호인·경찰 —
+    출처가 있는 것만)를 역할별 묶음으로, (3) 같은 직위·기관·경력으로 묶인 사법·수사 인물 묶음을 모은다.
+    (3)은 사건과 직접 관련된 사람이 아니라 같은 직위·경력을 가진 사람들이다. 피해자 이름·신상은 어디에도 싣지 않는다."""
+    path = DATA / "crime" / "cases.json"
+    cases = [c for c in (load(path).get("cases", []) if path.exists() else []) if (c.get("verdict") or {}).get("status") == CRIME_PUBLIC_STATUS]
+    buckets = collections.defaultdict(dict)
+
+    def put(kind, label, pid, note):
+        if pid in profiles:
+            buckets[(kind, label)].setdefault(pid, note)
+
+    for case in cases:
+        sentence = (case.get("verdict") or {}).get("sentence") or ""
+        sent = "사형" if "사형" in sentence else "무기징역" if "무기" in sentence else "유기징역" if sentence else ""
+        year = re.search(r"\d{4}", case.get("period") or "")
+        era = f"{int(year.group(0)) // 10 * 10}년대" if year else ""
+        note = " · ".join(x for x in (case.get("kind"), case.get("period"), sentence) if x)
+        for person in case.get("people", []):
+            pid = "wd-" + person["qid"] if person.get("qid") else ""
+            role = person.get("role") or "가해자"
+            put("crime_role", f"확정 판결 · {role}", pid, note)
+            put("crime_kind", case.get("kind") or "", pid, note)
+            if sent:
+                put("crime_sentence", f"확정 형량 · {sent}", pid, note)
+            if era:
+                put("crime_era", f"{era} 사건", pid, note)
+        for official in case.get("officials", []):  # 출처(source)가 있는 항목만
+            if not official.get("source") or not official.get("qid"):
+                continue
+            put("crime_official", f"사건 관여 · {official.get('role') or '관계자'}", "wd-" + official["qid"],
+                f"{case.get('kind')} · {case.get('period') or ''} · 출처 {official['source']}")
+    out = []
+    for (kind, label), members in sorted(buckets.items()):
+        if not label:
+            continue
+        rows = sorted(members, key=lambda x: rank.get(x, 10**9))
+        out.append({"kind": kind, "label": label, "count": len(rows),
+                    "members": [{"id": x, "name": profiles[x]["name"], "note": members[x]} for x in rows]})
+    justice = []
+    for title, pattern in JUSTICE_PATTERNS:
+        rows = []
+        for kind in ("office", "org", "role", "training", "career_path"):
+            for row in group_index.get(kind) or []:
+                if row["count"] >= 3 and pattern.search(row["group"]) and not (kind == "role" and any(
+                        r["group"] == row["group"] for r in group_index.get("office") or [])):
+                    rows.append({"kind": kind, "label": row["group"], "count": row["count"]})
+        rows.sort(key=lambda r: -r["count"])
+        seen, top = set(), []
+        for row in rows:
+            if row["label"] not in seen:
+                seen.add(row["label"]); top.append(row)
+        if top:
+            justice.append({"title": title, "groups": top[:8]})
+    return {"groups": out, "justice": justice, "cases": len(cases)}
 
 
 def photo_lookup(output, profiles):

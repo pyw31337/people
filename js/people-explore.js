@@ -78,8 +78,12 @@ async function relatedChips(ids, selfKey) {
 }
 
 async function showGroup() {
-  const data = await loadGroups();
-  const row = (data.kinds?.[kind] || []).find((item) => item.group === label);
+  let row;
+  if (kind.startsWith('crime_')) {
+    row = ((await loadExplore()).crime?.groups || []).find((item) => item.kind === kind && item.label === label);
+  } else {
+    row = ((await loadGroups()).kinds?.[kind] || []).find((item) => item.group === label);
+  }
   if (!row) return notFound();
   const kindName = KIND_LABEL[kind] || kind;
   let extra = {};
@@ -91,7 +95,9 @@ async function showGroup() {
   }
   setHead({
     eyebrow: kindName, title: label, crumb: kindName,
-    note: `${num(row.count)}명${row.relation ? ' · ' + row.relation : ''} — 이 묶음에 확인된 사람입니다. 이름을 누르면 프로필로 이어집니다.`
+    note: kind.startsWith('crime_')
+      ? `${num(row.count)}명 — 판결이 확정된 사건 기록(사건 기록 화면)에서 이어진 사람입니다. 피해자는 싣지 않습니다.`
+      : `${num(row.count)}명${row.relation ? ' · ' + row.relation : ''} — 이 묶음에 확인된 사람입니다. 이름을 누르면 프로필로 이어집니다.`
   });
   byId('ex-body').replaceChildren(memberList(row.members, extra));
   relatedChips(row.members.map((m) => m.id), `${kind}\u0000${label}`).catch(() => {});

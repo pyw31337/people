@@ -6,7 +6,8 @@ import { avatar, element, getJSON, link, profileURL } from './people-common.js';
 export const KIND_LABEL = {
   training: '연수원', dept: '학과', cohort: '입학 동기', parent_school: '자녀 학교', assembly: '국회', party: '정당', born: '출생연도',
   award: '수상', team: '팀', member: '단체 회원', office: '직위', org: '기관', role: '역할', career_path: '경력 경로', work: '작품',
-  school: '동문', region: '출신 지역'
+  school: '동문', region: '출신 지역',
+  crime_role: '사건 기록', crime_kind: '사건 유형', crime_sentence: '확정 형량', crime_era: '사건 시기', crime_official: '사건 관여'
 };
 export const num = (value) => Number(value || 0).toLocaleString('ko-KR');
 
