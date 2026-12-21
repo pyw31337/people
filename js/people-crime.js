@@ -22,6 +22,26 @@ function src(label, url, cls = 'crime-src') {
   return a;
 }
 
+const SENT_FACET = (s) => (/사형/.test(s) ? '사형' : /무기/.test(s) ? '무기징역' : s ? '유기징역' : '');
+const exploreHref = (k, g) => 'explore.html?' + new URLSearchParams({ k, g });
+
+/* 사건 ↔ 인물 접점: 같은 유형·형량·시기의 확정 사건 가해자를 모아 보는 링크(피해자는 싣지 않는다) */
+function ties(c) {
+  const box = element('p', null, 'crime-ties');
+  const v = c.verdict || {};
+  const y = String(c.period || '').match(/\d{4}/);
+  const rows = [['사건 유형', 'crime_kind', c.kind], ['확정 형량', 'crime_sentence', SENT_FACET(v.sentence || '') && '확정 형량 · ' + SENT_FACET(v.sentence || '')],
+    ['사건 시기', 'crime_era', y && Math.floor(Number(y[0]) / 10) * 10 + '년대 사건']];
+  box.append(element('span', '같은 접점', 'm-sub'));
+  for (const [name, k, g] of rows) {
+    if (!g) continue;
+    const a = link(null, exploreHref(k, g), 'crime-tie');
+    a.append(element('i', name), element('b', String(g).replace(/^확정 형량 · /, '')));
+    box.append(a);
+  }
+  return box;
+}
+
 function personNode(p) {
   const wrap = element('span', null, 'crime-who');
   const name = p.pid ? link(p.name, profileURL(p.pid), 'crime-name') : element('b', p.name, 'crime-name');
@@ -53,6 +73,7 @@ function caseCard(c) {
   if (vt) verdict.append(element('span', vt, 'm-sub num'));
   if (v.note) verdict.append(element('span', v.note, 'crime-note'));
   li.append(verdict);
+  li.append(ties(c));
   const foot = element('p', null, 'crime-sources');
   foot.append(element('span', '출처', 'm-sub'));
   const seen = new Set();
@@ -240,6 +261,33 @@ async function renderDisclosed() {
   side('성범죄 유죄 기록(위키데이터)', sensitive, '유죄 판결');
 }
 
+const KIND_TITLE = { career_path: '경력 경로', office: '직위', org: '기관', role: '역할', training: '연수원' };
+
+/* 사법·수사 인물: 같은 직위·기관·경력으로 묶인 판사·검사·경찰·변호사·법무 인물(사건 관여자가 아니다) */
+async function renderJustice() {
+  const box = byId('justice-body');
+  if (!box) return;
+  const data = await getJSON('data/explore.json').catch(() => null);
+  const justice = data?.crime?.justice || [];
+  const officials = (data?.crime?.groups || []).filter((g) => g.kind === 'crime_official');
+  const parts = [];
+  for (const g of officials) parts.push([g.label, [{ kind: g.kind, label: g.label, count: g.count }]]);
+  for (const j of justice) parts.push([j.title, j.groups]);
+  if (!parts.length) { box.closest('section').hidden = true; return; }
+  box.replaceChildren(...parts.map(([title, groups]) => {
+    const card = element('div', null, 'crime-just');
+    card.append(element('h3', title));
+    const chips = element('div', null, 'ex-chips');
+    for (const g of groups) {
+      const a = link(null, exploreHref(g.kind, g.label), 'wv-chip');
+      a.append(element('i', KIND_TITLE[g.kind] || '사건 관여'), element('b', g.label), element('em', g.count.toLocaleString('ko-KR') + '명', 'num'));
+      chips.append(a);
+    }
+    card.append(chips);
+    return card;
+  }));
+}
+
 async function start() {
   consumeLoginFragment();
   /* §32-6 뼈대 먼저 보이기 */
@@ -250,6 +298,7 @@ async function start() {
   const run = (fn, ...args) => { try { fn(...args); } catch (error) { console.error(error); window.__errors?.push(String(error)); } };
   run(renderCases, data);
   run(renderDecades, data);
+  renderJustice().catch(() => {});
   try { account = (await renderAccount(null, (next) => { account = next; renderDisclosed(); })) || ''; } catch { account = ''; }
   renderDisclosed().catch((error) => { console.error(error); byId('disc-body').textContent = '비공개 기록을 불러오지 못했습니다.'; });
 }

@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/lets-design-system.css?v=__BUILD__">
   <link rel="stylesheet" href="css/people.css?v=__BUILD__">
   <link rel="stylesheet" href="css/people-crime.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/people-explore.css?v=__BUILD__">
   <title>사건 기록 · 렛츠피플</title>
   <script type="module" src="js/people-crime.js?v=__BUILD__"></script>
   <script>
@@ -65,7 +66,7 @@
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>사건 기록</p>
       <h1 class="hero-title" id="crime-heading">판결로 남은 중대 강력사건</h1>
       <p class="cap-note" id="crime-note">판결이 확정된 중대 강력사건만 공개합니다. 사건 개요는 위키백과와 판결 보도를 읽고 새로 쓴 짧은 요약이며, 피해자 이름과 신상은 싣지 않습니다.</p>
-      <nav class="pol-jump" aria-label="이 화면의 절"><a href="#cases">확정 사건</a><a href="#decades">시기별</a><a href="#disclosed">신상공개 피의자 · 로그인</a><a href="#crime-policy">수록 기준</a></nav>
+      <nav class="pol-jump" aria-label="이 화면의 절"><a href="#cases">확정 사건</a><a href="#decades">시기별</a><a href="#justice">사법·수사 인물</a><a href="#disclosed">신상공개 피의자 · 로그인</a><a href="#crime-policy">수록 기준</a></nav>
     </section>
 
     <section class="cap-section pol-section crime-section" id="cases" aria-labelledby="crime-cases-heading">
@@ -96,6 +97,15 @@
         <p class="pol-meta">사건이 일어난 해 기준 · 막대 색은 확정 형량</p>
       </div>
       <div class="crime-decades" id="crime-decades"></div>
+    </section>
+
+    <section class="cap-section pol-section crime-section" id="justice" aria-labelledby="crime-just-heading">
+      <div class="band-head">
+        <p class="eyebrow">사법·수사 인물</p>
+        <h2 id="crime-just-heading">판사 · 검사 · 경찰 · 변호사 · 로펌으로 이어 보기</h2>
+        <p class="pol-meta">사건을 맡은 사람이 아니라, 같은 직위·기관·경력으로 묶인 사법·수사 인물입니다. 사건에 관여한 판사·검사·변호인은 출처가 확인된 경우에만 사건 관여 묶음으로 따로 싣습니다.</p>
+      </div>
+      <div id="justice-body"><p class="quiet">불러오는 중입니다.</p></div>
     </section>
 
     <section class="cap-section pol-section crime-section" id="disclosed" aria-labelledby="crime-disc-heading">
