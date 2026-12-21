@@ -1,24 +1,24 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-21T08:02:11.443849+09:00",
-  "total_people": 120285,
-  "with_photo_count": 9972,
+  "generated_at": "2026-12-22T02:39:26.947261+09:00",
+  "total_people": 120288,
+  "with_photo_count": 9973,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
   "domain_breakdown": {
-    "writers_screenplay": 1430,
-    "showrunners_pds": 1934,
+    "writers_screenplay": 1431,
+    "showrunners_pds": 1935,
     "culture": 14667,
     "broadcasters_mcs": 1439,
     "politics_policy": 18514,
     "science_nobel": 678,
     "corporate": 3342,
     "medical_professionals": 1468,
-    "public": 47557,
+    "public": 47559,
     "political": 20120,
     "sports": 2979,
-    "science": 2624,
-    "legal": 2158,
+    "science": 2625,
+    "legal": 2156,
     "business": 1030,
     "academic": 189,
     "medical": 156
@@ -646,7 +646,7 @@
     },
     {
       "cluster": "중앙대학교",
-      "count": 575,
+      "count": 576,
       "members": [
         {
           "id": "wd-Q12612463",
@@ -2088,7 +2088,7 @@
     },
     {
       "cluster": "성균관대학교",
-      "count": 288,
+      "count": 289,
       "members": [
         {
           "id": "wd-Q16174531",
@@ -4488,7 +4488,7 @@
           "id": "wd-Q799712",
           "name": "배병우",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "사진가, 대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -10414,7 +10414,7 @@
           "id": "wd-Q2598021",
           "name": "황준묵",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "수학자, 대학 교수",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hwang_Jun-muk.jpg?width=320"
         },
@@ -10422,7 +10422,7 @@
           "id": "wd-Q2536660",
           "name": "김위찬",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "경제학자, 대학 교수",
           "org": "미시간 대학교",
           "photo": ""
         },
@@ -14256,7 +14256,7 @@
           "id": "wd-Q2536660",
           "name": "김위찬",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "경제학자, 대학 교수",
           "org": "미시간 대학교",
           "photo": ""
         },
@@ -36780,7 +36780,7 @@
           "id": "wd-Q196073",
           "name": "임형주",
           "category": "culture",
-          "role": "가수",
+          "role": "가수, 오페라 가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Popera_Tenor_Singer_Lim_Hyung-joo_%EC%9E%84%ED%98%95%EC%A3%BC.jpg?width=320"
         },
@@ -37641,7 +37641,7 @@
           "name": "김성호",
           "category": "science_nobel",
           "role": "대학 교수",
-          "org": "매사추세츠 공과대학교",
+          "org": "Duke University Department of Biochemistry",
           "photo": ""
         },
         {
@@ -37722,6 +37722,140 @@
           "category": "science",
           "role": "연구원",
           "org": "한국과학기술연구원, Duke University Medical Center",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "cluster": "텍사스 A&M 대학교",
+      "count": 16,
+      "members": [
+        {
+          "id": "wd-Q163263",
+          "name": "에바 롱고리아",
+          "category": "culture",
+          "role": "텔레비전 배우, 영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Eva_Longoria_SZ9_1450_%2852476848986%29_%28cropped%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q31178383",
+          "name": "김태호",
+          "category": "business",
+          "role": "사업가",
+          "org": "국민의힘",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q54981960",
+          "name": "김숙희",
+          "category": "politics_policy",
+          "role": "교수, 정치인",
+          "org": "이화여자대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EC%88%99%ED%9D%AC.jpg?width=320"
+        },
+        {
+          "id": "wd-Q57054546",
+          "name": "김승겸",
+          "category": "science_nobel",
+          "role": "연구원, 조교수",
+          "org": "서울과학기술대학교, Tufts Medical Center",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q113772859",
+          "name": "김창환",
+          "category": "science",
+          "role": "연구원, 사회학자",
+          "org": "캔자스 대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q102049195",
+          "name": "정점숙",
+          "category": "science_nobel",
+          "role": "갑각류학자, 대학 교수",
+          "org": "Frontier Environmental Technology (United States)",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q94927659",
+          "name": "김법민",
+          "category": "science",
+          "role": "연구원",
+          "org": "고려대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q107129334",
+          "name": "서준호",
+          "category": "science_nobel",
+          "role": "대학 교수",
+          "org": "부산대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q87639793",
+          "name": "안윤주",
+          "category": "science",
+          "role": "연구원, 환경화학자",
+          "org": "건국대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B1%B4%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%95%88%EC%9C%A4%EC%A3%BC_%EA%B5%90%EC%88%98%EB%8B%98_%EC%82%AC%EC%A7%84.png?width=320"
+        },
+        {
+          "id": "wd-Q59690318",
+          "name": "Jungyeon Kim",
+          "category": "corporate",
+          "role": "연구원, 경영자",
+          "org": "하버드 T.H. 챈 보건대학원, World Innovation Summit for Health",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q104173307",
+          "name": "Sunghan Kim",
+          "category": "science_nobel",
+          "role": "대학 교수",
+          "org": "중앙대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q120544319",
+          "name": "나진천",
+          "category": "science_nobel",
+          "role": "컴퓨터 과학자, 대학 교수",
+          "org": "난양 이공대학",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q102147284",
+          "name": "윤호성",
+          "category": "science",
+          "role": "연구원",
+          "org": "경북대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q93085926",
+          "name": "정재홍",
+          "category": "science",
+          "role": "연구원",
+          "org": "한양대학교, 메인 대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q88007839",
+          "name": "최광식",
+          "category": "science",
+          "role": "연구원",
+          "org": "제주대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q88848522",
+          "name": "하상도",
+          "category": "science",
+          "role": "연구원",
+          "org": "중앙대학교",
           "photo": ""
         }
       ]
@@ -38384,132 +38518,6 @@
           "category": "legal",
           "role": "기업가, 변호사",
           "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "텍사스 A&M 대학교",
-      "count": 15,
-      "members": [
-        {
-          "id": "wd-Q163263",
-          "name": "에바 롱고리아",
-          "category": "culture",
-          "role": "텔레비전 배우, 영화 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Eva_Longoria_SZ9_1450_%2852476848986%29_%28cropped%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q31178383",
-          "name": "김태호",
-          "category": "business",
-          "role": "사업가",
-          "org": "국민의힘",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q54981960",
-          "name": "김숙희",
-          "category": "politics_policy",
-          "role": "교수, 정치인",
-          "org": "이화여자대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EC%88%99%ED%9D%AC.jpg?width=320"
-        },
-        {
-          "id": "wd-Q57054546",
-          "name": "김승겸",
-          "category": "science_nobel",
-          "role": "연구원, 조교수",
-          "org": "서울과학기술대학교, Tufts Medical Center",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q113772859",
-          "name": "김창환",
-          "category": "science",
-          "role": "연구원, 사회학자",
-          "org": "캔자스 대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q102049195",
-          "name": "정점숙",
-          "category": "science_nobel",
-          "role": "갑각류학자, 대학 교수",
-          "org": "Frontier Environmental Technology (United States)",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q94927659",
-          "name": "김법민",
-          "category": "science",
-          "role": "연구원",
-          "org": "고려대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q107129334",
-          "name": "서준호",
-          "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "부산대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q87639793",
-          "name": "안윤주",
-          "category": "science",
-          "role": "연구원, 환경화학자",
-          "org": "건국대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B1%B4%EA%B5%AD%EB%8C%80%ED%95%99%EA%B5%90_%EC%95%88%EC%9C%A4%EC%A3%BC_%EA%B5%90%EC%88%98%EB%8B%98_%EC%82%AC%EC%A7%84.png?width=320"
-        },
-        {
-          "id": "wd-Q59690318",
-          "name": "Jungyeon Kim",
-          "category": "corporate",
-          "role": "연구원, 경영자",
-          "org": "하버드 T.H. 챈 보건대학원, World Innovation Summit for Health",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q104173307",
-          "name": "Sunghan Kim",
-          "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "중앙대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q120544319",
-          "name": "나진천",
-          "category": "science_nobel",
-          "role": "컴퓨터 과학자, 대학 교수",
-          "org": "난양 이공대학",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q102147284",
-          "name": "윤호성",
-          "category": "science",
-          "role": "연구원",
-          "org": "경북대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q93085926",
-          "name": "정재홍",
-          "category": "science",
-          "role": "연구원",
-          "org": "한양대학교, 메인 대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q88007839",
-          "name": "최광식",
-          "category": "science",
-          "role": "연구원",
-          "org": "제주대학교",
           "photo": ""
         }
       ]
@@ -40704,8 +40712,8 @@
           "id": "wd-Q5962488",
           "name": "신현송",
           "category": "science_nobel",
-          "role": "대학 교수",
-          "org": "런던 정치경제대학교",
+          "role": "경제학자, 대학 교수",
+          "org": "프린스턴 대학교, 사우샘프턴 대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hyun_Song_Shin%2C_deputy_del_Banco_de_Pagos_Internacionales_-_D%C3%ADa_2_-_3era_reuni%C3%B3n_de_ministros_de_Finanzas_y_Presidentes_de_Bancos_Centrales_%28cropped%29.jpg?width=320"
         },
         {
@@ -57840,7 +57848,7 @@
           "id": "wd-Q799712",
           "name": "배병우",
           "category": "science_nobel",
-          "role": "대학 교수",
+          "role": "사진가, 대학 교수",
           "org": "서울대학교",
           "photo": ""
         },
@@ -66653,7 +66661,7 @@
           "name": "김성호",
           "category": "science_nobel",
           "role": "대학 교수",
-          "org": "매사추세츠 공과대학교",
+          "org": "Duke University Department of Biochemistry",
           "photo": ""
         },
         {
