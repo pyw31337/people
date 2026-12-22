@@ -106,3 +106,5 @@
 3. `validate_public_site.py`가 공개되는 모든 당선 이력을 명부 생년과 다시 대조하고, 하나라도 어긋나면 배포를 멈춘다. 검사: `python3 tests/test_bio_events.py`.
 4. 중복 페이지 병합도 같은 원칙이다. 선관위 명부의 생년월일(연·월·일)이나 국회 원장의 대수·정당으로 한 사람임이 확인될 때만 합치고(`identity_events.py::local_office_duplicates`·`assembly_duplicates`), 옛 항목에서는 정당·직함만 넘긴다. 학력·수상·가족·위키 설명은 동명이인의 것일 수 있어 버린다. 검사: `python3 tests/test_politician_duplicates.py`.
 5. **생년월일도 근거로 쓰기 전에 본인 것인지 확인한다.** 원장의 위키데이터 항목에는 이름이 같은 의원·단체장의 생일과 정당이 함께 채워진 것이 있었다(대법관 윤일영에게 수원시의원의 생일과 정당). `identity_events.py::find_borrowed`가 생년으로 사람을 잇는 모든 단계보다 먼저 되돌리고, `validate_public_site.py`가 공개본을 다시 대조한다. 위키백과 출생연도가 없으면 생년을 비운다.
+6. **위키데이터와 위키백과의 출생연도가 다르면 어느 쪽도 그냥 믿지 않는다.** 선관위·국회 공식 생년 → TMDB·위키데이터 설명·활동 시기 같은 제3의 근거 → 외부 출처가 달린 위키데이터 값 → 본문·정보상자·분류가 모두 일치하는 위키백과 순으로 판정하고, 가릴 수 없으면 비운다. 결과는 `data/birth_corrections.json`에 QID·대조할 때의 값(`from`)·근거와 함께 적는다. 검사: `python3 tests/test_birth_corrections.py`.
+7. **국회 원장은 1800년대생 의원의 생년을 100년 뒤로 적었다**(조소앙 1887 → 1987). 원장은 반드시 `identity_events.py::load_members`로 읽는다. 대수를 모르는 의원의 생년은 보정하지 않는다.

@@ -1,0 +1,3134 @@
+{
+ "schema": 1,
+ "note": "위키데이터와 한국어 위키백과의 출생연도가 2년 이상 다른 인물을 QID 단위로 대조한 결과다. from = 대조할 때의 원장 값(달라지면 적용하지 않는다), birth = 바로잡은 출생연도(빈 값은 근거가 부족해 비움), basis = 판정 근거.",
+ "people": {
+  "wd-Q105705267": {
+   "name": "김태수",
+   "from": "1981-00-00",
+   "birth": "1983",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%83%9C%EC%88%98_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q105706169": {
+   "name": "이민정",
+   "from": "1955-04-05",
+   "birth": "1951",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%AF%BC%EC%A0%95_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q105706179": {
+   "name": "이보림",
+   "from": "1998-02-28",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%B3%B4%EB%A6%BC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q105706322": {
+   "name": "이채윤",
+   "from": "1999-09-20",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%B1%84%EC%9C%A4_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q105740949": {
+   "name": "박창환",
+   "from": "2001-11-21",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%B0%BD%ED%99%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q106463273": {
+   "name": "정진환",
+   "from": "1997-04-28",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%A7%84%ED%99%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q107109681": {
+   "name": "정수인",
+   "from": "1988-02-07",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%88%98%EC%9D%B8_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q107109745": {
+   "name": "준서",
+   "from": "2001-12-28",
+   "birth": "1995",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A4%80%EC%84%9C_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q10855882": {
+   "name": "김정은",
+   "from": "1973-11-24",
+   "birth": "1970",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A0%95%EC%9D%80_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q10855982": {
+   "name": "나미",
+   "from": "1958-10-01",
+   "birth": "1956",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%82%98%EB%AF%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q10856206": {
+   "name": "노승호",
+   "from": "1983-06-19",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%85%B8%EC%8A%B9%ED%98%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q109460952": {
+   "name": "박진권",
+   "from": "2009-06-18",
+   "birth": "1972",
+   "basis": "선관위 명부와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A7%84%EA%B6%8C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q109787": {
+   "name": "탁재인",
+   "from": "1946-06-28",
+   "birth": "1944",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%83%81%EC%9E%AC%EC%9D%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q110114444": {
+   "name": "김초이",
+   "from": "1991-00-00",
+   "birth": "1985",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%B4%88%EC%9D%B4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q110404078": {
+   "name": "김영춘",
+   "from": "1918-06-29",
+   "birth": "1916",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%98%81%EC%B6%98_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q110835613": {
+   "name": "김보윤",
+   "from": "2004-12-18",
+   "birth": "2001",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%B3%B4%EC%9C%A4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q111745653": {
+   "name": "김주연",
+   "from": "1973-06-13",
+   "birth": "1993",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A3%BC%EC%97%B0_%281993%EB%85%84%EC%83%9D_%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q112021115": {
+   "name": "이하은",
+   "from": "1996-01-01",
+   "birth": "1998",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%95%98%EC%9D%80_%281998%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q112021169": {
+   "name": "민진주",
+   "from": "1984-08-12",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%AF%BC%EC%A7%84%EC%A3%BC_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q112021501": {
+   "name": "양진수",
+   "from": "0995-12-14",
+   "birth": "1995",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%96%91%EC%A7%84%EC%88%98_%28%EA%B5%AD%EC%95%85%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q112022805": {
+   "name": "진이랑",
+   "from": "1976-11-18",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A7%84%EC%9D%B4%EB%9E%91",
+   "checked": "2026-12-22"
+  },
+  "wd-Q11270157": {
+   "name": "정유미",
+   "from": "1980-07-27",
+   "birth": "1978",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%9C%A0%EB%AF%B8_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q11274314": {
+   "name": "최인훈",
+   "from": "1936-04-13",
+   "birth": "1934",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%9D%B8%ED%9B%88",
+   "checked": "2026-12-22"
+  },
+  "wd-Q113486863": {
+   "name": "이봄",
+   "from": "1993-07-23",
+   "birth": "1990",
+   "basis": "위키데이터에도 위키백과와 같은 해가 있음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%B4%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q115528129": {
+   "name": "황미숙",
+   "from": "1961-02-20",
+   "birth": "1970",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%99%A9%EB%AF%B8%EC%88%99_%28%EC%95%88%EB%AC%B4%EA%B0%80%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q11647086": {
+   "name": "김은배",
+   "from": "1913-08-21",
+   "birth": "1907",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%9D%80%EB%B0%B0_%28%EC%9C%A1%EC%83%81_%EC%84%A0%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q117133772": {
+   "name": "정주원",
+   "from": "1991-11-16",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%A3%BC%EC%9B%90_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q117433189": {
+   "name": "김태한",
+   "from": "1979-04-28",
+   "birth": "1977",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%83%9C%ED%95%9C_%28%EB%AE%A4%EC%A7%80%EC%BB%AC_%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q119432116": {
+   "name": "김준홍",
+   "from": "1999-09-11",
+   "birth": "2003",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A4%80%ED%99%8D_%28%EC%B6%95%EA%B5%AC_%EC%84%A0%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q119433125": {
+   "name": "김주환",
+   "from": "1981-02-22",
+   "birth": "",
+   "basis": "1981년과 1998년 가운데 가릴 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A3%BC%ED%99%98_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q124961794": {
+   "name": "전영석",
+   "from": "1997-08-01",
+   "birth": "1897",
+   "basis": "국회 원장의 1997년은 1897년의 오기(제4대 국회의원)",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%84%EC%98%81%EC%84%9D",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12581291": {
+   "name": "K2",
+   "from": "1971-07-31",
+   "birth": "1967",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/K2_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12581963": {
+   "name": "TULA",
+   "from": "1972-08-07",
+   "birth": "1974",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/TULA",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12582948": {
+   "name": "강소리",
+   "from": "1985-08-23",
+   "birth": "1979",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B0%95%EC%86%8C%EB%A6%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12584372": {
+   "name": "고유비",
+   "from": "1978-00-00",
+   "birth": "1974",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%9C%A0%EB%B9%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12584398": {
+   "name": "고재형 (가수)",
+   "from": "1979-03-06",
+   "birth": "1975",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%9E%AC%ED%98%95_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12584872": {
+   "name": "곽윤상",
+   "from": "1974-07-01",
+   "birth": "1976",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B3%BD%EC%9C%A4%EC%83%81",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12586105": {
+   "name": "권영호 (성우)",
+   "from": "1968-03-28",
+   "birth": "1957",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B6%8C%EC%98%81%ED%98%B8_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12586138": {
+   "name": "권재술",
+   "from": "1944-12-27",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B6%8C%EC%9E%AC%EC%88%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12586159": {
+   "name": "권진영",
+   "from": "1981-01-10",
+   "birth": "1979",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B6%8C%EC%A7%84%EC%98%81",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12586751": {
+   "name": "기은세",
+   "from": "1985-04-08",
+   "birth": "1983",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B8%B0%EC%9D%80%EC%84%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12586825": {
+   "name": "길미",
+   "from": "1985-04-10",
+   "birth": "1983",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B8%B8%EB%AF%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12587004": {
+   "name": "김국진 (성우)",
+   "from": "1983-08-03",
+   "birth": "1981",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EA%B5%AD%EC%A7%84_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12587812": {
+   "name": "김세형",
+   "from": "1906-00-00",
+   "birth": "1904",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B8%ED%98%95",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12587856": {
+   "name": "김수중",
+   "from": "1964-10-20",
+   "birth": "1961",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%88%98%EC%A4%91",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12588066": {
+   "name": "김영임 (배우)",
+   "from": "1980-04-23",
+   "birth": "1977",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%98%81%EC%9E%84_%281977%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12588149": {
+   "name": "김완규",
+   "from": "1878-00-00",
+   "birth": "1876",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%99%84%EA%B7%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12588391": {
+   "name": "김익렬",
+   "from": "1921-01-01",
+   "birth": "1919",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%9D%B5%EB%A0%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12588448": {
+   "name": "김자경",
+   "from": "1919-01-01",
+   "birth": "1917",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%9E%90%EA%B2%BD",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12588599": {
+   "name": "김정호 (성우)",
+   "from": "1946-12-28",
+   "birth": "1950",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A0%95%ED%98%B8_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12588681": {
+   "name": "김종아",
+   "from": "1966-11-10",
+   "birth": "1969",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A2%85%EC%95%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12588849": {
+   "name": "김진동 (임시정부)",
+   "from": "1912-01-01",
+   "birth": "1910",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A7%84%EB%8F%99_%28%EB%8F%85%EB%A6%BD%EC%9A%B4%EB%8F%99%EA%B0%80%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12588912": {
+   "name": "김창기",
+   "from": "1957-01-10",
+   "birth": "1960",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%B0%BD%EA%B8%B0_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12588928": {
+   "name": "김창열 (성우)",
+   "from": "1979-03-14",
+   "birth": "1974",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%B0%BD%EC%97%B4_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12589030": {
+   "name": "김태연",
+   "from": "1945-12-08",
+   "birth": "1943",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%83%9C%EC%97%B0_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12589061": {
+   "name": "김태한 (뮤지컬 배우)",
+   "from": "1981-03-29",
+   "birth": "1979",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%83%9C%ED%95%9C_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12589108": {
+   "name": "김필진",
+   "from": "1971-07-21",
+   "birth": "1974",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%95%84%EC%A7%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12589115": {
+   "name": "김하연",
+   "from": "1979-08-19",
+   "birth": "1981",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%95%98%EC%97%B0_%281981%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12589215": {
+   "name": "김현기",
+   "from": "1971-01-01",
+   "birth": "1968",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%98%84%EA%B8%B0_%281968%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12589364": {
+   "name": "김효석",
+   "from": "1893-00-00",
+   "birth": "1894",
+   "basis": "국회 원장의 1994년은 1894년의 오기(제헌의원)",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%9A%A8%EC%84%9D_%281893%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12593132": {
+   "name": "독고준",
+   "from": "1980-05-29",
+   "birth": "1978",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%8F%85%EA%B3%A0%EC%A4%80",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12595766": {
+   "name": "문오장",
+   "from": "1940-03-13",
+   "birth": "1938",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%AC%B8%EC%98%A4%EC%9E%A5",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12596217": {
+   "name": "민병애",
+   "from": "1952-00-00",
+   "birth": "1956",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%AF%BC%EB%B3%91%EC%95%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12596850": {
+   "name": "박시현",
+   "from": "1984-08-31",
+   "birth": "1987",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%8B%9C%ED%98%84_%281987%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12596956": {
+   "name": "박웅선",
+   "from": "1969-06-13",
+   "birth": "1967",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%9B%85%EC%84%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12596993": {
+   "name": "박은영 (배우)",
+   "from": "1969-10-15",
+   "birth": "1966",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%9D%80%EC%98%81_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12597049": {
+   "name": "박재홍 (가수)",
+   "from": "1927-01-01",
+   "birth": "1924",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%9E%AC%ED%99%8D_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12597072": {
+   "name": "박정수 (가수)",
+   "from": "1974-05-09",
+   "birth": "1970",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A0%95%EC%88%98_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12597171": {
+   "name": "박준하",
+   "from": "1968-07-17",
+   "birth": "1966",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A4%80%ED%95%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12597176": {
+   "name": "박중민",
+   "from": "1957-00-00",
+   "birth": "1963",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A4%91%EB%AF%BC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12597209": {
+   "name": "박진선",
+   "from": "1974-02-19",
+   "birth": "1971",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A7%84%EC%84%A0_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12597551": {
+   "name": "방실이",
+   "from": "1963-10-29",
+   "birth": "1959",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%A9%EC%8B%A4%EC%9D%B4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12597683": {
+   "name": "배중혁",
+   "from": "1920-02-10",
+   "birth": "1921",
+   "basis": "국회 원장의 출생연도(제헌의원)",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%B0%EC%A4%91%ED%98%81",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12597726": {
+   "name": "백낙승",
+   "from": "1896-00-00",
+   "birth": "1886",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EB%82%99%EC%8A%B9_%281886%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12597731": {
+   "name": "백난아",
+   "from": "1923-05-16",
+   "birth": "1925",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EB%82%9C%EC%95%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12599582": {
+   "name": "사강",
+   "from": "1980-01-04",
+   "birth": "1978",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%82%AC%EA%B0%95_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12599774": {
+   "name": "사성웅",
+   "from": "1974-12-21",
+   "birth": "1972",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%82%AC%EC%84%B1%EC%9B%85",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12600801": {
+   "name": "서광재",
+   "from": "1960-06-01",
+   "birth": "1962",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%84%9C%EA%B4%91%EC%9E%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12600808": {
+   "name": "서권순",
+   "from": "1951-10-14",
+   "birth": "1946",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%84%9C%EA%B6%8C%EC%88%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12600912": {
+   "name": "서문석",
+   "from": "1960-01-19",
+   "birth": "1964",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%84%9C%EB%AC%B8%EC%84%9D",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12601407": {
+   "name": "서월영",
+   "from": "1905-01-01",
+   "birth": "1902",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9B%94%EC%98%81",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12601414": {
+   "name": "서윤아",
+   "from": "1988-09-26",
+   "birth": "1986",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%9C%A4%EC%95%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12601458": {
+   "name": "서정희",
+   "from": "1960-11-25",
+   "birth": "1962",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%A0%95%ED%9D%AC_%28%EB%B0%A9%EC%86%A1%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12601812": {
+   "name": "설주영",
+   "from": "1988-12-23",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%84%A4%EC%A3%BC%EC%98%81",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12602135": {
+   "name": "성창수",
+   "from": "1960-08-05",
+   "birth": "1958",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%84%B1%EC%B0%BD%EC%88%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12602583": {
+   "name": "소정환",
+   "from": "1986-02-13",
+   "birth": "1982",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%86%8C%EC%A0%95%ED%99%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12602883": {
+   "name": "송민지",
+   "from": "1986-04-20",
+   "birth": "1983",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%86%A1%EB%AF%BC%EC%A7%80_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12602899": {
+   "name": "송봉해",
+   "from": "1887-00-00",
+   "birth": "1889",
+   "basis": "국회 원장과 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%86%A1%EB%B4%89%ED%95%B4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12602939": {
+   "name": "송연희",
+   "from": "1955-05-07",
+   "birth": "1958",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%86%A1%EC%97%B0%ED%9D%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12604735": {
+   "name": "신혜",
+   "from": "1981-10-10",
+   "birth": "1985",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%8B%A0%ED%98%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12605812": {
+   "name": "안종국 (성우)",
+   "from": "1942-08-27",
+   "birth": "1939",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%A2%85%EA%B5%AD_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12605879": {
+   "name": "안현서",
+   "from": "1969-09-11",
+   "birth": "1973",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%95%88%ED%98%84%EC%84%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12606410": {
+   "name": "양주호",
+   "from": "1978-10-04",
+   "birth": "1980",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%96%91%EC%A3%BC%ED%98%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12606415": {
+   "name": "양준건",
+   "from": "1977-03-03",
+   "birth": "1979",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%96%91%EC%A4%80%EA%B1%B4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12608022": {
+   "name": "오인실",
+   "from": "1981-08-12",
+   "birth": "1977",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%98%A4%EC%9D%B8%EC%8B%A4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12609695": {
+   "name": "유남희",
+   "from": "1960-02-06",
+   "birth": "1958",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EB%82%A8%ED%9D%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12609994": {
+   "name": "유제상",
+   "from": "1958-03-18",
+   "birth": "1954",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%A0%9C%EC%83%81",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12610016": {
+   "name": "유지원 (성우)",
+   "from": "1979-07-28",
+   "birth": "1977",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%A7%80%EC%9B%90_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12610173": {
+   "name": "윤갑수",
+   "from": "1956-04-20",
+   "birth": "1954",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A4%EA%B0%91%EC%88%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12610197": {
+   "name": "윤기황",
+   "from": "1952-11-15",
+   "birth": "1954",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A4%EA%B8%B0%ED%99%A9",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12610253": {
+   "name": "윤병화",
+   "from": "1958-00-00",
+   "birth": "1954",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A4%EB%B3%91%ED%99%94",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12610326": {
+   "name": "윤소라",
+   "from": "1960-04-24",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A4%EC%86%8C%EB%9D%BC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12610349": {
+   "name": "윤여규",
+   "from": "1977-07-28",
+   "birth": "1974",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A4%EC%97%AC%EA%B7%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12610367": {
+   "name": "윤영삼 (배우)",
+   "from": "1983-10-04",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A4%EC%98%81%EC%82%BC_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12610516": {
+   "name": "윤현정",
+   "from": "1977-02-02",
+   "birth": "1973",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A4%ED%98%84%EC%A0%95",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12611019": {
+   "name": "이규석 (성우)",
+   "from": "1970-03-16",
+   "birth": "1973",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EA%B7%9C%EC%84%9D_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12611145": {
+   "name": "이남용",
+   "from": "1934-01-01",
+   "birth": "1924",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%82%A8%EC%9A%A9_%281924%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12611252": {
+   "name": "이동은",
+   "from": "1973-11-11",
+   "birth": "1968",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%8F%99%EC%9D%80_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12611340": {
+   "name": "이매방",
+   "from": "1927-05-05",
+   "birth": "1925",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%A7%A4%EB%B0%A9",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12611373": {
+   "name": "이명우 (영화 감독)",
+   "from": "1903-01-01",
+   "birth": "1901",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%AA%85%EC%9A%B0_%28%EC%98%81%ED%99%94_%EA%B0%90%EB%8F%85%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12611381": {
+   "name": "이명호",
+   "from": "1968-01-01",
+   "birth": "1970",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%AA%85%ED%98%B8_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12611438": {
+   "name": "이미향",
+   "from": "1979-09-12",
+   "birth": "1975",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%AF%B8%ED%96%A5_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12611458": {
+   "name": "이민하 (성우)",
+   "from": "1977-04-23",
+   "birth": "1980",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%AF%BC%ED%95%98_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12611537": {
+   "name": "이병욱 (성우)",
+   "from": "1973-09-20",
+   "birth": "1969",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%B3%91%EC%9A%B1_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12611657": {
+   "name": "이상원 (가수)",
+   "from": "1965-02-13",
+   "birth": "1963",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%83%81%EC%9B%90_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12611730": {
+   "name": "이선미",
+   "from": "1971-01-01",
+   "birth": "1963",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%84%A0%EB%AF%B8_%28%EC%9E%91%EA%B0%80%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12611941": {
+   "name": "이승환 (성우)",
+   "from": "2000-00-00",
+   "birth": "1959",
+   "basis": "위키데이터는 세기·연대만 앎",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%8A%B9%ED%99%98_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12612049": {
+   "name": "이영리",
+   "from": "1969-11-27",
+   "birth": "1945",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%98%81%EB%A6%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12612135": {
+   "name": "이완호",
+   "from": "1942-09-30",
+   "birth": "1938",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%99%84%ED%98%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12612258": {
+   "name": "이원준 (성우)",
+   "from": "1969-04-20",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9B%90%EC%A4%80_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12612261": {
+   "name": "이원찬 (성우)",
+   "from": "1973-08-21",
+   "birth": "1976",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9B%90%EC%B0%AC_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12612345": {
+   "name": "이은혜",
+   "from": "1902-04-21",
+   "birth": "1906",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9D%80%ED%98%9C_%28%EA%B5%90%EC%9C%A1%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12612425": {
+   "name": "이자옥",
+   "from": "1976-03-02",
+   "birth": "1973",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9E%90%EC%98%A5",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12612486": {
+   "name": "이재용 (성우)",
+   "from": "1965-11-14",
+   "birth": "1960",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9E%AC%EC%9A%A9_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12612726": {
+   "name": "이주희",
+   "from": "1976-06-04",
+   "birth": "1972",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A3%BC%ED%9D%AC_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12613051": {
+   "name": "이한솔",
+   "from": "1973-12-22",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%95%9C%EC%86%94",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12613149": {
+   "name": "이현주 (성우)",
+   "from": "1973-02-16",
+   "birth": "1976",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%98%84%EC%A3%BC_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12613184": {
+   "name": "이혜영 (성우)",
+   "from": "1971-10-14",
+   "birth": "1966",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%98%9C%EC%98%81_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12613932": {
+   "name": "임일찬",
+   "from": "1966-05-06",
+   "birth": "1972",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%84%EC%9D%BC%EC%B0%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12613955": {
+   "name": "임주현",
+   "from": "1979-05-29",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%84%EC%A3%BC%ED%98%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12614364": {
+   "name": "장기빈",
+   "from": "1878-09-09",
+   "birth": "1874",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EA%B8%B0%EB%B9%88",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12614424": {
+   "name": "장동식",
+   "from": "1923-01-01",
+   "birth": "1932",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EB%8F%99%EC%8B%9D",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12614623": {
+   "name": "장용진",
+   "from": "1978-10-24",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EC%9A%A9%EC%A7%84_%28%EC%9E%91%EA%B3%A1%EA%B0%80%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12614791": {
+   "name": "장호비",
+   "from": "1967-11-28",
+   "birth": "1964",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%A5%ED%98%B8%EB%B9%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12615200": {
+   "name": "전수빈",
+   "from": "1975-03-20",
+   "birth": "1967",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%84%EC%88%98%EB%B9%88",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12615473": {
+   "name": "정광호",
+   "from": "1897-08-22",
+   "birth": "1895",
+   "basis": "국회 원장과 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EA%B4%91%ED%98%B8_%281895%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12615749": {
+   "name": "정소영 (성우)",
+   "from": "1966-04-29",
+   "birth": "1970",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%86%8C%EC%98%81_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12615947": {
+   "name": "정인엽",
+   "from": "1939-09-16",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%9D%B8%EC%97%BD",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12616701": {
+   "name": "조빈",
+   "from": "1977-10-25",
+   "birth": "1974",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EB%B9%88",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12616865": {
+   "name": "조세희",
+   "from": "1983-01-27",
+   "birth": "1988",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%84%B8%ED%9D%AC_%28%EB%A0%88%EC%9D%B4%EC%8B%B1_%EB%AA%A8%EB%8D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12616925": {
+   "name": "조영수 (성악가)",
+   "from": "1949-08-09",
+   "birth": "1947",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%98%81%EC%88%98_%28%EC%84%B1%EC%95%85%EA%B0%80%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12617090": {
+   "name": "조진숙",
+   "from": "1970-08-28",
+   "birth": "1968",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%A7%84%EC%88%99",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12617110": {
+   "name": "조춘",
+   "from": "1940-11-29",
+   "birth": "1935",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%B6%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12618077": {
+   "name": "지주연",
+   "from": "1986-02-08",
+   "birth": "1983",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A7%80%EC%A3%BC%EC%97%B0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12619476": {
+   "name": "최권",
+   "from": "1983-12-25",
+   "birth": "1981",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EA%B6%8C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12619625": {
+   "name": "최수민",
+   "from": "1947-10-05",
+   "birth": "1945",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%88%98%EB%AF%BC_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12619702": {
+   "name": "최예원",
+   "from": "1979-06-12",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%98%88%EC%9B%90",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12619854": {
+   "name": "최준영",
+   "from": "1969-06-10",
+   "birth": "1967",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%A4%80%EC%98%81_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12619934": {
+   "name": "최향윤",
+   "from": "1967-09-05",
+   "birth": "1969",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%ED%96%A5%EC%9C%A4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12624165": {
+   "name": "한신정",
+   "from": "1976-09-16",
+   "birth": "1971",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EC%8B%A0%EC%A0%95",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12624360": {
+   "name": "한하유",
+   "from": "1988-00-00",
+   "birth": "1992",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%ED%95%98%EC%9C%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12624366": {
+   "name": "한혜경",
+   "from": "1961-05-20",
+   "birth": "1985",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%ED%98%9C%EA%B2%BD_%281985%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12625070": {
+   "name": "현숙희",
+   "from": "1959-01-01",
+   "birth": "1956",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%98%84%EC%88%99%ED%9D%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12625158": {
+   "name": "혜나",
+   "from": "1989-01-13",
+   "birth": "1985",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%98%9C%EB%82%98_%281985%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12625476": {
+   "name": "홍일권",
+   "from": "1970-10-21",
+   "birth": "1968",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%99%8D%EC%9D%BC%EA%B6%8C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12625546": {
+   "name": "홍희숙",
+   "from": "1971-00-00",
+   "birth": "1978",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%99%8D%ED%9D%AC%EC%88%99",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12625802": {
+   "name": "황동주",
+   "from": "1976-04-15",
+   "birth": "1974",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%99%A9%EB%8F%99%EC%A3%BC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12625872": {
+   "name": "황원",
+   "from": "1943-06-26",
+   "birth": "1940",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%99%A9%EC%9B%90",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12625876": {
+   "name": "황윤걸",
+   "from": "1957-01-20",
+   "birth": "1959",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%99%A9%EC%9C%A4%EA%B1%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q126599491": {
+   "name": "김선영",
+   "from": "1966-03-17",
+   "birth": "1962",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%A0%EC%98%81_%28%EC%86%8C%EC%84%A4%EA%B0%80%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q126684410": {
+   "name": "한명수",
+   "from": "1940-00-00",
+   "birth": "1942",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EB%AA%85%EC%88%98_%28%EA%B8%B0%EC%97%85%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q127398": {
+   "name": "마이모니데스",
+   "from": "1138-03-30",
+   "birth": "1135",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9D%B4%EB%AA%A8%EB%8B%88%EB%8D%B0%EC%8A%A4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q127416482": {
+   "name": "전지연",
+   "from": "1973-01-05",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%84%EC%A7%80%EC%97%B0_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q12966404": {
+   "name": "김동주",
+   "from": "1972-00-00",
+   "birth": "1954",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8F%99%EC%A3%BC_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q131547730": {
+   "name": "신희철",
+   "from": "1980-00-00",
+   "birth": "1988",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%8B%A0%ED%9D%AC%EC%B2%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q131758893": {
+   "name": "심문택",
+   "from": "1923-06-09",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%8B%AC%EB%AC%B8%ED%83%9D",
+   "checked": "2026-12-22"
+  },
+  "wd-Q133667": {
+   "name": "손기정",
+   "from": "1914-08-29",
+   "birth": "1912",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%86%90%EA%B8%B0%EC%A0%95",
+   "checked": "2026-12-22"
+  },
+  "wd-Q13431695": {
+   "name": "천진우",
+   "from": "1962-01-01",
+   "birth": "1964",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B2%9C%EC%A7%84%EC%9A%B0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q134493840": {
+   "name": "권소영 (가수)",
+   "from": "1978-05-07",
+   "birth": "1975",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B6%8C%EC%86%8C%EC%98%81_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q13489297": {
+   "name": "진영 (성우)",
+   "from": "1973-10-24",
+   "birth": "1971",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A7%84%EC%98%81_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q13620485": {
+   "name": "이성윤",
+   "from": "1901-00-00",
+   "birth": "1968",
+   "basis": "위키데이터는 세기·연대만 앎",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%84%B1%EC%9C%A4_%28%EC%A0%95%EC%B9%98%EC%99%B8%EA%B5%90%ED%95%99%EC%9E%90%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q141963402": {
+   "name": "쿠모",
+   "from": "2025-11-11",
+   "birth": "2005",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%BF%A0%EB%AA%A8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q15294611": {
+   "name": "성찬경",
+   "from": "1943-03-01",
+   "birth": "1930",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%84%B1%EC%B0%AC%EA%B2%BD",
+   "checked": "2026-12-22"
+  },
+  "wd-Q15942649": {
+   "name": "조윤우",
+   "from": "1993-07-27",
+   "birth": "1991",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EC%9C%A4%EC%9A%B0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q15977222": {
+   "name": "박보검",
+   "from": "1990-06-16",
+   "birth": "1993",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EB%B3%B4%EA%B2%80",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16067473": {
+   "name": "강규리",
+   "from": "1987-08-03",
+   "birth": "1978",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B0%95%EA%B7%9C%EB%A6%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16067510": {
+   "name": "권성은",
+   "from": "1974-10-25",
+   "birth": "1969",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B6%8C%EC%84%B1%EC%9D%80",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16067532": {
+   "name": "김계원",
+   "from": "1961-00-00",
+   "birth": "1937",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EA%B3%84%EC%9B%90_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16067629": {
+   "name": "김규식",
+   "from": "1948-02-02",
+   "birth": "1944",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EA%B7%9C%EC%8B%9D_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16067662": {
+   "name": "김무규",
+   "from": "1955-01-14",
+   "birth": "1958",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%AC%B4%EA%B7%9C_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16067699": {
+   "name": "김새영",
+   "from": "1952-12-06",
+   "birth": "1944",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%83%88%EC%98%81",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16067761": {
+   "name": "김세한",
+   "from": "1952-07-17",
+   "birth": "1946",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B8%ED%95%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16067832": {
+   "name": "김정주",
+   "from": "1962-11-02",
+   "birth": "1966",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A0%95%EC%A3%BC_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16067998": {
+   "name": "김혜주",
+   "from": "1977-06-26",
+   "birth": "1974",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%98%9C%EC%A3%BC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068029": {
+   "name": "류다무현",
+   "from": "1974-04-26",
+   "birth": "1969",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%A5%98%EB%8B%A4%EB%AC%B4%ED%98%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068038": {
+   "name": "문관일",
+   "from": "1965-04-07",
+   "birth": "1962",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%AC%B8%EA%B4%80%EC%9D%BC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068040": {
+   "name": "문영래",
+   "from": "1951-07-11",
+   "birth": "1945",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%AC%B8%EC%98%81%EB%9E%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068050": {
+   "name": "박경찬",
+   "from": "1960-01-06",
+   "birth": "1966",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EA%B2%BD%EC%B0%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068112": {
+   "name": "박홍식",
+   "from": "1959-07-23",
+   "birth": "1957",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%ED%99%8D%EC%8B%9D_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068115": {
+   "name": "박희은",
+   "from": "1983-07-07",
+   "birth": "1980",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%ED%9D%AC%EC%9D%80_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068135": {
+   "name": "변혜숙",
+   "from": "1981-08-18",
+   "birth": "1990",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B3%80%ED%98%9C%EC%88%99",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068164": {
+   "name": "송대선",
+   "from": "1987-01-25",
+   "birth": "1976",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%86%A1%EB%8C%80%EC%84%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068178": {
+   "name": "신찬혁",
+   "from": "1979-12-12",
+   "birth": "1975",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%B0%AC%ED%98%81",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068192": {
+   "name": "안영아",
+   "from": "1975-07-05",
+   "birth": "1980",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%98%81%EC%95%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068196": {
+   "name": "안종익",
+   "from": "1958-02-29",
+   "birth": "1956",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%A2%85%EC%9D%B5",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068217": {
+   "name": "유만준",
+   "from": "1949-03-18",
+   "birth": "1945",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EB%A7%8C%EC%A4%80",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068226": {
+   "name": "은정",
+   "from": "1984-11-03",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%80%EC%A0%95_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068237": {
+   "name": "이광세",
+   "from": "1945-03-08",
+   "birth": "1940",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EA%B4%91%EC%84%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068346": {
+   "name": "이병용",
+   "from": "1987-12-06",
+   "birth": "1972",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%B3%91%EC%9A%A9_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068366": {
+   "name": "이승주",
+   "from": "1967-05-03",
+   "birth": "1962",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%8A%B9%EC%A3%BC_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068404": {
+   "name": "이은영",
+   "from": "1957-11-15",
+   "birth": "1954",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9D%80%EC%98%81_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068519": {
+   "name": "이재명",
+   "from": "1946-06-27",
+   "birth": "1943",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9E%AC%EB%AA%85_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068521": {
+   "name": "이재웅",
+   "from": "1979-08-23",
+   "birth": "1972",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9E%AC%EC%9B%85_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068528": {
+   "name": "이제인",
+   "from": "1983-09-03",
+   "birth": "1981",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A0%9C%EC%9D%B8_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068566": {
+   "name": "임수아",
+   "from": "1951-11-16",
+   "birth": "1945",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%84%EC%88%98%EC%95%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068568": {
+   "name": "임윤선",
+   "from": "1990-01-01",
+   "birth": "1985",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%84%EC%9C%A4%EC%84%A0_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068576": {
+   "name": "장민호",
+   "from": "1924-09-29",
+   "birth": "1927",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EB%AF%BC%ED%98%B8_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068592": {
+   "name": "전인배",
+   "from": "1966-06-14",
+   "birth": "1963",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%84%EC%9D%B8%EB%B0%B0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068593": {
+   "name": "전종구",
+   "from": "1980-01-06",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%84%EC%A2%85%EA%B5%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068595": {
+   "name": "전진아",
+   "from": "1984-06-30",
+   "birth": "1976",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%84%EC%A7%84%EC%95%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068603": {
+   "name": "정윤정",
+   "from": "1972-10-29",
+   "birth": "1975",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%9C%A4%EC%A0%95_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068609": {
+   "name": "조달호",
+   "from": "1947-02-26",
+   "birth": "1943",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A1%B0%EB%8B%AC%ED%98%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068620": {
+   "name": "진웅",
+   "from": "1979-12-13",
+   "birth": "1973",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A7%84%EC%9B%85",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068623": {
+   "name": "차진욱",
+   "from": "1982-07-16",
+   "birth": "1975",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B0%A8%EC%A7%84%EC%9A%B1_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068624": {
+   "name": "채민지",
+   "from": "1987-03-13",
+   "birth": "1984",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B1%84%EB%AF%BC%EC%A7%80",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068634": {
+   "name": "최창석",
+   "from": "1979-07-08",
+   "birth": "1977",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%B0%BD%EC%84%9D_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16068635": {
+   "name": "최하나",
+   "from": "1976-02-04",
+   "birth": "1981",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%ED%95%98%EB%82%98_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16071034": {
+   "name": "이헌승",
+   "from": "1978-04-18",
+   "birth": "1974",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B1%84%ED%99%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16080000": {
+   "name": "강민정",
+   "from": "1984-08-17",
+   "birth": "1982",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B0%95%EB%AF%BC%EC%A0%95_%281982%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16080086": {
+   "name": "곽현화",
+   "from": "1983-09-27",
+   "birth": "1981",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B3%BD%ED%98%84%ED%99%94",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16081338": {
+   "name": "서해원",
+   "from": "1985-02-13",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%84%9C%ED%95%B4%EC%9B%90",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16081454": {
+   "name": "박리디아",
+   "from": "1976-01-01",
+   "birth": "1968",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EB%9D%BC%EB%94%94%EC%95%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16082132": {
+   "name": "박정운",
+   "from": "1965-12-25",
+   "birth": "1962",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A0%95%EC%9A%B4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16090280": {
+   "name": "양은용",
+   "from": "1975-07-15",
+   "birth": "1978",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%96%91%EC%9D%80%EC%9A%A9",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16090303": {
+   "name": "연오",
+   "from": "1979-12-18",
+   "birth": "1982",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%97%B0%EC%98%A4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16091051": {
+   "name": "이은",
+   "from": "1982-02-20",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9D%80_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16092347": {
+   "name": "한동준",
+   "from": "1967-05-09",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EB%8F%99%EC%A4%80",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16092421": {
+   "name": "한제인",
+   "from": "1990-05-07",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%AF%BC%EA%B2%B0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16092426": {
+   "name": "한채원",
+   "from": "1980-05-19",
+   "birth": "1985",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EC%B1%84%EC%9B%90",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16166254": {
+   "name": "원종례",
+   "from": "1952-07-28",
+   "birth": "1956",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9B%90%EC%A2%85%EB%A1%80",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16166596": {
+   "name": "임화수",
+   "from": "1924-01-01",
+   "birth": "1919",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%84%ED%99%94%EC%88%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16171147": {
+   "name": "장팔",
+   "from": "1962-05-19",
+   "birth": "1952",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%A5%ED%8C%94",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16171613": {
+   "name": "서정아",
+   "from": "1978-08-08",
+   "birth": "1972",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%84%9C%EC%A0%95%EC%95%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16172295": {
+   "name": "한서경",
+   "from": "1969-10-01",
+   "birth": "1966",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EC%84%9C%EA%B2%BD",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16172649": {
+   "name": "양동재",
+   "from": "1974-01-01",
+   "birth": "1972",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%96%91%EB%8F%99%EC%9E%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16172694": {
+   "name": "최시중",
+   "from": "1968-10-31",
+   "birth": "1972",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%8B%9C%EC%A4%91_%28%EC%95%84%EB%82%98%EC%9A%B4%EC%84%9C%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16173079": {
+   "name": "윤혁",
+   "from": "1986-02-28",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A4%ED%98%81_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16173910": {
+   "name": "김동석",
+   "from": "1966-02-22",
+   "birth": "1962",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8F%99%EC%84%9D_%281962%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16174115": {
+   "name": "어윤희",
+   "from": "1878-06-30",
+   "birth": "1880",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%96%B4%EC%9C%A4%ED%9D%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16174132": {
+   "name": "김두영",
+   "from": "1952-09-05",
+   "birth": "1964",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%91%90%EC%98%81_%28%EC%98%81%ED%99%94_%EA%B0%90%EB%8F%85%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16175060": {
+   "name": "김보애",
+   "from": "1939-01-01",
+   "birth": "1937",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%B3%B4%EC%95%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16175329": {
+   "name": "박은수",
+   "from": "1952-10-10",
+   "birth": "1947",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%9D%80%EC%88%98_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16176669": {
+   "name": "김영인",
+   "from": "1943-04-09",
+   "birth": "1940",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%98%81%EC%9D%B8_%281940%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16177828": {
+   "name": "송경철",
+   "from": "1950-11-05",
+   "birth": "1952",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%86%A1%EA%B2%BD%EC%B2%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16177903": {
+   "name": "혜은이",
+   "from": "1956-08-19",
+   "birth": "1954",
+   "basis": "위키데이터에도 위키백과와 같은 해가 있음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%98%9C%EC%9D%80%EC%9D%B4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16178260": {
+   "name": "송민도",
+   "from": "1925-00-00",
+   "birth": "1923",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%86%A1%EB%AF%BC%EB%8F%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16178587": {
+   "name": "김정은",
+   "from": "1973-12-08",
+   "birth": "1969",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A0%95%EC%9D%80_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16180028": {
+   "name": "김푸른",
+   "from": "1986-06-07",
+   "birth": "1984",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A7%80%EC%9C%A0_%281984%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16181210": {
+   "name": "이의선",
+   "from": "1968-07-24",
+   "birth": "1958",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%9D%98%EC%84%A0_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16182132": {
+   "name": "이정석",
+   "from": "1989-12-05",
+   "birth": "1987",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A0%95%EC%84%9D_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16182618": {
+   "name": "이프로",
+   "from": "1976-09-14",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%94%84%EB%A1%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16184793": {
+   "name": "이혜리",
+   "from": "1967-07-14",
+   "birth": "1962",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%98%9C%EB%A6%AC_%281967%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16261550": {
+   "name": "박초은",
+   "from": "1985-06-06",
+   "birth": "1982",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%B4%88%EC%9D%80",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16262161": {
+   "name": "최태민",
+   "from": "1912-08-25",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%ED%83%9C%EB%AF%BC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16262474": {
+   "name": "정상욱",
+   "from": "1950-00-00",
+   "birth": "1957",
+   "basis": "위키데이터는 세기·연대만 앎",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%83%81%EC%9A%B1",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16726355": {
+   "name": "김규화",
+   "from": "1941-01-01",
+   "birth": "1939",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EA%B7%9C%ED%99%94",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16745796": {
+   "name": "박재현",
+   "from": "1980-07-23",
+   "birth": "1977",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%9E%AC%ED%98%84_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q16866543": {
+   "name": "김경호",
+   "from": "1901-00-00",
+   "birth": "1973",
+   "basis": "위키데이터는 세기·연대만 앎",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EA%B2%BD%ED%98%B8_%28%EC%96%91%EA%B6%81%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q17095029": {
+   "name": "정민진",
+   "from": "1984-02-19",
+   "birth": "1982",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EB%AF%BC%EC%A7%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q17278230": {
+   "name": "김성윤",
+   "from": "1976-01-01",
+   "birth": "1974",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%EC%9C%A4_%28%EC%97%B0%EC%B6%9C%EA%B0%80%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q17314705": {
+   "name": "이정섭",
+   "from": "1973-01-01",
+   "birth": "1970",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A0%95%EC%84%AD_%28%EC%97%B0%EC%B6%9C%EA%B0%80%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q17314937": {
+   "name": "오솔미",
+   "from": "1973-01-01",
+   "birth": "1971",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%98%A4%EC%86%94%EB%AF%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q17318632": {
+   "name": "김영일",
+   "from": "1938-05-28",
+   "birth": "1952",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%98%81%EC%9D%BC_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q17346080": {
+   "name": "백수련",
+   "from": "1941-00-00",
+   "birth": "1936",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%B1%EC%88%98%EB%A0%A8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q17401422": {
+   "name": "장미자",
+   "from": "1941-02-03",
+   "birth": "1939",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%A5%EB%AF%B8%EC%9E%90",
+   "checked": "2026-12-22"
+  },
+  "wd-Q17489714": {
+   "name": "이화숙",
+   "from": "1901-00-00",
+   "birth": "1966",
+   "basis": "위키데이터는 세기·연대만 앎",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%99%94%EC%88%99",
+   "checked": "2026-12-22"
+  },
+  "wd-Q17682992": {
+   "name": "임진택",
+   "from": "1972-12-30",
+   "birth": "1968",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%84%EC%A7%84%ED%83%9D",
+   "checked": "2026-12-22"
+  },
+  "wd-Q17716218": {
+   "name": "노재신",
+   "from": "1916-00-00",
+   "birth": "1913",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EB%85%B8%EC%9E%AC%EC%8B%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q18550348": {
+   "name": "김지운",
+   "from": "1984-06-25",
+   "birth": "1981",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%9E%AC%EC%9A%B4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q18550901": {
+   "name": "신주리",
+   "from": "1973-09-29",
+   "birth": "1977",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%A3%BC%EB%A6%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q18551171": {
+   "name": "정주은",
+   "from": "1977-11-12",
+   "birth": "1975",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%A3%BC%EC%9D%80",
+   "checked": "2026-12-22"
+  },
+  "wd-Q18567207": {
+   "name": "이하얀",
+   "from": "1973-08-15",
+   "birth": "1971",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%95%98%EC%96%80",
+   "checked": "2026-12-22"
+  },
+  "wd-Q18605795": {
+   "name": "차승호",
+   "from": "1980-09-30",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B0%A8%EC%8A%B9%ED%98%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q18648315": {
+   "name": "손희승",
+   "from": "1972-08-15",
+   "birth": "1979",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%86%90%ED%9D%AC%EC%8A%B9",
+   "checked": "2026-12-22"
+  },
+  "wd-Q18648354": {
+   "name": "양예승",
+   "from": "1987-06-23",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%96%91%EC%98%88%EC%8A%B9",
+   "checked": "2026-12-22"
+  },
+  "wd-Q18648598": {
+   "name": "한영주",
+   "from": "1977-06-11",
+   "birth": "1973",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EC%98%81%EC%A3%BC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q18685364": {
+   "name": "허정도",
+   "from": "1980-12-24",
+   "birth": "1978",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%97%88%EC%A0%95%EB%8F%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q18685425": {
+   "name": "최중화",
+   "from": "1951-05-22",
+   "birth": "1954",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%A4%91%ED%99%94",
+   "checked": "2026-12-22"
+  },
+  "wd-Q18815703": {
+   "name": "임창제",
+   "from": "1951-12-26",
+   "birth": "1948",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%84%EC%B0%BD%EC%A0%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q18999887": {
+   "name": "명국환",
+   "from": "1933-01-09",
+   "birth": "1927",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%AA%85%EA%B5%AD%ED%99%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q19483808": {
+   "name": "미애",
+   "from": "1970-10-08",
+   "birth": "1968",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%AF%B8%EC%95%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q19794993": {
+   "name": "정상남",
+   "from": "1969-00-00",
+   "birth": "1975",
+   "basis": "위키데이터에도 위키백과와 같은 해가 있음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%83%81%EB%82%A8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q19939860": {
+   "name": "문영미",
+   "from": "1945-05-16",
+   "birth": "1953",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%AC%B8%EC%98%81%EB%AF%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q19940169": {
+   "name": "세리",
+   "from": "1977-08-25",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%84%B8%EB%A6%AC_%28%ED%9D%AC%EA%B7%B9%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q19940849": {
+   "name": "이지훈",
+   "from": "1996-11-23",
+   "birth": "1992",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A7%80%ED%9B%88_%281992%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q19941055": {
+   "name": "정선우",
+   "from": "1984-05-02",
+   "birth": "1982",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%84%A0%EC%9A%B0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q20010832": {
+   "name": "심재희",
+   "from": "1966-00-00",
+   "birth": "1976",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%8B%AC%EC%9E%AC%ED%9D%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q20445442": {
+   "name": "최재호",
+   "from": "1966-00-00",
+   "birth": "1961",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%9E%AC%ED%98%B8_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q20652085": {
+   "name": "진성",
+   "from": "1966-08-06",
+   "birth": "1960",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A7%84%EC%84%B1_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q20685523": {
+   "name": "신창재",
+   "from": "1950-00-00",
+   "birth": "1953",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%B0%BD%EC%9E%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q20944356": {
+   "name": "권다현",
+   "from": "1985-05-30",
+   "birth": "1983",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B6%8C%EB%8B%A4%ED%98%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q20948439": {
+   "name": "하태성",
+   "from": "1984-01-29",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%98%ED%83%9C%EC%84%B1",
+   "checked": "2026-12-22"
+  },
+  "wd-Q21057605": {
+   "name": "강철",
+   "from": "1980-08-05",
+   "birth": "1978",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B0%95%EC%B2%A0_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q21059129": {
+   "name": "심채원",
+   "from": "1990-02-06",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%8B%AC%EC%B1%84%EC%9B%90",
+   "checked": "2026-12-22"
+  },
+  "wd-Q2117664": {
+   "name": "박병철",
+   "from": "1954-11-25",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EB%B3%91%EC%B2%A0_%28%EC%B6%95%EA%B5%AC%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q2165189": {
+   "name": "김화집",
+   "from": "1905-05-26",
+   "birth": "1909",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%99%94%EC%A7%91",
+   "checked": "2026-12-22"
+  },
+  "wd-Q21824886": {
+   "name": "문세림",
+   "from": "1984-00-00",
+   "birth": "1982",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%AC%B8%EC%84%B8%EB%A6%BC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q2274241": {
+   "name": "춘자",
+   "from": "1979-04-05",
+   "birth": "1976",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B6%98%EC%9E%90_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q22774276": {
+   "name": "윤지원",
+   "from": "1994-10-07",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A4%EC%A7%80%EC%9B%90",
+   "checked": "2026-12-22"
+  },
+  "wd-Q23994976": {
+   "name": "최배영",
+   "from": "1990-01-22",
+   "birth": "1992",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EB%B0%B0%EC%98%81",
+   "checked": "2026-12-22"
+  },
+  "wd-Q24150770": {
+   "name": "황요한",
+   "from": "1995-11-27",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%99%A9%EC%9A%94%ED%95%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q24578866": {
+   "name": "우정환",
+   "from": "1914-06-23",
+   "birth": "1921",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9A%B0%EC%A0%95%ED%99%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q24705947": {
+   "name": "안인영",
+   "from": "1954-08-12",
+   "birth": "1956",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%9D%B8%EC%98%81",
+   "checked": "2026-12-22"
+  },
+  "wd-Q24856364": {
+   "name": "한지은",
+   "from": "1990-06-03",
+   "birth": "1987",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EC%A7%80%EC%9D%80_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q27951754": {
+   "name": "영준",
+   "from": "1987-12-28",
+   "birth": "1978",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%98%81%EC%A4%80_%281978%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q27952387": {
+   "name": "이경호",
+   "from": "1957-00-00",
+   "birth": "1960",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EA%B2%BD%ED%98%B8_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q28069179": {
+   "name": "김보규",
+   "from": "1987-00-00",
+   "birth": "1993",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%B3%B4%EA%B7%9C_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q28699622": {
+   "name": "김창현",
+   "from": "1952-00-00",
+   "birth": "1962",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%B0%BD%ED%98%84_%281962%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q28700341": {
+   "name": "이수진",
+   "from": "1980-01-01",
+   "birth": "1967",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%88%98%EC%A7%84_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q30609483": {
+   "name": "최세황",
+   "from": "1941-00-00",
+   "birth": "1919",
+   "basis": "위키데이터에도 위키백과와 같은 해가 있음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%84%B8%ED%99%A9",
+   "checked": "2026-12-22"
+  },
+  "wd-Q31176158": {
+   "name": "홍철호",
+   "from": "1970-00-00",
+   "birth": "1964",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%99%8D%EC%B2%A0%ED%98%B8_%281964%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q31177297": {
+   "name": "최상기",
+   "from": "1957-00-00",
+   "birth": "1955",
+   "basis": "선관위 명부와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%83%81%EA%B8%B0_%281955%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q31177764": {
+   "name": "남상지",
+   "from": "1998-12-12",
+   "birth": "1989",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%82%A8%EC%83%81%EC%A7%80",
+   "checked": "2026-12-22"
+  },
+  "wd-Q31178879": {
+   "name": "최상목",
+   "from": "1960-03-13",
+   "birth": "1963",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%83%81%EB%AA%A9",
+   "checked": "2026-12-22"
+  },
+  "wd-Q3228888": {
+   "name": "이현세",
+   "from": "1956-06-13",
+   "birth": "1954",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%98%84%EC%84%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q3557578": {
+   "name": "빅터 샤카",
+   "from": "1975-05-01",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B9%85%ED%84%B0_%EC%83%A4%EC%B9%B4",
+   "checked": "2026-12-22"
+  },
+  "wd-Q38823": {
+   "name": "루홀라 호메이니",
+   "from": "1902-09-24",
+   "birth": "1900",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%A3%A8%ED%99%80%EB%9D%BC_%ED%98%B8%EB%A9%94%EC%9D%B4%EB%8B%88",
+   "checked": "2026-12-22"
+  },
+  "wd-Q4121203": {
+   "name": "마야",
+   "from": "1979-11-17",
+   "birth": "1975",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%95%BC_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q462472": {
+   "name": "김재성",
+   "from": "1983-10-03",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%9E%AC%EC%84%B1_%28%EC%B6%95%EA%B5%AC%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q4696253": {
+   "name": "안소영 (배우)",
+   "from": "1959-08-12",
+   "birth": "1956",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%86%8C%EC%98%81_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q4750129": {
+   "name": "안종덕",
+   "from": "1972-01-01",
+   "birth": "1968",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%95%88%EC%A2%85%EB%8D%95",
+   "checked": "2026-12-22"
+  },
+  "wd-Q4787920": {
+   "name": "아든 조",
+   "from": "1990-08-16",
+   "birth": "1985",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%95%84%EB%93%A0_%EC%A1%B0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q4848967": {
+   "name": "박일",
+   "from": "1949-09-02",
+   "birth": "1946",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%9D%BC_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q4848975": {
+   "name": "박태호",
+   "from": "1947-05-19",
+   "birth": "1945",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%ED%83%9C%ED%98%B8_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q486023": {
+   "name": "박종팔",
+   "from": "1960-08-11",
+   "birth": "1958",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A2%85%ED%8C%94",
+   "checked": "2026-12-22"
+  },
+  "wd-Q486836": {
+   "name": "김성수",
+   "from": "1975-05-23",
+   "birth": "1973",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%84%B1%EC%88%98_%281973%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q486847": {
+   "name": "유영진",
+   "from": "1971-04-10",
+   "birth": "1969",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EC%98%81%EC%A7%84_%28%EC%9E%91%EA%B3%A1%EA%B0%80%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q487323": {
+   "name": "김득구",
+   "from": "1959-01-08",
+   "birth": "1956",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%93%9D%EA%B5%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q489246": {
+   "name": "최경주",
+   "from": "1970-05-19",
+   "birth": "1968",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EA%B2%BD%EC%A3%BC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q489560": {
+   "name": "이상윤",
+   "from": "1969-04-10",
+   "birth": "1967",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%83%81%EC%9C%A4_%281969%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q489748": {
+   "name": "강지환",
+   "from": "1979-03-20",
+   "birth": "1977",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B0%95%EC%A7%80%ED%99%98",
+   "checked": "2026-12-22"
+  },
+  "wd-Q493638": {
+   "name": "하세빈",
+   "from": "1983-01-10",
+   "birth": "1981",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%98%EC%84%B8%EB%B9%88",
+   "checked": "2026-12-22"
+  },
+  "wd-Q495853": {
+   "name": "무탐바 카봉고",
+   "from": "1970-12-09",
+   "birth": "1972",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%AC%B4%ED%83%90%EB%B0%94_%EC%B9%B4%EB%B4%89%EA%B3%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q4971908": {
+   "name": "박양계",
+   "from": "1959-06-03",
+   "birth": "1961",
+   "basis": "위키데이터에도 위키백과와 같은 해가 있음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%96%91%EA%B3%84",
+   "checked": "2026-12-22"
+  },
+  "wd-Q5103949": {
+   "name": "최상국",
+   "from": "1971-02-15",
+   "birth": "1961",
+   "basis": "위키데이터에도 위키백과와 같은 해가 있음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%83%81%EA%B5%AD",
+   "checked": "2026-12-22"
+  },
+  "wd-Q5103954": {
+   "name": "최성우 (성우)",
+   "from": "1954-06-25",
+   "birth": "1956",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%84%B1%EC%9A%B0_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q53344410": {
+   "name": "권미숙",
+   "from": "1972-00-00",
+   "birth": "1970",
+   "basis": "위키데이터에도 위키백과와 같은 해가 있음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B6%8C%EB%AF%B8%EC%88%99_%28%ED%83%81%EA%B5%AC_%EC%84%A0%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q5381794": {
+   "name": "엄현정",
+   "from": "1970-08-13",
+   "birth": "1974",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%97%84%ED%98%84%EC%A0%95",
+   "checked": "2026-12-22"
+  },
+  "wd-Q55728339": {
+   "name": "김종갑",
+   "from": "1956-01-01",
+   "birth": "1962",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A2%85%EA%B0%91_%281962%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q55730058": {
+   "name": "박정근 (법조인)",
+   "from": "1942-01-01",
+   "birth": "1925",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A0%95%EA%B7%BC_%28%EB%B2%95%EC%A1%B0%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q55731356": {
+   "name": "신성호 (교수)",
+   "from": "1968-01-01",
+   "birth": "1956",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%84%B1%ED%98%B8_%28%EA%B5%90%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q55732630": {
+   "name": "유기상",
+   "from": "1945-01-01",
+   "birth": "1956",
+   "basis": "선관위 명부와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EA%B8%B0%EC%83%81_%28%EC%A0%95%EC%B9%98%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q55733243": {
+   "name": "이설희",
+   "from": "1983-01-20",
+   "birth": "1981",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%84%ED%98%84%EC%84%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q55733886": {
+   "name": "재키 림",
+   "from": "1972-10-07",
+   "birth": "1966",
+   "basis": "위키데이터에도 위키백과와 같은 해가 있음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9E%AC%ED%82%A4_%EB%A6%BC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q55733984": {
+   "name": "전성환",
+   "from": "1945-01-01",
+   "birth": "1940",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%84%EC%84%B1%ED%99%98_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q55734096": {
+   "name": "정상철",
+   "from": "1960-01-01",
+   "birth": "1945",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%83%81%EC%B2%A0_%281945%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q55734515": {
+   "name": "주옥순",
+   "from": "1956-01-01",
+   "birth": "1953",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A3%BC%EC%98%A5%EC%88%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q562516": {
+   "name": "최용술",
+   "from": "1904-11-09",
+   "birth": "1899",
+   "basis": "위키데이터에도 위키백과와 같은 해가 있음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%9A%A9%EC%88%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q56677111": {
+   "name": "김수진",
+   "from": "1992-09-29",
+   "birth": "1974",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%88%98%EC%A7%84_%281974%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q580311": {
+   "name": "송서연",
+   "from": "1981-08-12",
+   "birth": "1979",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%86%A1%EC%84%9C%EC%97%B0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q58475902": {
+   "name": "안병배",
+   "from": "1952-01-01",
+   "birth": "1957",
+   "basis": "선관위 명부와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%95%88%EB%B3%91%EB%B0%B0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q5996476": {
+   "name": "정일미",
+   "from": "1972-01-15",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%9D%BC%EB%AF%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q61099289": {
+   "name": "이진복",
+   "from": "1911-04-30",
+   "birth": "1913",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A7%84%EB%B3%B5_%28%EA%B4%80%EB%A3%8C%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q62397229": {
+   "name": "지은서",
+   "from": "1989-08-06",
+   "birth": "1987",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A7%80%EC%9D%80%EC%84%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q624084": {
+   "name": "김소이",
+   "from": "1971-02-23",
+   "birth": "1969",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%86%8C%EC%9D%B4_%281969%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q624159": {
+   "name": "김장훈",
+   "from": "1967-08-14",
+   "birth": "1963",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%9E%A5%ED%9B%88",
+   "checked": "2026-12-22"
+  },
+  "wd-Q624269": {
+   "name": "왁스",
+   "from": "1976-05-31",
+   "birth": "1972",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EC%99%81%EC%8A%A4_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q626622": {
+   "name": "한대화",
+   "from": "1963-01-10",
+   "birth": "1960",
+   "basis": "위키데이터에도 위키백과와 같은 해가 있음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EB%8C%80%ED%99%94",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6362280": {
+   "name": "강성정",
+   "from": "1971-10-21",
+   "birth": "1977",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B0%95%EC%84%B1%EC%A0%95",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6408581": {
+   "name": "김동길",
+   "from": "1963-05-19",
+   "birth": "1961",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8F%99%EA%B8%B8_%28%EA%B6%8C%ED%88%AC_%EC%84%A0%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6408738": {
+   "name": "김호성",
+   "from": "1972-09-07",
+   "birth": "1969",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%ED%98%B8%EC%84%B1",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6408877": {
+   "name": "김지웅",
+   "from": "1998-12-14",
+   "birth": "1989",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A7%80%EC%9B%85_%281989%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6408887": {
+   "name": "김지영 (성우)",
+   "from": "1938-09-25",
+   "birth": "1976",
+   "basis": "우리 연도로는 데뷔 시기가 맞지 않음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%A7%80%EC%98%81_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6409687": {
+   "name": "김영무",
+   "from": "1944-08-23",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%98%81%EB%AC%B4_%28%EC%8B%9C%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6430820": {
+   "name": "박소현",
+   "from": "1948-02-10",
+   "birth": "1950",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%86%8C%ED%98%84_%28%EC%84%B1%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q64683488": {
+   "name": "고은실",
+   "from": "1945-01-01",
+   "birth": "1963",
+   "basis": "선관위 명부와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B3%A0%EC%9D%80%EC%8B%A4_%28%EC%A0%95%EC%B9%98%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q64747256": {
+   "name": "신용선",
+   "from": "1969-10-30",
+   "birth": "1978",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%8B%A0%EC%9A%A9%EC%84%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6514228": {
+   "name": "이주환",
+   "from": "1952-04-10",
+   "birth": "1909",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%A3%BC%ED%99%98_%28%EA%B5%AD%EC%95%85%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6515014": {
+   "name": "이승태",
+   "from": "1983-07-09",
+   "birth": "1972",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%8A%B9%ED%83%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6677431": {
+   "name": "김예령",
+   "from": "1969-03-17",
+   "birth": "1966",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%98%88%EB%A0%B9",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6677521": {
+   "name": "김영호",
+   "from": "1967-05-24",
+   "birth": "1965",
+   "basis": "국회 자료의 생일은 동명 의원 김영호의 것, 위키백과 본문·정보상자·분류가 모두 1965년",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EC%98%81%ED%98%B8_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6678663": {
+   "name": "랍티미스트",
+   "from": "1990-03-28",
+   "birth": "1985",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%9E%8D%ED%8B%B0%EB%AF%B8%EC%8A%A4%ED%8A%B8",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6684793": {
+   "name": "정성환",
+   "from": "1976-07-22",
+   "birth": "1974",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%84%B1%ED%99%98_%28%EB%B0%B0%EC%9A%B0%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6765817": {
+   "name": "지수원",
+   "from": "1969-12-09",
+   "birth": "1967",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%A7%80%EC%88%98%EC%9B%90",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6780487": {
+   "name": "이잎새",
+   "from": "1979-05-04",
+   "birth": "1977",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%8F%84%EC%9D%80",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6814532": {
+   "name": "윤아정",
+   "from": "1983-11-19",
+   "birth": "1981",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A4%EC%95%84%EC%A0%95",
+   "checked": "2026-12-22"
+  },
+  "wd-Q6961166": {
+   "name": "남유선",
+   "from": "1977-10-29",
+   "birth": "1985",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%82%A8%EC%9C%A0%EC%84%A0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q69696960": {
+   "name": "김동주",
+   "from": "1948-01-01",
+   "birth": "1951",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8F%99%EC%A3%BC_%281951%EB%85%84%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q7137763": {
+   "name": "박항서",
+   "from": "1957-10-01",
+   "birth": "1959",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%ED%95%AD%EC%84%9C",
+   "checked": "2026-12-22"
+  },
+  "wd-Q7137835": {
+   "name": "박종환",
+   "from": "1938-02-09",
+   "birth": "1936",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%A2%85%ED%99%98_%28%EC%B6%95%EA%B5%AC%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q7337003": {
+   "name": "현철",
+   "from": "1945-06-17",
+   "birth": "1942",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%98%84%EC%B2%A0_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q7385309": {
+   "name": "유룡",
+   "from": "1957-00-00",
+   "birth": "1955",
+   "basis": "위키백과 첫 문장에 생년월일, 우리 값은 분류에서 옮긴 연도",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9C%A0%EB%A3%A1",
+   "checked": "2026-12-22"
+  },
+  "wd-Q76498": {
+   "name": "미하엘 엔데",
+   "from": "1932-11-12",
+   "birth": "1929",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%AF%B8%ED%95%98%EC%97%98_%EC%97%94%EB%8D%B0",
+   "checked": "2026-12-22"
+  },
+  "wd-Q76823543": {
+   "name": "황인엽",
+   "from": "1492-01-19",
+   "birth": "1991",
+   "basis": "TMDB와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%ED%99%A9%EC%9D%B8%EC%97%BD",
+   "checked": "2026-12-22"
+  },
+  "wd-Q79404398": {
+   "name": "이태용",
+   "from": "1956-01-01",
+   "birth": "1958",
+   "basis": "선관위 명부와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%ED%83%9C%EC%9A%A9_%28%EB%8F%84%EB%B4%89%EA%B5%AC%EC%9D%98%EC%9B%90%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q81227125": {
+   "name": "인치견",
+   "from": "1975-01-01",
+   "birth": "1965",
+   "basis": "선관위 명부와 위키백과가 같은 해",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B8%EC%B9%98%EA%B2%AC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q81911860": {
+   "name": "한진원",
+   "from": "2000-00-00",
+   "birth": "1985",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EC%A7%84%EC%9B%90",
+   "checked": "2026-12-22"
+  },
+  "wd-Q89035254": {
+   "name": "한승훈",
+   "from": "1973-06-11",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%ED%95%9C%EC%8A%B9%ED%9B%88_%28%EC%96%91%EA%B6%81%EC%9D%B8%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q9022435": {
+   "name": "박시현",
+   "from": "1986-11-29",
+   "birth": "",
+   "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B0%95%EC%8B%9C%ED%98%84_%28%EA%B0%80%EC%88%98%29",
+   "checked": "2026-12-22"
+  },
+  "wd-Q95719643": {
+   "name": "엄상일",
+   "from": "1979-01-01",
+   "birth": "1976",
+   "basis": "위키백과의 생년이 모두 같은 해, 위키데이터 값은 출처 없음",
+   "source": "https://ko.wikipedia.org/wiki/%EC%97%84%EC%83%81%EC%9D%BC",
+   "checked": "2026-12-22"
+  },
+  "wd-Q97209340": {
+   "name": "메이 홍",
+   "from": "1995-10-24",
+   "birth": "1988",
+   "basis": "위키데이터 설명·문서 제목의 연도와 위키백과가 같음",
+   "source": "https://ko.wikipedia.org/wiki/%EB%A9%94%EC%9D%B4_%ED%99%8D",
+   "checked": "2026-12-22"
+  }
+ }
+}

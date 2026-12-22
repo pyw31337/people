@@ -206,6 +206,33 @@ WIKI_YEAR = re.compile(r"(?<!\d)(1\d{3}|20[0-2]\d)년")
 TERMS = re.compile(r"제?\s*((?:\d+\s*[·,.~\-]\s*)*\d+)\s*대\s*(?:대한민국\s*)?국회의원")
 
 
+FIRST_TERM_YEAR = {1: 1948, 2: 1950, 3: 1954, 4: 1958, 5: 1960, 6: 1963, 7: 1967, 8: 1971, 9: 1973, 10: 1978, 11: 1981, 12: 1985}
+
+
+def with_century(member, founding=False) -> dict:
+    """국회 원장은 1800년대생 의원의 출생연도를 100년 뒤로 적었다(조소앙 1887년생이 1987년생). 당선 때 만 25세가 안 되는 값은
+    100년을 빼서 맞으면 바로잡고(listed = 원장에 적힌 연도), 그래도 맞지 않으면 비운다.
+    founding = 공식 자료에 '제헌'으로 적힌 의원(원장에는 대수가 비어 있다). 대수를 모르면 손대지 않는다."""
+    year = str(member.get("birth_year") or "")
+    first = FIRST_TERM_YEAR.get(min((int(age) for age in member.get("ages") or []), default=1 if founding else 0))
+    if not first or not year.isdigit() or first - int(year) >= 25:
+        return member
+    fixed = int(year) - 100
+    return {**member, "birth_year": str(fixed) if 25 <= first - fixed <= 80 else "", "listed": year}
+
+
+def load_members(data) -> list:
+    """국회 원장의 의원 전부(출생연도의 세기 오기를 바로잡은 값)."""
+    official = data / "official" / "assembly.json"
+    rows = json.loads(official.read_text(encoding="utf-8"))["sets"].get("members_all") or [] if official.exists() else []
+    founding = {row["NAAS_CD"] for row in (rows.get("rows") or [] if isinstance(rows, dict) else rows) if row.get("GTELT_ERACO") == "제헌"}
+    out = []
+    for path in sorted((data / "assembly").glob("[0-9a-f][0-9a-f].json")):
+        found = json.loads(path.read_text(encoding="utf-8")).get("members") or {}
+        out += [with_century(member, member.get("id") in founding) for member in (found.values() if isinstance(found, dict) else found)]
+    return out
+
+
 def official_people(roster, members=(), dated=()) -> dict:
     """{이름: [{days, year, parties, terms, areas}]} — 명부와 국회 원장에 실제로 있는 사람들.
     dated = (이름, 생년월일) — 뉴스보드가 국회·선관위 원문에서 옮긴 날짜. 국회 원장에는 연도만 있어 날짜를 여기서 채운다."""
@@ -236,7 +263,9 @@ def official_people(roster, members=(), dated=()) -> dict:
             row = {"days": set(), "year": year, "parties": set(), "terms": set(), "areas": set()}
             rows.append(row)
         row["terms"] |= terms
-        row["days"] |= {value for value in days.get(member["name"], ()) if value[:4] == year}
+        if member.get("listed"):
+            row.setdefault("listed", set()).add(member["listed"])
+        row["days"] |= {value for value in days.get(member["name"], ()) if value[:4] in (year, member.get("listed"))}
         for party in [member.get("party"), *[t[1] for t in member.get("terms") or [] if len(t) > 1]]:
             row["parties"].update(part.strip() for part in re.split(r"[/,·]", str(party or "")) if part.strip())
     return out
@@ -283,6 +312,7 @@ def borrowed_birth(profile, summary, people, facts=()):
     politician = political(profile) or bool(PUBLIC_LIFE.search(said))
     for row in rows:
         exact, same_year = len(value) == 8 and value in row["days"], value[:4] == row["year"]
+        exact = exact or value[:4] in row.get("listed", ())   # 원장이 100년 뒤로 적은 연도까지 같으면 우연이 아니다
         moved_party = bool(org) and org != "무소속" and org in row["parties"]
         if not (exact or (same_year and moved_party)):
             continue
@@ -302,10 +332,7 @@ def find_borrowed(raw_profiles, data) -> dict:
         for path in sorted((data / folder).glob("[0-9a-f][0-9a-f].json")):
             rows.update(json.loads(path.read_text(encoding="utf-8")).get("people", {}))
         return rows
-    members, dated = [], []
-    for path in sorted((data / "assembly").glob("*.json")):
-        found = json.loads(path.read_text(encoding="utf-8")).get("members") or {}
-        members += list(found.values() if isinstance(found, dict) else found)
+    members, dated = load_members(data), []
     for path in sorted((data / "bio_events").glob("[0-9]*.json.gz")):
         for pid, rows in json.loads(gzip.decompress(path.read_bytes())).items():
             if pid in raw_profiles:

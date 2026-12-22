@@ -123,5 +123,15 @@ check(not lent("wd-Q17", "임수경", "대한민국의 정치인", "1968-11-06",
 check(not lent("wd-Q18", "문인", "대한민국의 정치인", "1958-11-08", "문인(文寅, 1953년 8월 3일~)은 제17대 광주광역시 북구청장이다.", "politics"), "위키백과가 같은 단체장을 설명하면 본인이다")
 check((lent("wd-Q19", "장준익", "대한민국의 정치인", "1954-07-10", "장준익(1935년 4월 21일~)은 제14대 국회의원을 지냈다.", "politics", "민주당") or {}).get("birth_date") == "1935", "국회 원장과 위키백과가 같은 해라고 하면 그 해로 바로잡는다")
 
+# 국회 원장이 100년 뒤로 적은 1800년대생
+cho = I.with_century({"name": "조소앙", "birth_year": "1987", "ages": [2], "party": "사회당"})
+check(cho["birth_year"] == "1887" and cho["listed"] == "1987", "2대 의원 조소앙의 1987년을 1887년으로 바로잡는다")
+check(I.with_century({"name": "가", "birth_year": "1997", "ages": [22]})["birth_year"] == "1997", "22대 의원의 1997년은 그대로 둔다")
+check(I.with_century({"name": "홍순영", "birth_year": "1967", "ages": []}, True)["birth_year"] == "", "100년을 빼도 맞지 않으면 비운다")
+check(I.with_century({"name": "손세일", "birth_year": "1935", "ages": []})["birth_year"] == "1935", "대수를 모르는 의원의 생년은 건드리지 않는다")
+people = I.official_people({}, [I.with_century({"name": "김태희", "birth_year": "1999", "ages": [2], "party": "무소속"})])
+writer = lent("wd-Q20", "김태희", "대한민국의 텔레비전 드라마 작가", "1999-00-00", "", "culture", "무소속")
+check(writer and not writer["birth_date"] and not writer["primary_org"], "드라마 작가 김태희에게서 2대 의원의 생년과 소속을 걷는다")
+
 print("all politician duplicate checks passed" if not fails else f"{fails} failed")
 sys.exit(bool(fails))

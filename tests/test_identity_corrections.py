@@ -70,7 +70,11 @@ lawmaker_thin = {"id": "p-9bc7632f720d", "name": "김기덕", "category": "polit
                  "occupations": ["서울특별시 마포구제4선거구 시·도의원"], "info_level": "basic"}
 director = {"id": "wd-Q212990", "name": "김기덕", "category": "culture", "description": "대한민국의 영화 감독",
             "birth_date": "1960", "occupations": ["영화 감독"], "info_level": "full"}
-profiles = {p["id"]: dict(p) for p in (chief, thin, rapper, politician, other_namesake,
+actress = {"id": "wd-Q16799651", "name": "손하윤", "category": "culture", "description": "대한민국 여배우", "birth_date": "1989",
+           "primary_org": "씽크론 아케더미", "wiki": {"s": "손하윤(2007년 10월 27일 ~ )은 대한민국의 테니스 선수이다."}, "info_level": "basic"}
+archer = {"id": "wd-Q22958790", "name": "최용희", "category": "sports", "description": "대한민국의 양궁 선수", "birth_date": "1984",
+          "occupations": ["알파인 스키 선수"], "wiki": {"s": "최용희(1971년 6월 25일~)는 대한민국의 알파인 스키 선수"}, "info_level": "basic"}
+profiles = {p["id"]: dict(p) for p in (actress, archer, chief, thin, rapper, politician, other_namesake,
                                        lawmaker, lawmaker_thin, director)}
 aliases = {}
 B.apply_identity_merges(profiles, aliases, {}, {})
@@ -93,6 +97,11 @@ check(profiles["wd-Q19162064"]["birth_date"] == "1928"
       and profiles["wd-Q19162064"]["primary_org"] == "평화민주당",
       "Politician record is untouched")
 check(profiles["wd-Q112021557"]["info_level"] == "basic", "Rapper stays a basic (identified) profile")
+
+check(not {"wiki", "primary_org"} & set(profiles["wd-Q16799651"]) and profiles["wd-Q16799651"]["birth_date"] == "1989",
+      "Actress Son Ha-yoon loses the tennis player's article and club, keeps her birth year")
+check(not {"wiki", "occupations"} & set(profiles["wd-Q22958790"]) and profiles["wd-Q22958790"]["birth_date"] == "1984",
+      "Archer Choi Yong-hee loses the skier's article and job, keeps his birth year")
 
 # 4) 문화 프로필에 정당 소속이 붙으면 빌드가 지운다(같은 오염의 다른 가수).
 singer = {"id": "wd-Q12345678", "name": "박윤수", "category": "culture", "description": "대한민국의 가수",

@@ -933,11 +933,7 @@ ABSORB_FIELDS = ("description", "primary_org", "primary_role", "occupations", "e
 
 
 def load_assembly():
-    members = []
-    folder = DATA / "assembly"
-    for path in sorted(folder.glob("[0-9a-f][0-9a-f].json")) if folder.is_dir() else []:
-        members.extend(load(path).get("members", {}).values())
-    return members
+    return identity.load_members(DATA)
 
 
 def apply_assembly(profiles, aliases, editorial):
@@ -1001,6 +997,10 @@ def apply_assembly(profiles, aliases, editorial):
     current_ids = {row["MONA_CD"] for row in linkage.official_rows(OFFICIAL, "members_22")}
     before_22 = len(current_ids & attached_ids)
     roster = {row["NAAS_CD"]: row for row in linkage.official_rows(OFFICIAL, "members_all")}
+    for member in members:   # 100년 뒤로 적힌 생년은 공식 인적사항에서도 같이 바로잡는다
+        if member.get("listed") and member["id"] in roster:
+            row = roster[member["id"]]
+            roster[member["id"]] = {**row, "BIRDY_DT": member["birth_year"] + (row.get("BIRDY_DT") or "")[4:] if member["birth_year"] else ""}
     extras = linkage.assembly_extras(OFFICIAL)
     review = []
     created = 0
@@ -1721,6 +1721,26 @@ def return_borrowed_births(raw_profiles):
     return found
 
 
+def apply_birth_corrections(raw_profiles):
+    """data/birth_corrections.json — 위키데이터와 위키백과의 출생연도가 달라 한 명씩 대조한 결과(QID 단위)를 적용한다.
+    원장 값이 대조할 때의 값(from)과 다르면 그 사이 원천이 고쳐진 것이므로 건드리지 않는다."""
+    path = DATA / "birth_corrections.json"
+    applied, stale = set(), 0
+    for pid, fix in (load(path)["people"] if path.exists() else {}).items():
+        if not CANONICAL_QID.fullmatch(pid) or not re.fullmatch(r"(\d{4})?", fix["birth"]):
+            raise ValueError(f"Invalid birth correction: {pid}")
+        if pid not in raw_profiles or raw_profiles[pid].get("birth_date") != fix["from"]:
+            stale += 1
+            continue
+        text = raw_profiles[pid].get("description") or ""   # 설명 끝의 '(1967년~)'도 틀린 생일에서 만들어진 것이면 지운다
+        if (year := re.search(r"\s*\((\d{4})[^()]*\)$", text)) and year[1] != fix["birth"]:
+            text = text[:year.start()]
+        raw_profiles[pid] = {**raw_profiles[pid], "birth_date": fix["birth"], "description": text}
+        applied.add(pid)
+    print(f"birth years corrected on {len(applied):,} Wikidata profiles ({stale:,} entries no longer needed)", flush=True)
+    return applied
+
+
 def fold_duplicates(profiles, redirects, aliases, official_history):
     """공식 자료로 같은 사람임이 확인된 중복 항목을 정식 항목에 합치고 옛 주소를 돌려보낸다."""
     for legacy, target in sorted(redirects.items()):
@@ -2268,7 +2288,7 @@ def copy_news_history(output):
             shutil.copy2(path, folder / path.name)
 
 
-def write_bio_events(output, profiles, aliases, borrowed=()):
+def write_bio_events(output, profiles, aliases, borrowed=(), corrected=()):
     """data/bioev/NN.json.gz: 인물사전 생애 이력(data/bio_events, scripts/import_bio_events.py)을 공개 프로필 id 로 모은다.
     옛 id(p-…)는 원장이 같은 사람으로 확인해 합친 경우(aliases)에만 합친 프로필로 따라간다. 이름으로는 잇지 않는다."""
     src = DATA / "bio_events"
@@ -2291,6 +2311,10 @@ def write_bio_events(output, profiles, aliases, borrowed=()):
                 rows = identity.own_events(profiles[target], rows, roster)
             elif not pid.startswith("wd-"):   # 옛 항목은 설명의 직책으로 다시 확인한다(위키데이터 항목은 이관할 때 생년월일로 확인했다)
                 rows = [row for row in rows if identity.ROSTER not in str(row[5]) or identity.winner_ok(profiles[pid], row[1], roster)]
+            year = profiles[target].get("birth_date") or ""   # 국회 원장이 100년 뒤로 적은 생일 줄은 싣지 않는다
+            rows = [row for row in rows if row[2] != "birth" or not year or str(row[0])[:4] != str(int(year) + 100)]
+            if pid in corrected:   # 출생연도를 바로잡은 프로필에 옛 생일 줄이 남지 않게 한다
+                rows = [row for row in rows if row[2] != "birth" or str(row[0])[:4] == profiles[target].get("birth_date")]
             for row in rows:
                 merged[target].setdefault((row[0], row[1]), row)
     out = collections.defaultdict(dict)
@@ -3389,6 +3413,7 @@ def build(output, commit, spotlight=True, quick=False):
         profile["aliases"] = alias_list
 
     borrowed = return_borrowed_births(raw_profiles)
+    corrected = apply_birth_corrections(raw_profiles)
 
     institution_sources = {}
     official_people = collections.defaultdict(list)
@@ -3764,7 +3789,7 @@ def build(output, commit, spotlight=True, quick=False):
         copy_person_comments(output)
         copy_news_history(output)
         copy_portrait_archive(output)
-        write_bio_events(output, profiles, aliases, borrowed)
+        write_bio_events(output, profiles, aliases, borrowed, corrected)
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
     # 서비스워커도 배포 산출물 루트에 포함한다(이전에는 로컬에만 있고 라이브 /people/sw.js 가 404였다, 2026-12-17)
     shutil.copyfile(ROOT / "sw.js", output / "sw.js")
