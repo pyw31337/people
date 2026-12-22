@@ -1654,6 +1654,41 @@ def apply_identity_merges(profiles, aliases, editorial, official_history):
     return applied
 
 
+def fold_duplicates(profiles, redirects, aliases, official_history):
+    """공식 자료로 같은 사람임이 확인된 중복 항목을 정식 항목에 합치고 옛 주소를 돌려보낸다."""
+    for legacy, target in sorted(redirects.items()):
+        identity.fold_official(profiles[target], profiles.pop(legacy))
+        if legacy in official_history:
+            official_history[target].extend(official_history.pop(legacy))
+        aliases[legacy] = target
+
+
+def known_births(profiles, raw_profiles):
+    """{정식 항목 id: 날짜까지 아는 생년월일}. 공개용 프로필은 연도만 남기므로 원장과 위키백과 첫 문장에서 읽는다."""
+    summaries = {}
+    folder = DATA / "wikipedia"
+    for path in sorted(folder.glob("[0-9a-f][0-9a-f].json")) if folder.is_dir() else []:
+        summaries.update({pid: rec.get("s") for pid, rec in load(path).get("people", {}).items() if rec and pid.startswith("wd-Q")})
+    return {pid: identity.full_births(profile, (raw_profiles.get(pid) or {}).get("birth_date"), summaries.get(pid))
+            for pid, profile in profiles.items() if pid.startswith("wd-Q") and identity.political(profile)}
+
+
+def merge_local_officials(profiles, raw_profiles, aliases, editorial, official_history):
+    """선관위 명부의 생년월일(연·월·일)로 같은 사람임이 확인되는 지방선거 당선자의 중복 항목을 합친다."""
+    stray = [pid for pid, profile in profiles.items() if pid not in editorial and identity.drop_stray_office(profile)]
+    print(f"namesake guard: stray election offices removed from {len(stray)} legacy profiles {stray[:10]}", flush=True)
+    redirects = identity.local_office_duplicates(profiles, known_births(profiles, raw_profiles), identity.load_roster(), keep=editorial)
+    fold_duplicates(profiles, redirects, aliases, official_history)
+    return redirects
+
+
+def merge_assembly_members(profiles, aliases, editorial, official_history):
+    """이름·대수·정당이 국회 원장에서 한 명으로 정해지는 국회의원의 중복 항목을 합친다."""
+    redirects = identity.assembly_duplicates(profiles, load_assembly(), keep=editorial)
+    fold_duplicates(profiles, redirects, aliases, official_history)
+    return redirects
+
+
 def apply_identity_corrections(profiles):
     """data/identity_corrections.json의 QID 단위 필드 바로잡기를 적용한다.
 
@@ -3449,12 +3484,18 @@ def build(output, commit, spotlight=True, quick=False):
     # 사람이 원문으로 확인한 중복(자동 병합이 놓친 건)은 여기서 합친다.
     # 이름만으로는 합치지 않는다 — data/identity_merges.json 참조.
     apply_identity_merges(profiles, aliases, editorial, official_history)
+    local_duplicates = merge_local_officials(profiles, raw_profiles, aliases, editorial, official_history)
     for profile in profiles.values():
         if profile.get("source") != "wikidata_institutional":
             profile["category"] = classify(profile)
         profile["category_kr"] = CATEGORIES[profile["category"]]
         filter_occupations(profile)
     assembly_attached, assembly_absorbed = apply_assembly(profiles, aliases, editorial)
+    # 동명이인 의원이 여럿이어도 대수와 정당이 국회 원장에서 한 명으로 정해지는 중복 항목.
+    member_duplicates = merge_assembly_members(profiles, aliases, editorial, official_history)
+    identity_redirects.update(local_duplicates | member_duplicates)
+    print(f"politician duplicates merged: {len(local_duplicates):,} by election roster birth date, "
+          f"{len(member_duplicates):,} by Assembly roster", flush=True)
 
     # A curated legacy ID can point at a record that dedupe merged into another
     # representative: follow the chain and keep only redirects that resolve.

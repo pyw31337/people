@@ -104,3 +104,4 @@
 1. **이름은 근거가 아니다. ID 가 같아도 내용이 그 사람 것인지 따로 확인한다.** 이력·정당·소속을 붙이는 코드는 `scripts/identity_events.py`를 거친다(복사·재발명 금지).
 2. 당선 이력은 선관위 명부(`data/nec/local_winners.json.gz`)의 생년월일이 프로필과 맞을 때만 싣는다. 확인할 수 없으면 비워 둔다.
 3. `validate_public_site.py`가 공개되는 모든 당선 이력을 명부 생년과 다시 대조하고, 하나라도 어긋나면 배포를 멈춘다. 검사: `python3 tests/test_bio_events.py`.
+4. 중복 페이지 병합도 같은 원칙이다. 선관위 명부의 생년월일(연·월·일)이나 국회 원장의 대수·정당으로 한 사람임이 확인될 때만 합치고(`identity_events.py::local_office_duplicates`·`assembly_duplicates`), 옛 항목에서는 정당·직함만 넘긴다. 학력·수상·가족·위키 설명은 동명이인의 것일 수 있어 버린다. 검사: `python3 tests/test_politician_duplicates.py`.

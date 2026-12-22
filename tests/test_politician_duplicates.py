@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""정치인 중복 페이지 병합: 공식 자료의 생년월일·대수·정당이 맞을 때만 합치고, 동명이인은 그대로 둔다."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import identity_events as I  # noqa: E402
+
+fails = 0
+
+
+def check(cond, msg):
+    global fails
+    print(("  ok  " if cond else "  FAIL ") + msg)
+    fails += not cond
+
+
+TITLE = "제7회 지방선거 시·도의원 당선 · 서울특별시 마포구제4선거구 (더불어민주당)"
+SEOJ = "제7회 지방선거 구·시·군의원 당선 · 전라남도 순천시가선거구 (더불어민주당)"
+SONG = "제7회 지방선거 시·도지사 당선 · 울산광역시 울산광역시 (더불어민주당)"
+TWO = "제7회 지방선거 구·시·군의원 당선 · 부산광역시 남구가선거구 (무소속)"
+roster = {"김기덕": {TITLE: ["19541226"]}, "서정진": {SEOJ: ["19650302"]}, "송철호": {SONG: ["19490526"]},
+          "박둘": {TWO: ["19600203", "19700405"]}}
+DESC = "더불어민주당 서울특별시 마포구제4선거구 시·도의원"
+
+
+def row(pid, name, desc, birth="", category="politics", **extra):
+    return {"id": pid, "name": name, "description": desc, "birth_date": birth, "category": category, **extra}
+
+
+def run(rows, births, keep=()):
+    return I.local_office_duplicates({r["id"]: r for r in rows}, births, roster, keep)
+
+
+politician = row("wd-Q1", "김기덕", "대한민국의 정치인", "1954")
+director = row("wd-Q2", "김기덕", "대한민국의 영화 감독", "1954", "culture")
+old = row("p-1", "김기덕", DESC, primary_role="서울특별시 마포구제4선거구 시·도의원", awards=["건국훈장"], wiki={"s": "각본가"},
+          photo_url="https://x/y.jpg", educations=["다른 학교"])
+exact = {"wd-Q1": {"19541226"}, "wd-Q2": {"19541226"}}
+check(run([politician, director, old], exact) == {"p-1": "wd-Q1"}, "생년월일이 같은 정치인에게만 합친다(영화감독 제외)")
+check(run([politician, old], {"wd-Q1": {"19541225"}}) == {}, "하루라도 다르면 합치지 않는다")
+check(run([politician, old], {"wd-Q1": set()}) == {}, "정식 항목의 생년월일을 연도까지만 알면 합치지 않는다")
+check(run([politician, old], exact, keep={"p-1"}) == {}, "손으로 관리하는 항목은 건드리지 않는다")
+check(run([politician, row("p-1", "김기덕", "정치인")], exact) == {}, "'정치인'만 적힌 항목은 근거가 없어 합치지 않는다")
+founder = row("elite-1", "서정진", "2002년 셀트리온 창업", primary_org="더불어민주당", primary_role="전라남도 순천시가선거구 구·시·군의원")
+check(run([row("wd-Q3", "서정진", "대한민국의 정치인", "1965"), founder], {"wd-Q3": {"19650302"}}) == {},
+      "직함 칸에만 남의 직함이 있는 항목(셀트리온 창업자)은 합치지 않는다")
+check(I.drop_stray_office(founder) and "primary_role" not in founder and "primary_org" not in founder,
+      "설명과 어긋나는 남의 의원 직함·정당은 지운다")
+check(not I.drop_stray_office(dict(old)) and not I.drop_stray_office(row("p-3", "김갑", "대한민국의 정치인", primary_role="국회의원")),
+      "설명과 맞는 직함은 그대로 둔다")
+check(run([row("wd-Q4", "박둘", "대한민국의 정치인", "1960"), row("p-4", "박둘", "무소속 부산광역시 남구가선거구 구·시·군의원")],
+          {"wd-Q4": {"19600203"}}) == {}, "같은 선거구에 동명이인 당선자가 둘이면 합치지 않는다")
+check(run([row("wd-Q5", "송철호", "민선 7기 울산광역시장", "1949"), row("elite-5", "송철호", "더불어민주당 울산광역시 시·도지사")],
+          {"wd-Q5": {"19490526"}}) == {"elite-5": "wd-Q5"}, "시·도지사도 합친다")
+
+I.fold_official(politician, old)
+check("서울특별시 마포구제4선거구 시·도의원" in politician["occupations"], "직함은 넘긴다")
+check(not {"awards", "wiki", "photo_url", "educations"} & set(politician), "이름만 보고 붙은 수상·위키·사진·학력은 넘기지 않는다")
+
+check(I.wiki_birth("홍순헌", "홍순헌(洪淳憲, 1963년 3월 18일~)은 대한민국의 정치인이다.") == "19630318", "위키백과 첫 문장의 생년월일")
+check(I.wiki_birth("김기덕", "김기덕은 다음 사람 등을 가리킨다. 김기덕(金基德, 1892년 3월 1일 ~ )") == "", "동음이의 문서는 쓰지 않는다")
+check(I.full_births(row("wd-Q6", "홍순헌", "", "1963"), "1963-01-01", "홍순헌(洪淳憲, 1963년 3월 18일~)은") == {"19630318"}, "연도만 알면 위키백과로 보충")
+check(I.full_births(row("wd-Q6", "홍순헌", "", "1964"), "1964-01-01", "홍순헌(洪淳憲, 1963년 3월 18일~)은") == set(), "연도가 어긋나면 쓰지 않는다")
+
+members = [{"id": "A", "name": "박지원", "birth_year": "1942", "terms": [[14, "민주당"], [20, "국민의당"]]},
+           {"id": "B", "name": "박지원", "birth_year": "1987", "terms": [[22, "더불어민주당"]]}]
+seats = {r["id"]: r for r in [row("wd-Q7", "박지원", "대한민국의 정치인", "1942", assembly={"id": "A"}),
+                              row("p-7", "박지원", "국민의당 제20대 국회의원"), row("p-8", "박지원", "더불어민주당 제22대 국회의원"),
+                              row("p-9", "박지원", "정치인")]}
+check(I.assembly_duplicates(seats, members) == {"p-7": "wd-Q7"}, "대수·정당이 한 의원으로 정해질 때만 합친다")
+
+print("all politician duplicate checks passed" if not fails else f"{fails} failed")
+sys.exit(bool(fails))
