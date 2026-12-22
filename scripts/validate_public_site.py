@@ -1,4 +1,5 @@
 """Validate profile referential integrity and the public output boundary."""
+import gzip
 import json
 import re
 import sys
@@ -11,6 +12,7 @@ KNOWN_NAMESAKES = [("wd-Q28699707", "wd-Q20444960"),  # 김민재: 축구 선수
                     ("wd-Q19162064", "wd-Q112021557")]  # 조희철: 정치인(1928–2014) / 래퍼
 from build_public_site import CANONICAL_QID, EXACT_BUCKETS, PARTY_ORGS, SITE_URL, bucket, exact_bucket, external, is_private, search_text
 
+import identity_events as identity
 from person_history import valid_date
 
 QID_NAME = re.compile(r"^(?:wd:)?Q\d+$")
@@ -69,6 +71,22 @@ def verify(root):
             if "website" in profile:
                 check(external(profile["website"]) == profile["website"], f"Invalid website: {key}")
             profiles[key] = profile
+
+    # 동명이인 이력(2026-12-22 영화감독 김기덕에게 지방의원 당선 이력): 공개되는 모든 당선 이력을 명부 생년과 다시 대조한다.
+    roster = identity.load_roster()
+    check(bool(roster), "Local election roster is missing: namesake events cannot be checked")
+    for folder, rows_of in (("data/bioev", lambda value: value), ("data/nbp/x", lambda value: value.get("ev") or [])):
+        for path in sorted((root / folder).glob("*.json.gz")):
+            for key, value in json.loads(gzip.decompress(path.read_bytes())).items():
+                pid = key.replace("wd:", "wd-", 1)
+                if not pid.startswith("wd-"):
+                    continue
+                for row in rows_of(value):
+                    if identity.ROSTER in str(row[5]):
+                        person = profiles.get(pid) or {}
+                        births = roster.get(identity.base_name(person.get("name")), {}).get(row[1], [])
+                        check(bool(person.get("birth_date")) and person["birth_date"] in {birth[:4] for birth in births},
+                              f"Election win of a namesake published: {pid} {row[1]}")
 
     for key, profile in profiles.items():
         for row in profile.get("relatives", []):
