@@ -20,5 +20,13 @@ assert tags("웨일스의 사진가이자 영화 제작자; 마거릿 공주의 
 assert cat("웨일스의 사진가이자 영화 제작자; 마거릿 공주의 전남편") == "culture"
 assert tags("Secretary-General, International Maritime Organization") == [] and tags("Son of General Choi Hong Hi") == []
 assert tags("Vice President of the United States from 1974 to 1977") == [] and tags("President of the United States") == ["국가원수"]
+assert tags("무소속 부산광역시 기장군 구·시·군의 장") == []
+assert b.classify({"description": "대한민국의 군인 (1949–2025)", "positions": [{"role": "대한민국의 국방부 장관"}]}) == "politics"
+assert b.classify({"description": "프랑스의 군인", "positions": [{"role": "Head of State of Vichy France"}]}) == "politics"
+assert b.classify({"description": "대한민국의 군인", "positions": []}) == "public"
+pp = {"a": {"category": "public", "category_kr": "x", "role_tags": ["군인"], "positions": [{"role": "대한민국의 국방부 장관"}]},
+      "b": {"category": "public", "category_kr": "x", "role_tags": ["군인"], "positions": [{"role": "대사"}]}}
+assert b.promote_by_positions(pp) == 1 and pp["a"]["category"] == "politics" and pp["b"]["category"] == "public"
+assert tags("더불어민주당 경상남도 남해군 구·시·군의 장") == [] and tags("영국 왕립 해군 제독") == ["군인"]
 assert tags("가수") == []
 print("category roles ok")
