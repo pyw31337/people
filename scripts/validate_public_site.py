@@ -505,6 +505,9 @@ def verify(root):
     check(all(path == "data/comments/index.json" or re.fullmatch(r"data/comments/wd-Q\d+\.json", path) for path in comments),
           "Unexpected files under data/comments")
     expected.update(comments)
+    portraits = {path for path in public if path.startswith("data/portrait_archive/")}
+    check(all(re.fullmatch(r"data/portrait_archive/wd-Q\d+\.json", path) for path in portraits), "Unexpected files under data/portrait_archive")
+    expected.update(portraits)
     newshist = {path for path in public if path.startswith("data/news_history/")}
     check(all(re.fullmatch(r"data/news_history/wd-Q\d+\.json", path) for path in newshist), "Unexpected files under data/news_history")
     expected.update(newshist)

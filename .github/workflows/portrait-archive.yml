@@ -1,0 +1,65 @@
+name: Portrait archive (daily high-res portraits · yearly change)
+
+# 위키미디어 공용의 자유 이용 인물 사진을 하루 30명씩 모아 WebP(긴 변 ≤2400px, q85)로 R2(letspeople-portraits)에 보관하고,
+# 연도별 색인(data/portrait_archive)만 커밋한다. 화제 인물(hero_wall)·급상승 인물부터, 사람마다 30일에 한 번 다시 본다.
+# 외부 의존 지점: commons.wikimedia.org · wikidata.org · Cloudflare R2. 한도·오류는 건너뛰고 다음 실행에서 이어 간다(RULE #79).
+# R2 시크릿(R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY)이 없으면 사진을 보관할 곳이 없으므로 수집하지 않고 끝낸다.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: '이번에 처리할 인물 수'
+        default: '30'
+  schedule:
+    - cron: '20 19 * * *'   # 04:20 KST
+
+permissions:
+  contents: write
+
+concurrency:
+  group: people-portrait-archive
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+      R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      R2_BUCKET: letspeople-portraits
+      PORTRAIT_STORE: ${{ runner.temp }}/portrait-store
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow boto3
+      - run: python3 tests/test_portrait_archive.py
+      - name: R2 secrets present?
+        id: r2
+        run: |
+          if [ -n "$R2_ACCOUNT_ID" ] && [ -n "$R2_ACCESS_KEY_ID" ] && [ -n "$R2_SECRET_ACCESS_KEY" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "R2 시크릿이 없어 건너뜁니다(저장소 설정 > Secrets: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY)"; fi
+      - name: Build profile shards (read-only input)
+        if: steps.r2.outputs.ok == '1'
+        run: python3 scripts/build_public_site.py --output /tmp/site --no-spotlight
+      - name: Collect
+        if: steps.r2.outputs.ok == '1'
+        run: python3 scripts/collect_portrait_archive.py --profiles /tmp/site/data/profiles --limit "${{ inputs.limit || '30' }}"
+      - name: Commit data/portrait_archive
+        if: steps.r2.outputs.ok == '1'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -- data/orgs/candidates.json 2>/dev/null || true
+          git add -A data/portrait_archive
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(portrait-archive): 연도별 인물 사진 색인 $(date -u +'%Y-%m-%d %H:%M')"
+            for attempt in 1 2 3; do
+              git pull --rebase -X ours origin main && git push origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true
+              sleep $((attempt * 5))
+              [ "$attempt" = 3 ] && exit 1
+            done
+          fi
