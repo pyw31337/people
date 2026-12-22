@@ -79,11 +79,13 @@ def verify(root):
         for path in sorted((root / folder).glob("*.json.gz")):
             for key, value in json.loads(gzip.decompress(path.read_bytes())).items():
                 pid = key.replace("wd:", "wd-", 1)
-                if not pid.startswith("wd-"):
-                    continue
                 for row in rows_of(value):
                     if identity.ROSTER in str(row[5]):
                         person = profiles.get(pid) or {}
+                        if not pid.startswith("wd-"):   # 옛 항목은 생년이 믿을 수 없어 설명의 직책으로 대조한다
+                            check(identity.winner_ok({"id": pid, **person}, row[1], roster),
+                                  f"Election win of a namesake published: {pid} {row[1]}")
+                            continue
                         births = roster.get(identity.base_name(person.get("name")), {}).get(row[1], [])
                         check(bool(person.get("birth_date")) and person["birth_date"] in {birth[:4] for birth in births},
                               f"Election win of a namesake published: {pid} {row[1]}")
