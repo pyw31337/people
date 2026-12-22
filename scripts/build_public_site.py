@@ -2052,6 +2052,16 @@ def copy_person_comments(output):
         shutil.copytree(src, output / "data" / "comments", dirs_exist_ok=True)
 
 
+def copy_news_history(output):
+    """data/news_history/<id>.json — 사망 당시 보도·화제 보도 타임라인(scripts/collect_person_news_history.py)."""
+    src = DATA / "news_history"
+    if src.is_dir():
+        folder = output / "data" / "news_history"
+        folder.mkdir(parents=True, exist_ok=True)
+        for path in src.glob("wd-*.json"):
+            shutil.copy2(path, folder / path.name)
+
+
 def write_bio_events(output, profiles, aliases):
     """data/bioev/NN.json.gz: 인물사전 생애 이력(data/bio_events, scripts/import_bio_events.py)을 공개 프로필 id 로 모은다.
     옛 id(p-…)는 원장이 같은 사람으로 확인해 합친 경우(aliases)에만 합친 프로필로 따라간다. 이름으로는 잇지 않는다."""
@@ -3504,6 +3514,7 @@ def build(output, commit, spotlight=True, quick=False):
         write_person_bundles(output, profiles)
         copy_newsboard_bundle(output)
         copy_person_comments(output)
+        copy_news_history(output)
         write_bio_events(output, profiles, aliases)
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
     # 서비스워커도 배포 산출물 루트에 포함한다(이전에는 로컬에만 있고 라이브 /people/sw.js 가 404였다, 2026-12-17)
