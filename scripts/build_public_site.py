@@ -139,10 +139,24 @@ RULER_WORDS = ("군주", "술탄", "재위", "왕위", "황제", "국왕", "여�
 COUP_WORDS = ("쿠데타", "군사정권", "군사 정권", "군정")
 ROYAL_RELATIVE = re.compile(r"(왕자|공주|왕비|황후|황태자|왕세자|왕손)(의|와|과)\s*(전)?\s*(남편|아내|배우자|사위|며느리|가신|신하|시종|친구)")
 ROYAL_FAMILY = re.compile(r"(왕자|왕비|황태자|왕세자|왕손|황후|(?<![가-힣])공주(?!시))")
-MILITARY_KO = re.compile(r"(군인|장군|제독|사령관|원수|장교|육군|해군|공군)")
+MILITARY_KO = re.compile(r"(군인|(?<!기)장군|제독|사령관|원수|장교|육군|(?<!남)해군|공군)")
 MILITARY = re.compile(MILITARY_KO.pattern + r"|\b(?:admiral|military officer|army officer|career soldier)\b", re.I)
 HEAD_OF_STATE = re.compile(r"(?<![부가-힣])(대통령(?!비서|실|직|후보|경호|선거|상\b|자문|특|권한)|총통|국가주석|주석|서기장|국가원수)")
 HEAD_OF_GOV = re.compile(r"(국무총리|총리|수상|prime minister)", re.I)
+
+
+def promote_by_positions(profiles) -> int:
+    """군인·왕족으로 사회·공공이 된 사람이 위키데이터 직위(장관·총리·국가원수 등)를 갖고 있으면 정치·행정으로 올린다.
+    직위는 classify 보다 늦게 붙으므로 사실 병합 뒤에 한 번 더 본다."""
+    moved = 0
+    for profile in profiles.values():
+        if profile.get("category") == "politics" or not set(profile.get("role_tags") or ()) & {"군인", "왕족"}:
+            continue
+        posts = " ".join(str(p.get("role") or "") for p in (profile.get("positions") or []) if isinstance(p, dict))
+        if any(word in posts for word in OFFICE_WORDS) or EN_OFFICE.search(posts):
+            profile["category"], profile["category_kr"] = "politics", CATEGORIES["politics"]
+            moved += 1
+    return moved
 
 
 def role_tags(profile) -> list:
@@ -254,6 +268,10 @@ def classify(profile) -> str:
         return "politics"
     description = (profile.get("description") or "").lower()
     # 왕족(재위하지 않은 신분)·순수 군인은 정치·행정이 아니라 사회·공공이다. 다른 분야를 가리키는 강한 말이 설명에 있으면 그쪽을 따른다.
+    posts = " ".join(str(p.get("role") or "") for p in (profile.get("positions") or []) if isinstance(p, dict))
+    if (ROYAL_FAMILY.search(description) or MILITARY_KO.search(description)) \
+            and (any(word in posts for word in OFFICE_WORDS) or EN_OFFICE.search(posts)):
+        return "politics"          # 군인·왕족이어도 장관·총리·국가원수 경력이 위키데이터에 있으면 정치·행정
     if (ROYAL_FAMILY.search(description) or MILITARY_KO.search(description)) \
             and not any(word.lower() in description for words in CATEGORY_KEYWORDS.values() for word in words) \
             and not any(word in description for word in ("정치가", "정치인", "politician")):
@@ -3556,6 +3574,7 @@ def build(output, commit, spotlight=True, quick=False):
             print(f"[trace] {label}: {_t.time() - _t0:.1f}s", file=sys.stderr, flush=True)
     _mark("loaded")
     facts_merged = apply_wikidata_facts(profiles, aliases)
+    print(f"office holders promoted to politics by dated positions: {promote_by_positions(profiles):,}", flush=True)
     wikipedia_merged = apply_wikipedia_facts(profiles)
     agencies = apply_agencies(profiles)
     career_rows = apply_career_timeline(profiles)
