@@ -2277,6 +2277,8 @@ def write_bio_events(output, profiles, aliases):
                 continue
             if target != pid:   # 합쳐진 옛 프로필의 이력은 생년까지 맞을 때만 따라간다
                 rows = identity.own_events(profiles[target], rows, roster)
+            elif not pid.startswith("wd-"):   # 옛 항목은 설명의 직책으로 다시 확인한다(위키데이터 항목은 이관할 때 생년월일로 확인했다)
+                rows = [row for row in rows if identity.ROSTER not in str(row[5]) or identity.winner_ok(profiles[pid], row[1], roster)]
             for row in rows:
                 merged[target].setdefault((row[0], row[1]), row)
     out = collections.defaultdict(dict)

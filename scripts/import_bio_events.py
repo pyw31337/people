@@ -114,15 +114,26 @@ def event_rows(info):
     return rows
 
 
-def build(bio, ids, every, roster):
-    """every = {프로필 id: 프로필}. 확인되지 않은 줄은 싣지 않고 withheld 로 센다."""
+def previous(out=OUT):
+    """지난번에 이관해 둔 이력 {프로필 id: 줄 목록}."""
+    rows = {}
+    for path in sorted(out.glob("[0-9]*.json.gz")):
+        rows.update(json.loads(gzip.decompress(path.read_bytes())))
+    return rows
+
+
+def build(bio, ids, every, roster, before=None):
+    """every = {프로필 id: 프로필}. 확인되지 않은 줄은 싣지 않고 withheld 로 센다.
+
+    before = 지난 이관 결과. 뉴스보드 항목의 소속 표기가 바뀌면 옛 항목 id 가 이어지지 않고, 위키데이터 항목에서는 이름만으로
+    모은 줄이 상류에서 지워진다. 이번에 이어지지 않은 옛 항목과 위키데이터 항목은 지난 줄 가운데 본인 확인을 다시 통과한 것만 남긴다."""
     shards = {n: {} for n in range(SHARDS)}
     stat = {"bio": len(bio), "matched": 0, "unmatched": 0, "with_events": 0, "events": 0, "withheld": 0}
     namesakes = {}
     for pid, profile in every.items():
         if pid.startswith("wd-"):
             namesakes.setdefault(identity.base_name(profile.get("name")), []).append(pid)
-    merged = {}
+    merged, linked = {}, set()
     for name, info in bio.items():
         key = str(name).strip()
         targets = []
@@ -136,12 +147,17 @@ def build(bio, ids, every, roster):
             stat["unmatched"] += 1   # 원장에 붙을 프로필이 없으면 붙이지 않는다
             continue
         stat["matched"] += 1
+        linked.update(targets)
         rows = event_rows(info)
         for pid in targets + by_name:
             own = identity.own_events(every[pid], rows, roster)
             if pid in targets:
                 stat["withheld"] += len(rows) - len(own)
             for row in own:
+                merged.setdefault(pid, {}).setdefault((row[0], row[1]), row)
+    for pid, rows in (before or {}).items():
+        if pid in every and (pid.startswith("wd-") or pid not in linked):
+            for row in identity.own_events(every[pid], rows, roster):
                 merged.setdefault(pid, {}).setdefault((row[0], row[1]), row)
     for pid, profile in every.items():
         for row in identity.roster_events(profile, roster):
@@ -186,7 +202,7 @@ def main():
     if not roster:
         print("당선인 명부가 없어 동명이인을 가릴 수 없습니다(지난 이관 결과 유지)")
         return 0
-    shards, stat = build(bio, *bio_profile_ids(), roster)
+    shards, stat = build(bio, *bio_profile_ids(), roster, previous())
     changed = write(shards, stat)
     print(f"인물사전 이력 이관: 항목 {stat['bio']:,} · 프로필 연결 {stat['matched']:,} · 연결 안 됨 {stat['unmatched']:,} · "
           f"이력 있는 프로필 {stat['with_events']:,} · 이력 {stat['events']:,}건 · 본인 확인이 안 돼 싣지 않은 줄 {stat['withheld']:,}건 · 바뀐 조각 {changed}개")

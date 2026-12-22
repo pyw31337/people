@@ -82,6 +82,11 @@ def same_birth(profile, birth) -> bool:
 
 def winner_ok(profile, title, roster) -> bool:
     births = roster.get(base_name(profile.get("name")), {}).get(title) or []
+    if not str(profile.get("id", "")).startswith("wd-"):
+        # 옛 항목의 생년월일은 이름만 보고 채운 값이라 근거가 아니다(셀트리온 서정진에 순천시의원의 생일,
+        # 충북지사 김영환에 고양시 국회의원의 생일). 설명에 적힌 직책이 명부에서 가리키는 사람의 이력만 싣는다.
+        dates = described_births(profile, roster)
+        return len(dates) == 1 and bool(dates & set(births))
     return any(same_birth(profile, birth) for birth in births)
 
 
@@ -116,12 +121,13 @@ def own_events(profile, rows, roster) -> list:
 
 def roster_events(profile, roster) -> list:
     """명부에서 이름과 생년월일(날짜까지)이 모두 같은 정치 분야 프로필의 당선 이력. 뉴스보드 복사본에 기대지 않는다."""
-    if len(day(profile.get("birth_date"))) != 8:
+    canonical = str(profile.get("id", "")).startswith("wd-")
+    if canonical and len(day(profile.get("birth_date"))) != 8:
         return []
     rows = []
     for title, births in (roster.get(base_name(profile.get("name"))) or {}).items():
         name = next((n for n in ELECTION_YEARS if title.startswith(n)), "")
-        if name and any(len(day(b)) == 8 and same_birth(profile, b) for b in births):
+        if name and (any(len(day(b)) == 8 and same_birth(profile, b) for b in births) if canonical else winner_ok(profile, title, roster)):
             rows.append([ELECTION_YEARS[name], title, "election", "정치 활동", "", f"중앙선거관리위원회 ({name} {ROSTER})", "https://info.nec.go.kr/", None])
     return rows
 
@@ -195,22 +201,27 @@ def borrowed_org(profile, owners) -> bool:
 # 합쳐지지 않는다. 이름만으로는 합치지 않는다. 옛 항목의 이름·정당·선거구·직함이 선관위 명부에서 한 사람의 생년월일로
 # 정해지고, 그 날짜(연·월·일)가 정식 항목의 생년월일과 같을 때만 같은 사람으로 본다.
 WINNER_TITLE = re.compile(r"^제\d+회 지방선거 (.+) 당선 · (.+) \(([^()]*)\)$")
+SEAT_TITLE = re.compile(r"^제(\d+)대 총선 국회의원(?:\(비례\))? 당선 · (.+) \(([^()]*)\)$")
+GOVERNOR = re.compile(r"^(\S+) (?:제+\d+대 )?(\S+?)(?:특별시장/도지사|도지사)$")
 ASSEMBLY_TITLE = re.compile(r"^(\S+) 제(\d+)대 국회의원$")
 WIKI_BIRTH = re.compile(r"^[^()]{2,12}\([^)]*?(\d{4})년 (\d{1,2})월 (\d{1,2})일")
 
 
-def office_index(roster) -> dict:
-    """{(이름, '정당 선거구 직함'): {생년월일…}}"""
-    out: dict = {}
-    for name, titles in roster.items():
-        for title, births in titles.items():
-            if not (match := WINNER_TITLE.match(title)):
-                continue
+def described_births(profile, roster) -> set:
+    """설명 문구의 직책('국민의힘 충청북도도지사', '더불어민주당 제22대 국회의원')이 명부에서 가리키는 사람의 생년월일."""
+    text = str(profile.get("description") or "").split(" | ")[0].strip()
+    if match := GOVERNOR.match(text):
+        text = f"{match[1]} {match[2]} 시·도지사"
+    out = set()
+    for title, births in (roster.get(base_name(profile.get("name"))) or {}).items():
+        if match := WINNER_TITLE.match(title):
             office, area, party = match.groups()
             words = area.split(" ")
             areas = {area, words[0]} if len(words) == 2 and words[0] == words[1] else {area}
-            for place in areas:
-                out.setdefault((name, f"{party} {place} {office}"), set()).update(births)
+            if any(text == f"{party} {place} {office}".strip() for place in areas):
+                out.update(births)
+        elif (match := SEAT_TITLE.match(title)) and text in (f"{match[3]} 제{match[1]}대 국회의원", f"{match[3]} {match[2]} 국회의원"):
+            out.update(births)
     return out
 
 
@@ -234,7 +245,7 @@ def full_births(profile, source_birth="", summary="") -> set:
 
 def local_office_duplicates(profiles, births, roster, keep=()) -> dict:
     """{옛 항목 id: 정식 항목 id}. births = {정식 항목 id: 날짜까지 아는 생년월일 집합}."""
-    offices, by_name, out = office_index(roster), {}, {}
+    by_name, out = {}, {}
     for pid, profile in profiles.items():
         if pid.startswith("wd-Q") and births.get(pid) and political(profile):
             by_name.setdefault(base_name(profile.get("name")), []).append(pid)
@@ -243,7 +254,7 @@ def local_office_duplicates(profiles, births, roster, keep=()) -> dict:
             continue
         name = base_name(profile.get("name"))
         # 직함 칸이 아니라 설명 전체가 맞아야 한다: 셀트리온 서정진 항목의 직함 칸에는 순천시의원 서정진의 직함이 들어 있었다.
-        dates = offices.get((name, profile.get("description") or ""), set())
+        dates = described_births(profile, roster)
         if len(dates) != 1 or len(day(next(iter(dates)))) != 8:
             continue
         year = day(profile.get("birth_date"))[:4]
@@ -296,9 +307,10 @@ def fold_official(base, other) -> None:
     """중복 항목에서 명부로 확인되는 것(정당·직함)만 넘긴다.
 
     학력·수상·가족·사진·위키 설명은 이름만 보고 붙은 다른 동명이인의 것일 수 있어 버린다."""
-    for key in ("description", "primary_org", "primary_role"):
+    broken = GOVERNOR.match(other.get("description") or "")   # '제제8대 부산광역시특별시장/도지사'처럼 깨진 문구는 넘기지 않는다
+    for key in ("primary_org",) if broken else ("description", "primary_org", "primary_role"):
         if not base.get(key) and other.get(key):
             base[key] = other[key]
     role = other.get("primary_role") or ""
-    if role and (other.get("description") or "").endswith(role):
+    if role and not broken and (other.get("description") or "").endswith(role):
         base["occupations"] = list(dict.fromkeys([*(base.get("occupations") or []), role]))[:8]

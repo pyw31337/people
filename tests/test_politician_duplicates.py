@@ -54,6 +54,19 @@ check(run([row("wd-Q4", "박둘", "대한민국의 정치인", "1960"), row("p-4
 check(run([row("wd-Q5", "송철호", "민선 7기 울산광역시장", "1949"), row("elite-5", "송철호", "더불어민주당 울산광역시 시·도지사")],
           {"wd-Q5": {"19490526"}}) == {"elite-5": "wd-Q5"}, "시·도지사도 합친다")
 
+GOV = "제8회 지방선거 시·도지사 당선 · 충청북도 충청북도 (국민의힘)"
+SEAT = "제22대 총선 국회의원 당선 · 경기도 고양시정 (더불어민주당)"
+kims = {"김영환": {GOV: ["19550527"], SEAT: ["19710707"]}, "서정진": {SEOJ: ["19650901"]}}
+governor = row("p-6", "김영환", "국민의힘 충청북도도지사", "1971-07-07")
+check(I.winner_ok(governor, GOV, kims) and not I.winner_ok(governor, SEAT, kims),
+      "옛 항목에 동명이인의 생일이 있어도 설명의 직책이 가리키는 사람의 당선만 싣는다")
+check([r[1] for r in I.roster_events(governor, kims)] == [GOV], "명부에서 직접 붙이는 이력도 같은 기준이다")
+check(I.winner_ok(row("p-7", "김영환", "더불어민주당 경기도 고양시정 국회의원"), SEAT, kims), "'정당 선거구 국회의원' 표기도 알아본다")
+celltrion = row("elite-1", "서정진", "2002년 셀트리온 창업", "1965-09-01", "politics")
+check(not I.winner_ok(celltrion, SEOJ, kims) and not I.roster_events(celltrion, kims), "셀트리온 창업자에게 순천시의원 당선 이력이 붙지 않는다")
+check(I.local_office_duplicates({r["id"]: r for r in [row("wd-Q8", "김영환", "대한민국의 정치인", "1955"), governor | {"birth_date": ""}]},
+                                {"wd-Q8": {"19550527"}}, kims) == {"p-6": "wd-Q8"}, "'충청북도도지사' 같은 표기도 알아본다")
+
 I.fold_official(politician, old)
 check("서울특별시 마포구제4선거구 시·도의원" in politician["occupations"], "직함은 넘긴다")
 check(not {"awards", "wiki", "photo_url", "educations"} & set(politician), "이름만 보고 붙은 수상·위키·사진·학력은 넘기지 않는다")
@@ -69,6 +82,17 @@ seats = {r["id"]: r for r in [row("wd-Q7", "박지원", "대한민국의 정치�
                               row("p-7", "박지원", "국민의당 제20대 국회의원"), row("p-8", "박지원", "더불어민주당 제22대 국회의원"),
                               row("p-9", "박지원", "정치인")]}
 check(I.assembly_duplicates(seats, members) == {"p-7": "wd-Q7"}, "대수·정당이 한 의원으로 정해질 때만 합친다")
+
+import import_bio_events as M  # noqa: E402
+
+mayor = row("wd-Q9", "이강덕", "대한민국의 정치인", "1962")
+WIN = "제8회 지방선거 구·시·군의 장 당선 · 경상북도 포항시 (국민의힘)"
+rosters = {"이강덕": {WIN: ["19620210"]}}
+win = ["2022", WIN, "election", "정치 활동", "", "중앙선거관리위원회 (제8회 지방선거 당선인 명부)", "", None]
+other = ["2022", "제8회 지방선거 구·시·군의원 당선 · 어딘가 (무소속)", *win[2:]]
+shards, _ = M.build({}, set(), {"wd-Q9": mayor}, rosters, {"wd-Q9": [win, other]})
+kept = [r[1] for part in shards.values() for rows in part.values() for r in rows]
+check(kept == [WIN], "상류에서 빠져도 본인 확인을 통과한 지난 이력은 남고, 통과하지 못한 줄은 버린다")
 
 print("all politician duplicate checks passed" if not fails else f"{fails} failed")
 sys.exit(bool(fails))
