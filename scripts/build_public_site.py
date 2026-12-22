@@ -3042,6 +3042,25 @@ def stem_index(clusters, profiles, limit=8, member_limit=5):
 
 
 
+def public_hero_wall(profiles: dict) -> dict | None:
+    """data/hero_wall.json → 홈 상단 인물 벽. 공개 프로필이 있고 사진 주소가 있는 사람만 싣는다."""
+    path = DATA / "hero_wall.json"
+    if not path.exists():
+        return None
+    raw = load(path)
+    people = []
+    for row in raw.get("people") or []:
+        profile = profiles.get(row.get("id"))
+        photo = external(row.get("photo_url"))
+        if not profile or not photo:
+            continue
+        people.append({"id": row["id"], "name": profile["name"], "role": clean(row.get("role")), "category": clean(row.get("category")),
+                       "category_kr": clean(row.get("category_kr")), "photo_url": photo, "why": clean(row.get("why")),
+                       "articles_28d": int(row.get("articles_28d") or 0)})
+    return {"schema": 1, "measured_at": clean(raw.get("measured_at")), "window_end": clean(raw.get("window_end")),
+            "source": clean(raw.get("source")), "people": people} if people else None
+
+
 def public_trending(profiles: dict) -> dict | None:
     """data/trending_people.json → the home 「오늘의 화제 인물」 band.
 
@@ -3515,7 +3534,7 @@ def build(output, commit, spotlight=True, quick=False):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-case.js", "people-explore.js", "people-weave.js", "people-weave-home.js", "people-me-ext.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-case.js", "people-explore.js", "people-weave.js", "people-weave-home.js", "people-hero-wall.js", "people-me-ext.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
@@ -3759,6 +3778,9 @@ def build(output, commit, spotlight=True, quick=False):
     trending = public_trending(profiles)
     if trending:
         emit(output, "data/trending_people.json", trending)
+    wall = public_hero_wall(profiles)
+    if wall:
+        emit(output, "data/hero_wall.json", wall)
 
     band = None
     if spotlight:
