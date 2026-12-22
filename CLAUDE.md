@@ -105,3 +105,4 @@
 2. 당선 이력은 선관위 명부(`data/nec/local_winners.json.gz`)의 생년월일이 프로필과 맞을 때만 싣는다. 확인할 수 없으면 비워 둔다.
 3. `validate_public_site.py`가 공개되는 모든 당선 이력을 명부 생년과 다시 대조하고, 하나라도 어긋나면 배포를 멈춘다. 검사: `python3 tests/test_bio_events.py`.
 4. 중복 페이지 병합도 같은 원칙이다. 선관위 명부의 생년월일(연·월·일)이나 국회 원장의 대수·정당으로 한 사람임이 확인될 때만 합치고(`identity_events.py::local_office_duplicates`·`assembly_duplicates`), 옛 항목에서는 정당·직함만 넘긴다. 학력·수상·가족·위키 설명은 동명이인의 것일 수 있어 버린다. 검사: `python3 tests/test_politician_duplicates.py`.
+5. **생년월일도 근거로 쓰기 전에 본인 것인지 확인한다.** 원장의 위키데이터 항목에는 이름이 같은 의원·단체장의 생일과 정당이 함께 채워진 것이 있었다(대법관 윤일영에게 수원시의원의 생일과 정당). `identity_events.py::find_borrowed`가 생년으로 사람을 잇는 모든 단계보다 먼저 되돌리고, `validate_public_site.py`가 공개본을 다시 대조한다. 위키백과 출생연도가 없으면 생년을 비운다.

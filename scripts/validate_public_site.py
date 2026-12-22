@@ -15,6 +15,8 @@ from build_public_site import CANONICAL_QID, EXACT_BUCKETS, PARTY_ORGS, SITE_URL
 import identity_events as identity
 from person_history import valid_date
 
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+
 QID_NAME = re.compile(r"^(?:wd:)?Q\d+$")
 
 
@@ -71,6 +73,20 @@ def verify(root):
             if "website" in profile:
                 check(external(profile["website"]) == profile["website"], f"Invalid website: {key}")
             profiles[key] = profile
+
+    # 이름이 같은 의원·단체장의 생일과 정당이 옮겨 온 항목(2026-12-22 이용호·윤일영·장혁): 원장에서 다시 찾아 공개본에 남았는지 본다.
+    source = {}
+    for path in sorted((DATA_DIR / "profiles").glob("*.json")):
+        source.update(json.loads(path.read_text(encoding="utf-8"))["profiles"])
+    for pid, row in identity.find_borrowed(source, DATA_DIR).items():
+        person, owner = profiles.get(pid), row["owner"] or {}
+        if not person:
+            continue
+        wrong = identity.day(source[pid].get("birth_date"))[:4]
+        if row["birth"] != source[pid].get("birth_date"):
+            check(person.get("birth_date") != wrong, f"Birth year of a namesake official published: {pid}")
+        check(not person.get("primary_org") or person["primary_org"] not in (owner.get("parties") or ()),
+              f"Party of a namesake official published: {pid}")
 
     # 동명이인 이력(2026-12-22 영화감독 김기덕에게 지방의원 당선 이력): 공개되는 모든 당선 이력을 명부 생년과 다시 대조한다.
     roster = identity.load_roster()
