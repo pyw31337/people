@@ -2146,6 +2146,16 @@ def copy_person_comments(output):
         shutil.copytree(src, output / "data" / "comments", dirs_exist_ok=True)
 
 
+def copy_portrait_archive(output):
+    """data/portrait_archive/<id>.json — 연도별 사진 색인(scripts/collect_portrait_archive.py). 사진 파일은 R2에 있고 여기엔 색인만."""
+    src = DATA / "portrait_archive"
+    if src.is_dir():
+        folder = output / "data" / "portrait_archive"
+        folder.mkdir(parents=True, exist_ok=True)
+        for path in src.glob("wd-Q*.json"):
+            shutil.copy2(path, folder / path.name)
+
+
 def copy_news_history(output):
     """data/news_history/<id>.json — 사망 당시 보도·화제 보도 타임라인(scripts/collect_person_news_history.py)."""
     src = DATA / "news_history"
@@ -3637,6 +3647,7 @@ def build(output, commit, spotlight=True, quick=False):
         copy_newsboard_bundle(output, profiles)
         copy_person_comments(output)
         copy_news_history(output)
+        copy_portrait_archive(output)
         write_bio_events(output, profiles, aliases)
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
     # 서비스워커도 배포 산출물 루트에 포함한다(이전에는 로컬에만 있고 라이브 /people/sw.js 가 404였다, 2026-12-17)
@@ -3648,7 +3659,7 @@ def build(output, commit, spotlight=True, quick=False):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-case.js", "people-explore.js", "people-weave.js", "people-weave-home.js", "people-hero-wall.js", "people-me-ext.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-case.js", "people-explore.js", "people-weave.js", "people-weave-home.js", "people-hero-wall.js", "people-film.js", "people-me-ext.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")

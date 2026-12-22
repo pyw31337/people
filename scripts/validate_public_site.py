@@ -188,7 +188,7 @@ def verify(root):
 
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
-    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "case.html", "js/people-case.js", "css/people-crime.css", "explore.html", "js/people-explore.js", "js/people-weave.js", "js/people-weave-home.js", "js/people-hero-wall.js", "css/people-explore.css", "data/explore.json",
+    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "case.html", "js/people-case.js", "css/people-crime.css", "explore.html", "js/people-explore.js", "js/people-weave.js", "js/people-weave-home.js", "js/people-hero-wall.js", "js/people-film.js", "css/people-explore.css", "data/explore.json",
                 "js/people-orgs.js", "js/people-org.js", "js/people-work.js", "js/people-taste.js", "js/mobile-320-p1p2.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
                 "assets/nbp/tokens.css", "assets/nbp/components.css", "assets/nbp/icons.js", "assets/nbp/lib.js", "assets/nbp/person.js",
                 "manifest.webmanifest", "sw.js", "search-index.json", "sitemap.xml", "assets/people.svg",
@@ -523,6 +523,9 @@ def verify(root):
     check(all(path == "data/comments/index.json" or re.fullmatch(r"data/comments/wd-Q\d+\.json", path) for path in comments),
           "Unexpected files under data/comments")
     expected.update(comments)
+    portraits = {path for path in public if path.startswith("data/portrait_archive/")}
+    check(all(re.fullmatch(r"data/portrait_archive/wd-Q\d+\.json", path) for path in portraits), "Unexpected files under data/portrait_archive")
+    expected.update(portraits)
     newshist = {path for path in public if path.startswith("data/news_history/")}
     check(all(re.fullmatch(r"data/news_history/wd-Q\d+\.json", path) for path in newshist), "Unexpected files under data/news_history")
     expected.update(newshist)

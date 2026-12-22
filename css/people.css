@@ -1818,3 +1818,31 @@ html:has(body[data-page="today"]), body[data-page="today"] { overflow-x: clip; }
 @media (max-width: 700px) { .hw { column-width: 140px; column-count: 2; margin-top: 28px; transform: rotate(-1deg); max-height: 760px; }
   .hw-cap { opacity: 1; transform: none; padding-top: 34px; } .hw-cap b { font-size: 16px; } .hw-cap i, .hw-cap em { display: none; } .hw-tile b { font-size: 30px; } }
 @media (prefers-reduced-motion: reduce) { .hw { transform: none; } .hw-card, .hw-cap, .hw-spot { transition: none; } }
+
+/* ── 작품 상세(포스터·줄거리·예고편·출연진·스틸) ── */
+.wk-head { display: flex; gap: 28px; align-items: flex-start; margin: 16px 0 8px; }
+.wk-poster-link { flex: none; width: min(260px, 38vw); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px -20px rgba(15, 23, 42, .5); }
+.wk-poster { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--c-sunken-2, #e8edf3); }
+.wk-titles { min-width: 0; flex: 1; }
+.wk-tagline { margin: 10px 0 0; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+.wk-overview { margin: 14px 0 0; max-width: 62ch; line-height: 1.75; color: var(--c-ink-2, #334155); }
+.wk-trailers { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.wk-trailer, .wk-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 14px; overflow: hidden; background: #0f172a; cursor: pointer; }
+.wk-trailer img { width: 100%; height: 100%; object-fit: cover; opacity: .82; }
+.wk-trailer span { position: absolute; left: 12px; bottom: 10px; right: 12px; color: #fff; font-weight: 700; text-align: left; font-size: 14px; }
+.wk-cast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; }
+.wk-cast li { display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
+.wk-face { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--c-sunken-2, #e8edf3); }
+.wk-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wk-stills { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 360px); gap: 12px; overflow-x: auto; scrollbar-width: none; }
+.wk-stills img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
+@media (max-width: 640px) { .wk-head { flex-direction: column; } .wk-poster-link { width: min(220px, 60vw); } }
+
+/* ── 연도별 사진(인물 변화) ── */
+.pa-strip { display: grid; grid-auto-flow: column; grid-auto-columns: min(44vw, 200px); gap: 12px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+.pa-card { margin: 0; }
+.pa-card img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; background: var(--c-sunken-2, #e8edf3); transition: transform .2s; }
+.pa-card a:hover img { transform: scale(1.02); }
+.pa-card figcaption { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 6px; font-size: 12px; color: var(--c-ink-3, #64748b); }
+.pa-card figcaption b { font-size: 16px; color: var(--c-ink-1, #0f172a); letter-spacing: -.02em; }
+.pa-card figcaption span { flex-basis: 100%; }
