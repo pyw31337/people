@@ -2,6 +2,7 @@
    The ledger is Let's People's: every field the ledger has wins. Parts it does not hold yet
    (news bundle, dated photos, relations, parliament id) are filled from NewsBoard's published
    bundle and are marked for migration into the ledger. */
+import { fillWorkPosters } from './people-film.js';
 import { getJSON, ldsDate, loadProfile, privateFetch, privateStats, renderAccount, skel } from './people-common.js';
 
 /* 비공개 원장 아이콘: Tabler spy(MIT) + lock. 스프라이트에 없는 심볼은 여기서 보탠다. */
@@ -572,6 +573,7 @@ async function extraSections(B) {
 window.NB_SITE = '렛츠피플';
 window.NB_FAIL_TEXT = '인물을 찾을 수 없습니다';
 window.NB_EXTRA = extraSections;
+fillWorkPosters();
 window.NB_HOME = 'people.html';
 window.NB_BUNDLE = async (rawId) => {
   const id = rawId || document.body.dataset.profileId;
