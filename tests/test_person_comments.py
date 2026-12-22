@@ -11,9 +11,19 @@ issue = {"id": "i1", "title": "t", "entities": ["홍길동", "홍길동"], "opin
          "words": [["a", 1.0]], "like": 5, "dislike": 1, "links": ["https://n.news.naver.com/article/1/2"],
          "top": [{"text": "응원합니다", "like": 9, "dislike": 0}, {"text": "사퇴하라", "like": 7, "dislike": 1}, {"text": "글쎄", "like": 1, "dislike": 0}]}}
 e = c.entry_for(issue)
-assert e["tone"] == {"pos": 1, "neg": 1, "neu": 1} and e["best"][0]["like"] == 9 and "nick" not in json.dumps(e)
+assert e["tone"] == {"pos": 1, "neg": 1, "neu": 1} and e["best"][0]["like"] == 9
 d1 = c.merge(None, "홍길동", "wd-Q1", "2026-12-22", [e])
 d2 = c.merge(d1, "홍길동", "wd-Q1", "2026-12-22", [e])
 assert d2 == d1 and len(d2["days"]["2026-12-22"]) == 1
 assert c.entry_for({"id": "x", "opinion": {"total": 0}}) is None
 print("person comments ok")
+
+# 장기 보관: 180일보다 오래된 날짜는 달별 요약으로 접히고 지워지지 않는다
+e1 = dict(e, issue="old1", title="옛 사건", total=500)
+doc = c.merge(None, "홍길동", "wd-Q1", "2025-01-10", [e1])
+doc = c.merge(doc, "홍길동", "wd-Q1", "2026-12-22", [e])
+assert "2025-01-10" not in doc["days"] and doc["months"]["2025-01"]["total"] == 500 and doc["months"]["2025-01"]["events"][0]["title"] == "옛 사건"
+doc2 = c.merge(doc, "홍길동", "wd-Q1", "2026-12-23", [e])
+assert doc2["months"]["2025-01"]["total"] == 500
+assert "uid" in e["best"][0] and "nick" in e["best"][0]
+print("longterm ok")
