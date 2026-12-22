@@ -430,6 +430,28 @@ async function privateSection(person) {
 
 const PRESIDENTS = new Set(['노태우', '김영삼', '김대중', '노무현', '이명박', '박근혜', '문재인', '윤석열', '이재명']);
 
+/* 사망 당시 보도(왜·언제·어떻게)와 화제도 높았던 보도 타임라인: data/news_history/<id>.json(scripts/collect_person_news_history.py).
+   사인은 제목에 실제로 쓰인 표현만 센다. 화제도는 같은 사건을 다룬 서로 다른 언론사 수다. 본문은 담지 않고 원문 링크로 잇는다. */
+async function newsHistorySection(person) {
+  const doc = await getJSON('data/news_history/' + encodeURIComponent(String(person.id).replace(/^wd:/, 'wd-')) + '.json').catch(() => null);
+  if (!doc || (!doc.death?.items?.length && !doc.hot?.length)) return null;
+  const date = (d) => String(d || '').replace(/-/g, '.');
+  const row = (r, extra) => `<div class="arow"><time>${esc(date(r.d))}</time><span class="arow-t">${anchor(r.title, r.url)}</span><span class="arow-p">${esc([r.press, extra].filter(Boolean).join(' · '))}</span></div>`;
+  const parts = [];
+  if (doc.death?.items?.length) {
+    const causes = (doc.death.causes || []).map((c) => `<span class="tag">${esc(c.label)} ${c.titles}건</span>`).join(' ');
+    parts.push(`<div class="reg"><h3 class="sub-t">사망 당시 보도 <small>${esc(date(doc.death.date))}</small></h3>` +
+      (causes ? `<p class="src">보도 제목에 쓰인 사인 표현: ${causes}</p>` : '<p class="src">제목에서 사인 표현을 찾지 못했습니다. 원문을 확인해 주세요.</p>') +
+      '<div class="rows">' + doc.death.items.map((r) => row(r)).join('') + '</div></div>');
+  }
+  if (doc.hot?.length) {
+    parts.push('<div class="reg"><h3 class="sub-t">화제가 컸던 보도 <small>기간별로 가장 많은 언론사가 다룬 사건</small></h3><div class="rows">' +
+      doc.hot.map((r) => row(r, `${r.heat}개 언론사`)).join('') + '</div></div>');
+  }
+  parts.push('<p class="src">ⓘ 구글뉴스 기간 검색에서 모은 제목·언론사·날짜입니다. 사인 표현은 제목에 쓰인 말을 센 것으로 사실 확인이 아니며, 화제도는 같은 사건을 낸 언론사 수입니다. 기준일 ' + esc(date(doc.checked)) + '</p>');
+  return { id: 's-newshist', title: doc.death?.items?.length ? '사망 경위 · 화제 보도' : '화제가 컸던 보도', icon: 'history', count: (doc.hot?.length || 0) + (doc.death?.items?.length || 0) + '건', html: parts.join('') };
+}
+
 /* 댓글 반응: data/comments/<id>.json(scripts/collect_person_comments.py)을 모아 성별·연령·어조·베스트 댓글로 보여 준다.
    성별·연령은 네이버가 공개한 댓글 참여자 통계, 어조는 단어 기반 추정이며 인물에 대한 찬반이 아니다. 순위·평균 점수를 매기지 않는다. */
 async function commentsSection(person) {
@@ -496,6 +518,8 @@ async function extraSections(B) {
   }
   const official = officialSections(person);
   out.push(...official);
+  const newsHist = await newsHistorySection(person);
+  if (newsHist) out.push(newsHist);
   const comments = await commentsSection(person);
   if (comments) out.push(comments);
   if (person.activities?.length) {
