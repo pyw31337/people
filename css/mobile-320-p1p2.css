@@ -53,13 +53,13 @@
 /* ---------- P2: (i) 터치 영역 24px → 44px ---------- */
 /* 수정 전: .info-tip-btn 16×16px, 래퍼 패딩 포함 히트 약 24×24px.
    수정 후: 시각 16px 유지, 패딩으로 히트 44×44px.
-   .field-evidence summary.info-tip-btn의 min-height:0 명시도 함께 해제. */
+   버튼 자체는 늘리지 않는다 — 늘리면 원이 타원으로 찌그러진다(LDS §33-1). */
 .info-tip {
   box-sizing: content-box;
   padding: 14px;
   margin: -14px -14px -14px -12px;
 }
-.field-evidence summary.info-tip-btn { min-height: 44px; min-width: 44px; }
+.field-evidence summary.info-tip-btn { min-height: 0; min-width: 0; }
 
 /* ---------- P2: people.html 필터 시트 safe-area ---------- */
 /* 수정 전: .sheet .panel padding-bottom 18px, safe-area 없음 →
@@ -83,7 +83,7 @@
     font-size: 0;
     gap: 0;
     min-width: 44px;
-    min-height: 44px;
+    min-height: 36px;
     justify-content: center;
   }
 }
@@ -111,7 +111,7 @@
 /* 재대조: .chip min-height는 main에서 32px(people.css L321)이다.
    (리뷰의 40px은 현 main과 다름.) */
 @media (pointer: coarse) {
-  .chip, .chip-list a, .chip-static { min-height: 44px; }
+  .chip, .chip-list a, .chip-static { min-height: 36px; }
 }
 
 /* ---------- P2: 작은 글자 10.5px → 최소 12px ---------- */
