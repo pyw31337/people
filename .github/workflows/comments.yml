@@ -1,0 +1,41 @@
+name: Person comments (news comment reactions)
+
+# 렛츠뉴스 today.json 의 이슈별 댓글 분석(성별·연령·베스트 댓글)을 이슈에 이름이 오른 인물에게 날짜별로 쌓는다.
+# 외부 의존 지점: https://pyw31337.github.io/news/data/today.json (읽기 1회). 실패하면 기존 data/comments 를 그대로 둔다(RULE #79).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '40 0,6,12 * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: people-comments
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tests/test_person_comments.py
+      - run: python3 scripts/collect_person_comments.py
+      - name: Commit data/comments
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data/comments
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(comments): 인물별 댓글 반응 누적 $(date -u +'%Y-%m-%d %H:%M')"
+            for attempt in 1 2 3; do
+              git pull --rebase -X ours origin main && git push origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true
+              sleep $((attempt * 5))
+              [ "$attempt" = 3 ] && exit 1
+            done
+          fi
