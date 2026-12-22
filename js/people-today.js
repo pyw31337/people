@@ -73,13 +73,24 @@ function paintSummary(site, today) {
   byId('today-skel')?.remove();
   const stamp = kstStamp(site?.observed_at);
   const generated = kstStamp(today.generated_at);
-  byId('total-note').remove(); if (stamp) byId('summary-heading').append(' ',
+  if (stamp) byId('summary-heading').append(' ',
     infoTip('인물 원장 기준 ' + stamp + (generated ? ' · 화면 생성 ' + generated : ''), '데이터 기준일')
   );
   const photos = Number(counts.photos || 0);
   const share = counts.photo_share != null ? Math.round(Number(counts.photo_share) * 1000) / 10 : 0;
   const relations = today.relations || {};
   const capital = today.capital || {};
+  const TIE_NAMES = { school: '학연', career: '경력', region: '출생지', family: '인척', work: '작품', dept: '학과', cohort: '학번·입학', training: '연수원', parent_school: '모교 계열', assembly: '국회', party: '정당', born: '동갑' };
+  const ties = Object.entries(relations.by_type || {}).filter(([k, v]) => TIE_NAMES[k] && Number(v) > 0).sort((a, b) => Number(b[1]) - Number(a[1]));
+  const tieList = byId('tie-kinds');
+  tieList.replaceChildren(...ties.map(([kind, count]) => {
+    const li = element('li');
+    const a = element('a', null);
+    a.href = exploreURL('type', kind);
+    a.append(element('span', TIE_NAMES[kind]), element('b', num(count), 'num'));
+    li.append(a);
+    return li;
+  }));
   const stats = byId('today-stats');
   stats.replaceChildren(
     statCell('사진 보유', num(photos) + '명', `${share}% · 다음 수집 ${num(total - photos)}명`, 'people.html#list'),

@@ -500,6 +500,16 @@ export function consumeLoginFragment() {
   history.replaceState(null, '', location.pathname + location.search);
 }
 
+/* 원장 전체 규모(로그인 불필요, 사람별 정보 없음). 실패하면 null. */
+export async function privateStats() {
+  try {
+    const api = await privateApi();
+    if (!api) return null;
+    const response = await fetch(api + '/private/stats');
+    return response.ok ? await response.json() : null;
+  } catch { return null; }
+}
+
 export async function privateFetch(path, init = {}) {
   const api = await privateApi();
   const token = (window.LetsAuth && window.LetsAuth.token) || memoryToken || readToken();

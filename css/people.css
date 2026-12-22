@@ -1781,3 +1781,11 @@ a.insight-row-name:hover { color: var(--accent); }
   .cap-source, .cap-name { min-height: 40px; }
   .co-logo.sm .ini { font-size: 12px; }
 }
+
+/* 홈 좌측: 접점 종류별 건수(큰 숫자 대신). 한 줄에 하나씩 쌓는다 */
+.total-line { margin-top: 6px; font-size: 14px; color: var(--c-ink-3, #64748b); }
+.total-line b { color: var(--c-ink-1, #0f172a); font-size: 18px; margin-right: 2px; }
+.tie-kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 0 24px; margin: 18px 0 8px; padding: 0; list-style: none; }
+.tie-kinds a { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--c-line, #e2e8f0); font-size: 14px; color: inherit; text-decoration: none; min-height: 40px; }
+.tie-kinds a:hover span { color: var(--c-accent, #2563eb); }
+.tie-kinds b { font-weight: 700; font-variant-numeric: tabular-nums; }

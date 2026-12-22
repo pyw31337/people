@@ -156,3 +156,11 @@ test('통합 계정 토큰: 구글로 확인된 허용 계정만 열린다', asy
   assert.equal((await me('passpasspasspasspasspasspasspasspasspasspass')).status, 401);
   assert.equal((await me('strangerstrangerstrangerstrangerstrangerstr')).status, 401);
 });
+
+test('public stats: 원장 전체 규모만, 사람별 정보 없음', async () => {
+  const res = await call('/private/stats', { headers: { Origin: 'https://pyw31337.github.io' } });
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.ok(Number.isInteger(body.facts) && Number.isInteger(body.people) && Array.isArray(body.kinds));
+  assert.ok(!JSON.stringify(body).includes('wd-Q'));
+});

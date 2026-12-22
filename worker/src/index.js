@@ -278,6 +278,21 @@ async function ingest(env, req, via) {
   return J(env, req, { ok: true, keys: records.length, facts });
 }
 
+/* 로그인 전에도 보이는 원장 전체 규모(사람 수·건수·종류별). 사람별 존재 여부는 밝히지 않는다. D1 읽기 보호를 위해 엣지에 6시간 캐시. */
+async function publicStats(env, req) {
+  const cache = typeof caches !== 'undefined' ? caches.default : null;
+  const key = new Request('https://stats.invalid/private-stats');
+  const hit = cache && await cache.match(key);
+  let body = hit ? await hit.json() : null;
+  if (!body) {
+    const { results } = await env.DB.prepare('SELECT kind, COUNT(DISTINCT key) people, COUNT(*) facts FROM facts GROUP BY kind').all();
+    const total = await env.DB.prepare('SELECT COUNT(DISTINCT key) people FROM facts').first();
+    body = { facts: results.reduce((s, r) => s + r.facts, 0), people: total ? total.people : 0, kinds: results, at: now() };
+    if (cache) await cache.put(key, new Response(JSON.stringify(body), { headers: { 'Cache-Control': 'public, max-age=21600' } }));
+  }
+  return J(env, req, body);
+}
+
 async function ingestStatus(env, req) {
   const [kinds, last] = await env.DB.batch([
     env.DB.prepare('SELECT kind, COUNT(DISTINCT key) keys, COUNT(*) facts FROM facts GROUP BY kind'),
@@ -332,6 +347,7 @@ export default {
       if (p === '/' || p === '/health') {
         return J(env, req, { ok: true, login: Boolean(env.GOOGLE_CLIENT_ID && env.ALLOWED_EMAILS), encryption: Boolean(env.DATA_KEY) });
       }
+      if (p === '/private/stats' && req.method === 'GET') return await publicStats(env, req);
       if (p === '/auth/google/start') return await authStart(env, url);
       if (p === '/auth/google/callback') return await authCallback(env, url);
       if (p.startsWith('/ingest')) {
