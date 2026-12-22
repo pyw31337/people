@@ -4,6 +4,14 @@
    bundle and are marked for migration into the ledger. */
 import { getJSON, ldsDate, loadProfile, privateFetch, renderAccount, skel } from './people-common.js';
 
+/* 비공개 원장 아이콘: Tabler spy(MIT) + lock. 스프라이트에 없는 심볼은 여기서 보탠다. */
+const LOCK_PATHS = '<path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6" /><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /><path d="M8 11v-4a4 4 0 1 1 8 0v4" />';
+const SPY_PATHS = '<path d="M3 11h18" /><path d="M5 11v-4a3 3 0 0 1 3 -3h8a3 3 0 0 1 3 3v4" /><path d="M4 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M14 17a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M10 17h4" />';
+const SYM = 'viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"';
+document.body.insertAdjacentHTML('afterbegin', `<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<symbol id="i-lock" ${SYM}>${LOCK_PATHS}</symbol><symbol id="i-spy" ${SYM}>${SPY_PATHS}</symbol>
+<symbol id="i-spy-lock" ${SYM}><g transform="translate(0 -1.5) scale(.9)">${SPY_PATHS}</g><rect x="12.2" y="11.4" width="11" height="11.6" rx="3" fill="var(--c-surface,#fff)" stroke="none"/><g transform="translate(13.1 12.6) scale(.4)" stroke-width="3.4">${LOCK_PATHS}</g></symbol></svg>`);
+
 /* §32-6 데이터를 기다리는 동안 프로필 자리에 뼈대를 먼저 보여 준다 */
 const personSkel = document.getElementById('person-skel');
 if (personSkel) personSkel.innerHTML = skel(4, { avatar: true });
@@ -399,7 +407,7 @@ async function privateSection(person) {
   let data = null;
   try { data = await privateFetch('/private/person?' + new URLSearchParams({ id: person.id, name: person.name })); } catch { data = null; }
   if (!data) {
-    return { id: 's-private', title: '비공개 원장', icon: 'lock', count: '비공개', html:
+    return { id: 's-private', title: '비공개 원장', icon: 'spy-lock', count: '비공개', html:
       `<p class="src">${lock}<b>비공개</b> · 재산 · 범죄 · 체납 · 가족 원장은 로그인하면 볼 수 있는 정보입니다. 머리말의 [로그인]으로 들어오시면 같은 자리에 표시됩니다.</p>` };
   }
   const facts = data.facts || {};
@@ -413,7 +421,7 @@ async function privateSection(person) {
     parts.push(`<h3>${title}</h3><div class="rows">` + rows.map((r) => `<div class="arow"><time>${esc(r[fields[0][0]] || '')}</time><span class="arow-t">${esc(fields.slice(1).map(([k, l]) => (r[k] ? l + ' ' + r[k] : '')).filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>');
   }
   if (!parts.length) parts.push('<p class="src">이 인물의 재산·범죄·체납 기록은 비공개 원장에도 없습니다.</p>');
-  return { id: 's-private', title: '비공개 원장', icon: 'lock', count: '로그인 열람', html: parts.join('') };
+  return { id: 's-private', title: '비공개 원장', icon: 'spy-lock', count: '로그인 열람', html: parts.join('') };
 }
 
 const PRESIDENTS = new Set(['노태우', '김영삼', '김대중', '노무현', '이명박', '박근혜', '문재인', '윤석열', '이재명']);
@@ -425,7 +433,9 @@ async function commentsSection(person) {
   if (!doc?.days) return null;
   const latest = new Map();
   for (const day of Object.keys(doc.days).sort()) for (const e of doc.days[day]) latest.set(e.issue, { ...e, day });
-  const rows = [...latest.values()].filter((e) => e.total > 0);
+  const detail = [...latest.values()].filter((e) => e.total > 0);
+  const folded = Object.entries(doc.months || {}).map(([m, v]) => ({ ...v, month: m, day: m + '-01', sample: (v.tone?.pos || 0) + (v.tone?.neg || 0) + (v.tone?.neu || 0), title: '' }));
+  const rows = [...detail, ...folded];
   if (!rows.length) return null;
   const total = rows.reduce((s, e) => s + e.total, 0);
   const wavg = (pick) => {
@@ -434,25 +444,40 @@ async function commentsSection(person) {
     return w ? Object.fromEntries(Object.entries(acc).map(([k, v]) => [k, v / w])) : null;
   };
   const gender = wavg((e) => e.gender), ages = wavg((e) => e.ages);
-  const tone = rows.reduce((o, e) => { for (const k of ['pos', 'neg', 'neu']) o[k] += e.tone?.[k] || 0; return o; }, { pos: 0, neg: 0, neu: 0 });
-  const toneN = tone.pos + tone.neg + tone.neu;
+  const sumTone = (list) => list.reduce((o, e) => { for (const k of ['pos', 'neg', 'neu']) o[k] += e.tone?.[k] || 0; return o; }, { pos: 0, neg: 0, neu: 0 });
+  const tone = sumTone(rows), toneN = tone.pos + tone.neg + tone.neu;
   const pct = (v, n) => (n ? Math.round(v / n * 100) : 0);
   const bars = (items) => '<ul class="hbars">' + items.map(([l, v]) => `<li class="hbars-i"><span class="hbars-l">${esc(l)}</span><span class="hbars-tr"><span class="hbars-f" style="width:${Math.max(1, Math.min(100, v))}%"></span></span><span class="hbars-v">${Math.round(v)}%</span></li>`).join('') + '</ul>';
   const GL = { male: '남성', female: '여성', M: '남성', F: '여성' };
   const ageLabel = (k) => (/^\d+$/.test(k) ? k + '대' : k);
   const words = new Map();
   for (const e of rows) for (const [w, v] of e.words || []) words.set(w, (words.get(w) || 0) + Number(v || 0));
-  const best = rows.flatMap((e) => (e.best || []).map((b) => ({ ...b, title: e.title, link: (e.links || [])[0] }))).sort((a, b) => b.like - a.like).slice(0, 5);
+  const commentUrl = (b) => (/^https:\/\/n\.news\.naver\.com\//.test(b.src || '') ? b.src + (b.no ? (b.src.includes('?') ? '&' : '?') + 'commentNo=' + encodeURIComponent(b.no) : '') : '');
+  const best = rows.flatMap((e) => (e.best || []).map((b) => ({ ...b, title: e.title || (e.events?.[0]?.title ?? ''), link: commentUrl(b) || (e.links || [])[0] }))).sort((a, b) => b.like - a.like).slice(0, 5);
+  /* 시기별 변화: 이슈(사건)를 달로 묶어 그 달의 반응을 나란히 둔다. 어느 달이 좋거나 나쁘다고 순위를 매기지 않는다. */
+  const byMonth = new Map();
+  for (const e of rows) { const m = e.month || String(e.day).slice(0, 7); (byMonth.get(m) || byMonth.set(m, []).get(m)).push(e); }
+  const monthRows = [...byMonth].sort((a, b) => b[0].localeCompare(a[0])).map(([m, list]) => {
+    const n = list.reduce((s, e) => s + e.total, 0), tn = sumTone(list), tt = tn.pos + tn.neg + tn.neu;
+    const events = list.flatMap((e) => (e.events ? e.events.map((x) => x.title) : [e.title])).filter(Boolean).slice(0, 4);
+    const summary = list.map((e) => e.summary).find(Boolean) || '';
+    return `<div class="reg"><h3 class="sub-t">${esc(m.replace('-', '.'))} <small>댓글 ${n.toLocaleString('ko-KR')}개 · 긍정 표현 ${pct(tn.pos, tt)}% · 부정 표현 ${pct(tn.neg, tt)}%</small></h3>` +
+      (summary ? `<p class="src">${esc(summary)}</p>` : '') + events.map((x) => `<p class="src">${esc(x)}</p>`).join('') + '</div>';
+  });
   const days = Object.keys(doc.days).sort();
+  const first = Object.keys(doc.months || {}).sort()[0] || days[0];
   const block = (title, body) => `<div class="reg"><h3 class="sub-t">${title}</h3>${body}</div>`;
+  const quote = (b) => `<figure class="quote"><blockquote>${esc(b.t)}</blockquote><figcaption>${esc([b.nick, b.uid ? '(' + b.uid + ')' : '', b.at ? b.at.slice(0, 10).replace(/-/g, '.') : ''].filter(Boolean).join(' '))}${b.nick || b.uid ? ' · ' : ''}공감 ${Number(b.like).toLocaleString('ko-KR')} · 비공감 ${Number(b.dislike).toLocaleString('ko-KR')}</figcaption></figure>` +
+    `<p class="src">${b.link ? `<a class="lnk" href="${esc(b.link)}" target="_blank" rel="noopener">원문 댓글 보기 ↗</a> · ` : ''}${esc(b.title)}</p>`;
   const parts = [
-    `<p class="src">${esc(days[0])}${days.length > 1 ? ' ~ ' + esc(days.at(-1)) : ''} · 이슈 ${rows.length}건 · 댓글 ${total.toLocaleString('ko-KR')}개(공감순 상위 표본 ${rows.reduce((s, e) => s + (e.sample || 0), 0)}개 분석)</p>`,
+    `<p class="src">${esc(String(first).replace('-', '.'))} ~ ${esc(days.at(-1).replace(/-/g, "."))} · 이슈 ${rows.reduce((s, e) => s + (e.issues || 1), 0)}건 · 댓글 ${total.toLocaleString('ko-KR')}개 · 분석 표본 ${rows.reduce((s, e) => s + (e.sample || 0), 0)}개</p>`,
     gender ? block('성별 비율', bars(Object.entries(gender).map(([k, v]) => [GL[k] || k, v]))) : '',
     ages ? block('연령대 비율', bars(Object.entries(ages).sort((a, b) => Number(a[0]) - Number(b[0])).map(([k, v]) => [ageLabel(k), v]))) : '',
     toneN ? block('댓글 어조(표현 기준)', bars([['긍정 표현', pct(tone.pos, toneN)], ['부정 표현', pct(tone.neg, toneN)], ['중립·기타', pct(tone.neu, toneN)]])) : '',
     words.size ? block('자주 나온 말', '<div class="tags">' + [...words].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([w]) => `<span class="tag">${esc(w)}</span>`).join('') + '</div>') : '',
-    best.length ? block('베스트 댓글', best.map((b) => `<figure class="quote"><blockquote>${esc(b.t)}</blockquote><figcaption>공감 ${Number(b.like).toLocaleString('ko-KR')} · 비공감 ${Number(b.dislike).toLocaleString('ko-KR')}</figcaption></figure><p class="src">${b.link ? anchor(b.title, b.link) : esc(b.title)}</p>`).join('')) : '',
-    '<p class="src">ⓘ 네이버 뉴스 댓글(공감순 상위 표본)과 네이버가 공개한 댓글 참여자 성별·연령 통계입니다. 어조는 단어 기반 추정이라 이 인물에 대한 찬반을 뜻하지 않으며, 댓글 작성자 정보는 저장하지 않습니다. 렛츠뉴스 이슈에 이름이 오른 날의 댓글만 쌓입니다.</p>',
+    best.length ? block('베스트 댓글', best.map(quote).join('')) : '',
+    monthRows.length ? block('시기별 반응 변화', monthRows.join('')) : '',
+    '<p class="src">ⓘ 네이버 뉴스 댓글(공감순 상위 표본)과 네이버가 공개한 댓글 참여자 성별·연령 통계입니다. 어조는 단어 기반 추정이라 이 인물에 대한 찬반을 뜻하지 않습니다. 표시명·가린 아이디는 네이버에 공개된 그대로이며, 렛츠뉴스 이슈에 이름이 오른 날부터 기간 제한 없이 누적됩니다.</p>',
   ].filter(Boolean);
   return { id: 's-comments', title: '댓글 반응', icon: 'message-circle', count: total.toLocaleString('ko-KR') + '개', html: parts.join('') };
 }
