@@ -418,6 +418,45 @@ async function privateSection(person) {
 
 const PRESIDENTS = new Set(['노태우', '김영삼', '김대중', '노무현', '이명박', '박근혜', '문재인', '윤석열', '이재명']);
 
+/* 댓글 반응: data/comments/<id>.json(scripts/collect_person_comments.py)을 모아 성별·연령·어조·베스트 댓글로 보여 준다.
+   성별·연령은 네이버가 공개한 댓글 참여자 통계, 어조는 단어 기반 추정이며 인물에 대한 찬반이 아니다. 순위·평균 점수를 매기지 않는다. */
+async function commentsSection(person) {
+  const doc = await getJSON('data/comments/' + encodeURIComponent(String(person.id).replace(/^wd:/, 'wd-')) + '.json').catch(() => null);
+  if (!doc?.days) return null;
+  const latest = new Map();
+  for (const day of Object.keys(doc.days).sort()) for (const e of doc.days[day]) latest.set(e.issue, { ...e, day });
+  const rows = [...latest.values()].filter((e) => e.total > 0);
+  if (!rows.length) return null;
+  const total = rows.reduce((s, e) => s + e.total, 0);
+  const wavg = (pick) => {
+    const acc = {}; let w = 0;
+    for (const e of rows) { const m = pick(e); if (!m) continue; w += e.total; for (const [k, v] of Object.entries(m)) acc[k] = (acc[k] || 0) + v * e.total; }
+    return w ? Object.fromEntries(Object.entries(acc).map(([k, v]) => [k, v / w])) : null;
+  };
+  const gender = wavg((e) => e.gender), ages = wavg((e) => e.ages);
+  const tone = rows.reduce((o, e) => { for (const k of ['pos', 'neg', 'neu']) o[k] += e.tone?.[k] || 0; return o; }, { pos: 0, neg: 0, neu: 0 });
+  const toneN = tone.pos + tone.neg + tone.neu;
+  const pct = (v, n) => (n ? Math.round(v / n * 100) : 0);
+  const bars = (items) => '<ul class="hbars">' + items.map(([l, v]) => `<li class="hbars-i"><span class="hbars-l">${esc(l)}</span><span class="hbars-tr"><span class="hbars-f" style="width:${Math.max(1, Math.min(100, v))}%"></span></span><span class="hbars-v">${Math.round(v)}%</span></li>`).join('') + '</ul>';
+  const GL = { male: '남성', female: '여성', M: '남성', F: '여성' };
+  const ageLabel = (k) => (/^\d+$/.test(k) ? k + '대' : k);
+  const words = new Map();
+  for (const e of rows) for (const [w, v] of e.words || []) words.set(w, (words.get(w) || 0) + Number(v || 0));
+  const best = rows.flatMap((e) => (e.best || []).map((b) => ({ ...b, title: e.title, link: (e.links || [])[0] }))).sort((a, b) => b.like - a.like).slice(0, 5);
+  const days = Object.keys(doc.days).sort();
+  const block = (title, body) => `<div class="reg"><h3 class="sub-t">${title}</h3>${body}</div>`;
+  const parts = [
+    `<p class="src">${esc(days[0])}${days.length > 1 ? ' ~ ' + esc(days.at(-1)) : ''} · 이슈 ${rows.length}건 · 댓글 ${total.toLocaleString('ko-KR')}개(공감순 상위 표본 ${rows.reduce((s, e) => s + (e.sample || 0), 0)}개 분석)</p>`,
+    gender ? block('성별 비율', bars(Object.entries(gender).map(([k, v]) => [GL[k] || k, v]))) : '',
+    ages ? block('연령대 비율', bars(Object.entries(ages).sort((a, b) => Number(a[0]) - Number(b[0])).map(([k, v]) => [ageLabel(k), v]))) : '',
+    toneN ? block('댓글 어조(표현 기준)', bars([['긍정 표현', pct(tone.pos, toneN)], ['부정 표현', pct(tone.neg, toneN)], ['중립·기타', pct(tone.neu, toneN)]])) : '',
+    words.size ? block('자주 나온 말', '<div class="tags">' + [...words].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([w]) => `<span class="tag">${esc(w)}</span>`).join('') + '</div>') : '',
+    best.length ? block('베스트 댓글', best.map((b) => `<figure class="quote"><blockquote>${esc(b.t)}</blockquote><figcaption>공감 ${Number(b.like).toLocaleString('ko-KR')} · 비공감 ${Number(b.dislike).toLocaleString('ko-KR')}</figcaption></figure><p class="src">${b.link ? anchor(b.title, b.link) : esc(b.title)}</p>`).join('')) : '',
+    '<p class="src">ⓘ 네이버 뉴스 댓글(공감순 상위 표본)과 네이버가 공개한 댓글 참여자 성별·연령 통계입니다. 어조는 단어 기반 추정이라 이 인물에 대한 찬반을 뜻하지 않으며, 댓글 작성자 정보는 저장하지 않습니다. 렛츠뉴스 이슈에 이름이 오른 날의 댓글만 쌓입니다.</p>',
+  ].filter(Boolean);
+  return { id: 's-comments', title: '댓글 반응', icon: 'message-circle', count: total.toLocaleString('ko-KR') + '개', html: parts.join('') };
+}
+
 async function extraSections(B) {
   const person = B._profile;
   const out = [];
@@ -428,6 +467,8 @@ async function extraSections(B) {
   }
   const official = officialSections(person);
   out.push(...official);
+  const comments = await commentsSection(person);
+  if (comments) out.push(comments);
   if (person.activities?.length) {
     const rows = [...person.activities].sort((a, b) => String(b.date).localeCompare(String(a.date)));
     out.push({ id: 's-activity', title: '의정활동', icon: 'building-bank', count: rows.length + '건', html:
