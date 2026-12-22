@@ -20,3 +20,13 @@ python3 scripts/backfill_person_comments.py --status      # 남은 작업·확�
 ## 주의
 - 네이버 검색 HTML 은 약관·robots 상 자동 수집이 제한될 수 있으니 낮은 빈도로만 쓰고 `--max-jobs` 로 한도를 둡니다. 검색 화면 구조가 바뀌면 `parse_search` 가 0건을 돌려주므로 `--status` 의 확보 건수가 늘지 않는지 보세요.
 - 어조는 단어 기반 추정이며 인물에 대한 찬반이 아닙니다(기존 화면 고지와 동일). 실제 네이버 응답으로는 아직 시험하지 못했고, 모의 응답 테스트(`tests/test_backfill_person_comments.py`)만 통과했습니다.
+
+## 매일 자동 실행(아이맥 launchd)
+```
+cd ~/Developer/people && git pull
+zsh scripts/launchd/install_comment_backfill.sh            # 등록: 매일 04:17, 하루 120작업
+launchctl kickstart -k gui/$(id -u)/com.letspeople.comment-backfill   # 지금 한 번 실행해 보기
+tail -f ~/Library/Logs/letspeople-comment-backfill.log     # 로그
+zsh scripts/launchd/install_comment_backfill.sh --remove   # 제거
+```
+실행 때마다 `git pull --rebase --autostash` 후 수집하고 `data/comments` 만 push 합니다. 맥이 잠자기 중이면 깨어난 뒤 실행됩니다.
