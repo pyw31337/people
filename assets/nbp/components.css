@@ -776,3 +776,7 @@ a.wk-card:hover .wk-t{text-decoration:underline}
 .plines li:not(:has(.pl-when:not(:empty))) .pl-when{display:none}
 @media (max-width:640px){.plines li{grid-template-columns:6.5em minmax(0,1fr)}}
 .plines .pl-note{color:var(--c-ink-3);font-size:var(--fs-sm);margin-left:var(--s-2)}
+
+/* 간트: 날짜·제목 모두 왼쪽 정렬(버튼 기본 가운데 정렬 방지) */
+.gantt .gantt-d,.gantt .gantt-l{justify-self:start;text-align:left}
+.gantt button.gantt-l{display:block;margin:0;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-semibold);color:var(--c-ink-1);cursor:help;text-align:left}

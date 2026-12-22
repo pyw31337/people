@@ -128,11 +128,15 @@ const NB = (() => {
   };
   /* 포인터·키보드·터치 공통 정보 툴팁. 브라우저 title에 의존하지 않아 모바일에서도
      그래프의 기간·값과 기사 미리보기를 같은 방식으로 확인할 수 있다. */
-  let tipEl, tipFor;
-  const hideTip = () => { if (tipEl) tipEl.hidden = true; tipFor = null; };
+  let tipEl, tipFor, tipTimer;
+  const hideTip = () => { clearTimeout(tipTimer); if (tipEl) tipEl.hidden = true; tipFor = null; };
+  /* 지연 숨김: 막대·글자처럼 붙어 있는 요소 사이를 지날 때 숨김→표시가 연달아 일어나 깜빡이는 것을 막는다. */
+  const hideTipSoon = () => { clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 90); };
   const showTip = (el, point) => {
     const text = el?.dataset?.tip;
     if (!text) return;
+    clearTimeout(tipTimer);
+    if (tipFor === el && tipEl && !tipEl.hidden) return; // 같은 요소 안에서 다시 그리지 않는다(깜빡임·애니메이션 재생 방지)
 
     // 의미없는 중복 툴팁 필터링: 엘리먼트 본문과 툴팁 텍스트가 동일하거나 단순 출처 이름만 있는 경우 미노출
     const trimmed = text.trim();
@@ -191,7 +195,7 @@ const NB = (() => {
       const x = point?.clientX ?? r.left + r.width / 2;
       tipEl.style.left = Math.max(12, Math.min(innerWidth - w - 12, x - w / 2)) + 'px';
     }
-    let topPos = (point?.clientY ?? r.bottom + 10);
+    let topPos = (point?.clientY != null ? point.clientY + 18 : r.bottom + 10); // 커서 바로 아래가 아니라 18px 띄워 툴팁이 커서를 가리지 않게 한다
     if (topPos + h > innerHeight - 12) {
       topPos = Math.max(12, r.top - h - 10);
     }
@@ -300,7 +304,8 @@ const NB = (() => {
       if (s) { const g = s.parentElement; g.querySelectorAll('.seg-i').forEach(x => { const on = x === s; x.classList.toggle('is-on', on); x.setAttribute('aria-selected', on); }); g.dispatchEvent(new CustomEvent('seg', { bubbles: true, detail: { name: g.dataset.seg, i: +s.dataset.i } })); }
     });
     root.addEventListener('pointerover', ev => { const el = ev.target.closest('[data-tip],[data-pair]'); if (!el) return; pair(el, true); const tip = el.closest('[data-tip]'); if (tip) showTip(tip, ev); });
-    root.addEventListener('pointerout', ev => { const el = ev.target.closest('[data-tip],[data-pair]'); if (!el || el.contains(ev.relatedTarget)) return; pair(el, false); const tip = el.closest('[data-tip]'); if (tip === tipFor) hideTip(); });
+    root.addEventListener('pointerout', ev => { const el = ev.target.closest('[data-tip],[data-pair]'); if (!el || el.contains(ev.relatedTarget)) return; pair(el, false); const tip = el.closest('[data-tip]'); if (tip === tipFor && !(tipEl && tipEl.contains(ev.relatedTarget))) hideTipSoon(); });
+    document.addEventListener('pointerout', ev => { if (tipEl && !tipEl.hidden && ev.target.closest && ev.target.closest('#nb-tip') && !tipEl.contains(ev.relatedTarget) && !(tipFor && tipFor.contains(ev.relatedTarget))) hideTipSoon(); });
     root.addEventListener('focusin', ev => { const el = ev.target.closest('[data-tip],[data-pair]'); if (!el) return; pair(el, true); const tip = el.closest('[data-tip]'); if (tip) showTip(tip); });
     root.addEventListener('focusout', ev => { const el = ev.target.closest('[data-tip],[data-pair]'); if (!el || el.contains(ev.relatedTarget)) return; pair(el, false); if (el.closest('[data-tip]') === tipFor) hideTip(); });
 
