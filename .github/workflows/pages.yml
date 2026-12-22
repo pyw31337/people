@@ -96,6 +96,7 @@ jobs:
           python3 tests/test_identity_guard.py
           python3 tests/test_bio_events.py
           python3 tests/test_identity_corrections.py
+          python3 tests/test_politician_duplicates.py
           python3 tests/test_capital_holdings.py
           python3 tests/test_politics.py
           python3 tests/test_profile_linkage.py

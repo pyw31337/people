@@ -187,3 +187,118 @@ def borrowed_org(profile, owners) -> bool:
     if COURT.search(org):
         return not COURT_JOB.search(jobs)
     return bool(PRESS.search(org)) and not PRESS_JOB.search(jobs)
+
+
+# ── 같은 정치인의 중복 페이지 찾기 ───────────────────────────────────────────
+#
+# 인물사전에서 온 옛 항목('더불어민주당 서울특별시 마포구제4선거구 시·도의원')은 생년이 없어 위키데이터 항목과 자동으로
+# 합쳐지지 않는다. 이름만으로는 합치지 않는다. 옛 항목의 이름·정당·선거구·직함이 선관위 명부에서 한 사람의 생년월일로
+# 정해지고, 그 날짜(연·월·일)가 정식 항목의 생년월일과 같을 때만 같은 사람으로 본다.
+WINNER_TITLE = re.compile(r"^제\d+회 지방선거 (.+) 당선 · (.+) \(([^()]*)\)$")
+ASSEMBLY_TITLE = re.compile(r"^(\S+) 제(\d+)대 국회의원$")
+WIKI_BIRTH = re.compile(r"^[^()]{2,12}\([^)]*?(\d{4})년 (\d{1,2})월 (\d{1,2})일")
+
+
+def office_index(roster) -> dict:
+    """{(이름, '정당 선거구 직함'): {생년월일…}}"""
+    out: dict = {}
+    for name, titles in roster.items():
+        for title, births in titles.items():
+            if not (match := WINNER_TITLE.match(title)):
+                continue
+            office, area, party = match.groups()
+            words = area.split(" ")
+            areas = {area, words[0]} if len(words) == 2 and words[0] == words[1] else {area}
+            for place in areas:
+                out.setdefault((name, f"{party} {place} {office}"), set()).update(births)
+    return out
+
+
+def wiki_birth(name, summary) -> str:
+    """위키백과 첫 문장 '홍순헌(洪淳憲, 1963년 3월 18일~)은 …'의 생년월일. 제목 인물과 이름이 다르면 쓰지 않는다."""
+    text = str(summary or "")
+    match = WIKI_BIRTH.match(text)
+    if not match or not text.startswith(base_name(name) + "("):
+        return ""
+    return f"{match[1]}{int(match[2]):02d}{int(match[3]):02d}"
+
+
+def full_births(profile, source_birth="", summary="") -> set:
+    """이 프로필의 날짜까지 아는 생년월일. 위키데이터가 연도만 알 때만 위키백과 첫 문장을 쓴다."""
+    for value in (day(source_birth), day(profile.get("birth_date"))):
+        if len(value) == 8:
+            return {value}
+    year, written = day(source_birth) or day(profile.get("birth_date")), wiki_birth(profile.get("name"), summary)
+    return {written} if written and year and written[:4] == year[:4] else set()
+
+
+def local_office_duplicates(profiles, births, roster, keep=()) -> dict:
+    """{옛 항목 id: 정식 항목 id}. births = {정식 항목 id: 날짜까지 아는 생년월일 집합}."""
+    offices, by_name, out = office_index(roster), {}, {}
+    for pid, profile in profiles.items():
+        if pid.startswith("wd-Q") and births.get(pid) and political(profile):
+            by_name.setdefault(base_name(profile.get("name")), []).append(pid)
+    for pid, profile in profiles.items():
+        if not pid.startswith(("p-", "elite-")) or pid in keep:
+            continue
+        name = base_name(profile.get("name"))
+        # 직함 칸이 아니라 설명 전체가 맞아야 한다: 셀트리온 서정진 항목의 직함 칸에는 순천시의원 서정진의 직함이 들어 있었다.
+        dates = offices.get((name, profile.get("description") or ""), set())
+        if len(dates) != 1 or len(day(next(iter(dates)))) != 8:
+            continue
+        year = day(profile.get("birth_date"))[:4]
+        date = next(iter(dates))
+        if year and year != date[:4]:
+            continue
+        same = [other for other in by_name.get(name, []) if date in births[other]]
+        if same:
+            # 위키데이터에 같은 사람이 두 번 등록된 경우 내용이 더 많은 쪽으로 보낸다.
+            out[pid] = min(same, key=lambda other: (-sum(1 for v in profiles[other].values() if v), other))
+    return out
+
+
+def assembly_duplicates(profiles, members, keep=()) -> dict:
+    """{옛 항목 id: 그 의원의 정식 항목 id}. 이름·대수·정당이 국회 원장에서 한 명으로 정해질 때만."""
+    owner = {(p.get("assembly") or {}).get("id"): pid for pid, p in profiles.items() if p.get("assembly")}
+    by_name: dict = {}
+    for member in members:
+        by_name.setdefault(member["name"], []).append(member)
+    out = {}
+    for pid, profile in profiles.items():
+        match = ASSEMBLY_TITLE.match(profile.get("description") or "")
+        if not match or profile.get("assembly") or pid in keep or not pid.startswith(("p-", "elite-")):
+            continue
+        party, age = match[1], int(match[2])
+        hits = [m for m in by_name.get(profile.get("name"), [])
+                if any(t[0] == age and party in re.split(r"[/,·]", str(t[1] or "")) for t in m.get("terms") or [] if len(t) > 1)]
+        target = owner.get(hits[0]["id"]) if len(hits) == 1 else None
+        year = day(profile.get("birth_date"))[:4]
+        if target and target != pid and (not year or year == str(hits[0].get("birth_year") or "")):
+            out[pid] = target
+    return out
+
+
+OFFICE = re.compile(r"(?:시·도의원|구·시·군의원|(?:광역|기초)의원\(비례\)|구·시·군의 장|시·도지사)$")
+
+
+def drop_stray_office(profile) -> bool:
+    """옛 항목의 직함 칸에만 지방선거 직함이 있고 설명은 다른 사람을 말하면, 직함과 함께 붙은 정당을 지운다."""
+    role, description = str(profile.get("primary_role") or ""), str(profile.get("description") or "")
+    if str(profile.get("id", "")).startswith("wd-") or not OFFICE.search(role) or not description or role in description:
+        return False
+    for key in ("primary_role", "primary_org"):
+        profile.pop(key, None)
+    profile["occupations"] = [job for job in profile.get("occupations") or [] if job != role]
+    return True
+
+
+def fold_official(base, other) -> None:
+    """중복 항목에서 명부로 확인되는 것(정당·직함)만 넘긴다.
+
+    학력·수상·가족·사진·위키 설명은 이름만 보고 붙은 다른 동명이인의 것일 수 있어 버린다."""
+    for key in ("description", "primary_org", "primary_role"):
+        if not base.get(key) and other.get(key):
+            base[key] = other[key]
+    role = other.get("primary_role") or ""
+    if role and (other.get("description") or "").endswith(role):
+        base["occupations"] = list(dict.fromkeys([*(base.get("occupations") or []), role]))[:8]
