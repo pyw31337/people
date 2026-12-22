@@ -170,7 +170,7 @@ def verify(root):
 
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
-    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "case.html", "js/people-case.js", "css/people-crime.css", "explore.html", "js/people-explore.js", "js/people-weave.js", "js/people-weave-home.js", "css/people-explore.css", "data/explore.json",
+    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "case.html", "js/people-case.js", "css/people-crime.css", "explore.html", "js/people-explore.js", "js/people-weave.js", "js/people-weave-home.js", "js/people-hero-wall.js", "css/people-explore.css", "data/explore.json",
                 "js/people-orgs.js", "js/people-org.js", "js/people-work.js", "js/people-taste.js", "js/mobile-320-p1p2.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
                 "assets/nbp/tokens.css", "assets/nbp/components.css", "assets/nbp/icons.js", "assets/nbp/lib.js", "assets/nbp/person.js",
                 "manifest.webmanifest", "sw.js", "search-index.json", "sitemap.xml", "assets/people.svg",
@@ -314,6 +314,13 @@ def verify(root):
         check(seen >= len(band["leads"]), "Spotlight fields are shorter than its lead row")
         check(int(band.get("people") or 0) >= seen, "Spotlight people count is smaller than what it lists")
         expected.add("data/spotlight.json")
+
+    if "data/hero_wall.json" in public:
+        wall = read("data/hero_wall.json")
+        check(wall.get("schema") == 1 and bool(wall.get("measured_at")), "Hero wall has no measurement time")
+        check(all(str(p.get("photo_url", "")).startswith("https://") and str(p.get("id", "")).startswith("wd-") for p in wall.get("people", [])),
+              "Hero wall rows need an https photo and a wd- id")
+        expected.add("data/hero_wall.json")
 
     # Home 「오늘의 화제 인물」: counted 뉴스보드 archive mentions (RULE #75). Every
     # number must trace back to the series it was counted from.

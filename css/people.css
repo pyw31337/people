@@ -1789,3 +1789,32 @@ a.insight-row-name:hover { color: var(--accent); }
 .tie-kinds a { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--c-line, #e2e8f0); font-size: 14px; color: inherit; text-decoration: none; min-height: 40px; }
 .tie-kinds a:hover span { color: var(--c-accent, #2563eb); }
 .tie-kinds b { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ── 홈 상단 인물 벽(라이트): 만지면 반응하는 masonry ── */
+html:has(body[data-page="today"]), body[data-page="today"] { overflow-x: clip; }
+.hw-hero { position: relative; }
+.hw-hero .hero-title em { font-style: normal; color: var(--c-accent, #2450e0); }
+.hw-lead { max-width: 520px; margin: 14px 0 20px; color: var(--c-ink-3, #64748b); line-height: 1.6; }
+.hw { display: block; margin: 40px calc(50% - 50vw) 0; padding: 14px 0 0; column-width: 190px; column-gap: 14px; transform: rotate(-1.6deg); transform-origin: 50% 0; max-height: 980px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); padding-inline: 8px; }
+.hw-card { position: relative; display: block; break-inside: avoid; margin: 0 0 14px; border-radius: 22px; overflow: hidden; background: var(--c-sunken-2, #e8edf3); color: #fff; text-decoration: none; touch-action: pan-y;
+  transition: transform .18s ease-out, box-shadow .3s; will-change: transform; box-shadow: 0 10px 26px -14px rgba(15, 23, 42, .35); }
+.hw-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hw-tall { aspect-ratio: 3 / 4; } .hw-sq { aspect-ratio: 1; } .hw-short { aspect-ratio: 4 / 3; } .hw-arch { aspect-ratio: 3 / 4; border-radius: 999px 999px 22px 22px; }
+.hw-spot { position: absolute; inset: 0; background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .42), transparent 62%); opacity: 0; transition: opacity .25s; mix-blend-mode: soft-light; pointer-events: none; }
+.hw-card:hover, .hw-card.on, .hw-card:focus-visible { z-index: 3; box-shadow: 0 28px 44px -18px rgba(15, 23, 42, .5); }
+.hw-card:hover .hw-spot, .hw-card.on .hw-spot { opacity: 1; }
+.hw-cap { position: absolute; inset: auto 0 0 0; display: flex; flex-direction: column; gap: 3px; padding: 56px 14px 13px; background: linear-gradient(transparent, rgba(8, 12, 28, .86)); transform: translateY(40%); opacity: 0; transition: transform .28s, opacity .28s; }
+.hw-card:hover .hw-cap, .hw-card.on .hw-cap, .hw-card:focus-visible .hw-cap { transform: none; opacity: 1; }
+.hw-cap b { font-size: 19px; letter-spacing: -.03em; line-height: 1.2; }
+.hw-cap > span { font-size: 12px; opacity: .85; }
+.hw-cap i { font-style: normal; font-size: 12px; line-height: 1.4; opacity: .9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hw-cap em { align-self: flex-start; margin-top: 6px; font-style: normal; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--c-accent, #2450e0); color: #fff; }
+.hw-tile { display: flex; flex-direction: column; justify-content: space-between; min-height: 150px; padding: 18px; }
+.hw-tile b { font-size: clamp(28px, 2.9vw, 42px); white-space: nowrap; font-weight: 900; letter-spacing: -.06em; line-height: 1; }
+.hw-tile small { font-size: 12px; line-height: 1.45; opacity: .85; }
+.hw-blue { background: var(--c-accent, #2450e0); } .hw-paper { background: var(--c-surface, #fff); color: var(--c-ink-1, #0f172a); border: 1px solid var(--c-line, #e2e8f0); } .hw-orange { background: var(--c-ink-1, #0f172a); }
+.hw-note { margin: 4px 0 0; font-size: 12px; color: var(--c-ink-3, #64748b); }
+@media (max-width: 700px) { .hw { column-width: 140px; column-count: 2; margin-top: 28px; transform: rotate(-1deg); max-height: 760px; }
+  .hw-cap { opacity: 1; transform: none; padding-top: 34px; } .hw-cap b { font-size: 16px; } .hw-cap i, .hw-cap em { display: none; } .hw-tile b { font-size: 30px; } }
+@media (prefers-reduced-motion: reduce) { .hw { transform: none; } .hw-card, .hw-cap, .hw-spot { transition: none; } }

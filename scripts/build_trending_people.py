@@ -38,6 +38,8 @@ from update_portal_spotlight import (  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "trending_people.json"
+WALL_OUTPUT = ROOT / "data" / "hero_wall.json"
+WALL_SIZE = 160
 ARCHIVE = "https://pyw31337.github.io/news/data/archive/"
 ARCHIVE_INDEX = ARCHIVE + "index.json"
 NEWS_LABEL = "렛츠뉴스 · 뉴스보드 일별 아카이브"
@@ -138,7 +140,7 @@ def change(recent: int, prior: int) -> tuple[str, str]:
     return f"{rate:+.1f}%", direction
 
 
-def build(people: list[dict], log=print) -> list[dict]:
+def build(people: list[dict], log=print, wall_out: list | None = None) -> list[dict]:
     lookup = Lookup(people)
     index = http_json(ARCHIVE_INDEX)
     published = sorted({str(d) for d in index if isinstance(d, str)})
@@ -165,6 +167,23 @@ def build(people: list[dict], log=print) -> list[dict]:
     if not ranked:
         return []
     top_total = recent_total[ranked[0]]
+
+    if wall_out is not None:
+        # 홈 상단 인물 벽: 최근 28일 보도에 이름이 오른 사람 가운데 사진이 있는 사람. 홈은 이 풀에서 방문마다 무작위로 고른다.
+        total = {pid: sum(per_day[d].get(pid, {}).get("articles", 0) for d in per_day) for pid in {p for t in per_day.values() for p in t}}
+        for pid in sorted(total, key=lambda p: (-total[p], p)):
+            person = lookup.by_id[pid]
+            if not person.get("photo_url") or total[pid] <= 0:
+                continue
+            last = max((d for d in per_day if pid in per_day[d]), default="")
+            field = person["category"] if person["category"] in FIELD_RANK else (
+                field_of_text(person["description"] + " " + " ".join(person["occupations"])) or "public")
+            wall_out.append({"id": pid, "name": person["name"], "role": tidy(person["description"], 40),
+                             "category": field, "category_kr": dict(FIELDS).get(field, ""), "photo_url": person["photo_url"],
+                             "articles_28d": total[pid], "last_date": last,
+                             "why": per_day[last][pid]["rows"][-1]["title"] if last else ""})
+            if len(wall_out) >= WALL_SIZE:
+                break
 
     source = {
         "label": NEWS_LABEL,
@@ -246,7 +265,8 @@ def main() -> int:
         print(f"{args.site}/data/profiles has no profiles", file=sys.stderr)
         return 2
     try:
-        entries = build(people)
+        wall = []
+        entries = build(people, wall_out=wall)
     except (urllib.error.URLError, TimeoutError, ValueError, OSError) as error:
         print(f"trending: archive unavailable ({error}); keeping the existing file", file=sys.stderr)
         return 1
@@ -259,6 +279,10 @@ def main() -> int:
         print(payload)
     else:
         args.output.write_text(payload, encoding="utf-8")
+        if wall:
+            WALL_OUTPUT.write_text(json.dumps({"schema": 1, "measured_at": entries[0]["measured_at"], "window_end": entries[0]["source"]["window_end"],
+                                                "source": NEWS_LABEL, "people": wall}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            print(f"wrote {WALL_OUTPUT} — {len(wall)}명(사진 있는 최근 28일 보도 인물)")
         head = entries[0]
         print(f"wrote {args.output} — {len(entries)}명 · 1위 {head['name']} "
               f"{head['metrics']['news_articles_7d']}건/7일 · window {head['source']['window_start']}~"
