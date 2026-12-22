@@ -238,7 +238,7 @@ async function toBundle(person) {
   const ev = events(history);
   const relMerge = mergeRel(person, news);
   const own = {
-    id: person.id, n: person.name, k: person.category_kr, o: person.primary_role || person.primary_org || '',
+    id: person.id, n: person.name, k: person.category_kr, rt: person.role_tags, o: person.primary_role || person.primary_org || '',
     d: person.description || '', b: year(person.birth_date) ? Number(year(person.birth_date)) : undefined,
     dd: year(person.death_date) ? Number(year(person.death_date)) : undefined, bp: (person.birth_places || [])[0],
     ph: person.photo_url ? { u: absolute(person.photo_url), s: absolute(person.photo_url), src: person.source_url || '',

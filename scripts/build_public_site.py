@@ -131,6 +131,37 @@ OFFICE_WORDS = ("대통령", "국회의원", "국무총리", "총리", "총통",
                 "도의원", "시의원", "구의원", "군의원", "시장", "도지사", "군수", "구청장", "당대표",
                 "원내대표", "국무위원", "황제", "국왕", "여왕", "왕위")
 
+# 분류 정책(docs/CATEGORY_POLICY.md): 군주·왕족·군인·국가원수는 분야를 늘리지 않고 role_tags 로 푼다.
+EN_OFFICE = re.compile(r"\b(vice[- ]president of the united states|prime minister|head of (?:state|government)|"
+                       r"president of the (?:united states|republic|philippines|united states of america)|"
+                       r"emperor|empress|monarch|sultan|tsar|czar|king of|queen of|queen regnant)\b", re.I)
+RULER_WORDS = ("군주", "술탄", "재위", "왕위", "황제", "국왕", "여왕")
+COUP_WORDS = ("쿠데타", "군사정권", "군사 정권", "군정")
+ROYAL_RELATIVE = re.compile(r"(왕자|공주|왕비|황후|황태자|왕세자|왕손)(의|와|과)\s*(전)?\s*(남편|아내|배우자|사위|며느리|가신|신하|시종|친구)")
+ROYAL_FAMILY = re.compile(r"(왕자|왕비|황태자|왕세자|왕손|황후|(?<![가-힣])공주(?!시))")
+MILITARY_KO = re.compile(r"(군인|장군|제독|사령관|원수|장교|육군|해군|공군)")
+MILITARY = re.compile(MILITARY_KO.pattern + r"|\b(?:admiral|military officer|army officer|career soldier)\b", re.I)
+HEAD_OF_STATE = re.compile(r"(?<![부가-힣])(대통령(?!비서|실|직|후보|경호|선거|상\b|자문|특|권한)|총통|국가주석|주석|서기장|국가원수)")
+HEAD_OF_GOV = re.compile(r"(국무총리|총리|수상|prime minister)", re.I)
+
+
+def role_tags(profile) -> list:
+    """Small identity chips from the description; never a new field and never an evaluative word."""
+    description = (profile.get("description") or "")
+    tags = []
+    if any(word in description for word in RULER_WORDS) and not ROYAL_FAMILY.search(description.replace("왕비", "")) \
+            or re.search(r"\b(emperor|empress|monarch|sultan|tsar|king of|queen of)\b", description, re.I):
+        tags.append("군주")
+    elif ROYAL_FAMILY.search(description) and not ROYAL_RELATIVE.search(description):
+        tags.append("왕족")
+    if MILITARY.search(description):
+        tags.append("군인")
+    if HEAD_OF_STATE.search(description) or re.search(r"(?<!vice )(?<!vice-)president of the (?:united states|republic)", description, re.I):
+        tags.append("국가원수")
+    if HEAD_OF_GOV.search(description) and "국가원수" not in tags:
+        tags.append("정부수반")
+    return tags
+
 
 def is_private(person_id, row):
     """Rows whose very existence is private-tier never reach the public build."""
@@ -218,9 +249,15 @@ def valid_place(value) -> str:
 def classify(profile) -> str:
     """Pick a published field from occupation/role/award/description keywords."""
     office = " ".join(filter(None, [profile.get("primary_role", ""), profile.get("description", "")]))
-    if any(word in office for word in OFFICE_WORDS):
+    if any(word in office for word in OFFICE_WORDS) or EN_OFFICE.search(office) \
+            or (MILITARY.search(office) and any(word in office for word in COUP_WORDS)):
         return "politics"
     description = (profile.get("description") or "").lower()
+    # 왕족(재위하지 않은 신분)·순수 군인은 정치·행정이 아니라 사회·공공이다. 다른 분야를 가리키는 강한 말이 설명에 있으면 그쪽을 따른다.
+    if (ROYAL_FAMILY.search(description) or MILITARY_KO.search(description)) \
+            and not any(word.lower() in description for words in CATEGORY_KEYWORDS.values() for word in words) \
+            and not any(word in description for word in ("정치가", "정치인", "politician")):
+        return "public"
     rest = " ".join(filter(None, [profile.get("primary_role", ""), profile.get("primary_org", ""),
                                   *profile.get("occupations", [])])).lower()
     text = description + " " + rest
@@ -2100,7 +2137,7 @@ def person_bundle(person, photos=None):
     credit = person.get("photo_credit") or {}
     rel, labels = family_rel(person, photos or {})
     out = {
-        "id": person["id"], "n": person.get("name"), "k": person.get("category_kr"),
+        "id": person["id"], "n": person.get("name"), "k": person.get("category_kr"), "rt": person.get("role_tags") or None,
         "o": person.get("primary_role") or person.get("primary_org") or "", "d": person.get("description") or "",
         "b": bundle_year(person.get("birth_date")), "dd": bundle_year(person.get("death_date")),
         "bp": (person.get("birth_places") or [None])[0],
@@ -3453,6 +3490,9 @@ def build(output, commit, spotlight=True, quick=False):
         if profile.get("source") != "wikidata_institutional":
             profile["category"] = classify(profile)
         profile["category_kr"] = CATEGORIES[profile["category"]]
+        tags = role_tags(profile)
+        if tags:
+            profile["role_tags"] = tags
         filter_occupations(profile)
     assembly_attached, assembly_absorbed = apply_assembly(profiles, aliases, editorial)
 
