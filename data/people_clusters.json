@@ -1,7 +1,7 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-22T10:57:53.049389+09:00",
-  "total_people": 120289,
+  "generated_at": "2026-12-23T00:37:30.859280+09:00",
+  "total_people": 120290,
   "with_photo_count": 9973,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
@@ -11,7 +11,7 @@
     "culture": 14668,
     "broadcasters_mcs": 1439,
     "politics_policy": 18514,
-    "science_nobel": 678,
+    "science_nobel": 679,
     "corporate": 3342,
     "medical_professionals": 1468,
     "public": 47558,
@@ -440,7 +440,7 @@
     },
     {
       "cluster": "연세대학교",
-      "count": 880,
+      "count": 881,
       "members": [
         {
           "id": "wd-Q495980",
@@ -18979,6 +18979,212 @@
       ]
     },
     {
+      "cluster": "일리노이 대학교 어배너-섐페인",
+      "count": 39,
+      "members": [
+        {
+          "id": "wd-Q4787920",
+          "name": "아든 조",
+          "category": "culture",
+          "role": "싱어송라이터, 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Arden_Cho_at_Los_Angeles_Comic_Con_2026-3.jpg?width=320"
+        },
+        {
+          "id": "wd-Q115497215",
+          "name": "최미나수",
+          "category": "public",
+          "role": "모델, reality television participant",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Mina_Sue_Choi_%28cropped_2%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q16080684",
+          "name": "김현숙",
+          "category": "politics_policy",
+          "role": "정치인, 경제학자",
+          "org": "숭실대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q7674732",
+          "name": "현택환",
+          "category": "science",
+          "role": "화학자",
+          "org": "노스웨스턴 대학교, 서울대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Taeghwan_Hyeon.jpg?width=320"
+        },
+        {
+          "id": "wd-Q59918112",
+          "name": "이상봉",
+          "category": "science",
+          "role": "연구원",
+          "org": "뉴멕시코 대학교, 국립재생에너지연구소",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q47801080",
+          "name": "박현주",
+          "category": "writers_screenplay",
+          "role": "역자, 작가",
+          "org": "국민의힘",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q24000620",
+          "name": "박경미",
+          "category": "politics_policy",
+          "role": "정치인, educational researcher",
+          "org": "홍익대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%B0%95%EA%B2%BD%EB%AF%B8_%EC%9D%98%EC%9B%90.jpg?width=320"
+        },
+        {
+          "id": "wd-Q6847513",
+          "name": "Mike Kim",
+          "category": "broadcasters_mcs",
+          "role": "언론인",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/MikeKimGeorgetown.jpg?width=320"
+        },
+        {
+          "id": "wd-Q102170053",
+          "name": "김석진",
+          "category": "science",
+          "role": "수학자",
+          "org": "건국대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q88769216",
+          "name": "장준익",
+          "category": "science_nobel",
+          "role": "물리학자",
+          "org": "서강대학교, 뉴욕 주립 대학교 빙엄턴",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q42843849",
+          "name": "조윤경",
+          "category": "science_nobel",
+          "role": "과학자",
+          "org": "울산과학기술원, 기초과학연구원",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cho_Yoon-kyoung_interdisciplinary_researcher_December_2021.jpg?width=320"
+        },
+        {
+          "id": "wd-Q102345446",
+          "name": "최정옥",
+          "category": "science",
+          "role": "수학자",
+          "org": "광주과학기술원",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q57421625",
+          "name": "권오성",
+          "category": "science",
+          "role": "연구원",
+          "org": "토론토 대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q131835991",
+          "name": "김경훈",
+          "category": "culture",
+          "role": "영화 배우, 배우",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q88998884",
+          "name": "김재범",
+          "category": "science",
+          "role": "연구원",
+          "org": "건국대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q124470552",
+          "name": "김하석",
+          "category": "science",
+          "role": "화학자",
+          "org": "서울대학교, 대구경북과학기술원",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q47321879",
+          "name": "심은지",
+          "category": "science_nobel",
+          "role": "연구원, 계산화학자",
+          "org": "연세대학교, 캘리포니아 대학교 어바인",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q88954539",
+          "name": "윤형철",
+          "category": "science",
+          "role": "연구원",
+          "org": "충북대학교, 미시간 공과대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q90738777",
+          "name": "이건재",
+          "category": "science",
+          "role": "연구원",
+          "org": "한국과학기술원",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q87987250",
+          "name": "이광렬",
+          "category": "science_nobel",
+          "role": "교수, 화학자",
+          "org": "고려대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kwangyeol_Lee_-_Korea_University_chemistry_professor%2C_vertical.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12612715",
+          "name": "이주천 (1930년)",
+          "category": "science_nobel",
+          "role": "물리학자",
+          "org": "한국과학기술원",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q120655443",
+          "name": "정성기",
+          "category": "science",
+          "role": "화학자",
+          "org": "포항공과대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q19958284",
+          "name": "진달용",
+          "category": "science_nobel",
+          "role": "media scholar, 과학자",
+          "org": "사이먼 프레이저 대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q89608440",
+          "name": "허남회",
+          "category": "science",
+          "role": "연구원",
+          "org": "서강대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q137393033",
+          "name": "Jooyoung Voeller",
+          "category": "science",
+          "role": "연구원",
+          "org": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "빈 대학교",
       "count": 38,
       "members": [
@@ -19181,212 +19387,6 @@
           "role": "약사, 약학자",
           "org": "빈 대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Otto_Loewi_nobel.jpg?width=320"
-        }
-      ]
-    },
-    {
-      "cluster": "일리노이 대학교 어배너-섐페인",
-      "count": 38,
-      "members": [
-        {
-          "id": "wd-Q4787920",
-          "name": "아든 조",
-          "category": "culture",
-          "role": "싱어송라이터, 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Arden_Cho_at_Los_Angeles_Comic_Con_2026-3.jpg?width=320"
-        },
-        {
-          "id": "wd-Q115497215",
-          "name": "최미나수",
-          "category": "public",
-          "role": "모델, reality television participant",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Mina_Sue_Choi_%28cropped_2%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q16080684",
-          "name": "김현숙",
-          "category": "politics_policy",
-          "role": "정치인, 경제학자",
-          "org": "숭실대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q7674732",
-          "name": "현택환",
-          "category": "science",
-          "role": "화학자",
-          "org": "노스웨스턴 대학교, 서울대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Taeghwan_Hyeon.jpg?width=320"
-        },
-        {
-          "id": "wd-Q59918112",
-          "name": "이상봉",
-          "category": "science",
-          "role": "연구원",
-          "org": "뉴멕시코 대학교, 국립재생에너지연구소",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q47801080",
-          "name": "박현주",
-          "category": "writers_screenplay",
-          "role": "역자, 작가",
-          "org": "국민의힘",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q24000620",
-          "name": "박경미",
-          "category": "politics_policy",
-          "role": "정치인, educational researcher",
-          "org": "홍익대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%B0%95%EA%B2%BD%EB%AF%B8_%EC%9D%98%EC%9B%90.jpg?width=320"
-        },
-        {
-          "id": "wd-Q6847513",
-          "name": "Mike Kim",
-          "category": "broadcasters_mcs",
-          "role": "언론인",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/MikeKimGeorgetown.jpg?width=320"
-        },
-        {
-          "id": "wd-Q102170053",
-          "name": "김석진",
-          "category": "science",
-          "role": "수학자",
-          "org": "건국대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q88769216",
-          "name": "장준익",
-          "category": "science_nobel",
-          "role": "물리학자",
-          "org": "서강대학교, 뉴욕 주립 대학교 빙엄턴",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q42843849",
-          "name": "조윤경",
-          "category": "science_nobel",
-          "role": "과학자",
-          "org": "울산과학기술원, 기초과학연구원",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cho_Yoon-kyoung_interdisciplinary_researcher_December_2021.jpg?width=320"
-        },
-        {
-          "id": "wd-Q102345446",
-          "name": "최정옥",
-          "category": "science",
-          "role": "수학자",
-          "org": "광주과학기술원",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q57421625",
-          "name": "권오성",
-          "category": "science",
-          "role": "연구원",
-          "org": "토론토 대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q131835991",
-          "name": "김경훈",
-          "category": "culture",
-          "role": "영화 배우, 배우",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q88998884",
-          "name": "김재범",
-          "category": "science",
-          "role": "연구원",
-          "org": "건국대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q124470552",
-          "name": "김하석",
-          "category": "science",
-          "role": "화학자",
-          "org": "서울대학교, 대구경북과학기술원",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q47321879",
-          "name": "심은지",
-          "category": "science_nobel",
-          "role": "연구원, 계산화학자",
-          "org": "연세대학교, 캘리포니아 대학교 어바인",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q88954539",
-          "name": "윤형철",
-          "category": "science",
-          "role": "연구원",
-          "org": "충북대학교, 미시간 공과대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q90738777",
-          "name": "이건재",
-          "category": "science",
-          "role": "연구원",
-          "org": "한국과학기술원",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q87987250",
-          "name": "이광렬",
-          "category": "science_nobel",
-          "role": "교수, 화학자",
-          "org": "고려대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kwangyeol_Lee_-_Korea_University_chemistry_professor%2C_vertical.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12612715",
-          "name": "이주천 (1930년)",
-          "category": "science_nobel",
-          "role": "물리학자",
-          "org": "한국과학기술원",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q120655443",
-          "name": "정성기",
-          "category": "science",
-          "role": "화학자",
-          "org": "포항공과대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q89608440",
-          "name": "허남회",
-          "category": "science",
-          "role": "연구원",
-          "org": "서강대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q137393033",
-          "name": "Jooyoung Voeller",
-          "category": "science",
-          "role": "연구원",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q53548046",
-          "name": "Jung Heon Lee",
-          "category": "science",
-          "role": "연구원",
-          "org": "한국기초과학지원연구원, 노스웨스턴 대학교",
-          "photo": ""
         }
       ]
     },
@@ -50790,7 +50790,7 @@
     },
     {
       "cluster": "수원시",
-      "count": 128,
+      "count": 129,
       "members": [
         {
           "id": "wd-Q486582",
