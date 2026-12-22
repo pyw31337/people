@@ -94,5 +94,34 @@ shards, _ = M.build({}, set(), {"wd-Q9": mayor}, rosters, {"wd-Q9": [win, other]
 kept = [r[1] for part in shards.values() for rows in part.values() for r in rows]
 check(kept == [WIN], "상류에서 빠져도 본인 확인을 통과한 지난 이력은 남고, 통과하지 못한 줄은 버린다")
 
+# 이름만 보고 옮겨 온 생년월일·정당
+WIN9 = "제9회 지방선거 구·시·군의원 당선 · 경기도 수원시자선거구 (더불어민주당)"
+members = [{"name": "이용호", "birth_year": "1933", "ages": [11, 12], "party": "민주정의당"},
+           {"name": "이용호", "birth_year": "1960", "ages": [20, 21], "party": "무소속"},
+           {"name": "임수경", "birth_year": "1968", "ages": [19], "party": "민주통합당"},
+           {"name": "장준익", "birth_year": "1935", "ages": [14], "party": "민주당"}]
+people = I.official_people({"윤일영": {WIN9: ["19830809"]}, "문인": {"제8회 지방선거 구·시·군의 장 당선 · 광주광역시 북구 (더불어민주당)": ["19581108"]}},
+                           members, [("이용호", "1960-03-20"), ("임수경", "1968-11-06")])
+
+
+def lent(pid, name, desc, birth, summary, category="culture", org="", facts=()):
+    profile = row(pid, name, desc, birth, category) | {"primary_org": org}
+    found = I.borrowed_birth(profile, summary, people, facts)
+    return found and I.return_borrowed(profile, found)
+
+
+lee = lent("wd-Q11", "이용호", "무소속 제21대 국회의원", "1960-03-20", "이용호(李龍鎬, 1933년 10월 19일~2015년 3월 13일)는 대한민국의 정치인이다. 제11·12대 국회의원이다.", "politics")
+check(lee and lee["birth_date"] == "1933" and not lee["description"], "11·12대 의원 이용호에게서 21대 의원 이용호의 생일과 직함을 걷는다")
+check(not lent("wd-Q12", "이용호", "대한민국의 정치인", "1960-03-20", "이용호(1960년 3월 20일~)는 정치인이다. 제20·21대 국회의원이다.", "politics"), "생일의 진짜 주인은 그대로 둔다")
+judge = lent("wd-Q13", "윤일영", "대한민국의 법조인 (1933–2022)", "1983-08-09", "윤일영(尹一泳, 1933년 9월 1일~2022년 5월 15일)은 대법관을 역임한 법조인이다.", "legal", "더불어민주당")
+check(judge and judge["birth_date"] == "1933" and not judge["primary_org"], "별세한 대법관에게서 시의원의 생일과 정당을 걷는다")
+scholar = lent("wd-Q14", "윤일영", "연구원", "1983-08-09", "", "science", "서울대학교")
+check(scholar and scholar["birth_date"] == "" and scholar["primary_org"] == "서울대학교", "위키백과가 없으면 생년을 비우고 본인 소속은 남긴다")
+check(not lent("wd-Q15", "윤일영", "연구원", "1983-05-01", "", "science"), "해만 같고 정당이 옮겨 오지 않았으면 우연으로 본다")
+check(not lent("wd-Q16", "윤일영", "변호사", "1983-08-09", "", "legal", "더불어민주당", [["경기도 수원시의원"]]), "위키데이터 직위가 있으면 본인이다")
+check(not lent("wd-Q17", "임수경", "대한민국의 정치인", "1968-11-06", "임수경(林琇卿, 1967년 11월 6일 ~ )은 사회운동가이다.", "politics", "민주통합당"), "호적과 한 해 다른 본인은 그대로 둔다")
+check(not lent("wd-Q18", "문인", "대한민국의 정치인", "1958-11-08", "문인(文寅, 1953년 8월 3일~)은 제17대 광주광역시 북구청장이다.", "politics"), "위키백과가 같은 단체장을 설명하면 본인이다")
+check((lent("wd-Q19", "장준익", "대한민국의 정치인", "1954-07-10", "장준익(1935년 4월 21일~)은 제14대 국회의원을 지냈다.", "politics", "민주당") or {}).get("birth_date") == "1935", "국회 원장과 위키백과가 같은 해라고 하면 그 해로 바로잡는다")
+
 print("all politician duplicate checks passed" if not fails else f"{fails} failed")
 sys.exit(bool(fails))

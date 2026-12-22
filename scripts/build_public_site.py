@@ -887,14 +887,14 @@ def apply_tmdb(profiles):
     return merged
 
 
-def apply_nec(profiles):
+def apply_nec(profiles, borrowed=()):
     """Candidate registrations from the National Election Commission (scripts/collect_nec_candidates.py), matched by name + birth year."""
     merged = 0
     folder = DATA / "nec"
     for path in sorted(folder.glob("[0-9a-f][0-9a-f].json")) if folder.is_dir() else []:
         for pid, rows in load(path).get("people", {}).items():
             profile = profiles.get(pid)
-            if not profile or not rows:
+            if not profile or not rows or pid in borrowed:   # 이름+생년으로 이은 자료라 생년이 남의 것이면 후보 등록도 남의 것이다
                 continue
             merged += 1
             profile["elections"] = sorted(rows, key=lambda r: r.get("sg", ""), reverse=True)
@@ -1049,6 +1049,9 @@ def apply_assembly(profiles, aliases, editorial):
                 continue
             review.append({"key": mid, "name": member.get("name"), "birth_year": member.get("birth_year") or "",
                            "reason": result.get("review"), "candidates": [c["id"] for c in result.get("candidates", [])][:4]})
+    for pid, row in profiles.items():   # 국회 인적사항으로 만들었던 페이지(na-…)는 의원이 제 프로필에 이어지면 그 프로필로 보낸다
+        if row.get("assembly") and pid != "na-" + row["assembly"]["id"]:
+            aliases.setdefault("na-" + row["assembly"]["id"], pid)
     for row in profiles.values():
         record = row.get("assembly")
         if record and record.get("id") in extras:
@@ -1709,6 +1712,15 @@ def apply_identity_merges(profiles, aliases, editorial, official_history):
     return applied
 
 
+def return_borrowed_births(raw_profiles):
+    """이름이 같은 의원·단체장의 생년월일과 정당이 옮겨 온 위키데이터 항목을 되돌린다. 생년으로 사람을 잇는 모든 단계보다 먼저 한다."""
+    found = identity.find_borrowed(raw_profiles, DATA)
+    for pid, row in found.items():
+        raw_profiles[pid] = identity.return_borrowed(raw_profiles[pid], row)
+    print(f"namesake guard: births or parties of a namesake official returned on {len(found):,} Wikidata profiles", flush=True)
+    return found
+
+
 def fold_duplicates(profiles, redirects, aliases, official_history):
     """공식 자료로 같은 사람임이 확인된 중복 항목을 정식 항목에 합치고 옛 주소를 돌려보낸다."""
     for legacy, target in sorted(redirects.items()):
@@ -2256,7 +2268,7 @@ def copy_news_history(output):
             shutil.copy2(path, folder / path.name)
 
 
-def write_bio_events(output, profiles, aliases):
+def write_bio_events(output, profiles, aliases, borrowed=()):
     """data/bioev/NN.json.gz: 인물사전 생애 이력(data/bio_events, scripts/import_bio_events.py)을 공개 프로필 id 로 모은다.
     옛 id(p-…)는 원장이 같은 사람으로 확인해 합친 경우(aliases)에만 합친 프로필로 따라간다. 이름으로는 잇지 않는다."""
     src = DATA / "bio_events"
@@ -2275,7 +2287,7 @@ def write_bio_events(output, profiles, aliases):
             target = pid if pid in profiles else final(pid)
             if target not in profiles:
                 continue
-            if target != pid:   # 합쳐진 옛 프로필의 이력은 생년까지 맞을 때만 따라간다
+            if target != pid or pid in borrowed:   # 합쳐진 옛 프로필·생일이 남의 것이던 프로필의 이력은 생년까지 맞을 때만 따라간다
                 rows = identity.own_events(profiles[target], rows, roster)
             elif not pid.startswith("wd-"):   # 옛 항목은 설명의 직책으로 다시 확인한다(위키데이터 항목은 이관할 때 생년월일로 확인했다)
                 rows = [row for row in rows if identity.ROSTER not in str(row[5]) or identity.winner_ok(profiles[pid], row[1], roster)]
@@ -3376,6 +3388,8 @@ def build(output, commit, spotlight=True, quick=False):
         profile["name"] = fixed
         profile["aliases"] = alias_list
 
+    borrowed = return_borrowed_births(raw_profiles)
+
     institution_sources = {}
     official_people = collections.defaultdict(list)
     for path in sorted((DATA / "evidence").glob("institution_*.json")):
@@ -3583,7 +3597,7 @@ def build(output, commit, spotlight=True, quick=False):
     award_year_fills = fill_award_years(profiles)
     edu_estimates = estimate_education_periods(profiles)
     tmdb_merged = apply_tmdb(profiles)
-    nec_merged = apply_nec(profiles)
+    nec_merged = apply_nec(profiles, borrowed)
     ledger_merged = {"kmdb": apply_kmdb(profiles)}
     careers_attached = apply_careers(profiles, aliases)
     newsboard_linked = apply_newsboard(profiles)
@@ -3750,7 +3764,7 @@ def build(output, commit, spotlight=True, quick=False):
         copy_person_comments(output)
         copy_news_history(output)
         copy_portrait_archive(output)
-        write_bio_events(output, profiles, aliases)
+        write_bio_events(output, profiles, aliases, borrowed)
     shutil.copyfile(ROOT / "manifest.webmanifest", output / "manifest.webmanifest")
     # 서비스워커도 배포 산출물 루트에 포함한다(이전에는 로컬에만 있고 라이브 /people/sw.js 가 404였다, 2026-12-17)
     shutil.copyfile(ROOT / "sw.js", output / "sw.js")

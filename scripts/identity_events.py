@@ -195,6 +195,150 @@ def borrowed_org(profile, owners) -> bool:
     return bool(PRESS.search(org)) and not PRESS_JOB.search(jobs)
 
 
+# ── 이름만 보고 옮겨 온 생년월일·정당 되돌리기 ─────────────────────────────────
+#
+# 원장의 위키데이터 항목 중 생년월일이 비어 있던 사람에게 이름이 같은 국회의원·지방의원의 생년월일과 정당이 채워져 있었다
+# (2022년에 별세한 대법관 윤일영에게 수원시의원의 생일과 정당, 11·12대 의원 이용호에게 20·21대 의원 이용호의 생일).
+# 생일까지 함께 옮겨 와서 '생년이 맞는다'는 검사를 통과했다. 그래서 생일 자체가 남의 것인지를 먼저 가린다.
+OFFICIAL_BIRTH = ("열린국회정보", "중앙선거관리위원회 선거정보")
+PUBLIC_LIFE = re.compile(r"정치|의원|대통령|총리|장관|시장|군수|구청장|도지사|교육감|위원장|politic|minister|president|governor|mayor", re.I)
+WIKI_YEAR = re.compile(r"(?<!\d)(1\d{3}|20[0-2]\d)년")
+TERMS = re.compile(r"제?\s*((?:\d+\s*[·,.~\-]\s*)*\d+)\s*대\s*(?:대한민국\s*)?국회의원")
+
+
+def official_people(roster, members=(), dated=()) -> dict:
+    """{이름: [{days, year, parties, terms, areas}]} — 명부와 국회 원장에 실제로 있는 사람들.
+    dated = (이름, 생년월일) — 뉴스보드가 국회·선관위 원문에서 옮긴 날짜. 국회 원장에는 연도만 있어 날짜를 여기서 채운다."""
+    days: dict = {}
+    for name, value in dated:
+        if len(day(value)) == 8:
+            days.setdefault(name, set()).add(day(value))
+    out: dict = {}
+    for name, titles in roster.items():
+        for title, births in titles.items():
+            area = title.split(" · ", 1)[-1].rsplit(" (", 1)[0]
+            for birth in births:
+                rows = out.setdefault(name, [])
+                row = next((r for r in rows if birth in r["days"]), None)
+                if not row:
+                    row = {"days": {birth}, "year": birth[:4], "parties": set(), "terms": set(), "areas": set()}
+                    rows.append(row)
+                row["parties"].add(title.rsplit("(", 1)[-1].rstrip(")"))
+                row["areas"].update(part for part in re.findall(r"[가-힣]{1,4}(?:시|군|구)", re.sub(r"[가-힣]?선거구|제\d+선거구", "", area)) if not part.endswith(("특별시", "광역시", "자치시")))
+                if match := SEAT_TITLE.match(title):
+                    row["terms"].add(int(match[1]))
+    for member in members:
+        year = str(member.get("birth_year") or "")
+        rows = out.setdefault(member["name"], [])
+        terms = {int(age) for age in member.get("ages") or []}
+        row = next((r for r in rows if r["year"] == year and r["terms"] & terms), None)
+        if not row:
+            row = {"days": set(), "year": year, "parties": set(), "terms": set(), "areas": set()}
+            rows.append(row)
+        row["terms"] |= terms
+        row["days"] |= {value for value in days.get(member["name"], ()) if value[:4] == year}
+        for party in [member.get("party"), *[t[1] for t in member.get("terms") or [] if len(t) > 1]]:
+            row["parties"].update(part.strip() for part in re.split(r"[/,·]", str(party or "")) if part.strip())
+    return out
+
+
+def wiki_terms(text) -> set:
+    found = set()
+    for group in TERMS.findall(str(text or "")):
+        for part in re.split(r"[·,.]", group):
+            ends = [int(n) for n in re.findall(r"\d+", part)]
+            found.update(range(ends[0], ends[-1] + 1) if len(ends) == 2 and ends[0] < ends[1] <= 30 else ends)
+    return found
+
+
+def wiki_year(name, summary) -> str:
+    """위키백과 첫 문장 '이용호(李龍鎬, 1933년 10월 19일~…)'의 출생연도. 그룹·동음이의 문서면 빈 값."""
+    text = str(summary or "")
+    match = re.match(re.escape(base_name(name)) + r"\s*\((.*?)\)\s*(?:은|는|이|가)?", text)
+    if not match:
+        return ""
+    year = WIKI_YEAR.search(match[1])
+    return year[1] if year else ""
+
+
+def borrowed_birth(profile, summary, people, facts=()):
+    """이 프로필의 생년월일이 이름이 같은 다른 공직자의 것이면 {"birth": 바로잡은 연도 또는 "", "owner": 진짜 주인}, 아니면 None.
+
+    summary = 이 위키데이터 항목에 이어진 위키백과 첫 문단, facts = 같은 항목의 위키데이터 직위·정당 이름.
+    '연도만 일치'는 우연일 수 있어 정당까지 함께 옮겨 왔을 때만 근거로 쓴다."""
+    value = day(profile.get("birth_date"))
+    rows = people.get(base_name(profile.get("name"))) or []
+    if not str(profile.get("id") or "").startswith("wd-") or not value or not rows:
+        return None
+    text, terms, year = str(summary or ""), wiki_terms(summary), wiki_year(profile.get("name"), summary)
+    org = profile.get("primary_org") or ""
+    if year and year == value[:4]:
+        return None   # 위키백과도 같은 해라고 한다
+    if year and terms:   # 위키백과와 국회 원장이 같은 사람·같은 해라고 하면 그 해가 맞다
+        own = [r for r in rows if r["year"] == year and r["terms"] & terms]
+        if own:
+            return {"birth": year, "owner": next((r for r in rows if value in r["days"]), None)}
+    said = " ".join([str(profile.get("description") or ""), text, *map(str, facts),
+                     *(str(job) for job in profile.get("occupations") or [] if not OFFICE.search(str(job)))])
+    politician = political(profile) or bool(PUBLIC_LIFE.search(said))
+    for row in rows:
+        exact, same_year = len(value) == 8 and value in row["days"], value[:4] == row["year"]
+        moved_party = bool(org) and org != "무소속" and org in row["parties"]
+        if not (exact or (same_year and moved_party)):
+            continue
+        if terms & row["terms"] or any(area in text for area in row["areas"]):
+            return None   # 위키백과가 바로 그 의원·단체장을 설명한다
+        if politician and (not year or abs(int(year) - int(value[:4])) <= 2 or wiki_birth(profile.get("name"), text)[4:] == value[4:]):
+            return None   # 본인인데 호적·음력 때문에 한두 해 다르게 적힌 정치인(임수경·조윤선·신익희)
+        # 날짜까지 같을 때만 생일을 바꾼다. 해만 같으면 생일은 본인 것일 수 있어 정당만 걷는다.
+        return {"birth": year if exact else profile["birth_date"], "owner": row}
+    return None
+
+
+def find_borrowed(raw_profiles, data) -> dict:
+    """{프로필 id: borrowed_birth 결과}. data = 저장소의 data 폴더."""
+    def people_of(folder):
+        rows = {}
+        for path in sorted((data / folder).glob("[0-9a-f][0-9a-f].json")):
+            rows.update(json.loads(path.read_text(encoding="utf-8")).get("people", {}))
+        return rows
+    members, dated = [], []
+    for path in sorted((data / "assembly").glob("*.json")):
+        found = json.loads(path.read_text(encoding="utf-8")).get("members") or {}
+        members += list(found.values() if isinstance(found, dict) else found)
+    for path in sorted((data / "bio_events").glob("[0-9]*.json.gz")):
+        for pid, rows in json.loads(gzip.decompress(path.read_bytes())).items():
+            if pid in raw_profiles:
+                dated += [(base_name(raw_profiles[pid].get("name")), row[0]) for row in rows
+                          if row[2] == "birth" and str(row[5]).startswith(OFFICIAL_BIRTH)]
+    people = official_people(load_roster(), members, dated)
+    summaries, facts, out = people_of("wikipedia"), people_of("facts"), {}
+    for pid, profile in raw_profiles.items():
+        if not pid.startswith("wd-") or base_name(profile.get("name")) not in people:
+            continue
+        known = facts.get(pid) or {}
+        found = borrowed_birth({"id": pid, **profile}, (summaries.get(pid) or {}).get("s"), people,
+                               [*(known.get("pos") or []), *(known.get("party") or [])])
+        if found:
+            out[pid] = found
+    return out
+
+
+def return_borrowed(profile, found) -> dict:
+    """남의 생년월일과 함께 옮겨 온 정당·직함을 걷어낸 새 프로필."""
+    fixed, owner = {**profile, "birth_date": found["birth"]}, found["owner"] or {}
+    if fixed.get("primary_org") in (owner.get("parties") or ()):
+        fixed["primary_org"] = ""
+    office = re.compile(r"제\d+대 국회의원|선거구|구·시·군의 장|시·도지사")
+    if office.search(str(fixed.get("description") or "")) and owner:
+        fixed["description"] = ""
+    if owner and office.search(str(fixed.get("primary_role") or "")):
+        fixed["primary_role"] = ""
+    if owner:
+        fixed["occupations"] = [job for job in fixed.get("occupations") or [] if not office.search(str(job))]
+    return fixed
+
+
 # ── 같은 정치인의 중복 페이지 찾기 ───────────────────────────────────────────
 #
 # 인물사전에서 온 옛 항목('더불어민주당 서울특별시 마포구제4선거구 시·도의원')은 생년이 없어 위키데이터 항목과 자동으로
