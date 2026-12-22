@@ -63,7 +63,15 @@ politician = {"id": "wd-Q19162064", "name": "조희철", "category": "politics",
               "birth_date": "1928", "primary_org": "평화민주당", "occupations": ["정치인"], "info_level": "basic"}
 other_namesake = {"id": "wd-Q99999999", "name": "조희대", "category": "culture", "description": "대한민국의 가수",
                   "info_level": "thin"}
-profiles = {p["id"]: dict(p) for p in (chief, thin, rapper, politician, other_namesake)}
+lawmaker = {"id": "wd-Q97199944", "name": "김기덕", "category": "politics", "description": "대한민국의 정치인",
+            "birth_date": "1954", "primary_org": "더불어민주당", "occupations": ["정치인"], "info_level": "basic"}
+lawmaker_thin = {"id": "p-9bc7632f720d", "name": "김기덕", "category": "politics",
+                 "primary_org": "더불어민주당", "primary_role": "서울특별시 마포구제4선거구 시·도의원",
+                 "occupations": ["서울특별시 마포구제4선거구 시·도의원"], "info_level": "basic"}
+director = {"id": "wd-Q212990", "name": "김기덕", "category": "culture", "description": "대한민국의 영화 감독",
+            "birth_date": "1960", "occupations": ["영화 감독"], "info_level": "full"}
+profiles = {p["id"]: dict(p) for p in (chief, thin, rapper, politician, other_namesake,
+                                       lawmaker, lawmaker_thin, director)}
 aliases = {}
 B.apply_identity_merges(profiles, aliases, {}, {})
 check("elite-fa32c6e34c2e" not in profiles, "Duplicate elite row is removed")
@@ -71,6 +79,10 @@ check(aliases.get("elite-fa32c6e34c2e") == "wd-Q18733656", "Old link redirects t
 check(profiles["wd-Q18733656"]["birth_date"] == "1957", "Canonical birth year is untouched by the merge")
 check("경상북도" in profiles["wd-Q18733656"]["birth_places"], "Canonical keeps its birth places")
 check("wd-Q99999999" in profiles, "A different namesake with the same name is NOT merged")
+check("p-9bc7632f720d" not in profiles and aliases.get("p-9bc7632f720d") == "wd-Q97199944",
+      "Politician Kim Ki-duk's duplicate redirects to his own record")
+check(profiles["wd-Q97199944"]["birth_date"] == "1954", "Politician Kim Ki-duk keeps his birth year")
+check(profiles["wd-Q212990"] == director, "Film director Kim Ki-duk is untouched by the merge")
 
 fixed, stripped = B.apply_identity_corrections(profiles)
 check("wd-Q112021557:birth_date" in fixed and "wd-Q112021557:primary_org" in fixed,
