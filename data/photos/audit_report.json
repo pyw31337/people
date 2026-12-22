@@ -1,9 +1,9 @@
 {
- "date": "2026-12-20",
- "profiles": 120285,
- "with_photo": 9972,
- "urls": 9903,
- "checked": 9903,
+ "date": "2026-12-22",
+ "profiles": 120288,
+ "with_photo": 9973,
+ "urls": 9904,
+ "checked": 9904,
  "unchecked": 0,
  "broken": 6,
  "broken_by_status": {
@@ -12,7 +12,7 @@
  "no_photo_reasons": {
   "가짜 위키 주소(wd:Q…)라 사진 보강 불가": 26145,
   "위키 문서 있음(문서 대표 사진 보강 대상)": 63554,
-  "위키데이터만(P18 없음)": 5278,
+  "위키데이터만(P18 없음)": 5280,
   "위키 연결 없음": 15336
  },
  "broken_list": [
