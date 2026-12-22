@@ -96,3 +96,11 @@
    - 큐·동기화: `lets/packages/ingest-kit` (`ingest/localdb.py` 로컬 큐, `ingest/sync.py` R2→D1 예산 동기화). 명령 `ingest.py run|sync|import-d1|status`. 상세: `lets/docs/LOCAL_FIRST.md`.
    - 묶음 스풀 패턴: `news/scripts/archive/build.py` (먼저 `pending/` 파일로 저장 → 순서대로 업로드 → 성공분만 삭제, GitHub Actions에서는 `archive-spool` 브랜치에 보존).
 6. **새 수집기·워크플로우를 만들 때**: 위 5개 항목에 맞는지 먼저 점검한다. D1/R2/Supabase에 직접 쓰는 코드를 넣어야 하면 로컬 보존 단계와 예산·재시도 로직을 함께 넣는다. 인계 로그에 "외부 의존 지점"을 적는다.
+
+---
+
+## 7. 동명이인 사실 혼입 금지 (2026-12-22, 김기덕 사고 — 절대 규칙)
+영화감독 김기덕에게 정치인 김기덕의 지방선거 당선 이력이 공개된 사고 이후 제정.
+1. **이름은 근거가 아니다. ID 가 같아도 내용이 그 사람 것인지 따로 확인한다.** 이력·정당·소속을 붙이는 코드는 `scripts/identity_events.py`를 거친다(복사·재발명 금지).
+2. 당선 이력은 선관위 명부(`data/nec/local_winners.json.gz`)의 생년월일이 프로필과 맞을 때만 싣는다. 확인할 수 없으면 비워 둔다.
+3. `validate_public_site.py`가 공개되는 모든 당선 이력을 명부 생년과 다시 대조하고, 하나라도 어긋나면 배포를 멈춘다. 검사: `python3 tests/test_bio_events.py`.

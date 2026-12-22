@@ -97,7 +97,10 @@ async function newsBundle(personId) {
   }
   try {
     const response = await fetch(`${NEWS}data/p/x/${slot}.json`);
-    return response.ok ? (await response.json())[key] || null : null;
+    const hit = response.ok ? (await response.json())[key] || null : null;
+    /* 공개 주소의 묶음은 본인 확인을 거치지 않았다: 이름만으로 붙었을 수 있는 명부 이력은 쓰지 않는다(scripts/identity_events.py). */
+    if (hit?.ev) hit.ev = hit.ev.filter((row) => !/당선인 명부|공판 기록|기자홈|열린국회정보|^공적 /.test(row[5] || ''));
+    return hit;
   } catch { return null; }
 }
 

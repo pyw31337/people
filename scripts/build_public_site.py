@@ -46,6 +46,7 @@ from person_history import evidence_key, timeline
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
 import legal_careers  # noqa: E402  (판·검사 출신 이동 경로)
 from textclip import clip
+import identity_events as identity
 import profile_linkage as linkage  # noqa: E402  (공식 원장 기록 → 프로필 연결, 신뢰도 점수)
 CATEGORIES = {
     "politics": "정치·행정", "business": "기업·경제", "culture": "문화·예술",
@@ -1402,6 +1403,66 @@ def filled_fields(profile) -> int:
     return sum(1 for value in profile.values() if value not in (None, "", [], {}))
 
 
+# 인물사전이 만드는 직함 문구: "더불어민주당 제22대 국회의원", "국민의힘 경기도 용인시라선거구 구·시·군의원"
+BORROWED_TITLE = re.compile(r"^(?:\S+ )?(?:제\d+대 국회의원|.*(?:시·도의원|구·시·군의원|광역의원\(비례\)|기초의원\(비례\)|구·시·군의 장))$")
+
+
+def drop_borrowed_titles(profiles):
+    """위키데이터 프로필의 설명·직함이 동명이인 의원의 것이면 지운다. 이름과 생년이 국회 원장·선관위 명부와 함께 맞아야 남긴다."""
+    roster = identity.load_roster()
+    members = {(m["name"], str(m.get("birth_year") or "")) for m in load_assembly()}
+    dropped = 0
+    for pid, profile in profiles.items():
+        if not CANONICAL_QID.fullmatch(pid):
+            continue
+        name = identity.base_name(profile.get("name"))
+
+        def borrowed(text):
+            if not BORROWED_TITLE.match(text or ""):
+                return False
+            if "국회의원" in text:
+                return (name, (profile.get("birth_date") or "")[:4]) not in members
+            kind = text.rsplit(" ", 1)[-1]
+            return not any(f" {kind} 당선" in title and any(identity.same_birth(profile, b) for b in births)
+                           for title, births in roster.get(name, {}).items())
+
+        checks = {field: borrowed(profile.get(field)) for field in ("description", "primary_role")}
+        jobs = [job for job in profile.get("occupations") or [] if not borrowed(job)]
+        hit = len(jobs) != len(profile.get("occupations") or [])
+        if hit:
+            profile["occupations"] = jobs
+        for field, bad in checks.items():
+            if bad:
+                profile.pop(field)
+                hit = True
+        dropped += hit
+    return dropped
+
+
+def redirect_phantoms(profiles, editorial):
+    """'이동원 (야구 선수)'라는 이름에 국회의원 이동원의 정보가 담긴 옛 항목을 실제 주인에게 돌려보낸다.
+
+    인물사전이 구분 말이 붙은 위키데이터 항목마다 같은 이름의 전기를 복사해 생긴 분신이다. 이름에서 구분 말을 뗀
+    항목과 설명 문구가 똑같으면 주인에게 돌려보내고, 주인을 못 찾아도 정치인이 아닌 구분 말에 의원 직함만 있으면 싣지 않는다.
+    반환: {분신 id: 주인 id 또는 빈 값}
+    """
+    owners = {}
+    for pid, profile in sorted(profiles.items()):
+        name = profile["name"]
+        if name == identity.base_name(name) and profile.get("description"):
+            owners.setdefault((name, profile["description"]), pid)
+    redirects = {}
+    for pid, profile in profiles.items():
+        base = identity.base_name(profile["name"])
+        if (pid in editorial or not pid.startswith(("p-", "elite-")) or base == profile["name"] or not profile.get("description")):
+            continue
+        if owner := owners.get((base, profile["description"])):
+            redirects[pid] = owner
+        elif BORROWED_TITLE.match(profile["description"]) and not re.search(r"\([^()]*(?:정치|의원|\d{4})[^()]*\)$", profile["name"]):
+            redirects[pid] = ""
+    return redirects
+
+
 def merge_identities(profiles, editorial):
     """Collapse imports that carry the same person under different legacy IDs.
 
@@ -1619,6 +1680,20 @@ def apply_identity_corrections(profiles):
     for pid, profile in profiles.items():
         if profile.get("category") == "culture" and (profile.get("primary_org") or "") in PARTY_ORGS:
             stripped.append(f"{pid}({profile.get('name')}: {profile.pop('primary_org')})")
+    # 분야와 상관없이, 한국 이름의 위키데이터 프로필에 동명이인의 정당·법원·언론사가 적혀 있으면 지운다
+    # (감독·선수·작가·주교에게도 정치인의 정당이, 축구선수에게 법원이 붙어 있었다, 2026-12-22).
+    owners = identity.party_owners(identity.load_roster(), load_assembly())
+    for party in PARTY_ORGS:
+        owners.setdefault(party, {})
+    borrowed = 0
+    for pid, profile in profiles.items():
+        if (CANONICAL_QID.fullmatch(pid) and re.fullmatch(r"[가-힣]{2,5}", identity.base_name(profile.get("name")))
+                and identity.borrowed_org(profile, owners)):
+            del profile["primary_org"]
+            profile["info_level"] = info_level(profile)
+            borrowed += 1
+    if borrowed:
+        print(f"namesake organisations removed from {borrowed:,} Wikidata profiles", flush=True)
     if fixed:
         print(f"identity corrections applied: {', '.join(fixed)}", flush=True)
     if stripped:
@@ -2038,11 +2113,30 @@ def person_bundle(person, photos=None):
     return {k: v for k, v in out.items() if v not in (None, "", [], {})}
 
 
-def copy_newsboard_bundle(output):
+def copy_newsboard_bundle(output, profiles):
     """data/nbp/x/NNN.json.gz — 뉴스보드 묶음의 자체 사본(scripts/collect_newsboard_bundle.py). 인물 페이지가 먼저 읽는다."""
     src = DATA / "nbp"
-    if src.is_dir():
-        shutil.copytree(src, output / "data" / "nbp", dirs_exist_ok=True)
+    if not src.is_dir():
+        return
+    shutil.copytree(src, output / "data" / "nbp", dirs_exist_ok=True)
+    # 묶음에도 이름만으로 붙은 이력이 섞여 있다. 본인 것으로 확인되지 않는 줄은 공개 사본에서 뺀다.
+    roster = identity.load_roster()
+    for path in sorted((output / "data" / "nbp" / "x").glob("*.json.gz")):
+        people, changed = json.loads(gzip.decompress(path.read_bytes())), False
+        for key, bundle in people.items():
+            rows = bundle.get("ev")
+            if not rows:
+                continue
+            profile = profiles.get("wd-" + key[3:])
+            own = identity.bundle_events(profile, rows, roster) if profile else []
+            if len(own) != len(rows):
+                changed = True
+                bundle["ev"] = own
+                if not own:
+                    del bundle["ev"]
+        if changed:
+            text = json.dumps(people, ensure_ascii=False, separators=(",", ":"), sort_keys=True).encode("utf-8")
+            path.write_bytes(gzip.compress(text, 9, mtime=0))
 
 
 def copy_person_comments(output):
@@ -2074,12 +2168,15 @@ def write_bio_events(output, profiles, aliases):
             seen.add(pid)
             pid = aliases[pid]
         return pid
+    roster = identity.load_roster()
     merged = collections.defaultdict(dict)
     for path in sorted(src.glob("*.json.gz")):
         for pid, rows in json.loads(gzip.decompress(path.read_bytes())).items():
             target = pid if pid in profiles else final(pid)
             if target not in profiles:
                 continue
+            if target != pid:   # 합쳐진 옛 프로필의 이력은 생년까지 맞을 때만 따라간다
+                rows = identity.own_events(profiles[target], rows, roster)
             for row in rows:
                 merged[target].setdefault((row[0], row[1]), row)
     out = collections.defaultdict(dict)
@@ -3326,6 +3423,12 @@ def build(output, commit, spotlight=True, quick=False):
     aliases.update(merged_aliases)
     for pid in merged_aliases:
         del profiles[pid]
+    phantoms = redirect_phantoms(profiles, editorial)
+    for pid in phantoms:
+        del profiles[pid]
+    aliases.update({pid: owner for pid, owner in phantoms.items() if owner})
+    print(f"namesake guard: borrowed titles removed from {drop_borrowed_titles(profiles):,} Wikidata profiles, "
+          f"{len(phantoms):,} phantom pages removed", flush=True)
     # Import-level duplicates (same person, different legacy hash ID) collapse here,
     # after every field repair so the year and description comparisons see clean data.
     identity_redirects = merge_identities(profiles, editorial)
@@ -3531,7 +3634,7 @@ def build(output, commit, spotlight=True, quick=False):
             static_urls.append(write_static_profile(output, template, person, name_count[person["name"]] > 1))
     if not quick:
         write_person_bundles(output, profiles)
-        copy_newsboard_bundle(output)
+        copy_newsboard_bundle(output, profiles)
         copy_person_comments(output)
         copy_news_history(output)
         write_bio_events(output, profiles, aliases)
