@@ -2,7 +2,7 @@
    The ledger is Let's People's: every field the ledger has wins. Parts it does not hold yet
    (news bundle, dated photos, relations, parliament id) are filled from NewsBoard's published
    bundle and are marked for migration into the ledger. */
-import { getJSON, ldsDate, loadProfile, privateFetch, renderAccount, skel } from './people-common.js';
+import { getJSON, ldsDate, loadProfile, privateFetch, privateStats, renderAccount, skel } from './people-common.js';
 
 /* 비공개 원장 아이콘: Tabler spy(MIT) + lock. 스프라이트에 없는 심볼은 여기서 보탠다. */
 const LOCK_PATHS = '<path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6" /><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /><path d="M8 11v-4a4 4 0 1 1 8 0v4" />';
@@ -407,7 +407,10 @@ async function privateSection(person) {
   let data = null;
   try { data = await privateFetch('/private/person?' + new URLSearchParams({ id: person.id, name: person.name })); } catch { data = null; }
   if (!data) {
-    return { id: 's-private', title: '비공개 원장', icon: 'spy-lock', count: '비공개', html:
+    /* 사람별 건수는 존재 자체가 비공개 등급이라 로그인 전에는 밝히지 않는다. 대신 원장 전체 규모를 숫자로 보여 준다. */
+    const stats = await privateStats();
+    const held = stats?.facts;
+    return { id: 's-private', title: '비공개 원장', icon: 'spy', count: held ? '원장 전체 ' + Number(held).toLocaleString('ko-KR') + '건' : '', html:
       `<p class="src">${lock}<b>비공개</b> · 재산 · 범죄 · 체납 · 가족 원장은 로그인하면 볼 수 있는 정보입니다. 머리말의 [로그인]으로 들어오시면 같은 자리에 표시됩니다.</p>` };
   }
   const facts = data.facts || {};
@@ -421,7 +424,8 @@ async function privateSection(person) {
     parts.push(`<h3>${title}</h3><div class="rows">` + rows.map((r) => `<div class="arow"><time>${esc(r[fields[0][0]] || '')}</time><span class="arow-t">${esc(fields.slice(1).map(([k, l]) => (r[k] ? l + ' ' + r[k] : '')).filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>');
   }
   if (!parts.length) parts.push('<p class="src">이 인물의 재산·범죄·체납 기록은 비공개 원장에도 없습니다.</p>');
-  return { id: 's-private', title: '비공개 원장', icon: 'spy-lock', count: '로그인 열람', html: parts.join('') };
+  const privateTotal = Object.values(facts).reduce((s, v) => s + (Array.isArray(v) ? v.length : 0), 0);
+  return { id: 's-private', title: '비공개 원장', icon: 'spy', count: privateTotal ? privateTotal.toLocaleString('ko-KR') + '건' : '0건', html: parts.join('') };
 }
 
 const PRESIDENTS = new Set(['노태우', '김영삼', '김대중', '노무현', '이명박', '박근혜', '문재인', '윤석열', '이재명']);
