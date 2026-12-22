@@ -431,6 +431,26 @@ async function privateSection(person) {
 
 const PRESIDENTS = new Set(['노태우', '김영삼', '김대중', '노무현', '이명박', '박근혜', '문재인', '윤석열', '이재명']);
 
+/* 연도별 사진: data/portrait_archive/<id>.json(scripts/collect_portrait_archive.py). 위키미디어 공용의 자유 이용 사진 가운데 촬영 연도가 확인된 것만, 연도당 1장.
+   고해상도 WebP 원본은 R2(letspeople-portraits)에 보관하고 이 화면은 공용 원본 쪽 크기 조절 주소로 보여 준다. 출처·이용 허락을 사진마다 적는다. */
+async function portraitSection(person) {
+  const doc = await getJSON('data/portrait_archive/' + encodeURIComponent(String(person.id).replace(/^wd:/, 'wd-')) + '.json').catch(() => null);
+  const photos = (doc?.photos || []).slice().sort((a, b) => a.year - b.year);
+  if (photos.length < 2) return null;
+  const born = Number(String(person.birth_date || '').slice(0, 4)) || 0;
+  const cards = photos.map((p) => {
+    const file = String(p.title || '').replace(/^File:/, '');
+    const src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(file) + '?width=640';
+    const age = born ? `<small>${p.year - born}세</small>` : '';
+    return `<figure class="pa-card"><a href="${esc(p.page)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(person.name)} ${p.year}년" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>` +
+      `<figcaption><b>${p.year}</b>${age}<span>${esc(p.license)}${p.artist ? ' · ' + esc(p.artist) : ''}</span></figcaption></figure>`;
+  }).join('');
+  const first = photos[0].year; const last = photos[photos.length - 1].year;
+  return { id: 's-portraits', title: '연도별 사진', icon: 'image', count: photos.length + '장', html:
+    `<p class="src">${first}년부터 ${last}년까지 촬영 연도가 확인된 사진을 연도당 1장씩 모았습니다.</p><div class="pa-strip">${cards}</div>` +
+    `<p class="src">ⓘ 위키미디어 공용 · 자유 이용 사진만 담고, 촬영 연도를 알 수 없는 사진은 넣지 않습니다. 수집 ${esc(String(doc.checked || '').replace(/-/g, '.'))}</p>` };
+}
+
 /* 사망 당시 보도(왜·언제·어떻게)와 화제도 높았던 보도 타임라인: data/news_history/<id>.json(scripts/collect_person_news_history.py).
    사인은 제목에 실제로 쓰인 표현만 센다. 화제도는 같은 사건을 다룬 서로 다른 언론사 수다. 본문은 담지 않고 원문 링크로 잇는다. */
 async function newsHistorySection(person) {
@@ -519,6 +539,8 @@ async function extraSections(B) {
   }
   const official = officialSections(person);
   out.push(...official);
+  const portraits = await portraitSection(person);
+  if (portraits) out.push(portraits);
   const newsHist = await newsHistorySection(person);
   if (newsHist) out.push(newsHist);
   const comments = await commentsSection(person);
