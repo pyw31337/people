@@ -1846,3 +1846,6 @@ html:has(body[data-page="today"]), body[data-page="today"] { overflow-x: clip; }
 .pa-card figcaption { display: flex; flex-wrap: wrap; gap: 2px 8px; margin-top: 6px; font-size: 12px; color: var(--c-ink-3, #64748b); }
 .pa-card figcaption b { font-size: 16px; color: var(--c-ink-1, #0f172a); letter-spacing: -.02em; }
 .pa-card figcaption span { flex-basis: 100%; }
+
+/* 신분 칩(군주·왕족·군인·국가원수·정부수반) — 분야 옆 작은 표시 */
+.role-tag { display: inline-block; padding: 1px 8px; margin-right: 2px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--c-sunken-2, #e8edf3); color: var(--c-ink-2, #334155); }

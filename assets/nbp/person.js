@@ -698,7 +698,7 @@
   const ph = B.ph;
   const party = Pj?.party || (car.party || []).slice(-1)[0];
   const occ = (car.occ || []).slice(0, 3);
-  const line = [B.k ? gl('kind:' + B.k, B.k) : '', party ? (Pj ? gl('g:party:' + Pj.party, Pj.party) : gl(party[3], party[0])) : '', occ.length ? glist(occ) : ''].filter(Boolean).join('<i class="sep">·</i>');
+  const line = [B.k ? gl('kind:' + B.k, B.k) : '', ...((B.rt || []).map((tag) => '<b class="role-tag">' + tag + '</b>')), party ? (Pj ? gl('g:party:' + Pj.party, Pj.party) : gl(party[3], party[0])) : '', occ.length ? glist(occ) : ''].filter(Boolean).join('<i class="sep">·</i>');
   const birth = B.bd ? NB.ymd(B.bd) : B.b ? B.b + '년' : '';
   const facts = [
     birth && ['출생', `${birth}${B.bp ? `<small>${gl('g:region:' + B.bp, B.bp)}</small>` : ''}`, 'calendar'],
