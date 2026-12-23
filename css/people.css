@@ -1844,3 +1844,16 @@ html:has(body[data-page="today"]), body[data-page="today"] { overflow-x: clip; }
 
 /* 신분 칩(군주·왕족·군인·국가원수·정부수반) — 분야 옆 작은 표시 */
 .role-tag { display: inline-block; padding: 1px 8px; margin-right: 2px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--c-sunken-2, #e8edf3); color: var(--c-ink-2, #334155); }
+
+/* 모바일: 인물 한 줄 설명(role)을 말줄임(…) 없이 끝까지 보여 준다 (렛츠 공통 규칙: 잘림은 줄바꿈이 아니라 쌓아서 푼다) */
+@media (max-width: 767px) {
+  .row .role,
+  .mini-copy .role,
+  a.lead-brief .lead-head .role {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+}
