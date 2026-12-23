@@ -1069,11 +1069,11 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 @media (max-width: 760px) {
   .statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .statgrid > div:nth-child(odd) { border-left: 0; padding-left: 0; }
-  .statgrid > div:nth-child(even) { padding-left: 16px; }
+  .statgrid > div:nth-child(even) { padding-left: 0; }
   .stem-cols { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .cap-totals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cap-totals > div:nth-child(odd) { border-left: 0; padding-left: 0; }
-  .cap-totals > div:nth-child(even) { padding-left: 16px; }
+  .cap-totals > div:nth-child(even) { padding-left: 0; }
   .cap-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "co meta" "src src" "people people"; }
   .cap-hold-row { grid-template-columns: 22px minmax(0, 1fr); grid-template-areas: "rank copy" "rank stats" "rank src"; row-gap: 3px; column-gap: 12px; }
   .cap-hold-rank { grid-area: rank; }
