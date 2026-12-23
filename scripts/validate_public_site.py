@@ -88,6 +88,12 @@ def verify(root):
         check(not person.get("primary_org") or person["primary_org"] not in (owner.get("parties") or ()),
               f"Party of a namesake official published: {pid}")
 
+    # 위키데이터와 위키백과의 출생연도를 대조해 바로잡은 값이 공개본에 그대로 나갔는지 본다. 비운 값은 TMDB 생일로 채워질 수 있다.
+    for pid, fix in json.loads((DATA_DIR / "birth_corrections.json").read_text(encoding="utf-8"))["people"].items():
+        if pid in profiles and source.get(pid, {}).get("birth_date") == fix["from"]:
+            year = profiles[pid].get("birth_date", "")
+            check(year == fix["birth"] if fix["birth"] else year != identity.day(fix["from"])[:4], f"Birth correction not applied: {pid}")
+
     # 동명이인 이력(2026-12-22 영화감독 김기덕에게 지방의원 당선 이력): 공개되는 모든 당선 이력을 명부 생년과 다시 대조한다.
     roster = identity.load_roster()
     check(bool(roster), "Local election roster is missing: namesake events cannot be checked")
