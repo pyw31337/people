@@ -125,8 +125,11 @@ def process(person, fixture=None, sleep=1.5):
     doc = {"schema": 1, "id": pid, "name": name, "checked": date.today().isoformat()}
     ok = True
     dd = person.get("death_date") or ""
-    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", dd) and int(dd[:4]) >= MIN_YEAR:
-        d0 = date.fromisoformat(dd)
+    try:  # 위키 원장에 1950-00-00·2020-02-30 같은 존재하지 않는 날짜가 섞여 있어 전체 실행이 죽은 적이 있다
+        d0 = date.fromisoformat(dd) if re.fullmatch(r"\d{4}-\d{2}-\d{2}", dd) else None
+    except ValueError:
+        d0 = None
+    if d0 and d0.year >= MIN_YEAR:
         q = f'"{name}" {DEATH_WORDS} after:{(d0 - timedelta(days=2)).isoformat()} before:{(d0 + timedelta(days=10)).isoformat()}'
         got = fetch(q, fixture)
         ok &= got is not None

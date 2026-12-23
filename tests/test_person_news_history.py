@@ -18,4 +18,9 @@ assert len(d["items"]) == 3 and d["causes"][0]["label"] in ("폐렴·감염", "�
 hot = c.hot_timeline("김기덕", items)
 assert hot and hot[0]["heat"] >= 3 and hot[0]["d"].startswith("2020")
 assert c.priority({"death_date": "2020-12-11", "linked": False, "id": "wd-1"}) < c.priority({"death_date": "", "linked": True, "id": "wd-0"})
+# 존재하지 않는 날짜(1950-00-00·2020-02-30)가 있어도 전체 수집이 죽지 않는다(2026-12-22 사고)
+c.fetch = lambda q, fixture=None: []
+for bad in ("2020-00-00", "2020-02-30", "2020-13-01"):
+    doc, ok = c.process({"name": "테스트", "id": "wd-9", "death_date": bad, "birth_date": "1950-00-00"}, sleep=0)
+    assert "death" not in doc
 print("person news history ok")
