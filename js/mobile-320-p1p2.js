@@ -347,11 +347,56 @@
       }
     };
 
+    // 디렉터리 건수('48명')를 리스트·그리드 뷰 전환 줄 좌측 끝으로 동기화
+    var headTools = document.querySelector('#directory .head-tools');
+    var countLineEl = document.getElementById('count-line');
+    if (headTools && countLineEl && !document.getElementById('mob-dir-count')) {
+      var dirCount = document.createElement('span');
+      dirCount.id = 'mob-dir-count';
+      dirCount.className = 'mob-dir-count num';
+      headTools.insertBefore(dirCount, headTools.firstChild);
+      var syncDirCount = function () {
+        var txt = (countLineEl.textContent || '').trim();
+        if (dirCount.textContent !== txt) dirCount.textContent = txt;
+      };
+      new MutationObserver(syncDirCount).observe(countLineEl, { childList: true, subtree: true, characterData: true });
+      syncDirCount();
+    }
+
+    // 모바일 ☰ 메뉴 안에도 '상세 필터' 진입점 추가 (헤더 로고 우측 중복 필터 아이콘 대체)
+    var lpNav = document.querySelector('.lp-head .lp-nav');
+    if (lpNav && filterOpen && !lpNav.querySelector('.mob-nav-filter')) {
+      var navFilterBtn = document.createElement('button');
+      navFilterBtn.type = 'button';
+      navFilterBtn.className = 'mob-nav-filter';
+      navFilterBtn.textContent = '상세 필터';
+      navFilterBtn.addEventListener('click', function () {
+        var head = lpNav.closest('.lp-head');
+        if (head) {
+          head.classList.remove('is-open');
+          var mbtn = head.querySelector('.lp-menu-btn');
+          if (mbtn) mbtn.setAttribute('aria-expanded', 'false');
+        }
+        filterOpen.click();
+      });
+      lpNav.appendChild(navFilterBtn);
+    }
+
     catTrigger.addEventListener('click', function () {
       var btns = Array.prototype.slice.call(heroCats.querySelectorAll('button'));
       var active = btns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+      var heroCountEl = document.getElementById('hero-count');
+      var totalCount = heroCountEl ? (heroCountEl.textContent || '').trim() : '';
+      if (!totalCount || totalCount === '—') {
+        var sum = btns.reduce(function (acc, b) {
+          var n = parseInt(chipCount(b).replace(/[^0-9]/g, ''), 10);
+          return acc + (isNaN(n) ? 0 : n);
+        }, 0);
+        totalCount = sum > 0 ? sum.toLocaleString('ko-KR') : '';
+      }
       var items = [{
         label: '모든 분야',
+        count: totalCount,
         selected: active.length === 0,
         onSelect: function () {
           active.forEach(function (b) { b.click(); });
@@ -432,9 +477,13 @@
         setTimeout(sync, 30);
       };
 
+      var totalRelCount = enabled.reduce(function (acc, b) {
+        var n = parseInt(chipCount(b).replace(/[^0-9]/g, ''), 10);
+        return acc + (isNaN(n) ? 0 : n);
+      }, 0);
       var items = [{
         label: '전체 관계·유형',
-        count: enabled.length + '종',
+        count: totalRelCount > 0 ? totalRelCount.toLocaleString('ko-KR') : (enabled.length + '종'),
         selected: allActive,
         onSelect: selectAll
       }];
@@ -667,9 +716,12 @@
     trigger.style.marginTop = '8px';
     orgTypes.parentNode.insertBefore(trigger, orgTypes);
 
+    var isMoreBtn = function (b) {
+      return b.classList.contains('chip-more') || b.classList.contains('herochip-more');
+    };
     var sync = function () {
       var btns = Array.prototype.slice.call(orgTypes.querySelectorAll('button')).filter(function (b) {
-        return !b.classList.contains('herochip-more');
+        return !isMoreBtn(b);
       });
       var active = btns.find(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
       if (!active || chipText(active) === '전체') {
@@ -681,18 +733,22 @@
 
     trigger.addEventListener('click', function () {
       // 숨겨진 더보기 칩이 있으면 펼쳐서 전체 옵션을 시트에 표시
-      var moreBtn = orgTypes.querySelector('button.herochip-more');
-      if (moreBtn) moreBtn.click();
+      var moreBtn = orgTypes.querySelector('button.chip-more, button.herochip-more');
+      if (moreBtn && moreBtn.getAttribute('aria-expanded') !== 'true') moreBtn.click();
       var btns = Array.prototype.slice.call(orgTypes.querySelectorAll('button')).filter(function (b) {
-        return !b.classList.contains('herochip-more');
+        return !isMoreBtn(b);
       });
       openSheet({
         title: '조직 유형 선택',
         trigger: trigger,
         items: btns.map(function (b) {
+          var rawCnt = b.dataset.count;
+          var cnt = rawCnt !== undefined && rawCnt !== ''
+            ? Number(rawCnt).toLocaleString('ko-KR')
+            : chipCount(b);
           return {
             label: chipText(b),
-            count: chipCount(b),
+            count: cnt,
             selected: b.getAttribute('aria-pressed') === 'true',
             onSelect: function () { b.click(); setTimeout(sync, 30); }
           };

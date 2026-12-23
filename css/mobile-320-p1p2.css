@@ -210,7 +210,9 @@ h3 .info-tip,
 .mob-sort-btn,
 .mob-jump-wrap,
 .mob-legend-wrap,
-.mob-scroll-hint {
+.mob-scroll-hint,
+.mob-dir-count,
+.mob-nav-filter {
   display: none;
 }
 
@@ -441,6 +443,27 @@ h3 .info-tip,
   }
 
   /* ── 1. people.html: 상단 통계 축약, 검색+정렬 1줄, 분야 1줄 트리거, 목록 최우선 ── */
+  /* 상단 헤더 브랜드 우측의 중복 필터 아이콘 숨김 (하단 상세 필터 및 ☰ 메뉴로 통합) */
+  body[data-page="people"] .lp-head-in > #filter-open {
+    display: none !important;
+  }
+  body[data-page="people"] .lp-head.is-open .lp-nav .mob-nav-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 4px;
+    border: 0;
+    border-top: 1px solid var(--line-2, #f1f5f9);
+    background: transparent;
+    color: var(--ink, #111111);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
   body[data-page="people"] main#main.wrap {
     display: flex;
     flex-direction: column;
@@ -449,6 +472,7 @@ h3 .info-tip,
     order: 1;
     padding: 10px 0 8px;
     border-bottom: 0;
+    gap: 0;
   }
   body[data-page="people"] .hero-band .eyebrow,
   body[data-page="people"] .hero-band .hero-title,
@@ -462,16 +486,25 @@ h3 .info-tip,
     gap: 6px;
     width: 100%;
   }
+  /* 4개 검색·필터 필드(검색창 · 추천순 · 모든 분야 · 상세 필터) 세로폭 완전 통일 */
+  body[data-page="people"] .mob-search-row .gosearch,
+  body[data-page="people"] .mob-sort-btn,
+  body[data-page="people"] .mob-filter-bar .mob-pick-btn {
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    box-sizing: border-box;
+    border-radius: 10px;
+  }
   body[data-page="people"] .mob-search-row .gosearch {
     flex: 1 1 auto;
     min-width: 0;
     margin-top: 0;
-    height: 38px;
     padding: 0 6px 0 10px;
     border: 1px solid var(--line, #d4d4d8);
-    border-radius: 10px;
     background: var(--bg, #ffffff);
     gap: 6px;
+    align-items: center;
   }
   body[data-page="people"] .mob-search-row .gosearch svg {
     width: 16px;
@@ -481,8 +514,15 @@ h3 .info-tip,
   body[data-page="people"] .mob-search-row .gosearch input {
     min-width: 0;
     width: 100%;
+    height: 100%;
+    min-height: 0;
     padding: 0;
     font-size: 16px;
+    line-height: 1.2;
+  }
+  body[data-page="people"] .mob-search-row .gosearch .clear {
+    height: 28px;
+    min-height: 0;
   }
   body[data-page="people"] .mob-search-row .gosearch-go {
     display: none !important;
@@ -497,9 +537,10 @@ h3 .info-tip,
   }
   body[data-page="people"] .page-head#directory {
     order: 2;
-    margin-top: 4px;
-    padding: 6px 0;
+    margin-top: 6px;
+    padding: 8px 0;
     border-top: 1px solid var(--line, #e5e7eb);
+    border-bottom: 2px solid var(--rule, #111111);
     gap: 8px;
   }
   body[data-page="people"] .page-head#directory > div:first-child,
@@ -508,14 +549,100 @@ h3 .info-tip,
   }
   body[data-page="people"] .page-head#directory .head-tools {
     width: 100%;
-    justify-content: flex-end;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  body[data-page="people"] .mob-dir-count {
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--ink, #111111);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   body[data-page="people"] .layout {
     order: 3;
     margin-top: 0;
   }
   body[data-page="people"] .results-head {
-    padding: 4px 0 8px;
+    display: none !important;
+  }
+  /* 인물 리스트 카드: 1행(이름 + 우측끝 별표), 2행(설명 우측끝 전폭), 3행(분야 + 우측끝 관계 >) */
+  body[data-page="people"] .results[data-view="list"] .row {
+    grid-template-columns: 46px minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    column-gap: 12px;
+    row-gap: 0;
+    padding: 14px 0;
+    align-items: start;
+  }
+  body[data-page="people"] .results[data-view="list"] .row .photo {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    width: 46px;
+    height: 46px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+  }
+  body[data-page="people"] .results[data-view="list"] .row .who,
+  body[data-page="people"] .results[data-view="list"] .row .act {
+    display: contents;
+  }
+  body[data-page="people"] .results[data-view="list"] .row .nm {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    min-width: 0;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+  body[data-page="people"] .results[data-view="list"] .row .act .star {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    width: 28px;
+    height: 28px;
+    min-height: 0;
+    padding: 0;
+    margin-right: -4px;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+  }
+  body[data-page="people"] .results[data-view="list"] .row .act .star::after {
+    inset: -8px;
+  }
+  body[data-page="people"] .results[data-view="list"] .row .role {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    min-width: 0;
+    width: 100%;
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  body[data-page="people"] .results[data-view="list"] .row .cat {
+    grid-column: 2;
+    grid-row: 3;
+    justify-self: start;
+    align-self: center;
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  body[data-page="people"] .results[data-view="list"] .row .act .go {
+    grid-column: 3;
+    grid-row: 3;
+    justify-self: end;
+    align-self: center;
+    margin-top: 6px;
+    min-height: 26px;
+    padding: 0 0 0 8px;
+    font-size: 12px;
+    line-height: 1.2;
   }
   body[data-page="people"] #clusters {
     order: 4;
@@ -577,17 +704,36 @@ h3 .info-tip,
     gap: 6px;
     padding-bottom: 2px;
   }
+  /* 인물 뱃지: 세로폭 축소, 썸네일-테두리 여백 최소화, 텍스트 vertical middle 정렬 */
   body[data-page="relations"] .rel-today-person {
+    display: inline-flex;
+    align-items: center;
     flex: 0 0 auto;
-    padding: 5px 9px;
+    min-height: 0;
+    height: 30px;
+    padding: 2px 10px 2px 3px;
     border: 1px solid var(--line, #e5e7eb);
     border-radius: 999px;
     background: var(--bg, #ffffff);
     gap: 6px;
+    line-height: 1;
+    box-sizing: border-box;
   }
   body[data-page="relations"] .rel-today-person .avatar {
-    width: 24px;
-    height: 24px;
+    --av: 22px;
+    width: 22px;
+    height: 22px;
+    flex: none;
+    aspect-ratio: 1 / 1;
+    grid-row: auto;
+  }
+  body[data-page="relations"] .rel-today-person b {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
   }
   body[data-page="relations"] .rel-today-person .quiet {
     display: none;
@@ -601,10 +747,43 @@ h3 .info-tip,
   body[data-page="relations"] .rel-atlas {
     min-height: 360px;
   }
+  /* 관계 리스트 행: 좌측 불필요 여백·중앙정렬 제거, 모든 행 동일 좌측선 정렬 및 우측 전폭 활용 */
+  body[data-page="relations"] .canvas .node {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start !important;
+    width: 100%;
+    max-width: none;
+    padding: 10px 0 10px 0 !important;
+    margin-left: 0 !important;
+    gap: 10px;
+    text-align: left;
+    box-sizing: border-box;
+  }
+  body[data-page="relations"] .canvas .node .dot {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    margin: 0;
+  }
+  body[data-page="relations"] .canvas .node .t {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left;
+  }
+  body[data-page="relations"] .canvas .node .t b {
+    max-width: none;
+    width: 100%;
+  }
 
   /* ── 3. politics.html: 상단 축약, 점프·범례 1줄 트리거, 860px 테이블 → 모바일 카드 ── */
   body[data-page="politics"] .hero-band {
-    padding: 10px 0 8px;
+    padding: 10px 0 10px;
+  }
+  /* 섹션 바로가기 셀렉트박스 하단과 검은 가로 구분선 사이 과도한 여백 축소 */
+  body[data-page="politics"] .hero-band + .pol-section {
+    margin-top: 6px;
+    padding-top: 18px;
   }
   body[data-page="politics"] .hero-band .eyebrow,
   body[data-page="politics"] .hero-band #pol-note,
