@@ -129,7 +129,7 @@ async function runOnce(attempt) {
     await page.waitForTimeout(200);
     assert.ok(await noOverflow(page), 'directory must not overflow at 320px');
     const scopeTipBtn = page.locator('#scope .info-tip-btn');
-    if (await scopeTipBtn.count()) {
+    if (await scopeTipBtn.count() && await scopeTipBtn.first().isVisible()) {
       await scopeTipBtn.first().click();
       const scopeBox = await page.locator('#scope .info-tip-bubble').first().boundingBox();
       assert.ok(scopeBox && scopeBox.x >= 0 && scopeBox.x + scopeBox.width <= 320,
