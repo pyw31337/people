@@ -366,23 +366,10 @@
       headTools.insertBefore(dirCount, headTools.firstChild);
       var syncDirCount = function () {
         var txt = (countLineEl.textContent || '').trim();
+        if (dirCount.textContent !== txt) dirCount.textContent = txt;
+        // 데스크톱 보조 문구(#count-note)는 원래 노드를 건수 우측으로 옮겨 그대로 보이게 유지
         var noteEl = document.getElementById('count-note');
-        var note = noteEl ? (noteEl.textContent || '').trim() : '';
-        var key = txt + '\u0000' + note;
-        if (dirCount.dataset.key !== key) {
-          dirCount.dataset.key = key;
-          dirCount.textContent = '';
-          var main = document.createElement('span');
-          main.className = 'mob-dir-count-main';
-          main.textContent = txt;
-          dirCount.appendChild(main);
-          if (note) {
-            var sub = document.createElement('span');
-            sub.className = 'mob-dir-count-note';
-            sub.textContent = note;
-            dirCount.appendChild(sub);
-          }
-        }
+        if (noteEl && noteEl.parentNode !== dirCount.parentNode) dirCount.parentNode.insertBefore(noteEl, dirCount.nextSibling);
       };
       new MutationObserver(syncDirCount).observe(countLineEl.parentNode, { childList: true, subtree: true, characterData: true });
       syncDirCount();

@@ -1094,14 +1094,16 @@ h3 .info-tip,
     margin-left: calc(212px + clamp(24px, 4vw, 64px));
   }
 }
-body[data-page="people"] .mob-dir-count .mob-dir-count-note { display: none; }
+body[data-page="people"] #directory .head-tools > #count-note { display: none; }
 @media (min-width: 768px) {
-  body[data-page="people"] .mob-dir-count .mob-dir-count-note {
+  body[data-page="people"] #directory .head-tools > #count-note {
     display: inline;
     margin-left: 8px;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 0;
     color: var(--muted, #52525b);
+    white-space: nowrap;
   }
+  body[data-page="people"] #directory .head-tools > #count-note:empty { display: none; }
 }
