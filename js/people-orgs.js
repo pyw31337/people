@@ -39,10 +39,12 @@ function renderTypes() {
     visible = [...visible, chips.find(([t]) => t === state.type)].filter(Boolean);
   }
   wrap.replaceChildren();
+  const totalOrgs = Object.values(counts).reduce((a, b) => a + (Number(b) || 0), 0);
   for (const [type, label] of visible) {
     const chip = element('button', null, 'chip');
     chip.type = 'button';
     chip.dataset.type = type;
+    chip.dataset.count = String(type ? (counts[type] || 0) : totalOrgs);
     chip.setAttribute('aria-pressed', String(state.type === type));
     chip.append(document.createTextNode(label));
     chip.addEventListener('click', () => {
