@@ -133,5 +133,22 @@ people = I.official_people({}, [I.with_century({"name": "김태희", "birth_year
 writer = lent("wd-Q20", "김태희", "대한민국의 텔레비전 드라마 작가", "1999-00-00", "", "culture", "무소속")
 check(writer and not writer["birth_date"] and not writer["primary_org"], "드라마 작가 김태희에게서 2대 의원의 생년과 소속을 걷는다")
 
+# 100년 뒤로 적힌 생일 때문에 본인의 당선 줄이 빠지지 않는다
+OPEN = "열린국회정보(국회 공개 API)"
+rows = [["1952", "제2대 국회의원 당선 · 민주국민당 · 전남 순천 (지역구)", "election", "정치 활동", "", OPEN, "https://open.assembly.go.kr/", None],
+        ["1996", "출생 (1996    )", "birth", "출생·성장", "1996     출생", OPEN, "https://open.assembly.go.kr/", None]]
+seat = {"id": "wd-Q12587955", "name": "김양수", "birth_date": "1896", "assembly": {"id": "N3A93759", "ages": [2]}}
+kept = I.own_events(seat, I.century_births(seat, rows), {})
+check(len(kept) == 2 and kept[1][0] == "1896" and "1996" not in str(kept), "2대 의원 김양수의 당선 줄이 남고 생일은 1896년이 된다")
+namesake = {"id": "wd-Q30", "name": "김양수", "birth_date": "1896"}
+check(not I.own_events(namesake, I.century_births(namesake, rows), {}), "국회 원장이 연결되지 않은 동명이인에게는 붙지 않는다")
+
+# 당선 연도: 원본은 22대를 2032년으로 적었다
+check([I.general_election(n) for n in (1, 2, 5, 9, 12, 13, 16, 21, 22)] == [1948, 1950, 1960, 1973, 1985, 1988, 2000, 2020, 2024], "대수별 총선 연도가 맞다")
+win = lambda year, term: [year, f"제{term}대 국회의원 당선 · 가당 · 서울 (지역구)", "election", "정치 활동", "", OPEN, "", None]
+nec = ["2024-04-10", "제22대 총선 국회의원 당선 · 서울 (가당)", "election", "정치 활동", "", "중앙선거관리위원회", "", None]
+fixed = I.election_years([win("1952", 2), win("2032", 22), nec])
+check([row[0] for row in fixed] == ["1950", "2024-04-10"], "총선 연도로 바로잡고 선관위 줄과 겹치면 하나만 남긴다")
+
 print("all politician duplicate checks passed" if not fails else f"{fails} failed")
 sys.exit(bool(fails))

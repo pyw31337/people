@@ -102,6 +102,8 @@ def verify(root):
             for key, value in json.loads(gzip.decompress(path.read_bytes())).items():
                 pid = key.replace("wd:", "wd-", 1)
                 for row in rows_of(value):
+                    if (win := identity.ASSEMBLY_WIN.match(str(row[1]))) and str(row[5]).startswith("열린국회정보"):
+                        check(str(row[0])[:4] == str(identity.general_election(int(win[1]))), f"Wrong election year: {key} {row[0]} {row[1]}")
                     if identity.ROSTER in str(row[5]):
                         person = profiles.get(pid) or {}
                         if not pid.startswith("wd-"):   # 옛 항목은 생년이 믿을 수 없어 설명의 직책으로 대조한다
