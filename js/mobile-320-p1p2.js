@@ -272,16 +272,22 @@
     var filterOpen = document.getElementById('filter-open');
     if (!searchForm || !heroCats) return;
 
-    // 검색창 + 정렬 1줄 래핑
+    // 검색창 1줄 래핑 + 검색 버튼('검색') 노출 — 엔터·버튼 클릭 모두 폼 submit으로 검색
     if (!searchForm.parentElement.classList.contains('mob-search-row')) {
       var row = document.createElement('div');
       row.className = 'mob-search-row';
       searchForm.parentNode.insertBefore(row, searchForm);
       row.appendChild(searchForm);
+    }
+    var goBtn = searchForm.querySelector('.gosearch-go');
+    if (goBtn && goBtn.textContent.trim() !== '검색') goBtn.textContent = '검색';
 
-      var mobSortBtn = makeTrigger('추천순', 'mob-sort-btn');
+    // 정렬('추천순 ▾') 모바일 트리거 → 목록 상단 헤더(뷰 전환 우측)로 이동
+    var headToolsForSort = document.querySelector('#directory .head-tools');
+    var mobSortBtn = document.getElementById('mob-sort-trigger');
+    if (!mobSortBtn) {
+      mobSortBtn = makeTrigger('추천순', 'mob-sort-btn');
       mobSortBtn.id = 'mob-sort-trigger';
-      row.appendChild(mobSortBtn);
 
       var syncSort = function () {
         if (!sortMenu) return;
@@ -313,6 +319,7 @@
       }
       syncSort();
     }
+    if (headToolsForSort && mobSortBtn.parentNode !== headToolsForSort) headToolsForSort.appendChild(mobSortBtn);
 
     // 1줄 접힘 분야 트리거 + 상세 필터 트리거
     var filterBar = document.createElement('div');
@@ -323,7 +330,9 @@
     detailTrigger.id = 'mob-detail-filter-trigger';
     filterBar.appendChild(catTrigger);
     filterBar.appendChild(detailTrigger);
-    heroCats.parentNode.insertBefore(filterBar, heroCats);
+    // 대분류(모든 분야)·상세 필터를 검색창보다 위에 배치
+    var searchAnchor = searchForm.closest('.mob-search-row') || searchForm;
+    searchAnchor.parentNode.insertBefore(filterBar, searchAnchor);
 
     var syncCats = function () {
       var btns = Array.prototype.slice.call(heroCats.querySelectorAll('button'));
@@ -358,8 +367,11 @@
       var syncDirCount = function () {
         var txt = (countLineEl.textContent || '').trim();
         if (dirCount.textContent !== txt) dirCount.textContent = txt;
+        // 데스크톱 보조 문구(#count-note)는 원래 노드를 건수 우측으로 옮겨 그대로 보이게 유지
+        var noteEl = document.getElementById('count-note');
+        if (noteEl && noteEl.parentNode !== dirCount.parentNode) dirCount.parentNode.insertBefore(noteEl, dirCount.nextSibling);
       };
-      new MutationObserver(syncDirCount).observe(countLineEl, { childList: true, subtree: true, characterData: true });
+      new MutationObserver(syncDirCount).observe(countLineEl.parentNode, { childList: true, subtree: true, characterData: true });
       syncDirCount();
     }
 

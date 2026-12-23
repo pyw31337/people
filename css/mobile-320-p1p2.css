@@ -958,3 +958,152 @@ h3 .info-tip,
     overflow-x: clip;
   }
 }
+
+/* ── people.html 필터 순서·목록 헤더 개편 (2026-12-23) ──
+   1줄: 모든 분야 ▾ | 상세 필터 ▾ / 2줄: 검색창 + 검색 버튼
+   목록 헤더: 좌측 48명, 우측 리스트뷰 · 그리드뷰 · 추천순 ▾ */
+@media (max-width: 767px) {
+  body[data-page="people"] .mob-filter-bar {
+    margin-top: 0;
+    margin-bottom: 8px;
+  }
+  /* 모든 분야 · 상세 필터 가로 2단 동일 폭 */
+  body[data-page="people"] .mob-filter-bar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  body[data-page="people"] .mob-filter-bar .mob-pick-btn--compact {
+    width: 100%;
+  }
+  body[data-page="people"] .mob-search-row .gosearch,
+  body[data-page="people"] .mob-search-row .gosearch-go,
+  body[data-page="people"] .page-head#directory .head-tools .mob-sort-btn,
+  body[data-page="people"] .mob-filter-bar .mob-pick-btn {
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    box-sizing: border-box;
+  }
+  /* 검색창과 검색 버튼을 나란한 두 상자로: 폼 테두리는 입력 상자만, 버튼은 바깥 우측 같은 높이 */
+  body[data-page="people"] .mob-search-row .gosearch {
+    display: contents;
+  }
+  body[data-page="people"] .mob-search-row {
+    display: grid !important;
+    grid-template-columns: 16px minmax(0, 1fr) auto auto auto;
+    align-items: center;
+    column-gap: 6px;
+    row-gap: 0;
+  }
+  body[data-page="people"] .mob-search-row .gosearch > svg {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    position: relative;
+    z-index: 1;
+    margin-right: -2px;
+  }
+  body[data-page="people"] .mob-search-row .gosearch > input {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    width: 100%;
+    height: 42px !important;
+    box-sizing: border-box;
+    padding: 0 8px 0 30px;
+    border: 1px solid var(--line, #d4d4d8);
+    border-radius: 10px;
+    background: var(--bg, #ffffff);
+  }
+  body[data-page="people"] .mob-search-row .gosearch > .clear {
+    grid-column: 3;
+    grid-row: 1;
+    position: relative;
+    z-index: 1;
+  }
+  body[data-page="people"] .mob-search-row .gosearch .gosearch-go {
+    display: inline-flex !important;
+    grid-column: 5;
+    grid-row: 1;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    padding: 0 16px;
+    border-radius: 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  /* 목록 헤더 우측: 리스트뷰 · 그리드뷰 · 추천순 ▾ */
+  body[data-page="people"] .page-head#directory .head-tools .mob-sort-btn {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 120px;
+    margin-left: 4px;
+    padding: 0 10px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    gap: 4px;
+  }
+  body[data-page="people"] .page-head#directory .head-tools .viewtoggle {
+    margin-left: auto;
+  }
+  body[data-page="people"] .page-head#directory .viewtoggle button {
+    height: 36px;
+    min-height: 36px;
+  }
+}
+@media (max-width: 359px) {
+  body[data-page="people"] .page-head#directory .head-tools {
+    gap: 6px;
+  }
+  body[data-page="people"] .page-head#directory .head-tools .mob-sort-btn {
+    padding: 0 8px;
+  }
+}
+
+/* 데스크톱: 대분류(분야 칩) → 검색창+검색 버튼, 목록 헤더 좌측 건수 */
+@media (min-width: 768px) {
+  body[data-page="people"] .hero-band > .mob-filter-bar { display: none; }
+  body[data-page="people"] .hero-band #hero-cats { order: 4; }
+  body[data-page="people"] .hero-band .mob-search-row { order: 5; }
+  body[data-page="people"] .hero-band #search-hint { order: 6; }
+  body[data-page="people"] .page-head#directory > div:first-child { display: none; }
+  body[data-page="people"] .page-head#directory {
+    align-items: center;
+  }
+  body[data-page="people"] .page-head#directory .head-tools {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  body[data-page="people"] .page-head#directory .mob-dir-count {
+    display: inline-block;
+    margin-right: auto;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    color: var(--ink, #111111);
+    font-variant-numeric: tabular-nums;
+  }
+  body[data-page="people"] .results-head {
+    display: none;
+  }
+}
+@media (min-width: 901px) {
+  body[data-page="people"] .page-head#directory .mob-dir-count {
+    margin-left: calc(212px + clamp(24px, 4vw, 64px));
+  }
+}
+body[data-page="people"] #directory .head-tools > #count-note { display: none; }
+@media (min-width: 768px) {
+  body[data-page="people"] #directory .head-tools > #count-note {
+    display: inline;
+    margin-left: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--muted, #52525b);
+    white-space: nowrap;
+  }
+  body[data-page="people"] #directory .head-tools > #count-note:empty { display: none; }
+}
