@@ -751,6 +751,24 @@ function setSearchLoading(on) {
   if (btn) btnLoading(btn, on);
 }
 
+/* 년생은 이름 우측(1행)에 따로 보이므로, 설명(2행)에 섞인 같은 출생연도 표기는 걷어낸다.
+   예) '대한민국의 배우 (1994년 출생)' → '대한민국의 배우', '대한민국의 1996년생 배우' → '대한민국의 배우'.
+   작고하신 분의 생몰 기간 '(1929–2015)'이나 다른 연도(수상·졸업 등)는 설명의 일부라 그대로 둔다. */
+function stripBirthYear(role, year) {
+  let text = String(role || '').trim();
+  if (!text || !/^\d{3,4}$/.test(year)) return text;
+  const y = year;
+  text = text
+    .replace(new RegExp('\\s*[\uFF08(]\\s*' + y + '\\s*\ub144?\\s*(?:\uc0dd|\ucd9c\uc0dd)?\\s*[~\uFF5E]?\\s*[\uFF09)]'), '')
+    .replace(new RegExp('(?:^|\\s)' + y + '\\s*\ub144\uc5d0\\s*\ud0dc\uc5b4\ub09c\\s*'), ' ')
+    .replace(new RegExp('(?:^|\\s)' + y + '\\s*\ub144\uc0dd(?=\\s|$)'), ' ')
+    .replace(new RegExp('\\s*[\u00B7\u30FB]\\s*' + y + '\\s*\ub144\uc0dd\\s*$'), '')
+    .replace(/\s{2,}/g, ' ')
+    .replace(/^[\s\u00B7\u30FB,，]+|[\s\u00B7\u30FB,，]+$/g, '')
+    .trim();
+  return text;
+}
+
 function renderRow(item, watched) {
   const li = element('li', null, 'row ' + categoryClass(item.category));
   const photo = link(null, profileURL(item.id), 'photo');
@@ -765,9 +783,13 @@ function renderRow(item, watched) {
     photo.append(img);
   }
   const who = element('div', null, 'who');
+  const nameLine = element('span', null, 'nm-line');
   const name = link(item.name, profileURL(item.id), 'nm');
-  who.append(name);
-  const identity = [item.role, item.org, item.year && item.year + '년생'].filter(Boolean);
+  nameLine.append(name);
+  const birthYear = String(item.year || '').trim();
+  if (/^\d{3,4}$/.test(birthYear)) nameLine.append(element('span', birthYear + '년생', 'born'));
+  who.append(nameLine);
+  const identity = [stripBirthYear(item.role, birthYear), item.org].map((v) => String(v || '').trim()).filter(Boolean);
   if (identity.length) who.append(element('span', [...new Set(identity)].join(' · '), 'role'));
   const category = element('span', item.category_kr || '인물', 'cat');
   const edu = element('span', item.edu || '학력 미등록', 'meta edu' + (item.edu ? '' : ' na'));
