@@ -486,6 +486,14 @@ def apply_wikidata_facts(profiles, aliases):
             periods = {row[0]: [row[1], row[2]] for row in rec.get("edu", []) if row[1] or row[2]}
             if periods:
                 profile["edu_periods"] = periods
+            # 위키데이터 학력(P69)에만 있는 학교가 목록에서 빠지던 문제(네타냐후의 MIT 학부 1972~1975):
+            # 기간만 남고 학교 이름이 목록에 없으면 화면이 그 줄을 그리지 못한다. 학교 단위로 합친다.
+            wd_schools = [str(row[0]) for row in rec.get("edu", []) if row and row[0]]
+            if wd_schools:
+                merged_edu = merge_educations(profile, wd_schools)
+                if merged_edu != (profile.get("educations") or []):
+                    profile["educations"] = merged_edu
+                    remap_edu_periods(profile, merged_edu)
             if rec.get("rel"):
                 relatives = []
                 for kind, qid, name in rec["rel"]:
