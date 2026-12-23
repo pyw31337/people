@@ -332,8 +332,9 @@ async function careerSection(person) {
 
 const SCHOOL_LEVEL = (name) => /(초등학교|국민학교|보통학교|elementary|primary school)/i.test(name) ? '초등학교'
   : /(중학교|junior high|middle school)/i.test(name) ? '중학교'
-  : /(고등학교|검정고시|high school|secondary school|preparatory|grammar school|gymnasium|lyc[eé]e|\bacademy\b)/i.test(name) ? '고등학교'
-  : /(대학원|석사|박사|graduate|school of (management|business|law|medicine|public|government|international)|business school|law school|medical school|\bMBA\b)/i.test(name) ? '대학원'
+  : /(고등학교|검정고시|high school|secondary school|preparatory|grammar school|gymnasium|lyc[eé]e)/i.test(name) ? '고등학교'
+  : /(대학원|석사|박사|\bgraduate|school of (management|business|law|medicine|public|government|international)|business school|law school|medical school|\bMBA\b)/i.test(name) ? '대학원'
+  : /\bacademy\b/i.test(name) ? ''   // 사관학교·예술학교·정부 연수원·고등학교가 모두 Academy 라 이름만으로 학제를 가릴 수 없다
   : '대학교';
 /* 기간은 [시작, 끝] 자리를 지킨다. 한쪽만 있을 때 비어 있는 쪽을 ‘현재’로 채우지 않는다(위키데이터는 졸업 연도만 있는 경우가 많다). */
 const spanText = (span, current) => {
@@ -357,7 +358,7 @@ function educationSection(person) {
   })).filter((row) => row.span || row.estimated);
   if (!rows.length) return null;
   const html = '<div class="rows">' + rows.map((row) => `<div class="arow"><time>${esc(spanText(row.span))}${row.estimated ? ' <small>(추산)</small>' : ''}</time>` +
-    `<span class="arow-t">${esc(row.name)}</span><span class="arow-p">${esc(SCHOOL_LEVEL(row.name))}${row.estimated ? ' · 학제 추산' : ''}</span></div>`).join('') + '</div>' +
+    `<span class="arow-t">${esc(row.name)}</span><span class="arow-p">${esc([SCHOOL_LEVEL(row.name), row.estimated && '학제 추산'].filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>' +
     '<p class="src">ⓘ 초·중·고 기간은 출생연도와 대한민국 학제(만 6세 다음 해 3월 입학, 초 6년·중 3년·고 3년)로 계산한 추산입니다. ' +
     '대학·대학원은 재수·삼수 등 변수가 있어 원문에 기간이 있을 때만 표시합니다.</p>';
   return { id: 's-education', title: '학력', icon: 'school', count: rows.length + '곳', html };
