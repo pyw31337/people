@@ -121,7 +121,8 @@ header.top .lauth-btn::after {
   .lp-brand .brand-sym { margin-right: 6px; }
   .lp-head-in { gap: 4px; }
   .lp-head-in > .lauth-slot { gap: 0; }
-  .lp-head .lauth-btn, header.top .lauth-btn { min-width: 40px; padding: 0 4px; }
+  /* 원형 아이콘 버튼은 좁은 화면에서도 1:1 정원 유지 */
+  .lp-head .lauth-btn, header.top .lauth-btn { min-width: 44px; width: 44px; height: 44px; aspect-ratio: 1 / 1; flex-shrink: 0; padding: 0; }
 }
 
 @media (max-width: 719px) { .lp-brand { min-height: 40px; display: inline-flex; align-items: center; } }
