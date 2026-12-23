@@ -1,8 +1,8 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-23T09:09:02.766034+09:00",
-  "total_people": 120291,
-  "with_photo_count": 9973,
+  "generated_at": "2026-12-24T00:34:50.178861+09:00",
+  "total_people": 120297,
+  "with_photo_count": 9975,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
   "domain_breakdown": {
@@ -10,14 +10,14 @@
     "showrunners_pds": 1935,
     "culture": 14668,
     "broadcasters_mcs": 1439,
-    "politics_policy": 18514,
+    "politics_policy": 18515,
     "science_nobel": 680,
     "corporate": 3342,
     "medical_professionals": 1468,
     "public": 47558,
     "political": 20120,
-    "sports": 2979,
-    "science": 2626,
+    "sports": 2982,
+    "science": 2628,
     "legal": 2156,
     "business": 1030,
     "academic": 189,
@@ -28,7 +28,7 @@
   "alumni_clusters": [
     {
       "cluster": "서울대학교",
-      "count": 1379,
+      "count": 1381,
       "members": [
         {
           "id": "wd-Q16090635",
@@ -234,7 +234,7 @@
     },
     {
       "cluster": "고려대학교",
-      "count": 1001,
+      "count": 1002,
       "members": [
         {
           "id": "wd-Q24856316",
@@ -11357,6 +11357,212 @@
       ]
     },
     {
+      "cluster": "부산고등학교",
+      "count": 64,
+      "members": [
+        {
+          "id": "wd-Q16174705",
+          "name": "박성훈",
+          "category": "business",
+          "role": "사업가",
+          "org": "국민의힘",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q489797",
+          "name": "추신수",
+          "category": "sports",
+          "role": "야구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Choo_Shin-Soo.jpg?width=320"
+        },
+        {
+          "id": "wd-Q40974810",
+          "name": "김명수",
+          "category": "legal",
+          "role": "판사",
+          "org": "민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Myeong-soo_official_portrait_%28cropped%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q487885",
+          "name": "진갑용",
+          "category": "public",
+          "role": "야구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q7560570",
+          "name": "손아섭",
+          "category": "sports",
+          "role": "프로야구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2012_Son_A-Seob.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12615929",
+          "name": "정의화",
+          "category": "medical_professionals",
+          "role": "의사, 정치인",
+          "org": "한양대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Ui-Hua_2014_in_CFAU.jpg?width=320"
+        },
+        {
+          "id": "wd-Q489485",
+          "name": "조갑제",
+          "category": "writers_screenplay",
+          "role": "언론인, 작가",
+          "org": "숭실대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A1%B0%EA%B0%91%EC%A0%9C.jpg?width=320"
+        },
+        {
+          "id": "wd-Q483348",
+          "name": "차승 백",
+          "category": "sports",
+          "role": "야구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cha_Seung_Baek_2008.jpg?width=320"
+        },
+        {
+          "id": "wd-Q16180037",
+          "name": "김진재",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "한나라당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q623750",
+          "name": "전병두",
+          "category": "public",
+          "role": "야구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Byung-Doo_Jun_2010_%282%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q50809772",
+          "name": "강성태",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "자유당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12588654",
+          "name": "김종대",
+          "category": "legal",
+          "role": "판사",
+          "org": "정의당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q48315800",
+          "name": "박능후",
+          "category": "politics_policy",
+          "role": "공무원, 정치인",
+          "org": "경기대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Neung-hoo%2C_MInister_of_Health_and_Welfare.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12587649",
+          "name": "김석준 (1957년)",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "부산대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Gim_Seokjun_in_2018.jpg?width=320"
+        },
+        {
+          "id": "wd-Q6409469",
+          "name": "김태군",
+          "category": "sports",
+          "role": "야구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16080918",
+          "name": "노인환",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "민주자유당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12597033",
+          "name": "박재완",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "성균관대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/20110701_Jaewan_Bakh.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12605536",
+          "name": "안경률",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "한나라당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q8018573",
+          "name": "장원준",
+          "category": "sports",
+          "role": "프로야구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2016_10_04_%EB%8B%A8%EC%83%81%EC%9D%B8%EC%82%AC_1_%EC%9E%A5%EC%9B%90%EC%A4%80.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12615928",
+          "name": "정의윤",
+          "category": "public",
+          "role": "야구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16097934",
+          "name": "정현",
+          "category": "public",
+          "role": "야구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q10855113",
+          "name": "강경식",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "한국국민당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q18730925",
+          "name": "김신",
+          "category": "legal",
+          "role": "변호사",
+          "org": "유신정우회",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12589580",
+          "name": "나성린",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "한양대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q28700409",
+          "name": "박진구",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "민주정의당",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "대한민국 육군보병학교",
       "count": 63,
       "members": [
@@ -11558,212 +11764,6 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "부산고등학교",
-      "count": 63,
-      "members": [
-        {
-          "id": "wd-Q16174705",
-          "name": "박성훈",
-          "category": "business",
-          "role": "사업가",
-          "org": "국민의힘",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q489797",
-          "name": "추신수",
-          "category": "sports",
-          "role": "야구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Choo_Shin-Soo.jpg?width=320"
-        },
-        {
-          "id": "wd-Q40974810",
-          "name": "김명수",
-          "category": "legal",
-          "role": "판사",
-          "org": "민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Myeong-soo_official_portrait_%28cropped%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q487885",
-          "name": "진갑용",
-          "category": "public",
-          "role": "야구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q7560570",
-          "name": "손아섭",
-          "category": "sports",
-          "role": "프로야구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2012_Son_A-Seob.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12615929",
-          "name": "정의화",
-          "category": "medical_professionals",
-          "role": "의사, 정치인",
-          "org": "한양대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chung_Ui-Hua_2014_in_CFAU.jpg?width=320"
-        },
-        {
-          "id": "wd-Q489485",
-          "name": "조갑제",
-          "category": "writers_screenplay",
-          "role": "언론인, 작가",
-          "org": "숭실대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A1%B0%EA%B0%91%EC%A0%9C.jpg?width=320"
-        },
-        {
-          "id": "wd-Q483348",
-          "name": "차승 백",
-          "category": "sports",
-          "role": "야구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cha_Seung_Baek_2008.jpg?width=320"
-        },
-        {
-          "id": "wd-Q16180037",
-          "name": "김진재",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "한나라당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q623750",
-          "name": "전병두",
-          "category": "public",
-          "role": "야구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Byung-Doo_Jun_2010_%282%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q50809772",
-          "name": "강성태",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "자유당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12588654",
-          "name": "김종대",
-          "category": "legal",
-          "role": "판사",
-          "org": "정의당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q48315800",
-          "name": "박능후",
-          "category": "politics_policy",
-          "role": "공무원, 정치인",
-          "org": "경기대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Neung-hoo%2C_MInister_of_Health_and_Welfare.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12587649",
-          "name": "김석준 (1957년)",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "부산대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Gim_Seokjun_in_2018.jpg?width=320"
-        },
-        {
-          "id": "wd-Q6409469",
-          "name": "김태군",
-          "category": "sports",
-          "role": "야구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16080918",
-          "name": "노인환",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주자유당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12597033",
-          "name": "박재완",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "성균관대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/20110701_Jaewan_Bakh.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12605536",
-          "name": "안경률",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "한나라당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q8018573",
-          "name": "장원준",
-          "category": "sports",
-          "role": "프로야구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2016_10_04_%EB%8B%A8%EC%83%81%EC%9D%B8%EC%82%AC_1_%EC%9E%A5%EC%9B%90%EC%A4%80.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12615928",
-          "name": "정의윤",
-          "category": "public",
-          "role": "야구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16097934",
-          "name": "정현",
-          "category": "public",
-          "role": "야구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q10855113",
-          "name": "강경식",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "한국국민당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q18730925",
-          "name": "김신",
-          "category": "legal",
-          "role": "변호사",
-          "org": "유신정우회",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12589580",
-          "name": "나성린",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "한양대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q28700409",
-          "name": "박진구",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주정의당",
           "photo": ""
         }
       ]
@@ -13211,6 +13211,212 @@
       ]
     },
     {
+      "cluster": "위스콘신 대학교 매디슨",
+      "count": 54,
+      "members": [
+        {
+          "id": "wd-Q43179",
+          "name": "엘런 존슨설리프",
+          "category": "corporate",
+          "role": "글로벌 인물",
+          "org": "씨티은행, HSBC",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/12_6_2022_Breaking_the_Barriers_of_Entry_for_Women_Leaders_in_Africa_%2852577486307%29_%28Ellen_Johnson-Sirleaf%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q48259",
+          "name": "딕 체니",
+          "category": "corporate",
+          "role": "사업가, 부대표",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Dick_Cheney.jpg?width=320"
+        },
+        {
+          "id": "wd-Q60108",
+          "name": "귄터 블로벨",
+          "category": "medical_professionals",
+          "role": "생화학자, 의사",
+          "org": "록펠러 대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Gunter_Blobel_2008_1.JPG?width=320"
+        },
+        {
+          "id": "wd-Q42297483",
+          "name": "Hary Gunarto",
+          "category": "medical_professionals",
+          "role": "글로벌 인물",
+          "org": "리츠메이칸 아시아 태평양 대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hary_Gunarto.jpg?width=320"
+        },
+        {
+          "id": "wd-Q77126",
+          "name": "에르빈 네어",
+          "category": "medical_professionals",
+          "role": "biophysicist, 대학 교수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Erwin_neher_2007_lindau.jpg?width=320"
+        },
+        {
+          "id": "wd-Q218823",
+          "name": "조슈아 레더버그",
+          "category": "medical_professionals",
+          "role": "유전학자, 분자생물학자",
+          "org": "위스콘신 대학교 매디슨, 록펠러 대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Joshua_Lederberg_crop.jpg?width=320"
+        },
+        {
+          "id": "wd-Q237499",
+          "name": "에드워드 로리 테이텀",
+          "category": "medical_professionals",
+          "role": "생화학자, 유전학자",
+          "org": "록펠러 대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Edward_Lawrie_Tatum.jpg?width=320"
+        },
+        {
+          "id": "wd-Q232441",
+          "name": "로렐 클라크",
+          "category": "medical_professionals",
+          "role": "장교, 의사",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Laurel_Clark%2C_NASA_photo_portrait_in_blue_suit.jpg?width=320"
+        },
+        {
+          "id": "wd-Q90819592",
+          "name": "강선우",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "사우스다코타 주립 대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q62890",
+          "name": "진 암달",
+          "category": "corporate",
+          "role": "사업가",
+          "org": "IBM",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Amdahl_march_13_2008.jpg?width=320"
+        },
+        {
+          "id": "wd-Q78608",
+          "name": "Carl Djerassi",
+          "category": "writers_screenplay",
+          "role": "대학 교수, SF 작가",
+          "org": "BASF Schweiz AG",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Carl_Djerassi_HD2004_at_podium_crop.JPG?width=320"
+        },
+        {
+          "id": "wd-Q983493",
+          "name": "레이먼드 다매디언",
+          "category": "medical_professionals",
+          "role": "의사, biophysicist",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Raymond_Damadian.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12609867",
+          "name": "유승민",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "한림대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoo_Seong-min_in_Gangneung_%28Cropped%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q5103931",
+          "name": "최경환",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "고려대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Choi_Kyoung-hwan_2014.jpg?width=320"
+        },
+        {
+          "id": "wd-Q130857765",
+          "name": "김성곤",
+          "category": "science",
+          "role": "연구원",
+          "org": "서울과학기술대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q29348873",
+          "name": "윤덕민",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yun_Duk-min_20220725.jpg?width=320"
+        },
+        {
+          "id": "wd-Q16091444",
+          "name": "장병완",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "조선대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16209384",
+          "name": "Jeremy Fischer",
+          "category": "sports",
+          "role": "육상 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2013_World_Championships_in_Athletics_%28August%2C_10%29_by_Dmitry_Rozhkov_52.jpg?width=320"
+        },
+        {
+          "id": "wd-Q16181859",
+          "name": "안종범",
+          "category": "politics_policy",
+          "role": "정치인, 경제학자",
+          "org": "성균관대학교, 대우경제연구소",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16176624",
+          "name": "이만우",
+          "category": "politics_policy",
+          "role": "정치인, 경제학자",
+          "org": "숭실대학교, 고려대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12582926",
+          "name": "강석훈",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "성신여자대학교, 대우경제연구소",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12583099",
+          "name": "강준만",
+          "category": "broadcasters_mcs",
+          "role": "언론인, 정치학자",
+          "org": "전북대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q103203605",
+          "name": "김기섭",
+          "category": "business",
+          "role": "기술자, 기업가",
+          "org": "시놉시스, 삼성전자",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q52371288",
+          "name": "박현선",
+          "category": "science",
+          "role": "연구원",
+          "org": "포항공과대학교, 서울대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q5103366",
+          "name": "조전혁",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "인천대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cho_JeonHyeok_portrait.jpg?width=320"
+        }
+      ]
+    },
+    {
       "cluster": "대전고등학교",
       "count": 54,
       "members": [
@@ -13413,212 +13619,6 @@
           "role": "정치인",
           "org": "한남대학교",
           "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "위스콘신 대학교 매디슨",
-      "count": 53,
-      "members": [
-        {
-          "id": "wd-Q43179",
-          "name": "엘런 존슨설리프",
-          "category": "corporate",
-          "role": "글로벌 인물",
-          "org": "씨티은행, HSBC",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/12_6_2022_Breaking_the_Barriers_of_Entry_for_Women_Leaders_in_Africa_%2852577486307%29_%28Ellen_Johnson-Sirleaf%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q48259",
-          "name": "딕 체니",
-          "category": "corporate",
-          "role": "사업가, 부대표",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Dick_Cheney.jpg?width=320"
-        },
-        {
-          "id": "wd-Q60108",
-          "name": "귄터 블로벨",
-          "category": "medical_professionals",
-          "role": "생화학자, 의사",
-          "org": "록펠러 대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Gunter_Blobel_2008_1.JPG?width=320"
-        },
-        {
-          "id": "wd-Q42297483",
-          "name": "Hary Gunarto",
-          "category": "medical_professionals",
-          "role": "글로벌 인물",
-          "org": "리츠메이칸 아시아 태평양 대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Hary_Gunarto.jpg?width=320"
-        },
-        {
-          "id": "wd-Q77126",
-          "name": "에르빈 네어",
-          "category": "medical_professionals",
-          "role": "biophysicist, 대학 교수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Erwin_neher_2007_lindau.jpg?width=320"
-        },
-        {
-          "id": "wd-Q218823",
-          "name": "조슈아 레더버그",
-          "category": "medical_professionals",
-          "role": "유전학자, 분자생물학자",
-          "org": "위스콘신 대학교 매디슨, 록펠러 대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Joshua_Lederberg_crop.jpg?width=320"
-        },
-        {
-          "id": "wd-Q237499",
-          "name": "에드워드 로리 테이텀",
-          "category": "medical_professionals",
-          "role": "생화학자, 유전학자",
-          "org": "록펠러 대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Edward_Lawrie_Tatum.jpg?width=320"
-        },
-        {
-          "id": "wd-Q232441",
-          "name": "로렐 클라크",
-          "category": "medical_professionals",
-          "role": "장교, 의사",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Laurel_Clark%2C_NASA_photo_portrait_in_blue_suit.jpg?width=320"
-        },
-        {
-          "id": "wd-Q90819592",
-          "name": "강선우",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "사우스다코타 주립 대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q62890",
-          "name": "진 암달",
-          "category": "corporate",
-          "role": "사업가",
-          "org": "IBM",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Amdahl_march_13_2008.jpg?width=320"
-        },
-        {
-          "id": "wd-Q78608",
-          "name": "Carl Djerassi",
-          "category": "writers_screenplay",
-          "role": "대학 교수, SF 작가",
-          "org": "BASF Schweiz AG",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Carl_Djerassi_HD2004_at_podium_crop.JPG?width=320"
-        },
-        {
-          "id": "wd-Q983493",
-          "name": "레이먼드 다매디언",
-          "category": "medical_professionals",
-          "role": "의사, biophysicist",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Raymond_Damadian.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12609867",
-          "name": "유승민",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "한림대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoo_Seong-min_in_Gangneung_%28Cropped%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q5103931",
-          "name": "최경환",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "고려대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Choi_Kyoung-hwan_2014.jpg?width=320"
-        },
-        {
-          "id": "wd-Q130857765",
-          "name": "김성곤",
-          "category": "science",
-          "role": "연구원",
-          "org": "서울과학기술대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q29348873",
-          "name": "윤덕민",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yun_Duk-min_20220725.jpg?width=320"
-        },
-        {
-          "id": "wd-Q16091444",
-          "name": "장병완",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "조선대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16209384",
-          "name": "Jeremy Fischer",
-          "category": "sports",
-          "role": "육상 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2013_World_Championships_in_Athletics_%28August%2C_10%29_by_Dmitry_Rozhkov_52.jpg?width=320"
-        },
-        {
-          "id": "wd-Q16181859",
-          "name": "안종범",
-          "category": "politics_policy",
-          "role": "정치인, 경제학자",
-          "org": "성균관대학교, 대우경제연구소",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16176624",
-          "name": "이만우",
-          "category": "politics_policy",
-          "role": "정치인, 경제학자",
-          "org": "숭실대학교, 고려대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12582926",
-          "name": "강석훈",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "성신여자대학교, 대우경제연구소",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12583099",
-          "name": "강준만",
-          "category": "broadcasters_mcs",
-          "role": "언론인, 정치학자",
-          "org": "전북대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q103203605",
-          "name": "김기섭",
-          "category": "business",
-          "role": "기술자, 기업가",
-          "org": "시놉시스, 삼성전자",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q52371288",
-          "name": "박현선",
-          "category": "science",
-          "role": "연구원",
-          "org": "포항공과대학교, 서울대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q5103366",
-          "name": "조전혁",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "인천대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cho_JeonHyeok_portrait.jpg?width=320"
         }
       ]
     },
@@ -44735,6 +44735,108 @@
       ]
     },
     {
+      "cluster": "인천대건고등학교",
+      "count": 12,
+      "members": [
+        {
+          "id": "wd-Q36346274",
+          "name": "정우영",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "인천지법",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B8%EA%B0%80_%ED%97%B7%EA%B0%88%EB%A6%AC%EB%8A%94_%EC%A0%95%EC%9A%B0%EC%98%81%EC%9D%B4_%EB%B0%9D%ED%9E%88%EB%8A%94_%EC%9D%B4%EA%B0%95%EC%9D%B8%EA%B3%BC%EC%9D%98_%ED%98%B8%ED%9D%A1.jpg?width=320"
+        },
+        {
+          "id": "wd-Q28970570",
+          "name": "김진야",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/241110_FC_%EC%84%9C%EC%9A%B8_vs_%EC%9A%B8%EC%82%B0_%28%EA%B9%80%EC%A7%84%EC%95%BC%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12618263",
+          "name": "진성욱",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/240316_FC_%EC%84%9C%EC%9A%B8_vs_%EC%A0%9C%EC%A3%BC_%28%EC%A7%84%EC%84%B1%EC%9A%B1%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q108193090",
+          "name": "이호재",
+          "category": "public",
+          "role": "축구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/251018_FC_%EC%84%9C%EC%9A%B8_vs_%ED%8F%AC%ED%95%AD_%28%EC%9D%B4%ED%98%B8%EC%9E%AC%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q31179937",
+          "name": "박명수",
+          "category": "public",
+          "role": "축구 선수",
+          "org": "국민의힘",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16070308",
+          "name": "이정빈",
+          "category": "public",
+          "role": "축구 선수",
+          "org": "민주한국당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/241019_%EB%B6%80%EC%B2%9C_FC_1995_vs_%EC%88%98%EC%9B%90_%28%EC%9D%B4%EC%A0%95%EB%B9%88%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q85011638",
+          "name": "구본철",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q50383307",
+          "name": "김보섭",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q88724460",
+          "name": "민성준",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/261107_%EC%84%9C%EC%9A%B8_%EC%9D%B4%EB%9E%9C%EB%93%9C_vs_%EC%A0%84%EB%82%A8_%EB%93%9C%EB%9E%98%EA%B3%A4%EC%A6%88_%28%EB%AF%BC%EC%84%B1%EC%A4%80%29_3.jpg?width=320"
+        },
+        {
+          "id": "wd-Q93740502",
+          "name": "이준석",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q24856369",
+          "name": "이태희",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q112022692",
+          "name": "천성훈",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/260322_FC_%EC%84%9C%EC%9A%B8_vs_%EA%B4%91%EC%A3%BC_%28%EC%B2%9C%EC%84%B1%ED%9B%88%29.jpg?width=320"
+        }
+      ]
+    },
+    {
       "cluster": "국립전통예술고등학교",
       "count": 12,
       "members": [
@@ -47377,100 +47479,6 @@
       ]
     },
     {
-      "cluster": "인천대건고등학교",
-      "count": 11,
-      "members": [
-        {
-          "id": "wd-Q36346274",
-          "name": "정우영",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "인천지법",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B8%EA%B0%80_%ED%97%B7%EA%B0%88%EB%A6%AC%EB%8A%94_%EC%A0%95%EC%9A%B0%EC%98%81%EC%9D%B4_%EB%B0%9D%ED%9E%88%EB%8A%94_%EC%9D%B4%EA%B0%95%EC%9D%B8%EA%B3%BC%EC%9D%98_%ED%98%B8%ED%9D%A1.jpg?width=320"
-        },
-        {
-          "id": "wd-Q28970570",
-          "name": "김진야",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/241110_FC_%EC%84%9C%EC%9A%B8_vs_%EC%9A%B8%EC%82%B0_%28%EA%B9%80%EC%A7%84%EC%95%BC%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12618263",
-          "name": "진성욱",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/240316_FC_%EC%84%9C%EC%9A%B8_vs_%EC%A0%9C%EC%A3%BC_%28%EC%A7%84%EC%84%B1%EC%9A%B1%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q108193090",
-          "name": "이호재",
-          "category": "public",
-          "role": "축구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/251018_FC_%EC%84%9C%EC%9A%B8_vs_%ED%8F%AC%ED%95%AD_%28%EC%9D%B4%ED%98%B8%EC%9E%AC%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q31179937",
-          "name": "박명수",
-          "category": "public",
-          "role": "축구 선수",
-          "org": "국민의힘",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16070308",
-          "name": "이정빈",
-          "category": "public",
-          "role": "축구 선수",
-          "org": "민주한국당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/241019_%EB%B6%80%EC%B2%9C_FC_1995_vs_%EC%88%98%EC%9B%90_%28%EC%9D%B4%EC%A0%95%EB%B9%88%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q85011638",
-          "name": "구본철",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q50383307",
-          "name": "김보섭",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q93740502",
-          "name": "이준석",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q24856369",
-          "name": "이태희",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q112022692",
-          "name": "천성훈",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/260322_FC_%EC%84%9C%EC%9A%B8_vs_%EA%B4%91%EC%A3%BC_%28%EC%B2%9C%EC%84%B1%ED%9B%88%29.jpg?width=320"
-        }
-      ]
-    },
-    {
       "cluster": "휘문중학교",
       "count": 11,
       "members": [
@@ -49348,7 +49356,7 @@
     },
     {
       "cluster": "대한민국",
-      "count": 2569,
+      "count": 2570,
       "members": [
         {
           "id": "wd-Q22773838",
@@ -49554,7 +49562,7 @@
     },
     {
       "cluster": "부산광역시",
-      "count": 993,
+      "count": 994,
       "members": [
         {
           "id": "wd-Q22338877",
@@ -65467,6 +65475,172 @@
       ]
     },
     {
+      "cluster": "광명시",
+      "count": 20,
+      "members": [
+        {
+          "id": "wd-Q494692",
+          "name": "온유",
+          "category": "culture",
+          "role": "가수, 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Onew_for_Marie_Claire_Magazine_August_Issue_2021_03.png?width=320"
+        },
+        {
+          "id": "wd-Q62089249",
+          "name": "조이현",
+          "category": "culture",
+          "role": "배우, 텔레비전 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cho_Yi-hyun_%EC%A1%B0%EC%9D%B4%ED%98%84_October_2023.png?width=320"
+        },
+        {
+          "id": "wd-Q26710986",
+          "name": "유연정",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/170617_%EC%9C%A0%EC%97%B0%EC%A0%95_%EB%AF%B8%EB%8B%88%ED%8C%AC%EB%AF%B8%ED%8C%85_%285%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q26710970",
+          "name": "한혜리",
+          "category": "culture",
+          "role": "가수, 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/160605_%EC%98%AC%EB%A7%9D%EC%A1%B8%EB%A7%9D_%ED%99%8D%EB%8C%80_%EB%B2%84%EC%8A%A4%ED%82%B9_Happy_Things_%EC%A7%81%EC%BA%A0_%ED%95%9C%ED%98%9C%EB%A6%AC_Focus_Ver.jpg?width=320"
+        },
+        {
+          "id": "wd-Q7759108",
+          "name": "더콰이엇",
+          "category": "showrunners_pds",
+          "role": "음악 프로듀서, 작곡가",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/180801_%EB%B6%80%EC%82%B0%EB%B0%94%EB%8B%A4%EC%B6%95%EC%A0%9C_%EB%8D%94%EC%BD%B0%EC%9D%B4%EC%97%87_4.jpg?width=320"
+        },
+        {
+          "id": "wd-Q1811788",
+          "name": "이동근",
+          "category": "sports",
+          "role": "배드민턴 선수, Olympic competitor",
+          "org": "민주당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q23994976",
+          "name": "최배영",
+          "category": "culture",
+          "role": "배우, 영화 배우",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q485391",
+          "name": "KCM",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B0%80%EC%88%98_KCM.jpg?width=320"
+        },
+        {
+          "id": "wd-Q47672191",
+          "name": "문희",
+          "category": "culture",
+          "role": "가수, 텔레비전 배우",
+          "org": "한나라당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/170204_%EB%B3%B4%EB%84%88%EC%8A%A4%EB%B2%A0%EC%9D%B4%EB%B9%84_-_%EC%9D%8C%EC%95%85%EC%A4%91%EC%8B%AC_%ED%8C%AC%EB%AF%B8%ED%8C%85_Bonusbaby_-_Music_Core_fanmeeting_%2815P%29_%288%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q105718407",
+          "name": "선우",
+          "category": "culture",
+          "role": "가수, 무용가",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/SUNOO_%28ENHYPEN%29_220624.jpg?width=320"
+        },
+        {
+          "id": "wd-Q65115364",
+          "name": "최은영",
+          "category": "writers_screenplay",
+          "role": "소설가",
+          "org": "더불어민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Choi_Eunyoung.jpg?width=320"
+        },
+        {
+          "id": "wd-Q110268956",
+          "name": "비오",
+          "category": "public",
+          "role": "래퍼",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/20211226%E2%80%94Be%27O%2C_interview%2C_Marie_Claire_Korea_%2800m11s%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q7967507",
+          "name": "왕정현",
+          "category": "showrunners_pds",
+          "role": "축구 선수, 축구 감독",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q24450440",
+          "name": "이승수",
+          "category": "public",
+          "role": "유도 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Leeseungsoo2016.png?width=320"
+        },
+        {
+          "id": "wd-Q115721632",
+          "name": "김용학",
+          "category": "public",
+          "role": "축구 선수",
+          "org": "한나라당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q119432541",
+          "name": "박재용",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/261107_%EC%84%9C%EC%9A%B8_%EC%9D%B4%EB%9E%9C%EB%93%9C_vs_%EC%A0%84%EB%82%A8_%EB%93%9C%EB%9E%98%EA%B3%A4%EC%A6%88_%28%EB%B0%95%EC%9E%AC%EC%9A%A9%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q30582926",
+          "name": "유주안",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q112022692",
+          "name": "천성훈",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/260322_FC_%EC%84%9C%EC%9A%B8_vs_%EA%B4%91%EC%A3%BC_%28%EC%B2%9C%EC%84%B1%ED%9B%88%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q109458314",
+          "name": "곽지혜",
+          "category": "culture",
+          "role": "배우",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q21058792",
+          "name": "송연경",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "해남군",
       "count": 20,
       "members": [
@@ -66283,164 +66457,6 @@
           "name": "임해규",
           "category": "politics_policy",
           "role": "정치인",
-          "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "광명시",
-      "count": 19,
-      "members": [
-        {
-          "id": "wd-Q494692",
-          "name": "온유",
-          "category": "culture",
-          "role": "가수, 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Onew_for_Marie_Claire_Magazine_August_Issue_2021_03.png?width=320"
-        },
-        {
-          "id": "wd-Q62089249",
-          "name": "조이현",
-          "category": "culture",
-          "role": "배우, 텔레비전 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Cho_Yi-hyun_%EC%A1%B0%EC%9D%B4%ED%98%84_October_2023.png?width=320"
-        },
-        {
-          "id": "wd-Q26710986",
-          "name": "유연정",
-          "category": "culture",
-          "role": "가수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/170617_%EC%9C%A0%EC%97%B0%EC%A0%95_%EB%AF%B8%EB%8B%88%ED%8C%AC%EB%AF%B8%ED%8C%85_%285%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q26710970",
-          "name": "한혜리",
-          "category": "culture",
-          "role": "가수, 배우",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/160605_%EC%98%AC%EB%A7%9D%EC%A1%B8%EB%A7%9D_%ED%99%8D%EB%8C%80_%EB%B2%84%EC%8A%A4%ED%82%B9_Happy_Things_%EC%A7%81%EC%BA%A0_%ED%95%9C%ED%98%9C%EB%A6%AC_Focus_Ver.jpg?width=320"
-        },
-        {
-          "id": "wd-Q7759108",
-          "name": "더콰이엇",
-          "category": "showrunners_pds",
-          "role": "음악 프로듀서, 작곡가",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/180801_%EB%B6%80%EC%82%B0%EB%B0%94%EB%8B%A4%EC%B6%95%EC%A0%9C_%EB%8D%94%EC%BD%B0%EC%9D%B4%EC%97%87_4.jpg?width=320"
-        },
-        {
-          "id": "wd-Q1811788",
-          "name": "이동근",
-          "category": "sports",
-          "role": "배드민턴 선수, Olympic competitor",
-          "org": "민주당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q23994976",
-          "name": "최배영",
-          "category": "culture",
-          "role": "배우, 영화 배우",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q485391",
-          "name": "KCM",
-          "category": "culture",
-          "role": "가수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B0%80%EC%88%98_KCM.jpg?width=320"
-        },
-        {
-          "id": "wd-Q47672191",
-          "name": "문희",
-          "category": "culture",
-          "role": "가수, 텔레비전 배우",
-          "org": "한나라당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/170204_%EB%B3%B4%EB%84%88%EC%8A%A4%EB%B2%A0%EC%9D%B4%EB%B9%84_-_%EC%9D%8C%EC%95%85%EC%A4%91%EC%8B%AC_%ED%8C%AC%EB%AF%B8%ED%8C%85_Bonusbaby_-_Music_Core_fanmeeting_%2815P%29_%288%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q105718407",
-          "name": "선우",
-          "category": "culture",
-          "role": "가수, 무용가",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/SUNOO_%28ENHYPEN%29_220624.jpg?width=320"
-        },
-        {
-          "id": "wd-Q65115364",
-          "name": "최은영",
-          "category": "writers_screenplay",
-          "role": "소설가",
-          "org": "더불어민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Choi_Eunyoung.jpg?width=320"
-        },
-        {
-          "id": "wd-Q110268956",
-          "name": "비오",
-          "category": "public",
-          "role": "래퍼",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/20211226%E2%80%94Be%27O%2C_interview%2C_Marie_Claire_Korea_%2800m11s%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q7967507",
-          "name": "왕정현",
-          "category": "showrunners_pds",
-          "role": "축구 선수, 축구 감독",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q24450440",
-          "name": "이승수",
-          "category": "public",
-          "role": "유도 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Leeseungsoo2016.png?width=320"
-        },
-        {
-          "id": "wd-Q115721632",
-          "name": "김용학",
-          "category": "public",
-          "role": "축구 선수",
-          "org": "한나라당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q30582926",
-          "name": "유주안",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q112022692",
-          "name": "천성훈",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/260322_FC_%EC%84%9C%EC%9A%B8_vs_%EA%B4%91%EC%A3%BC_%28%EC%B2%9C%EC%84%B1%ED%9B%88%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q109458314",
-          "name": "곽지혜",
-          "category": "culture",
-          "role": "배우",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q21058792",
-          "name": "송연경",
-          "category": "culture",
-          "role": "가수",
           "org": "",
           "photo": ""
         }

@@ -1,39 +1,39 @@
 {
   "kr_politicians": {
     "offset": 0,
-    "last_run": "2026-12-23T09:18:02.289301+09:00",
-    "completed_cycles": 40
+    "last_run": "2026-12-24T00:41:52.329921+09:00",
+    "completed_cycles": 41
   },
   "kr_legal": {
     "offset": 0,
-    "last_run": "2026-12-23T09:18:22.205671+09:00",
-    "completed_cycles": 48
+    "last_run": "2026-12-24T00:42:06.320702+09:00",
+    "completed_cycles": 49
   },
   "kr_business": {
     "offset": 0,
-    "last_run": "2026-12-23T09:18:41.611527+09:00",
-    "completed_cycles": 44
+    "last_run": "2026-12-24T00:42:17.800549+09:00",
+    "completed_cycles": 45
   },
   "kr_actors": {
     "offset": 0,
-    "last_run": "2026-12-23T09:20:31.885050+09:00",
-    "completed_cycles": 31
+    "last_run": "2026-12-24T00:44:02.101568+09:00",
+    "completed_cycles": 32
   },
   "kr_music": {
     "offset": 0,
-    "last_run": "2026-12-23T09:10:20.798528+09:00",
-    "completed_cycles": 35
+    "last_run": "2026-12-24T00:36:17.212844+09:00",
+    "completed_cycles": 36
   },
   "_last_run": {
-    "at": "2026-12-23T09:09:02.766034+09:00",
-    "discovered": 414,
+    "at": "2026-12-24T00:34:50.178861+09:00",
+    "discovered": 423,
     "thin_requeued": 0,
-    "written": 395,
+    "written": 401,
     "records_before": 120291,
-    "records_after": 120291,
-    "added": 0,
+    "records_after": 120297,
+    "added": 6,
     "rich_before": 35557,
-    "rich_after": 35557,
+    "rich_after": 35563,
     "domains": {
       "kr_music": {
         "seen": 6201,
@@ -54,14 +54,14 @@
         "status": "ok"
       },
       "kr_sports": {
-        "seen": 1000,
-        "queued": 0,
-        "offset": 4000,
-        "status": "error: The read operation timed out"
+        "seen": 1244,
+        "queued": 6,
+        "offset": 0,
+        "status": "ok"
       },
       "kr_science": {
-        "seen": 3407,
-        "queued": 80,
+        "seen": 3409,
+        "queued": 82,
         "offset": 0,
         "status": "ok"
       },
@@ -90,8 +90,8 @@
         "status": "error: The read operation timed out"
       },
       "kr_politicians": {
-        "seen": 5845,
-        "queued": 41,
+        "seen": 5846,
+        "queued": 42,
         "offset": 0,
         "status": "ok"
       },
@@ -445,45 +445,51 @@
       "added": 0,
       "written": 395,
       "records_after": 120291
+    },
+    {
+      "at": "2026-12-24T00:34:50.178861+09:00",
+      "added": 6,
+      "written": 401,
+      "records_after": 120297
     }
   ],
   "kr_film_tv": {
     "offset": 0,
-    "last_run": "2026-12-23T09:10:53.822998+09:00",
-    "completed_cycles": 45
+    "last_run": "2026-12-24T00:36:47.526212+09:00",
+    "completed_cycles": 46
   },
   "kr_writers": {
     "offset": 0,
-    "last_run": "2026-12-23T09:11:07.579711+09:00",
-    "completed_cycles": 45
+    "last_run": "2026-12-24T00:37:05.629078+09:00",
+    "completed_cycles": 46
   },
   "kr_sports": {
-    "offset": 4000,
-    "last_run": "2026-12-23T09:13:36.770759+09:00",
-    "completed_cycles": 11
+    "offset": 0,
+    "last_run": "2026-12-24T00:38:23.000777+09:00",
+    "completed_cycles": 12
   },
   "kr_science": {
     "offset": 0,
-    "last_run": "2026-12-23T09:14:34.024508+09:00",
-    "completed_cycles": 39
+    "last_run": "2026-12-24T00:38:58.424107+09:00",
+    "completed_cycles": 40
   },
   "kr_medical": {
     "offset": 0,
-    "completed_cycles": 46,
-    "last_run": "2026-12-23T09:14:46.926713+09:00"
+    "completed_cycles": 47,
+    "last_run": "2026-12-24T00:39:07.235072+09:00"
   },
   "kr_media": {
     "offset": 0,
-    "completed_cycles": 48,
-    "last_run": "2026-12-23T09:15:01.036244+09:00"
+    "completed_cycles": 49,
+    "last_run": "2026-12-24T00:39:21.619769+09:00"
   },
   "kr_any": {
     "offset": 0,
-    "last_run": "2026-12-23T09:16:12.928221+09:00",
-    "completed_cycles": 38
+    "last_run": "2026-12-24T00:40:16.926386+09:00",
+    "completed_cycles": 39
   },
   "global_notables": {
     "offset": 0,
-    "last_run": "2026-12-23T09:17:13.030453+09:00"
+    "last_run": "2026-12-24T00:41:17.024501+09:00"
   }
 }
