@@ -90,6 +90,40 @@ def winner_ok(profile, title, roster) -> bool:
     return any(same_birth(profile, birth) for birth in births)
 
 
+ASSEMBLY_WIN = re.compile(r"제(\d+)대 국회의원 당선")
+
+
+def general_election(term: int) -> int:
+    """제N대 국회의원 총선거가 치러진 해."""
+    return FIRST_TERM_YEAR.get(term) or 1988 + 4 * (term - 13)
+
+
+def election_years(rows) -> list:
+    """국회 자료에서 옮긴 '제N대 국회의원 당선' 줄은 연도가 1944+4N 으로 계산돼 모두 틀렸다(22대가 2032년). 그 대수의 총선 연도로 바로잡는다.
+    같은 대수의 총선 당선이 선관위 자료(선거일까지 있음)로도 있으면 그 줄만 남긴다."""
+    dated = {m[1] for row in rows if (m := re.match(r"제(\d+)대 총선 국회의원 당선", str(row[1])))}
+    out = []
+    for row in rows:
+        match = ASSEMBLY_WIN.match(str(row[1])) if str(row[5]).startswith("열린국회정보") else None
+        if match and match[1] in dated:
+            continue
+        if match:   # 재·보궐 여부는 이 자료에 없어 총선 연도임을 설명에 밝힌다
+            year = str(general_election(int(match[1])))
+            row = [year, row[1], row[2], row[3], f"제{match[1]}대 총선 {year}년 · 재·보궐선거나 승계로 들어온 의원은 실제 임기 시작이 더 늦습니다", *row[5:]]
+        out.append(row)
+    return out
+
+
+def century_births(profile, rows) -> list:
+    """국회 원장이 연결된 의원의 이력에서, 국회 자료가 100년 뒤로 적은 생일 줄을 바로잡는다(김양수 1896 → 1996). 다른 줄은 그대로 둔다."""
+    year = str(profile.get("birth_date") or "")[:4]
+    if not profile.get("assembly") or not year.isdigit():
+        return rows
+    wrong = str(int(year) + 100)
+    return [[*(str(cell).replace(wrong, year) if i in (0, 1, 4) else cell for i, cell in enumerate(row))]
+            if row[2] == "birth" and str(row[0])[:4] == wrong and str(row[5]).startswith("열린국회정보") else row for row in rows]
+
+
 def own_events(profile, rows, roster) -> list:
     """rows = [[날짜, 제목, 유형, 단계, 설명, 출처, 링크, …], …] 중 이 프로필의 것으로 확인된 줄만."""
     pid = str(profile.get("id") or "")

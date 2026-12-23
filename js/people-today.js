@@ -380,7 +380,7 @@ async function renderRadarAndQuestions(today) {
     bigNum.append(document.createTextNode(latestPoll.pos.toFixed(1)), element('span', '%', 'v2-poll-pct'));
     const negLine = element('p', null, 'v2-poll-neg');
     negLine.append('부정 평가 ', element('b', latestPoll.neg.toFixed(1) + '%'), ' · 표본 ' + num(latestPoll.n) + '명');
-    const orgMeta = element('p', (orgPolls ? num(orgPolls.orgs?.length || 21) + '개 조사기관 · ' + num(orgPolls.count || orgPolls.polls?.length) + '건 자동 파싱' : '중앙선관위 여론조사 자동 파싱'), 'v2-poll-sub');
+    const orgMeta = element('p', (orgPolls?.orgs?.length ? num(orgPolls.orgs.length) + '개 조사기관 · ' + num(orgPolls.count || orgPolls.polls?.length) + '건 자동 파싱' : '중앙선관위 여론조사 자동 파싱'), 'v2-poll-sub');
     leftStat.append(bigNum, negLine, orgMeta);
     split.append(leftStat, renderPollSvg(recent6));
     topDiv.append(split);

@@ -2325,6 +2325,7 @@ def write_bio_events(output, profiles, aliases, borrowed=(), corrected=()):
             target = pid if pid in profiles else final(pid)
             if target not in profiles:
                 continue
+            rows = identity.century_births(profiles[target], rows)
             if target != pid or pid in borrowed:   # 합쳐진 옛 프로필·생일이 남의 것이던 프로필의 이력은 생년까지 맞을 때만 따라간다
                 rows = identity.own_events(profiles[target], rows, roster)
             elif not pid.startswith("wd-"):   # 옛 항목은 설명의 직책으로 다시 확인한다(위키데이터 항목은 이관할 때 생년월일로 확인했다)
@@ -2337,7 +2338,7 @@ def write_bio_events(output, profiles, aliases, borrowed=(), corrected=()):
                 merged[target].setdefault((row[0], row[1]), row)
     out = collections.defaultdict(dict)
     for pid, rows in merged.items():
-        out[int(hashlib.sha1(pid.encode()).hexdigest()[:6], 16) % 64][pid] = sorted(rows.values(), key=lambda r: (str(r[0]), r[1]))
+        out[int(hashlib.sha1(pid.encode()).hexdigest()[:6], 16) % 64][pid] = sorted(identity.election_years(rows.values()), key=lambda r: (str(r[0]), r[1]))
     folder = output / "data" / "bioev"
     folder.mkdir(parents=True, exist_ok=True)
     for index in range(64):
