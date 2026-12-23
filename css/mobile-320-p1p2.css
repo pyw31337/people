@@ -1107,3 +1107,26 @@ body[data-page="people"] #directory .head-tools > #count-note { display: none; }
   }
   body[data-page="people"] #directory .head-tools > #count-note:empty { display: none; }
 }
+
+/* ── people.html 검색창: 돋보기 좌측 여백을 '모든 분야' 글자 시작선에 맞추고, 입력 글자 스타일을 필터 트리거와 통일 (2026-12-23) ── */
+@media (max-width: 767px) {
+  body[data-page="people"] .mob-search-row {
+    grid-template-columns: 28px minmax(0, 1fr) auto auto auto;
+  }
+  body[data-page="people"] .mob-search-row .gosearch > svg {
+    justify-self: end;
+    margin-right: 0;
+  }
+  body[data-page="people"] .mob-search-row .gosearch > input {
+    padding-left: 40px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: normal;
+    color: var(--ink, #111111);
+  }
+  body[data-page="people"] .mob-search-row .gosearch > input::placeholder {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: normal;
+  }
+}
