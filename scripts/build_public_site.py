@@ -48,6 +48,24 @@ import legal_careers  # noqa: E402  (판·검사 출신 이동 경로)
 from textclip import clip
 import identity_events as identity
 import profile_linkage as linkage  # noqa: E402  (공식 원장 기록 → 프로필 연결, 신뢰도 점수)
+# 편집픽(people.html '편집픽')에서 제외하는 외국 인물. 데이터·검색에서는 제외하지 않는다.
+EDITORIAL_PICK_FOREIGN = frozenset({
+    "wd-Q7186",     # 마리 퀴리
+    "wd-Q937",      # 알베르트 아인슈타인
+    "wd-Q692",      # 윌리엄 셰익스피어
+    "wd-Q26876",    # 테일러 스위프트
+    "wd-Q317521",   # 일론 머스크
+    "wd-Q305177",   # 젠슨 황
+    "wd-Q717038",   # 손정의
+    "wd-Q1137062",  # 마윈
+    "wd-Q3022141",  # 데미스 허사비스
+    "wd-Q5582",     # 빈센트 반 고흐
+    "wd-Q762",      # 레오나르도 다 빈치
+    "wd-Q296",      # 클로드 모네
+    "wd-Q5593",     # 파블로 피카소
+    "wd-Q5879",     # 요한 볼프강 폰 괴테
+})
+
 CATEGORIES = {
     "politics": "정치·행정", "business": "기업·경제", "culture": "문화·예술",
     "science": "과학·연구", "legal": "법조·사법", "medical": "의료·보건",
@@ -3983,7 +4001,10 @@ def build(output, commit, spotlight=True, quick=False):
         "career": career["totals"],
     })
     picks = []
+    # 편집픽은 국내 인물 위주로 보여 준다. 외국 인물도 검색·프로필에서는 그대로 찾을 수 있다.
     for person_id, item in editorial.items():
+        if person_id in EDITORIAL_PICK_FOREIGN:
+            continue
         person = profiles.get(person_id)
         if person and len(picks) < 6:
             role = " · ".join(person.get("occupations", [])[:2]) or short(person.get("description", ""), 40)
