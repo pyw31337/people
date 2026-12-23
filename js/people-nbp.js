@@ -330,15 +330,18 @@ async function careerSection(person) {
   return { id: 's-career', title: '경력 이동', icon: 'briefcase', count: career.firms?.length ? career.firms.length + '곳' : '', html: parts.join('') };
 }
 
-const SCHOOL_LEVEL = (name) => /(초등학교|국민학교|보통학교)/.test(name) ? '초등학교'
-  : /중학교/.test(name) ? '중학교'
-  : /(고등학교|검정고시)/.test(name) ? '고등학교'
-  : /(대학원|석사|박사)/.test(name) ? '대학원'
+const SCHOOL_LEVEL = (name) => /(초등학교|국민학교|보통학교|elementary|primary school)/i.test(name) ? '초등학교'
+  : /(중학교|junior high|middle school)/i.test(name) ? '중학교'
+  : /(고등학교|검정고시|high school|secondary school|preparatory|grammar school|gymnasium|lyc[eé]e|\bacademy\b)/i.test(name) ? '고등학교'
+  : /(대학원|석사|박사|graduate|school of (management|business|law|medicine|public|government|international)|business school|law school|medical school|\bMBA\b)/i.test(name) ? '대학원'
   : '대학교';
+/* 기간은 [시작, 끝] 자리를 지킨다. 한쪽만 있을 때 비어 있는 쪽을 ‘현재’로 채우지 않는다(위키데이터는 졸업 연도만 있는 경우가 많다). */
 const spanText = (span, current) => {
-  const years = (Array.isArray(span) ? span : []).filter(Boolean);
-  if (!years.length) return current ? '현 소속' : '';
-  return years[0] + '~' + (years[1] || '현재');
+  const [start, end] = (Array.isArray(span) ? span : []).map((v) => v || '');
+  if (!start && !end) return current ? '현 소속' : '';
+  if (start && end) return start + '~' + end;
+  if (end) return '~' + end;
+  return start + '~' + (current ? '현재' : '');
 };
 const orgLink = (person, name) => {
   const id = person.org_links?.[name];
