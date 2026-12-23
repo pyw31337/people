@@ -181,3 +181,598 @@ dialog:is(#work-dialog, #record-dialog) {
 @media (max-width: 380px) {
   .cap-totals b { font-size: 21px; }
 }
+
+
+/* ============================================================
+   2026-12-23 모바일 퍼스트 UI 축약 · 백드롭 바텀시트 필터 고도화
+   (767px 이하 모바일 전용 — 데스크톱 768px 이상 원형 유지)
+   ============================================================ */
+
+/* (i) 안내 버튼: 제목·라벨 오른쪽 인라인 배치 고정 (단독 줄바꿈 방지) */
+.info-tip,
+.info-tip-btn {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+h1 .info-tip,
+h2 .info-tip,
+h3 .info-tip,
+.hero-title .info-tip {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
+/* 데스크톱에서는 모바일 전용 트리거·시트 숨김 */
+.mob-pick-btn,
+.mob-filter-bar,
+.mob-sort-btn,
+.mob-jump-wrap,
+.mob-legend-wrap,
+.mob-scroll-hint {
+  display: none;
+}
+
+/* 공용 백드롭 바텀시트 선택기 */
+.mob-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.mob-sheet.open {
+  display: flex;
+}
+.mob-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+.mob-sheet-panel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 520px;
+  max-height: min(78dvh, 620px);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg, #ffffff);
+  color: var(--ink, #111111);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -12px 36px rgba(15, 23, 42, 0.22);
+  overflow: hidden;
+  padding-bottom: max(12px, env(safe-area-inset-bottom, 0px));
+}
+.mob-sheet-grip {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line, #d4d4d8);
+  margin: 10px auto 4px;
+  flex: none;
+}
+.mob-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 16px 10px;
+  border-bottom: 1px solid var(--line, #e5e7eb);
+  flex: none;
+}
+.mob-sheet-title {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink, #111111);
+}
+.mob-sheet-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.mob-sheet-reset {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line, #d4d4d8);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted, #52525b);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mob-sheet-close {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper, #f4f4f5);
+  color: var(--ink, #111111);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.mob-sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 12px 12px;
+  display: grid;
+  gap: 4px;
+}
+.mob-opt {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink, #111111);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mob-opt:active {
+  background: var(--paper, #f4f4f5);
+}
+.mob-opt.is-selected {
+  background: var(--paper, #f4f4f5);
+  border-color: var(--ink, #111111);
+  font-weight: 800;
+}
+.mob-opt[disabled] {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+.mob-opt-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.mob-opt-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--opt-dot, #64748b);
+}
+.mob-opt-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mob-opt-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  font-size: 12px;
+  color: var(--muted, #71717a);
+  font-variant-numeric: tabular-nums;
+}
+.mob-opt-check {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ink, #111111);
+}
+
+@media (max-width: 767px) {
+  html, body {
+    overflow-x: clip;
+  }
+
+  /* 공용 1줄 접힘 트리거 버튼 */
+  .mob-pick-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid var(--line, #d4d4d8);
+    border-radius: 10px;
+    background: var(--bg, #ffffff);
+    color: var(--ink, #111111);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+  }
+  .mob-pick-btn.is-active {
+    border-color: var(--ink, #111111);
+    background: var(--paper, #f4f4f5);
+    font-weight: 800;
+  }
+  .mob-pick-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .mob-pick-chev {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    color: var(--muted, #52525b);
+  }
+
+  .mob-filter-bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .mob-filter-bar .mob-pick-btn--compact {
+    width: auto;
+    flex: none;
+    padding: 0 10px;
+  }
+  .mob-jump-wrap {
+    display: block;
+    margin-top: 8px;
+  }
+  .mob-legend-wrap {
+    display: block;
+    margin: 8px 0 6px;
+  }
+
+  /* ── 1. people.html: 상단 통계 축약, 검색+정렬 1줄, 분야 1줄 트리거, 목록 최우선 ── */
+  body[data-page="people"] main#main.wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  body[data-page="people"] .hero-band {
+    order: 1;
+    padding: 10px 0 8px;
+    border-bottom: 0;
+  }
+  body[data-page="people"] .hero-band .eyebrow,
+  body[data-page="people"] .hero-band .hero-title,
+  body[data-page="people"] .hero-band #scope,
+  body[data-page="people"] #hero-cats {
+    display: none !important;
+  }
+  body[data-page="people"] .mob-search-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+  body[data-page="people"] .mob-search-row .gosearch {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-top: 0;
+    height: 38px;
+    padding: 0 6px 0 10px;
+    border: 1px solid var(--line, #d4d4d8);
+    border-radius: 10px;
+    background: var(--bg, #ffffff);
+    gap: 6px;
+  }
+  body[data-page="people"] .mob-search-row .gosearch svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+  }
+  body[data-page="people"] .mob-search-row .gosearch input {
+    min-width: 0;
+    width: 100%;
+    padding: 0;
+    font-size: 16px;
+  }
+  body[data-page="people"] .mob-search-row .gosearch-go {
+    display: none !important;
+  }
+  body[data-page="people"] .mob-sort-btn {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 106px;
+    padding: 0 9px;
+    font-size: 12.5px;
+  }
+  body[data-page="people"] .page-head#directory {
+    order: 2;
+    margin-top: 4px;
+    padding: 6px 0;
+    border-top: 1px solid var(--line, #e5e7eb);
+    gap: 8px;
+  }
+  body[data-page="people"] .page-head#directory > div:first-child,
+  body[data-page="people"] .page-head#directory .sortwrap {
+    display: none !important;
+  }
+  body[data-page="people"] .page-head#directory .head-tools {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  body[data-page="people"] .layout {
+    order: 3;
+    margin-top: 0;
+  }
+  body[data-page="people"] .results-head {
+    padding: 4px 0 8px;
+  }
+  body[data-page="people"] #clusters {
+    order: 4;
+    margin-top: 28px;
+  }
+  body[data-page="people"] #career-band {
+    order: 5;
+    margin-top: 24px;
+  }
+  body[data-page="people"] .sources-links {
+    order: 6;
+  }
+
+  /* ── 2. relations.html: 24개 노드 유형 칩 → 1줄 트리거, 그래프 첫 화면 노출 ── */
+  body[data-page="relations"] .hero-band {
+    padding: 10px 0 6px;
+    border-bottom: 0;
+  }
+  body[data-page="relations"] .hero-band .eyebrow,
+  body[data-page="relations"] #rel-stats {
+    display: none !important;
+  }
+  body[data-page="relations"] .hero-band .hero-title {
+    font-size: 19px;
+    line-height: 1.25;
+    margin: 0;
+  }
+  body[data-page="relations"] .rel-shell {
+    gap: 10px;
+    margin-top: 6px;
+  }
+  body[data-page="relations"] .rel-side {
+    gap: 8px;
+  }
+  body[data-page="relations"] .rel-block {
+    padding: 0;
+    border: 0;
+  }
+  body[data-page="relations"] .rel-h {
+    display: none !important;
+  }
+  body[data-page="relations"] .rel-search {
+    height: 38px;
+    border: 1px solid var(--line, #d4d4d8);
+    border-radius: 10px;
+    background: var(--bg, #ffffff);
+    padding: 0 10px;
+  }
+  body[data-page="relations"] .rel-current {
+    margin-top: 6px;
+    padding: 8px 10px;
+  }
+  body[data-page="relations"] .rel-today {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  body[data-page="relations"] .rel-today-person {
+    flex: 0 0 auto;
+    padding: 5px 9px;
+    border: 1px solid var(--line, #e5e7eb);
+    border-radius: 999px;
+    background: var(--bg, #ffffff);
+    gap: 6px;
+  }
+  body[data-page="relations"] .rel-today-person .avatar {
+    width: 24px;
+    height: 24px;
+  }
+  body[data-page="relations"] .rel-today-person .quiet {
+    display: none;
+  }
+  body[data-page="relations"] #rel-types {
+    display: none !important;
+  }
+  body[data-page="relations"] .atlas-bar {
+    padding: 4px 0 6px;
+  }
+  body[data-page="relations"] .rel-atlas {
+    min-height: 360px;
+  }
+
+  /* ── 3. politics.html: 상단 축약, 점프·범례 1줄 트리거, 860px 테이블 → 모바일 카드 ── */
+  body[data-page="politics"] .hero-band {
+    padding: 10px 0 8px;
+  }
+  body[data-page="politics"] .hero-band .eyebrow,
+  body[data-page="politics"] .hero-band #pol-note,
+  body[data-page="politics"] .pol-jump {
+    display: none !important;
+  }
+  body[data-page="politics"] .hero-band .hero-title {
+    font-size: 20px;
+    line-height: 1.25;
+    margin: 0;
+  }
+  body[data-page="politics"] .pol-legend.is-collapsed-mobile {
+    display: none !important;
+  }
+  body[data-page="politics"] .pol-table-wrap {
+    overflow-x: visible;
+    margin-top: 12px;
+  }
+  body[data-page="politics"] .pol-table {
+    width: 100%;
+    min-width: 0;
+    display: block;
+    border: 0;
+  }
+  body[data-page="politics"] .pol-table caption {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    padding-bottom: 0;
+  }
+  body[data-page="politics"] .pol-table thead {
+    display: none;
+  }
+  body[data-page="politics"] .pol-table tbody {
+    display: grid;
+    gap: 10px;
+  }
+  body[data-page="politics"] .pol-table tbody tr {
+    display: block;
+    border: 1px solid var(--line, #e5e7eb);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--bg, #ffffff);
+  }
+  body[data-page="politics"] .pol-table tbody tr.avg {
+    background: var(--paper, #f4f4f5);
+    border-color: var(--ink-2, #52525b);
+  }
+  body[data-page="politics"] .pol-table tbody td {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px solid var(--line-2, #f1f5f9);
+    text-align: right;
+    white-space: normal;
+    font-size: 13px;
+  }
+  body[data-page="politics"] .pol-table tbody td:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  body[data-page="politics"] .pol-table tbody td:first-child {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 800;
+    padding-top: 0;
+    padding-bottom: 7px;
+    margin-bottom: 2px;
+    border-bottom: 1px solid var(--line, #e5e7eb);
+  }
+  body[data-page="politics"] .pol-table tbody td:first-child::before {
+    display: none;
+  }
+  body[data-page="politics"] .pol-table tbody td::before {
+    content: attr(data-label);
+    flex: 0 1 auto;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted, #71717a);
+  }
+  body[data-page="politics"] .mob-scroll-hint {
+    display: block;
+    font-size: 12px;
+    color: var(--muted, #71717a);
+    margin: 4px 0 0;
+  }
+
+  /* ── 4. crime.html: 상단 축약, 점프·유형 1줄 트리거, 검색+정렬 1줄 ── */
+  body[data-page="crime"] .hero-band {
+    padding: 10px 0 8px;
+  }
+  body[data-page="crime"] .hero-band .eyebrow,
+  body[data-page="crime"] .hero-band #crime-note,
+  body[data-page="crime"] .pol-jump,
+  body[data-page="crime"] #crime-kinds {
+    display: none !important;
+  }
+  body[data-page="crime"] .hero-band .hero-title {
+    font-size: 19px;
+    line-height: 1.25;
+    margin: 0;
+  }
+  body[data-page="crime"] .crime-section .band-head .eyebrow,
+  body[data-page="crime"] #cases-meta {
+    display: none;
+  }
+  body[data-page="crime"] .crime-section .band-head h2 {
+    font-size: 17px;
+    margin: 0;
+  }
+  body[data-page="crime"] .cap-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  body[data-page="crime"] #crime-query {
+    min-width: 0;
+    width: 100%;
+    height: 38px;
+    font-size: 16px;
+  }
+  body[data-page="crime"] #crime-sort {
+    height: 38px;
+    max-width: 112px;
+    font-size: 12.5px;
+  }
+  body[data-page="crime"] #crime-count {
+    grid-column: 1 / -1;
+    font-size: 12px;
+  }
+
+  /* ── 5. orgs.html: 상단 축약, 조직 유형 9개 칩 → 1줄 트리거 ── */
+  body[data-page="orgs"] .hero-band {
+    padding: 10px 0 8px;
+    border-bottom: 0;
+  }
+  body[data-page="orgs"] .hero-band .eyebrow,
+  body[data-page="orgs"] .hero-band .hero-sub,
+  body[data-page="orgs"] #org-types {
+    display: none !important;
+  }
+  body[data-page="orgs"] .hero-band .hero-title {
+    font-size: 19px;
+    line-height: 1.25;
+    margin: 0 0 8px;
+  }
+  body[data-page="orgs"] .gosearch {
+    margin-top: 0;
+    height: 38px;
+    border: 1px solid var(--line, #d4d4d8);
+    border-radius: 10px;
+    background: var(--bg, #ffffff);
+    padding: 0 10px;
+  }
+  body[data-page="orgs"] .gosearch-go {
+    display: none !important;
+  }
+
+  /* ── 6. index.html / capital.html: 모바일 넘침 방어 및 상단 여백 정돈 ── */
+  body[data-page="today"] .hero-band,
+  body[data-page="capital"] .hero-band {
+    overflow-x: clip;
+  }
+}

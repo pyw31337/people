@@ -109,3 +109,610 @@
   }
   window.addEventListener('resize', clampNbTip);
 })();
+
+
+/* ============================================================
+   2026-12-23 모바일 퍼스트 UI · 백드롭 바텀시트 선택기
+   ============================================================ */
+(function () {
+  var CHEV_SVG = '<svg class="mob-pick-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+
+  var sheetEl = null;
+  var sheetTitleEl = null;
+  var sheetBodyEl = null;
+  var sheetResetBtn = null;
+  var activeTrigger = null;
+
+  function ensureSheet() {
+    if (sheetEl) return sheetEl;
+    sheetEl = document.createElement('div');
+    sheetEl.id = 'mob-picker-sheet';
+    sheetEl.className = 'mob-sheet';
+    sheetEl.setAttribute('role', 'dialog');
+    sheetEl.setAttribute('aria-modal', 'true');
+    sheetEl.setAttribute('aria-labelledby', 'mob-sheet-title');
+    sheetEl.innerHTML =
+      '<div class="mob-sheet-scrim" data-mob-close></div>' +
+      '<div class="mob-sheet-panel">' +
+        '<div class="mob-sheet-grip" aria-hidden="true"></div>' +
+        '<div class="mob-sheet-head">' +
+          '<b class="mob-sheet-title" id="mob-sheet-title">선택</b>' +
+          '<div class="mob-sheet-actions">' +
+            '<button type="button" class="mob-sheet-reset" id="mob-sheet-reset" hidden>초기화</button>' +
+            '<button type="button" class="mob-sheet-close" data-mob-close aria-label="닫기">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mob-sheet-body" id="mob-sheet-body"></div>' +
+      '</div>';
+    document.body.appendChild(sheetEl);
+    sheetTitleEl = sheetEl.querySelector('#mob-sheet-title');
+    sheetBodyEl = sheetEl.querySelector('#mob-sheet-body');
+    sheetResetBtn = sheetEl.querySelector('#mob-sheet-reset');
+
+    sheetEl.addEventListener('click', function (e) {
+      if (e.target && e.target.hasAttribute('data-mob-close')) closeSheet();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && sheetEl && sheetEl.classList.contains('open')) closeSheet();
+    });
+    return sheetEl;
+  }
+
+  function closeSheet() {
+    if (!sheetEl) return;
+    sheetEl.classList.remove('open');
+    document.body.style.overflow = '';
+    if (activeTrigger) {
+      activeTrigger.setAttribute('aria-expanded', 'false');
+      activeTrigger = null;
+    }
+  }
+
+  function openSheet(opts) {
+    ensureSheet();
+    activeTrigger = opts.trigger || null;
+    if (activeTrigger) activeTrigger.setAttribute('aria-expanded', 'true');
+    sheetTitleEl.textContent = opts.title || '선택';
+    if (opts.onReset) {
+      sheetResetBtn.hidden = false;
+      sheetResetBtn.textContent = opts.resetLabel || '전체 선택';
+      sheetResetBtn.onclick = function () {
+        opts.onReset();
+        closeSheet();
+      };
+    } else {
+      sheetResetBtn.hidden = true;
+      sheetResetBtn.onclick = null;
+    }
+    sheetBodyEl.innerHTML = '';
+    (opts.items || []).forEach(function (item) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mob-opt' + (item.selected ? ' is-selected' : '');
+      if (item.disabled) btn.disabled = true;
+
+      var left = document.createElement('span');
+      left.className = 'mob-opt-left';
+      if (item.dotColor) {
+        var dot = document.createElement('span');
+        dot.className = 'mob-opt-dot';
+        dot.style.setProperty('--opt-dot', item.dotColor);
+        left.appendChild(dot);
+      }
+      var lbl = document.createElement('span');
+      lbl.className = 'mob-opt-label';
+      lbl.textContent = item.label;
+      left.appendChild(lbl);
+
+      var right = document.createElement('span');
+      right.className = 'mob-opt-right';
+      if (item.count !== undefined && item.count !== '') {
+        var c = document.createElement('span');
+        c.textContent = String(item.count);
+        right.appendChild(c);
+      }
+      if (item.selected) {
+        var chk = document.createElement('span');
+        chk.className = 'mob-opt-check';
+        chk.setAttribute('aria-hidden', 'true');
+        chk.textContent = '✓';
+        right.appendChild(chk);
+      }
+      btn.appendChild(left);
+      btn.appendChild(right);
+      btn.addEventListener('click', function () {
+        if (item.disabled) return;
+        item.onSelect();
+        if (opts.closeOnSelect !== false) closeSheet();
+      });
+      sheetBodyEl.appendChild(btn);
+    });
+    sheetEl.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    var closeBtn = sheetEl.querySelector('.mob-sheet-close');
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function makeTrigger(labelText, extraClass) {
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'mob-pick-btn' + (extraClass ? ' ' + extraClass : '');
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="mob-pick-label"></span>' + CHEV_SVG;
+    btn.querySelector('.mob-pick-label').textContent = labelText;
+    return btn;
+  }
+
+  function setTriggerLabel(btn, text, isActive) {
+    var lbl = btn.querySelector('.mob-pick-label');
+    if (lbl && lbl.textContent !== text) lbl.textContent = text;
+    var active = Boolean(isActive);
+    if (btn.classList.contains('is-active') !== active) btn.classList.toggle('is-active', active);
+  }
+
+  function chipText(el) {
+    var clone = el.cloneNode(true);
+    var nums = clone.querySelectorAll('.num, .c, span');
+    nums.forEach(function (n) { n.remove(); });
+    return (clone.textContent || '').trim();
+  }
+
+  function chipCount(el) {
+    var n = el.querySelector('.num, .c, span');
+    return n ? (n.textContent || '').trim() : '';
+  }
+
+  /* ── 1. people.html ── */
+  function initPeoplePage() {
+    var searchForm = document.getElementById('search');
+    var heroCats = document.getElementById('hero-cats');
+    var sortMenu = document.getElementById('sort-menu');
+    var sortBtn = document.getElementById('sort-btn');
+    var filterOpen = document.getElementById('filter-open');
+    if (!searchForm || !heroCats) return;
+
+    // 검색창 + 정렬 1줄 래핑
+    if (!searchForm.parentElement.classList.contains('mob-search-row')) {
+      var row = document.createElement('div');
+      row.className = 'mob-search-row';
+      searchForm.parentNode.insertBefore(row, searchForm);
+      row.appendChild(searchForm);
+
+      var mobSortBtn = makeTrigger('추천순', 'mob-sort-btn');
+      mobSortBtn.id = 'mob-sort-trigger';
+      row.appendChild(mobSortBtn);
+
+      var syncSort = function () {
+        if (!sortMenu) return;
+        var checked = sortMenu.querySelector('button[aria-checked="true"]');
+        var label = checked ? checked.textContent.trim() : '추천순';
+        var shortLabel = label === '이름 가나다순' ? '가나다순' : (label === '사진 있는 인물 먼저' ? '사진순' : label);
+        setTriggerLabel(mobSortBtn, shortLabel, checked && checked.dataset.sort !== 'rank');
+      };
+      mobSortBtn.addEventListener('click', function () {
+        if (!sortMenu) return;
+        var btns = Array.prototype.slice.call(sortMenu.querySelectorAll('button[data-sort]'));
+        openSheet({
+          title: '정렬 기준',
+          trigger: mobSortBtn,
+          items: btns.map(function (b) {
+            return {
+              label: b.textContent.trim(),
+              selected: b.getAttribute('aria-checked') === 'true',
+              onSelect: function () { b.click(); setTimeout(syncSort, 30); }
+            };
+          })
+        });
+      });
+      if (sortBtn) {
+        new MutationObserver(syncSort).observe(sortBtn, { childList: true, subtree: true, characterData: true });
+      }
+      if (sortMenu) {
+        new MutationObserver(syncSort).observe(sortMenu, { attributes: true, subtree: true, attributeFilter: ['aria-checked'] });
+      }
+      syncSort();
+    }
+
+    // 1줄 접힘 분야 트리거 + 상세 필터 트리거
+    var filterBar = document.createElement('div');
+    filterBar.className = 'mob-filter-bar';
+    var catTrigger = makeTrigger('모든 분야');
+    catTrigger.id = 'mob-cat-trigger';
+    var detailTrigger = makeTrigger('상세 필터', 'mob-pick-btn--compact');
+    detailTrigger.id = 'mob-detail-filter-trigger';
+    filterBar.appendChild(catTrigger);
+    filterBar.appendChild(detailTrigger);
+    heroCats.parentNode.insertBefore(filterBar, heroCats);
+
+    var syncCats = function () {
+      var btns = Array.prototype.slice.call(heroCats.querySelectorAll('button'));
+      var active = btns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+      if (!active.length) {
+        setTriggerLabel(catTrigger, '모든 분야', false);
+      } else if (active.length === 1) {
+        setTriggerLabel(catTrigger, chipText(active[0]), true);
+      } else {
+        setTriggerLabel(catTrigger, chipText(active[0]) + ' 외 ' + (active.length - 1), true);
+      }
+    };
+
+    var syncDetailCount = function () {
+      var badge = document.getElementById('filter-count');
+      var cnt = badge ? (badge.textContent || '').trim() : '';
+      if (cnt && cnt !== '0') {
+        setTriggerLabel(detailTrigger, '필터 ' + cnt, true);
+      } else {
+        setTriggerLabel(detailTrigger, '상세 필터', false);
+      }
+    };
+
+    catTrigger.addEventListener('click', function () {
+      var btns = Array.prototype.slice.call(heroCats.querySelectorAll('button'));
+      var active = btns.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+      var items = [{
+        label: '모든 분야',
+        selected: active.length === 0,
+        onSelect: function () {
+          active.forEach(function (b) { b.click(); });
+          setTimeout(syncCats, 30);
+        }
+      }];
+      btns.forEach(function (b) {
+        items.push({
+          label: chipText(b),
+          count: chipCount(b),
+          selected: b.getAttribute('aria-pressed') === 'true',
+          onSelect: function () {
+            b.click();
+            setTimeout(syncCats, 30);
+          }
+        });
+      });
+      openSheet({
+        title: '분야 선택',
+        trigger: catTrigger,
+        onReset: active.length ? function () { active.forEach(function (b) { b.click(); }); setTimeout(syncCats, 30); } : null,
+        resetLabel: '전체 해제',
+        items: items
+      });
+    });
+
+    detailTrigger.addEventListener('click', function () {
+      if (filterOpen) filterOpen.click();
+    });
+
+    new MutationObserver(syncCats).observe(heroCats, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+    var filterCountEl = document.getElementById('filter-count');
+    if (filterCountEl) {
+      new MutationObserver(syncDetailCount).observe(filterCountEl, { childList: true, subtree: true, characterData: true, attributes: true });
+    }
+    syncCats();
+    syncDetailCount();
+  }
+
+  /* ── 2. relations.html ── */
+  function initRelationsPage() {
+    var relTypes = document.getElementById('rel-types');
+    if (!relTypes) return;
+
+    var trigger = makeTrigger('전체 관계·유형');
+    trigger.id = 'mob-rel-types-trigger';
+    relTypes.parentNode.insertBefore(trigger, relTypes);
+
+    var getButtons = function () {
+      return Array.prototype.slice.call(relTypes.querySelectorAll('button[data-type]'));
+    };
+
+    var sync = function () {
+      var btns = getButtons();
+      var enabled = btns.filter(function (b) { return !b.disabled; });
+      var pressed = enabled.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+      if (!enabled.length || pressed.length === enabled.length) {
+        setTriggerLabel(trigger, '전체 관계·유형' + (enabled.length ? ' (' + enabled.length + ')' : ''), false);
+      } else if (pressed.length === 0) {
+        setTriggerLabel(trigger, '선택된 유형 없음', true);
+      } else if (pressed.length === 1) {
+        setTriggerLabel(trigger, chipText(pressed[0]), true);
+      } else {
+        setTriggerLabel(trigger, chipText(pressed[0]) + ' 외 ' + (pressed.length - 1), true);
+      }
+    };
+
+    trigger.addEventListener('click', function () {
+      var btns = getButtons();
+      var enabled = btns.filter(function (b) { return !b.disabled; });
+      var pressed = enabled.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+      var allActive = enabled.length > 0 && pressed.length === enabled.length;
+
+      var selectAll = function () {
+        enabled.forEach(function (b) {
+          if (b.getAttribute('aria-pressed') !== 'true') b.click();
+        });
+        setTimeout(sync, 30);
+      };
+
+      var items = [{
+        label: '전체 관계·유형',
+        count: enabled.length + '종',
+        selected: allActive,
+        onSelect: selectAll
+      }];
+
+      enabled.forEach(function (b) {
+        var dot = b.querySelector('i');
+        var dotBg = dot ? getComputedStyle(dot).backgroundColor : '';
+        var isSingleSelected = !allActive && b.getAttribute('aria-pressed') === 'true';
+        items.push({
+          label: chipText(b),
+          count: chipCount(b),
+          dotColor: dotBg || '#64748b',
+          selected: isSingleSelected,
+          onSelect: function () {
+            if (allActive) {
+              // 전체 활성 상태에서 하나를 고르면 그 유형만 집중 보기
+              enabled.forEach(function (other) {
+                if (other !== b && other.getAttribute('aria-pressed') === 'true') other.click();
+              });
+            } else if (pressed.length === 1 && pressed[0] === b) {
+              // 단독 선택된 항목을 다시 누르면 전체 복원
+              selectAll();
+              return;
+            } else {
+              b.click();
+            }
+            setTimeout(sync, 30);
+          }
+        });
+      });
+
+      openSheet({
+        title: '노드·관계 유형 선택',
+        trigger: trigger,
+        onReset: !allActive ? selectAll : null,
+        resetLabel: '전체 보기',
+        items: items
+      });
+    });
+
+    new MutationObserver(sync).observe(relTypes, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'disabled'] });
+    sync();
+  }
+
+  /* ── 3. 공용 섹션 점프(.pol-jump) 1줄 트리거 ── */
+  function initJumpMenu() {
+    var nav = document.querySelector('.pol-jump');
+    if (!nav) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+    if (links.length < 3) return;
+
+    var wrap = document.createElement('div');
+    wrap.className = 'mob-jump-wrap';
+    var trigger = makeTrigger('섹션 바로가기 · ' + links[0].textContent.trim());
+    trigger.id = 'mob-jump-trigger';
+    wrap.appendChild(trigger);
+    nav.parentNode.insertBefore(wrap, nav);
+
+    trigger.addEventListener('click', function () {
+      var currentHash = location.hash;
+      openSheet({
+        title: '섹션 바로가기',
+        trigger: trigger,
+        items: links.map(function (a) {
+          var href = a.getAttribute('href');
+          return {
+            label: a.textContent.trim(),
+            selected: currentHash === href,
+            onSelect: function () {
+              setTriggerLabel(trigger, '섹션 · ' + a.textContent.trim(), true);
+              var target = document.querySelector(href);
+              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              if (history.replaceState) history.replaceState(null, '', href);
+            }
+          };
+        })
+      });
+    });
+  }
+
+  /* ── 4. politics.html: 대형 범례 1줄 접힘 + 860px 테이블 카드화 ── */
+  function initPoliticsPage() {
+    initJumpMenu();
+
+    // 4-A. 860px 테이블에 data-label 부여 (모바일 카드 렌더링용)
+    var annotateTables = function () {
+      var tables = document.querySelectorAll('table.pol-table');
+      tables.forEach(function (table) {
+        var headers = Array.prototype.slice.call(table.querySelectorAll('thead th')).map(function (th) {
+          return (th.textContent || '').replace(/\s+/g, ' ').trim();
+        });
+        if (!headers.length) return;
+        table.querySelectorAll('tbody tr').forEach(function (tr) {
+          Array.prototype.slice.call(tr.children).forEach(function (td, idx) {
+            if (headers[idx] && !td.getAttribute('data-label')) {
+              td.setAttribute('data-label', headers[idx]);
+            }
+          });
+        });
+      });
+    };
+
+    // 4-B. 버튼 5개 이상인 .pol-legend 1줄 접힘 트리거화
+    var wireLegends = function () {
+      var legends = document.querySelectorAll('.pol-legend');
+      legends.forEach(function (legend) {
+        var btns = Array.prototype.slice.call(legend.querySelectorAll('button.chip'));
+        if (btns.length < 5) return;
+        legend.classList.add('is-collapsed-mobile');
+        var wrap = legend.previousElementSibling;
+        if (!wrap || !wrap.classList.contains('mob-legend-wrap')) {
+          wrap = document.createElement('div');
+          wrap.className = 'mob-legend-wrap';
+          var title = legend.getAttribute('aria-label') || '항목 선택';
+          var trig = makeTrigger(title);
+          wrap.appendChild(trig);
+          legend.parentNode.insertBefore(wrap, legend);
+
+          trig.addEventListener('click', function () {
+            var curBtns = Array.prototype.slice.call(legend.querySelectorAll('button.chip'));
+            var onBtns = curBtns.filter(function (b) { return b.classList.contains('on'); });
+            var selectAll = function () {
+              curBtns.forEach(function (b) { if (!b.classList.contains('on')) b.click(); });
+              setTimeout(syncOne, 30);
+            };
+            openSheet({
+              title: title,
+              trigger: trig,
+              onReset: onBtns.length !== curBtns.length ? selectAll : null,
+              resetLabel: '전체 선택',
+              items: curBtns.map(function (b) {
+                var c = b.style.getPropertyValue('--c') || getComputedStyle(b).getPropertyValue('--c') || '#64748b';
+                return {
+                  label: b.textContent.trim(),
+                  dotColor: c.trim() || '#64748b',
+                  selected: b.classList.contains('on'),
+                  onSelect: function () { b.click(); setTimeout(syncOne, 30); }
+                };
+              })
+            });
+          });
+        }
+        var trigBtn = wrap.querySelector('.mob-pick-btn');
+        var syncOne = function () {
+          var curBtns = Array.prototype.slice.call(legend.querySelectorAll('button.chip'));
+          var onBtns = curBtns.filter(function (b) { return b.classList.contains('on'); });
+          var base = legend.getAttribute('aria-label') || '항목 선택';
+          if (onBtns.length === curBtns.length) {
+            setTriggerLabel(trigBtn, base + ' · 전체 ' + curBtns.length + '개', false);
+          } else if (onBtns.length === 1) {
+            setTriggerLabel(trigBtn, onBtns[0].textContent.trim(), true);
+          } else {
+            setTriggerLabel(trigBtn, base + ' · ' + onBtns.length + '/' + curBtns.length + '개', true);
+          }
+        };
+        syncOne();
+      });
+    };
+
+    var main = document.getElementById('main');
+    if (main) {
+      var polBusy = false;
+      var polTimer = 0;
+      var polObs = new MutationObserver(function () {
+        if (polBusy) return;
+        clearTimeout(polTimer);
+        polTimer = setTimeout(function () {
+          polBusy = true;
+          try {
+            annotateTables();
+            wireLegends();
+          } finally {
+            polBusy = false;
+          }
+        }, 60);
+      });
+      polObs.observe(main, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
+    annotateTables();
+    wireLegends();
+  }
+
+  /* ── 5. crime.html: 점프 + 사건 유형 1줄 트리거 ── */
+  function initCrimePage() {
+    initJumpMenu();
+    var kinds = document.getElementById('crime-kinds');
+    if (!kinds) return;
+
+    var trigger = makeTrigger('모든 사건 유형');
+    trigger.id = 'mob-crime-kind-trigger';
+    kinds.parentNode.insertBefore(trigger, kinds);
+
+    var sync = function () {
+      var btns = Array.prototype.slice.call(kinds.querySelectorAll('button'));
+      var active = btns.find(function (b) { return b.getAttribute('aria-pressed') === 'true' || b.classList.contains('on'); });
+      if (!active || chipText(active) === '전체') {
+        setTriggerLabel(trigger, '모든 사건 유형', false);
+      } else {
+        setTriggerLabel(trigger, chipText(active), true);
+      }
+    };
+
+    trigger.addEventListener('click', function () {
+      var btns = Array.prototype.slice.call(kinds.querySelectorAll('button'));
+      openSheet({
+        title: '사건 유형 선택',
+        trigger: trigger,
+        items: btns.map(function (b) {
+          return {
+            label: chipText(b),
+            count: chipCount(b),
+            selected: b.getAttribute('aria-pressed') === 'true' || b.classList.contains('on'),
+            onSelect: function () { b.click(); setTimeout(sync, 30); }
+          };
+        })
+      });
+    });
+
+    new MutationObserver(sync).observe(kinds, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'class'] });
+    sync();
+  }
+
+  /* ── 6. orgs.html: 조직 유형 9개 칩 → 1줄 트리거 ── */
+  function initOrgsPage() {
+    var orgTypes = document.getElementById('org-types');
+    if (!orgTypes) return;
+
+    var trigger = makeTrigger('모든 조직 유형');
+    trigger.id = 'mob-org-type-trigger';
+    trigger.style.marginTop = '8px';
+    orgTypes.parentNode.insertBefore(trigger, orgTypes);
+
+    var sync = function () {
+      var btns = Array.prototype.slice.call(orgTypes.querySelectorAll('button')).filter(function (b) {
+        return !b.classList.contains('herochip-more');
+      });
+      var active = btns.find(function (b) { return b.getAttribute('aria-pressed') === 'true'; });
+      if (!active || chipText(active) === '전체') {
+        setTriggerLabel(trigger, '모든 조직 유형', false);
+      } else {
+        setTriggerLabel(trigger, chipText(active), true);
+      }
+    };
+
+    trigger.addEventListener('click', function () {
+      // 숨겨진 더보기 칩이 있으면 펼쳐서 전체 옵션을 시트에 표시
+      var moreBtn = orgTypes.querySelector('button.herochip-more');
+      if (moreBtn) moreBtn.click();
+      var btns = Array.prototype.slice.call(orgTypes.querySelectorAll('button')).filter(function (b) {
+        return !b.classList.contains('herochip-more');
+      });
+      openSheet({
+        title: '조직 유형 선택',
+        trigger: trigger,
+        items: btns.map(function (b) {
+          return {
+            label: chipText(b),
+            count: chipCount(b),
+            selected: b.getAttribute('aria-pressed') === 'true',
+            onSelect: function () { b.click(); setTimeout(sync, 30); }
+          };
+        })
+      });
+    });
+
+    new MutationObserver(sync).observe(orgTypes, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+    sync();
+  }
+
+  function boot() {
+    var page = document.body ? document.body.getAttribute('data-page') : '';
+    if (page === 'people') initPeoplePage();
+    else if (page === 'relations') initRelationsPage();
+    else if (page === 'politics') initPoliticsPage();
+    else if (page === 'crime') initCrimePage();
+    else if (page === 'orgs') initOrgsPage();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
