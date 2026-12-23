@@ -1,7 +1,7 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-23T00:37:30.859280+09:00",
-  "total_people": 120290,
+  "generated_at": "2026-12-23T09:09:02.766034+09:00",
+  "total_people": 120291,
   "with_photo_count": 9973,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
@@ -11,7 +11,7 @@
     "culture": 14668,
     "broadcasters_mcs": 1439,
     "politics_policy": 18514,
-    "science_nobel": 679,
+    "science_nobel": 680,
     "corporate": 3342,
     "medical_professionals": 1468,
     "public": 47558,
@@ -14241,6 +14241,212 @@
       ]
     },
     {
+      "cluster": "전주고등학교",
+      "count": 52,
+      "members": [
+        {
+          "id": "wd-Q12606218",
+          "name": "양기대",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "더불어민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%96%91%EA%B8%B0%EB%8C%80.jpg?width=320"
+        },
+        {
+          "id": "wd-Q16090936",
+          "name": "이상직",
+          "category": "politics_policy",
+          "role": "정치인, 기업가",
+          "org": "이스타항공",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q24856343",
+          "name": "이용호",
+          "category": "politics_policy",
+          "role": "언론인, 정치인",
+          "org": "무소속",
+          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/%EC%9D%B4%EC%9A%A9%ED%98%B8_%EC%9D%98%EC%9B%90.jpg/500px-%EC%9D%B4%EC%9A%A9%ED%98%B8_%EC%9D%98%EC%9B%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "id": "wd-Q489706",
+          "name": "박경완",
+          "category": "public",
+          "role": "야구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q11274363",
+          "name": "최형우",
+          "category": "sports",
+          "role": "야구 선수",
+          "org": "신한국당",
+          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/%EC%B5%9C%ED%98%95%EC%9A%B0_%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98.jpg/500px-%EC%B5%9C%ED%98%95%EC%9A%B0_%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "id": "wd-Q16091460",
+          "name": "장영달",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "건국대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9E%A5%EC%98%81%EB%8B%AC.jpg?width=320"
+        },
+        {
+          "id": "wd-Q4886935",
+          "name": "조세형",
+          "category": "politics_policy",
+          "role": "정치인, 언론인",
+          "org": "새정치국민회의",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q10855864",
+          "name": "김원형",
+          "category": "public",
+          "role": "야구 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12596854",
+          "name": "박실",
+          "category": "politics_policy",
+          "role": "언론인, 정치인",
+          "org": "연세대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12602753",
+          "name": "손주항",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "평화민주당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12610835",
+          "name": "이강국",
+          "category": "legal",
+          "role": "판사, 변호사",
+          "org": "대한민국 대법원 / 헌법재판소",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Kang-kook_official_CCK_portrait.png?width=320"
+        },
+        {
+          "id": "wd-Q11255131",
+          "name": "신용운",
+          "category": "sports",
+          "role": "야구 선수",
+          "org": "",
+          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%EC%8B%A0%EC%9A%A9%EC%9A%B4_November_17%2C_2013_%2811004284035%29.jpg/500px-%EC%8B%A0%EC%9A%A9%EC%9A%B4_November_17%2C_2013_%2811004284035%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "id": "wd-Q12606631",
+          "name": "엄병학",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "민주당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16091098",
+          "name": "이종률",
+          "category": "politics_policy",
+          "role": "언론인, 정치인",
+          "org": "버지니아 대학교, 서울대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12613823",
+          "name": "임방현",
+          "category": "politics_policy",
+          "role": "언론인, 정치인",
+          "org": "민주정의당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q24856477",
+          "name": "정헌율",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "민주평화당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jung_Hun-yul%2C_candidate_for_mayor_of_Iksan_end_a_joint_campaign_at_the_north_market_of_Iksan_City_in_Jeonbuk_and_gets_off_from_promotional_vehicles_%28cropped%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q19941152",
+          "name": "조찬형",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "새정치국민회의",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q6409545",
+          "name": "김완주",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/USAF_photo_100318-F-8160C-031%2C_Mr._Wan-ju_Kim%2C_Governor_of_North_Jeolla_Province.jpg?width=320"
+        },
+        {
+          "id": "wd-Q55728383",
+          "name": "김진권",
+          "category": "legal",
+          "role": "판사, 변호사",
+          "org": "국민의힘",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12596873",
+          "name": "박영근 (시인)",
+          "category": "writers_screenplay",
+          "role": "시인",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q19000351",
+          "name": "심국무",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "민주정의당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16180230",
+          "name": "이용마",
+          "category": "broadcasters_mcs",
+          "role": "언론인",
+          "org": "숙명여자대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q134725678",
+          "name": "정동균",
+          "category": "medical_professionals",
+          "role": "치과의사",
+          "org": "서울대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q19941083",
+          "name": "정진길",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "민주한국당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16190019",
+          "name": "지연해",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "무소속",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "미시간 대학교",
       "count": 52,
       "members": [
@@ -14442,212 +14648,6 @@
           "category": "corporate",
           "role": "연구원, 대학 교수",
           "org": "와튼 스쿨, 펜실베이니아 대학교",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "전주고등학교",
-      "count": 51,
-      "members": [
-        {
-          "id": "wd-Q12606218",
-          "name": "양기대",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "더불어민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%96%91%EA%B8%B0%EB%8C%80.jpg?width=320"
-        },
-        {
-          "id": "wd-Q16090936",
-          "name": "이상직",
-          "category": "politics_policy",
-          "role": "정치인, 기업가",
-          "org": "이스타항공",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q24856343",
-          "name": "이용호",
-          "category": "politics_policy",
-          "role": "언론인, 정치인",
-          "org": "무소속",
-          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/%EC%9D%B4%EC%9A%A9%ED%98%B8_%EC%9D%98%EC%9B%90.jpg/500px-%EC%9D%B4%EC%9A%A9%ED%98%B8_%EC%9D%98%EC%9B%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "id": "wd-Q489706",
-          "name": "박경완",
-          "category": "public",
-          "role": "야구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q11274363",
-          "name": "최형우",
-          "category": "sports",
-          "role": "야구 선수",
-          "org": "신한국당",
-          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/%EC%B5%9C%ED%98%95%EC%9A%B0_%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98.jpg/500px-%EC%B5%9C%ED%98%95%EC%9A%B0_%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "id": "wd-Q16091460",
-          "name": "장영달",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "건국대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9E%A5%EC%98%81%EB%8B%AC.jpg?width=320"
-        },
-        {
-          "id": "wd-Q4886935",
-          "name": "조세형",
-          "category": "politics_policy",
-          "role": "정치인, 언론인",
-          "org": "새정치국민회의",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q10855864",
-          "name": "김원형",
-          "category": "public",
-          "role": "야구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12596854",
-          "name": "박실",
-          "category": "politics_policy",
-          "role": "언론인, 정치인",
-          "org": "연세대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12602753",
-          "name": "손주항",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "평화민주당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12610835",
-          "name": "이강국",
-          "category": "legal",
-          "role": "판사, 변호사",
-          "org": "대한민국 대법원 / 헌법재판소",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Kang-kook_official_CCK_portrait.png?width=320"
-        },
-        {
-          "id": "wd-Q11255131",
-          "name": "신용운",
-          "category": "sports",
-          "role": "야구 선수",
-          "org": "",
-          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/%EC%8B%A0%EC%9A%A9%EC%9A%B4_November_17%2C_2013_%2811004284035%29.jpg/500px-%EC%8B%A0%EC%9A%A9%EC%9A%B4_November_17%2C_2013_%2811004284035%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "id": "wd-Q12606631",
-          "name": "엄병학",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16091098",
-          "name": "이종률",
-          "category": "politics_policy",
-          "role": "언론인, 정치인",
-          "org": "버지니아 대학교, 서울대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12613823",
-          "name": "임방현",
-          "category": "politics_policy",
-          "role": "언론인, 정치인",
-          "org": "민주정의당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q24856477",
-          "name": "정헌율",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주평화당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jung_Hun-yul%2C_candidate_for_mayor_of_Iksan_end_a_joint_campaign_at_the_north_market_of_Iksan_City_in_Jeonbuk_and_gets_off_from_promotional_vehicles_%28cropped%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q19941152",
-          "name": "조찬형",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "새정치국민회의",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q6409545",
-          "name": "김완주",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/USAF_photo_100318-F-8160C-031%2C_Mr._Wan-ju_Kim%2C_Governor_of_North_Jeolla_Province.jpg?width=320"
-        },
-        {
-          "id": "wd-Q55728383",
-          "name": "김진권",
-          "category": "legal",
-          "role": "판사, 변호사",
-          "org": "국민의힘",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12596873",
-          "name": "박영근 (시인)",
-          "category": "writers_screenplay",
-          "role": "시인",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q19000351",
-          "name": "심국무",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주정의당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16180230",
-          "name": "이용마",
-          "category": "broadcasters_mcs",
-          "role": "언론인",
-          "org": "숙명여자대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q134725678",
-          "name": "정동균",
-          "category": "medical_professionals",
-          "role": "치과의사",
-          "org": "서울대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q19941083",
-          "name": "정진길",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주한국당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16190019",
-          "name": "지연해",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "무소속",
           "photo": ""
         }
       ]
