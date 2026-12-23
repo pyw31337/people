@@ -126,3 +126,24 @@ header.top .lauth-btn::after {
 }
 
 @media (max-width: 719px) { .lp-brand { min-height: 40px; display: inline-flex; align-items: center; } }
+
+/* 터치 영역 36px 이상(LDS §33). 보이는 크기는 그대로 두고, 작은 아이콘·글자 링크는
+   눈에 안 보이는 ::after 로 눌리는 면적만 넓힌다. 알약·칩·목차는 높이 자체를 36px 로 맞춘다. */
+@media (max-width: 640px) {
+  .stem-face, .cluster-face, .info-tip-btn, .stem-name, .trend-who,
+  .v2-more-link, .v2-place-cnt, .v2-mini-row, .ef-list a, .ef-bottom-links a, .lk, .gantt-l, .lnk, .era-n,
+  .cluster-toggle-btn { position: relative; }
+  .stem-face::after, .cluster-face::after, .info-tip-btn::after,
+  .stem-name::after, .trend-who::after, .v2-more-link::after, .v2-place-cnt::after,
+  .v2-mini-row::after, .ef-list a::after, .ef-bottom-links a::after, .lk::after, .gantt-l::after, .lnk::after,
+  .era-n::after, .cluster-toggle-btn::after {
+    content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 40px; transform: translateY(-50%); min-width: 40px;
+  }
+  .stem-face::after, .cluster-face::after, .info-tip-btn::after { left: 50%; right: auto; width: 40px; transform: translate(-50%, -50%); }
+  .chip, .src-chip, .toc-i, .v2-cap-row, .v2-more-link.is-light, .ef-brand, .brand { min-height: 36px; display: inline-flex; align-items: center; box-sizing: border-box; }
+  .toc-i { display: flex; }
+  .v2-cap-row { display: flex; }
+  /* 인물 목록 행: 이름 링크는 위아래 패딩으로, '관계 지도'는 높이로 36px 를 채운다 */
+  body[data-page="people"] .results[data-view="list"] .row .nm { padding-block: 8px; margin-block: -8px; }
+  body[data-page="people"] .results[data-view="list"] .row .act .go { min-height: 36px; }
+}
