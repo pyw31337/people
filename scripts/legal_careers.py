@@ -81,11 +81,13 @@ ORIGINS = [
 KINSHIP = re.compile(r"장인|장모|시부|시모|처남|처형|아내|부인|배우자|남편|아들|딸|형제|자매|아버지|어머니|사위|며느리|손자")
 INVESTIGATION = re.compile(r"구속|수사|기소|재판에|선고|혐의|의혹|비판|평가|논란")
 # 남의 직위를 나열한 줄(인사청문회·후보 명단)은 본인 경력이 아니다.
-THIRD_PARTY = re.compile(r"인사청문|후보자|판사들|법관들|검사들|임명동의")
+THIRD_PARTY = re.compile(r"인사청문|후보자|판사들|법관들|검사들|임명동의|해임을\s*(?:청원|요구|촉구)")
+# '신체검사를 받지'처럼 사람이 아니라 검진·시험을 뜻하는 '검사'는 직업이 아니다.
+NOT_PROSECUTOR = re.compile(r"(?:신체|징병|병역|유전자|혈액|건강|음주|약물|정밀|조직|체력|적성|인성|심리|안전|품질|위생|코로나|PCR|항원|DNA)\s*검사")
 
 PUBLIC_OFFICE = [
     ("검찰총장", r"검찰총장"),
-    ("법무부 장관", r"법무부\s*(?:제?\s*\d+대\s*)?장관"),
+    ("법무부 장관", r"법무부\s*(?:제?\s*\d+대\s*)?장관(?!상)"),
     ("법무부 차관", r"법무부\s*(?:제?\s*\d+대\s*)?차관"),
     ("공수처장", r"고위공직자범죄수사처장|공수처장"),
     ("경찰청장", r"경찰청장"),
@@ -227,12 +229,47 @@ def origins_in(lines: list[str]) -> list[dict]:
         for line in lines:
             if KINSHIP.search(line) or INVESTIGATION.search(line) or THIRD_PARTY.search(line):
                 continue
-            match = re.search(pattern, line)
+            match = re.search(pattern, NOT_PROSECUTOR.sub("", line) if key == "prosecutor" else line)
             if match:
                 out.append({"key": key, "label": label, "evidence": snippet(line, match.group(0)),
                             "year": year_of(line)})
                 break
     return out
+
+
+def paths_of(firms, origins, corporate, office) -> list[str]:
+    """이동 경로: 가장 먼저 시작한 원직 → 로펌/기업/정계."""
+    judicial = [row for row in origins if row["key"] in ("judge", "prosecutor", "military", "law_officer")]
+    primary = sorted(judicial, key=lambda row: row.get("year") or "9999")[0] if judicial else None
+    paths = []
+    if firms and primary:
+        paths.append({"judge": "판사→로펌", "prosecutor": "검사→로펌", "military": "군법무관→로펌",
+                      "law_officer": "법무부→로펌"}[primary["key"]])
+    if corporate and primary:
+        paths.append("법조→사외이사")
+    if corporate and any(row["key"] == "official" for row in origins):
+        paths.append("관료→사외이사")
+    if any(row["label"] == "국회의원" for row in office) and judicial:
+        paths.append("법조→정계")
+    return paths
+
+
+def recheck(record: dict) -> dict:
+    """예전 규칙으로 모아 둔 기록을 지금 규칙으로 다시 거른다. 근거 문장이 본인의 직업을 말하지 않는 줄은 빼고 경로를 다시 읽는다."""
+    def holds(row):
+        text = row.get("evidence") or ""
+        if THIRD_PARTY.search(text) and row["key"] in ("prosecutor", "law_officer"):
+            return False
+        if row["key"] != "prosecutor" or not NOT_PROSECUTOR.search(text):
+            return True
+        return bool(re.search(dict((k, p) for k, _, p in ORIGINS)["prosecutor"], NOT_PROSECUTOR.sub("", text)))
+    origins = [row for row in record.get("origins") or [] if holds(row)]
+    office = [row for row in record.get("public_office") or []
+              if not re.search(r"법무부\s*장관상", row.get("evidence") or "") or row["label"] != "법무부 장관"]
+    if len(origins) == len(record.get("origins") or []) and len(office) == len(record.get("public_office") or []):
+        return record
+    return {**record, "origins": origins, "public_office": office,
+            "paths": paths_of(record.get("firms"), origins, record.get("corporate"), office)}
 
 
 def public_office_in(lines: list[str]) -> list[dict]:
@@ -332,19 +369,7 @@ def build_record(pid: str, name: str, wikitext: str, source_url: str, companies:
     if not (firms or origins or cohort or office or corporate):
         return None
 
-    # 이동 경로: 가장 먼저 시작한 원직 → 로펌/기업/정계
-    judicial = [row for row in origins if row["key"] in ("judge", "prosecutor", "military", "law_officer")]
-    primary = sorted(judicial, key=lambda row: row.get("year") or "9999")[0] if judicial else None
-    paths = []
-    if firms and primary:
-        paths.append({"judge": "판사→로펌", "prosecutor": "검사→로펌", "military": "군법무관→로펌",
-                      "law_officer": "법무부→로펌"}[primary["key"]])
-    if corporate and primary:
-        paths.append("법조→사외이사")
-    if corporate and any(row["key"] == "official" for row in origins):
-        paths.append("관료→사외이사")
-    if any(row["label"] == "국회의원" for row in office) and judicial:
-        paths.append("법조→정계")
+    paths = paths_of(firms, origins, corporate, office)
 
     confidence = "high" if firms and any(row.get("year") for row in firms.values()) else ("high" if cohort or office else "medium")
     record = {
@@ -385,7 +410,7 @@ def load_careers() -> dict[str, dict]:
             people.update(json.loads(path.read_text(encoding="utf-8")).get("people", {}))
         except (ValueError, OSError):
             continue                        # 중단으로 잘린 샤드는 다음 실행이 다시 쓴다
-    return people
+    return {pid: recheck(record) for pid, record in people.items()}
 
 
 def write_careers(records: dict[str, dict]) -> int:

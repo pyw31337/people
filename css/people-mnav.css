@@ -1,6 +1,7 @@
 /* ============================================================
    people — 모바일 머리말과 이동 메뉴 (LDS §14.2 · 2026-12-19)
-   320~768px: 워드마크는 한 줄, 공용 메뉴는 ☰ 메뉴로 옮긴다.
+   주 메뉴 다섯 개는 머리말에, 하위 화면과 로그인·마이페이지는 ☰ 전체 메뉴(.lp-sheet)에 있다.
+   320~768px에서는 주 메뉴를 숨기고 ☰ 하나로 연다.
    헤더 높이 56px 고정. 머리말의 오른쪽 끝은 ☰.
    ============================================================ */
 
@@ -25,9 +26,9 @@ header.top nav {
   white-space: nowrap;
 }
 
-/* ☰ 버튼은 데스크톱에서 숨긴다 */
+/* ☰ 전체 메뉴는 모든 폭에서 연다 */
 .lp-menu-btn {
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 44px;
@@ -73,43 +74,6 @@ header.top .lauth-btn::after {
   header.top nav {
     display: none;
   }
-  .lp-head.is-open .lp-nav,
-  header.top.is-open nav {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    margin: 0;
-    padding: 4px 16px 10px;
-    background: var(--c-bg, var(--bg, #fff));
-    border: 1px solid var(--c-line, var(--line, #e6e8ec));
-    border-radius: 0 0 14px 14px;
-    box-shadow: 0 14px 30px -18px rgba(11, 18, 32, .35);
-    z-index: 80;
-    overflow: visible;
-  }
-  .lp-head.is-open .lp-nav a,
-  header.top.is-open nav a {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 4px;
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--c-ink-2, var(--ink-2, #2b3648));
-    border-top: 1px solid var(--c-line, var(--line, #eef0f3));
-    text-decoration: none;
-  }
-  .lp-head.is-open .lp-nav a:first-child,
-  header.top.is-open nav a:first-child { border-top: 0; }
-  .lp-head.is-open .lp-nav a[aria-current="page"],
-  header.top.is-open nav a.on { color: var(--c-accent, var(--accent, #1a56db)); font-weight: 800; }
-
-  .lp-menu-btn { display: inline-flex; }
-
   /* 계정 슬롯(order 999) 다음에 ☰ 가 오도록 */
   .lp-head-in > .lauth-slot,
   header.top > .lauth-slot { order: 999; margin-left: auto; }
@@ -146,4 +110,31 @@ header.top .lauth-btn::after {
   /* 인물 목록 행: 이름 링크는 위아래 패딩으로, '관계 지도'는 높이로 36px 를 채운다 */
   body[data-page="people"] .results[data-view="list"] .row .nm { padding-block: 8px; margin-block: -8px; }
   body[data-page="people"] .results[data-view="list"] .row .act .go { min-height: 36px; }
+}
+
+/* ── ☰ 전체 메뉴 ── */
+.lp-head-in, header.top { position: relative; }
+.lp-nav a[aria-current="page"], header.top nav a[aria-current="page"] { color: var(--c-ink-1, var(--ink, #16181d)); box-shadow: inset 0 -2px 0 currentColor; }
+.lp-sheet { display: none; }
+.is-open > .lp-sheet, .is-open .lp-sheet {
+  position: absolute; z-index: 80; top: calc(100% + 4px); right: 0; display: grid; grid-template-columns: repeat(3, 176px); gap: 28px 32px;
+  padding: 28px 32px 32px; border: 1px solid var(--c-line, #e2e8f0); border-radius: 16px;
+  background: var(--c-surface, #fff); color: var(--c-ink-1, #0f172a); box-shadow: 0 24px 48px -24px rgba(11, 18, 32, .4); letter-spacing: -.01em;
+}
+.lp-head-in > .lp-sheet { right: var(--pad, 0); }
+@media (min-width: 769px) { .lp-nav { margin-left: 16px; font-size: 15px; }
+  header.top nav { gap: 24px; margin-left: 40px; font-size: 15px; } header.top nav a { padding: 12px 2px; } .lp-head-in > .lauth-slot { margin-left: auto; } }
+.lp-sheet h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; letter-spacing: -.03em; }
+.lp-sheet h2 a { color: inherit; text-decoration: none; }
+.lp-sheet ul { margin: 0; padding: 0; list-style: none; }
+.lp-sheet li a { display: flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 500; color: var(--c-ink-2, #334155); text-decoration: none; }
+.lp-sheet a:hover, .lp-sheet a[aria-current="page"] { color: var(--c-accent, #2450e0); }
+.lp-sheet .lp-my { min-height: 44px; margin: 6px 0 4px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--c-ink-1, #0f172a); font: inherit; font-size: 15px; font-weight: 700; color: var(--c-bg, #fff); cursor: pointer; }
+.lp-sheet :focus-visible { outline: 2px solid var(--c-accent, #2450e0); outline-offset: 2px; }
+@media (max-width: 768px) {
+  .is-open > .lp-sheet, .is-open .lp-sheet { left: 0; right: 0; top: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px;
+    max-height: calc(100dvh - 56px); overflow-y: auto; padding: 20px 20px 28px; border-width: 1px 0; border-radius: 0 0 16px 16px; }
+  .lp-sheet .lp-mine { order: -1; grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 18px; align-items: center; padding-bottom: 16px; border-bottom: 1px solid var(--c-line, #e2e8f0); }
+  .lp-sheet .lp-mine h2 { margin: 0; flex: 1; }
+  .lp-sheet li a { min-height: 44px; }
 }

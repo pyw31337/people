@@ -12,6 +12,7 @@ KNOWN_NAMESAKES = [("wd-Q28699707", "wd-Q20444960"),  # 김민재: 축구 선수
                     ("wd-Q19162064", "wd-Q112021557")]  # 조희철: 정치인(1928–2014) / 래퍼
 from build_public_site import CANONICAL_QID, EXACT_BUCKETS, PARTY_ORGS, SITE_URL, bucket, exact_bucket, external, is_private, search_text
 
+import home_stories
 import identity_events as identity
 from person_history import valid_date
 
@@ -214,7 +215,7 @@ def verify(root):
 
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
-    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "case.html", "js/people-case.js", "css/people-crime.css", "explore.html", "js/people-explore.js", "js/people-weave.js", "js/people-weave-home.js", "js/people-hero-wall.js", "js/people-film.js", "css/people-explore.css", "data/explore.json",
+    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "case.html", "js/people-case.js", "css/people-crime.css", "explore.html", "js/people-explore.js", "js/people-weave.js", "js/people-stories.js", "js/people-hero-wall.js", "js/people-film.js", "css/people-explore.css", "css/people-home-v3.css", "data/home.json", "data/explore.json",
                 "js/people-orgs.js", "js/people-org.js", "js/people-work.js", "js/people-taste.js", "js/mobile-320-p1p2.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
                 "assets/nbp/tokens.css", "assets/nbp/components.css", "assets/nbp/icons.js", "assets/nbp/lib.js", "assets/nbp/person.js",
                 "manifest.webmanifest", "sw.js", "search-index.json", "sitemap.xml", "assets/people.svg",
@@ -224,7 +225,7 @@ def verify(root):
                 "favicon.ico", "favicon.svg", "apple-touch-icon-180.png",
                 "assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp",
                 "css/lets-design-system.css", "css/people.css", "css/mobile-320-p1p2.css", "js/people-common.js", "js/people-atlas.js",
-                "js/people-home.js", "js/people-search.js", "js/people-profile.js", "js/people-spotlight.js",
+                "js/people-home.js", "js/people-search.js", "js/people-profile.js",
                 "css/people-mnav.css", "js/people-mnav.js", "js/people-me-ext.js",
                 "data/site.json", "data/facets.json", "data/browse.json", "data/taste_pool.json", "data/search/meta.json",
                 "data/observability/latest.json", "data/people_clusters.json", "data/people_groups.json",
@@ -365,6 +366,24 @@ def verify(root):
         check(all(str(p.get("photo_url", "")).startswith("https://") and str(p.get("id", "")).startswith("wd-") for p in wall.get("people", [])),
               "Hero wall rows need an https photo and a wd- id")
         expected.add("data/hero_wall.json")
+
+    # 메인 접점 이야기: 등장하는 사람은 모두 공개 프로필이어야 하고 개수는 원장 묶음과 같아야 한다(RULE #75).
+    home = read("data/home.json")
+    kinds = read("data/people_groups.json")["kinds"]
+    sizes = {(kind, row["group"]): row["count"] for kind, rows in kinds.items() for row in rows}
+    check(home["schema"] == 1 and bool(home["stories"]), "Home has no relation stories")
+    for card in home_stories.cards_in(home):
+        check(card["id"] in profiles and bool(card["name"]), f"Home names an unpublished profile: {card['id']}")
+        check(not card["photo"] or card["photo"].startswith("https://commons.wikimedia.org/"), f"Home photo is not from Commons: {card['id']}")
+    for tale in home["stories"]:
+        for row in tale.get("groups", []):
+            check(sizes.get((row["kind"], row["group"])) == row["count"], f"Home count is not the ledger count: {row['group']}")
+        if tale["kind"] == "seat":
+            check(tale["more"] + len(tale["people"]) == sizes.get(("office", tale["link"]["group"])), "Home seat count mismatch")
+        if tale["kind"] == "film":
+            for row in tale["rows"]:
+                cast = {c["id"] for c in read(f"data/works/{row['id']}.json")["credits"]}
+                check(row["with"] == [p["id"] in cast for p in tale["people"]], f"Home film credits mismatch: {row['title']}")
 
     # Home 「오늘의 화제 인물」: counted 뉴스보드 archive mentions (RULE #75). Every
     # number must trace back to the series it was counted from.
