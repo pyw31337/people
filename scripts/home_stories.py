@@ -4,6 +4,7 @@
 사람을 나열하지 않고 관계를 싣는다. 최근 28일 보도에 오른 인물(hero_wall)에서 출발해 원장에 실제로 있는
 접점(작품·팀·직위·기관·가족·경력)만 고르며, 문장에 쓰는 숫자는 모두 여기서 센 값이다(RULE #75).
 조건에 맞는 접점이 없는 날에는 그 이야기를 비운다. 꾸며 채우지 않는다.
+이야기 종류마다 후보를 여럿 싣고(POOL), 화면이 날짜와 접속마다 다른 것을 고른다.
 """
 import collections
 import itertools
@@ -16,6 +17,8 @@ from datetime import date
 # 사람의 불행·수사를 다룬 제목은 관계 이야기의 근거로 쓰지 않는다.
 GRIM = re.compile(r"별세|사망|숨진|숨져|추모|빈소|성폭|성추|제자|징역|구속|혐의|이혼|외도|불륜|루머|마약|고발|고소|특검|탄핵|내란|기소|구형|재판|"
                   r"소환|의혹|논란|손절|빚|비자금|위반|체포|압수|극단|폭행|사기|피의|항소|유죄|실형|살해|음주|스타병|야윈|참담|박탈감|사퇴|월권|작심|코미디|분노|추도|비판|저격")
+POOL = {"film": 8, "news": 10, "seat": 8, "overlap": 10, "pair": 10, "tree": 8}   # 종류마다 싣는 후보 수
+WEBS = 14
 LARGE_MIN = 700      # 큰 자리에 쓸 원본 사진의 최소 너비(px)
 KIN = {"father": "아버지", "mother": "어머니", "child": "자녀", "sibling": "형제자매", "spouse": "배우자"}
 KIND_TITLE = {"team": "같은 팀", "office": "같은 자리", "award": "같은 상", "dept": "같은 학과", "cohort": "입학 동기",
@@ -25,8 +28,9 @@ HANGUL = re.compile(r"[가-힣]")
 
 def tidy(label):
     """'대한민국의 외교부 장관' → '외교부 장관'. 묶음 주소에는 원래 이름을 쓴다."""
-    if label in ("대한민국 대통령", "대한민국 국회의원"):
-        return label[5:]
+    if label in ("대한민국 대통령", "대한민국 국회의원", "대한민국의 대법관"):
+        return re.sub(r"^대한민국의? ", "", label)
+    label = re.sub(r" 대한민국 국회의원$", " 국회의원", label)
     return re.sub(r"^대한민국의?\s+(?=\S+ ?\S*(?:장관|총리|대법관|총장|대법원장|청장|처장|위원장))", "", label)
 
 
@@ -67,11 +71,16 @@ class Desk:
         self.groups = {(kind, row["group"]): row for kind, rows in group_index.items() for row in rows}
         self.of = collections.defaultdict(list)
         for key, row in self.groups.items():
+            if "목록" in key[1] or key[1] == "무궁화대훈장":      # 사람이 맡은 자리가 아닌 위키 문서 이름, 대통령마다 받는 훈장
+                continue
             for member in row["members"]:
                 self.of[member["id"]].append(key)
         self.hot = {row["id"]: row for row in (wall or {}).get("people", []) if row["id"] in profiles and self.photo(row["id"])}
         self.order = {pid: i for i, pid in enumerate(sorted(self.hot, key=lambda x: -self.hot[x]["articles_28d"]))}
-        self.used = set()
+        # 보도에 오른 인물이 먼저, 그 뒤로 많이 알려진 국내 인물
+        wide = [x for x in sorted(rank, key=rank.get)[:6000] if x in profiles and x not in self.order and self.photo(x) and self.korean(x)]
+        self.scan = [*self.order, *wide]
+        self.used, self.seats, self.seen = set(), set(), set()
         self.now = int(str((wall or {}).get("measured_at") or "0000")[:4]) or date.today().year
 
     # ── 한 사람 ──
@@ -94,7 +103,9 @@ class Desk:
         jobs = [x.strip() for x in [*re.split(r"[,·]", person.get("primary_role") or ""), *(person.get("occupations") or [])] if HANGUL.search(x)]
         jobs = [{"영화 배우": "배우", "텔레비전 배우": "배우", "영화 감독": "영화감독"}.get(x, x) for x in (re.sub(r"^대한민국의 ", "", x) for x in jobs)]
         first = next(iter(jobs), "")
-        if first in ("디스크 자키", "모델", "성우", "무용가"):   # 곁들인 활동이 앞에 적힌 사람은 본업을 쓴다
+        if (person.get("assembly") or {}).get("current"):
+            return "국회의원"
+        if first in ("디스크 자키", "모델", "성우", "무용가", "사진가"):   # 곁들인 활동이 앞에 적힌 사람은 본업을 쓴다
             first = next((x for x in jobs if x in ("배우", "가수", "방송인", "코미디언")), first)
         serving = any(isinstance(r, dict) and not r.get("end") and r.get("start") and re.search(r"국회의원$|장관$|총리$|대통령$", r.get("role") or "")
                       for r in person.get("positions") or [])
@@ -105,7 +116,8 @@ class Desk:
             if rows:
                 last = max(rows, key=lambda r: (not r.get("end"), r["start"]))
                 # 임기 4년의 단체장은 끝난 해가 원장에 없어도 4년이 지났으면 전직이다
-                past = last.get("end") or (re.search(r"시장$|지사$|군수$|구청장$", last["role"]) and self.now - int(last["start"]) >= 4)
+                gone = self.now - int(last["start"])
+                past = last.get("end") or gone >= 4 and re.search(r"시장$|지사$|군수$|구청장$", last["role"]) or gone >= 3 and re.search(r"장관|총리|총장|위원장$", last["role"])
                 return ("전 " if past else "") + tidy(last["role"])
         return first
 
@@ -121,6 +133,83 @@ class Desk:
 
     def free(self, ids):
         return not self.used & set(ids)
+
+    def pool(self, make, limit):
+        """같은 종류의 이야기 후보. 후보끼리는 사람이 겹치지 않는다."""
+        self.used, out = set(), []
+        while len(out) < limit and (story := make()):
+            out.append(story)
+        return out
+
+    def when(self, role, start, end):
+        """끝난 해가 원장에 없는 옛 장관은 지금도 재임 중인 것처럼 보이지 않게 시작한 해만 적는다."""
+        if end:
+            return str(start) if int(end) == int(start) else f"{start}–{end}"
+        return str(start) if re.search(r"장관|총리|총장", role) and self.now - int(start) >= 3 else f"{start}–"
+
+    def terms(self, pid):
+        """거쳐 온 자리와 재임 기간. 바로 이어진 임기만 하나로 합치고, 떨어진 임기는 따로 적는다."""
+        spans = {}
+        for r in self.p[pid].get("positions") or []:
+            role = r.get("role") or "" if isinstance(r, dict) else ""
+            if HANGUL.match(role) and r.get("start") and (" " in role or len(role) > 5) and "선거구" not in role and "목록" not in role:
+                spans.setdefault(tidy(role), []).append([int(r["start"]), int(r["end"]) if r.get("end") else None])
+        rows = []
+        for role, parts in spans.items():
+            joined = []
+            for start, end in sorted(parts, key=lambda x: x[0]):
+                if end is not None and end < start:
+                    end = start
+                if joined and joined[-1][1] is not None and start - joined[-1][1] <= 1:
+                    joined[-1][1] = end if end is None else max(end, joined[-1][1])
+                elif not joined or joined[-1][0] != start:
+                    joined.append([start, end])
+            text = [self.when(role, a, b) for a, b in reversed(joined)]
+            rows.append((joined[-1][0], role, ", ".join(text[:3])))
+        return [(role, when) for _, role, when in sorted(rows, key=lambda x: -x[0])]
+
+    def resume(self, pid):
+        """사람마다 한 줄: 거쳐 온 자리, 아니면 대표 작품, 아니면 소속과 학교."""
+        person, spans = self.p[pid], self.terms(pid)
+        if spans and person.get("category") != "culture":
+            return " · ".join(f"{role} {when}" for role, when in spans[:3])
+        titles = list(dict.fromkeys(w["title"] for w in person.get("notable_works") or [] if w.get("title") and HANGUL.search(w["title"])))
+        if titles:
+            return "작품 " + ", ".join(titles[:3])
+        schools = [x for x in person.get("educations") or [] if isinstance(x, str) and re.search("[가-힣](?:학교|대학)", x) and "검정고시" not in x]
+        rows = [x for x in (person.get("primary_org"), schools[-1] if schools else "") if x and HANGUL.search(x)]
+        return " · ".join(dict.fromkeys(rows))
+
+    def common(self, ids, skip=(), limit=4):
+        """둘 이상이 함께 속한 묶음과 학교. 사람 수는 원장 값."""
+        rows = []
+        held = collections.defaultdict(list)
+        for pid in ids:
+            for key in self.of[pid]:
+                if key[0] in KIND_TITLE and key not in skip and HANGUL.search(key[1]):
+                    held[key].append(pid)
+        for (kind, label), who in held.items():
+            if len(who) > 1:
+                rows.append({"title": KIND_TITLE[kind], "label": tidy(label), "kind": kind, "group": label, "count": self.groups[(kind, label)]["count"],
+                             "who": [self.name(x) for x in who]})
+        rows.sort(key=lambda r: (-len(r["who"]), r["count"]))
+        seen = {re.sub(r"\s", "", r["label"]) for r in rows}
+        schools = collections.defaultdict(list)
+        for pid in ids:
+            for school in {re.match(r"\S*(?:학교|대학원|대학)|", str(x)).group(0) for x in self.p[pid].get("educations") or []} - {""}:
+                schools[school].append(pid)
+        rows += [{"title": "같은 학교", "label": school, "who": [self.name(x) for x in who]} for school, who in schools.items()
+                 if len(who) > 1 and not any(school in x for x in seen)]
+        return rows[:limit]
+
+    def others(self, pid, shown):
+        """카드에 싣지 못한 가족. 사진이 있는 공개 프로필만. 배우자는 지금도 그런지 원장이 말해 주지 않아 싣지 않는다."""
+        rows = [(x, KIN[kind]) for kind in ("father", "mother", "sibling", "child") for x in self.kin(pid, kind)
+                if x not in shown and self.photo(x) and (kind != "child" or "1900" < self.year(x) <= "2004")]
+        return [{"id": x, "name": self.name(x), "kin": kin} for x, kin in rows[:6]]
+
+    def lives(self, ids):
+        return [{"id": x, "name": self.name(x), "text": text} for x in ids if (text := self.resume(x))]
 
     def take(self, story, ids):
         self.used.update(ids)
@@ -143,10 +232,10 @@ class Desk:
             for pid in ids:
                 mine[pid].add(wid)
         best = None
-        for a in self.order:
-            if not mine[a] or not self.korean(a):
+        for a in self.scan[:600]:
+            if a in self.used or not mine[a] or not self.korean(a):
                 continue
-            count = collections.Counter(x for wid in mine[a] for x in set(cast[wid]) if x != a and self.photo(x))
+            count = collections.Counter(x for wid in mine[a] for x in set(cast[wid]) if x != a and x not in self.used and self.photo(x))
             near = sorted((x for x, n in count.items() if n >= 2), key=lambda x: (x not in self.hot, -count[x], x))[:14]
             for b, c in itertools.combinations(near, 2):
                 trio = mine[a] & mine[b] & mine[c]
@@ -155,7 +244,7 @@ class Desk:
                     continue
                 hot = (b in self.hot) + (c in self.hot)
                 named = sum(self.name(x) in self.headline(a) for x in (b, c))
-                score = (named + hot, bool(self.headline(a)), min(len(trio), 4), len(pairs), -self.order[a])
+                score = (named + hot, bool(self.headline(a)), min(len(trio), 4), len(pairs), -self.order.get(a, 999))
                 if best is None or score > best[0]:
                     best = (score, (a, b, c), trio, pairs)
         if not best:
@@ -191,22 +280,26 @@ class Desk:
                       and (k[0] == "team" or self.groups[k]["count"] <= 120)]
             common.sort(key=lambda k: (k[0] != "team", "국가대표팀" not in k[1], "U-" in k[1], self.groups[k]["count"]))
             names = " · ".join(map(self.name, named))
-            story = {"kind": "news", "people": [self.card(x) for x in named], "quote": self.quote(pid)}
+            story = {"kind": "news", "people": [self.card(x) for x in named], "quote": self.quote(pid),
+                     "counts": [{"id": x, "name": self.name(x), "count": self.hot[x]["articles_28d"]} for x in named],
+                     "heads": [{"name": self.name(x), **q} for x in named if (q := self.quote(x)) and q["text"] != text],
+                     "lives": self.lives(named)}
             if common:
                 kind, label = common[0]
                 line = "대표팀에서 만난 사이" if kind == "team" and "국가대표팀" in label else f"{KIND_TITLE[kind]}에서 만난 사이" if kind == "team" else tidy(label)
                 story.update(type=f"{KIND_TITLE[kind]}, 같은 뉴스", title=[names + ",", line],
+                             common=self.common(named, {common[0]}, 3),
                              link={"kind": kind, "group": label, "label": f"{label} {self.groups[common[0]]['count']:,}명"})
             else:
                 # 접점이 없는 이름끼리는 동명이인일 수 있다. 분야가 모두 같을 때만 잇는다.
                 if len({self.p[x].get("category") for x in named}) > 1:
                     continue
-                story.update(type="같은 기사", title=[names + ",", "한 기사에 함께 오르다"])
+                story.update(type="같은 기사", title=[names + ",", "한 기사에 함께 오르다"], common=self.common(named, (), 3))
             ready.append((story, named))
         ready.sort(key=lambda row: ("link" not in row[0], -len(row[1])))
         out = []
         for story, named in ready:
-            if self.free(named) and len(out) < 2 and ("link" in story or not any("link" not in x for x in out)):
+            if self.free(named) and len(out) < POOL["news"]:
                 out.append(self.take(story, named))
         return out
 
@@ -225,15 +318,16 @@ class Desk:
                 if terms:
                     held[pid] = terms[0]
             hot = [x for x in held if x in self.hot]
-            if len(held) >= 3 and hot:
+            if len(held) >= 3 and (kind, label) not in self.seats:
                 score = (min(len(hot), 3), len(held))
                 if best is None or score > best[0]:
                     best = (score, label, row["count"], held)
         if not best:
             return None
         _, label, count, held = best
+        self.seats.add(("office", label))
         ids = sorted(self.famous(held)[:4], key=lambda x: held[x]["start"])
-        note = lambda r: f"{r['start']}–{r.get('end') or ''}"
+        note = lambda r: self.when(label, r["start"], r.get("end"))
         return self.take({"kind": "seat", "type": "같은 자리", "title": [tidy(label) + ",", "누가 거쳐 갔나"],
                           "people": [self.card(x, note(held[x])) for x in ids], "more": count - len(ids),
                           "link": {"kind": "office", "group": label, "label": f"{count}명 모두 보기"}}, ids)
@@ -245,9 +339,9 @@ class Desk:
 
     def tree(self):
         best = None
-        for pid in self.order:
+        for pid in self.scan:
             parents = (self.kin(pid, "father")[:1] + self.kin(pid, "mother")[:1])
-            kids = [x for x in dict.fromkeys([pid, *self.kin(pid, "sibling")]) if self.photo(x) or self.p[x].get("description")]
+            kids = [x for x in dict.fromkeys([pid, *self.kin(pid, "sibling")]) if (self.photo(x) or self.p[x].get("description")) and self.year(x) <= "2004"]
             if len(parents) < 2 or len(kids) < 2 or not self.free([*parents, *kids]):
                 continue
             kids.sort(key=lambda x: (x != pid, not self.photo(x), bool(self.p[x].get("death_date")), self.rank.get(x, 10**9)))
@@ -261,11 +355,12 @@ class Desk:
         kids = kids[1:2] + [pid] + kids[2:]
         names = "·".join(map(self.name, parents))
         return self.take({"kind": "tree", "type": "가족", "title": [f"{names}의", "자녀들"], "parents": [self.card(x) for x in parents],
-                          "people": [self.card(x) for x in kids], "focus": pid}, parents + kids)
+                          "people": [self.card(x) for x in kids], "focus": pid, "quote": self.quote(pid),
+                          "lives": self.lives(parents + kids), "common": self.common(parents + kids), "others": self.others(pid, parents + kids)}, parents + kids)
 
     def kinpair(self):
-        for pid in self.order:
-            if pid in self.used or GRIM.search(self.hot[pid].get("why") or ""):
+        for pid in self.scan:
+            if pid in self.used or GRIM.search((self.hot.get(pid) or {}).get("why") or ""):
                 continue
             for kind in ("father", "mother", "child", "sibling"):
                 for other in self.kin(pid, kind):
@@ -275,13 +370,17 @@ class Desk:
                     same = a.split()[-1:] == b.split()[-1:] and a
                     last = f"대를 이은 {a.split()[-1]}" if same and kind != "sibling" else {"sibling": "한집에서 자란 두 사람", "father": "아버지와 자녀", "mother": "어머니와 자녀"}.get(kind, "부모와 자녀")
                     return self.take({"kind": "pair", "type": "가족", "title": [f"{self.name(pid)}·{self.name(other)},", last],
-                                      "people": [self.card(pid), self.card(other, f"{self.name(pid)}의 {KIN[kind]}")]}, [pid, other])
+                                      "people": [self.card(pid), self.card(other, f"{self.name(pid)}의 {KIN[kind]}")], "quote": self.quote(pid),
+                                      "lives": self.lives([pid, other]), "common": self.common([pid, other]), "others": self.others(pid, [pid, other])}, [pid, other])
         return None
 
     # ── 두 번 겹친 이력 ──
+    def weight(self, key):
+        return key[0] == "office", self.groups[key]["count"]
+
     def overlap(self):
         best = None
-        for pid in self.order:
+        for pid in self.scan[:900]:
             if pid in self.used or not self.korean(pid):
                 continue
             keys = [k for k in self.of[pid] if k[0] in ("office", "org", "member", "award", "dept", "cohort", "training")
@@ -296,17 +395,29 @@ class Desk:
                 kinds = {k for k, _ in rows}
                 if len(kinds) < 2:
                     continue
+                if max(rows, key=self.weight) in self.seen:      # 같은 묶음을 되풀이하지 않는다
+                    continue
                 score = (len(kinds), other in self.hot, -self.rank.get(other, 10**9))
                 if best is None or score > best[0]:
                     best = (score, pid, other, rows)
         if not best:
             return None
         _, pid, other, rows = best
+        self.seen.add(max(rows, key=self.weight))
         rows = list({k[0]: k for k in sorted(rows, key=lambda k: -self.groups[k]["count"])}.values())[:4]
         rows.sort(key=lambda k: ("office", "org", "training", "dept", "cohort", "member", "award").index(k[0]))
         return self.take({"kind": "overlap", "type": f"{ {2: '두', 3: '세', 4: '네'}[len(rows)] } 번 겹친 이력",
                           "title": [tidy(rows[0][1]) + ",", "그리고 " + tidy(rows[1][1])], "people": [self.card(other), self.card(pid)],
-                          "groups": [{"kind": k, "group": g, "label": tidy(g), "count": self.groups[(k, g)]["count"]} for k, g in rows]}, [pid, other])
+                          "groups": [self.shared_row(key, [other, pid]) for key in rows], "lives": self.lives([other, pid]), "quote": self.quote(pid)}, [pid, other])
+
+    def shared_row(self, key, pair):
+        """겹친 묶음 한 줄: 두 사람이 있던 때와, 그 묶음의 다른 얼굴."""
+        kind, group = key
+        terms = [{"name": self.name(pid), "term": when} for pid in pair for role, when in self.terms(pid) if role == tidy(group)]
+        ids = [m["id"] for m in self.groups[key]["members"] if m["id"] in self.p and m["id"] not in pair]
+        faces = [x for x in self.famous(ids) if self.photo(x) and self.korean(x)][:4]
+        return {"kind": kind, "group": group, "title": KIND_TITLE[kind], "label": tidy(group), "count": self.groups[key]["count"], "terms": terms,
+                "faces": [{"id": x, "name": self.name(x), "photo": self.photo(x)} for x in faces]}
 
     # ── 경력 이동 ──
     def career(self, report):
@@ -322,8 +433,8 @@ class Desk:
         seen, blocks = {pid}, []
 
         def add(title, rows, link=None):
-            rows = [(x, note) for x, note in rows if x not in seen][:2]
-            if rows and len(blocks) < 4:
+            rows = [(x, note) for x, note in rows if x not in seen][:4]
+            if rows and len(blocks) < 6:
                 seen.update(x for x, _ in rows)
                 blocks.append({"title": title, "people": [self.card(x, note) for x, note in rows], **({"link": link} if link else {})})
         kin = [(x, KIN[k]) for k in ("father", "mother", "sibling", "child") for x in self.kin(pid, k)
@@ -340,7 +451,7 @@ class Desk:
         rows.sort(key=lambda k: (list(KIND_TITLE).index(k[0]), "U-" in k[1], "국가대표팀" not in k[1], -self.groups[k]["count"]))
         kinds = collections.Counter()
         for kind, label in rows:
-            if kinds[kind] >= {"team": 3, "office": 2}.get(kind, 1) or len(blocks) >= 4:
+            if kinds[kind] >= {"team": 3, "office": 2}.get(kind, 1) or len(blocks) >= 6:
                 continue
             peers = [x for x in self.famous([m["id"] for m in self.groups[(kind, label)]["members"] if m["id"] in self.p]) if self.photo(x) and x not in seen]
             peers.sort(key=lambda x: not self.korean(x))
@@ -352,32 +463,28 @@ class Desk:
                  for w in sorted(works, key=lambda w: (-len(str(w.get("role") or "").split("·")), -(w.get("year") or 0)))[:4]]
         title = f"작품 {len(works)}편"
         if not lines:
-            terms = [r for r in self.p[pid].get("positions") or [] if isinstance(r, dict) and r.get("start") and HANGUL.match(r.get("role") or "")
-                     and (" " in r["role"] or len(r["role"]) > 5)]
-            spans = {}
-            for r in sorted(terms, key=lambda r: -r["start"]):      # 이어진 임기는 한 줄로
-                old = spans.get(tidy(r["role"]))
-                spans[tidy(r["role"])] = (r["start"], old[1] if old else r.get("end") or "")
-            lines = [{"title": role, "note": f"{a}–{b}"} for role, (a, b) in list(spans.items())[:4]]
+            lines = [{"title": role, "note": when} for role, when in self.terms(pid)[:4]]
             title = "거쳐 온 자리"
         if len(lines) >= 2:
-            blocks = blocks[:3] + [{"title": title, "lines": lines}]
+            blocks = blocks[:5] + [{"title": title, "lines": lines}]
         size = sum(len(b.get("people", [])) for b in blocks)
-        return {"person": self.card(pid), "blocks": blocks, "size": size} if len(blocks) >= 3 and size >= 4 else None
+        ties = [{"kind": k, "group": g, "label": tidy(g), "count": self.groups[(k, g)]["count"]} for k, g in rows
+                if not any(b.get("link") == {"kind": k, "group": g} for b in blocks)][:8]
+        return {"person": self.card(pid), "blocks": blocks, "size": size, "quote": self.quote(pid), "resume": self.resume(pid), "ties": ties} if len(blocks) >= 3 and size >= 4 else None
 
     def current(self, pid):
         """최근 보도 제목에 본인 이름이 있고, 살아 있으며, 불행·수사 기사가 아닌 국내 인물."""
         why = self.hot[pid].get("why") or ""
         return self.korean(pid) and self.name(pid) in why and not GRIM.search(why) and not self.p[pid].get("death_date")
 
-    def webs(self, sizes, limit=5):
+    def webs(self, sizes, limit=WEBS):
         out, fields = [], collections.Counter()
         found = [w for pid in self.order if self.current(pid) and (w := self.web(pid))]
         found.sort(key=lambda w: -(w["size"] + 2 * (w["blocks"][0]["title"] == "가족") + 2 * any(b["title"] == "함께한 작품" for b in w["blocks"])))
         for row in found:
             pid = row["person"]["id"]
             field = self.p[pid].get("category")
-            if fields[field] >= 2 or (sizes and (sizes.get(self.photo(pid)) or [0])[0] < LARGE_MIN):
+            if fields[field] >= 5 or (sizes and (sizes.get(self.photo(pid)) or [0])[0] < LARGE_MIN):
                 continue
             fields[field] += 1
             out.append(row)
@@ -401,8 +508,11 @@ def build(profiles, group_index, works, rank, wall, careers, today, facets, size
     """sizes: 사진 주소 목록 → {주소: [너비, 높이]} 함수. 없으면 크기를 모르는 것으로 두고 큰 자리는 화면이 정한다."""
     desk = Desk(profiles, group_index, works, rank, wall)
     measured = sizes([desk.photo(x) for x in desk.order]) if sizes else {}
-    stories = [desk.film(), desk.tree(), *desk.news(), desk.seat(), desk.overlap(), desk.kinpair(), desk.career(careers)]
-    out = {"schema": 1, "measured_at": (wall or {}).get("measured_at", ""), "window_end": (wall or {}).get("window_end", ""),
+    stories = [*desk.pool(desk.film, POOL["film"]), *desk.pool(desk.tree, POOL["tree"])]
+    desk.used = set()
+    stories += [*desk.news(), *desk.pool(desk.seat, POOL["seat"]), *desk.pool(desk.overlap, POOL["overlap"]), *desk.pool(desk.kinpair, POOL["pair"]),
+                desk.career(careers)]
+    out = {"schema": 2, "measured_at": (wall or {}).get("measured_at", ""), "window_end": (wall or {}).get("window_end", ""),
            "source": (wall or {}).get("source", ""), "stories": [s for s in stories if s], "webs": desk.webs(measured),
            "kinds": {k: today["relations"]["by_type"].get(k, 0) for k in ("school", "career", "family", "assembly", "work", "team")},
            "find": {"total": len(profiles), "schools": [{"name": r["name"], "count": r["count"]} for r in today["stems"]["schools"][:6]],
@@ -413,7 +523,6 @@ def build(profiles, group_index, works, rank, wall, careers, today, facets, size
     for card in cards:
         if size := measured.get(card["photo"]):
             card["w"], card["h"] = size
-    film = next((s for s in out["stories"] if s["kind"] == "film"), None)
-    if film:
+    for film in (s for s in out["stories"] if s["kind"] == "film"):
         film["lead"] = max(film["people"], key=lambda c: (c.get("w", 0) >= LARGE_MIN, c["id"] in desk.hot, -desk.order.get(c["id"], 999)))["id"]
     return out

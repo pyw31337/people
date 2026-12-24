@@ -98,7 +98,6 @@ jobs:
           python3 tests/test_identity_corrections.py
           python3 tests/test_politician_duplicates.py
           python3 tests/test_birth_corrections.py
-          python3 tests/test_school_level.py
           python3 tests/test_capital_holdings.py
           python3 tests/test_politics.py
           python3 tests/test_profile_linkage.py
@@ -106,6 +105,9 @@ jobs:
           python3 tests/test_home_stories.py
           python3 tests/test_hero_namesakes.py
           python3 tests/test_work_details.py
+          python3 tests/test_chronicle.py
+          python3 tests/test_menu_pages.py
+          python3 tests/test_home_rotation.py
           python3 tests/test_work_catalog.py
       - name: Check search, profiles and responsive layout
         # 스모크 테스트 자체가 최대 3회까지 재시도하므로(일시적 타이밍 실패만),

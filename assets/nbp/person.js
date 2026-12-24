@@ -739,55 +739,11 @@
   const HP = H?.o || [], HI = (H?.it || []).filter(x => typeof x[0] === 'string' && typeof x[1] === 'string' && historySubject(x[0], x[1], x[5])).map(x => ({ d: x[0], title: x[1], press: HP[x[2]] || '', cat: x[3], quote: x[4], url: x[5] || '', desc: x[6] || '' })).sort((a, b) => b.d.localeCompare(a.d));
   const own = x => { const i = x.title.indexOf(nm), q = x.title.search(/["“'‘]/); return i >= 0 && (q < 0 || i < q); };
   const Q = HI.filter(x => x.cat === '발언' && x.quote && own(x));
-  /* 발언은 채팅 로그가 아니다. 같은 핵심어가 서로 다른 시점의 인용에
-     반복될 때만 비교 묶음을 만든다. 표현이 다르다는 사실을 보여줄 뿐,
-     이 코드가 모순·진정성·입장 변화를 자동 판정하지는 않는다. */
-  const STOP_WORDS = new Set(['대한민국', '대통령', '국민', '정부', '우리', '이번', '오늘', '이날', '관련', '대해', '위해', '통해', '대한', '정말', '가장', '더욱', '하나', '이것', '그것', '발언', '주장', '밝혔', '말했', '강조', '있다', '한다', '했다', '것이다', '내가', '두고', '통해', '의원들', '어려울', '비판']);
-  const topicTokens = q => [...new Set(cleanText(`${q.quote} ${q.title}`).match(/[가-힣]{2,}|[A-Za-z][A-Za-z0-9-]{2,}/g) || [])]
-    .filter(w => !STOP_WORDS.has(w) && w !== nm && !/^(뉴스|기자|인터뷰|대표|의원)$/.test(w));
-  const topicMap = new Map();
-  Q.forEach(q => topicTokens(q).forEach(t => { const a = topicMap.get(t) || []; a.push(q); topicMap.set(t, a); }));
-  const speechTopics = [...topicMap.entries()].map(([term, items]) => {
-    const distinct = [...new Map(items.map(x => [`${x.d}|${x.title}`, x])).values()].sort((a, b) => a.d.localeCompare(b.d));
-    return { term, items: distinct, years: new Set(distinct.map(x => x.d.slice(0, 4))).size };
-  }).filter(x => x.items.length >= 2 && x.years >= 2)
-    .sort((a, b) => b.items.length - a.items.length || b.years - a.years || a.term.localeCompare(b.term, 'ko')).slice(0, 8);
-
-  /* 시점별 타임라인 비교 아젠다 (과거 입장 ↔ 현재 입장 추적) */
-  const PREDEFINED_AGENDAS = [
-    { title: '지방자치·도시행정·복지', icon: 'building-bank', keywords: ['성남', '경기', '서울시', '도지사', '시장', '복지', '청사', '예산', '행정', '기본소득', '신속통합'] },
-    { title: '부동산·도시개발·교통', icon: 'home', keywords: ['부동산', '아파트', '재건축', '대장동', '백현동', '종부세', 'GTX', '기후동행카드', '재개발', '토지'] },
-    { title: '사법·검찰·기소 리스크', icon: 'scale', keywords: ['검찰', '기소', '재판', '사법', '수사', '특검', '헌재', '법원', '처벌', '선고', '위증교사', '선거법'] },
-    { title: '국정·대권·권력구조', icon: 'flag', keywords: ['대통령', '정부', '개헌', '청와대', '용산', '박근혜', '노무현', '공약', '대권'] },
-    { title: '정당·의회·정치개혁', icon: 'users', keywords: ['국민의힘', '민주당', '조국혁신당', '국회', '의원', '이낙연', '한동훈', '원내대표', '전당대회', '패스트트랙'] },
-    { title: '경제·민생·재정정책', icon: 'trending-up', keywords: ['경제', '민생', '물가', '추경', '재정', '지역화폐', '금리', '일자리', '기업'] },
-  ];
-  const speechAgendas = [];
-  PREDEFINED_AGENDAS.forEach(ag => {
-    const matched = Q.filter(q => ag.keywords.some(kw => (q.quote + ' ' + q.title).includes(kw))).sort((a, b) => a.d.localeCompare(b.d));
-    const years = [...new Set(matched.map(x => x.d.slice(0, 4)))].sort();
-    if (matched.length >= 2 && years.length >= 2) {
-      speechAgendas.push({
-        term: ag.title,
-        icon: ag.icon,
-        items: matched,
-        years,
-        span: `${years[0]}년 ~ ${years[years.length - 1]}년 (${years.length}개 연도)`,
-      });
-    }
-  });
-  speechTopics.forEach(t => {
-    if (!speechAgendas.some(ag => ag.items.some(x => x.quote === t.items[0]?.quote))) {
-      const years = [...new Set(t.items.map(x => x.d.slice(0, 4)))].sort();
-      speechAgendas.push({
-        term: `‘${t.term}’ 아젠다`,
-        icon: 'message-circle',
-        items: t.items,
-        years,
-        span: `${years[0]}년 ~ ${years[years.length - 1]}년 (${years.length}개 연도)`,
-      });
-    }
-  });
+  /* 발언 비교 주제: 흔한 낱말이 아니라 분야별 주제와 실제로 함께한 작품·사람만 묶는다(js/people-chronicle.js). */
+  const CH = window.NB_CHRONICLE;
+  const politician = CH.field(B.k) === 'politics';
+  const speechAgendas = CH.agendas(Q, { kind: B.k, name: nm, works: (B.wk || []).map(w => w[1]),
+    people: (B.rel || []).map(r => B.L?.[r[0]]?.[0]).concat((B.mates || [])).filter(Boolean) });
   const INC = HI.filter(x => x.cat === '논란' || x.cat === '법적');
   const AR = B.ar;
   const relN = new Set((B.rel || []).flatMap(r => r[0].startsWith('g:') ? (B.gp?.[r[0]] || []) : [r[0]])).size;
@@ -831,7 +787,7 @@
   rows.sort((a, b) => (NB.span(a.d) || [0])[0] - (NB.span(b.d) || [0])[0]);
   const MAIN = new Set(['office', 'election', 'ruling', 'pos', 'party', 'team', 'emp', 'mem', 'label', 'career', 'business']);
   const main = rows.filter(r => MAIN.has(r.typ));
-  const y0 = rows.length ? Math.min(...rows.map(r => (NB.span(r.d) || [9999])[0])) : (B.b || new Date().getFullYear());
+  let y0 = rows.length ? Math.min(...rows.map(r => (NB.span(r.d) || [9999])[0])) : (B.b || new Date().getFullYear());
   const y1 = new Date().getFullYear();
   const start = x => (NB.span(x.d || x.period || '') || [0])[0];
   const period = x => x.d ? NB.dot(x.d) : (x.period ? NB.dot(x.period) : '기간 미상');
@@ -887,7 +843,7 @@
   };
   /* 간트와 목록은 같은 세부 직함을 사용한다. 특히 역대 국회의원은
      재임 시기별 대수를 생략하지 않아 서로 다른 임기를 혼동하지 않는다. */
-  const detailedRows = rows.map(r => {
+  const detailed = () => rows.map(r => {
     /* 위키데이터 경력에서 보강한 '대한민국 국회의원' 행은 같은 행 자신도
        검색 결과에 들어온다. 자신을 근거로 삼으면 대수 없는 제목을 그대로
        되돌리므로, 같은 기간의 원문 생애 기록을 우선 선택한다. */
@@ -922,6 +878,32 @@
       careerMap.set(k, { label: x.label, d: x.d, period: period(x), href: x.href, sources: ['위키데이터'], kind: x.kind || '경력' });
     }
   });
+  /* 위키백과·소속사·소속 단체(B.book)를 같은 목록에 섞는다. 이미 있는 내용이면 비어 있는 기간·출처만 보탠다. */
+  const book = B.book || { rows: [], estimated: [] };
+  const looseKey = s => careerKey(s).replace(/전문학사|\d+학번|입학|편입|중퇴/g, '');
+  const yearOf0 = d => (String(d || '').match(/\d{4}/) || [''])[0];
+  const degree = s => (String(s).match(/전문학사|학사|석사|박사/) || [''])[0];
+  for (const x of book.rows.filter(r => r.kind !== '수상' && r.kind !== '저서·작품')) {
+    const key = looseKey(x.label); if (key.length < 2) continue;
+    const twin = [...careerMap.values()].find(cur => {
+      const k = looseKey(cur.label);
+      if (yearOf0(cur.d) && yearOf0(x.d) && Math.abs(yearOf0(cur.d) - yearOf0(x.d)) > 1 && x.kind !== '학력') return false;
+      if (degree(cur.label) && degree(x.label) && degree(cur.label) !== degree(x.label)) return false;
+      return k === key || (Math.min(k.length, key.length) >= 4 && (k.includes(key) || key.includes(k)));
+    });
+    if (twin) {
+      if (!twin.sources.includes(x.source)) twin.sources.push(x.source);
+      if (!yearOf0(twin.d) && x.d) twin.d = x.d;
+      if (x.label.length > twin.label.length && !/졸업|입학/.test(x.label)) twin.label = cleanText(x.label);
+      twin.note ||= x.note;
+    } else {
+      careerMap.set(x.kind + key + x.d, { label: cleanText(x.label), d: x.d, href: x.org ? 'org.html?id=' + encodeURIComponent(x.org) : '', sources: [x.source], kind: x.kind, note: x.note });
+      if (x.d && x.kind === '경력') rows.push({ d: x.d.replace('현재', String(y1)), title: cleanText(x.label), typ: 'career' });
+    }
+  }
+  rows.sort((a, b) => (NB.span(a.d) || [0])[0] - (NB.span(b.d) || [0])[0]);
+  if (rows.length) y0 = Math.min(...rows.map(r => (NB.span(r.d) || [9999])[0]));
+  for (const cur of careerMap.values()) { cur.period = period(cur); if (cur.kind === '학력' && book.estimated.includes(cur.label)) cur.note = '추산'; }
   const mergedCareers = [...careerMap.values()].sort((a, b) => start(b) - start(a) || a.label.localeCompare(b.label, 'ko'));
 
   /* ── 표기 정제: 출처는 두 글자, 기간은 한 곳에, 훈장은 한국어 이름 + 원문 툴팁 ── */
@@ -950,25 +932,35 @@
     }
     return [...seen.values()].sort((a, b) => (b.year || 0) - (a.year || 0) || a.label.localeCompare(b.label, 'ko'));
   })();
-  const careerDated = mergedCareers.filter(x => x.d && x.d !== '기간 미상');
-  const careerUndated = mergedCareers.filter(x => !(x.d && x.d !== '기간 미상'));
+  for (const x of book.rows.filter(r => r.kind === '수상')) {
+    const k = looseKey(x.label), y = Number(yearOf0(x.d)) || 0;
+    if (k.length > 2 && !awardList.some(a => { const o = looseKey(a.label); return (o.includes(k) || k.includes(o)) && (!a.year || !y || Math.abs(a.year - y) <= 1); })) awardList.push({ label: cleanText(x.label), year: y, href: '', tip: '' });
+  }
+  awardList.sort((a, b) => (b.year || 0) - (a.year || 0) || a.label.localeCompare(b.label, 'ko'));
   const careerRow = x => {
-    const tipText = [x.d && x.d !== '기간 미상' ? `활동 기간: ${x.d}` : '', x.sources.length > 1 ? `등록 출처: ${x.sources.map(shortSrc).join(' · ')}` : ''].filter(Boolean).join('\n');
-    const tipAttr = tipText ? ` data-tip="${esc(tipText)}"` : '';
-    return `<li class="reg-i"${tipAttr}><span class="reg-d">${esc(x.period)}</span>${x.href ? `<a class="lk" href="${esc(x.href)}"><b>${esc(x.label)}</b></a>` : `<b>${esc(x.label)}</b>`}<span class="reg-g">${esc(x.sources.map(shortSrc).join('·'))}</span></li>`;
+    const tip = x.sources.length > 1 ? ` data-tip="${esc('등록 출처: ' + x.sources.map(shortSrc).join(' · '))}"` : '';
+    const name = `<b>${esc(x.label)}</b>`;
+    return `<li class="reg-i"${tip}><span class="reg-d">${esc(x.d ? x.period : '기간 미상')}${x.note ? ` <small>${esc(x.note)}</small>` : ''}</span>${x.href ? `<a class="lk" href="${esc(x.href)}">${name}</a>` : name}<span class="reg-g">${esc(x.sources.map(shortSrc).join('·'))}</span></li>`;
   };
+  const careerBlock = (title, icon, list, first = 12) => list.length && `<div class="reg"><h3 class="sub-t">${ic(icon)}${title} <small>${list.length}건</small></h3><ul class="reg-l">${list.slice(0, first).map(careerRow).join('')}</ul>${
+    list.length > first ? NB.exp(title + ' 더 보기', (list.length - first) + '건', `<ul class="reg-l">${list.slice(first).map(careerRow).join('')}</ul>`) : ''}</div>`;
+  const x0 = label => (String(label).match(/《([^》(]+)/) || [])[1] || label;
+  const kinds = { edu: ['학력'], org: ['소속사', '소속 단체', '소속 팀', '음반사', '레이블'] };
+  const books = book.rows.filter(r => r.kind === '저서·작품' && !(B.wk || []).some(w => careerKey(x0(r.label)) === careerKey(w[1]))).map(r => ({ ...r, period: period(r), sources: [r.source] }));
   const regBlock = [
-    mergedCareers.length && `<div class="reg"><h3 class="sub-t">${ic('briefcase')}공직·주요 경력 <small>${mergedCareers.length}건</small><span class="src-i" data-tip="국회 공보 및 위키데이터에 공식 등록된 공직·사회 경력입니다.">${ic('info-circle')}<span class="sr-only">수집 기준</span></span></h3>
-      <ul class="reg-l">${careerDated.map(careerRow).join('')}</ul>
-      ${careerUndated.length ? `<p class="reg-nd">기간 미상 <small>${careerUndated.length}건</small></p><ul class="reg-l reg-l--nd">${careerUndated.map(x => `<li class="reg-i">${x.href ? `<a class="lk" href="${esc(x.href)}"><b>${esc(x.label)}</b></a>` : `<b>${esc(x.label)}</b>`}<span class="reg-g">${esc(x.sources.map(shortSrc).join('·'))}</span></li>`).join('')}</ul>` : ''}</div>`,
+    careerBlock('직책·경력', 'briefcase', mergedCareers.filter(x => !kinds.edu.includes(x.kind) && !kinds.org.includes(x.kind))),
+    careerBlock('학력', 'school', mergedCareers.filter(x => kinds.edu.includes(x.kind))),
+    careerBlock('소속', 'building', mergedCareers.filter(x => kinds.org.includes(x.kind))),
+    careerBlock('저서·그 밖의 작품', 'book', books, 6),
     awardList.length && `<div class="reg"><h3 class="sub-t">${ic('trophy')}수상 <small>${awardList.length}건</small></h3><ul class="reg-l">${awardList.map(x => `<li class="reg-i"${x.tip ? ` data-tip="${esc(x.tip)}"` : ''}><span class="reg-d">${x.year || '연도 미상'}</span>${x.href ? `<a class="lk" href="${href.g(x.href)}"><b>${esc(x.label)}</b></a>` : `<b>${esc(x.label)}</b>`}</li>`).join('')}</ul></div>`,
   ].filter(Boolean).join('');
-  if (rows.length || regBlock || timeline.length) {
+  if (rows.length || regBlock || timeline.length || book.intro) {
     const cnt = NB.FILTERS.map(([n, f]) => [n, timeline.filter(f).length]);
-    add('s-career', '경력 흐름', 'timeline-event', (rows.length + wikiCareers.length + assemblyCareers.length) + '건',
-      `${rows.length ? `<div id="gt">${NB.gantt(detailedRows, y0, y1, NB.ticks(y0, y1))}</div>` : ''}
+    add('s-career', '경력 흐름', 'timeline-event', (mergedCareers.length + awardList.length) + '건',
+      `${book.intro ? `<div class="cv-in">${window.NB_PROSE(book.intro)}</div>` : ''}${rows.length ? `<div id="gt">${NB.gantt(detailed(), y0, y1, NB.ticks(y0, y1))}</div>` : ''}
        ${regBlock}
-       ${timeline.length ? NB.exp('전체 연대기', timeline.length + '건', `<div style="margin-bottom:var(--s-6)">${NB.seg('tl', cnt)}</div>${NB.tl(timeline)}`) : ''}`,
+       ${timeline.length ? NB.exp('전체 연대기', timeline.length + '건', `<div style="margin-bottom:var(--s-6)">${NB.seg('tl', cnt)}</div>${NB.tl(timeline)}`) : ''}
+       ${book.intro || book.estimated.length ? `<p class="wk-src">ⓘ ${[book.intro && `소개·경력 일부 ${book.url ? `<a class="lnk" href="${esc(book.url)}" target="_blank" rel="noopener">한국어 위키백과</a>` : '한국어 위키백과'}(CC BY-SA 4.0)`, book.estimated.length && '‘추산’은 출생연도와 학제(만 6세 다음 해 3월 입학)로 계산한 기간'].filter(Boolean).join(' · ')}</p>` : ''}`,
       { cls: 'career', aside: main.length && main.length < rows.length ? NB.seg('gt', [['주요 경력', main.length], ['전체', rows.length]]) : '' });
   }
 
@@ -1140,55 +1132,36 @@
     const yFirst = (first.d || '').slice(0, 4);
     const yLast = (last.d || '').slice(0, 4);
 
-    let status = '기조 일관', statusClass = 'tag--pos', desc = `${yFirst}년 초기 발언과 ${yLast}년 최근 발언의 스탠스가 일관되게 유지됨`;
-    let firstStance = sFirst > 0 ? '추진·긍정' : (sFirst < 0 ? '비판·반대' : '원론적 검토');
-    let lastStance = sLast > 0 ? '추진·확대' : (sLast < 0 ? '강력 비판' : '상황 조율');
-
-    if (sFirst < 0 && sLast > 0) {
-      status = '입장 선회';
-      statusClass = 'tag--warn';
-      desc = `${yFirst}년 초기 비판·반대 기조에서 ${yLast}년 최근 추진·수용 입장으로 변화`;
-    } else if (sFirst > 0 && sLast < 0) {
-      status = '입장 선회';
-      statusClass = 'tag--danger';
-      desc = `${yFirst}년 초기 긍정·추진 기조에서 ${yLast}년 최근 강력 비판·반대 입장으로 선회`;
-    } else if ((sFirst > 0 && sLast > 0) || (sFirst < 0 && sLast < 0)) {
-      status = '기조 일관';
-      statusClass = 'tag--pos';
-      desc = `${yFirst}년 초기 발언과 ${yLast}년 최근 발언의 스탠스가 일관되게 유지됨`;
-    } else if (sLast !== 0 && sFirst === 0) {
-      status = '입장 구체화';
-      statusClass = 'tag--info';
-      desc = `초기 원론적 검토에서 ${yLast}년 명확한 실천·추진 스탠스로 구체화`;
-    } else {
-      status = '맥락적 조율';
-      statusClass = 'tag--neutral';
-      desc = `정국 상황과 국면에 따라 정책 세부 실행안을 점진적으로 조율`;
-    }
-
+    if (!sFirst || !sLast || yFirst === yLast) return null;
+    const changed = Math.sign(sFirst) !== Math.sign(sLast);
+    const status = changed ? '표현 달라짐' : '표현 비슷함', statusClass = changed ? 'tag--warn' : 'tag--pos';
+    const word = n => (n > 0 ? '찬성·추진' : '반대·비판');
+    const desc = changed ? `${yFirst}년에는 ${word(sFirst)} 쪽 표현, ${yLast}년에는 ${word(sLast)} 쪽 표현을 썼습니다`
+      : `${yFirst}년과 ${yLast}년 모두 ${word(sLast)} 쪽 표현을 썼습니다`;
+    const firstStance = word(sFirst), lastStance = word(sLast);
     return { status, statusClass, desc, firstStance, lastStance, yFirst, yLast };
   };
 
   const renderAgendaCards = () => {
     if (!speechAgendas.length) return `<div class="quotes">${Q.slice(0, 6).map(NB.quote).join('')}</div>`;
     return speechAgendas.map(ag => {
-      const shift = analyzeStanceShift(ag.items, ag.term);
+      const shift = politician && ag.type === 'theme' ? analyzeStanceShift(ag.items, ag.term) : null;
       const milestones = [
-        { label: `과거 시점 (${ag.items[0].d.slice(0, 4)}년)`, q: ag.items[0], stance: shift?.firstStance, isFirst: true },
-        ag.items.length >= 4 ? { label: `중간 경과 (${ag.items[Math.floor(ag.items.length / 2)].d.slice(0, 4)}년)`, q: ag.items[Math.floor(ag.items.length / 2)], stance: '경과 조율' } : null,
-        { label: `최근 입장 (${ag.items[ag.items.length - 1].d.slice(0, 4)}년)`, q: ag.items[ag.items.length - 1], stance: shift?.lastStance, isLast: true }
+        { label: `${ag.items[0].d.slice(0, 4)}년`, q: ag.items[0], stance: shift?.firstStance, isFirst: true },
+        ag.items.length >= 4 ? { label: `${ag.items[Math.floor(ag.items.length / 2)].d.slice(0, 4)}년`, q: ag.items[Math.floor(ag.items.length / 2)], stance: '' } : null,
+        { label: `${ag.items[ag.items.length - 1].d.slice(0, 4)}년`, q: ag.items[ag.items.length - 1], stance: shift?.lastStance, isLast: true }
       ].filter(Boolean);
 
       return `<div class="agenda-card">
         <div class="agenda-head">
           <div class="agenda-title">${ic(ag.icon || 'message-square')}${esc(ag.term)}</div>
           <div class="agenda-meta">
-            ${shift ? `<span class="tag ${shift.statusClass}">스탠스: ${esc(shift.status)}</span>` : ''}
+            ${shift ? `<span class="tag ${shift.statusClass}">${esc(shift.status)}</span>` : ''}
             <span class="tag tag--info">${esc(ag.span)}</span>
             <span class="tag tag--neutral">${ag.items.length}개 발언 비교</span>
           </div>
         </div>
-        ${shift ? `<div class="agenda-shift-box"><span class="asb-icon">🧭</span> <span class="asb-text"><b>스탠스 변화 분석:</b> ${esc(shift.desc)}</span></div>` : ''}
+        ${shift ? `<div class="agenda-shift-box"><span class="asb-text">${esc(shift.desc)}</span></div>` : ''}
         <div class="agenda-grid">
           ${milestones.map(m => `
             <div class="speech-step-card">
@@ -1210,7 +1183,7 @@
   };
   const hotQuotes = (Q || []).filter(q => q.hot || q.heat).slice(0, 10);
   const speechTabs = [
-    ['타임라인 비교', speechAgendas.length || Q.length],
+    ['주제별 비교', speechAgendas.length || Math.min(6, Q.length)],
     ['주요 화제 발언', hotQuotes.length || Math.min(6, Q.length)],
     ['전체 발언', Q.length],
     ...speechAgendas.map(ag => [ag.term, ag.items.length]),
@@ -1233,7 +1206,7 @@
     : '';
 
   if (Q.length) {
-    add('s-q', '발언 비교', 'messages', Q.length + '건', `<p class="compare-note">동일한 핵심 아젠다에 대해 과거 시점의 입장과 현재의 입장이 어떻게 변화했거나 일관되는지 시점별 타임라인으로 직접 비교·검증할 수 있습니다.</p>
+    add('s-q', '발언 비교', 'messages', Q.length + '건', `<p class="compare-note">같은 주제에 대해 시기마다 어떤 말을 했는지 나란히 놓았습니다.</p>
       ${speechTabs.length ? `<div class="speech-f">${NB.seg('sq', speechTabs)}</div>` : ''}
       <div id="quote-list" class="quotes-agendas">${renderAgendaCards()}</div>
       <div id="quote-more" hidden></div>
@@ -1256,103 +1229,22 @@
   });
   if (videos.length || posts.length) add('s-media', '영상·공개 반응', 'video', videos.length + posts.length + '건', `${videos.length ? `<div class="acards">${videos.slice(0, 4).filter(x => x.img).map(NB.acard).join('')}</div>` : ''}${posts.length ? `<div class="alist social-list">${posts.slice(0, 8).map(NB.arow).join('')}</div>` : ''}`);
 
-  /* ── 보도·사건사고 (보도와 사건사고의 구분을 단일 섹터로 통합 관리) ── */
-  const cleanStem = w => {
-    let prev = '';
-    while (w !== prev && w.length > 2) {
-      prev = w;
-      w = w.replace(/(역서|에서|으로|부터|까지|에게|에는|서는|에도|이라|라는|하고|이나|은|는|이|가|을|를|의|에|로|과|와|도|서|역)$/, '');
-    }
-    return w;
-  };
-  const extractTokens = text => {
-    const raw = cleanText(text).replace(/\[[^\]]*\]|\([^\)]*\)|[‘“'"’”…‥·~!?]/g, ' ').match(/[가-힣]{2,}/g) || [];
-    return new Set(raw.map(cleanStem).filter(w => w.length >= 2 && !STOP_WORDS.has(w) && w !== nm && !/^(뉴스|기자|인터뷰|대표|의원|오늘|내일|관련|대해|위한)$/.test(w)));
-  };
-
+  /* ── 기록 타임라인: 최근 보도·장기 기록·공개 기록을 하나로 모아 해마다 대표 기록을 보여 준다 ── */
   const inferCat = title => {
-    if (/특검|기소|구속|체포|탈옥|재판|선고|1심|2심|대법|벌금|유죄|무죄|피고인|수사|압수수색/.test(title)) return '법적';
-    if (/논란|의혹|공방|규탄|비판|공세|설전|갈등|반발|충돌|집회/.test(title)) return '논란';
-    if (/공약|법안|발의|예산|정책|추진|의정|민생|지원|조례/.test(title)) return '정책';
+    if (/특검|기소|구속|체포|재판|선고|1심|2심|대법|벌금|유죄|무죄|피고인|수사|압수수색/.test(title)) return '법적';
+    if (/논란|의혹|공방|규탄|공세|갈등|반발/.test(title)) return '논란';
+    if (/수상|주연상|작품상|감독상|대상|훈장|트로피/.test(title)) return '수상';
+    if (/["“][^"”]{4,}["”]/.test(title)) return '발언';
     return '보도';
   };
-
-  const catBadge = cat => {
-    if (cat === '법적') return `<span class="tag tag--danger">사건사고</span>`;
-    if (cat === '논란') return `<span class="tag tag--warn">의혹·논란</span>`;
-    if (cat === '활동' || cat === '정책') return `<span class="tag tag--info">정책·의정</span>`;
-    return `<span class="tag tag--neutral">보도</span>`;
-  };
-
-  const clusterArticles = list => {
-    const clusters = [];
-    for (const a of list) {
-      const tokens = extractTokens(a.title);
-      let matched = null;
-      for (const c of clusters) {
-        const d1 = (a.t || a.d || '').slice(0, 10), d2 = (c.lead.t || c.lead.d || '').slice(0, 10);
-        const dayDiff = Math.abs(parseInt(d1.replace(/-/g, '') || '0', 10) - parseInt(d2.replace(/-/g, '') || '0', 10));
-        if (dayDiff <= 2) {
-          let commonCount = 0;
-          for (const t of tokens) if (c.tokens.has(t)) commonCount++;
-          if (commonCount >= 2 || (tokens.size >= 1 && commonCount >= 1 && ['탈옥법', '체포동의안', '구속영장', '선고', '기소', '특검', '단식', '대장동', '백현동', '위증교사', '공직선거법', '집회'].some(k => tokens.has(k) && c.tokens.has(k)))) {
-            matched = c;
-            break;
-          }
-        }
-      }
-      if (matched) {
-        matched.items.push(a);
-        tokens.forEach(t => matched.tokens.add(t));
-      } else {
-        clusters.push({ lead: a, items: [], tokens: new Set(tokens) });
-      }
-    }
-    return clusters;
-  };
-
-    const renderClusterRow = (a, opt = {}) => {
-    const dateStr = esc(NB.md(a.t || a.d));
-    const title = NB.titleClean(a.title);
-    const tip = typeof NB.articleTip === 'function' ? NB.articleTip(a) : cleanText(a.desc || '');
+  const CAT = { 법적: ['사건·사고', 'tag--danger'], 논란: ['의혹·논란', 'tag--warn'], 수상: ['수상', 'tag--pos'], 활동: [politician ? '정책·의정' : '활동', 'tag--info'],
+    정책: ['정책·의정', 'tag--info'], 발언: ['발언', 'tag--neutral'], 보도: ['보도', 'tag--neutral'] };
+  const catOf = x => CAT[x.cat] || CAT.보도;
+  const recordRow = a => {
     const tag = a.url ? 'a' : 'div';
-    const attrs = a.url ? ` href="${esc(a.url)}" target="_blank" rel="noopener"` : '';
-    const badge = a.cat ? catBadge(a.cat) : catBadge(inferCat(a.title));
-    const thumb = a.img ? `<div class="arow-img"><img src="${esc(a.img)}" alt="" loading="lazy"></div>` : '';
-    const toggleBtn = opt.subCount ? `<button type="button" class="cluster-toggle-btn" aria-expanded="false" onclick="event.preventDefault(); event.stopPropagation(); const c=this.closest('.art-cluster'); c.classList.toggle('is-open'); const isOpen=c.classList.contains('is-open'); this.setAttribute('aria-expanded', isOpen); const list=c.querySelector('.cluster-sub-list'); if(list) list.hidden=!isOpen; this.querySelector('.ct-arrow').textContent=isOpen?'▲':'▼';"><span class="ct-count">+${opt.subCount}건</span><span class="ct-arrow">▼</span></button>` : '';
-
-    return `<${tag} class="arow${a.img ? ' has-thumb' : ''}${opt.isSub ? ' arow--sub' : ''}"${attrs}${tip ? ` data-tip="${esc(tip)}"` : ''}>
-      <time>${dateStr}</time>${thumb}
-      <div class="arow-c">
-        ${badge}
-        <span class="arow-t">${esc(title)}</span>
-      </div>
-      <span class="arow-p">${esc(a.press || '')}${toggleBtn}</span>
-    </${tag}>`;
-  };
-
-  const renderCluster = c => {
-    const subCount = c.items && c.items.length ? c.items.length : 0;
-    const leadHtml = renderClusterRow(c.lead, { isLead: true, subCount });
-    if (!subCount) return leadHtml;
-    return `<div class="art-cluster">
-      ${leadHtml}
-      <div class="cluster-sub-list" hidden>
-        ${c.items.map(sub => renderClusterRow(sub, { isSub: true })).join('')}
-      </div>
-    </div>`;
-  };
-  const renderClusteredDayGroup = list => {
-    const g = {};
-    list.forEach(a => {
-      const d = (a.t || a.d || '').slice(0, 10);
-      (g[d] ||= []).push(a);
-    });
-    return Object.keys(g).sort().reverse().map(d => {
-      const dayArticles = g[d];
-      const clusters = clusterArticles(dayArticles);
-      return `<div class="aday"><div class="aday-h">${NB.dayLabel(d)}<small>${dayArticles.length}건</small></div><div class="alist">${clusters.map(renderCluster).join('')}</div></div>`;
-    }).join('');
+    const more = a.outlets > 1 ? `<small>${num(a.outlets)}개 매체</small>` : '';
+    return `<${tag} class="yr-i"${a.url ? ` href="${esc(a.url)}" target="_blank" rel="noopener"` : ''}><time>${esc(a.d.slice(5).replace('-', '.'))}</time>
+      <span class="tag ${catOf(a)[1]}">${catOf(a)[0]}</span><span class="yr-t">${esc(NB.titleClean(a.title))}</span><span class="yr-p">${esc(a.press || '')}${more}</span></${tag}>`;
   };
 
   const YRS = [...new Set(HI.map(x => x.d.slice(0, 4)))].sort();
@@ -1364,26 +1256,6 @@
   if (mk.length) for (let d = new Date(mk[0] + '-01T00:00:00Z'); d.toISOString().slice(0, 7) <= mk[mk.length - 1]; d.setUTCMonth(d.getUTCMonth() + 1)) { const m = d.toISOString().slice(0, 7); mAll.push([m, mc[m] || {}]); }
   const press = AR?.top?.length ? AR.top : Object.entries(HI.reduce((o, x) => (x.press && (o[x.press] = (o[x.press] || 0) + 1), o), {})).sort((a, b) => b[1] - a[1]).slice(0, 10);
 
-  const incLegal = HI.filter(x => x.cat === '법적');
-  const incWarn = HI.filter(x => x.cat === '논란');
-  const incPol = HI.filter(x => x.cat === '활동' || x.cat === '정책');
-  const incGen = HI.filter(x => x.cat === '보도');
-  const unSeg = [
-    ['전체', HI.length],
-    incLegal.length && ['사건·사고', incLegal.length],
-    incWarn.length && ['의혹·논란', incWarn.length],
-    incPol.length && ['정책·의정', incPol.length],
-    incGen.length && ['일반 보도', incGen.length],
-  ].filter(Boolean);
-
-  const UN_FILTERS = {
-    '전체': () => true,
-    '사건·사고': x => x.cat === '법적',
-    '의혹·논란': x => x.cat === '논란',
-    '정책·의정': x => x.cat === '활동' || x.cat === '정책',
-    '일반 보도': x => x.cat === '보도' || (!['법적', '논란', '활동', '정책'].includes(x.cat)),
-  };
-
   const toA = r => Array.isArray(r) ? ({ t: r[0] || '', title: r[1], url: r[2], press: r[3], img: r[4] || '' }) : ({ t: r.t || '', title: r.title, url: r.url, press: r.press, img: r.img || '', desc: r.desc || '' });
   const articleKey = a => cleanText(NB.titleClean(a.title)).toLocaleLowerCase('ko-KR');
   const dedupeArticles = list => {
@@ -1394,7 +1266,17 @@
     });
   };
   const lastA = dedupeArticles((AR?.last || []).map(toA));
-  const totalNewsCount = Math.max(AR?.c || 0, HI.length);
+  /* 같은 기사가 여러 자료에 있으면 한 번만 센다 */
+  const pool = [], poolKeys = new Set();
+  const pour = list => { for (const a of list) {
+    const d = String(a.d || a.t || '').slice(0, 10), k = articleKey(a) + d.slice(0, 7);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !articleKey(a) || poolKeys.has(k)) continue;
+    poolKeys.add(k); pool.push({ ...a, d, cat: a.cat || inferCat(a.title) });
+  } };
+  pour(HI); pour(lastA);
+  pour((B._history?.records || []).filter(r => ['report', 'quote', 'speech', 'activity'].includes(r.kind) && r.sources?.[0]).map(r => ({
+    d: r.date, title: r.title, url: r.sources[0].url, press: r.sources[0].publisher, cat: { quote: '발언', speech: '발언' }[r.kind] })));
+  pour((B._newshist?.hot || []).map(r => ({ d: r.d, title: r.title, url: r.url, press: r.press, heat: r.heat })));
 
   const news = [
     (HI.length || press.length) && `<div class="news-top${HI.length && press.length ? '' : ' news-top--1'}">
@@ -1404,46 +1286,9 @@
         ${NB.stack(CATS.map(([c, n]) => [c, n, NB.HCAT[c] || (c === '법적' ? 'neg' : c === '논란' ? 'warn' : c === '활동' ? 'pos' : 'mute')]))}</div>` : ''}
       ${press.length ? `<div><h3 class="sub-t">많이 다룬 언론사 <small>${num(AR?.pc || press.length)}곳</small></h3>${NB.hbars(press.slice(0, 6))}</div>` : ''}</div>`,
     (B.iss || []).length && '<div class="issues">' + (B.iss || []).slice().reverse().slice(0, 3).map(([d, t, i]) => `<a class="issue" href="${B0}issue/${encodeURIComponent(i)}"><span class="tag acc">${ic('news')}오늘의 이슈</span><b>${esc(t)}</b><time>${NB.ymd(d)}</time>${ic('arrow-up-right')}</a>`).join('') + '</div>',
-        /* 다중 썸네일 카드 가로 정렬 (최신순, 중복 배제, 최대 8건) */
-    (() => {
-      const pool = [];
-      const seenUrls = new Set();
-      const seenTitles = new Set();
-      (B.pa || []).forEach(([t, title, url, pr, img]) => {
-        if (url && !seenUrls.has(url) && img) {
-          seenUrls.add(url); seenTitles.add(title);
-          pool.push({ t, title, url, press: pr, img: photo(img) });
-        }
-      });
-      const issueIds = new Set((B.iss || []).map(x => x[2]));
-      (Voice?.issues || []).forEach(issue => {
-        if (!issue.title.includes(nm) && !issueIds.has(issue.id) && !issueIds.has(issue.key)) return;
-        const t = String(issue.d || issue.seen || '').replace(/^(\d{4})(\d{2})(\d{2}).*/, '$1-$2-$3').slice(0, 10);
-        const title = issue.title;
-        const img = issue.image || (issue.videos && issue.videos[0]?.thumb);
-        const url = (issue.posts && issue.posts[0]?.url) || (issue.videos && issue.videos[0]?.url) || `${B0}issue/${encodeURIComponent(issue.id || issue.key)}`;
-        const pr = (issue.videos && issue.videos[0]?.ch) || (issue.posts && issue.posts[0]?.src ? '오늘의 이슈' : '이슈');
-        if (img && url && !seenUrls.has(url) && !seenTitles.has(title)) {
-          seenUrls.add(url); seenTitles.add(title);
-          pool.push({ t, title, url, press: pr, img: photo(img) });
-        }
-      });
-      [...lastA, ...HI].forEach(a => {
-        if (a && a.url && a.img && !seenUrls.has(a.url) && !seenTitles.has(a.title)) {
-          seenUrls.add(a.url); seenTitles.add(a.title);
-          pool.push({ t: a.t || a.d, title: a.title, url: a.url, press: a.press, img: photo(a.img) });
-        }
-      });
-      pool.sort((a, b) => String(b.t || '').localeCompare(String(a.t || '')));
-      const topCards = pool.slice(0, 8);
-      return topCards.length ? `<div class="acards">${topCards.map(NB.acard).join('')}</div>` : '';
-    })(),
-    lastA.length && `<div style="margin-top:var(--s-8)"><div class="sub-h"><h3 class="sub-t">최근 주요 보도 <small>${lastA.length}건</small></h3></div>${renderClusteredDayGroup(lastA)}
-      ${(AR?.c || 0) > lastA.length ? NB.exp('이전 보도 더 보기', num(AR.c - lastA.length) + '건', `<div id="arts"></div>`, false, 'x-arts') : ''}</div>`,
-    HI.length && `<div style="margin-top:var(--s-8)">
-      <div class="sub-h"><h3 class="sub-t">통합 기록 아카이브 <small>${num(HI.length)}건</small></h3>${unSeg.length ? `<div class="hist-f">${NB.seg('un', unSeg)}</div>` : ''}</div>
-      <div id="hist"></div>
-    </div>`,
+    pool.length && `<div class="yr-hd"><h3 class="sub-t">해마다 남은 기록 <small id="yr-n"></small></h3><div class="hist-f" id="yr-f"></div></div><div id="yrs"></div>
+      ${(AR?.c || 0) > lastA.length ? `<button type="button" class="yr-all" id="yr-all">뉴스보드가 모은 보도 ${num(AR.c)}건까지 불러오기</button>` : ''}
+      <p class="wk-src">ⓘ 같은 사건을 다룬 기사는 하나로 묶고 하루 두 건까지만 싣습니다. 보도 제목은 각 언론사의 표현입니다.</p>`,
   ].filter(Boolean);
   /* 확인된 인물 크레딧을 먼저 그린 뒤 컬처플로우 작품 원장의 포스터를 연결한다.
      같은 작품이 연도 있는 크레딧과 연도 없는 크레딧으로 두 번 들어오면(KOBIS 코드가 다른 중복 행)
@@ -1489,9 +1334,9 @@
     return link ? `<a class="wk-card" href="${esc(link)}"${new URL(link).host === location.host ? '' : ' target="_blank" rel="noopener"'}>${body}</a>` : `<div class="wk-card">${body}</div>`;
   }).join('');
   if (works.length) {
-    add('s-works', '작품·크레딧', 'movie', works.length + '건', `<div class="wk-grid" id="work-credits">${renderWorks(new Map())}</div><p class="wk-src">인물 원장 렛츠피플 · 포스터 컬처플로우</p>`);
+    add('s-works', '작품·크레딧', 'movie', works.length + '건', `<div class="wk-grid" id="work-credits">${renderWorks(new Map())}</div><p class="wk-src">ⓘ ${esc([...new Set(['영화진흥위원회 KOBIS', ...(B.wkSrc || [])])].join(' · '))} · 포스터 컬처플로우</p>`);
   }
-  if (news.length) add('s-news', '보도·사건사고', 'file-text', num(totalNewsCount) + '건', news.join(''));
+  if (news.length) add('s-news', '기록 타임라인', 'history', pool.length ? num(pool.length) + '건' : '', '<span id="s-timeline"></span>' + news.join(''));
 
   if (window.NB_EXTRA) { for (const x of await window.NB_EXTRA(B, NB)) add(x.id, x.title, x.icon, x.count, x.html); }
   app.innerHTML = top + (SEC.length ? `<div class="body"><aside>${NB.toc(SEC)}${NB.toc(SEC, 'toc--bar')}</aside><div class="main">${SEC.map(x => x.html).join('')}</div></div>` : '');
@@ -1531,56 +1376,52 @@
     }
   };
 
-  const histList = (hostId, list, step = 35) => {
-    const host = document.getElementById(hostId); if (!host) return;
-    host.innerHTML = '';
-    host.nextElementSibling?.classList.contains('more-b') && host.nextElementSibling.remove();
-    const clusters = clusterArticles(list);
-    const c = {};
-    clusters.forEach(x => { const m = (x.lead.d || x.lead.t || '').slice(0, 7); c[m] = (c[m] || 0) + 1; });
-
-    /* 월별 그룹 렌더러 */
-    const put = NB.grouper(host, x => (x.lead.d || x.lead.t || '').slice(0, 7), m => {
-      const ymLabel = NB.ym(m);
-      const totalCount = c[m] || 0;
-      return `<div class="aday-label">${ymLabel}<small>${totalCount}건</small></div>`;
-    }, renderCluster);
-
-    NB.more(host, clusters.length, step, (a, b) => put(clusters.slice(a, b)));
+  const worksIn = y => works.filter(w => String(w.y) === y).slice(0, 4), awardsIn = y => awardList.filter(x => String(x.year) === y).slice(0, 3);
+  let yrCat = '';
+  const drawYears = () => {
+    const host = document.getElementById('yrs'); if (!host) return;
+    const years = CH.chronicle(yrCat ? pool.filter(a => catOf(a)[0] === yrCat) : pool, { name: nm, works: works.map(w => w.t) });
+    const count = {}; pool.forEach(a => { const c = catOf(a)[0]; count[c] = (count[c] || 0) + 1; });
+    const tabs = [['전체', pool.length], ...Object.entries(count).sort((a, b) => b[1] - a[1])];
+    document.getElementById('yr-n').textContent = years.length > 1 ? `${years[years.length - 1].year}년부터 ${years[0].year}년까지` : '';
+    document.getElementById('yr-f').innerHTML = tabs.length > 2 ? tabs.map(([c, n]) => `<button type="button" class="yr-c" data-yr-cat="${c === '전체' ? '' : esc(c)}" aria-pressed="${(c === '전체' ? '' : c) === yrCat}">${esc(c)} <small>${num(n)}</small></button>`).join('') : '';
+    host.innerHTML = years.map(y => {
+      const facts = [...awardsIn(y.year).map(x => ['수상', x.label]), ...worksIn(y.year).map(w => ['작품', w.t])];
+      return `<section class="yr"><h4>${y.year}</h4><div>
+        ${facts.length && !yrCat ? `<p class="yr-x">${facts.map(([k, v]) => `<span><small>${k}</small>${esc(v)}</span>`).join('')}</p>` : ''}
+        <div class="yr-l">${y.picked.map(recordRow).join('')}</div>
+        ${y.rest.length ? `<button type="button" class="yr-m" data-yr="${y.year}">${y.year}년 기록 ${num(y.rest.length)}건 더 보기</button>` : ''}</div></section>`;
+    }).join('');
+    host.onclick = e => {
+      const more = e.target.closest('[data-yr]'); if (!more) return;
+      const y = years.find(x => x.year === more.dataset.yr);
+      more.previousElementSibling.innerHTML = [...y.picked, ...y.rest].sort((a, b) => b.d.localeCompare(a.d)).map(recordRow).join('');
+      more.remove();
+    };
   };
-  if (HI.length) histList('hist', HI, 35);
+  drawYears();
   let artsOn = false;
   const arts = async () => {
     if (artsOn || !AR) return; artsOn = true;
-    const host = document.getElementById('arts'); if (!host) return;
-    const seen = new Set(lastA.map(articleKey));
+    const button = document.getElementById('yr-all'); if (button) { button.disabled = true; button.textContent = '불러오는 중입니다'; }
     let all = [];
     if (B.ea && AR.c < 200) { try { all = (await NB.load(`${RAW}data/db/entities/${B.ea}.json`)).timeline.filter(a => a.title.includes(nm)).map(toA); } catch (e) { } }
     if (!all.length) {
-      const mons = [...new Set((AR.m || []).map(m => m[0]))].sort().reverse();
-      for (const m of mons) for (const f of AR.f) { try { all.push(...(await gz(`${RAW}data/db/people/${f}/${m}.json.gz`)).map(toA)); } catch (e) { } }
+      const mons = [...new Set((AR.m || []).map(m => m[0]))];
+      const parts = await Promise.all(mons.flatMap(m => (AR.f || []).map(f => gz(`${RAW}data/db/people/${f}/${m}.json.gz`).catch(() => []))));
+      all = parts.flat().map(toA);
     }
-    const dn = {}, uniq = [];
-    for (const a of dedupeArticles(all)) { const k = articleKey(a); if (seen.has(k)) continue; seen.add(k); uniq.push(a); const d = (a.t || '').slice(0, 10); dn[d] = (dn[d] || 0) + 1; }
-    const clusters = clusterArticles(uniq);
-    const put = NB.grouper(host, c => (c.lead.t || c.lead.d || '').slice(0, 10) || '날짜 미상', d => `${d.length === 10 ? NB.dayLabel(d) : esc(d)}<small>${dn[d] || ''}건</small>`, renderCluster);
-    NB.more(host, clusters.length, 35, (a, b) => put(clusters.slice(a, b)));
+    pour(dedupeArticles(all)); drawYears(); button?.remove();
   };
 
   document.addEventListener('click', e => {
-    if (e.target.closest('#x-arts > .exp-b')) arts();
+    if (e.target.closest('#yr-all')) arts();
+    const chip = e.target.closest('[data-yr-cat]');
+    if (chip) { yrCat = chip.dataset.yrCat; drawYears(); }
     const t = e.target.closest('[data-cat]');
     if (t) {
-      const catName = t.dataset.cat;
-      const targetSeg = catName === '법적' ? '사건·사고' : catName === '논란' ? '의혹·논란' : (catName === '활동' || catName === '정책') ? '정책·의정' : '일반 보도';
-      const i = unSeg.findIndex(([n]) => n === targetSeg);
-      if (i >= 0) {
-        const segBtn = document.querySelector(`[data-seg="un"] .seg-i[data-i="${i}"]`);
-        if (segBtn) {
-          segBtn.click();
-          segBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
-      }
+      yrCat = (CAT[t.dataset.cat] || CAT.보도)[0]; drawYears();
+      document.getElementById('yr-f')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   });
 
@@ -1591,11 +1432,6 @@
     if (name === 'sq') renderSpeech(i);
     if (name === 'nc') { document.getElementById('nc0').hidden = i !== 0; document.getElementById('nc1').hidden = i !== 1; }
     if (name === 'bill') { const v = e.target.querySelectorAll('.seg-i')[i].firstChild.textContent; document.querySelectorAll('.brow--bill').forEach(r => r.hidden = i !== 0 && r.dataset.res !== v); }
-    if (name === 'un') {
-      const c = unSeg[i][0];
-      const filtered = HI.filter(UN_FILTERS[c] || (x => x.cat === c));
-      histList('hist', filtered, 35);
-    }
   });
 
   if (SEC.length) NB.spy(SEC.map(x => x.id));
@@ -1617,7 +1453,8 @@
       if ([...posters.values()].some(Boolean)) { workCards.innerHTML = renderWorks(posters); if (window.PeopleMotion) window.PeopleMotion.refreshBlur(workCards); }
     }).catch(() => { /* 확인된 인물 크레딧은 포스터 없이 유지한다. */ });
   }
-  if (/[?&]open=1/.test(location.search)) await arts();
+  /* 장기 기록이 없는 인물은 모아 둔 보도를 바로 불러와 타임라인을 채운다 */
+  if (/[?&]open=1/.test(location.search)) await arts(); else if (pool.length < 40 && AR?.c > pool.length && (AR.m || []).length <= 18) arts();
   /* 사진이 없는 관계 인물(위키데이터 ID가 있는 칩)을 렛츠피플 사진 색인으로 런타임에 채운다 */
   (async () => {
     try {

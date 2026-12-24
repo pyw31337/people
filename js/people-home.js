@@ -128,7 +128,6 @@ async function init() {
     showScope();
     loadUpdates();
     loadStems();
-    loadCareerBand();
     renderFilters();
     renderPicks();
     render();
@@ -307,7 +306,7 @@ function filterMarkup() {
   const watchGroup = element('div', null, 'fgroup');
   const watchHead = element('h2');
   const rows = readWatch();
-  watchHead.append('♥ 좋아요 인물');
+  watchHead.append('좋아요 한 인물');
   if (rows.length) watchHead.append(element('span', rows.length + '명', 'c'));
   watchGroup.append(watchHead);
   const watchList = element('ul', null, 'watch-list');
@@ -455,60 +454,6 @@ async function loadStems() {
   }
 }
 
-/* ── 이력(전관·로펌·기수) 밴드 ───────────────────────── */
-let careerData = null;
-const careerPick = { path: '' };
-
-function careerBandPeople() {
-  const rows = (careerData?.people || []).filter((row) => (row.firms || []).length);
-  return careerPick.path ? rows.filter((row) => (row.paths || []).includes(careerPick.path)) : rows;
-}
-
-function renderCareerPeople() {
-  const list = byId('career-band-people');
-  list.replaceChildren();
-  for (const row of careerBandPeople().slice(0, 12)) {
-    const li = element('li', null, 'career-band-person');
-    const anchor = link(null, profileURL(row.id), 'career-band-link');
-    anchor.append(avatar(row.name, row.photo, 'avatar'));
-    const copy = element('span', null, 'career-band-copy');
-    copy.append(element('b', row.name), element('span', [row.path, (row.firms || []).join(' · '), row.cohort].filter(Boolean).join(' · '), 'quiet'));
-    anchor.append(copy);
-    li.append(anchor);
-    list.append(li);
-  }
-  if (!list.children.length) list.append(element('li', '조건에 맞는 사람이 없습니다.', 'quiet'));
-}
-
-async function loadCareerBand() {
-  try {
-    careerData = await getJSON('data/careers.json').catch(() => null);
-    if (!careerData) careerData = await new Promise((resolve) => setTimeout(resolve, 800)).then(() => getJSON('data/careers.json').catch(() => null));
-    if (!careerData) return;
-    const box = byId('career-band-paths');
-    const counts = Object.fromEntries((careerData.paths || []).map((row) => [row.key, row.count]));
-    for (const key of ['판사→로펌', '검사→로펌', '법무부→로펌', '법조→사외이사', '관료→사외이사', '법조→정계']) {
-      if (!counts[key]) continue;
-      const button = element('button', null, 'chip');
-      button.type = 'button';
-      button.setAttribute('aria-pressed', 'false');
-      button.append(document.createTextNode(key), element('span', counts[key].toLocaleString('ko-KR'), 'c'));
-      button.addEventListener('click', () => {
-        careerPick.path = careerPick.path === key ? '' : key;
-        for (const peer of box.querySelectorAll('button')) {
-          peer.setAttribute('aria-pressed', String(peer === button && Boolean(careerPick.path)));
-        }
-        renderCareerPeople();
-      });
-      box.append(button);
-    }
-    renderCareerPeople();
-    syncBands();
-  } catch {
-    /* 이력 밴드는 보조다. 자료가 없으면 디렉터리는 그대로 동작한다. */
-  }
-}
-
 /* ── hero quick filters ──────────────────────────────── */
 
 function renderHeroChips() {
@@ -568,14 +513,14 @@ function searching() {
   return Boolean(state.q || state.categories.size || state.birth || state.edu || state.org || state.orgYear || state.photo || state.sort !== 'rank');
 }
 
-/* 검색 중에는 '줄기로 찾기'·'이력으로 찾기' 밴드를 접는다 — 그렇지 않으면
+/* 검색 중에는 '분야마다'·'줄기로 찾기' 밴드를 접는다 — 그렇지 않으면
    검색 결과가 두 밴드 아래 페이지 맨 아래쪽에 밀려 스크롤을 많이 내려야 보인다.
    검색 조건이 사라지면 밴드는 다시 펼쳐진다. */
 function syncBands() {
   const clusters = byId('clusters');
   if (clusters) clusters.hidden = searching() || !(byId('school-clusters').children.length || byId('region-clusters').children.length);
-  const career = byId('career-band');
-  if (career) career.hidden = searching() || !careerData;
+  const lead = byId('lead');
+  if (lead) lead.hidden = searching();
 }
 
 let orgIndexPromise;

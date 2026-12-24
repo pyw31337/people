@@ -28,7 +28,7 @@ async function shardOf(key) {
   const bytes = new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(key)));
   return String(parseInt([...bytes.slice(0, 3)].map((x) => x.toString(16).padStart(2, '0')).join(''), 16) % 256).padStart(3, '0');
 }
-async function photoOf(id) {
+export async function photoOf(id) {
   if (!/^wd-Q\d+$/.test(id)) return '';
   const key = 'wd:' + id.slice(3);
   try {

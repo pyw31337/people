@@ -4,11 +4,12 @@
 (function () {
   'use strict';
   var MENU = [
-    ['인물', 'people.html', [['전체 인물', 'people.html#list'], ['같은 학교·지역', 'people.html#clusters'], ['작품', 'work.html']]],
-    ['관계', 'relations.html', [['관계 지도', 'relations.html'], ['접점 모아보기', 'explore.html?k=type&g=career_path'], ['판·검사 이력', 'relations.html#rel-careers']]],
-    ['기업·지분', 'orgs.html', [['기업·기관', 'orgs.html'], ['공시 지분', 'capital.html']]],
-    ['정치', 'politics.html', [['국정 지지율', 'politics.html#approval'], ['역대 대통령', 'politics.html#presidents'], ['국회의원', 'politics.html#assembly']]],
-    ['사건', 'crime.html', [['확정 판결', 'crime.html#cases'], ['심급별 추적', 'crime.html#trials']]]
+    ['인물', 'people.html', [['분야마다 지금 오르는 사람', 'people.html#lead'], ['같은 학교·지역', 'people.html#clusters'], ['전체 인물 찾기', 'people.html#list']]],
+    ['관계', 'relations.html', [['사람을 잇는 끈', 'relations.html#lead'], ['관계 지도', 'relations.html#rel-app'], ['접점 모아보기', 'explore.html'], ['판·검사 이력', 'relations.html#rel-careers']]],
+    ['작품', 'work.html', [['함께 만든 사람들', 'work.html#lead'], ['작품 찾기', 'work.html#find']]],
+    ['정치', 'politics.html', [['역대 대통령', 'politics.html#lead'], ['국정 지지율', 'politics.html#approval'], ['국회의원', 'politics.html#assembly'], ['차기 대선', 'politics.html#candidates']]],
+    ['기업', 'orgs.html', [['기업·기관', 'orgs.html'], ['회사를 가진 사람들', 'capital.html'], ['기업별 지분', 'capital.html#cap-hold-companies']]],
+    ['사건', 'crime.html', [['확정 판결', 'crime.html#cases'], ['심급별 추적', 'crime.html#trials'], ['이슈 사건', 'crime.html#issues']]]
   ];
   function make(tag, text, cls) {
     var node = document.createElement(tag);

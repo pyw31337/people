@@ -47,6 +47,7 @@ from person_history import evidence_key, timeline
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
 import legal_careers  # noqa: E402  (판·검사 출신 이동 경로)
 import home_stories  # noqa: E402  (메인 접점 이야기)
+import menu_pages  # noqa: E402  (메뉴 화면 첫머리)
 from textclip import clip
 import identity_events as identity
 import profile_linkage as linkage  # noqa: E402  (공식 원장 기록 → 프로필 연결, 신뢰도 점수)
@@ -923,6 +924,8 @@ def apply_nec(profiles, borrowed=()):
         for pid, rows in load(path).get("people", {}).items():
             profile = profiles.get(pid)
             if not profile or not rows or pid in borrowed:   # 이름+생년으로 이은 자료라 생년이 남의 것이면 후보 등록도 남의 것이다
+                continue
+            if not identity.candidate_ok(profile, rows):
                 continue
             merged += 1
             profile["elections"] = sorted(rows, key=lambda r: r.get("sg", ""), reverse=True)
@@ -3796,7 +3799,7 @@ def build(output, commit, spotlight=True, quick=False):
         relative = work["detail_url"]
         canonical = SITE_URL + relative
         html = work_template.replace("<head>", '<head><base href="../../">', 1)
-        html = html.replace("<body>", f'<body data-work-id="{work["id"]}">')
+        html = html.replace("<body ", f'<body data-work-id="{work["id"]}" ', 1)
         html = html.replace("<title>작품 · 렛츠피플</title>", f"<title>{escape(work['title'])} · 렛츠피플</title>")
         html = html.replace('<link rel="canonical">', f'<link rel="canonical" href="{canonical}">')
         html = html.replace('href="#main"', f'href="{relative}#main"', 1)
@@ -3825,13 +3828,13 @@ def build(output, commit, spotlight=True, quick=False):
     # search-index.json은 묵은 스냅샷을 복사하지 않는다 — 아래 검색 색인 단계에서
     # 본문 검색과 같은 인물 목록으로 새로 만든다.
     (output / "css").mkdir(exist_ok=True)
-    for name in ("lets-design-system.css", "people.css", "mobile-320-p1p2.css", "people-crime.css", "people-explore.css", "people-mnav.css", "people-home-v3.css"):
+    for name in ("lets-design-system.css", "people.css", "mobile-320-p1p2.css", "people-crime.css", "people-explore.css", "people-mnav.css", "people-home-v3.css", "people-menus.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
     for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-case.js", "people-explore.js", "people-weave.js", "people-stories.js", "people-hero-wall.js", "people-film.js", "people-me-ext.js"):
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-case.js", "people-explore.js", "people-weave.js", "people-stories.js", "people-lead.js", "people-hero-wall.js", "people-film.js", "people-chronicle.js", "people-me-ext.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
-        text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
+        text = re.sub(r"(from |import\()'(\./[\w.-]+\.js)'", lambda m: f"{m.group(1)}'{m.group(2)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
     (output / "assets" / "nbp").mkdir(parents=True, exist_ok=True)
     for name in ("tokens.css", "components.css", "icons.js", "lib.js", "person.js"):
@@ -4093,6 +4096,13 @@ def build(output, commit, spotlight=True, quick=False):
         ("ef-capital", "공시 지분", "capital.html", capital["totals"]["companies"], "개사"),
         ("ef-crime", "확정 판결 사건", "crime.html", published("crime/cases.json", "cases"), "건")) if count]
     emit(output, "data/home.json", home)
+    # 메뉴 화면의 첫머리: 이미 내보낸 공개 산출물에서만 읽는다
+    def menu_read(name):
+        if name != "orgs/faces":
+            return load(output / "data" / f"{name}.json")
+        index = load(output / "data" / "orgs" / "index.json")
+        return {"orgs": [{**load(output / "data" / "orgs" / f"{row['id']}.json"), "count": row["count"]} for row in index["orgs"][:120]]}
+    emit(output, "data/menus.json", menu_pages.build(profiles, group_index, works, _rank, wall, today, facets, menu_read))
     print(f"home: {len(home['stories'])} relation stories, {len(home['webs'])} person webs")
 
     band = None

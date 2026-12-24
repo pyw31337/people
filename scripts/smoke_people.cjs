@@ -39,14 +39,24 @@ async function runOnce(attempt) {
     await goto(page, base);
     await page.locator('#stories[data-state="ready"]').waitFor({ timeout: READY_TIMEOUT });
     const navLabels = (await page.locator('.lp-nav a').allInnerTexts()).map((text) => text.trim());
-    assert.deepEqual(navLabels, ['인물', '관계', '기업·지분', '정치', '사건'], 'the section bar carries the five sections — 홈은 로고');
+    assert.deepEqual(navLabels, ['인물', '관계', '작품', '정치', '기업', '사건'], 'the section bar carries the six sections — 홈은 로고');
     assert.equal(await page.locator('.lp-nav a[aria-current="page"]').count(), 0, 'home has no 중복 메뉴 — the logo is home');
 
     /* ── 접점 이야기: data/home.json 을 그대로, 관계마다 하나씩 ── */
     const home = await (await fetch(base + 'data/home.json')).json();
     const siteData = await (await fetch(base + 'data/site.json')).json();
     assert.ok(await page.locator('#hero-wall .hw-card').count() > 0, 'the hero portrait wall stays');
-    assert.equal(await page.locator('#stories .hs-st').count(), home.stories.length, 'every relation story is drawn');
+    const kinds = new Set(home.stories.map((story) => story.kind));
+    const drawn = await page.locator('#stories .hs-st').count();
+    assert.ok(drawn >= kinds.size && drawn <= home.stories.length, 'at least as many stories as there are kinds are drawn: ' + drawn);
+    const shownPeople = () => page.locator('#stories .hs-p').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')));
+    const firstTurn = await shownPeople();
+    assert.equal(new Set(firstTurn).size, firstTurn.length, 'nobody appears twice in one turn');
+    await page.locator('#home-again').click();
+    await page.waitForFunction((before) => [...document.querySelectorAll('#stories .hs-p')].map((n) => n.getAttribute('href')).join() !== before, firstTurn.join(), { timeout: READY_TIMEOUT });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.locator('#stories[data-state="ready"]').waitFor({ timeout: READY_TIMEOUT });
+    assert.notEqual((await shownPeople()).join(), firstTurn.join(), 'a new visit shows other stories');
     const titles = await page.locator('#stories .hs-st h2').allInnerTexts();
     assert.ok(titles.every((text) => text.trim().length > 4), 'every story has a title');
     const people = page.locator('#stories .hs-p');
@@ -58,9 +68,13 @@ async function runOnce(attempt) {
     const heights = new Set(await page.locator('#stories .hs-ph').evaluateAll((nodes) => nodes.map((n) => Math.round(n.getBoundingClientRect().height))));
     assert.ok(heights.size >= 3, 'portraits come in several sizes: ' + [...heights]);
     if (home.webs.length > 1) {
-      await page.locator('#home-web-tabs button').nth(1).click();
-      assert.equal(await page.locator('.hs-hub .hs-nm').innerText(), home.webs[1].person.name, 'the map moves to the chosen person');
-      assert.equal(await page.locator('.hs-map path').count(), home.webs[1].blocks.length, 'every tie is connected to the centre');
+      const tab = page.locator('#home-web-tabs button').nth(1);
+      await tab.click();
+      const name = (await tab.locator('> span').last().innerText()).trim();
+      const web = home.webs.find((row) => row.person.name === name);
+      assert.ok(web, 'a tab names a person of data/home.json: ' + name);
+      assert.equal(await page.locator('.hs-hub .hs-nm').innerText(), name, 'the map moves to the chosen person');
+      assert.equal(await page.locator('.hs-map path').count(), Math.min(web.blocks.length, 6), 'every tie is connected to the centre');
     }
     assert.equal((await page.locator('#home-find-title').innerText()).replace(/[^\d]/g, ''), String(siteData.counts.profiles),
       'the total matches data/site.json');
@@ -75,7 +89,7 @@ async function runOnce(attempt) {
       await page.locator('.lp-menu-btn').click();
       assert.equal(await page.locator('.lp-sheet').isVisible(), true, 'the full menu opens at ' + width);
       assert.equal(await page.locator('.lp-sheet [data-lauth="panel"]').isVisible(), true, 'the full menu has the login entry at ' + width);
-      assert.equal(await page.locator('.lp-sheet h2').count(), 6, 'five sections and 내 공간');
+      assert.equal(await page.locator('.lp-sheet h2').count(), 7, 'six sections and 내 공간');
       const sheet = await page.locator('.lp-sheet').boundingBox();
       assert.ok(sheet.x >= 0 && sheet.x + sheet.width <= width, 'the full menu fits the page at ' + width);
       await page.keyboard.press('Escape');
@@ -374,6 +388,23 @@ async function runOnce(attempt) {
       await page.setViewportSize({ width, height: 900 });
       assert.equal(await noOverflow(page), true, 'org page horizontal overflow at ' + width);
     }
+
+    /* ── 메뉴마다 첫머리: 인물 사진과 이름이 먼저, 어느 폭에서도 넘치지 않는다 ── */
+    for (const [path, label] of [['people.html', '인물'], ['relations.html', '관계'], ['work.html', '작품'], ['politics.html', '정치'], ['orgs.html', '기업'], ['capital.html', '기업'], ['explore.html', '관계']]) {
+      await page.setViewportSize({ width: 1280, height: 900 });
+      await goto(page, base + path);
+      const lead = page.locator(path === 'explore.html' ? '#ex-body' : '#lead');
+      await lead.locator('a[href*="' + (path === 'explore.html' ? 'explore.html?' : 'person.html?id=') + '"]').first().waitFor({ timeout: READY_TIMEOUT });
+      assert.equal((await page.locator('.lp-nav a[aria-current="page"]').innerText()).trim(), label, path + ' is marked in the menu');
+      assert.ok(await lead.locator('img').count() >= 4, path + ' opens with portraits');
+      for (const width of [320, 390, 1280]) {
+        await page.setViewportSize({ width, height: 900 });
+        assert.equal(await noOverflow(page), true, path + ' horizontal overflow at ' + width);
+      }
+    }
+    await goto(page, base + 'work.html');
+    await page.locator('#work-search').fill('기생충');
+    await page.locator('.wk-list a', { hasText: '기생충' }).first().waitFor({ timeout: READY_TIMEOUT });
 
     assert.deepEqual(errors, []);
     /* ── admin page: 2026-12-10 부터 Cloudflare Access 허브(lets-admin)로 넘긴다.

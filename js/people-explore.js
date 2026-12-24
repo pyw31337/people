@@ -1,7 +1,8 @@
 /* 모아보기 — 한 묶음(경력 경로·기관·직위·정당·학과·동문·출신 지역·접점 묶음)에 속한 사람을 한곳에 모은다.
    자료는 모두 공개 산출물: data/people_groups.json · data/people_clusters.json · data/careers.json · data/explore.json. */
 import { element, getJSON, link, loadClusters, profileURL, renderAccount, consumeLoginFragment } from './people-common.js';
-import { KIND_LABEL, exploreURL, face, fillPhotos, groupChip, loadExplore, num } from './people-weave.js';
+import { KIND_LABEL, exploreURL, face, fillPhotos, groupChip, loadExplore, num, photoOf } from './people-weave.js';
+import { person } from './people-stories.js';
 
 const byId = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -100,6 +101,7 @@ async function showGroup() {
       : `${num(row.count)}명${row.relation ? ' · ' + row.relation : ''} — 이 묶음에 확인된 사람입니다. 이름을 누르면 프로필로 이어집니다.`
   });
   byId('ex-body').replaceChildren(memberList(row.members, extra));
+  if (!kind.startsWith('crime_')) front(row.members).catch(() => {});
   relatedChips(row.members.map((m) => m.id), `${kind}\u0000${label}`).catch(() => {});
 }
 
@@ -111,6 +113,7 @@ async function showCluster() {
   const kindName = kind === 'school' ? '동문' : '출신 지역';
   setHead({ eyebrow: kindName, title: label, crumb: kindName, note: `${num(row.count)}명 중 프로필이 공개된 ${num(row.members.length)}명입니다.` });
   byId('ex-body').replaceChildren(memberList(row.members));
+  front(row.members).catch(() => {});
   relatedChips(row.members.map((m) => m.id), '').catch(() => {});
 }
 
@@ -155,6 +158,29 @@ async function showTies() {
   byId('ex-body').replaceChildren(wrap);
 }
 
+/* 묶음을 고르지 않고 들어온 첫 화면 */
+async function showHub() {
+  setHead({ eyebrow: '모아보기', title: '무엇으로 이어진 사람들인가', crumb: '모아보기', note: '' });
+  byId('ex-note').remove();
+  byId('ex-body').className = 'mn';
+  const { paintLead } = await import('./people-lead.js');
+  await paintLead(byId('ex-body'), 'explore');
+}
+
+/* 앞자리 다섯은 사진으로: 사진이 확인된 사람만 크고 작게 */
+async function front(members) {
+  const rows = [];
+  for (const member of members.slice(0, 30)) {
+    const url = await photoOf(member.id);
+    if (url) rows.push({ id: member.id, name: member.name, role: /^근거 수준/.test(member.note || '') ? '' : member.note || '', photo: url.replace(/\?width=\d+$/, '') });
+    if (rows.length === 5) break;
+  }
+  if (rows.length < 3) return;
+  const box = element('div', null, 'ex-front');
+  box.append(...rows.map((row, i) => person(row, ['z2', 'z3', 'z4', 'z3', 'z4'][i], true)));
+  byId('ex-body').prepend(box);
+}
+
 function notFound(message = '찾는 묶음이 없습니다. 자료가 갱신되면서 이름이 바뀌었을 수 있습니다.', href = './') {
   setHead({ eyebrow: '모아보기', title: '묶음을 찾지 못했습니다', crumb: '모아보기', note: message });
   const back = element('p');
@@ -171,7 +197,7 @@ async function main() {
     else if (kind === 'ties') await showTies();
     else if (kind === 'school' || kind === 'region') await showCluster();
     else if (kind) await showGroup();
-    else notFound('묶음이 지정되지 않았습니다.');
+    else await showHub();
   } catch {
     notFound('자료를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.');
   }

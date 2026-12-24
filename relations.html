@@ -46,15 +46,18 @@
 <meta name="twitter:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
+<link rel="stylesheet" href="css/people-home-v3.css?v=__BUILD__">
+<link rel="stylesheet" href="css/people-menus.css?v=__BUILD__">
 <link rel="stylesheet" href="css/mobile-320-p1p2.css"> <link rel="stylesheet" href="css/people-mnav.css?v=__BUILD__">
 <script src="js/people-mnav.js?v=__BUILD__" defer></script>
+<script type="module" src="js/people-lead.js?v=__BUILD__"></script>
 </head>
-<body data-page="relations">
+<body class="mn-page" data-page="relations">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="lp-head">
     <div class="wrap lp-head-in">
       <a class="lp-brand" href="./" aria-label="렛츠피플 홈"><img class="brand-sym" src="assets/favicon-64.png" alt="" width="22" height="22" decoding="async"><b>Lets</b>People<i>.</i></a>
-      <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html">인물</a><a href="relations.html" aria-current="page">관계</a><a href="orgs.html">기업·지분</a><a href="politics.html">정치</a><a href="crime.html">사건</a></nav>
+      <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html">인물</a><a href="relations.html" aria-current="page">관계</a><a href="work.html">작품</a><a href="politics.html">정치</a><a href="orgs.html">기업</a><a href="crime.html">사건</a></nav>
       <div data-lets-account></div>
       <button class="lp-menu-btn" type="button" aria-label="전체 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
@@ -66,6 +69,8 @@
       <h1 class="hero-title" id="relations-heading">한 사람에서 다음 사람으로</h1>
       <p class="rel-stats num" id="rel-stats">관계 데이터를 불러오는 중입니다.</p>
     </section>
+
+    <div class="mn" id="lead" data-lead="relations"></div>
 
     <section class="rel-shell" id="rel-app" aria-label="관계 탐색">
       <aside class="rel-side">
@@ -104,22 +109,6 @@
       </div>
     </section>
 
-    <section class="stems-band" id="rel-stems" aria-labelledby="rel-stems-heading" hidden>
-      <div class="band-head">
-        <p class="eyebrow">줄기에서 시작하기</p>
-        <h2 id="rel-stems-heading">동문과 지역 줄기</h2>
-      </div>
-      <div class="stem-cols">
-        <div>
-          <h4>동문 <span class="num" id="rel-school-total"></span></h4>
-          <ul class="stem-list" id="rel-schools"></ul>
-        </div>
-        <div>
-          <h4>지역 <span class="num" id="rel-region-total"></span></h4>
-          <ul class="stem-list" id="rel-regions"></ul>
-        </div>
-      </div>
-    </section>
 
     <section class="stems-band" id="rel-careers" aria-labelledby="rel-careers-heading" hidden>
       <div class="band-head">
