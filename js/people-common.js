@@ -175,7 +175,10 @@ const ICONS = {
   plus: '<path d="M12 5v14M5 12h14"/>',
   minus: '<path d="M5 12h14"/>',
   target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>',
-  close: '<path d="M6 6l12 12M18 6 6 18"/>'
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+  play: '<path d="M8 5.5v13l11-6.5-11-6.5z"/>',
+  user: '<circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.4-3.9 4.2-5.8 7.5-5.8s6.1 1.9 7.5 5.8"/>'
 };
 
 export function icon(name, size = 18) {
@@ -189,12 +192,68 @@ export function icon(name, size = 18) {
   return svg;
 }
 
+/* 위키데이터 ID의 사진 색인 키 — data/ph/NNN.json 은 `wd:Q…` 키를 쓴다. */
+export function photoKey(id) {
+  const value = String(id || '');
+  if (/^wd-Q\d+$/.test(value)) return 'wd:' + value.slice(3);
+  if (/^wd:Q\d+$/.test(value)) return value;
+  if (/^Q\d+$/.test(value)) return 'wd:' + value;
+  return '';
+}
+
+const photoShards = new Map();
+const shardOf = async (value, n) => {
+  const bytes = new Uint8Array(await crypto.subtle.digest('SHA-1', new TextEncoder().encode(value)));
+  return parseInt([...bytes.slice(0, 3)].map((b) => b.toString(16).padStart(2, '0')).join(''), 16) % n;
+};
+
+/* 사진이 비어 있는 아바타(관계 아틀라스의 동문·지역·그룹 목록처럼 사진 칸을 싣지 않은 목록)에
+   렛츠피플 사진 색인(data/ph/NNN.json)의 사진을 런타임에 붙인다. 모노그램은 사진이 없거나
+   불러오지 못했을 때 그대로 남는다. */
+export async function hydrateAvatars(root = document) {
+  const frames = [...root.querySelectorAll('[data-ph-id]')].filter((node) => !node.querySelector('img'));
+  if (!frames.length) return;
+  const groups = new Map();
+  for (const frame of frames) {
+    const shard = String(await shardOf(frame.dataset.phId, 256)).padStart(3, '0');
+    if (!groups.has(shard)) groups.set(shard, []);
+    groups.get(shard).push(frame);
+  }
+  await Promise.all([...groups].map(async ([number, list]) => {
+    if (!photoShards.has(number)) {
+      const pending = getJSON('data/ph/' + number + '.json').catch(() => {
+        photoShards.delete(number);
+        return null;
+      });
+      photoShards.set(number, pending);
+    }
+    const map = await photoShards.get(number);
+    if (!map) return;
+    for (const frame of list) {
+      const url = map[frame.dataset.phId];
+      if (!url || frame.querySelector('img')) continue;
+      const img = element('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
+      img.setAttribute('data-lds-blur', '');
+      img.addEventListener('error', () => img.remove(), { once: true });
+      img.src = url;
+      frame.append(img);
+    }
+  }));
+}
+
 /* Every place a person is named shows this badge beside the name: the photo when
-   the collection has one, otherwise the name's first letter as a monogram. */
-export function avatar(name, photoURL, className = 'avatar') {
+   the collection has one, otherwise the name's first letter as a monogram.
+   personId 를 주면 사진이 없을 때 사진 색인으로 나중에 채운다(hydrateAvatars). */
+export function avatar(name, photoURL, className = 'avatar', personId = '') {
   const frame = element('span', null, className);
   frame.setAttribute('aria-hidden', 'true');
   frame.append(element('span', monogram(name), 'ini'));
+  const key = photoURL ? '' : photoKey(personId);
+  if (key) frame.dataset.phId = key;
   if (photoURL) {
     const img = element('img');
     img.alt = '';
@@ -442,7 +501,7 @@ export async function openWorkDialog(work, trigger) {
     const credits = element('ul', null, 'line-list credits');
     for (const credit of data.credits) {
       const item = element('li');
-      item.append(avatar(credit.name, credit.photo), link(credit.name, profileURL(credit.id)), element('span', credit.role, 'quiet'));
+      item.append(avatar(credit.name, credit.photo, 'avatar', credit.id), link(credit.name, profileURL(credit.id)), element('span', credit.role, 'quiet'));
       credits.append(item);
     }
     area.replaceChildren(heading, element('p', [data.type, data.year, data.title_en].filter(Boolean).join(' · '), 'quiet'), credits);
