@@ -638,6 +638,8 @@ def apply_wikipedia_facts(profiles):
     for path in sorted(folder.glob("[0-9a-f][0-9a-f].json")) if folder.is_dir() else []:
         for pid, rec in load(path).get("people", {}).items():
             profile = profiles.get(pid)
+            if profile and rec and CANONICAL_QID.fullmatch(pid):   # 동명이인 여럿을 소개하는 글이면 본인 부분만 쓴다
+                rec = identity.own_article(profile["name"], profile.get("birth_date"), rec)
             if not profile or not rec:
                 continue
             merged += 1

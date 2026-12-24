@@ -2514,6 +2514,14 @@
    "source": "https://ko.wikipedia.org/wiki/%EC%B5%9C%EC%83%81%EB%AA%A9",
    "checked": "2026-12-22"
   },
+  "wd-Q31179202": {
+   "name": "이봉성",
+   "from": "1973-00-00",
+   "birth": "1915",
+   "basis": "위키데이터 설명(1915–1998)과 위키백과 본문·정보상자가 모두 1915년",
+   "source": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%B4%89%EC%84%B1",
+   "checked": "2026-12-24"
+  },
   "wd-Q3228888": {
    "name": "이현세",
    "from": "1956-06-13",
@@ -2817,6 +2825,14 @@
    "basis": "위키백과 안에서도 엇갈리고 다른 근거가 없음",
    "source": "https://ko.wikipedia.org/wiki/%EC%A0%95%EC%9D%BC%EB%AF%B8",
    "checked": "2026-12-22"
+  },
+  "wd-Q60694415": {
+   "name": "변창훈",
+   "from": "1958-01-01",
+   "birth": "1969",
+   "basis": "위키데이터 설명(1969–2017)과 위키백과 본문·정보상자가 모두 1969년",
+   "source": "https://ko.wikipedia.org/wiki/%EB%B3%80%EC%B0%BD%ED%9B%88",
+   "checked": "2026-12-24"
   },
   "wd-Q61099289": {
    "name": "이진복",
