@@ -93,6 +93,36 @@ def winner_ok(profile, title, roster) -> bool:
 ASSEMBLY_WIN = re.compile(r"제(\d+)대 국회의원 당선")
 
 
+PARTY_LINE = {"더불어민주당": "민주", "민주당": "민주", "통합민주당": "민주", "민주통합당": "민주", "새정치민주연합": "민주", "대통합민주신당": "민주", "열린우리당": "민주", "새천년민주당": "민주",
+              "한나라당": "국힘", "새누리당": "국힘", "자유한국당": "국힘", "미래통합당": "국힘", "국민의힘": "국힘",
+              "민주노동당": "진보", "통합진보당": "진보", "진보신당": "진보", "정의당": "진보", "노동당": "진보", "민중당": "진보", "진보당": "진보"}
+
+
+def candidate_ok(profile, rows) -> bool:
+    """후보 등록 자료가 이 사람 것인가. 이름과 출생연도만으로 이은 자료라 학교·지역·정당·경력 가운데 하나는 맞아야 한다.
+
+    2026-12-24: 진천군의원 후보 이재명의 등록 자료가 대통령 이재명의 출마 이력으로 공개됐다(둘 다 1963년생으로 적혀 있었다).
+    대조할 기록이 아무것도 없는 프로필은 이름·출생연도·정치 분야가 모두 하나로 정해진 수집 규칙을 그대로 따른다.
+    """
+    squash = lambda text: re.sub(r"\s", "", str(text or ""))
+    wiki = profile.get("wiki") or {}
+    schools = "".join(map(squash, profile.get("educations") or []))
+    parties = [row.get("name") if isinstance(row, dict) else row for row in profile.get("party") or []]
+    parties = {re.sub(r"\s*\(.*", "", str(name or "")) for name in parties}
+    places = [row for row in profile.get("positions") or [] if isinstance(row, dict)]
+    known = squash(" ".join(map(str, [*(f"{r.get('role') or ''} {r.get('detail') or ''}" for r in places), profile.get("primary_org") or "",
+                                      profile.get("description") or "", wiki.get("s") or "", json.dumps(wiki.get("x") or {}, ensure_ascii=False)])))
+    lines = {PARTY_LINE.get(name, name) for name in parties - {""}}
+    for row in rows:
+        school = re.match(r"[가-힣A-Za-z]+?(?:대학교|고등학교|대학)", squash(row.get("edu")))
+        place = re.match(r"[가-힣]{2,}?(?:특별자치도|특별시|광역시|시|군|구|도)", row.get("w") or "")
+        words = [w for key in ("c1", "c2") for w in re.findall(r"[가-힣]{4,}", re.sub(r"\(.*?\)", " ", row.get(key) or "")) if w not in ("국회의원", "더불어민주당", "자유한국당")]
+        if (school and school.group(0) in schools + known) or (place and place.group(0) in known) \
+                or PARTY_LINE.get(row.get("j"), row.get("j")) in lines - {"무소속"} or any(w in known for w in words):
+            return True
+    return not (schools or lines or places or wiki.get("s"))
+
+
 def general_election(term: int) -> int:
     """제N대 국회의원 총선거가 치러진 해."""
     return FIRST_TERM_YEAR.get(term) or 1988 + 4 * (term - 13)

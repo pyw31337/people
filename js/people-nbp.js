@@ -3,6 +3,7 @@
    (news bundle, dated photos, relations, parliament id) are filled from NewsBoard's published
    bundle and are marked for migration into the ledger. */
 import { fillWorkPosters } from './people-film.js';
+import { agendas, careerBook, chronicle, field, mergeWorks } from './people-chronicle.js';
 import { getJSON, ldsDate, loadProfile, privateFetch, privateStats, renderAccount, skel } from './people-common.js';
 
 /* 비공개 원장 아이콘: Tabler spy(MIT) + lock. 스프라이트에 없는 심볼은 여기서 보탠다. */
@@ -154,12 +155,13 @@ function events(history) {
   return rows;
 }
 
-/* 작품·크레딧 행: [연도, 제목, 역할·출처, 링크]. 포스터는 뉴스보드 공통 화면이 컬처플로우 원장에서 붙입니다. */
-function workRows(person) {
-  const known = new Set();
-  const rows = (person.works || []).map((w) => { known.add(String(w.title)); return [w.year || null, w.title, [w.role, w.source].filter(Boolean).join(' · '), 'work/' + encodeURIComponent(w.id) + '/']; });
-  for (const w of person.notable_works || []) if (!known.has(String(w.title))) rows.push([w.year || null, w.title, '대표작', '']);
-  return rows;
+/* 작품·크레딧 행: [연도, 제목, 역할, 링크]. 렛츠피플 원장·TMDB·KMDb 를 합쳐 같은 작품은 한 번만 싣는다. */
+function workBook(person) {
+  return mergeWorks([
+    (person.works || []).map((w) => ({ title: w.title, year: w.year, role: w.role, source: w.source, url: 'work/' + encodeURIComponent(w.id) + '/' })),
+    (person.kmdb_films || []).map((w) => ({ ...w, source: '한국영상자료원 KMDb', url: '' })),
+    (person.notable_works || []).map((w) => ({ title: w.title, year: w.year, role: w.role || '대표작', source: person.tmdb_id && w.role ? 'TMDB(이 제품은 TMDB API를 사용하지만 TMDB의 보증을 받지 않습니다)' : '위키데이터', url: '' }))
+  ]);
 }
 
 const FAMILY_KIND_LABEL = { spouse: '배우자', father: '부친', mother: '모친', child: '자녀',
@@ -237,6 +239,8 @@ async function toBundle(person) {
   const history = await getJSON('data/history/' + encodeURIComponent(person.id) + '.json').catch(() => null);
   const ev = events(history);
   const relMerge = mergeRel(person, news);
+  const films = workBook(person);
+  const newshist = await getJSON('data/news_history/' + encodeURIComponent(String(person.id).replace(/^wd:/, 'wd-')) + '.json').catch(() => null);
   const own = {
     id: person.id, n: person.name, k: person.category_kr, rt: person.role_tags, o: person.primary_role || person.primary_org || '',
     d: person.description || '', b: year(person.birth_date) ? Number(year(person.birth_date)) : undefined,
@@ -245,7 +249,8 @@ async function toBundle(person) {
       lic: person.photo_credit?.license || '', by: person.photo_credit?.author || '', o: 'wm' } : undefined,
     src: { wd: person.id.startsWith('wd-') ? 'https://www.wikidata.org/wiki/' + person.id.slice(3) : undefined,
       wiki: person.wikipedia_url || undefined, site: person.source_url || undefined },
-    car: career(person, knownKeys(news.car)), ev: (() => { const all = mergeEvents(mergeEvents(Array.isArray(news.ev) ? news.ev : [], ev), bio); return all.length ? all : undefined; })(), wk: workRows(person),
+    car: career(person, knownKeys(news.car)), ev: (() => { const all = mergeEvents(mergeEvents(Array.isArray(news.ev) ? news.ev : [], ev), bio); return all.length ? all : undefined; })(), wk: films.map((w) => [w.year, w.title, w.role, w.url]), wkSrc: [...new Set(films.flatMap((w) => w.source))],
+    book: careerBook(person), mates: (person.collaborators || []).map((row) => row.name),
     rel: relMerge.rel, L: relMerge.labels
   };
   const merged = { ...news };
@@ -257,6 +262,7 @@ async function toBundle(person) {
   merged.id = person.id;
   merged.t = 1;
   Object.defineProperty(merged, '_profile', { value: person, enumerable: false });
+  Object.defineProperty(merged, '_newshist', { value: newshist, enumerable: false });
   Object.defineProperty(merged, '_history', { value: history, enumerable: false });
   return merged;
 }
@@ -330,80 +336,6 @@ async function careerSection(person) {
   return { id: 's-career', title: '경력 이동', icon: 'briefcase', count: career.firms?.length ? career.firms.length + '곳' : '', html: parts.join('') };
 }
 
-const SCHOOL_LEVEL = (name) => /(초등학교|국민학교|보통학교|elementary|primary school)/i.test(name) ? '초등학교'
-  : /(중학교|junior high|middle school)/i.test(name) ? '중학교'
-  : /(고등학교|검정고시|high school|secondary school|preparatory|grammar school|gymnasium|lyc[eé]e)/i.test(name) ? '고등학교'
-  : /(대학원|석사|박사|\bgraduate|school of (management|business|law|medicine|public|government|international)|business school|law school|medical school|\bMBA\b)/i.test(name) ? '대학원'
-  : /\bacademy\b/i.test(name) ? ''   // 사관학교·예술학교·정부 연수원·고등학교가 모두 Academy 라 이름만으로 학제를 가릴 수 없다
-  : '대학교';
-/* 기간은 [시작, 끝] 자리를 지킨다. 한쪽만 있을 때 비어 있는 쪽을 ‘현재’로 채우지 않는다(위키데이터는 졸업 연도만 있는 경우가 많다). */
-const spanText = (span, current) => {
-  const [start, end] = (Array.isArray(span) ? span : []).map((v) => v || '');
-  if (!start && !end) return current ? '현 소속' : '';
-  if (start && end) return start + '~' + end;
-  if (end) return '~' + end;
-  return start + '~' + (current ? '현재' : '');
-};
-const orgLink = (person, name) => {
-  const id = person.org_links?.[name];
-  return id ? `<a class="lnk" href="org.html?id=${encodeURIComponent(id)}">${esc(name)}</a>` : esc(name);
-};
-
-/* 학력 — 학교 이름만 있던 기록에 학제(만 6세 다음 해 3월 입학)로 계산한 기간을 ‘(추산)’으로 붙인다. */
-function educationSection(person) {
-  const rows = (person.educations || []).map((name) => ({
-    name,
-    span: person.edu_periods?.[name],
-    estimated: (person.edu_estimated || []).includes(name)
-  })).filter((row) => row.span || row.estimated);
-  if (!rows.length) return null;
-  const html = '<div class="rows">' + rows.map((row) => `<div class="arow"><time>${esc(spanText(row.span))}${row.estimated ? ' <small>(추산)</small>' : ''}</time>` +
-    `<span class="arow-t">${esc(row.name)}</span><span class="arow-p">${esc([SCHOOL_LEVEL(row.name), row.estimated && '학제 추산'].filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>' +
-    '<p class="src">ⓘ 초·중·고 기간은 출생연도와 대한민국 학제(만 6세 다음 해 3월 입학, 초 6년·중 3년·고 3년)로 계산한 추산입니다. ' +
-    '대학·대학원은 재수·삼수 등 변수가 있어 원문에 기간이 있을 때만 표시합니다.</p>';
-  return { id: 's-education', title: '학력', icon: 'school', count: rows.length + '곳', html };
-}
-
-/* 소속사 — 연예 기획사·음반사. 위키백과 인포박스의 현재 소속사와 경력 절의 이적 기록. */
-function agencySection(person) {
-  const rows = person.agencies || [];
-  if (!rows.length) return null;
-  const ordered = [...rows].sort((a, b) => (b.current ? 1 : 0) - (a.current ? 1 : 0) || String(b.start || '').localeCompare(String(a.start || '')));
-  const html = '<div class="rows">' + ordered.map((row) => `<div class="arow"><time>${esc(row.start ? row.start + '~' : '')}${row.current ? '<small>현 소속</small>' : ''}</time>` +
-    `<span class="arow-t">${orgLink(person, row.name)}</span><span class="arow-p">${esc(row.role || '소속')}</span></div>`).join('') + '</div>' +
-    '<p class="src">ⓘ 한국어 위키백과 인포박스·경력 절에서 읽은 소속 기록입니다. 문서에 연도가 없는 소속은 기간을 비워 두었습니다.</p>';
-  return { id: 's-agency', title: '소속사 이력', icon: 'briefcase', count: rows.length + '곳', html };
-}
-
-/* 소속·경력 — 고용주·팀·단체·음반사와 경력 절의 연도별 줄. 조직 이름은 기업·단체 화면으로 이어진다. */
-function affiliationSection(person) {
-  const parts = [];
-  const affiliations = person.affiliations || [];
-  if (affiliations.length) {
-    parts.push('<h3>직장·소속</h3><div class="rows">' + affiliations.map((row) => `<div class="arow"><time>${esc(spanText([row.start, row.end], !row.end))}</time>` +
-      `<span class="arow-t">${orgLink(person, row.org || '')}</span><span class="arow-p">${esc(row.detail || '')}</span></div>`).join('') + '</div>');
-  }
-  const groups = [['teams', '소속 팀'], ['member_of', '소속 단체'], ['record_labels', '음반사']];
-  for (const [field, label] of groups) {
-    const rows = person[field] || [];
-    if (!rows.length) continue;
-    parts.push(`<h3>${label}</h3><div class="rows">` + rows.map((row) => {
-      const name = typeof row === 'string' ? row : row.name;
-      return `<div class="arow"><time>${esc(spanText([row.start, row.end], false))}</time><span class="arow-t">${orgLink(person, name)}</span></div>`;
-    }).join('') + '</div>');
-  }
-  const timeline = person.career_timeline || [];
-  if (timeline.length) {
-    parts.push('<h3>경력 기록</h3><div class="rows">' + timeline.map((row) => {
-      const view = row.start ? periodView({ sy: +row.start, sm: row.start_month || 0, ey: row.end ? +row.end : 0, em: row.end_month || 0, open: !!row.open }) : { when: '', note: '', prefix: '' };
-      return `<div class="arow"><time>${esc(view.when)}</time><span class="arow-t">${esc(view.prefix + row.label)}</span>${view.note ? `<span class="arow-p">${esc(view.note)}</span>` : ''}</div>`;
-    }).join('') + '</div>');
-  }
-  if (!parts.length) return null;
-  parts.push('<p class="src">ⓘ 위키데이터 고용주·직위·소속 팀과 위키백과 경력 절에서 읽은 기록입니다.</p>');
-  return { id: 's-affiliation', title: '소속·경력', icon: 'building', count: '', html: parts.join('') };
-}
-
 /* 비공개 원장: 같은 자리에 로그인하면 내용, 아니면 잠금 안내를 둔다(재산·범죄·체납·가족 원장). */
 const PRIVATE_FIELDS = [
   ['crime', '범죄 · 사건 기록', [['category', '분류'], ['faction', '소속'], ['role', '역할'], ['summary', '내용']]],
@@ -464,11 +396,9 @@ async function portraitSection(person) {
     `<p class="src">ⓘ 위키미디어 공용 · 자유 이용 사진만 담고, 촬영 연도를 알 수 없는 사진은 넣지 않습니다. 수집 ${esc(String(doc.checked || '').replace(/-/g, '.'))}</p>` };
 }
 
-/* 사망 당시 보도(왜·언제·어떻게)와 화제도 높았던 보도 타임라인: data/news_history/<id>.json(scripts/collect_person_news_history.py).
-   사인은 제목에 실제로 쓰인 표현만 센다. 화제도는 같은 사건을 다룬 서로 다른 언론사 수다. 본문은 담지 않고 원문 링크로 잇는다. */
-async function newsHistorySection(person) {
-  const doc = await getJSON('data/news_history/' + encodeURIComponent(String(person.id).replace(/^wd:/, 'wd-')) + '.json').catch(() => null);
-  if (!doc || (!doc.death?.items?.length && !doc.hot?.length)) return null;
+/* 사망 당시 보도(왜·언제·어떻게): data/news_history/<id>.json. 사인은 제목에 실제로 쓰인 표현만 센다. 화제가 컸던 보도는 '기록 타임라인'에 섞는다. */
+function newsHistorySection(doc) {
+  if (!doc?.death?.items?.length) return null;
   const date = (d) => String(d || '').replace(/-/g, '.');
   const row = (r, extra) => `<div class="arow"><time>${esc(date(r.d))}</time><span class="arow-t">${anchor(r.title, r.url)}</span><span class="arow-p">${esc([r.press, extra].filter(Boolean).join(' · '))}</span></div>`;
   const parts = [];
@@ -478,12 +408,8 @@ async function newsHistorySection(person) {
       (causes ? `<p class="src">보도 제목에 쓰인 사인 표현: ${causes}</p>` : '<p class="src">제목에서 사인 표현을 찾지 못했습니다. 원문을 확인해 주세요.</p>') +
       '<div class="rows">' + doc.death.items.map((r) => row(r)).join('') + '</div></div>');
   }
-  if (doc.hot?.length) {
-    parts.push('<div class="reg"><h3 class="sub-t">화제가 컸던 보도 <small>기간별로 가장 많은 언론사가 다룬 사건</small></h3><div class="rows">' +
-      doc.hot.map((r) => row(r, `${r.heat}개 언론사`)).join('') + '</div></div>');
-  }
-  parts.push('<p class="src">ⓘ 구글뉴스 기간 검색에서 모은 제목·언론사·날짜입니다. 사인 표현은 제목에 쓰인 말을 센 것으로 사실 확인이 아니며, 화제도는 같은 사건을 낸 언론사 수입니다. 기준일 ' + esc(date(doc.checked)) + '</p>');
-  return { id: 's-newshist', title: doc.death?.items?.length ? '사망 경위 · 화제 보도' : '화제가 컸던 보도', icon: 'history', count: (doc.hot?.length || 0) + (doc.death?.items?.length || 0) + '건', html: parts.join('') };
+  parts.push('<p class="src">ⓘ 구글뉴스 기간 검색에서 모은 제목·언론사·날짜입니다. 사인 표현은 제목에 쓰인 말을 센 것으로 사실 확인이 아닙니다. 기준일 ' + esc(date(doc.checked)) + '</p>');
+  return { id: 's-newshist', title: '사망 경위 보도', icon: 'history', count: doc.death.items.length + '건', html: parts.join('') };
 }
 
 /* 댓글 반응: data/comments/<id>.json(scripts/collect_person_comments.py)을 모아 성별·연령·어조·베스트 댓글로 보여 준다.
@@ -547,14 +473,11 @@ async function extraSections(B) {
   const out = [];
   const career = await careerSection(person);
   if (career) out.push(career);
-  for (const section of [educationSection(person), agencySection(person), affiliationSection(person)]) {
-    if (section) out.push(section);
-  }
   const official = officialSections(person);
   out.push(...official);
   const portraits = await portraitSection(person);
   if (portraits) out.push(portraits);
-  const newsHist = await newsHistorySection(person);
+  const newsHist = newsHistorySection(B._newshist);
   if (newsHist) out.push(newsHist);
   const comments = await commentsSection(person);
   if (comments) out.push(comments);
@@ -563,34 +486,11 @@ async function extraSections(B) {
     out.push({ id: 's-activity', title: '의정활동', icon: 'building-bank', count: rows.length + '건', html:
       '<div class="rows">' + rows.slice(0, 40).map((r) => `<div class="arow"><time>${esc(r.date || '')}</time><span class="arow-t">${anchor(r.title, r.url)}</span><span class="arow-p">${esc([r.role, r.status, r.publisher].filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>' });
   }
-  const credits = (person.notable_works || []).filter((w) => w.role);
-  if (person.tmdb_id && credits.length) {
-    const rows = credits.slice(0, 20).map((w) => `<div class="arow"><time>${esc(w.year || '')}</time><span class="arow-t">${esc(w.title)}</span><span class="arow-p">${esc(w.role)}</span></div>`).join('');
-    out.push({ id: 's-tmdb', title: '출연·연출 작품', icon: 'movie', count: credits.length + '건', html:
-      '<div class="rows">' + rows + '</div><p class="src">ⓘ 작품 정보 출처: TMDB. 이 제품은 TMDB API를 사용하지만 TMDB의 보증을 받지 않습니다.</p>' });
-  }
   if (person.elections?.length) {
     const types = { 1: '대통령', 2: '국회의원', 3: '시·도지사', 4: '구·시·군의 장', 5: '시·도의원', 6: '구·시·군의원', 7: '국회의원 비례', 8: '광역 비례', 9: '기초 비례' };
     const rows = person.elections.slice(0, 12).map((r) => `<div class="arow"><time>${esc((r.sg || '').slice(0, 4))}</time><span class="arow-t">${esc(types[r.t] || '선거')}${r.w ? ' · ' + esc(r.w) : ''}</span><span class="arow-p">${esc([r.j, r.g ? '기호 ' + r.g : '', r.st].filter(Boolean).join(' · '))}</span></div>`).join('');
     out.push({ id: 's-election', title: '출마 이력', icon: 'building-bank', count: person.elections.length + '건', html:
       '<div class="rows">' + rows + '</div><p class="src">ⓘ 중앙선거관리위원회 후보자 정보(공공데이터포털)</p>' });
-  }
-  if (person.kmdb_films?.length) {
-    const rows = person.kmdb_films.slice(0, 20).map((w) => `<div class="arow"><time>${esc(w.year || '')}</time><span class="arow-t">${esc(w.title)}</span><span class="arow-p">${esc(w.role)}</span></div>`).join('');
-    out.push({ id: 's-kmdb', title: '한국영화 작품', icon: 'movie', count: person.kmdb_films.length + '건', html:
-      '<div class="rows">' + rows + '</div><p class="src">ⓘ 한국영상자료원 한국영화데이터베이스(KMDb)</p>' });
-  }
-  if (person.wiki && (person.wiki.s || person.wiki.x)) {
-    const w = person.wiki, names = { career: '경력', edu: '학력', award: '수상', work: '작품' };
-    const lists = Object.entries(w.x || {}).map(([k, items]) => `<div class="arow"><time>${esc(names[k] || k)}</time><span class="arow-t">${itemLines(items)}</span></div>`).join('');
-    out.push({ id: 's-wiki', title: '위키백과 요약', icon: 'book', count: '', html:
-      proseHtml(w.s) + (lists ? '<div class="rows">' + lists + '</div>' : '') +
-      `<p class="src">ⓘ ${anchor('한국어 위키백과', w.url)} 문서에서 추린 사실 · CC BY-SA 4.0</p>` });
-  }
-  if (B._history?.records?.length) {
-    const rows = B._history.records;
-    out.push({ id: 's-timeline', title: '기록 타임라인', icon: 'history', count: rows.length + '건', html:
-      '<div class="rows">' + rows.slice(0, 60).map((r) => `<div class="arow"><time>${esc(r.start || r.date || '')}</time><span class="arow-t">${esc(r.title)}</span><span class="arow-p">${(r.sources || []).slice(0, 2).map((src) => anchor(src.publisher || '출처', src.url)).join(' · ')}</span></div>`).join('') + '</div>' });
   }
   const presidentTerm = PRESIDENTS.has(person.name) && /제\d+대 대통령/.test(`${person.profile_summary || ''} ${person.summary || ''}`);
   if (presidentTerm) {
@@ -605,6 +505,8 @@ async function extraSections(B) {
   return out;
 }
 
+window.NB_CHRONICLE = { agendas, chronicle, field };
+window.NB_PROSE = proseHtml;
 window.NB_SITE = '렛츠피플';
 window.NB_FAIL_TEXT = '인물을 찾을 수 없습니다';
 window.NB_EXTRA = extraSections;

@@ -330,7 +330,7 @@ async function showCatalog() {
   label.htmlFor = search.id;
   const status = element('p', '', 'quiet');
   status.setAttribute('role', 'status');
-  const list = element('ul', null, 'line-list');
+  const list = element('ul', null, 'wk-list');
   const more = element('button', '작품 더 보기', 'text-button');
   more.type = 'button';
   let limit = 40;
@@ -341,17 +341,30 @@ async function showCatalog() {
     list.replaceChildren();
     for (const row of matches.slice(0, limit)) {
       const item = element('li');
-      item.append(link(row.title, workURL(row.id), 'inline-link'),
-        element('span', [row.year, row.type].filter(Boolean).map(value => ' · ' + value).join(''), 'quiet'));
+      const a = link(null, workURL(row.id));
+      a.append(element('span', row.year || '', 'num'), element('b', row.title), element('span', row.credits_count ? '인물 ' + row.credits_count + '명' : row.type || '', 'num'));
+      item.append(a);
       list.append(item);
     }
-    status.textContent = matches.length.toLocaleString('ko-KR') + '편';
+    status.textContent = query ? matches.length.toLocaleString('ko-KR') + '편' : '';
     more.hidden = matches.length <= limit;
   }
   search.addEventListener('input', () => { limit = 40; render(); });
   more.addEventListener('click', () => { limit += 40; render(); });
-  main.replaceChildren(element('h1', '작품 찾기'), label, search, status, list, more);
+  const head = element('section', null, 'band hero-band');
+  head.append(element('h1', '작품에서 만난 사람들', 'hero-title'));
+  const lead = element('div', null, 'mn');
+  lead.id = 'lead';
+  const find = element('section', null, 'mn-part mn');
+  find.id = 'find';
+  find.append(element('h2', works.length.toLocaleString('ko-KR') + '편 가운데 찾기'), label, search, status, list, more);
+  label.className = 'sr-only';
+  search.className = 'wk-search';
+  main.classList.remove('work-page');
+  main.replaceChildren(head, lead, find);
+  document.title = '작품 · 렛츠피플';
   render();
+  import('./people-lead.js').then((m) => m.paintLead(lead, 'works')).catch(() => lead.remove());
 }
 
 /* §32-6 뼈대 먼저 보이기 · §32-7 당기면 늘어나기 */

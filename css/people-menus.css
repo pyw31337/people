@@ -1,0 +1,102 @@
+/* 메뉴 화면 공통 — 메인의 말투(굵은 이름, 크고 작은 사진, 얇은 줄)를 그대로 잇는다. 인물 상세는 이 파일을 읽지 않는다. */
+.mn { word-break: keep-all; letter-spacing: -.01em; color: var(--c-ink-1); min-height: 480px; }
+.mn-part { margin-top: 72px; } .mn-part:first-child { margin-top: 40px; }
+.mn-hd { display: flex; flex-wrap: wrap; gap: 4px 24px; align-items: baseline; margin-bottom: 28px; }
+.mn-hd h2 { margin: 0; font-size: 34px; font-weight: 800; line-height: 1.25; letter-spacing: -.045em; text-wrap: balance; }
+.mn-hd p { margin: 0; font-size: 15px; color: var(--c-ink-3); }
+.mn h3 { display: flex; gap: 10px; align-items: baseline; margin: 0 0 16px; font-size: 22px; font-weight: 800; line-height: 1.3; letter-spacing: -.04em; }
+.mn h3 a { min-width: 0; color: inherit; text-decoration: none; } .mn h3 a:hover { color: var(--c-accent); }
+.mn h3 span { flex: none; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--c-ink-3); }
+.mn-q { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--c-ink-1); text-decoration: none; } .mn-q:hover { color: var(--c-accent); }
+.mn-fs { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.mn .z6 .hs-ph { width: 60px; height: 72px; } .mn .z6 .hs-nm { font-size: 20px; } .mn .z6 .hs-rl { font-size: 14px; } .mn .z6 .hs-fx { font-size: 13px; }
+
+.mn-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 64px; }
+.mn-field, .mn-tie, .mn-org { min-width: 0; padding-top: 18px; border-top: 1px solid var(--c-line); }
+.mn-fr { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px; }
+
+.mn-ties { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 56px; }
+.mn-two { display: flex; gap: 16px; align-items: flex-end; }
+.mn-tie .hs-ty { margin-bottom: 2px; }
+.mn-what { display: flex; flex-wrap: wrap; gap: 0 10px; align-items: baseline; margin: 14px 0 0; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--c-ink-2); }
+.mn-what a { padding: 8px 0; color: inherit; text-decoration: underline; text-decoration-color: var(--c-line-strong); text-underline-offset: 5px; } .mn-what a:hover { color: var(--c-accent); }
+.mn-what b { font-weight: 600; } .mn-what span { font-size: 14px; font-weight: 500; color: var(--c-ink-3); }
+
+.mn-films { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 52px 64px; }
+.mn-film { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 26px; align-items: start; }
+.mn-film h3 { flex-wrap: wrap; gap: 2px 10px; font-size: 27px; } .mn-film.big h3 { font-size: 36px; }
+.mn-pairs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 56px; margin: 0; padding: 0; list-style: none; }
+.mn-pt { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--c-line); } .mn-pt b { display: block; font-size: 26px; font-weight: 900; letter-spacing: -.04em; color: var(--c-accent); } .mn-pt span { font-size: 15px; line-height: 1.5; color: var(--c-ink-2); }
+
+.mn-orgs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 64px; }
+.mn-row { display: flex; gap: 20px; align-items: flex-end; } .mn-row > * { flex: 0 1 auto; }
+.mn-org.mn-row { align-items: flex-start; }
+.mn-own-row { display: flex; flex-wrap: wrap; gap: 40px 22px; align-items: flex-start; }
+.mn-own .z3, .mn-own .z4 { width: auto; } .mn-own { width: 144px; } .mn-own:has(.z2) { width: 248px; } .mn-own:has(.z3) { width: 200px; }
+.mn-won { margin: 12px 0 0; font-size: 20px; font-weight: 900; letter-spacing: -.03em; color: var(--c-accent); }
+.mn-st { margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; } .mn-st li { display: flex; gap: 8px; justify-content: space-between; padding: 7px 0; border-top: 1px solid var(--c-line); } .mn-st b { min-width: 0; font-weight: 600; } .mn-st span { color: var(--c-ink-3); }
+
+.mn-pres { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: start; }
+.mn-prow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 28px 18px; } .mn-prow .z5 { width: auto; } .mn-prow .z5 .hs-ph { height: 130px; } .mn-prow .z5 .hs-nm { font-size: 19px; }
+
+.mn-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; margin: 0; padding: 0; list-style: none; }
+.mn-groups li { padding: 18px 0; border-top: 1px solid var(--c-line); }
+.mn-groups a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 12px; align-items: baseline; color: inherit; text-decoration: none; } .mn-groups .hs-fs { grid-column: 1 / -1; } .mn-groups .hs-ph { width: 56px; height: 56px; }
+.mn-groups b { font-size: 19px; font-weight: 800; letter-spacing: -.035em; } .mn-groups a:hover b { color: var(--c-accent); } .mn-groups a span.num { font-size: 14px; color: var(--c-ink-3); } .mn-groups p { margin: 4px 0 0; font-size: 14px; color: var(--c-ink-3); }
+
+/* 화면 머리: 큰 제목 하나와 찾기. 굵은 검은 줄은 쓰지 않는다 */
+body.mn-page .hero-band { padding: 44px 0 0; border: 0; }
+body.mn-page .hero-title { font-size: clamp(36px, 4.6vw, 60px); }
+body.mn-page .band-head, body.mn-page .cap-section, body.mn-page .cluster-band, body.mn-page .stems-band, body.mn-page .rel-shell { border-top-width: 1px; border-top-color: var(--c-line); }
+
+@media (min-width: 861px) { body.mn-page .canvas { min-height: 560px; } }
+
+/* 작품 목록 */
+.wk-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; margin: 20px 0 0; padding: 0; list-style: none; }
+.wk-list a { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 14px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--c-line); color: inherit; text-decoration: none; }
+.wk-list b { font-size: 19px; font-weight: 800; letter-spacing: -.035em; } .wk-list a:hover b { color: var(--c-accent); } .wk-list span { font-size: 14px; color: var(--c-ink-3); }
+
+.wk-search { width: 100%; max-width: 620px; min-height: 52px; margin-top: 18px; padding: 0 4px; border: 0; border-bottom: 2px solid var(--c-ink-1); border-radius: 0; background: none; font: inherit; font-size: 18px; color: inherit; }
+#find h2 { margin: 0; font-size: 34px; font-weight: 800; letter-spacing: -.045em; }
+#find .text-button { min-height: 48px; margin-top: 20px; padding: 0 22px; border: 1px solid var(--c-line-strong); border-radius: 10px; background: none; font: inherit; font-weight: 700; color: inherit; cursor: pointer; }
+#find .quiet:empty { display: none; }
+
+/* 기업 목록은 두 줄로, 취향의 얼굴은 크게 */
+body.mn-page .org-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px; border-top-color: var(--c-line); } body.mn-page .org-name { font-size: 20px; }
+body.mn-page .org-sum { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+body.mn-page .cap-summary { border-top-width: 1px; border-top-color: var(--c-line); }
+body.mn-page .t-person { grid-template-columns: 104px minmax(0, 1fr) auto; } body.mn-page .t-photo { width: 104px; height: 126px; border-radius: 10px; } body.mn-page .t-photo img { object-position: 50% 12%; } body.mn-page .t-name { font-size: 23px; font-weight: 900; letter-spacing: -.05em; }
+
+/* 모아보기: 앞의 다섯은 사진으로 */
+.ex-front { display: flex; flex-wrap: wrap; gap: 32px 28px; align-items: flex-end; margin-bottom: 40px; }
+
+/* 사건: 카드 상자 대신 한 사건 한 줄. 왼쪽은 사건, 오른쪽은 판결의 경과 */
+body.mn-page .crime-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
+body.mn-page .crime-list .crime-case { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 10px 64px; align-content: start; padding: 32px 0; border: 0; border-top: 1px solid var(--c-line); border-radius: 0; background: none; }
+body.mn-page .crime-list .crime-case > * { grid-column: 1; }
+body.mn-page .crime-list .crime-verdict { grid-column: 2; grid-row: 1 / 3; align-self: start; padding: 0; border: 0; }
+body.mn-page .crime-list .crime-trial { grid-column: 2; grid-row: 3 / 9; margin: 0; align-content: start; }
+body.mn-page .crime-list .crime-name, body.mn-page .crime-list .crime-title { font-size: 28px; font-weight: 900; letter-spacing: -.05em; }
+body.mn-page .crime-list .crime-summary { font-size: 17px; line-height: 1.6; color: var(--c-ink-1); }
+body.mn-page .crime-list .crime-sentence { min-height: 34px; padding: 0 14px; font-size: 17px; }
+body.mn-page .crime-list .trial-steps { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); border-left: 0; border-top: 2px solid var(--c-line); }
+body.mn-page .crime-list .trial-step { padding: 14px 14px 0 0; align-content: start; } body.mn-page .crime-list .trial-step::before { left: 0; top: -6px; }
+body.mn-page .crime-list .trial-step .crime-sentence { min-height: 26px; padding: 0 10px; font-size: 14px; }
+body.mn-page .crime-list .crime-kind { padding: 0; background: none; font-size: 15px; color: var(--c-accent); }
+
+@media (max-width: 1180px) { .mn-ties, .mn-pairs, .mn-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mn-fields, .mn-films, .mn-orgs { gap: 48px 36px; } .mn-fr, .mn-film { gap: 18px; } .mn .z2 { width: 190px; } .mn .z2 .hs-ph { height: 240px; } .mn .z2 .hs-nm { font-size: 32px; } .mn .z3 { width: 150px; } .mn .z3 .hs-ph { height: 180px; } .mn-prow { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .mn-part { margin-top: 56px; } .mn-hd { margin-bottom: 20px; } .mn-hd h2 { font-size: 27px; }
+  .mn-fields, .mn-films, .mn-orgs, .wk-list { grid-template-columns: minmax(0, 1fr); gap: 40px; } .wk-list { gap: 0; }
+  .mn-fr, .mn-film { grid-template-columns: 44% minmax(0, 1fr); gap: 16px; } .mn-fr > .hs-p, .mn-film > .hs-p { width: auto; } .mn-fr > .hs-p .hs-ph, .mn-film > .hs-p .hs-ph { height: 200px; }
+  .mn .z6 { gap: 10px; } .mn .z6 .hs-ph { width: 48px; height: 60px; } .mn .z6 .hs-nm { font-size: 18px; }
+  .mn-row > * { flex: 1 1 0; min-width: 0; width: auto; } .mn-row .hs-ph { height: 150px !important; } .mn-row { gap: 12px; } .mn-row .hs-nm { font-size: 21px !important; }
+  .mn-pres { grid-template-columns: minmax(0, 1fr); gap: 28px; } .mn-prow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 12px; }
+  .mn-own-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; } .mn-own, .mn-own:has(.z2), .mn-own:has(.z3) { width: auto; min-width: 0; } .mn-own .hs-p { width: auto; }
+  .ex-front { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; align-items: start; } .ex-front .hs-p { width: auto; }
+  body.mn-page .org-list { grid-template-columns: minmax(0, 1fr); }
+  body.mn-page .crime-list .crime-case { grid-template-columns: minmax(0, 1fr); padding: 26px 0; } body.mn-page .crime-list .crime-case > * { grid-column: 1; grid-row: auto; }
+}
+@media (max-width: 560px) { body.mn-page .crime-list .trial-steps { grid-auto-flow: row; border-top: 0; border-left: 2px solid var(--c-line); } body.mn-page .crime-list .trial-step { padding: 6px 0 6px 14px; } body.mn-page .crime-list .trial-step::before { left: -6px; top: 12px; }
+  body.mn-page .t-person { grid-template-columns: 88px minmax(0, 1fr) auto; } body.mn-page .t-photo { width: 88px; height: 106px; }
+  .mn-ties, .mn-pairs, .mn-groups { grid-template-columns: minmax(0, 1fr); gap: 36px; } .mn-groups { gap: 0; } }

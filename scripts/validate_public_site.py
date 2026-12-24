@@ -229,7 +229,7 @@ def verify(root):
 
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
-    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "case.html", "js/people-case.js", "css/people-crime.css", "explore.html", "js/people-explore.js", "js/people-weave.js", "js/people-stories.js", "js/people-hero-wall.js", "js/people-film.js", "css/people-explore.css", "css/people-home-v3.css", "data/home.json", "data/explore.json",
+    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "case.html", "js/people-case.js", "css/people-crime.css", "explore.html", "js/people-explore.js", "js/people-weave.js", "js/people-stories.js", "js/people-lead.js", "js/people-hero-wall.js", "js/people-film.js", "js/people-chronicle.js", "css/people-explore.css", "css/people-home-v3.css", "css/people-menus.css", "data/home.json", "data/menus.json", "data/explore.json",
                 "js/people-orgs.js", "js/people-org.js", "js/people-work.js", "js/people-taste.js", "js/mobile-320-p1p2.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
                 "assets/nbp/tokens.css", "assets/nbp/components.css", "assets/nbp/icons.js", "assets/nbp/lib.js", "assets/nbp/person.js",
                 "manifest.webmanifest", "sw.js", "search-index.json", "sitemap.xml", "assets/people.svg",
@@ -387,12 +387,24 @@ def verify(root):
     home = read("data/home.json")
     kinds = read("data/people_groups.json")["kinds"]
     sizes = {(kind, row["group"]): row["count"] for kind, rows in kinds.items() for row in rows}
-    check(home["schema"] == 1 and bool(home["stories"]), "Home has no relation stories")
+    check(home["schema"] == 2 and bool(home["stories"]), "Home has no relation stories")
     for card in home_stories.cards_in(home):
         check(card["id"] in profiles and bool(card["name"]), f"Home names an unpublished profile: {card['id']}")
         check(not card["photo"] or card["photo"].startswith("https://commons.wikimedia.org/"), f"Home photo is not from Commons: {card['id']}")
+    # 메뉴 화면 첫머리: 공개 프로필만, 사진은 위키미디어 공용이나 국회 사진만, 사람 수는 원장 그대로
+    menus = read("data/menus.json")
+    check(menus["schema"] == 1 and all(menus.get(k) for k in ("people", "relations", "works", "orgs", "capital", "politics", "explore")), "A menu page has no lead data")
+    for card in home_stories.cards_in(menus):
+        check(card["id"] in profiles and bool(card["name"]), f"A menu page names an unpublished profile: {card['id']}")
+        check(not card["photo"] or card["photo"].startswith(("https://commons.wikimedia.org/", "https://pyw31337.github.io/news/data/pol/")), f"Unexpected menu photo: {card['id']}")
+    for kind in menus["explore"]["kinds"]:
+        for row in kind["groups"]:
+            check(sizes.get((row["kind"], row["group"])) == row["count"], f"Menu count is not the ledger count: {row['group']}")
+    for profile in profiles.values():      # 후보 등록 자료가 그 사람 것인지 다시 대조한다
+        if profile.get("elections"):
+            check(identity.candidate_ok(profile, profile["elections"]), f"Candidacy of someone else: {profile['id']} {profile['name']}")
     for tale in home["stories"]:
-        for row in tale.get("groups", []):
+        for row in [*tale.get("groups", []), *(r for r in tale.get("common", []) if r.get("group"))]:
             check(sizes.get((row["kind"], row["group"])) == row["count"], f"Home count is not the ledger count: {row['group']}")
         if tale["kind"] == "seat":
             check(tale["more"] + len(tale["people"]) == sizes.get(("office", tale["link"]["group"])), "Home seat count mismatch")

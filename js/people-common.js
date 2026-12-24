@@ -413,7 +413,7 @@ export function removeWatch(id) {
 }
 
 /* 좋아요(♥)는 이 기기에 저장하고, 로그인 상태면 렛츠 통합 계정 좋아요(app:people, /me/likes)에도
-   남긴다. 마이페이지와 다른 기기가 같은 목록을 이어받는다. 취향(👍/👎)은 따로 표시한다. */
+   남긴다. 마이페이지와 다른 기기가 같은 목록을 이어받는다. 취향(추천해요·별로예요)은 따로 표시한다. */
 function syncAccountWatch(person, on) {
   const A = window.LetsAuth;
   if (!A || !A.token || !person || !person.id) return;

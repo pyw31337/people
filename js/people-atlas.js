@@ -75,16 +75,14 @@ export function relationSummary(person) {
   return Object.entries(counts).map(([type, count]) => TYPES[type].label + ' ' + count).join(' · ');
 }
 
+/* 중심 인물의 양옆에 나란히 세운다. 이름표가 서로 겹치지 않고, 가운데 줄일수록 바깥으로 물러나 둥글게 보인다. */
 function layout(nodes) {
-  const count = nodes.length;
+  const rows = Math.ceil(nodes.length / 2);
   return nodes.map((node, index) => {
-    const angle = -Math.PI / 2 + (index / Math.max(count, 1)) * Math.PI * 2;
-    const ring = count > 6 && index % 2 ? 0.24 : 0.32;
-    return {
-      ...node,
-      x: Math.min(82, Math.max(18, 50 + Math.cos(angle) * ring * 100)),
-      y: Math.min(84, Math.max(16, 50 + Math.sin(angle) * (ring * 0.92) * 100))
-    };
+    const row = Math.floor(index / 2);
+    const y = (row + .5) / rows * 100;
+    const inset = 14 + Math.abs(y - 50) / 50 * 12;
+    return { ...node, x: index % 2 ? 100 - inset : inset, y };
   });
 }
 

@@ -46,15 +46,18 @@
 <meta name="twitter:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
+<link rel="stylesheet" href="css/people-home-v3.css?v=__BUILD__">
+<link rel="stylesheet" href="css/people-menus.css?v=__BUILD__">
 <link rel="stylesheet" href="css/mobile-320-p1p2.css"> <link rel="stylesheet" href="css/people-mnav.css?v=__BUILD__">
 <script src="js/people-mnav.js?v=__BUILD__" defer></script>
+<script type="module" src="js/people-lead.js?v=__BUILD__"></script>
 </head>
-<body data-page="people">
+<body class="mn-page" data-page="people">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="lp-head">
     <div class="wrap lp-head-in">
       <a class="lp-brand" href="./" aria-label="Let's People 홈"><img class="brand-sym" src="assets/favicon-64.png" alt="" width="22" height="22" decoding="async"><span><b>Let's</b> People<i>.</i></span></a>
-      <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html" aria-current="page">인물</a><a href="relations.html">관계</a><a href="orgs.html">기업·지분</a><a href="politics.html">정치</a><a href="crime.html">사건</a></nav>
+      <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html" aria-current="page">인물</a><a href="relations.html">관계</a><a href="work.html">작품</a><a href="politics.html">정치</a><a href="orgs.html">기업</a><a href="crime.html">사건</a></nav>
       <button class="filter-open" id="filter-open" type="button" aria-expanded="false" aria-controls="sheet">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
         <span class="txt">필터</span><span class="count" id="filter-count" hidden>0</span>
@@ -80,6 +83,8 @@
       <div class="herocats" id="hero-cats" aria-label="분야 빠른 필터"></div>
     </section>
 
+    <div class="mn" id="lead" data-lead="people"></div>
+
     <section class="cluster-band" id="clusters" aria-labelledby="clusters-heading" hidden>
       <div class="band-head">
         <p class="eyebrow">줄기로 찾기</p>
@@ -97,15 +102,6 @@
       </div>
     </section>
 
-    <section class="career-band" id="career-band" aria-labelledby="career-band-heading" hidden>
-      <div class="band-head">
-        <p class="eyebrow">이력으로 찾기</p>
-        <h2 id="career-band-heading">판·검사 출신은 어디로 갔나</h2>
-      </div>
-      <div class="career-paths" id="career-band-paths" role="group" aria-label="이동 경로"></div>
-      <ul class="career-band-people" id="career-band-people"></ul>
-      <p class="band-note"><a href="capital.html#careers">로펌별·기수별 전관을 지분 화면에서 모두 보기 →</a></p>
-    </section>
 
     <div class="page-head" id="directory">
       <div>

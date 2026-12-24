@@ -80,6 +80,13 @@ check(B.redirect_phantoms(people, {}) == {"elite-1": "p-1", "elite-2": ""}, "분
 actor = {"wd-Q7": {**who("wd-Q7", "1990", "politics", "없는이름"), "description": "국민의힘 제22대 국회의원", "occupations": ["배우", "국민의힘 제22대 국회의원"]}}
 check(B.drop_borrowed_titles(actor) == 1 and "description" not in actor["wd-Q7"] and actor["wd-Q7"]["occupations"] == ["배우"], "빌려온 의원 직함은 지운다")
 
+# 후보 등록 자료: 이름과 출생연도가 같아도 학교·지역·정당·경력이 하나도 맞지 않으면 다른 사람이다
+jincheon = [{"sg": "20220601", "t": "6", "w": "진천군가선거구", "j": "국민의힘", "job": "진천군의회의원", "edu": "충북대학교 농공학과 졸업", "c1": "(전)알파환경 대표", "c2": "(현)제8대진천군의회의원"}]
+president = {"educations": ["중앙대학교 법과대학"], "party": [{"name": "더불어민주당"}], "positions": [{"role": "대한민국 대통령", "start": 2025}], "description": "대한민국의 제21대 대통령"}
+check(not E.candidate_ok(president, jincheon), "진천군의원 후보의 등록 자료를 대통령 이재명에게 붙이지 않는다")
+check(E.candidate_ok({"educations": ["충북대학교"], "description": "대한민국의 정치인"}, jincheon), "학교가 맞으면 본인의 출마 이력이다")
+check(E.candidate_ok({"party": [{"name": "민주노동당"}]}, [{"w": "중구나선거구", "j": "정의당"}]), "이름만 바뀐 정당은 같은 정당으로 본다")
+
 # 저장소에 실린 자료 자체를 검사한다(빌드가 읽는 원본).
 stored = {}
 for f in (I.OUT).glob("*.json.gz"):

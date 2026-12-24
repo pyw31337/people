@@ -4,6 +4,7 @@
 저장: data/news_history/<인물id>.json  {id,name,death:{date,items[],causes[]}, hot:[{d,title,press,url,heat,articles}], checked}
 담는 것: 제목·언론사·날짜·링크(구글뉴스 주소 그대로). 본문은 담지 않는다. 추측하지 않는다 — 사인은 제목에 실제로 쓰인 표현만 센다.
 화제도: 같은 사건을 다룬 기사(제목 단어가 겹치는 묶음)를 낸 서로 다른 언론사 수. 5년 단위 창마다 가장 큰 묶음 하나(3개 사 이상)만 올린다.
+  지금 보도에 자주 오르는 인물(data/hero_wall.json)은 먼저, 한 해씩 나눠 찾아 해마다 큰 묶음 셋(2개 사 이상)까지 싣는다(schema 2).
 동명이인: 이름이 렛츠피플에서 한 사람뿐(검색 색인 exact 가 1건)인 경우만 받는다.
 외부 의존 지점: news.google.com RSS(요청 사이 1.5초, 실패는 건너뛰고 다음 실행에서 이어감 — RULE #79). 하루 --limit 명.
   python3 scripts/collect_person_news_history.py --profiles <빌드된 data/profiles 폴더> [--limit 80] [--rss-fixture FILE]
@@ -23,6 +24,8 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_trending_people import shared_names  # noqa: E402
 OUT = ROOT / "data" / "news_history"
 STATE = OUT / "_state.json"
 RSS = "https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko"
@@ -91,16 +94,17 @@ def clusters(items, name):
     return groups
 
 
-def hot_timeline(name, items):
-    """5년 창마다 가장 많은 언론사가 다룬 묶음 하나(3개 사 이상)."""
+def hot_timeline(name, items, span=5, keep=1, least=3):
+    """span 년 창마다 가장 많은 언론사가 다룬 묶음 keep 개(least 개 사 이상)."""
     named = [i for i in items if name in i["title"]]
     by_window = {}
     for g in clusters(named, name):
-        by_window.setdefault(int(g["first"]["d"][:4]) // 5, []).append(g)
+        by_window.setdefault(int(g["first"]["d"][:4]) // span, []).append(g)
     events = []
     for _, groups in sorted(by_window.items()):
-        best = max(groups, key=lambda g: (g["heat"], len(g["items"])))
-        if best["heat"] >= 3:
+        for best in sorted(groups, key=lambda g: (-g["heat"], -len(g["items"]), g["first"]["d"]))[:keep]:
+            if best["heat"] < least:
+                break
             f = best["first"]
             events.append({"d": f["d"], "title": f["title"], "press": f["press"], "url": f["url"], "heat": best["heat"], "articles": len(best["items"])})
     return events
@@ -122,7 +126,8 @@ def death_block(name, death_date, items):
 
 def process(person, fixture=None, sleep=1.5):
     name, pid = person["name"], person["id"]
-    doc = {"schema": 1, "id": pid, "name": name, "checked": date.today().isoformat()}
+    span = 1 if person.get("yearly") else 5
+    doc = {"schema": 2 if span == 1 else 1, "id": pid, "name": name, "checked": date.today().isoformat()}
     ok = True
     dd = person.get("death_date") or ""
     try:  # 위키 원장에 1950-00-00·2020-02-30 같은 존재하지 않는 날짜가 섞여 있어 전체 실행이 죽은 적이 있다
@@ -138,15 +143,15 @@ def process(person, fixture=None, sleep=1.5):
     hot = []
     start = max(MIN_YEAR, int((person.get("birth_date") or "1990")[:4]) + 18)
     end = int(dd[:4]) if dd[:4].isdigit() else date.today().year
-    for y in range(start - start % 5, end + 1, 5):
-        a, b = max(date(y, 1, 1), date(MIN_YEAR, 1, 1)), min(date(y + 5, 1, 1), date.today() + timedelta(days=1))
+    for y in range(start - start % span, end + 1, span):
+        a, b = max(date(y, 1, 1), date(MIN_YEAR, 1, 1)), min(date(y + span, 1, 1), date.today() + timedelta(days=1))
         if a >= b:
             continue
         got = fetch(f'"{name}" after:{a.isoformat()} before:{b.isoformat()}', fixture)
         ok &= got is not None
         hot.extend(got or [])
         time.sleep(0 if fixture else sleep)
-    doc["hot"] = hot_timeline(name, hot)[:12]
+    doc["hot"] = hot_timeline(name, hot, 1, 3, 2) if span == 1 else hot_timeline(name, hot)[:12]
     return doc, ok
 
 
@@ -163,6 +168,17 @@ def load_people(profiles_dir):
     return [p for p in people if names[p["name"]] == 1 and len(p["name"]) >= 2]
 
 
+def on_the_news(people):
+    """지금 보도에 자주 오르는 인물 → 순서. 같은 이름의 다른 사람이 알려져 있으면 이름 검색을 쓰지 않는다."""
+    path = ROOT / "data" / "hero_wall.json"
+    if not path.exists():
+        return {}
+    shared = shared_names(people)
+    rows = sorted(json.loads(path.read_text(encoding="utf-8")).get("people", []), key=lambda r: -r.get("articles_28d", 0))
+    known = {p["id"] for p in people if p["name"] not in shared}
+    return {row["id"]: i for i, row in enumerate(rows) if row["id"] in known}
+
+
 def priority(person):
     dd = person["death_date"]
     recent_death = re.fullmatch(r"\d{4}-\d{2}-\d{2}", dd) and int(dd[:4]) >= MIN_YEAR
@@ -173,11 +189,17 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--profiles", required=True)
     parser.add_argument("--limit", type=int, default=80)
+    parser.add_argument("--yearly", type=int, default=30, help="해마다 나눠 찾을 화제 인물 수")
     parser.add_argument("--rss-fixture")
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {"done": {}}
-    todo = [p for p in sorted(load_people(args.profiles), key=priority) if p["id"] not in state["done"]][: args.limit]
+    people = load_people(args.profiles)
+    news = on_the_news(people)
+    yearly = state.setdefault("yearly", {})
+    first = [{**p, "yearly": True} for p in sorted(people, key=lambda p: news.get(p["id"], 10**9)) if p["id"] in news and p["id"] not in yearly][: args.yearly]
+    chosen = {p["id"] for p in first}
+    todo = (first + [p for p in sorted(people, key=priority) if p["id"] not in state["done"] and p["id"] not in chosen])[: args.limit]
     wrote = failed = 0
     for person in todo:
         doc, ok = process(person, args.rss_fixture)
@@ -189,6 +211,8 @@ def main():
             continue
         (OUT / f"{person['id']}.json").write_text(json.dumps(doc, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         state["done"][person["id"]] = doc["checked"]
+        if person.get("yearly"):
+            yearly[person["id"]] = doc["checked"]
         wrote += 1
     STATE.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps({"processed": wrote, "failed": failed, "remaining": max(0, len(load_people(args.profiles)) - len(state["done"]))}, ensure_ascii=False))

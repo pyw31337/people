@@ -380,42 +380,6 @@ async function paintCareerBand() {
   }
 }
 
-async function paintStems() {
-  try {
-    const today = await getJSON('data/today.json');
-    const stems = today.stems || {};
-    const draw = (target, rows, kind) => {
-      const list = byId(target);
-      for (const stem of rows || []) {
-        const li = element('li', null, 'stem');
-        const name = link(null, 'relations.html?' + new URLSearchParams({ id: (stem.members?.[0] || {}).id || '', name: stem.name }), 'stem-name');
-        name.append(element('b', stem.name), element('span', stem.count.toLocaleString('ko-KR') + '명', 'num'));
-        const people = element('span', null, 'stem-members');
-        for (const member of (stem.members || []).slice(0, 4)) {
-          const anchor = link(null, 'relations.html?' + new URLSearchParams({ id: member.id }), 'stem-face');
-          anchor.setAttribute('aria-label', member.name);
-          anchor.append(avatar(member.name, member.photo, 'avatar', member.id));
-          people.append(anchor);
-        }
-        li.append(name, people);
-        list.append(li);
-      }
-      const total = byId(kind === 'school' ? 'rel-school-total' : 'rel-region-total');
-      if (total) {
-        const listed = kind === 'school' ? stems.school_listed : stems.region_listed;
-        total.textContent = ((kind === 'school' ? stems.school_total : stems.region_total) || 0).toLocaleString('ko-KR') +
-          '줄기' + (listed ? ` · 상위 ${listed.toLocaleString('ko-KR')}개` : '');
-      }
-    };
-    draw('rel-schools', stems.schools, 'school');
-    draw('rel-regions', stems.regions, 'region');
-    byId('rel-stems').hidden = false;
-    hydrateAvatars(byId('rel-stems'));
-  } catch {
-    /* The stems band is supplementary; the atlas still works without it. */
-  }
-}
-
 async function paintToday() {
   try {
     const band = await getJSON('data/spotlight.json');
@@ -462,7 +426,6 @@ async function init() {
   byId('rel-detail').innerHTML = skel(2);
   bindSearch();
   paintStats();
-  paintStems();
   paintCareerBand();
   paintToday();
   /* §32-7 당기면 늘어나기 — 맨 위에서 당기면 지금 인물의 관계를 다시 그린다 */

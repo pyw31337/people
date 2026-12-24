@@ -46,15 +46,18 @@
 <meta name="twitter:image" content="https://pyw31337.github.io/people/assets/og-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <!-- /brand:brand-2026-12-07 -->
+<link rel="stylesheet" href="css/people-home-v3.css?v=__BUILD__">
+<link rel="stylesheet" href="css/people-menus.css?v=__BUILD__">
 <link rel="stylesheet" href="css/mobile-320-p1p2.css"> <link rel="stylesheet" href="css/people-mnav.css?v=__BUILD__">
 <script src="js/people-mnav.js?v=__BUILD__" defer></script>
+<script type="module" src="js/people-lead.js?v=__BUILD__"></script>
 </head>
-<body data-page="politics">
+<body class="mn-page" data-page="politics">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
   <header class="lp-head">
     <div class="wrap lp-head-in">
       <a class="lp-brand" href="./" aria-label="Let's People 홈"><img class="brand-sym" src="assets/favicon-64.png" alt="" width="22" height="22" decoding="async"><span><b>Let's</b> People<i>.</i></span></a>
-      <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html">인물</a><a href="relations.html">관계</a><a href="orgs.html">기업·지분</a><a href="politics.html" aria-current="page">정치</a><a href="crime.html">사건</a></nav>
+      <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html">인물</a><a href="relations.html">관계</a><a href="work.html">작품</a><a href="politics.html" aria-current="page">정치</a><a href="orgs.html">기업</a><a href="crime.html">사건</a></nav>
       <div data-lets-account></div>
       <button class="lp-menu-btn" type="button" aria-label="전체 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
@@ -63,10 +66,12 @@
   <main id="main" class="wrap">
     <section class="band hero-band" aria-labelledby="politics-heading">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>정치 · 여론</p>
-      <h1 class="hero-title" id="politics-heading">숫자로 읽는 정치</h1>
+      <h1 class="hero-title" id="politics-heading">사람과 숫자로 읽는 정치</h1>
       <p class="cap-note" id="pol-note">중앙선거여론조사심의위원회에 등록된 여론조사와 국회 공개 자료를 같은 인물 ID로 잇습니다.</p>
       <nav class="pol-jump" aria-label="이 화면의 절"><a href="#approval">국정운영 평가</a><a href="#presidents">역대 대통령</a><a href="#orgs">기관별 비교</a><a href="#candidates">차기 대선 적합도</a><a href="#parties">정당 지지도</a><a href="#assembly">국회의원</a><a href="#registry">등록 여론조사</a></nav>
     </section>
+
+    <div class="mn" id="lead" data-lead="politics"></div>
 
     <section class="cap-section pol-section" id="approval" aria-labelledby="pol-approval-heading">
       <div class="band-head">

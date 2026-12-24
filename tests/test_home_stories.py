@@ -48,6 +48,20 @@ check(desk([person("wd-Q9", "차카타", "science", "경제학자", positions=[{
       "어디인지 빠진 직위는 쓰지 않는다")
 check(H.tidy("대한민국의 외교부 장관") == "외교부 장관" and H.tidy("유엔 사무총장") == "유엔 사무총장", "직위 이름 다듬기")
 
+# 후보 여러 개: 후보끼리 사람이 겹치지 않는다
+crowd = [person(f"wd-Q{i}", n, relatives=[{"kind": "father", "id": f"wd-Q{i + 50}"}]) for i, n in enumerate(("가가가", "나나나", "다다다"), 10)]
+dads = [person(f"wd-Q{i + 50}", n) for i, n in enumerate(("라라라", "마마마", "바바바"), 10)]
+d = desk(crowd + dads, {p["id"]: "" for p in crowd})
+pairs = d.pool(d.kinpair, 10)
+seen = [p["id"] for s in pairs for p in s["people"]]
+check(len(pairs) == 3 and len(seen) == len(set(seen)), "가족 후보 셋을 만들고 같은 사람을 두 번 쓰지 않는다")
+wed = person("wd-Q80", "사사사", relatives=[{"kind": "spouse", "id": "wd-Q81"}])
+check(desk([wed, person("wd-Q81", "아아아")], {}).others("wd-Q80", []) == [], "지금도 배우자인지 알 수 없어 배우자는 싣지 않는다")
+jobs = [{"role": "대한민국의 외교부 장관", "start": 2022}, {"role": "대한민국 국회의원", "start": 2002, "end": 2004}, {"role": "대한민국 국회의원", "start": 2004, "end": 2008},
+        {"role": "대한민국 국회의원", "start": 2012, "end": 2016}]
+check(desk([person("wd-Q90", "자자자", "politics", positions=jobs)], {}).terms("wd-Q90") == [("외교부 장관", "2022"), ("국회의원", "2012–2016, 2002–2008")],
+      "이어진 임기만 합치고, 끝난 해를 모르는 옛 장관은 재임 중으로 적지 않는다")
+
 old = {"origins": [{"key": "prosecutor", "label": "검사", "evidence": "출소 후 신체검사를 받지 않은 상태에서 징집됐다", "year": ""}],
        "firms": [{"name": "가", "role": "변호사"}], "public_office": [], "corporate": [], "paths": ["검사→로펌"]}
 check(L.recheck(old)["paths"] == [], "신체검사는 검사 경력이 아니다")
