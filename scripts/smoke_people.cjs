@@ -390,6 +390,8 @@ async function runOnce(attempt) {
     }
 
     /* ── 메뉴마다 첫머리: 인물 사진과 이름이 먼저, 어느 폭에서도 넘치지 않는다 ── */
+    // 외부 사진 서버는 CI 에서 자주 막힌다. 받지 못한 사진을 화면이 지우기 전에, 사진을 그리는지만 본다.
+    await page.addInitScript(() => addEventListener('error', (event) => { if (event.target instanceof HTMLImageElement) event.stopImmediatePropagation(); }, true));
     for (const [path, label] of [['people.html', '인물'], ['relations.html', '관계'], ['work.html', '작품'], ['politics.html', '정치'], ['orgs.html', '기업'], ['capital.html', '기업'], ['explore.html', '관계']]) {
       await page.setViewportSize({ width: 1280, height: 900 });
       await goto(page, base + path);
