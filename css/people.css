@@ -794,7 +794,7 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 .history-list blockquote { margin: 4px 0; padding-inline-start: 12px; border-inline-start: 2px solid var(--line); }
 .history-sources { margin: 2px 0; padding: 0; list-style: none; }
 
-.work-page { max-width: 820px; padding-block: 28px 72px; }
+.work-page { max-width: 960px; padding-block: 28px 72px; }
 .work-page h1 { margin: 16px 0 8px; overflow-wrap: anywhere; }
 .work-page #work-search { display: block; width: min(100%, 380px); min-height: 42px; margin-top: 8px; padding-inline: 12px; border: 1px solid var(--line); border-radius: var(--lds-r-md, 10px); }
 .work-page .line-list > li { padding-block: 7px; overflow-wrap: anywhere; }
@@ -951,8 +951,11 @@ dialog:is(#work-dialog, #record-dialog) .close-dialog { position: absolute; top:
 .rel-next { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; }
 .rel-next-person { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 40px; font-size: 13px; font-weight: 700; }
 .rel-next-person .avatar { --av: 28px; }
+.rel-next-copy { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.25; }
 .rel-next-person .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rel-next-person .quiet { display: none; }
+/* 동명이인 줄에만 붙는 직함·출생연도 구분 */
+.rel-next-person[data-twin] .rel-next-sub:not([hidden]) { display: block; font-size: 11px; font-weight: 600; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rel-main { min-width: 0; }
 .rel-atlas { min-width: 0; }
 .rel-error { display: grid; gap: 8px; padding: 24px 0; }
@@ -1814,24 +1817,79 @@ html:has(body[data-page="today"]), body[data-page="today"] { overflow-x: clip; }
   .hw-cap { opacity: 1; transform: none; padding-top: 34px; } .hw-cap b { font-size: 16px; } .hw-cap i, .hw-cap em { display: none; } .hw-tile b { font-size: 30px; } }
 @media (prefers-reduced-motion: reduce) { .hw { transform: none; } .hw-card, .hw-cap, .hw-spot { transition: none; } }
 
-/* ── 작품 상세(포스터·줄거리·예고편·출연진·스틸) ── */
-.wk-head { display: flex; gap: 28px; align-items: flex-start; margin: 16px 0 8px; }
-.wk-poster-link { flex: none; width: min(260px, 38vw); border-radius: 14px; overflow: hidden; box-shadow: 0 18px 40px -20px rgba(15, 23, 42, .5); }
+/* ── 작품 상세(히어로·예고편·출연진·스틸·렛츠피플 인물·참여 크레딧·원문) ── */
+.wk-back { display: inline-block; font-size: 13px; }
+.wk-head { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); align-items: start; margin: 18px 0 8px; }
+.wk-poster-link { display: block; width: 100%; border-radius: 14px; overflow: hidden; background: var(--c-sunken-2, #e8edf3); box-shadow: 0 18px 40px -20px rgba(15, 23, 42, .5); }
 .wk-poster { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: var(--c-sunken-2, #e8edf3); }
-.wk-titles { min-width: 0; flex: 1; }
-.wk-tagline { margin: 10px 0 0; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
-.wk-overview { margin: 14px 0 0; max-width: 62ch; line-height: 1.75; color: var(--c-ink-2, #334155); }
-.wk-trailers { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+/* 포스터가 없을 때: 제목·유형을 얹은 필름 플레이스홀더 카드 */
+.wk-ph-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; width: 100%; aspect-ratio: 2 / 3; padding: 18px 18px 16px; border-radius: 14px; overflow: hidden; color: #fff;
+  background: radial-gradient(120% 80% at 15% 0%, #33507f 0%, transparent 55%), linear-gradient(165deg, #0d1424 0%, #17233c 58%, #22324f 100%);
+  box-shadow: 0 18px 40px -20px rgba(15, 23, 42, .55); }
+.wk-ph-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); pointer-events: none; }
+.wk-ph-top { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: rgba(255, 255, 255, .72); }
+.wk-ph-art { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.wk-ph-title { font-size: clamp(22px, 2.4vw, 30px); font-weight: 900; line-height: 1.15; letter-spacing: -.04em; overflow-wrap: anywhere; }
+.wk-ph-en { font-size: 12px; font-weight: 500; line-height: 1.45; color: rgba(255, 255, 255, .6); overflow-wrap: anywhere; }
+.wk-ph-foot { font-size: 11px; font-weight: 600; letter-spacing: .02em; color: rgba(255, 255, 255, .5); }
+.wk-titles { min-width: 0; }
+.wk-titles h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); font-weight: 900; line-height: 1.08; letter-spacing: -.045em; overflow-wrap: anywhere; }
+.wk-en { margin-top: 8px; font-size: 15px; font-weight: 500; letter-spacing: -.01em; }
+.wk-tagline { margin: 14px 0 0; font-size: 18px; font-weight: 700; letter-spacing: -.02em; }
+.wk-overview { margin: 12px 0 0; max-width: 62ch; line-height: 1.75; color: var(--c-ink-2, #334155); }
+.wk-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; list-style: none; }
+.wk-fact { display: inline-flex; align-items: baseline; gap: 6px; max-width: 100%; min-height: 30px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 13px; line-height: 1.3; }
+.wk-fact small { flex: none; font-size: 11px; font-weight: 700; color: var(--faint); }
+.wk-fact b { font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.wk-sec-head { display: flex; align-items: baseline; gap: 10px; }
+.wk-count { font-size: 14px; font-weight: 700; color: var(--faint); }
+/* 렛츠피플 인물: 원형 사진/모노그램 + 이름 + 역할 카드 */
+.wk-people-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.wk-person { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.wk-person-link { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; }
+.wk-person-av { --av: 46px; }
+.wk-person-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wk-person-copy b { font-size: 15px; font-weight: 800; letter-spacing: -.02em; }
+.wk-person-copy small { font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.wk-person-link:hover b { color: var(--accent); }
+.wk-proof { margin-left: 56px; font-size: 11px; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+/* 참여 크레딧: 역할 묶음 + 2~3단 카드 그리드 */
+.wk-groups { display: grid; gap: 26px; }
+.wk-group { display: grid; gap: 10px; min-width: 0; }
+.wk-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 13px; font-weight: 800; letter-spacing: .01em; color: var(--ink-2); }
+.wk-group-head span { flex: none; font-size: 12px; font-weight: 600; color: var(--faint); }
+.wk-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.wk-credit-card { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; }
+.wk-credit-card b { font-size: 14px; font-weight: 700; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.wk-credit-card small { font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.wk-group-more { justify-self: start; min-height: 36px; margin-top: 2px; padding: 0 4px; font-size: 13px; font-weight: 700; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+/* 원문: 출처 링크 카드 */
+.wk-ref-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+.wk-ref { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+.wk-ref:hover { border-color: var(--accent-line); background: var(--accent-soft); }
+.wk-ref-t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.wk-ref-t b { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+.wk-ref-t small { font-size: 12px; }
+.wk-ref .icon { flex: none; color: var(--faint); }
+.wk-trailers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; }
 .wk-trailer, .wk-frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; padding: 0; border-radius: 14px; overflow: hidden; background: #0f172a; cursor: pointer; }
 .wk-trailer img { width: 100%; height: 100%; object-fit: cover; opacity: .82; }
 .wk-trailer span { position: absolute; left: 12px; bottom: 10px; right: 12px; color: #fff; font-weight: 700; text-align: left; font-size: 14px; }
 .wk-cast { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 16px; }
-.wk-cast li { display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
-.wk-face { display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--c-sunken-2, #e8edf3); }
+.wk-cast li { display: flex; flex-direction: column; gap: 3px; min-width: 0; font-size: 14px; }
+.wk-face { display: grid; place-items: center; width: 100%; aspect-ratio: 3 / 4; border-radius: 12px; overflow: hidden; background: var(--c-sunken-2, #e8edf3); }
 .wk-face img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wk-face-ini { font-size: 24px; font-weight: 800; color: var(--muted); }
 .wk-stills { display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 360px); gap: 12px; overflow-x: auto; scrollbar-width: none; }
 .wk-stills img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; }
-@media (max-width: 640px) { .wk-head { flex-direction: column; } .wk-poster-link { width: min(220px, 60vw); } }
+@media (max-width: 640px) {
+  .wk-head { grid-template-columns: minmax(0, 1fr); }
+  .wk-poster-link, .wk-ph-card { width: min(220px, 62vw); }
+  .wk-people-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); }
+  .wk-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk-facts { gap: 6px; }
+  .wk-fact { padding: 4px 10px; font-size: 12px; }
+}
 
 /* ── 연도별 사진(인물 변화) ── */
 .pa-strip { display: grid; grid-auto-flow: column; grid-auto-columns: min(44vw, 200px); gap: 12px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }

@@ -41,6 +41,87 @@ function names(rows) {
   return box;
 }
 
+/* ── 참여 크레딧 역할 묶음 ─────────────────────────────
+   KOBIS 직책 문자열을 6개 묶음으로 나눈다. 앞에서부터 첫 일치를 쓰고, 어디에도 맞지 않으면 기타 스태프. */
+const CREDIT_GROUPS = [
+  { key: 'writing', label: '감독 · 각본', match: /(감독|각본|시나리오|스토리|각색|연출|극본)/ },
+  { key: 'cast', label: '출연진', match: /^(배우|출연|카메오|조연|주연|성우)/ },
+  { key: 'making', label: '제작 · 투자', match: /(제작|투자|기획|프로듀서|배급|제공|판권)/ },
+  { key: 'design', label: '촬영 · 조명 · 미술 · 의상 · 분장', match: /(촬영|조명|미술|프로덕션|세트|소품|의상|분장|헤어|스타일)/ },
+  { key: 'post', label: '편집 · 음악 · 사운드', match: /(편집|음악|사운드|음향|녹음|믹싱)/ },
+  { key: 'crew', label: '기타 스태프', match: /.*/ }
+];
+
+/* 같은 이름이 여러 직책으로 적힌 줄은 한 카드로 합치고, 배우는 배역/번호만 보조 텍스트로 남긴다. */
+function creditGroups(names) {
+  const people = new Map();
+  for (const row of names || []) {
+    const name = String(row?.name || '').trim();
+    const role = String(row?.role || '').trim();
+    if (!name) continue;
+    if (!people.has(name)) people.set(name, { name, roles: [] });
+    const entry = people.get(name);
+    if (role && !entry.roles.some((item) => item.text === role)) {
+      entry.roles.push({ text: role, parts: role.split('·').map((part) => part.trim()).filter(Boolean) });
+    }
+  }
+  const buckets = new Map(CREDIT_GROUPS.map((group) => [group.key, { ...group, people: [] }]));
+  for (const person of people.values()) {
+    const joined = person.roles.map((role) => role.text).join(' · ');
+    const group = CREDIT_GROUPS.find((item) => item.match.test(joined));
+    const detail = group.key === 'cast'
+      ? [...new Set(person.roles.flatMap((role) => role.parts.slice(1)))].join(' · ')
+      : [...new Set(person.roles.flatMap((role) => role.parts))].join(' · ');
+    buckets.get(group.key).people.push({ name: person.name, detail });
+  }
+  return [...buckets.values()].filter((group) => group.people.length);
+}
+
+function sectionHead(title, count) {
+  const head = element('div', null, 'wk-sec-head');
+  head.append(element('h2', title));
+  if (count) head.append(element('span', count, 'wk-count num'));
+  return head;
+}
+
+/* 큰 작품(기생충 697명처럼 참여 기록이 수백 명)은 묶음마다 처음 24명만 펼치고 나머지는 더 보기 버튼으로 연다. */
+const GROUP_PREVIEW = 24;
+
+function creditsSection(names) {
+  const groups = creditGroups(names);
+  if (!groups.length) return null;
+  const total = groups.reduce((sum, group) => sum + group.people.length, 0);
+  const area = element('section', null, 'wv-sec wk-credits');
+  area.append(sectionHead('참여 크레딧', total + '명'));
+  const wrap = element('div', null, 'wk-groups');
+  for (const group of groups) {
+    const block = element('section', null, 'wk-group');
+    block.dataset.group = group.key;
+    const head = element('h3', null, 'wk-group-head');
+    head.append(document.createTextNode(group.label), element('span', group.people.length + '명', 'quiet num'));
+    const grid = element('ul', null, 'wk-cards');
+    const draw = (people) => {
+      grid.replaceChildren(...people.map((person) => {
+        const item = element('li', null, 'wk-credit-card');
+        item.append(element('b', person.name));
+        if (person.detail) item.append(element('small', person.detail, 'quiet'));
+        return item;
+      }));
+    };
+    draw(group.people.slice(0, GROUP_PREVIEW));
+    block.append(head, grid);
+    if (group.people.length > GROUP_PREVIEW) {
+      const more = element('button', `나머지 ${(group.people.length - GROUP_PREVIEW).toLocaleString('ko-KR')}명 더 보기`, 'text-button wk-group-more');
+      more.type = 'button';
+      more.addEventListener('click', () => { draw(group.people); more.remove(); }, { once: true });
+      block.append(more);
+    }
+    wrap.append(block);
+  }
+  area.append(wrap);
+  return area;
+}
+
 function card(credit, character) {
   // '기택 역 · 배우' 처럼 섞여 적힌 배역은 역할과 나눠 보여 준다
   const parts = roleText(credit.role).split(' · ');
@@ -206,32 +287,18 @@ async function showWork(id) {
   const known = new Set(work.credits.map((row) => row.name));
   const extra = [...work.credited_names || [], ...(film?.cast || []).map((c) => ({ name: c.name, role: '배우' }))]
     .filter((row) => !known.has(row.name) && known.add(row.name));
-  if (facts.length || extra.length) {
+  const credits = creditsSection(extra);
+  if (facts.length) {
     const box = area('작품 정보');
-    if (facts.length) {
-      const dl = el('dl', null, 'wv-facts');
-      for (const [label, value] of facts) {
-        const dd = el('dd'); dd.append(value);
-        dl.append(el('dt', label), dd);
-      }
-      box.append(dl);
+    const dl = el('dl', null, 'wv-facts');
+    for (const [label, value] of facts) {
+      const dd = el('dd'); dd.append(value);
+      dl.append(el('dt', label), dd);
     }
-    const byRole = new Map();
-    for (const row of extra) {
-      const role = roleText(row.role) || '참여';
-      byRole.set(role, [...byRole.get(role) || [], row.name]);
-    }
-    if (byRole.size) {
-      const dl = el('dl', null, 'wv-facts');
-      for (const [role, list] of byRole) dl.append(el('dt', role), el('dd', listed(list)));
-      if (extra.length > 16) {
-        const more = el('details', null, 'wv-more');
-        more.append(el('summary', `참여한 사람 ${extra.length}명 더 보기`), dl);
-        box.append(more);
-      } else box.append(dl);
-    }
+    box.append(dl);
     main.append(box);
   }
+  if (credits) main.append(credits);
   if (work.others?.length) {
     const box = area('이어서 볼 작품');
     const grid = el('div', null, 'wv-others');

@@ -1,9 +1,61 @@
 """Join source records to people and works using verified institutional IDs."""
 from collections import defaultdict
 import re
+import unicodedata
 
 WORK_ID = re.compile(r"[a-z0-9][a-z0-9-]{0,79}")
 IMDB = re.compile(r"tt[0-9]+")
+
+
+def work_title_key(title):
+    return re.sub(r"[\W_]+", "", unicodedata.normalize("NFKC", str(title or "")).lower())
+
+
+def dedupe_work_rows(rows):
+    """같은 제목이 연도 있는 행과 연도 없는 행으로 함께 있으면 연도 있는 행만 남긴다.
+
+    KOBIS 코드가 다른 중복 작품 레코드가 한 인물 화면에 두 번 뜨지 않게 한다(연도 있는 항목 우선).
+    rows: [year, title, role, url] 목록.
+    """
+    dated = {work_title_key(row[1]) for row in rows if len(row) > 1 and row[0] and work_title_key(row[1])}
+    out, seen = [], set()
+    for row in rows:
+        key = work_title_key(row[1]) if len(row) > 1 else ""
+        if not key:
+            out.append(row)
+            continue
+        if not row[0] and key in dated:
+            continue
+        composite = (key, row[0] or "")
+        if composite in seen:
+            continue
+        seen.add(composite)
+        out.append(row)
+    return out
+
+
+def work_priority(work):
+    """대표작부터 film-archive를 채우도록 하는 우선순위 — 렛츠피플 인물로 확인된 참여자(credits)가 많고
+    전체 참여 기록(credits + credited_names)이 두터울수록 앞서며, 같은 규모면 최근 연도를 우선한다."""
+    linked = len(work.get("credits") or [])
+    people = linked + len(work.get("credited_names") or [])
+    year = work.get("year") or 0
+    return linked * 1000 + min(people, 5000) * 3 + min(max(year - 1900, 0), 200)
+
+
+def work_catalog_rows(works):
+    """data/works/catalog.json — 기존 키(id·title·title_en·year·type·detail_url)는 그대로 두고
+    credits_count·people_count·priority를 더해 우선순위 순으로 정렬한다(기존 소비 코드 하위 호환)."""
+    rows = []
+    for work in works:
+        row = {key: work[key] for key in ("id", "title", "title_en", "year", "type", "detail_url") if key in work}
+        credits = len(work.get("credits") or [])
+        row["credits_count"] = credits
+        row["people_count"] = credits + len(work.get("credited_names") or [])
+        row["priority"] = work_priority(work)
+        rows.append(row)
+    rows.sort(key=lambda row: (-row["priority"], -(row.get("year") or 0), row["title"]))
+    return rows
 
 
 def catalog_works(editorial, snapshot, bridge, profiles, aliases, external):

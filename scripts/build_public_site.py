@@ -42,7 +42,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import orgs  # noqa: E402  (기업·단체 원장 — 같은 scripts 폴더)
 import ko_labels
 import work_details  # noqa: E402
-from public_catalog import catalog_works, dart_history, verified_dart_rows
+from public_catalog import catalog_works, dart_history, dedupe_work_rows, verified_dart_rows, work_catalog_rows
 from person_history import evidence_key, timeline
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
 import legal_careers  # noqa: E402  (판·검사 출신 이동 경로)
@@ -2191,7 +2191,8 @@ def work_rows(person):
     for work in person.get("notable_works") or []:
         if str(work["title"]) not in known:
             rows.append([work.get("year"), work["title"], "대표작", ""])
-    return rows
+    # 연도 있는 크레딧과 연도 없는 중복 크레딧이 있으면 연도 있는 행만 싣는다.
+    return dedupe_work_rows(rows)
 
 
 FAMILY_KIND_LABEL = {"spouse": "배우자", "father": "부친", "mother": "모친", "child": "자녀",
@@ -3731,10 +3732,7 @@ def build(output, commit, spotlight=True, quick=False):
         emit(output, f"data/works/{work['id']}.json", work)
     collaborators(profiles, works)
     group_index = apply_groups(profiles, works)
-    emit(output, "data/works/catalog.json", [
-        {key: work[key] for key in ("id", "title", "title_en", "year", "type", "detail_url") if key in work}
-        for work in sorted(works, key=lambda row: (-(row.get("year") or 0), row["title"]))
-    ])
+    emit(output, "data/works/catalog.json", work_catalog_rows(works))
 
     _mark("history-start")
     history_path = DATA / "evidence" / "newsboard_history.json"

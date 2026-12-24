@@ -315,6 +315,15 @@ html[data-lets-theme="dark"] { --hs-band: #1a1e29; }
 .wv-tr p { margin: 8px 0 0; font-size: 15px; font-weight: 600; color: var(--c-ink-2); }
 .wv .wk-trailer { border-radius: 10px; }
 .wv .wk-trailer::after { content: ""; position: absolute; top: 50%; left: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(15, 23, 42, .72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 30px no-repeat; }
+.wv .wk-sec-head { margin-bottom: 24px; }
+.wv .wk-sec-head h2 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.045em; }
+.wv .wk-group-head { font-size: 17px; color: var(--c-ink-1); border-color: var(--c-line); }
+.wv .wk-group-head span { font-size: 14px; color: var(--c-ink-3); }
+.wv .wk-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 14px 20px; }
+.wv .wk-credit-card { padding: 0; border: 0; border-radius: 0; background: none; }
+.wv .wk-credit-card b { font-size: 16px; }
+.wv .wk-credit-card small { font-size: 14px; color: var(--c-ink-3); }
+.wv .wk-group-more { min-height: 44px; font-size: 15px; color: var(--c-accent); }
 .wv .hs-src { line-height: 1.8; }
 .wv .hs-src a { color: inherit; }
 @media (max-width: 960px) { .wv-head { gap: 32px; } .wv-poster { width: 220px; } .wv-art .z2 { width: 200px; } }
