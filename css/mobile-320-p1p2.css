@@ -447,7 +447,7 @@ h3 .info-tip,
   body[data-page="people"] .lp-head-in > #filter-open {
     display: none !important;
   }
-  body[data-page="people"] .lp-head.is-open .lp-nav .mob-nav-filter {
+  body[data-page="people"] .lp-head.is-open .lp-sheet .mob-nav-filter {
     display: flex;
     align-items: center;
     justify-content: space-between;

@@ -181,7 +181,8 @@ def build(people: list[dict], log=print, wall_out: list | None = None) -> list[d
             wall_out.append({"id": pid, "name": person["name"], "role": tidy(person["description"], 40),
                              "category": field, "category_kr": dict(FIELDS).get(field, ""), "photo_url": person["photo_url"],
                              "articles_28d": total[pid], "last_date": last,
-                             "why": per_day[last][pid]["rows"][-1]["title"] if last else ""})
+                             "why": per_day[last][pid]["rows"][-1]["title"] if last else "",
+                             "why_url": per_day[last][pid]["rows"][-1].get("url", "") if last else ""})
             if len(wall_out) >= WALL_SIZE:
                 break
 

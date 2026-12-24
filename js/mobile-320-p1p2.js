@@ -376,7 +376,7 @@
     }
 
     // 모바일 ☰ 메뉴 안에도 '상세 필터' 진입점 추가 (헤더 로고 우측 중복 필터 아이콘 대체)
-    var lpNav = document.querySelector('.lp-head .lp-nav');
+    var lpNav = document.querySelector('.lp-head .lp-sheet');
     if (lpNav && filterOpen && !lpNav.querySelector('.mob-nav-filter')) {
       var navFilterBtn = document.createElement('button');
       navFilterBtn.type = 'button';

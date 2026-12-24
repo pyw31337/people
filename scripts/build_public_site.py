@@ -45,6 +45,7 @@ from public_catalog import catalog_works, dart_history, verified_dart_rows
 from person_history import evidence_key, timeline
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
 import legal_careers  # noqa: E402  (판·검사 출신 이동 경로)
+import home_stories  # noqa: E402  (메인 접점 이야기)
 from textclip import clip
 import identity_events as identity
 import profile_linkage as linkage  # noqa: E402  (공식 원장 기록 → 프로필 연결, 신뢰도 점수)
@@ -3328,7 +3329,7 @@ def public_hero_wall(profiles: dict) -> dict | None:
             continue
         people.append({"id": row["id"], "name": profile["name"], "role": clean(row.get("role")), "category": clean(row.get("category")),
                        "category_kr": clean(row.get("category_kr")), "photo_url": photo, "why": clean(row.get("why")),
-                       "articles_28d": int(row.get("articles_28d") or 0)})
+                       "why_url": external(row.get("why_url")) or "", "articles_28d": int(row.get("articles_28d") or 0)})
     return {"schema": 1, "measured_at": clean(raw.get("measured_at")), "window_end": clean(raw.get("window_end")),
             "source": clean(raw.get("source")), "people": people} if people else None
 
@@ -3823,11 +3824,11 @@ def build(output, commit, spotlight=True, quick=False):
     # search-index.json은 묵은 스냅샷을 복사하지 않는다 — 아래 검색 색인 단계에서
     # 본문 검색과 같은 인물 목록으로 새로 만든다.
     (output / "css").mkdir(exist_ok=True)
-    for name in ("lets-design-system.css", "people.css", "mobile-320-p1p2.css", "people-crime.css", "people-explore.css", "people-mnav.css"):
+    for name in ("lets-design-system.css", "people.css", "mobile-320-p1p2.css", "people-crime.css", "people-explore.css", "people-mnav.css", "people-home-v3.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
-    for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-spotlight.js", "people-work.js",
-                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-case.js", "people-explore.js", "people-weave.js", "people-weave-home.js", "people-hero-wall.js", "people-film.js", "people-me-ext.js"):
+    for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-work.js",
+                 "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-case.js", "people-explore.js", "people-weave.js", "people-stories.js", "people-hero-wall.js", "people-film.js", "people-me-ext.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"from '(\./[\w.-]+\.js)'", lambda m: f"from '{m.group(1)}?v={version}'", text)
         (output / "js" / name).write_text(text, encoding="utf-8")
@@ -3992,7 +3993,7 @@ def build(output, commit, spotlight=True, quick=False):
     observed = load(DATA / "observability" / "latest.json")
     checked = load(DATA / "collection_health_pulse.json")
     relation = relation_report(profiles)
-    emit(output, "data/today.json", {
+    today = {
         "schema": 1, "commit": commit, "generated_at": datetime.now(timezone.utc).isoformat(),
         "counts": {"profiles": len(profiles), "photos": facets["photos"],
                    "photo_share": round(facets["photos"] / len(profiles), 4) if profiles else 0,
@@ -4008,7 +4009,8 @@ def build(output, commit, spotlight=True, quick=False):
         "capital": capital["totals"],
         "legal": capital["legal"],
         "career": career["totals"],
-    })
+    }
+    emit(output, "data/today.json", today)
     picks = []
     # 편집픽은 국내 인물 위주로 보여 준다. 외국 인물도 검색·프로필에서는 그대로 찾을 수 있다.
     for person_id, item in editorial.items():
@@ -4077,6 +4079,20 @@ def build(output, commit, spotlight=True, quick=False):
     wall = public_hero_wall(profiles)
     if wall:
         emit(output, "data/hero_wall.json", wall)
+    # 메인 「접점 이야기」: 사진 크기만 위키미디어 공용에서 읽고(뉴스 조회와 같은 스위치), 나머지는 모두 원장에서 고른다
+    home = home_stories.build(profiles, group_index, works, _rank, wall, career, today, facets,
+                              home_stories.commons_sizes if spotlight else None)
+    def published(name, key):
+        path = output / "data" / name
+        return len(load(path).get(key) or []) if path.exists() else 0
+    home["find"]["records"] = [{"label": label, "href": href, "note": f"{count:,}{unit}", "id": key} for key, label, href, count, unit in (
+        ("ef-assembly", "22대 국회의원", "politics.html#assembly", published("politics/assembly.json", "members"), "명"),
+        ("ef-polls", "국정 지지율 조사", "politics.html#approval", published("politics/orgpolls.json", "orgs"), "개 기관"),
+        ("ef-careers", "판·검사 이력", "relations.html#rel-careers", career["totals"]["people"], "명"),
+        ("ef-capital", "공시 지분", "capital.html", capital["totals"]["companies"], "개사"),
+        ("ef-crime", "확정 판결 사건", "crime.html", published("crime/cases.json", "cases"), "건")) if count]
+    emit(output, "data/home.json", home)
+    print(f"home: {len(home['stories'])} relation stories, {len(home['webs'])} person webs")
 
     band = None
     if spotlight:

@@ -16,10 +16,9 @@
   <link rel="stylesheet" href="css/lets-design-system.css?v=__BUILD__">
   <link rel="stylesheet" href="css/people.css?v=__BUILD__">
   <title>오늘 · 렛츠피플</title>
-  <link rel="stylesheet" href="css/people-explore.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/people-home-v3.css?v=__BUILD__">
   <script type="module" src="js/people-today.js?v=__BUILD__"></script>
   <script type="module" src="js/people-hero-wall.js?v=__BUILD__"></script>
-  <script type="module" src="js/people-weave-home.js?v=__BUILD__"></script>
   <script>
     window.__errors = [];
     addEventListener('error', (event) => window.__errors.push(String(event.message)));
@@ -57,9 +56,9 @@
   <header class="lp-head">
     <div class="wrap lp-head-in">
       <a class="lp-brand" href="./" aria-label="렛츠피플 홈"><img class="brand-sym" src="assets/favicon-64.png" alt="" width="22" height="22" decoding="async"><b>Lets</b>People<i>.</i></a>
-      <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html">인물</a><a href="orgs.html">기업</a><a href="relations.html">관계</a><a href="capital.html">지분</a></nav>
+      <nav class="lp-nav" aria-label="주 메뉴"><a href="people.html">인물</a><a href="relations.html">관계</a><a href="orgs.html">기업·지분</a><a href="politics.html">정치</a><a href="crime.html">사건</a></nav>
       <div data-lets-account></div>
-      <button class="lp-menu-btn" type="button" aria-label="메뉴" aria-haspopup="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+      <button class="lp-menu-btn" type="button" aria-label="전체 메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
     </div>
   </header>
 
@@ -79,151 +78,40 @@
       <p class="hw-note" id="hero-wall-note"></p>
     </section>
 
+    <nav class="hs-kinds" id="home-kinds" aria-label="접점 종류별로 보기"><a href="#stories" aria-current="true">오늘의 접점</a></nav>
+
     <section class="band today-skel" id="today-skel" aria-hidden="true">
-      <div class="lds-skeleton-group"><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--block"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--text"></span><span class="lds-skeleton lds-skeleton--text"></span></div>
+      <div class="lds-skeleton-group"><span class="lds-skeleton lds-skeleton--title"></span><span class="lds-skeleton lds-skeleton--block"></span><span class="lds-skeleton lds-skeleton--text"></span></div>
     </section>
 
-    <!-- 1. 오늘 가장 많이 언급된 인물 (비대칭 피처 + 분야 탭) -->
-    <section class="spot v2-band" id="spot" aria-labelledby="spot-heading" hidden>
-      <div class="spot-head v2-sec-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span><span id="spot-kicker">오늘의 스포트라이트 · 최근 7일 화제 추이</span></p>
-          <h2 id="spot-heading" class="v2-sec-title">오늘 가장 많이 언급된 인물</h2>
-          <p class="spot-meta num" id="spot-meta">오늘의 뉴스를 불러오는 중입니다.</p>
-        </div>
-        <a class="v2-more-link" href="people.html">인물 사전 전체 보기 →</a>
+    <!-- 1. 접점 이야기: 관계마다 다른 모양 -->
+    <div id="stories"></div>
+
+    <!-- 2. 한 사람에서 이어지는 접점 -->
+    <section class="hs-web" id="home-web" aria-labelledby="home-web-heading" hidden>
+      <div class="hs-webhd">
+        <h2 id="home-web-heading">한 사람에서 이어지는 접점</h2>
+        <div class="hs-tabs" id="home-web-tabs" role="group" aria-label="인물 고르기"></div>
       </div>
-      <ol class="leads" id="spot-leads"></ol>
-      <div class="fieldbar">
-        <div class="tabs" id="spot-tabs" role="tablist" aria-label="분야별 보도 인물"></div>
-        <div class="panels" id="spot-panels"></div>
-      </div>
-      <p class="spot-note" id="spot-note"></p>
+      <div id="home-web-stage"></div>
     </section>
 
-    <!-- 1B. 오늘의 화제 인물 (5인 대형 카드 + 관련 기사/이유 + 28일 추이 그래프) -->
-    <section class="trend-band v2-trend-band" id="trend" aria-labelledby="trend-heading" hidden>
-      <div class="trend-head v2-sec-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>최근 7일 · 28일 보도량 추이</p>
-          <h2 id="trend-heading" class="v2-sec-title">오늘의 화제 인물</h2>
-          <p class="trend-sub" id="trend-sub"></p>
-        </div>
-        <span class="v2-strip-meta">최근 28일 일별 기사 추이 · 카드별 오늘의 관련 기사 포함</span>
+    <!-- 3. 내 인물 -->
+    <section class="hs-mine" id="home-mine" aria-labelledby="home-mine-heading" hidden>
+      <div>
+        <h2 id="home-mine-heading">내 인물</h2>
+        <p id="home-mine-text"></p>
+        <p class="hs-act"><button type="button" data-lauth="panel" id="home-mine-go">로그인</button><a href="taste.html">내 취향 보기</a></p>
       </div>
-      <ol class="trend-list v2-trend-grid" id="trend-list"></ol>
-      <div class="v2-trend-more-wrap" id="trend-more-wrap" hidden>
-        <button type="button" class="v2-trend-more-btn" id="trend-more-btn">화제 인물 전체 보기</button>
-      </div>
-      <p class="trend-note" id="trend-note"></p>
+      <div class="hs-minels" id="home-mine-list" hidden></div>
     </section>
 
-    <!-- 2. 오늘의 화제 인물을 관계로 엮어 읽기 (큰 원형 사진 + 연결선) -->
-    <section class="weave-band weave-news v2-band-sep" id="weave-news" aria-labelledby="weave-news-heading" hidden>
-      <div class="v2-sec-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>오늘의 화제 인물을 관계로 엮어 읽기</p>
-          <h2 id="weave-news-heading" class="v2-sec-title">뉴스 속 인물들은 어디서 이어져 있을까</h2>
-          <p class="v2-sec-sub">오늘 실제 보도에 오른 인물들의 직위·기관·연수원·당적 연결고리를 큰 사진과 함께 직관적으로 보여줍니다.</p>
-        </div>
-        <a class="v2-more-link" href="relations.html">관계 네트워크 전체 보기 →</a>
-      </div>
-      <ul class="weave-list v2-s2-grid" id="weave-news-list"></ul>
+    <!-- 4. 직접 찾기 -->
+    <section class="hs-find" id="home-find" aria-labelledby="home-find-title" hidden>
+      <h2 id="home-find-title">인물 찾기</h2>
+      <div class="hs-findg" id="home-find-grid"></div>
     </section>
-
-    <!-- 3. 렛츠피플이 추적하는 세 가지 축 (12칼럼 벤토 레이더 + 판결 확정 중대 사건) -->
-    <section class="v2-band-sep v2-radar-band" id="radar-bento" aria-labelledby="radar-heading" hidden>
-      <div class="v2-sec-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>권력 · 자본 · 관계 레이더 &amp; 읽히는 데이터</p>
-          <h2 id="radar-heading" class="v2-sec-title">렛츠피플이 추적하는 세 가지 축</h2>
-          <p class="v2-sec-sub">단순 DB 건수가 아니라, 매일 자동 수집하는 여론·지분·전관·국회·중대사건의 핵심 신호를 한눈에 봅니다.</p>
-        </div>
-        <span class="v2-radar-date num" id="radar-updated">자동 수집 기준</span>
-      </div>
-      <div class="v2-bento" id="radar-bento-grid"></div>
-    </section>
-
-    <!-- 4. 숫자 대신, 궁금한 질문부터 눌러보세요 -->
-    <section class="v2-band-sep v2-questions-band" id="questions-band" aria-labelledby="questions-heading" hidden>
-      <div class="v2-sec-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>질문으로 탐색하기</p>
-          <h2 id="questions-heading" class="v2-sec-title">숫자 대신, 궁금한 질문부터 눌러보세요</h2>
-          <p class="v2-sec-sub">렛츠피플 데이터로만 답할 수 있는 대표 질문으로 바로 들어갑니다.</p>
-        </div>
-      </div>
-      <div class="v2-q-grid" id="questions-grid"></div>
-    </section>
-
-    <!-- 5. 사람과 사람이 만나는 접점 시각화 (KPI 4카드 + 9대 비례 바 차트 + 동문·지역 줄기) -->
-    <section class="summary-band v2-band-sep v2-summary-band" id="summary" aria-labelledby="summary-heading" hidden>
-      <div class="v2-sec-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>렛츠피플이 가진 것 · 접점 구조 시각화</p>
-          <h2 id="summary-heading" class="v2-sec-title">사람과 사람이 만나는 접점</h2>
-          <p class="total-line v2-sec-sub"><b class="num" id="total-people">—</b>명의 프로필에서 확인한 학연·경력·동갑·출생지·인척·국회 접점과 동문·지역 줄기를 한눈에 비교합니다.</p>
-        </div>
-        <a class="v2-more-link" href="people.html#clusters">동문·지역 전체 줄기 보기 →</a>
-      </div>
-
-      <div class="statgrid v2-kpi-strip" id="today-stats"></div>
-
-      <div class="v2-viz-grid">
-        <div class="v2-panel">
-          <div class="v2-panel-head">
-            <h3>접점 유형별 규모 비교</h3>
-            <span class="v2-panel-meta">눌러서 유형별 모아보기</span>
-          </div>
-          <ul class="tie-kinds v2-tie-bars" id="tie-kinds"></ul>
-          <p class="next-collect" id="next-collect"></p>
-        </div>
-
-        <div class="v2-panel summary-stems">
-          <div class="v2-panel-head stem-head">
-            <h3>대표 동문 · 지역 줄기</h3>
-            <a class="v2-more-link" href="people.html#clusters">전체 보기 →</a>
-          </div>
-          <div class="stem-cols v2-stem-cols">
-            <div>
-              <h4>동문 <span class="num" id="school-total"></span></h4>
-              <ul class="stem-list" id="today-schools"></ul>
-            </div>
-            <div>
-              <h4>지역 <span class="num" id="region-total"></span></h4>
-              <ul class="stem-list" id="today-regions"></ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. 함께 겹치는 접점이 많은 사람들 (국내 인물 위주 + 큰 사진) -->
-    <section class="weave-band v2-band-sep" id="weave-ties" aria-labelledby="weave-ties-heading" hidden>
-      <div class="v2-sec-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>관계 관점 1 · 국내 인물 다중 접점</p>
-          <h2 id="weave-ties-heading" class="v2-sec-title">함께 겹치는 접점이 많은 사람들</h2>
-          <p class="v2-sec-sub">같은 연수원·학과·정당·직위·단체·기관·수상 가운데 서로 다른 종류의 접점을 함께 가진 국내 인물을 우선으로 모았습니다.</p>
-        </div>
-        <div class="weave-tabs" id="weave-ties-tabs" role="group" aria-label="접점 수"></div>
-      </div>
-      <ul class="weave-list v2-kr-pair-grid" id="weave-ties-list"></ul>
-    </section>
-
-    <!-- 7. 같은 곳을 거친 사람들 (4x4 큰 사진 갤러리) -->
-    <section class="weave-band v2-band-sep" id="weave-shelves" aria-labelledby="weave-shelves-heading" hidden>
-      <div class="v2-sec-head">
-        <div>
-          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>관계 관점 2 · 기관 · 경력 · 작품</p>
-          <h2 id="weave-shelves-heading" class="v2-sec-title">같은 곳을 거친 사람들</h2>
-          <p class="v2-sec-sub" id="weave-shelf-lead">이력 경로, 소속 기관, 단체·학회, 수상, 팀으로 묶었습니다. 사진을 누르면 프로필로, 묶음을 누르면 전체 목록으로 이어집니다.</p>
-        </div>
-        <a class="v2-more-link" href="explore.html?k=type&amp;g=career_path">기관·경력별 모아보기 →</a>
-      </div>
-      <div class="weave-tabs v2-shelf-tabs" id="weave-shelf-tabs" role="group" aria-label="묶음 종류"></div>
-      <ul class="weave-list v2-place-grid" id="weave-shelf-list"></ul>
-    </section>
+    <p class="hs-src" id="home-note"></p>
 
     <noscript><p>오늘의 인물과 요약을 표시하려면 자바스크립트를 켜 주세요.</p></noscript>
   </main>

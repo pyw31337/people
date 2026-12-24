@@ -35,84 +35,66 @@ async function runOnce(attempt) {
     const requests = [];
     page.on('request', (request) => requests.push(new URL(request.url()).pathname));
 
-    /* ── today: home (newsroom A + summary D) ───────── */
+    /* ── today: home (접점 이야기) ───────── */
     await goto(page, base);
-    await page.locator('#spot[data-state="ready"]').waitFor({ timeout: READY_TIMEOUT });
+    await page.locator('#stories[data-state="ready"]').waitFor({ timeout: READY_TIMEOUT });
     const navLabels = (await page.locator('.lp-nav a').allInnerTexts()).map((text) => text.trim());
-    assert.deepEqual(navLabels, ['인물', '기업', '관계', '지분'], 'the section bar carries only public menus — 홈은 로고, 내 취향은 마이페이지(LDS v5.3 §14)');
+    assert.deepEqual(navLabels, ['인물', '관계', '기업·지분', '정치', '사건'], 'the section bar carries the five sections — 홈은 로고');
     assert.equal(await page.locator('.lp-nav a[aria-current="page"]').count(), 0, 'home has no 중복 메뉴 — the logo is home');
-    await page.locator('#summary:not([hidden])').waitFor({ timeout: READY_TIMEOUT });
+
+    /* ── 접점 이야기: data/home.json 을 그대로, 관계마다 하나씩 ── */
+    const home = await (await fetch(base + 'data/home.json')).json();
     const siteData = await (await fetch(base + 'data/site.json')).json();
-    assert.equal((await page.locator('#total-people').innerText()).replace(/[^\d]/g, ''), String(siteData.counts.profiles),
-      'the summary total matches data/site.json');
-    assert.ok(await page.locator('#today-stats > div').count() >= 4, 'the summary lists measured figures');
-    assert.ok(await page.locator('#today-schools .stem').count() >= 6, 'school stems are listed');
-    assert.ok(await page.locator('#today-regions .stem').count() >= 6, 'region stems are listed');
+    assert.ok(await page.locator('#hero-wall .hw-card').count() > 0, 'the hero portrait wall stays');
+    assert.equal(await page.locator('#stories .hs-st').count(), home.stories.length, 'every relation story is drawn');
+    const titles = await page.locator('#stories .hs-st h2').allInnerTexts();
+    assert.ok(titles.every((text) => text.trim().length > 4), 'every story has a title');
+    const people = page.locator('#stories .hs-p');
+    assert.ok(await people.count() >= 4, 'stories show people');
+    assert.ok((await people.evaluateAll((nodes) => nodes.map((n) => n.getAttribute('href')))).every((href) => /^person\.html\?id=/.test(href)),
+      'a person always opens the profile');
+    assert.ok(await people.evaluateAll((nodes) => nodes.every((n) => n.querySelector('.hs-nm').getBoundingClientRect().height > 0
+      && [...n.querySelectorAll('.hs-rl, .hs-fx')].every((x) => getComputedStyle(x).opacity === '1'))), 'name and summary show without hover');
+    const heights = new Set(await page.locator('#stories .hs-ph').evaluateAll((nodes) => nodes.map((n) => Math.round(n.getBoundingClientRect().height))));
+    assert.ok(heights.size >= 3, 'portraits come in several sizes: ' + [...heights]);
+    if (home.webs.length > 1) {
+      await page.locator('#home-web-tabs button').nth(1).click();
+      assert.equal(await page.locator('.hs-hub .hs-nm').innerText(), home.webs[1].person.name, 'the map moves to the chosen person');
+      assert.equal(await page.locator('.hs-map path').count(), home.webs[1].blocks.length, 'every tie is connected to the centre');
+    }
+    assert.equal((await page.locator('#home-find-title').innerText()).replace(/[^\d]/g, ''), String(siteData.counts.profiles),
+      'the total matches data/site.json');
 
-    /* ── 오늘의 화제 인물 (counted 뉴스보드 archive mentions) ── */
-    await page.locator('#trend[data-state="ready"]').waitFor({ timeout: READY_TIMEOUT });
-    assert.ok(await page.locator('#trend-list .trend-row').count() >= 3, 'trending band lists measured people');
-    assert.match(await page.locator('#trend-note').textContent(), /뉴스보드 기사 언급 수 기준 · 측정/, 'trending band names its source and time');
-    const trendLink = await page.locator('#trend-list .trend-why').first().getAttribute('href');
-    assert.ok(/^https:\/\//.test(trendLink), 'trending reason links its source article: ' + trendLink);
+    /* ── 전체 메뉴와 로그인: 모든 폭, 모든 화면 ── */
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.locator('.lp-menu-btn').click();
+      assert.equal(await page.locator('.lp-sheet').isVisible(), true, 'the full menu opens at ' + width);
+      assert.equal(await page.locator('.lp-sheet [data-lauth="panel"]').isVisible(), true, 'the full menu has the login entry at ' + width);
+      assert.equal(await page.locator('.lp-sheet h2').count(), 6, 'five sections and 내 공간');
+      const sheet = await page.locator('.lp-sheet').boundingBox();
+      assert.ok(sheet.x >= 0 && sheet.x + sheet.width <= width, 'the full menu fits the page at ' + width);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('.lp-sheet').isVisible(), false, 'Escape closes the menu');
+    }
 
-    /* ── portal spotlight band (built from today's real headlines) ── */
-    assert.equal(await page.locator('#spot-leads .lead').count(), 3, 'spotlight shows three lead cards');
-    assert.ok(await page.locator('#spot-tabs .tab').count() >= 2, 'spotlight groups people by field');
-    assert.ok(await page.locator('#spot-panels .panel:not([hidden]) .mini').count() >= 1, 'the open field lists people');
-    const why = await page.locator('#spot-leads .why').first().innerText();
-    assert.ok(why.length > 12, 'every lead card says why it is hot: ' + why);
-    const leadHrefs = await page.locator('#spot-leads .lead').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('href')));
-    assert.ok(leadHrefs.every((href) => /^(person\.html\?id=|https:\/\/)/.test(href)), 'lead cards go to a profile or the source article');
-    const secondTab = page.locator('#spot-tabs .tab').nth(1);
-    await secondTab.click();
-    assert.equal(await secondTab.getAttribute('aria-selected'), 'true');
-    assert.equal(await page.locator('#spot-panels .panel').nth(0).isVisible(), false, 'only the chosen field is open');
-    assert.equal(await page.locator('#spot-panels .panel').nth(1).isVisible(), true);
-    await page.locator('#spot-tabs .tab').first().click();
-
-    // A long source attribution must stay inside the article column on narrow screens.
-    await page.setViewportSize({ width: 320, height: 900 });
-    const briefRole = page.locator('#spot-leads .lead-brief .role').first();
-    const originalRole = await briefRole.textContent();
-    await briefRole.evaluate((node) => { node.textContent = 'VeryLongSourceAttribution'.repeat(8); });
-    assert.ok(await briefRole.evaluate((node) => node.getBoundingClientRect().right <= innerWidth),
-      'brief attribution must stay inside the 320px page');
-    await briefRole.evaluate((node, text) => { node.textContent = text; }, originalRole);
-
-    // A split spotlight column must also constrain long names at tablet width.
-    await page.setViewportSize({ width: 740, height: 900 });
-    const briefName = page.locator('#spot-leads .lead-brief .lead-head b').last();
-    const originalName = await briefName.textContent();
-    await briefName.evaluate((node) => { node.textContent = 'VeryLongSpotlightName'.repeat(12); });
-    assert.ok(await noOverflow(page), 'long spotlight name must fit the split columns at 740px');
-    await briefName.evaluate((node, text) => { node.textContent = text; }, originalName);
-
-    for (const width of [320, 390, 740, 1280]) {
+    for (const width of [320, 390, 740, 960, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       if (!(await noOverflow(page))) {
         const details = await page.evaluate(() => ({
           scrollWidth: document.documentElement.scrollWidth,
           elements: [...document.querySelectorAll('body *')].filter((node) => {
             const bounds = node.getBoundingClientRect();
-            return bounds.width > 0 && bounds.right > innerWidth + 0.5 &&
-              !node.closest('.tabs, .picks ul');
+            return bounds.width > 0 && bounds.right > innerWidth + 0.5;
           }).slice(0, 12).map((node) => [node.tagName, node.id, node.getAttribute('class')]),
         }));
         assert.fail('home horizontal overflow at ' + width + ' ' + JSON.stringify(details));
       }
       assert.equal(await page.locator('#today-query').isVisible(), true);
     }
-
-    // Mobile header is one line and the spotlight stays on phones.
     await page.setViewportSize({ width: 390, height: 844 });
     const head = await page.locator('.lp-head').boundingBox();
     assert.ok(head.height <= 72, 'header is a single line on mobile: ' + head.height);
-    assert.equal(await page.locator('#spot').isVisible(), true, 'the spotlight band stays on phones');
-    const spotTab = await page.locator('#spot-tabs .tab').first().boundingBox();
-    assert.ok(spotTab.height >= 44, 'field tabs are tappable (44px): ' + spotTab.height);
-    const leadWidth = await page.locator('#spot-leads .lead').first().boundingBox();
-    assert.ok(leadWidth.width <= 390 - 32, 'lead cards never exceed the phone column');
 
     /* ── people: the directory ──────────────────────── */
     await page.setViewportSize({ width: 1280, height: 900 });
@@ -254,6 +236,10 @@ async function runOnce(attempt) {
     // Legacy duplicate ID redirects to the canonical profile.
     await goto(page, base + 'person.html?id=p-b3c8b9544a8e');
     await page.locator('.hero h1', { hasText: '문재인' }).waitFor();
+    assert.equal(await page.locator('.lp-sheet').isVisible(), false, 'the full menu starts closed on a profile');
+    await page.locator('.lp-menu-btn').click();
+    assert.equal(await page.locator('.lp-sheet [data-lauth="panel"]').isVisible(), true, 'a profile has the full menu and login');
+    await page.keyboard.press('Escape');
     await page.waitForFunction(() => new URLSearchParams(location.search).get('id') === 'wd-Q21001', { timeout: READY_TIMEOUT });
 
     // Legacy atlas deep link lands on the right person (D5).
