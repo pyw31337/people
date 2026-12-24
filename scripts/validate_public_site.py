@@ -14,6 +14,7 @@ from build_public_site import CANONICAL_QID, EXACT_BUCKETS, PARTY_ORGS, SITE_URL
 
 import identity_events as identity
 from person_history import valid_date
+from wiki_values import RESERVED, is_reserved
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -564,6 +565,17 @@ def verify(root):
               for path in photo_index), "Unexpected files under data/ph or data/photos")
     check({f"data/ph/{i:03d}.json" for i in range(256)} <= photo_index, "Photo index shards missing")
     expected.update(photo_index)
+
+    # 정보상자 예약값(‘값찾기’, scripts/wiki_values.py)은 사실이 아니다: 프로필·필터 목록·색인·조직 등 공개 JSON 어디에도 값으로 나오면 안 된다.
+    def reserved(value):
+        if isinstance(value, dict):
+            return any(is_reserved(key) or reserved(item) for key, item in value.items())
+        return any(map(reserved, value)) if isinstance(value, list) else is_reserved(value)
+
+    for path in sorted(root.rglob("*.json")):
+        text = path.read_text(encoding="utf-8")
+        check(not any(word in text for word in RESERVED) or not reserved(json.loads(text)),
+              f"Infobox placeholder published as a value: {path.relative_to(root)}")
 
     check(public == expected, f"Unexpected publication files: {public ^ expected}")
     print(f"Verified {len(indexed):,} search links in {len(shards['shards'])} shards, {len(aliases):,} aliases "

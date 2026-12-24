@@ -41,6 +41,7 @@ RECHECK_DAYS = 45
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from collect_wikipedia_facts import find_template, strip_markup  # noqa: E402
 from textclip import clip
+from wiki_values import is_reserved
 
 ORG_KEYS = {
     "종류": "kind", "형태": "kind", "회사 형태": "kind", "업종": "industry", "산업": "industry", "사업 분야": "industry",
@@ -113,7 +114,7 @@ def raw_fields(wikitext: str) -> tuple[dict[str, str], dict[str, list[str]]]:
         key, value = field.split("=", 1)
         key = strip_markup(key).strip()
         value = strip_markup(value).strip()
-        if not key or not value:
+        if not key or not value or is_reserved(value):
             continue
         values.setdefault(key, value[:300])
         lists[key] = [part.strip() for part in re.split(r"[,;]", value) if part.strip()]

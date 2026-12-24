@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import orgs  # noqa: E402
+from wiki_values import known_info  # noqa: E402
 
 
 def load(path: Path):
@@ -45,7 +46,7 @@ def main() -> int:
                 add(row[0])
     for path in sorted((DATA / "wikipedia").glob("[0-9a-f][0-9a-f].json")):
         for rec in load(path).get("people", {}).values():
-            info = rec.get("i") or {}
+            info = known_info(rec.get("i"))
             for key in ("org", "former_org", "label"):
                 for part in re.split(r"[,;/]", info.get(key) or ""):
                     add(re.sub(r"\([^()]{0,20}\)", "", part))
