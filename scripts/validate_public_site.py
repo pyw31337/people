@@ -16,6 +16,7 @@ import data_validation as dv; import home_stories
 from build_trending_people import names_person  # noqa: E402
 import identity_events as identity
 from person_history import valid_date
+from wiki_values import RESERVED, is_reserved
 
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
@@ -672,6 +673,17 @@ def verify(root):
                 for rec in rows:
                     check(bool(re.fullmatch(id_pat, str(rec.get("id") or ""))) and rec["id"] in valid_ids,
                           f"Ledger shard points to unknown {kind_name}: {rel} {rec}")
+
+    # 정보상자 예약값(‘값찾기’, scripts/wiki_values.py)은 사실이 아니다: 프로필·필터 목록·색인·조직 등 공개 JSON 어디에도 값으로 나오면 안 된다.
+    def reserved(value):
+        if isinstance(value, dict):
+            return any(is_reserved(key) or reserved(item) for key, item in value.items())
+        return any(map(reserved, value)) if isinstance(value, list) else is_reserved(value)
+
+    for path in sorted(root.rglob("*.json")):
+        text = path.read_text(encoding="utf-8")
+        check(not any(word in text for word in RESERVED) or not reserved(json.loads(text)),
+              f"Infobox placeholder published as a value: {path.relative_to(root)}")
 
     check(public == expected, f"Unexpected publication files: {public ^ expected}")
     print(f"Verified {len(indexed):,} search links in {len(shards['shards'])} shards, {len(aliases):,} aliases "

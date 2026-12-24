@@ -50,6 +50,7 @@ import legal_careers  # noqa: E402  (판·검사 출신 이동 경로)
 import home_stories  # noqa: E402  (메인 접점 이야기)
 import menu_pages  # noqa: E402  (메뉴 화면 첫머리)
 from textclip import clip
+from wiki_values import known_info
 import identity_events as identity
 import profile_linkage as linkage  # noqa: E402  (공식 원장 기록 → 프로필 연결, 신뢰도 점수)
 # 편집픽(people.html '편집픽')에서 제외하는 외국 인물. 데이터·검색에서는 제외하지 않는다.
@@ -657,7 +658,7 @@ def apply_wikipedia_facts(profiles):
             if not profile or not rec:
                 continue
             merged += 1
-            info = rec.get("i") or {}
+            info = known_info(rec.get("i"))
             schools = [part.strip() for part in re.split(r"[,;]", info.get("edu") or "") if part.strip()]
             schools += [str(line) for line in ((rec.get("x") or {}).get("edu") or []) if str(line).strip()]
             before = list(profile.get("educations") or [])
