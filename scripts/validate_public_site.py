@@ -88,6 +88,12 @@ def verify(root):
         check(not person.get("primary_org") or person["primary_org"] not in (owner.get("parties") or ()),
               f"Party of a namesake official published: {pid}")
 
+    # 한 글이 동명이인 여럿을 소개하는데 남의 소개까지 실렸는지 본다(괴산군의원 이양재에게 서지학자 이양재의 소개).
+    for pid, person in profiles.items():
+        if CANONICAL_QID.fullmatch(pid) and (summary := (person.get("wiki") or {}).get("s")):
+            own = identity.own_article(person["name"], person.get("birth_date"), {"s": summary})
+            check(own.get("s") == summary, f"Article introduces a namesake: {pid}")
+
     # 위키데이터와 위키백과의 출생연도를 대조해 바로잡은 값이 공개본에 그대로 나갔는지 본다. 비운 값은 TMDB 생일로 채워질 수 있다.
     for pid, fix in json.loads((DATA_DIR / "birth_corrections.json").read_text(encoding="utf-8"))["people"].items():
         if pid in profiles and source.get(pid, {}).get("birth_date") == fix["from"]:

@@ -324,6 +324,9 @@ def wiki_year(name, summary) -> str:
     return year[1] if year else ""
 
 
+BORROWED_OFFICE = re.compile(r"제\d+대 국회의원|선거구|구·시·군의 장|시·도지사|(?:광역|기초)의원\(비례\)")
+
+
 def borrowed_birth(profile, summary, people, facts=()):
     """이 프로필의 생년월일이 이름이 같은 다른 공직자의 것이면 {"birth": 바로잡은 연도 또는 "", "owner": 진짜 주인}, 아니면 None.
 
@@ -343,6 +346,10 @@ def borrowed_birth(profile, summary, people, facts=()):
             return {"birth": year, "owner": next((r for r in rows if value in r["days"]), None)}
     said = " ".join([str(profile.get("description") or ""), text, *map(str, facts),
                      *(str(job) for job in profile.get("occupations") or [] if not OFFICE.search(str(job)))])
+    if text and BORROWED_OFFICE.search(str(profile.get("description") or "")):
+        # 설명 칸의 의원 직함도 생일과 함께 옮겨 온 것일 수 있다(드라마 작가 이현에게 부산시의원 이현의 직함). 직함을 빼고 판단한다.
+        profile = {**profile, "description": ""}
+        said = " ".join([text, *map(str, facts), *(str(job) for job in profile.get("occupations") or [] if not OFFICE.search(str(job)))])
     politician = political(profile) or bool(PUBLIC_LIFE.search(said))
     for row in rows:
         exact, same_year = len(value) == 8 and value in row["days"], value[:4] == row["year"]
@@ -390,7 +397,7 @@ def return_borrowed(profile, found) -> dict:
     fixed, owner = {**profile, "birth_date": found["birth"]}, found["owner"] or {}
     if fixed.get("primary_org") in (owner.get("parties") or ()):
         fixed["primary_org"] = ""
-    office = re.compile(r"제\d+대 국회의원|선거구|구·시·군의 장|시·도지사")
+    office = BORROWED_OFFICE
     if office.search(str(fixed.get("description") or "")) and owner:
         fixed["description"] = ""
     if owner and office.search(str(fixed.get("primary_role") or "")):
@@ -398,6 +405,43 @@ def return_borrowed(profile, found) -> dict:
     if owner:
         fixed["occupations"] = [job for job in fixed.get("occupations") or [] if not office.search(str(job))]
     return fixed
+
+
+# ── 한 글이 동명이인 여럿을 소개할 때 ─────────────────────────────────────────
+#
+# 괴산군의원 이양재(1959년생)의 위키백과 글은 1955년생 서지학자 이양재부터 소개한다. 첫 문장을 그대로 실으면 남의 소개가 된다.
+LISTING = re.compile(r"다음[^.]{0,20}(?:가리킨다|가리키는|같다|있다|있습니다)|동명이인(?:은|이 있다)|\(동명이인\)")
+ENTRY_YEAR = re.compile(r"(?<!\d)(1[5-9]\d{2}|20[0-2]\d)\s*(?:년(?:\s*(\d{1,2})월\s*(\d{1,2})일)?|(?=[~∼]))")
+
+
+def article_entries(name, summary) -> list:
+    """글에서 이 이름으로 시작하는 소개들 [(시작 위치, 'YYYYMMDD'·'YYYY'·빈 값)]. 문장 안에서 다시 언급한 이름은 세지 않는다."""
+    out = []
+    for match in re.finditer(r"(?:^|(?<=[\s.]))" + re.escape(base_name(name)) + r"(?:\s?\(([^()]*)\)\s*(?:[은는]|:)|\s?(?:[은는]|:)\s)", str(summary or "")):
+        year = ENTRY_YEAR.search(match[1] or "")
+        out.append((match.start(), "" if not year else year[1] + (f"{int(year[2]):02d}{int(year[3]):02d}" if year[2] else "")))
+    return out
+
+
+def own_article(name, birth, rec) -> dict:
+    """위키백과 자료(s 요약·i 인포박스·x 목록)에서 이 사람의 것만 남긴다. 동명이인 여럿을 다루는 글이 아니면 그대로 돌려준다.
+
+    생년이 맞는 소개가 하나일 때만 그 문장을 쓰고, 가려낼 수 없으면 싣지 않는다. 인포박스와 경력·학력 목록은
+    인포박스의 출생연도가 이 사람과 같을 때만 남긴다."""
+    summary, mine = str((rec or {}).get("s") or ""), day(birth)
+    entries = article_entries(name, summary)
+    if not LISTING.search(summary[:60]) and len({date[:4] for _, date in entries if date}) < 2:
+        return rec
+    same = [i for i, (_, date) in enumerate(entries) if mine and date
+            and (date == mine if len(date) == len(mine) == 8 else date[:4] == mine[:4])]
+    out = {}
+    if len(same) == 1:
+        start = entries[same[0]][0]
+        end = entries[same[0] + 1][0] if same[0] + 1 < len(entries) else len(summary)
+        out["s"] = summary[start:end].strip()
+    if mine and (box := re.search(r"\d{4}", str((rec.get("i") or {}).get("birth") or ""))) and box[0] == mine[:4]:
+        out.update({key: rec[key] for key in ("i", "x") if rec.get(key)})
+    return out
 
 
 # ── 같은 정치인의 중복 페이지 찾기 ───────────────────────────────────────────
