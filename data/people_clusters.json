@@ -1,8 +1,8 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-24T08:56:44.700711+09:00",
-  "total_people": 120300,
-  "with_photo_count": 9975,
+  "generated_at": "2026-12-25T00:29:19.807965+09:00",
+  "total_people": 120302,
+  "with_photo_count": 9977,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
   "domain_breakdown": {
@@ -14,12 +14,12 @@
     "science_nobel": 680,
     "corporate": 3342,
     "medical_professionals": 1468,
-    "public": 47558,
+    "public": 47559,
     "political": 20120,
     "sports": 2982,
     "science": 2629,
     "legal": 2156,
-    "business": 1030,
+    "business": 1031,
     "academic": 189,
     "medical": 156
   },
@@ -67237,6 +67237,156 @@
       ]
     },
     {
+      "cluster": "함평군",
+      "count": 18,
+      "members": [
+        {
+          "id": "wd-Q93074291",
+          "name": "김민철",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "더불어민주당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q488587",
+          "name": "김원기",
+          "category": "sports",
+          "role": "amateur wrestler",
+          "org": "열린우리당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q562557",
+          "name": "김종신",
+          "category": "sports",
+          "role": "amateur wrestler",
+          "org": "자유당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q17964174",
+          "name": "정유정",
+          "category": "medical_professionals",
+          "role": "작가, 간호사",
+          "org": "더불어민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeong_You_Jeong.jpg?width=320"
+        },
+        {
+          "id": "wd-Q116937589",
+          "name": "이진연",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "신한민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%EC%A7%84%EC%97%B0_%EC%9D%98%EC%9B%90.jpg?width=320"
+        },
+        {
+          "id": "wd-Q21711138",
+          "name": "Chung Jong-kwan",
+          "category": "public",
+          "role": "권투 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q7497189",
+          "name": "신기하",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "새정치국민회의",
+          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Flight_801747-3.png/500px-Flight_801747-3.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "id": "wd-Q17129594",
+          "name": "김우창",
+          "category": "writers_screenplay",
+          "role": "소설가, 학자",
+          "org": "서울대학교, 고려대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16173752",
+          "name": "박노해",
+          "category": "public",
+          "role": "노동운동가",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Nohae.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12612162",
+          "name": "이용섭",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "조선대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%EC%9A%A9%EC%84%AD_%EA%B4%91%EC%A3%BC%EC%8B%9C%EC%9E%A5.jpg?width=320"
+        },
+        {
+          "id": "wd-Q19940839",
+          "name": "이정식",
+          "category": "culture",
+          "role": "음악가",
+          "org": "수원여자대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16090978",
+          "name": "이수복",
+          "category": "writers_screenplay",
+          "role": "시인",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q5066549",
+          "name": "채은희",
+          "category": "sports",
+          "role": "마라톤 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16178431",
+          "name": "이성우",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q111784288",
+          "name": "장연주 (정치인)",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "정의당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12615696",
+          "name": "정상용",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12615884",
+          "name": "정원중",
+          "category": "culture",
+          "role": "배우, 영화 배우",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q24856309",
+          "name": "정태수",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "오사카시",
       "count": 18,
       "members": [
@@ -68099,148 +68249,6 @@
           "name": "조휴일",
           "category": "culture",
           "role": "싱어송라이터, 가수",
-          "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "함평군",
-      "count": 17,
-      "members": [
-        {
-          "id": "wd-Q93074291",
-          "name": "김민철",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "더불어민주당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q488587",
-          "name": "김원기",
-          "category": "sports",
-          "role": "amateur wrestler",
-          "org": "열린우리당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q562557",
-          "name": "김종신",
-          "category": "sports",
-          "role": "amateur wrestler",
-          "org": "자유당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q17964174",
-          "name": "정유정",
-          "category": "medical_professionals",
-          "role": "작가, 간호사",
-          "org": "더불어민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeong_You_Jeong.jpg?width=320"
-        },
-        {
-          "id": "wd-Q116937589",
-          "name": "이진연",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "신한민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%EC%A7%84%EC%97%B0_%EC%9D%98%EC%9B%90.jpg?width=320"
-        },
-        {
-          "id": "wd-Q21711138",
-          "name": "Chung Jong-kwan",
-          "category": "public",
-          "role": "권투 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q7497189",
-          "name": "신기하",
-          "category": "politics_policy",
-          "role": "정치인, 변호사",
-          "org": "새정치국민회의",
-          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Flight_801747-3.png/500px-Flight_801747-3.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "id": "wd-Q17129594",
-          "name": "김우창",
-          "category": "writers_screenplay",
-          "role": "소설가, 학자",
-          "org": "서울대학교, 고려대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12612162",
-          "name": "이용섭",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "조선대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9D%B4%EC%9A%A9%EC%84%AD_%EA%B4%91%EC%A3%BC%EC%8B%9C%EC%9E%A5.jpg?width=320"
-        },
-        {
-          "id": "wd-Q19940839",
-          "name": "이정식",
-          "category": "culture",
-          "role": "음악가",
-          "org": "수원여자대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16090978",
-          "name": "이수복",
-          "category": "writers_screenplay",
-          "role": "시인",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q5066549",
-          "name": "채은희",
-          "category": "sports",
-          "role": "마라톤 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16178431",
-          "name": "이성우",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q111784288",
-          "name": "장연주 (정치인)",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "정의당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12615696",
-          "name": "정상용",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12615884",
-          "name": "정원중",
-          "category": "culture",
-          "role": "배우, 영화 배우",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q24856309",
-          "name": "정태수",
-          "category": "culture",
-          "role": "가수",
           "org": "",
           "photo": ""
         }

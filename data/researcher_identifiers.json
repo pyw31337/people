@@ -1,9 +1,13 @@
 {
   "checked": {
     "wd-Q100499624": "2026-12-15",
+    "wd-Q100536044": "2026-12-25",
+    "wd-Q100741881": "2026-12-25",
     "wd-Q101235682": "2026-12-18",
     "wd-Q101740": "2026-12-04",
+    "wd-Q102049195": "2026-12-25",
     "wd-Q102058707": "2026-12-19",
+    "wd-Q102163101": "2026-12-25",
     "wd-Q102166840": "2026-12-04",
     "wd-Q102167958": "2026-12-14",
     "wd-Q102167963": "2026-12-17",
@@ -12,8 +16,10 @@
     "wd-Q102180065": "2026-12-19",
     "wd-Q102188965": "2026-12-19",
     "wd-Q102233845": "2026-12-19",
+    "wd-Q102245727": "2026-12-25",
     "wd-Q102255888": "2026-12-18",
     "wd-Q102273796": "2026-12-15",
+    "wd-Q102276763": "2026-12-25",
     "wd-Q102291377": "2026-12-13",
     "wd-Q102310746": "2026-12-15",
     "wd-Q102322978": "2026-12-17",
@@ -973,6 +979,8 @@
     "wd-Q63928423": "2026-12-19",
     "wd-Q6408864": "2026-12-17",
     "wd-Q6409347": "2026-12-14",
+    "wd-Q6409687": "2026-12-25",
+    "wd-Q64163902": "2026-12-25",
     "wd-Q64268": "2026-12-11",
     "wd-Q64859899": "2026-12-17",
     "wd-Q65108": "2026-12-12",
@@ -983,10 +991,13 @@
     "wd-Q65807": "2026-12-04",
     "wd-Q65899": "2026-12-10",
     "wd-Q66107": "2026-12-04",
+    "wd-Q66316843": "2026-12-25",
     "wd-Q66893": "2026-12-12",
     "wd-Q6694": "2026-12-04",
     "wd-Q6701": "2026-12-04",
     "wd-Q68118": "2026-12-07",
+    "wd-Q6818945": "2026-12-25",
+    "wd-Q69696749": "2026-12-25",
     "wd-Q70403309": "2026-12-17",
     "wd-Q704450": "2026-12-10",
     "wd-Q70530": "2026-12-04",
@@ -1098,7 +1109,9 @@
     "wd-Q78713": "2026-12-12",
     "wd-Q78869": "2026-12-04",
     "wd-Q7906149": "2026-12-14",
+    "wd-Q79404485": "2026-12-25",
     "wd-Q79833550": "2026-12-14",
+    "wd-Q79904577": "2026-12-25",
     "wd-Q799712": "2026-12-15",
     "wd-Q8011": "2026-12-04",
     "wd-Q80323": "2026-12-04",
@@ -1129,12 +1142,15 @@
     "wd-Q84412": "2026-12-04",
     "wd-Q84430": "2026-12-10",
     "wd-Q84497": "2026-12-09",
+    "wd-Q85360251": "2026-12-25",
     "wd-Q85383946": "2026-12-15",
     "wd-Q85617457": "2026-12-14",
     "wd-Q8573": "2026-12-04",
     "wd-Q85806": "2026-12-08",
+    "wd-Q85986062": "2026-12-25",
     "wd-Q86019596": "2026-12-17",
     "wd-Q8620": "2026-12-04",
+    "wd-Q86828173": "2026-12-25",
     "wd-Q87075175": "2026-12-14",
     "wd-Q87355482": "2026-12-19",
     "wd-Q8743": "2026-12-04",
@@ -1152,20 +1168,29 @@
     "wd-Q88254547": "2026-12-15",
     "wd-Q88293450": "2026-12-14",
     "wd-Q88293458": "2026-12-14",
+    "wd-Q88319817": "2026-12-25",
     "wd-Q88375556": "2026-12-19",
+    "wd-Q88379819": "2026-12-25",
     "wd-Q88443811": "2026-12-19",
+    "wd-Q88683194": "2026-12-25",
     "wd-Q88783662": "2026-12-12",
+    "wd-Q88801240": "2026-12-25",
+    "wd-Q89073017": "2026-12-25",
+    "wd-Q89217973": "2026-12-25",
     "wd-Q89299879": "2026-12-15",
     "wd-Q89390": "2026-12-11",
     "wd-Q89394": "2026-12-10",
     "wd-Q89466104": "2026-12-14",
     "wd-Q89490605": "2026-12-18",
+    "wd-Q89634047": "2026-12-25",
     "wd-Q89806288": "2026-12-13",
     "wd-Q90075623": "2026-12-15",
     "wd-Q90161271": "2026-12-18",
     "wd-Q90162631": "2026-12-14",
+    "wd-Q90247422": "2026-12-25",
     "wd-Q903471": "2026-12-05",
     "wd-Q9041": "2026-12-04",
+    "wd-Q90418863": "2026-12-25",
     "wd-Q9061": "2026-12-04",
     "wd-Q90746365": "2026-12-12",
     "wd-Q90822693": "2026-12-19",
@@ -1176,9 +1201,12 @@
     "wd-Q91035756": "2026-12-14",
     "wd-Q91110326": "2026-12-11",
     "wd-Q9123": "2026-12-04",
+    "wd-Q91276320": "2026-12-25",
     "wd-Q91288644": "2026-12-13",
+    "wd-Q91327155": "2026-12-25",
     "wd-Q91396161": "2026-12-18",
     "wd-Q91428071": "2026-12-17",
+    "wd-Q91623171": "2026-12-25",
     "wd-Q91693519": "2026-12-19",
     "wd-Q91996791": "2026-12-13",
     "wd-Q92024552": "2026-12-18",
@@ -1187,6 +1215,7 @@
     "wd-Q92505025": "2026-12-18",
     "wd-Q92668807": "2026-12-13",
     "wd-Q92778": "2026-12-12",
+    "wd-Q93071983": "2026-12-25",
     "wd-Q93080770": "2026-12-04",
     "wd-Q93128": "2026-12-04",
     "wd-Q93153": "2026-12-04",
@@ -1205,20 +1234,24 @@
     "wd-Q94517079": "2026-12-13",
     "wd-Q94556385": "2026-12-18",
     "wd-Q94601706": "2026-12-17",
+    "wd-Q949895": "2026-12-25",
     "wd-Q9513": "2026-12-04",
     "wd-Q95284481": "2026-12-17",
     "wd-Q95981395": "2026-12-19",
     "wd-Q95994020": "2026-12-12",
+    "wd-Q96095905": "2026-12-25",
     "wd-Q96097048": "2026-12-10",
     "wd-Q96953797": "2026-12-13",
     "wd-Q97202454": "2026-12-18",
     "wd-Q97209708": "2026-12-19",
+    "wd-Q97234048": "2026-12-25",
     "wd-Q97270": "2026-12-04",
+    "wd-Q97643743": "2026-12-25",
     "wd-Q983493": "2026-12-11",
     "wd-Q98391467": "2026-12-19",
     "wd-Q997": "2026-12-04"
   },
-  "generated_at": "2026-12-24",
+  "generated_at": "2026-12-25",
   "items": [
     {
       "id": "wd-Q100499624",
@@ -1260,6 +1293,45 @@
       }
     },
     {
+      "id": "wd-Q100536044",
+      "name_ko": "김신웅",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Shin Woong Kim",
+        "openalex_id": "https://openalex.org/A5082542752",
+        "orcid": "https://orcid.org/0000-0002-1434-9444",
+        "publications": [
+          {
+            "date": "2026-11-10",
+            "title": "Evidence of impact of tire wear particles on a roadside plant community at environmentally relevant concentrations",
+            "url": "https://doi.org/10.1186/s12302-026-01563-w"
+          },
+          {
+            "date": "2026-09-19",
+            "title": "Translating Ecological Realism into Ecotoxicology: An Experimental Approach for Assessing Plant Biodiversity",
+            "url": "https://doi.org/10.1021/acs.est.6c06092"
+          },
+          {
+            "date": "2026-07-22",
+            "title": "New approach methodologies for next-generation risk assessment of nanomaterials and nano-enabled products",
+            "url": "https://doi.org/10.1186/s40580-026-00566-w"
+          },
+          {
+            "date": "2026-01-01",
+            "title": "Local microbial activity as an important factor determining the effects of microplastics: Evidence from an European soil survey",
+            "url": "https://doi.org/10.2139/ssrn.7428432"
+          },
+          {
+            "date": "2025-12-09",
+            "title": "Microplastics from biodegradable mulching films affect soil physicochemical properties and earthworm reproduction, but not microarthropod communities",
+            "url": "https://doi.org/10.1016/j.apsoil.2025.106703"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 79
+      }
+    },
+    {
       "id": "wd-Q101235682",
       "name_ko": "이영주",
       "observed_at": "2026-12-18",
@@ -1296,6 +1368,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 224
+      }
+    },
+    {
+      "id": "wd-Q102049195",
+      "name_ko": "정점숙",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "J. Sook Chung",
+        "openalex_id": "https://openalex.org/A5080951329",
+        "orcid": "https://orcid.org/0000-0002-9318-304X",
+        "publications": [
+          {
+            "date": "2025-11-28",
+            "title": "Relating differential gene expression and genomic analyses to functional adaptation at various developmental stages of the blue crab, Callinectes sapidus",
+            "url": "https://doi.org/10.1186/s12864-025-12344-9"
+          },
+          {
+            "date": "2024-12-22",
+            "title": "Identification and Characterization of the Y‐Organ of Orange Mud Crab Scylla Olivacea",
+            "url": "https://doi.org/10.1002/jemt.24777"
+          },
+          {
+            "date": "2024-11-13",
+            "title": "Interactions between glucagon like peptide 1 (GLP-1) and estrogens regulates lipid metabolism",
+            "url": "https://doi.org/10.1016/j.bcp.2024.116623"
+          },
+          {
+            "date": "2024-06-04",
+            "title": "Palliative effect of abalone insulin-related peptide 2 on emersion stress-induced hyperglycemia in the Pacific abalone (Haliotis discus hannai)",
+            "url": "https://doi.org/10.1016/j.aquaculture.2024.741161"
+          },
+          {
+            "date": "2024-05-01",
+            "title": "A brief and updated introduction to the neuroendocrine system of crustaceans",
+            "url": "https://doi.org/10.1016/j.mce.2024.112265"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 88
       }
     },
     {
@@ -5652,6 +5763,40 @@
       }
     },
     {
+      "id": "wd-Q64163902",
+      "name_ko": "최윤성",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Yoon Seong Choi",
+        "openalex_id": "https://openalex.org/A5005473685",
+        "orcid": "https://orcid.org/0000-0002-6034-9912",
+        "publications": [
+          {
+            "date": "2025-11-01",
+            "title": "Self-supervised multimodal learning for survival prediction in glioblastoma: a multicenter study from the ReSPOND consortium",
+            "url": "https://doi.org/10.1093/neuonc/noaf201.1145"
+          },
+          {
+            "date": "2025-10-01",
+            "title": "Glymphatic Function in Prodromal Parkinson's Disease: Associations With Symptoms, Gray Matter Volume, and Phenoconversion Risk",
+            "url": "https://doi.org/10.1111/ene.70389"
+          },
+          {
+            "date": "2025-05-06",
+            "title": "Neuroimaging-Based Glymphatic Function Predicts Conversion from Prodromal to Manifest Parkinson's Disease",
+            "url": "https://doi.org/10.21203/rs.3.rs-5827541/v1"
+          },
+          {
+            "date": "2024-12-17",
+            "title": "Detecting Tumor-Associated Intracranial Hemorrhage Using Proton Magnetic Resonance Spectroscopy",
+            "url": "https://doi.org/10.3390/neurolint16060133"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 67
+      }
+    },
+    {
       "id": "wd-Q64859899",
       "name_ko": "홍성우",
       "observed_at": "2026-12-17",
@@ -6393,6 +6538,45 @@
       }
     },
     {
+      "id": "wd-Q85360251",
+      "name_ko": "김석현",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Seok Hyun Kim",
+        "openalex_id": "https://openalex.org/A5014583342",
+        "orcid": "https://orcid.org/0000-0003-0649-3224",
+        "publications": [
+          {
+            "date": "2026-02-27",
+            "title": "An Update on Fertility Preservation From the Asian Society for Fertility Preservation",
+            "url": "https://doi.org/10.1111/jog.70222"
+          },
+          {
+            "date": "2025-09-04",
+            "title": "Lateral Flow Assay System Using Glycerol-Stabilized Fluorescent Copper Nanoclusters as Detection Labels",
+            "url": "https://doi.org/10.1007/s13206-025-00236-9"
+          },
+          {
+            "date": "2025-03-06",
+            "title": "Longitudinal changes of automated volumetric breast density with postmenopausal hormone therapy",
+            "url": "https://doi.org/10.1016/j.ejogrb.2025.03.013"
+          },
+          {
+            "date": "2024-06-30",
+            "title": "교통약자 자율주행서비스 요구사항에 대한 우선순위 연구: 휠체어 이용 장애인 및 보행 장애인을 중심으로",
+            "url": "https://doi.org/10.21219/jitam.2024.31.3.039"
+          },
+          {
+            "date": "2024-03-18",
+            "title": "Risk Factors for Infertility in Korean Women",
+            "url": "https://doi.org/10.3346/jkms.2024.39.e85"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 454
+      }
+    },
+    {
       "id": "wd-Q85383946",
       "name_ko": "이철우",
       "observed_at": "2026-12-15",
@@ -6507,6 +6691,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 10
+      }
+    },
+    {
+      "id": "wd-Q86828173",
+      "name_ko": "김경옥",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Kyoungok Kim",
+        "openalex_id": "https://openalex.org/A5031321255",
+        "orcid": "https://orcid.org/0000-0002-0196-3832",
+        "publications": [
+          {
+            "date": "2026-07-28",
+            "title": "Recommendation diversification via user-centric subprofiles and global item clusters",
+            "url": "https://doi.org/10.1016/j.eswa.2026.133766"
+          },
+          {
+            "date": "2026-07-11",
+            "title": "A new user similarity model using item genre information for collaborative filtering",
+            "url": "https://doi.org/10.1177/1088467x261457431"
+          },
+          {
+            "date": "2026-02-16",
+            "title": "Robust isolation forest using soft sparse random projection and valley emphasis method",
+            "url": "https://doi.org/10.1007/s13042-025-02872-x"
+          },
+          {
+            "date": "2025-07-15",
+            "title": "Enhancing spatiotemporal demand prediction in transportation systems through region generation using soft clustering",
+            "url": "https://doi.org/10.1016/j.trc.2025.105258"
+          },
+          {
+            "date": "2024-12-01",
+            "title": "Development of an enhanced base unit generation framework for predicting demand in free‐floating micro‐mobility",
+            "url": "https://doi.org/10.1049/itr2.12596"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 67
       }
     },
     {
@@ -7051,6 +7274,45 @@
       }
     },
     {
+      "id": "wd-Q88319817",
+      "name_ko": "김은경",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Eunkyoung Kim",
+        "openalex_id": "https://openalex.org/A5100673992",
+        "orcid": "https://orcid.org/0000-0002-2970-5915",
+        "publications": [
+          {
+            "date": "2026-11-30",
+            "title": "Spatial Colorimetry of Electrochemical States in Organic Electrochemical Transistors",
+            "url": "https://doi.org/10.1002/adma.75901"
+          },
+          {
+            "date": "2025-12-03",
+            "title": "Unified Electrochromic-Electroluminescent Interfaces for Seamless MR Integration",
+            "url": "https://doi.org/10.36463/idw.2025.1157"
+          },
+          {
+            "date": "2025-09-18",
+            "title": "Synchronized Electro‐Chromo‐Emissive Devices Using a Mixed Ionic‐Electronic Conductive Layer for XR Applications",
+            "url": "https://doi.org/10.1002/adfm.202520216"
+          },
+          {
+            "date": "2025-08-05",
+            "title": "Segmented polyfluorene copolymers grafted with poly(vinylidene fluoride) chains for synchronized piezoelectric response and electroluminescence",
+            "url": "https://doi.org/10.1007/s13233-025-00438-y"
+          },
+          {
+            "date": "2025-06-03",
+            "title": "Synergistic enhancement of luminescence and ferroelectricity driven by (Z)-clipping of a tetraphenylethene",
+            "url": "https://doi.org/10.1039/d4mh01620c"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 387
+      }
+    },
+    {
       "id": "wd-Q88375556",
       "name_ko": "최정훈",
       "observed_at": "2026-12-19",
@@ -7087,6 +7349,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 406
+      }
+    },
+    {
+      "id": "wd-Q88379819",
+      "name_ko": "김명길",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Myung‐Gil Kim",
+        "openalex_id": "https://openalex.org/A5067527857",
+        "orcid": "https://orcid.org/0000-0002-8607-5972",
+        "publications": [
+          {
+            "date": "2026-12-03",
+            "title": "De-identified dataset: Legionella culture and viability qPCR in 569 healthcare water samples, Gyeonggi Province, Republic of Korea, 2026",
+            "url": "https://doi.org/10.5281/zenodo.24765887"
+          },
+          {
+            "date": "2026-10-27",
+            "title": "Fully Inkjet‐Printed Microlens‐Integrated Color Conversion Layer for Full‐Color Micro‐LED Displays: Improved Angular Light Extraction and Long‐Term Stability",
+            "url": "https://doi.org/10.1002/admt.71431"
+          },
+          {
+            "date": "2026-09-04",
+            "title": "2023–2025년 경기도보건환경연구원 접수 환경수계 검체의 레지오넬라균 검출 특성: 검체 유형별 차이와 냉각탑수 양성 비중의 증가",
+            "url": "https://doi.org/10.56786/phwr.2026.19.39.2"
+          },
+          {
+            "date": "2026-07-30",
+            "title": "Intrinsically Stretchable Piezoelectric Nanocomposites for Artificial Ultrasonic Sensory Synapse",
+            "url": "https://doi.org/10.1002/adma.74349"
+          },
+          {
+            "date": "2026-06-25",
+            "title": "Retinomorphic Visual Processing Enabled by Contact‐Engineered IGZO Optoelectronic Synaptic Memtransistors",
+            "url": "https://doi.org/10.1002/advs.76218"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 197
       }
     },
     {
@@ -7129,6 +7430,45 @@
       }
     },
     {
+      "id": "wd-Q88683194",
+      "name_ko": "조인호",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Inho Jo",
+        "openalex_id": "https://openalex.org/A5008363538",
+        "orcid": "https://orcid.org/0000-0001-6060-6416",
+        "publications": [
+          {
+            "date": "2026-10-21",
+            "title": "Navigating the landscape of stem cell therapeutics: Overcoming translational hurdles via emerging technologies and regulatory frontiers",
+            "url": "https://doi.org/10.1016/j.pharmthera.2026.109133"
+          },
+          {
+            "date": "2025-10-23",
+            "title": "Mycophenolic Acid Induces Osteogenesis in Tonsil-Derived Mesenchymal Stem Cells through Inhibition of IMPDH and HDAC3",
+            "url": "https://doi.org/10.1007/s13770-025-00763-4"
+          },
+          {
+            "date": "2025-08-12",
+            "title": "Tonsil-derived mesenchymal stem cells protect the kidney from gentamicin-induced acute kidney injury by incorporation into damaged renal tubules and amelioration of oxidative and endoplasmic reticulum stresses",
+            "url": "https://doi.org/10.23876/j.krcp.24.234"
+          },
+          {
+            "date": "2024-05-31",
+            "title": "Far-infrared irradiation increases the uptake of LDL cholesterol by downregulating PCSK9 through the activation of TRPV4 calcium channels in HepG2 cells",
+            "url": "https://doi.org/10.1016/j.bbrc.2024.150187"
+          },
+          {
+            "date": "2024-02-19",
+            "title": "Far-infrared radiation emitted from eco-friendly carbon fiber composite sheet induced osteogenesis of human tonsil-derived mesenchymal stem cells",
+            "url": "https://doi.org/10.1016/j.matdes.2024.112778"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 213
+      }
+    },
+    {
       "id": "wd-Q88783662",
       "name_ko": "박수영",
       "observed_at": "2026-12-12",
@@ -7165,6 +7505,123 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 286
+      }
+    },
+    {
+      "id": "wd-Q88801240",
+      "name_ko": "임동규",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Dong Kyu Lim",
+        "openalex_id": "https://openalex.org/A5056180227",
+        "orcid": "https://orcid.org/0000-0002-3161-7834",
+        "publications": [
+          {
+            "date": "2023-10-16",
+            "title": "Accurate determination of 11 representative phthalates and di(2-ethylhexyl) terephthalate in polyvinyl chloride using isotope dilution-gas chromatography/mass spectrometry",
+            "url": "https://doi.org/10.1016/j.chroma.2023.464454"
+          },
+          {
+            "date": "2023-01-23",
+            "title": "Accurate determination of four tetracycline residues in chicken meat by isotope dilution-liquid chromatography/tandem mass spectrometry",
+            "url": "https://doi.org/10.1016/j.chroma.2023.463818"
+          },
+          {
+            "date": "2021-11-25",
+            "title": "Method Improvement for Analysis of Enrofloxacin and Ciprofloxacin in Chicken Meat: Application of In-Sample Addition of Trace Ethylenediaminetetraacetic Acid to Isotope Dilution Ultra-Performance Liquid Chromatography–Mass Spectrometry",
+            "url": "https://doi.org/10.1007/s10337-021-04106-y"
+          },
+          {
+            "date": "2021-07-05",
+            "title": "Constrained principal component analysis with stochastically ordered scores for high-dimensional mass spectrometry data",
+            "url": "https://doi.org/10.1016/j.chemolab.2021.104376"
+          },
+          {
+            "date": "2021-02-09",
+            "title": "Method development for accurate determination of eight polycyclic aromatic hydrocarbons in extruded high-impact polystyrene",
+            "url": "https://doi.org/10.1016/j.chemosphere.2021.129909"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 25
+      }
+    },
+    {
+      "id": "wd-Q89073017",
+      "name_ko": "김남수",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Nam‐Soo Kim",
+        "openalex_id": "https://openalex.org/A5068375527",
+        "orcid": "https://orcid.org/0000-0001-7173-1693",
+        "publications": [
+          {
+            "date": "2025-01-23",
+            "title": "Advances in cancer genomics and precision oncology",
+            "url": "https://doi.org/10.1007/s13258-024-01614-7"
+          },
+          {
+            "date": "2025-01-13",
+            "title": "Distribution of flavonoids in Paeonia suffruticosa and analyses of the genes involved in flavonoid biosynthesis in plants",
+            "url": "https://doi.org/10.1016/j.plgene.2025.100490"
+          },
+          {
+            "date": "2024-08-10",
+            "title": "Contents of paeoniflorin and albiflorin in two Korean landraces of Paeonia lactiflora and characterization of paeoniflorin biosynthesis genes in peony",
+            "url": "https://doi.org/10.1007/s13258-024-01553-3"
+          },
+          {
+            "date": "2023-12-31",
+            "title": "Characterization of Genes Related to Cirsimaritin Biosynthesis From Cirsium pendulum Fisch",
+            "url": "https://doi.org/10.22698/jales.20230026"
+          },
+          {
+            "date": "2023-12-14",
+            "title": "O- and N-Methyltransferases in benzylisoquinoline alkaloid producing plants",
+            "url": "https://doi.org/10.1007/s13258-023-01477-4"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 116
+      }
+    },
+    {
+      "id": "wd-Q89217973",
+      "name_ko": "이승민",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Seungmin Lee",
+        "openalex_id": "https://openalex.org/A5100427597",
+        "orcid": "https://orcid.org/0000-0003-3046-8010",
+        "publications": [
+          {
+            "date": "2026-07-31",
+            "title": "Prevalence and factors of concurrent wasting and stunting among children aged 6 to 59 months in Cambodia: a cross-sectional study using the Cambodia Demographic and Health Survey 2021–2022",
+            "url": "https://doi.org/10.7762/cnr.2026.0023"
+          },
+          {
+            "date": "2026-06-30",
+            "title": "Effect of a community-based nutrition intervention incorporating social cognitive theory constructs and transtheoretical model-based counseling among communitydwelling elderly in Korea: a quasi-experimental study",
+            "url": "https://doi.org/10.5720/kjcn.2026.00073"
+          },
+          {
+            "date": "2026-01-31",
+            "title": "Effects of meal sequence intervention on blood glucose response in healthy adults: a systematic review",
+            "url": "https://doi.org/10.7762/cnr.2025.0027"
+          },
+          {
+            "date": "2025-10-30",
+            "title": "Story-in-depth of a Parent Raising a Child with Conduct Disorder -Focusing on the Rewriting Activity Using the MMSS-ON",
+            "url": "https://doi.org/10.20907/kslt.2025.77.49"
+          },
+          {
+            "date": "2025-10-01",
+            "title": "Effects of the MIND Diet on the Cognitive Function of Older Adults: A Systematic Review",
+            "url": "https://doi.org/10.7762/cnr.2025.14.4.318"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 68
       }
     },
     {
@@ -7282,6 +7739,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 219
+      }
+    },
+    {
+      "id": "wd-Q89634047",
+      "name_ko": "조성오",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Sung Oh Cho",
+        "openalex_id": "https://openalex.org/A5075523374",
+        "orcid": "https://orcid.org/0000-0002-5441-3244",
+        "publications": [
+          {
+            "date": "2026-12-03",
+            "title": "Electron irradiation enables high performance dry-extruded LLZTO/PEO LiTFSI composite electrolytes for room temperature solid-state lithium batteries",
+            "url": "https://doi.org/10.1016/j.cej.2026.184883"
+          },
+          {
+            "date": "2026-11-04",
+            "title": "High-resolution 3D Inspection of Bonding Defects in HBM using Optically-coupled X-ray Computed Laminography",
+            "url": "https://doi.org/10.4071/001c.173599"
+          },
+          {
+            "date": "2026-09-01",
+            "title": "Facile, Scalable, and High‐Yield Synthesis of a Near‐Unity Quantum Yield Zero‐Dimensional Copper Halide Cs 3 Cu 2 Cl 5 Scintillator for X‐Ray Imaging",
+            "url": "https://doi.org/10.1002/adom.71753"
+          },
+          {
+            "date": "2026-08-16",
+            "title": "Hierarchical Interfacial Engineering of Boehmite‐Coated Separators via Silane Functionalization and Electron‐Beam Irradiation",
+            "url": "https://doi.org/10.1002/smll.75250"
+          },
+          {
+            "date": "2026-08-08",
+            "title": "Surface engineering of superhydrophilic nanoporous ZrO2 layers on Zirlo toward advanced nuclear interfaces",
+            "url": "https://doi.org/10.1016/j.jmrt.2026.08.052"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 274
       }
     },
     {
@@ -7441,6 +7937,45 @@
       }
     },
     {
+      "id": "wd-Q90247422",
+      "name_ko": "이병주",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Byung-Ju Yi",
+        "openalex_id": "https://openalex.org/A5112558760",
+        "orcid": "https://orcid.org/0000-0002-0855-2569",
+        "publications": [
+          {
+            "date": "2025-09-21",
+            "title": "Validity of a Scale to Measure IC-PBL Learning Outcome in Engineering Education",
+            "url": "https://doi.org/10.1109/weef-gedc66748.2025.11256219"
+          },
+          {
+            "date": "2025-06-09",
+            "title": "Mechanical Design and Analysis of a Novel Group of Spatial Parallel Manipulators With Single Closed Loop",
+            "url": "https://doi.org/10.1115/1.4068723"
+          },
+          {
+            "date": "2025-01-01",
+            "title": "Accessibility of Shared Automated Vehicles for the Visually Impaired Travelers",
+            "url": "https://doi.org/10.54941/ahfe1006529"
+          },
+          {
+            "date": "2025-01-01",
+            "title": "Implementation of a Semi-Autonomous ENT Robotic Clinics System: Dual-Perspective Framework for Coordinated Robot Control With Tool Change",
+            "url": "https://doi.org/10.1109/access.2025.3640117"
+          },
+          {
+            "date": "2024-05-29",
+            "title": "Kinematic Analysis of a Novel Actuation Redundant 3-DOF Parallel Manipulator Based on Parallelogram-Linkage",
+            "url": "https://doi.org/10.1007/978-3-031-60618-2_1"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 324
+      }
+    },
+    {
       "id": "wd-Q903471",
       "name_ko": "마틴 카플러스",
       "observed_at": "2026-12-05",
@@ -7477,6 +8012,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 972
+      }
+    },
+    {
+      "id": "wd-Q90418863",
+      "name_ko": "이기동",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Gi Dong Lee",
+        "openalex_id": "https://openalex.org/A5085584109",
+        "orcid": "https://orcid.org/0000-0002-1692-0923",
+        "publications": [
+          {
+            "date": "2020-04-01",
+            "title": "Risk Factor and Mortality in Patients with Pulmonary Embolism Combined with Infectious Disease",
+            "url": "https://doi.org/10.4046/trd.2019.0037"
+          },
+          {
+            "date": "2018-10-01",
+            "title": "Body Mass Index as a Predictor of Acute Kidney Injury in Critically Ill Patients: A Retrospective Single-Center Study",
+            "url": "https://doi.org/10.4046/trd.2017.0081"
+          },
+          {
+            "date": "2018-04-01",
+            "title": "Altered Thoracic Cage Dimensions in Patients with Chronic Obstructive Pulmonary Disease",
+            "url": "https://doi.org/10.4046/trd.2017.0095"
+          },
+          {
+            "date": "2017-11-01",
+            "title": "Tuberculosis presenting as isolated bronchonodal fistula in a patient with systemic lupus erythematosus: Case report",
+            "url": "https://doi.org/10.1097/md.0000000000008764"
+          },
+          {
+            "date": "2017-05-16",
+            "title": "Serum Albumin and Disease Severity of Non-Cystic Fibrosis Bronchiectasis",
+            "url": "https://doi.org/10.4187/respcare.05276"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 14
       }
     },
     {
@@ -7714,6 +8288,45 @@
       }
     },
     {
+      "id": "wd-Q91276320",
+      "name_ko": "김수진 (보건학자)",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Soo Jin Kim",
+        "openalex_id": "https://openalex.org/A5100444806",
+        "orcid": "https://orcid.org/0000-0002-0678-6353",
+        "publications": [
+          {
+            "date": "2026-12-17",
+            "title": "Association Between Perceived Organizational Support for EMS Providers and Burnout, Depressive Symptoms, and Sleep Problems During Emergency Medical Service Shortages in the Republic of Korea",
+            "url": "https://doi.org/10.3390/fire9120576"
+          },
+          {
+            "date": "2026-07-27",
+            "title": "Associations of Health Care System Deficiency–Related Patient Deterioration With Burnout, Depressive Symptoms, and Sleep Problems Among Emergency Medical Service Providers: Cross-Sectional Study",
+            "url": "https://doi.org/10.2196/90130"
+          },
+          {
+            "date": "2026-06-30",
+            "title": "위(Wee)클래스 전문상담사의 윤리적 갈등과 법적 책임 경험에 관한 자전적 내러티브 탐구",
+            "url": "https://doi.org/10.34228/khyosa.2026.43.05"
+          },
+          {
+            "date": "2025-10-21",
+            "title": "The Standardized Prevalence Ratios of Occupational and Chronic Diseases Among Korean Firefighters Compared with the General Population",
+            "url": "https://doi.org/10.3390/fire8100408"
+          },
+          {
+            "date": "2025-05-31",
+            "title": "The Impact of Basic Academic Guarantee Programs within the Multi-Learning Safety Net on Students’ Cognitive Competence",
+            "url": "https://doi.org/10.14333/kjte.2025.41.3.07"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 142
+      }
+    },
+    {
       "id": "wd-Q91288644",
       "name_ko": "주진우",
       "observed_at": "2026-12-13",
@@ -7750,6 +8363,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 70
+      }
+    },
+    {
+      "id": "wd-Q91327155",
+      "name_ko": "최승준",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Seung Jun Choi",
+        "openalex_id": "https://openalex.org/A5101541659",
+        "orcid": "https://orcid.org/0000-0002-6934-2688",
+        "publications": [
+          {
+            "date": "2026-10-17",
+            "title": "Fabrication of whey protein isolate/pectin particles through combined microfluidization and heat treatment: Roles of pectin charge density and concentration",
+            "url": "https://doi.org/10.1016/j.ifset.2026.104853"
+          },
+          {
+            "date": "2026-02-16",
+            "title": "Regulation of Ostwald ripening behavior through surfactant mixing and droplet mixing strategies in tween-stabilized emulsions",
+            "url": "https://doi.org/10.1016/j.foodchem.2026.148485"
+          },
+          {
+            "date": "2025-12-26",
+            "title": "Ostwald ripening in poloxamer-stabilized oil-in-water emulsions: Influence of poloxamer triblock structure and ripening inhibitors",
+            "url": "https://doi.org/10.1016/j.jfoodeng.2025.112941"
+          },
+          {
+            "date": "2025-08-10",
+            "title": "Impact of small molecule surfactant type and oil phase composition on Ostwald ripening in model food emulsions",
+            "url": "https://doi.org/10.1007/s10068-025-01954-4"
+          },
+          {
+            "date": "2025-05-22",
+            "title": "Impact of emulsifier mixing and inhibitor type on Ostwald ripening of model food emulsions",
+            "url": "https://doi.org/10.1007/s10068-025-01895-y"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 110
       }
     },
     {
@@ -7828,6 +8480,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 165
+      }
+    },
+    {
+      "id": "wd-Q91623171",
+      "name_ko": "천명기",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Myung-Ki Cheoun",
+        "openalex_id": "https://openalex.org/A5025870780",
+        "orcid": "https://orcid.org/0000-0001-7810-5134",
+        "publications": [
+          {
+            "date": "2026-12-22",
+            "title": "Local-nuclear-density dependent calculation of nucleon electromagnetic form factor ratios in finite nuclei",
+            "url": "https://doi.org/10.1103/4bwq-k8ls"
+          },
+          {
+            "date": "2026-12-14",
+            "title": "Visualization of mixing and interference among K subamplitudes in ${}^{16}\\rm{O}+{}^{12}\\rm{C}$ inelastic rainbow scattering at 200 MeV",
+            "url": "https://doi.org/10.48550/arxiv.2612.22612"
+          },
+          {
+            "date": "2026-12-04",
+            "title": "Synchrotron radiation of ultra–high–energy protons in strong magnetic fields",
+            "url": "https://doi.org/10.1016/j.jspc.2026.100617"
+          },
+          {
+            "date": "2026-12-02",
+            "title": "Spin-dependent nucleon-nucleus interactions constrained by neutron observables and their impact on near-barrier proton fusion",
+            "url": "https://doi.org/10.1103/tyxt-bjq5"
+          },
+          {
+            "date": "2026-12-01",
+            "title": "Sound velocity in quarkyonic matter within the quark-meson coupling model",
+            "url": "https://doi.org/10.1016/j.jspc.2026.100638"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 389
       }
     },
     {
@@ -8104,6 +8795,45 @@
       }
     },
     {
+      "id": "wd-Q93071983",
+      "name_ko": "이준호",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Joonho Lee",
+        "openalex_id": "https://openalex.org/A5100755252",
+        "orcid": "https://orcid.org/0000-0002-9464-6480",
+        "publications": [
+          {
+            "date": "2026-12-01",
+            "title": "Three-dimensional rGO network and interconnected Al₂Cu-rich reaction regions for enhanced thermomechanical properties of aluminum composites",
+            "url": "https://doi.org/10.1016/j.jallcom.2026.192954"
+          },
+          {
+            "date": "2026-11-14",
+            "title": "Computational Fluid Dynamics Simulation of Fluidized Bed Magnetizing Roasting of Iron Ore Fines",
+            "url": "https://doi.org/10.1007/s40831-026-01727-1"
+          },
+          {
+            "date": "2026-11-13",
+            "title": "Effect of By-Product-Derived Low-Melting-Point Additive on Mineralogical and Metallurgical Properties of Iron Ore Sinter",
+            "url": "https://doi.org/10.3390/min16111186"
+          },
+          {
+            "date": "2026-11-01",
+            "title": "In-situ observation of dynamic wetting of liquid Cu on ultra-low carbon steel",
+            "url": "https://doi.org/10.1016/j.jmrt.2026.11.102"
+          },
+          {
+            "date": "2026-09-02",
+            "title": "Upcycling Mill Scale: Ferrofluids Fabrication from Steelmaking Waste",
+            "url": "https://doi.org/10.1007/s40831-026-01649-y"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 270
+      }
+    },
+    {
       "id": "wd-Q93080770",
       "name_ko": "김영호",
       "observed_at": "2026-12-04",
@@ -8377,6 +9107,45 @@
       }
     },
     {
+      "id": "wd-Q96095905",
+      "name_ko": "박소영",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "So Young Park",
+        "openalex_id": "https://openalex.org/A5100382162",
+        "orcid": "https://orcid.org/0000-0001-9846-8346",
+        "publications": [
+          {
+            "date": "2026-08-14",
+            "title": "Long-Acting Muscarinic Antagonist as an Alternative to Inhaled Corticosteroids in Type 2-Low Mild Asthma: A Randomized Crossover Non-inferiority Trial",
+            "url": "https://doi.org/10.1016/j.jaip.2026.08.008"
+          },
+          {
+            "date": "2025-12-18",
+            "title": "Type 2 Biomarkers as Mediators of Clinical Remission With Biologics in Severe Asthma",
+            "url": "https://doi.org/10.1111/all.70186"
+          },
+          {
+            "date": "2025-06-30",
+            "title": "Associations of circulating apolipoprotein J and myostatin with sarcopenia in older adults with and without type 2 diabetes: a cross-sectional study",
+            "url": "https://doi.org/10.3389/fendo.2025.1592112"
+          },
+          {
+            "date": "2024-07-01",
+            "title": "Assessment of nitrosamine exposure in Korean foods: analysis, risk evaluation, and implications",
+            "url": "https://doi.org/10.1007/s10068-024-01651-8"
+          },
+          {
+            "date": "2024-04-13",
+            "title": "HLA-DRB1 is associated with cefaclor-induced immediate hypersensitivity",
+            "url": "https://doi.org/10.1016/j.waojou.2024.100901"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 25
+      }
+    },
+    {
       "id": "wd-Q96953797",
       "name_ko": "차지호",
       "observed_at": "2026-12-13",
@@ -8452,6 +9221,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 849
+      }
+    },
+    {
+      "id": "wd-Q97643743",
+      "name_ko": "이진아",
+      "observed_at": "2026-12-25",
+      "openalex": {
+        "display_name": "Gina Lee",
+        "openalex_id": "https://openalex.org/A5057084504",
+        "orcid": "https://orcid.org/0000-0002-8120-9169",
+        "publications": [
+          {
+            "date": "2026-12-01",
+            "title": "Optimization of Nirsevimab Uptake in Stony Brook Children’s Ambulatory Setting",
+            "url": "https://doi.org/10.1093/ofid/ofag633.1455"
+          },
+          {
+            "date": "2026-10-01",
+            "title": "Long-term wildfire smoke exposure and Parkinson’s disease diagnosis",
+            "url": "https://doi.org/10.1097/01.ee9.0001292568.38881.29"
+          },
+          {
+            "date": "2026-08-28",
+            "title": "Intestinal fructose catabolism promotes obesity and insulin resistance via ileal lacteal remodeling",
+            "url": "https://doi.org/10.1126/sciadv.aec0481"
+          },
+          {
+            "date": "2026-04-03",
+            "title": "Abstract 5963: mTORC1-eIF4A1 dependent translational regulation of oncogenic fatty acid desaturases",
+            "url": "https://doi.org/10.1158/1538-7445.am2026-5963"
+          },
+          {
+            "date": "2025-09-15",
+            "title": "Dietary fibre-adapted gut microbiome clears dietary fructose and reverses hepatic steatosis",
+            "url": "https://doi.org/10.1038/s42255-025-01356-0"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 61
       }
     },
     {
