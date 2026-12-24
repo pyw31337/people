@@ -1,14 +1,14 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-24T00:34:50.178861+09:00",
-  "total_people": 120297,
+  "generated_at": "2026-12-24T08:56:44.700711+09:00",
+  "total_people": 120300,
   "with_photo_count": 9975,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
   "domain_breakdown": {
     "writers_screenplay": 1431,
     "showrunners_pds": 1935,
-    "culture": 14668,
+    "culture": 14670,
     "broadcasters_mcs": 1439,
     "politics_policy": 18515,
     "science_nobel": 680,
@@ -17,7 +17,7 @@
     "public": 47558,
     "political": 20120,
     "sports": 2982,
-    "science": 2628,
+    "science": 2629,
     "legal": 2156,
     "business": 1030,
     "academic": 189,
@@ -646,7 +646,7 @@
     },
     {
       "cluster": "중앙대학교",
-      "count": 576,
+      "count": 577,
       "members": [
         {
           "id": "wd-Q12612463",
