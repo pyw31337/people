@@ -56,7 +56,7 @@
 .hs-mx td:first-child { text-align: left; }
 .hs-mx a { font-size: 17px; font-weight: 700; color: inherit; text-decoration: none; }
 .hs-mx a:hover { color: var(--c-accent); }
-.hs-mx td .num { margin-left: 6px; font-size: 14px; color: var(--c-ink-3); }
+.hs-mx td .num { white-space: nowrap; margin-left: 6px; font-size: 14px; color: var(--c-ink-3); }
 .hs-mx i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--c-line-strong); vertical-align: middle; }
 .hs-mx .all i { background: var(--c-accent); }
 
@@ -273,3 +273,65 @@ html[data-lets-theme="dark"] { --hs-band: #1a1e29; }
 .ef-bottom-links a:hover { color: #ffffff; text-decoration: underline; }
 @media (max-width: 1080px) { .ef-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 540px) { .ef-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+
+/* ── 작품 페이지(work.html) ── */
+.work-page.wv { max-width: none; word-break: keep-all; letter-spacing: -.01em; color: var(--c-ink-1); }
+.wv-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 20px; }
+.wv-head.bare { grid-template-columns: minmax(0, 1fr); }
+.wv-poster { display: block; width: 300px; overflow: hidden; border-radius: 10px; background: var(--c-sunken-2); }
+.wv-poster img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.wv-art.faces { display: flex; gap: 20px; align-items: flex-start; }
+.wv-art .hs-col { gap: 24px; justify-content: flex-start; }
+.wv-up { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700; color: var(--c-accent); text-decoration: none; }
+.work-page.wv h1 { margin: 0; font-size: clamp(38px, 5vw, 60px); font-weight: 900; line-height: 1.1; letter-spacing: -.055em; text-wrap: balance; }
+.wv-en { margin: 8px 0 0; font-size: 18px; font-weight: 500; color: var(--c-ink-3); }
+.wv-meta { margin: 16px 0 0; font-size: 16px; font-weight: 600; white-space: pre-wrap; color: var(--c-ink-2); }
+.wv-tag { margin: 24px 0 0; font-size: 21px; font-weight: 700; line-height: 1.45; letter-spacing: -.03em; }
+.wv-plot { max-width: 40em; margin: 18px 0 0; font-size: 17px; line-height: 1.75; color: var(--c-ink-1); }
+.wv-intro { max-width: 44em; margin: 14px 0 0; font-size: 15px; line-height: 1.7; color: var(--c-ink-2); }
+.wv-sec { margin-top: 72px; }
+.wv-sec > h2 { margin: 0 0 24px; font-size: 30px; font-weight: 800; line-height: 1.25; letter-spacing: -.045em; }
+.wv-people { display: flex; flex-wrap: wrap; gap: 32px 24px; align-items: flex-end; }
+.wv-people .hs-p { align-self: flex-start; }
+.wv-names { display: flex; flex-wrap: wrap; gap: 0 18px; margin-top: 20px; }
+.wv-names a, .wv-facts a { color: inherit; text-decoration: underline; text-decoration-color: var(--c-line-strong); text-underline-offset: 4px; }
+.wv-names a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.wv-names a:hover, .wv-facts a:hover, .hs-ls span a:hover { color: var(--c-accent); }
+.wv-tg .hs-mx { max-width: 900px; }
+.wv .hs-ls { margin: 0; }
+.wv .hs-ls span a { padding: 0; font-size: inherit; color: var(--c-ink-2); }
+.wv .hs-ls em { font-style: normal; font-weight: 700; }
+.wv .hs-ls em.won { color: var(--c-accent); }
+.wv-facts { display: grid; grid-template-columns: 110px minmax(0, 1fr); margin: 0; font-size: 16px; line-height: 1.6; }
+.wv-facts dt, .wv-facts dd { margin: 0; padding: 11px 0; border-top: 1px solid var(--c-line); }
+.wv-facts dt { font-size: 15px; color: var(--c-ink-3); }
+.wv-facts dd { font-weight: 600; }
+.wv-more summary { min-height: 44px; padding: 10px 0; border-top: 1px solid var(--c-line); font-weight: 700; color: var(--c-accent); cursor: pointer; }
+.wv-others { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 44px 64px; }
+.wv-others h3 { display: flex; gap: 10px; align-items: baseline; margin: 0 0 12px; font-size: 21px; font-weight: 800; letter-spacing: -.04em; }
+.wv-others h3 a { color: inherit; text-decoration: none; }
+.wv-others h3 a:hover { color: var(--c-accent); }
+.wv-others h3 span { font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--c-ink-3); }
+.wv-tr p { margin: 8px 0 0; font-size: 15px; font-weight: 600; color: var(--c-ink-2); }
+.wv .wk-trailer { border-radius: 10px; }
+.wv .wk-trailer::after { content: ""; position: absolute; top: 50%; left: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(15, 23, 42, .72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center / 30px no-repeat; }
+.wv .wk-sec-head { margin-bottom: 24px; }
+.wv .wk-sec-head h2 { margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.045em; }
+.wv .wk-group-head { font-size: 17px; color: var(--c-ink-1); border-color: var(--c-line); }
+.wv .wk-group-head span { font-size: 14px; color: var(--c-ink-3); }
+.wv .wk-cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); gap: 14px 20px; }
+.wv .wk-credit-card { padding: 0; border: 0; border-radius: 0; background: none; }
+.wv .wk-credit-card b { font-size: 16px; }
+.wv .wk-credit-card small { font-size: 14px; color: var(--c-ink-3); }
+.wv .wk-group-more { min-height: 44px; font-size: 15px; color: var(--c-accent); }
+.wv .hs-src { line-height: 1.8; }
+.wv .hs-src a { color: inherit; }
+@media (max-width: 960px) { .wv-head { gap: 32px; } .wv-poster { width: 220px; } .wv-art .z2 { width: 200px; } }
+@media (max-width: 767px) {
+  .wv-head { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 8px; }
+  .wv-poster { width: min(56vw, 230px); } .wv-art .z2 { width: 200px; } .wv-art .z4 { width: 112px; }
+  .wv-plot { font-size: 16px; } .wv-sec { margin-top: 56px; } .wv-sec > h2 { font-size: 25px; }
+  .wv-people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px; } .wv-people .hs-p { width: auto; }
+  .wv .hs-ls li { flex-wrap: wrap; gap: 0 12px; padding: 8px 0; } .wv .hs-ls a, .wv .hs-ls b { padding: 4px 0; } .wv .hs-ls span { max-width: 100%; text-align: left; }
+  .wv-facts { grid-template-columns: 84px minmax(0, 1fr); font-size: 15px; } .wv .hs-mx th { width: 54px; font-size: 13px; }
+}

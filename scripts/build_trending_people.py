@@ -33,13 +33,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from update_portal_spotlight import (  # noqa: E402
-    FIELD_RANK, FIELDS, KST, SPACE, Lookup, field_of_text, http_json, people_from_dir, tidy,
+    DESC_FIELD, FIELD_RANK, FIELDS, KST, SPACE, Lookup, field_of_text, http_json, name_mentioned, people_from_dir, tidy,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "data" / "trending_people.json"
 WALL_OUTPUT = ROOT / "data" / "hero_wall.json"
 WALL_SIZE = 160
+HOLDINGS = ROOT / "data" / "capital_holdings.json"
 ARCHIVE = "https://pyw31337.github.io/news/data/archive/"
 ARCHIVE_INDEX = ARCHIVE + "index.json"
 NEWS_LABEL = "렛츠뉴스 · 뉴스보드 일별 아카이브"
@@ -89,6 +90,89 @@ def people_in(cluster: dict, lookup: Lookup) -> list[dict]:
     return list(found.values())
 
 
+def field_words(text: str) -> set[str]:
+    """제목·본문에 분야를 가리키는 말이 있는 분야들(배우자·시장경제는 직업이 아니다)."""
+    value = text.replace("배우자", "").replace("시장경제", "")
+    return {code for code, words in DESC_FIELD if any(word in value for word in words)}
+
+
+def person_field(person: dict) -> str:
+    return person["category"] if person["category"] in FIELD_RANK else (
+        field_of_text(person["description"] + " " + " ".join(person["occupations"])) or "public")
+
+
+def person_fields(person: dict) -> set[str]:
+    """이 사람의 분야 전부. 사격 선수 출신 국회의원은 스포츠이면서 정치다."""
+    return {person_field(person)} | field_words(person["description"] + " " + " ".join(person["occupations"]))
+
+
+def shared_names(people: list[dict], holdings: Path = HOLDINGS) -> set[str]:
+    """다른 사람과 나눠 쓰는 이름. 공개 프로필의 생년과 DART 공시의 임원·주주 이름으로 가린다.
+
+    2026-12-24: 네이버 최수연 대표 기사가 이름이 같은 펜싱 선수의 카드로 홈에 올랐다. 위키백과 문서 제목이
+    이름과 같다는 것만으로는 그 사람이라고 할 수 없다. 원장에는 한 사람이 여러 번 들어 있기도 하므로
+    생년이 서로 다를 때만 다른 사람으로 센다.
+    """
+    births: dict[str, set[str]] = collections.defaultdict(set)
+    for person in people:
+        if name := clean(person.get("name")):
+            births[name].add(str(person.get("birth_date") or "")[:4])
+    out = {name for name, years in births.items() if len(years - {""}) > 1}
+    try:
+        companies = json.loads(holdings.read_text(encoding="utf-8")).get("companies") or {}
+    except (OSError, ValueError):
+        companies = {}
+    return out | {clean(row.get("name")) for company in companies.values() for row in company.get("top") or []} & set(births)
+
+
+CIVIC = {"politics", "legal", "public"}   # 정치·사법 기사는 서로 섞여 쓰인다
+
+
+def field_vote(cluster: dict, person: dict) -> int:
+    """이 기사가 그 사람의 분야를 말하면 1, 다른 분야만 말하면 -1, 분야를 알 수 없으면 0."""
+    texts = [clean(cluster.get("title"))] + [t for t in cluster_texts(cluster) if person["name"] in t]
+    fields, own = field_words(" ".join(texts)), person_fields(person)
+    if own & CIVIC:
+        own |= CIVIC
+    return 0 if not fields else 1 if fields & own else -1
+
+
+def drop_namesakes(per_day: dict[str, dict], lookup: Lookup, shared: set[str], log=print) -> None:
+    """이름을 나눠 쓰는 사람인데 기간 안 기사가 주로 다른 분야 이야기면, 그 기사들은 다른 사람 것으로 보고 뺀다."""
+    votes: dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    for tally in per_day.values():
+        for pid, row in tally.items():
+            votes[pid].update(r["vote"] for r in row["rows"])
+    for pid, count in votes.items():
+        person = lookup.by_id[pid]
+        if person["name"] not in shared or count[-1] <= count[1]:
+            continue
+        log(f"trending: {person['name']}({person['description'][:20]}) — 동명이인으로 보이는 기사 {count[-1]}건 제외")
+        for date in list(per_day):
+            row = per_day[date].get(pid)
+            if not row:
+                continue
+            row["rows"] = [r for r in row["rows"] if r["vote"] >= 0]
+            row["articles"], row["clusters"] = sum(r["articles"] for r in row["rows"]), len(row["rows"])
+            if not row["rows"]:
+                del per_day[date][pid]
+
+
+def names_person(title: str, person: dict) -> bool:
+    """제목에 이 사람 이름이 낱말로 적혀 있다. 외국인은 성만 적는 관행을 따른다(도널드 트럼프 → 트럼프)."""
+    parts = person["name"].split()
+    names = [person["name"]] + ([parts[-1]] if len(parts) > 1 and len(parts[-1]) >= 3 else [])
+    return any(name_mentioned(title, name) for name in names)
+
+
+def headline_naming(cluster: dict, person: dict) -> dict | None:
+    """이 사람 이름이 적힌 제목과 그 기사 주소. 묶음 대표 제목에 없으면 묶음 안의 기사 제목에서 찾는다."""
+    for row in [cluster, *(s for s in cluster.get("sources") or [] if isinstance(s, dict))]:
+        if names_person(title := clean(row.get("title")), person):
+            return {"title": title, "url": row.get("url") or ""}
+    return None
+
+
 def outlets_of(cluster: dict) -> set[str]:
     presses = {clean(cluster.get("press"))}
     presses |= {clean(s.get("press")) for s in cluster.get("sources") or [] if isinstance(s, dict)}
@@ -116,6 +200,8 @@ def count_day(day: dict, lookup: Lookup) -> dict[str, dict]:
                     "url": cluster.get("url") or "",
                     "press": clean(cluster.get("press")),
                     "articles": articles,
+                    "vote": field_vote(cluster, entry),
+                    "named": headline_naming(cluster, entry),
                     "keywords": [clean(k) for k in cluster.get("keywords") or [] if clean(k)],
                 })
     return tally
@@ -154,7 +240,9 @@ def build(people: list[dict], log=print, wall_out: list | None = None) -> list[d
     if not days:
         raise ValueError("no archive day could be read")
 
+    shared = shared_names(people)
     per_day = {date: count_day(day, lookup) for date, day in days.items()}
+    drop_namesakes(per_day, lookup, shared, log)
     measured_at = dt.datetime.now(KST).isoformat(timespec="seconds")
     latest_update = max((clean(d.get("updated")) for d in days.values()), default="")
     recent_days = calendar[-RECENT:]
@@ -175,14 +263,17 @@ def build(people: list[dict], log=print, wall_out: list | None = None) -> list[d
             person = lookup.by_id[pid]
             if not person.get("photo_url") or total[pid] <= 0:
                 continue
-            last = max((d for d in per_day if pid in per_day[d]), default="")
-            field = person["category"] if person["category"] in FIELD_RANK else (
-                field_of_text(person["description"] + " " + " ".join(person["occupations"])) or "public")
+            # 카드에 붙는 제목은 그 사람 이름이 실제로 적힌 가장 최근 것이어야 한다. 하나도 없으면 벽에 올리지 않는다.
+            named = [(d, r["named"]) for d in calendar if d in per_day for r in per_day[d].get(pid, {}).get("rows", [])
+                     if r["named"]]
+            if not named:
+                continue
+            last, row = named[-1]
+            field = person_field(person)
             wall_out.append({"id": pid, "name": person["name"], "role": tidy(person["description"], 40),
                              "category": field, "category_kr": dict(FIELDS).get(field, ""), "photo_url": person["photo_url"],
                              "articles_28d": total[pid], "last_date": last,
-                             "why": per_day[last][pid]["rows"][-1]["title"] if last else "",
-                             "why_url": per_day[last][pid]["rows"][-1].get("url", "") if last else ""})
+                             "why": row["title"], "why_url": row["url"]})
             if len(wall_out) >= WALL_SIZE:
                 break
 
@@ -207,8 +298,7 @@ def build(people: list[dict], log=print, wall_out: list | None = None) -> list[d
     for rank, pid in enumerate(ranked, 1):
         person = lookup.by_id[pid]
         # same field rule as the home spotlight (Desk.field_for)
-        field = person["category"] if person["category"] in FIELD_RANK else (
-            field_of_text(person["description"] + " " + " ".join(person["occupations"])) or "public")
+        field = person_field(person)
         series = [per_day[d].get(pid, {}).get("articles", 0) if d in per_day else None for d in calendar]
         recent = recent_total[pid]
         prior = sum(per_day.get(d, {}).get(pid, {}).get("articles", 0) for d in prior_days)

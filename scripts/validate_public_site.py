@@ -13,6 +13,7 @@ KNOWN_NAMESAKES = [("wd-Q28699707", "wd-Q20444960"),  # 김민재: 축구 선수
 from build_public_site import CANONICAL_QID, EXACT_BUCKETS, PARTY_ORGS, SITE_URL, bucket, exact_bucket, external, is_private, search_text
 
 import home_stories
+from build_trending_people import names_person  # noqa: E402
 import identity_events as identity
 from person_history import valid_date
 
@@ -189,6 +190,7 @@ def verify(root):
     catalog_ids = {work["id"] for work in catalog}
     check(len(catalog_ids) == len(catalog) and {work["id"] for work in meta["works"]} <= catalog_ids,
           "Work catalog does not match the site")
+    casts = {wid: {c["id"] for c in read(f"data/works/{wid}.json")["credits"]} for wid in catalog_ids}
     for work in catalog:
         path = "data/works/" + work["id"] + ".json"
         work_paths.add(path)
@@ -208,6 +210,18 @@ def verify(root):
         for row in work_file["credits"]:
             check(row["id"] in profiles, f"Work credit without profile: {row['id']}")
             check(any(w["id"] == work["id"] for w in profiles[row["id"]].get("works", [])), f"Credit mismatch: {row['id']}")
+        # 작품 페이지의 관계 표와 보도는 원장과 다시 대조한다
+        if table := work_file.get("together"):
+            check(len(table["rows"]) <= table["total"], f"Work relation total mismatch: {work['id']}")
+            for row in table["rows"]:
+                check(sum(row["with"]) > 1 and row["with"] == [p["id"] in casts[row["id"]] for p in table["people"]],
+                      f"Work relation table mismatch: {work['id']} {row['id']}")
+        for row in work_file.get("others", []):
+            check(all(row["id"] in casts[item["id"]] for item in row["works"]), f"Work filmography mismatch: {work['id']}")
+        for row in work_file.get("news", []):
+            check(work_file["title"] in row["title"] and row["url"].startswith("https://"), f"Work news does not name the work: {work['id']}")
+        for row in [ref for group in work_file.get("crew", []) for ref in group["people"]]:
+            check("id" not in row or row["id"] in profiles, f"Work crew without profile: {work['id']}")
     check(len(catalog) == meta["counts"]["works"], "Published work count mismatch")
     for pid, profile in profiles.items():
         credits = [work["id"] for work in profile.get("works", [])]
@@ -365,6 +379,8 @@ def verify(root):
         check(wall.get("schema") == 1 and bool(wall.get("measured_at")), "Hero wall has no measurement time")
         check(all(str(p.get("photo_url", "")).startswith("https://") and str(p.get("id", "")).startswith("wd-") for p in wall.get("people", [])),
               "Hero wall rows need an https photo and a wd- id")
+        for row in wall.get("people", []):
+            check(names_person(row.get("why", ""), row), f"Hero wall headline does not name the person: {row['name']}")
         expected.add("data/hero_wall.json")
 
     # 메인 접점 이야기: 등장하는 사람은 모두 공개 프로필이어야 하고 개수는 원장 묶음과 같아야 한다(RULE #75).

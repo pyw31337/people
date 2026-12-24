@@ -217,6 +217,14 @@ async function runOnce(attempt) {
     await page.locator('#s-works a[href*="/work/"]', { hasText: '기생충' }).first().click();
     await page.waitForURL('**/work/parasite-2019/', { timeout: READY_TIMEOUT });
     await page.getByRole('heading', { name: '기생충', exact: true }).waitFor();
+    assert.ok(await page.locator('.wv-people .hs-p').count() >= 4, 'a work shows its people as portraits');
+    assert.equal(await page.locator('.wv-tg tbody tr').count(), (await (await fetch(base + 'data/works/parasite-2019.json')).json()).together.rows.length,
+      'a work shows where its people met again');
+    assert.ok(await page.locator('.wv-others a[href*="work"]').count() >= 4, 'a work leads to other works');
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.equal(await noOverflow(page), true, 'work horizontal overflow at ' + width);
+    }
     await page.goBack();
     await page.locator('.hero h1', { hasText: '봉준호' }).waitFor();
 
