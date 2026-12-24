@@ -1445,15 +1445,30 @@
       <div id="hist"></div>
     </div>`,
   ].filter(Boolean);
-  /* 확인된 인물 크레딧을 먼저 그린 뒤 컬처플로우 작품 원장의 포스터를 연결한다. */
-  const works = (B.wk || []).map(([y, t, r, u]) => ({ y, t, r, u: u || '' }))
-    .sort((a, b) => (Number(b.y) || 0) - (Number(a.y) || 0));
+  /* 확인된 인물 크레딧을 먼저 그린 뒤 컬처플로우 작품 원장의 포스터를 연결한다.
+     같은 작품이 연도 있는 크레딧과 연도 없는 크레딧으로 두 번 들어오면(KOBIS 코드가 다른 중복 행)
+     연도가 있는 행을 남기고 연도 없는 행은 같은 화면에 다시 띄우지 않는다. */
   const workKey = (title, year) => {
     if (!title || !year) return '';
     const normalized = String(title).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
     return normalized ? normalized + ':' + year : '';
   };
   const titleKey = title => title ? String(title).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '') : '';
+  const works = (() => {
+    const rows = (B.wk || []).map(([y, t, r, u]) => ({ y, t, r, u: u || '' }))
+      .sort((a, b) => (Number(b.y) || 0) - (Number(a.y) || 0));
+    const datedTitles = new Set(rows.filter(w => w.y && titleKey(w.t)).map(w => titleKey(w.t)));
+    const seen = new Set();
+    return rows.filter(w => {
+      const tk = titleKey(w.t);
+      if (!tk) return true;
+      if (!w.y && datedTitles.has(tk)) return false;
+      const key = tk + ':' + (w.y || '');
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  })();
   const cultureBase = 'https://pyw31337.github.io/culture/';
   const workURL = (u, base = location.href) => {
     if (!u) return '';

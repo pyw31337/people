@@ -2,7 +2,7 @@
    next people all come from published profile records; a DART disclosure adds
    co-executive nodes only when the identity was verified at build time. */
 import {
-  avatar, bindPullDoc, clusterMembers, flipOpen, groupMembers, consumeLoginFragment, element, getJSON, icon, link, loadProfile, profileURL, renderAccount, rollNumbers, skel
+  avatar, bindPullDoc, clusterMembers, flipOpen, groupMembers, consumeLoginFragment, element, getJSON, hydrateAvatars, icon, link, loadProfile, profileURL, renderAccount, rollNumbers, skel
 } from './people-common.js';
 import { GROUP_KINDS, SCHOOL_KINDS, TYPES, relationSummary, relationsOf, renderAtlas, renderDetail } from './people-atlas.js';
 import { ROW, SearchIndex } from './people-search.js';
@@ -86,7 +86,8 @@ function paintCurrent(person) {
   const box = byId('rel-current');
   box.replaceChildren();
   const head = element('div', null, 'rel-person');
-  head.append(avatar(person.name, person.photo_url, 'avatar rel-avatar'));
+  head.append(avatar(person.name, person.photo_url, 'avatar rel-avatar', person.id));
+  hydrateAvatars(head);
   const copy = element('div', null, 'rel-person-copy');
   copy.append(element('b', person.name), element('span', [person.category_kr, relationSummary(person)].filter(Boolean).join(' · '), 'quiet'));
   const record = careerRecord(person);
@@ -122,6 +123,36 @@ function paintTypes(nodes) {
   }
 }
 
+/* 동명이인은 이름만으로 구분되지 않는다(예: 연세대 동문인 정치인 조정식과 아나운서 조정식).
+   같은 이름이 한 목록에 둘 이상이면 그 줄에만 직함·출생연도를 붙여 누구인지 가린다. */
+const namesakeLabels = new Map();
+async function explainNamesakes(nodes, token) {
+  for (const { row, note } of nodes) {
+    const label = namesakeLabels.get(row.id);
+    if (label) { note.textContent = label; note.hidden = false; }
+  }
+  const pending = nodes.filter(({ row }) => row.twin && !namesakeLabels.has(row.id));
+  if (!pending.length) return;
+  await Promise.all(pending.map(async ({ row, anchor, note }) => {
+    try {
+      const found = await loadProfile(row.id);
+      const person = found?.profile;
+      if (!person) return;
+      const roles = String(person.primary_role || person.category_kr || '').split(/[,/·]/).map((part) => part.trim()).filter(Boolean);
+      const role = roles.length > 1 && person.occupations?.length ? person.occupations[person.occupations.length - 1] : (roles[0] || person.category_kr || '');
+      const year = (person.birth_date || '').slice(0, 4);
+      const label = [role, year ? year + '년생' : ''].filter(Boolean).join(' · ');
+      if (!label) return;
+      namesakeLabels.set(row.id, label);
+      if (token !== nextToken || !anchor.isConnected) return;
+      note.textContent = label;
+      note.hidden = false;
+    } catch {
+      /* 이름 구분을 못 붙여도 목록은 그대로 둔다. */
+    }
+  }));
+}
+
 function nodeRows(rows, emptyText) {
   const list = byId('rel-next');
   list.replaceChildren();
@@ -131,14 +162,26 @@ function nodeRows(rows, emptyText) {
     return;
   }
   byId('rel-next-note').hidden = true;
+  const token = nextToken;
+  const counts = new Map();
+  for (const row of rows) counts.set(row.name, (counts.get(row.name) || 0) + 1);
+  const nodes = [];
   for (const row of rows) {
     const li = element('li');
     const anchor = link(null, 'relations.html?' + new URLSearchParams({ id: row.id }), 'rel-next-person');
-    anchor.append(avatar(row.name, row.photo, 'avatar'), element('span', row.name, 'nm'));
-    if (row.note) anchor.append(element('span', row.note, 'quiet'));
+    const copy = element('span', null, 'rel-next-copy');
+    const note = element('span', row.note || '', 'quiet rel-next-sub');
+    note.hidden = !row.note;
+    copy.append(element('span', row.name, 'nm'), note);
+    const twin = counts.get(row.name) > 1;
+    if (twin) anchor.dataset.twin = '1';
+    anchor.append(avatar(row.name, row.photo, 'avatar', row.id), copy);
     li.append(anchor);
     list.append(li);
+    nodes.push({ row: { ...row, twin }, anchor, note });
   }
+  hydrateAvatars(list);
+  explainNamesakes(nodes, token);
 }
 
 async function paintNext(node) {
@@ -256,7 +299,7 @@ function suggestions(rows) {
     const li = element('li');
     const button = element('button', null, 'rel-result');
     button.type = 'button';
-    button.append(avatar(row[ROW.NAME], row[ROW.PHOTO], 'avatar'), element('b', row[ROW.NAME]));
+    button.append(avatar(row[ROW.NAME], row[ROW.PHOTO], 'avatar', row[ROW.ID]), element('b', row[ROW.NAME]));
     const line = [row[ROW.ROLE], row[ROW.EDU], row[ROW.BIRTH]].filter(Boolean).join(' · ');
     if (line) button.append(element('span', line, 'quiet'));
     button.addEventListener('click', () => {
@@ -268,6 +311,7 @@ function suggestions(rows) {
     li.append(button);
     list.append(li);
   }
+  hydrateAvatars(list);
 }
 
 function bindSearch() {
@@ -350,7 +394,7 @@ async function paintStems() {
         for (const member of (stem.members || []).slice(0, 4)) {
           const anchor = link(null, 'relations.html?' + new URLSearchParams({ id: member.id }), 'stem-face');
           anchor.setAttribute('aria-label', member.name);
-          anchor.append(avatar(member.name, member.photo, 'avatar'));
+          anchor.append(avatar(member.name, member.photo, 'avatar', member.id));
           people.append(anchor);
         }
         li.append(name, people);
@@ -366,6 +410,7 @@ async function paintStems() {
     draw('rel-schools', stems.schools, 'school');
     draw('rel-regions', stems.regions, 'region');
     byId('rel-stems').hidden = false;
+    hydrateAvatars(byId('rel-stems'));
   } catch {
     /* The stems band is supplementary; the atlas still works without it. */
   }
@@ -382,10 +427,11 @@ async function paintToday() {
     }
     for (const lead of leads) {
       const anchor = link(null, 'relations.html?' + new URLSearchParams({ id: lead.profile_id }), 'rel-today-person');
-      anchor.append(avatar(lead.name, lead.photo_url, 'avatar'), element('b', lead.name),
+      anchor.append(avatar(lead.name, lead.photo_url, 'avatar', lead.profile_id), element('b', lead.name),
         element('span', [lead.category_kr, lead.headlines ? lead.headlines.toLocaleString('ko-KR') + '건' : ''].filter(Boolean).join(' · '), 'quiet'));
       box.append(anchor);
     }
+    hydrateAvatars(box);
   } catch {
     byId('rel-today').closest('.rel-block').hidden = true;
   }
