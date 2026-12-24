@@ -31,6 +31,7 @@ from urllib.parse import unquote, urlencode
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from textclip import clip
+from wiki_values import is_reserved, known_info
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -166,7 +167,7 @@ def parse_infobox(wikitext: str) -> dict[str, str]:
         key, value = field.split("=", 1)
         mapped = INFOBOX_KEYS.get(key.strip().lower()) or INFOBOX_KEYS.get(key.strip())
         value = strip_markup(value)
-        if mapped and value and mapped not in out:
+        if mapped and value and not is_reserved(value) and mapped not in out:
             out[mapped] = clip(value, ITEM_MAX * 2)
     return out
 
@@ -282,6 +283,12 @@ def save(found: dict[str, dict], state: dict) -> int:
         key = bucket(pid)
         path = OUT / f"{key}.json"
         touched.setdefault(key, json.loads(path.read_text(encoding="utf-8"))["people"] if path.exists() else {})
+    for people in touched.values():          # 예약값을 거르기 전에 저장된 기록도 파일을 다시 쓸 때 함께 정리한다
+        for rec in people.values():
+            if "i" in rec and (info := known_info(rec["i"])) != rec["i"]:
+                rec["i"] = info
+                if not info:
+                    del rec["i"]
     for pid, rec in found.items():
         if rec:
             touched[bucket(pid)][pid] = rec

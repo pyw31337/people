@@ -89,6 +89,7 @@ jobs:
           python3 scripts/build_public_site.py --output _site --commit "$(git rev-parse HEAD)"
           python3 scripts/validate_public_site.py _site
           python3 tests/test_statement_evidence.py
+          python3 tests/test_wiki_values.py
           python3 tests/test_wikidata_facts.py
           python3 tests/test_profile_info.py
           python3 tests/test_assembly.py
