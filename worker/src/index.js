@@ -150,7 +150,13 @@ async function accountEmail(env, token) {
     if (res.ok) {
       const body = await res.json();
       const mail = String(body?.user?.email || '').toLowerCase();
-      if (mail && (body.providers || []).includes('google') && allowed(env, mail)) email = mail;
+      /* 네이버 등으로 만든 계정에 구글을 연결한 경우 계정 이메일은 그대로이고 구글 이메일은 따로 있다(provider_emails.google).
+         허용 여부는 ‘구글이 확인한 이메일’ 기준으로 본다. */
+      const google = String(body?.provider_emails?.google || '').toLowerCase();
+      if ((body.providers || []).includes('google')) {
+        if (google && allowed(env, google)) email = google;
+        else if (mail && allowed(env, mail)) email = mail;
+      }
     }
   } catch { /* 계정 서비스 장애 시 비공개 기록은 열지 않는다 */ }
   if (accountCache.size > 200) accountCache.clear();
