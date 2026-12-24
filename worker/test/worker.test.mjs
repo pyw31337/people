@@ -37,8 +37,11 @@ globalThis.fetch = async (url, init) => {
     const t = (init.headers.Authorization || '').replace('Bearer ', '');
     const who = { goodgoodgoodgoodgoodgoodgoodgoodgoodgood: { email: 'owner@example.com', providers: ['google'] },
       passpasspasspasspasspasspasspasspasspasspass: { email: 'owner@example.com', providers: [] },
-      strangerstrangerstrangerstrangerstrangerstr: { email: 'x@example.com', providers: ['google'] } }[t];
-    return who ? new Response(JSON.stringify({ user: { email: who.email }, providers: who.providers })) : new Response('{}', { status: 401 });
+      strangerstrangerstrangerstrangerstrangerstr: { email: 'x@example.com', providers: ['google'] },
+      // 네이버 이메일 계정에 허용된 구글 계정을 연결한 경우 / 허용되지 않은 구글을 연결한 경우
+      linkedlinkedlinkedlinkedlinkedlinkedlinkedli: { email: 'me@naver.example', providers: ['naver', 'google'], pe: { google: 'owner@example.com' } },
+      otherotherotherotherotherotherotherotherothe: { email: 'owner@example.com', providers: ['google'], pe: { google: 'x@example.com' } } }[t];
+    return who ? new Response(JSON.stringify({ user: { email: who.email }, providers: who.providers, provider_emails: who.pe })) : new Response('{}', { status: 401 });
   }
   return realFetch(url, init);
 };
@@ -155,6 +158,10 @@ test('통합 계정 토큰: 구글로 확인된 허용 계정만 열린다', asy
   assert.equal((await me('goodgoodgoodgoodgoodgoodgoodgoodgoodgood')).status, 200);
   assert.equal((await me('passpasspasspasspasspasspasspasspasspasspass')).status, 401);
   assert.equal((await me('strangerstrangerstrangerstrangerstrangerstr')).status, 401);
+  // 계정 이메일은 허용 목록에 없어도, 연결된 구글 이메일이 허용 목록에 있으면 열린다.
+  assert.equal((await me('linkedlinkedlinkedlinkedlinkedlinkedlinkedli')).status, 200);
+  // 연결된 구글 이메일이 허용 목록에 없으면 계정 이메일이 허용이어도 계정 이메일 기준으로 판단한다(기존 동작).
+  assert.equal((await me('otherotherotherotherotherotherotherotherothe')).status, 200);
 });
 
 test('public stats: 원장 전체 규모만, 사람별 정보 없음', async () => {
