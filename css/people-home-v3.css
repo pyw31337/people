@@ -173,3 +173,103 @@ html[data-lets-theme="dark"] { --hs-band: #1a1e29; }
   .hs-mine, .hs-findg { grid-template-columns: minmax(0, 1fr); gap: 32px; } .hs-find { margin-top: 64px; }
 }
 @media (prefers-reduced-motion: reduce) { .hs-ph img { transition: none; } .hs-p:hover .hs-ph img { transform: none; } }
+
+/* ── 푸터 ── */
+.editorial-footer {
+  margin-top: clamp(56px, 6vw, 96px);
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 60px 0 40px;
+}
+.ef-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1.15fr 1.15fr;
+  gap: 36px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ef-brand {
+  font-size: 22px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ef-brand i { color: #3b82f6; font-style: normal; }
+.ef-mission {
+  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.65;
+  margin-top: 12px;
+  max-width: 310px;
+}
+.ef-pulse {
+  margin-top: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 12px;
+  color: #e2e8f0;
+}
+.ef-pulse .green-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34d399;
+}
+.ef-col h4 {
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  margin: 0 0 14px;
+}
+.ef-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+}
+.ef-list li a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #cbd5e1;
+  text-decoration: none;
+}
+.ef-list li a:hover { color: #ffffff; }
+.ef-list small { font-size: 12px; color: #94a3b8; }
+.ef-bottom {
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+.ef-bottom b { color: #ffffff; }
+.ef-bottom-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.ef-bottom-links a {
+  color: #cbd5e1;
+  font-weight: 600;
+  text-decoration: none;
+}
+.ef-bottom-links a:hover { color: #ffffff; text-decoration: underline; }
+@media (max-width: 1080px) { .ef-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 540px) { .ef-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }

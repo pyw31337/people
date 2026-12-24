@@ -65,6 +65,10 @@ async function runOnce(attempt) {
     assert.equal((await page.locator('#home-find-title').innerText()).replace(/[^\d]/g, ''), String(siteData.counts.profiles),
       'the total matches data/site.json');
 
+    assert.deepEqual(await page.locator('.editorial-footer').evaluate((n) => [getComputedStyle(n).backgroundColor,
+      getComputedStyle(n.querySelector('.ef-grid')).display, getComputedStyle(n.querySelector('.ef-list')).listStyleType]),
+    ['rgb(15, 23, 42)', 'grid', 'none'], 'the footer keeps its layout');
+
     /* ── 전체 메뉴와 로그인: 모든 폭, 모든 화면 ── */
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 844 });
