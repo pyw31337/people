@@ -41,6 +41,7 @@ SITE_URL = "https://pyw31337.github.io/people/"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import orgs  # noqa: E402  (기업·단체 원장 — 같은 scripts 폴더)
 import ko_labels
+import work_details  # noqa: E402
 from public_catalog import catalog_works, dart_history, verified_dart_rows
 from person_history import evidence_key, timeline
 from update_portal_spotlight import refresh as refresh_spotlight  # noqa: E402  (home band feed)
@@ -3675,6 +3676,8 @@ def build(output, commit, spotlight=True, quick=False):
         return
     _mark("works")
     works = catalog_works(load(DATA / "editorial_works.json"), catalog_snapshot, catalog_bridge, profiles, aliases, external)
+    facts_path = DATA / "evidence" / "work_facts.json"
+    work_details.enrich(works, profiles, aliases, load(facts_path) if facts_path.exists() else {}, work_details.load_bundles(DATA))
     disclosed = collections.defaultdict(list, dart_history(catalog_snapshot, catalog_bridge, profiles))
     dart_links, dart_rows, dart_review = link_dart_people(profiles)
     verified_pairs = {}

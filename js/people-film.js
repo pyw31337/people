@@ -29,6 +29,27 @@ export async function filmRecord(id) {
   return (await shards.get(name))[id] || null;
 }
 
+const plain = (text) => String(text || '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+
+/* 상세 기록이 정말 이 작품인지 확인한다. 색인은 제목 검색으로 만들어져 이름만 비슷한 다른 영화가 섞여 있다(예: ‘챔피언’ → ‘보이카’).
+   TMDB 번호를 알면 번호로, 모르면 제목이 같고 참여 인물이나 연도가 맞을 때만 쓴다. */
+export function sameFilm(work, film) {
+  if (!film) return false;
+  if (work.identifiers?.tmdb) return String(film.tmdb) === String(work.identifiers.tmdb);
+  const mine = [work.title, work.title_en].map(plain).filter(Boolean);
+  const theirs = [film.title, film.original_title].map(plain).filter(Boolean);
+  const staff = new Set([...(work.credits || []), ...(work.credited_names || [])].map((row) => plain(row.name)));
+  const names = [...(film.cast || []).map((row) => row.name), ...(film.directors || []), ...(film.writers || [])].map(plain);
+  const shared = names.filter((name) => staff.has(name)).length;
+  if (!mine.some((title) => theirs.includes(title))) {
+    return shared >= 2 && mine.some((a) => theirs.some((b) => a.length > 1 && b.length > 1 && (a.includes(b) || b.includes(a))));
+  }
+  if (shared) return true;
+  if (staff.size >= 3 && names.filter((name) => /[가-힣]/.test(name)).length >= 3) return false;
+  const year = Number(String(film.release || '').slice(0, 4));
+  return Boolean(work.year && year && Math.abs(work.year - year) <= 1);
+}
+
 export const workIdFromHref = (href) => (/work\/([a-z0-9][a-z0-9-]{0,79})\/?(?:$|[?#])/.exec(href || '') || [])[1] || '';
 
 /* 인물 페이지의 작품·크레딧 카드에 포스터를 붙인다(공용 person.js 가 제목·연도로 못 붙인 카드만). */

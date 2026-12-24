@@ -206,6 +206,10 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
     stale_movies = (day - timedelta(days=365)).isoformat()
     due = [code for code in dict.fromkeys(queue) if DIGITS.fullmatch(code)
            and movies.get(code, {}).get("checked", "") < (stale if not movies.get(code, {}).get("release_date") else stale_movies)]
+    # 한 번도 받지 않은 작품이 먼저다. 미개봉작을 30일마다 다시 받느라 새 작품이 끝없이 밀리던 문제(2026-12-24).
+    # 코드 앞 네 자리가 등록 연도이므로 최근 작품부터 받는다. 오늘의 박스오피스·새 목록은 그대로 맨 앞에 둔다.
+    first = {code: i for i, code in enumerate(queue[:len(queue) - len(filmography_queue)])}
+    due.sort(key=lambda code: (code in movies, code not in first, first.get(code, 0), -int(code[:4])))
     for code in due[:film_limit]:
         try:
             doc = kobis("movie/searchMovieInfo", key, {"movieCd": code})["movieInfoResult"]["movieInfo"]
@@ -274,7 +278,7 @@ def collect_dart(store, key, day, limit):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--film-limit", type=int, default=125)
+    parser.add_argument("--film-limit", type=int, default=600)
     parser.add_argument("--person-limit", type=int, default=24)
     parser.add_argument("--dart-limit", type=int, default=20)
     opt = parser.parse_args()

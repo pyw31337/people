@@ -8,7 +8,7 @@ const byId = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
 const WIDTH = { z1: 960, z2: 500, z3: 500, z4: 330, z5: 250, z6: 250, face: 120 };
 
-function photo(person, size, eager) {
+export function photo(person, size, eager) {
   const frame = element('span', null, 'hs-ph');
   frame.append(element('span', monogram(person.name), 'hs-ini'));
   if (person.photo) {
@@ -25,7 +25,7 @@ function photo(person, size, eager) {
 }
 
 /** 인물: 사진 · 이름 · 역할 · 관계나 생년 한 줄 */
-function person(row, size, eager) {
+export function person(row, size, eager) {
   const a = link(null, profileURL(row.id), 'hs-p ' + size);
   const text = element('span', null, 'hs-tx');
   text.append(element('b', row.name, 'hs-nm'));
@@ -58,7 +58,7 @@ function story(data, className) {
   return box;
 }
 
-function group(...nodes) {
+export function group(...nodes) {
   const box = element('div', null, nodes.shift());
   box.append(...nodes);
   return box;

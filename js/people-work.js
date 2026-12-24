@@ -1,123 +1,256 @@
-import { filmRecord } from './people-film.js';
-import { bindPullDoc, element, getJSON, link, profileURL, rollTo, skel, sourceLink, workURL } from './people-common.js';
+/* 작품 페이지. 내용은 data/works/<id>.json(scripts/work_details.py)과 컬처플로우 작품 기록에서만 온다. 있는 것만 보여 주고 빈 칸은 만들지 않는다. */
+import { filmRecord, sameFilm } from './people-film.js';
+import { bindPullDoc, element, getJSON, ldsDate, link, profileURL, skel, sourceLink, workURL } from './people-common.js';
+import { group, person } from './people-stories.js';
 
 const main = document.getElementById('main');
 const id = document.body.dataset.workId || new URLSearchParams(location.search).get('id');
 
-function listSection(title, rows, build) {
-  if (!rows.length) return;
-  const area = element('section', null, 'profile-section');
-  const list = element('ul', null, 'line-list');
-  for (const row of rows) {
-    const item = element('li');
-    item.append(...build(row));
-    list.append(item);
+const el = element;
+const HANGUL = /[가-힣]/;
+const roleText = (role) => [...new Set(String(role || '').split('·').map((part) => part.replace('시나리오(각본)', '각본').trim()).filter(Boolean))].join(' · ');
+const listed = (values) => (values || []).filter(Boolean).join(' · ');
+
+function area(title, className) {
+  const box = el('section', null, 'wv-sec ' + (className || ''));
+  if (title) box.append(el('h2', title));
+  return box;
+}
+
+function image(src, className, alt = '') {
+  const img = new Image();
+  if (className) img.className = className;
+  img.alt = alt; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer';
+  img.src = src;
+  return img;
+}
+
+function outside(text, url, className) {
+  const a = sourceLink(text, url, className);
+  if (a) { a.target = '_blank'; a.rel = 'noopener'; }
+  return a;
+}
+
+/** 이름 묶음: 프로필이 있는 사람만 잇는다 */
+function names(rows) {
+  const box = el('span');
+  rows.forEach((row, index) => {
+    if (index) box.append(' · ');
+    box.append(row.id ? link(row.name, profileURL(row.id)) : row.name);
+  });
+  return box;
+}
+
+function card(credit, character) {
+  // '기택 역 · 배우' 처럼 섞여 적힌 배역은 역할과 나눠 보여 준다
+  const parts = roleText(credit.role).split(' · ');
+  const played = parts.filter((part) => / 역$/.test(part));
+  const jobs = parts.filter((part) => !played.includes(part));
+  const url = credit.photo ? String(credit.photo).replace(/\?width=\d+$/, '') : '';
+  return { id: credit.id, name: credit.name, photo: url, role: jobs.join(' · ') || '배우',
+    note: character && HANGUL.test(character) ? character + ' 역' : played.length ? played.join(' · ') : credit.born ? credit.born + '년생' : '' };
+}
+
+function head(work, film, people) {
+  const box = el('header', null, 'wv-head');
+  const text = el('div', null, 'wv-tx');
+  text.append(link('작품', 'work.html', 'wv-up'), el('h1', work.title));
+  const other = work.title_en || (film && film.original_title !== work.title ? film.original_title : '');
+  if (other && other !== work.title) text.append(el('p', other, 'wv-en'));
+  const runtime = work.runtime || film?.runtime;
+  const genres = work.genres?.length ? work.genres : film?.genres;
+  const meta = [work.year && work.year + '년', listed(genres), listed(work.countries), runtime && Number(runtime) ? runtime + '분' : '',
+    work.production_status && work.production_status !== '개봉' ? work.production_status : ''].filter(Boolean);
+  if (meta.length) text.append(el('p', meta.join('  /  '), 'wv-meta num'));
+  const plot = film?.overview;
+  if (film?.tagline) text.append(el('p', film.tagline, 'wv-tag'));
+  if (plot) text.append(el('p', plot, 'wv-plot'));
+  if (work.intro && (!plot || !work.intro.text.startsWith(plot.slice(0, 20)))) text.append(el('p', work.intro.text, plot ? 'wv-intro' : 'wv-plot'));
+  const art = el('div', null, 'wv-art');
+  if (film?.poster) {
+    const a = el('a', null, 'wv-poster');
+    a.href = film.poster_large || film.poster; a.target = '_blank'; a.rel = 'noopener';
+    const img = image(film.poster, '', work.title + ' 포스터');
+    img.loading = 'eager';
+    a.append(img);
+    art.append(a);
+  } else {
+    // 포스터가 없으면 이 작품의 사람이 얼굴이 된다
+    // 네 명이면 둘씩 나눠, 한 명만 아래에 홀로 남지 않게 한다
+    const faces = people.filter((row) => row.photo).slice(0, people.length === 4 ? 2 : 3);
+    if (!faces.length) { box.classList.add('bare'); box.append(text); return box; }
+    const lead = faces.find((row) => row.role.includes('배우')) || faces[0];
+    const rest = faces.filter((row) => row !== lead);
+    art.classList.add('faces');
+    box.shown = faces;
+    art.append(person(lead, rest.length ? 'z2' : 'z1', true));
+    if (rest.length) art.append(group('hs-col', ...rest.map((row) => person(row, 'z4', true))));
   }
-  area.append(element('h2', title), list);
-  main.append(area);
+  box.append(art, text);
+  return box;
+}
+
+function matrix(work) {
+  const data = work.together;
+  const box = area(`이 사람들이 함께한 다른 작품 ${data.total}편`, 'wv-tg');
+  const table = el('table', null, 'hs-mx');
+  const top = el('tr'); const corner = el('th');
+  corner.append(el('span', '작품', 'sr-only'));
+  top.append(corner, ...data.people.map((row) => el('th', row.name)));
+  const thead = el('thead'); thead.append(top);
+  const body = el('tbody');
+  for (const row of data.rows) {
+    const tr = el('tr', null, data.people.length > 2 && row.with.every(Boolean) ? 'all' : '');
+    const name = el('td');
+    name.append(link(row.title, workURL(row.id)));
+    if (row.year) name.append(el('span', row.year, 'num'));
+    tr.append(name, ...row.with.map((on, i) => {
+      const cell = el('td');
+      if (on) cell.append(el('i'), el('span', data.people[i].name + ' 참여', 'sr-only'));
+      return cell;
+    }));
+    body.append(tr);
+  }
+  table.append(thead, body);
+  box.append(table);
+  return box;
+}
+
+function trailers(film) {
+  const box = area('예고편');
+  const row = el('div', null, 'wk-trailers');
+  for (const tr of film.trailers) {
+    const button = el('button', null, 'wk-trailer');
+    button.type = 'button';
+    button.setAttribute('aria-label', tr.name + ' 재생');
+    button.append(image(`https://i.ytimg.com/vi/${encodeURIComponent(tr.key)}/hqdefault.jpg`));
+    const cell = group('wv-tr', button, el('p', tr.name));
+    button.addEventListener('click', () => {
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(tr.key)}?autoplay=1&rel=0`;
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture'; frame.allowFullscreen = true; frame.title = tr.name;
+      frame.className = 'wk-frame';
+      button.replaceWith(frame);
+    }, { once: true });
+    row.append(cell);
+  }
+  box.append(row);
+  return box;
+}
+
+function rows(list) {
+  const ul = el('ul', null, 'hs-ls');
+  for (const [left, right] of list) {
+    const li = el('li');
+    li.append(left);
+    if (right) li.append(typeof right === 'string' ? el('span', right, 'num') : right);
+    ul.append(li);
+  }
+  return ul;
 }
 
 async function showWork(id) {
   if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)) throw new Error('Invalid work ID');
-  const work = await getJSON('data/works/' + encodeURIComponent(id) + '.json');
+  const [work, record] = await Promise.all([getJSON('data/works/' + encodeURIComponent(id) + '.json'), filmRecord(id).catch(() => null)]);
   if (work.id !== id) throw new Error('Work ID mismatch');
+  const film = sameFilm(work, record) ? record : null;
   document.title = work.title + ' · 렛츠피플';
-  const film = await filmRecord(id).catch(() => null);
-  main.replaceChildren(link('작품 목록', 'work.html', 'inline-link'));
-  const head = element('div', null, 'wk-head');
-  if (film?.poster) {
-    const poster = new Image();
-    poster.className = 'wk-poster';
-    poster.alt = work.title + ' 포스터';
-    poster.decoding = 'async';
-    poster.referrerPolicy = 'no-referrer';
-    poster.src = film.poster;
-    const a = element('a', null, 'wk-poster-link');
-    a.href = film.poster_large || film.poster; a.target = '_blank'; a.rel = 'noopener';
-    a.append(poster);
-    head.append(a);
+  const parts = new Map((film?.cast || []).filter((c) => c.character).map((c) => [c.name, c.character]));
+  const people = work.credits.map((credit) => card(credit, parts.get(credit.name)));
+  main.classList.add('wv');
+  const top = head(work, film, people);
+  main.replaceChildren(top);
+
+  // 머리에 이미 크게 나온 사람은 되풀이하지 않는다
+  const shown = top.shown || [];
+  const cast = people.filter((row) => !shown.includes(row));
+  if (cast.length) {
+    const box = area(shown.length ? '함께한 사람' : people.length > 1 ? '만든 사람, 나온 사람' : '이 작품의 인물');
+    const list = el('div', null, 'wv-people');
+    cast.slice(0, 12).forEach((row, index) => list.append(person(row, index < 2 && !shown.length ? 'z3' : 'z4')));
+    box.append(list);
+    if (cast.length > 12) box.append(group('wv-names', ...cast.slice(12).map((row) => link(row.name, profileURL(row.id)))));
+    main.append(box);
   }
-  const titles = element('div', null, 'wk-titles');
-  titles.append(element('h1', work.title));
-  if (work.title_en && work.title_en !== work.title) titles.append(element('p', work.title_en, 'quiet'));
-  if (film?.tagline) titles.append(element('p', '“' + film.tagline + '”', 'wk-tagline'));
-  if (film?.overview) titles.append(element('p', film.overview, 'wk-overview'));
-  head.append(titles);
-  main.append(head);
-  const facts = [
-    ['유형', work.type], ['제작연도', work.year], ['국내 개봉일', work.release_date],
-    ['장르', work.genres?.join(' · ')], ['제작국가', work.countries?.join(' · ')],
-    ['상영시간', (work.runtime || film?.runtime) && (work.runtime || film.runtime) + '분'],
-    ['감독', film?.directors?.join(' · ')], ['각본', film?.writers?.join(' · ')], ['제작상태', work.production_status]
-  ];
-  const details = element('dl', null, 'detail-list');
-  for (const [label, value] of facts) {
-    if (value) details.append(element('dt', label), element('dd', String(value)));
+  if (work.together?.rows?.length) main.append(matrix(work));
+  if (work.honours?.length) {
+    const box = area('수상과 후보');
+    box.append(rows(work.honours.map((row) => {
+      const left = el('b', row.award);
+      const right = el('span', null, 'num');
+      if (row.who.length) right.append(names(row.who), ' · ');
+      right.append(el('em', row.won ? '수상' : '후보', row.won ? 'won' : ''), row.year ? ' ' + row.year : '');
+      return [left, right];
+    })));
+    main.append(box);
   }
-  if (details.children.length) main.append(details);
-  if (film?.trailers?.length) {
-    const area = element('section', null, 'profile-section');
-    area.append(element('h2', '예고편'));
-    const row = element('div', null, 'wk-trailers');
-    for (const tr of film.trailers) {
-      const box = element('button', null, 'wk-trailer');
-      box.type = 'button';
-      box.setAttribute('aria-label', tr.name + ' 재생');
-      const thumb = new Image();
-      thumb.alt = ''; thumb.loading = 'lazy'; thumb.referrerPolicy = 'no-referrer';
-      thumb.src = `https://i.ytimg.com/vi/${encodeURIComponent(tr.key)}/hqdefault.jpg`;
-      box.append(thumb, element('span', '▶ ' + tr.name));
-      box.addEventListener('click', () => {
-        const frame = document.createElement('iframe');
-        frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(tr.key)}?autoplay=1&rel=0`;
-        frame.allow = 'autoplay; encrypted-media; picture-in-picture'; frame.allowFullscreen = true; frame.title = tr.name;
-        frame.className = 'wk-frame';
-        box.replaceWith(frame);
-      }, { once: true });
-      row.append(box);
-    }
-    area.append(row);
-    main.append(area);
+  if (work.news?.length) {
+    const box = area('이 작품을 다룬 보도');
+    box.append(rows(work.news.map((row) => [outside(row.title, row.url), listed([row.press, row.date && ldsDate(row.date, { dateOnly: true })])])
+      .filter(([a]) => a)));
+    main.append(box);
   }
-  if (film?.cast?.length) {
-    const area = element('section', null, 'profile-section');
-    area.append(element('h2', '출연진'));
-    const row = element('ul', null, 'wk-cast');
-    const known = new Map((work.credits || []).map((c) => [c.name, c]));
-    for (const c of film.cast) {
-      const li = element('li');
-      const face = element('span', null, 'wk-face');
-      if (c.photo) { const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; im.src = c.photo; face.append(im); }
-      const own = known.get(c.name);
-      li.append(face, own ? link(c.name, profileURL(own.id), 'inline-link') : element('b', c.name), element('span', c.character, 'quiet'));
-      row.append(li);
-    }
-    area.append(row);
-    main.append(area);
-  }
+  if (film?.trailers?.length) main.append(trailers(film));
   if (film?.stills?.length) {
-    const area = element('section', null, 'profile-section');
-    area.append(element('h2', '스틸컷'));
-    const row = element('div', null, 'wk-stills');
-    for (const s of film.stills) { const im = new Image(); im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; im.src = s; row.append(im); }
-    area.append(row);
-    main.append(area);
+    const box = area('스틸컷');
+    box.append(group('wk-stills', ...film.stills.map((src) => image(src))));
+    main.append(box);
   }
-  listSection('렛츠피플 인물', work.credits, row => {
-    const credit = [link(row.name, profileURL(row.id), 'inline-link'), element('span', ' · ' + row.role, 'quiet')];
-    if (row.confirmed_source) {
-      const proof = sourceLink(row.confirmed_source.title, row.confirmed_source.url);
-      if (proof) credit.push(' · ', proof);
+
+  const facts = [
+    [work.release_label || '국내 개봉일', work.release_date && ldsDate(work.release_date, { dateOnly: true })],
+    ...(work.crew || []).map((row) => [row.label, names(row.people)]),
+    ...(work.crew ? [] : [['각본', listed(film?.writers)]]),
+    ...(work.about || []).map((row) => [row.label, listed(row.values)])
+  ].filter(([, value]) => value);
+  const known = new Set(work.credits.map((row) => row.name));
+  const extra = [...work.credited_names || [], ...(film?.cast || []).map((c) => ({ name: c.name, role: '배우' }))]
+    .filter((row) => !known.has(row.name) && known.add(row.name));
+  if (facts.length || extra.length) {
+    const box = area('작품 정보');
+    if (facts.length) {
+      const dl = el('dl', null, 'wv-facts');
+      for (const [label, value] of facts) {
+        const dd = el('dd'); dd.append(value);
+        dl.append(el('dt', label), dd);
+      }
+      box.append(dl);
     }
-    return credit;
-  });
-  listSection('참여 크레딧', work.credited_names || [], row => [
-    element('span', row.name), element('span', ' · ' + row.role, 'quiet')
-  ]);
-  const refs = [{ title: work.source + ' 작품 원문', url: work.source_url }, ...(work.references || [])]
-    .map(row => sourceLink(row.title, row.url)).filter(Boolean);
-  listSection('원문', refs, ref => [ref]);
-  if (film) main.append(element('p', '줄거리·예고편·출연진·이미지는 컬처플로우가 TMDB에서 모은 자료입니다. 이 서비스는 TMDB API를 사용하지만 TMDB의 보증을 받지 않습니다.', 'quiet wk-src'));
+    const byRole = new Map();
+    for (const row of extra) {
+      const role = roleText(row.role) || '참여';
+      byRole.set(role, [...byRole.get(role) || [], row.name]);
+    }
+    if (byRole.size) {
+      const dl = el('dl', null, 'wv-facts');
+      for (const [role, list] of byRole) dl.append(el('dt', role), el('dd', listed(list)));
+      if (extra.length > 16) {
+        const more = el('details', null, 'wv-more');
+        more.append(el('summary', `참여한 사람 ${extra.length}명 더 보기`), dl);
+        box.append(more);
+      } else box.append(dl);
+    }
+    main.append(box);
+  }
+  if (work.others?.length) {
+    const box = area('이어서 볼 작품');
+    const grid = el('div', null, 'wv-others');
+    for (const row of work.others) {
+      const cell = el('div');
+      const title = el('h3');
+      title.append(link(row.name, profileURL(row.id)), el('span', `다른 작품 ${row.total}편`, 'num'));
+      cell.append(title, rows(row.works.map((item) => [link(item.title, workURL(item.id)), listed([item.role, item.year])])));
+      grid.append(cell);
+    }
+    box.append(grid);
+    main.append(box);
+  }
+  const src = el('p', null, 'hs-src');
+  src.append('ⓘ ');
+  const refs = [{ title: work.source, url: work.source_url }, ...(work.intro ? [{ title: '한국어 위키백과(CC BY-SA)', url: work.intro.url }] : []), ...(work.references || [])];
+  refs.map((row) => outside(row.title, row.url)).filter(Boolean).forEach((a, index) => src.append(index ? ' · ' : '', a));
+  if (film) src.append(' · 포스터·줄거리·예고편은 컬처플로우가 TMDB에서 모은 자료입니다. 이 서비스는 TMDB API를 사용하지만 TMDB의 보증을 받지 않습니다.');
+  main.append(src);
 }
 
 async function showCatalog() {
