@@ -13,7 +13,6 @@
   종가 캐시를 남긴다. 한도(020)나 시간 예산을 만나면 그때까지 받은 것만 저장하고 정상 종료한다.
 * 결과는 `data/capital_holdings.json`(기업별 보유 상위 6명 + 집계)로 공개한다.
 
-  OPENDART_API_KEY=... python3 scripts/collect_capital_holdings.py
   python3 scripts/collect_capital_holdings.py --probe 2       # 응답 필드 이름만 확인
   python3 scripts/collect_capital_holdings.py --no-price --limit 30
 """

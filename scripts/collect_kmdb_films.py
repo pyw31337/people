@@ -5,7 +5,6 @@
 검색 결과 영화와 한 편이라도 겹칠 때만 그 사람으로 확정하고, 확정된 사람의 다른 작품을 덧붙인다.
 키: KMDB_API_KEY (없으면 정상 종료). 저장: data/kmdb/<버킷>.json {"pid":{"f":[[제목,연도,역할]…]}}
 
-  KMDB_API_KEY=… python3 scripts/collect_kmdb_films.py --limit 400
 """
 from __future__ import annotations
 
