@@ -12,7 +12,6 @@ TMDB 인물 ID 가 하나로 확정될 때만 쓴다(동명이인 오염 방지)
 증분(RULE #76·#79): 한 번에 --limit 명(기본 500), 지명도 순, 90일 안에 확인한 사람은 건너뜀, 요청 사이 0.3초.
 네트워크·키 오류는 예외로 죽지 않고 그날 수집만 멈춘다.
 
-  TMDB_API_KEY=… python3 scripts/collect_tmdb_credits.py --limit 500
 """
 from __future__ import annotations
 
