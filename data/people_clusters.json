@@ -1,8 +1,8 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-25T08:53:55.522056+09:00",
-  "total_people": 120302,
-  "with_photo_count": 9977,
+  "generated_at": "2026-12-26T00:30:49.906377+09:00",
+  "total_people": 120310,
+  "with_photo_count": 9978,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
   "domain_breakdown": {
@@ -13,12 +13,12 @@
     "politics_policy": 18515,
     "science_nobel": 680,
     "corporate": 3342,
-    "medical_professionals": 1468,
-    "public": 47553,
+    "medical_professionals": 1474,
+    "public": 47558,
     "political": 20120,
     "sports": 2982,
-    "science": 2629,
-    "legal": 2162,
+    "science": 2631,
+    "legal": 2157,
     "business": 1031,
     "academic": 189,
     "medical": 156
@@ -28,7 +28,7 @@
   "alumni_clusters": [
     {
       "cluster": "서울대학교",
-      "count": 1381,
+      "count": 1382,
       "members": [
         {
           "id": "wd-Q16090635",
@@ -71116,7 +71116,7 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "더불어민주당",
-          "photo": ""
+          "photo": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Lee_Ki-heon_%282026%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         },
         {
           "id": "wd-Q12588313",
