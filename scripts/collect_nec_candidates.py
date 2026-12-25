@@ -9,7 +9,6 @@
        data/nec/state.json {"done":{"선거ID|종류":"YYYY-MM-DD"}}   (한 번 끝까지 받은 (선거,종류)는 다시 받지 않음 — 과거 선거는 변하지 않는다)
 키: 환경변수 DATA_GO_KR_KEY (공공데이터포털 '인증키(Decoding)'). 없으면 아무것도 하지 않고 정상 종료. 오류도 예외로 죽지 않고 그날 수집만 멈춘다(RULE #79).
 
-  DATA_GO_KR_KEY=… python3 scripts/collect_nec_candidates.py --pages 40
 """
 from __future__ import annotations
 
