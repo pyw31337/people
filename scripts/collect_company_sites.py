@@ -7,7 +7,6 @@
 저장: data/logos/sites.json {"schema":1,"sites":{회사이름:"example.co.kr"}}
       data/logos/sites_state.json {"checked":{회사이름:"YYYY-MM-DD"}}  (없어도 기록 → 90일 뒤 재확인)
 
-  OPENDART_API_KEY=... python3 scripts/collect_company_sites.py --limit 1500
 """
 from __future__ import annotations
 
