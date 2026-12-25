@@ -1,6 +1,6 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-25T00:29:19.807965+09:00",
+  "generated_at": "2026-12-25T08:53:55.522056+09:00",
   "total_people": 120302,
   "with_photo_count": 9977,
   "with_wikiquote_count": 1548,
@@ -14,11 +14,11 @@
     "science_nobel": 680,
     "corporate": 3342,
     "medical_professionals": 1468,
-    "public": 47559,
+    "public": 47553,
     "political": 20120,
     "sports": 2982,
     "science": 2629,
-    "legal": 2156,
+    "legal": 2162,
     "business": 1031,
     "academic": 189,
     "medical": 156
