@@ -1,24 +1,24 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-26T00:30:49.906377+09:00",
-  "total_people": 120310,
+  "generated_at": "2026-12-26T08:41:27.090621+09:00",
+  "total_people": 120311,
   "with_photo_count": 9978,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2761,
   "domain_breakdown": {
     "writers_screenplay": 1431,
     "showrunners_pds": 1935,
-    "culture": 14670,
+    "culture": 14671,
     "broadcasters_mcs": 1439,
     "politics_policy": 18515,
     "science_nobel": 680,
     "corporate": 3342,
     "medical_professionals": 1474,
-    "public": 47558,
+    "public": 47559,
     "political": 20120,
     "sports": 2982,
     "science": 2631,
-    "legal": 2157,
+    "legal": 2156,
     "business": 1031,
     "academic": 189,
     "medical": 156
@@ -49562,7 +49562,7 @@
     },
     {
       "cluster": "부산광역시",
-      "count": 994,
+      "count": 995,
       "members": [
         {
           "id": "wd-Q22338877",
