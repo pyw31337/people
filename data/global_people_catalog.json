@@ -1,23 +1,23 @@
 {
   "schema": "lets_people_global_catalog_v1",
-  "last_updated": "2026-12-26T08:41:27.090621+09:00",
+  "last_updated": "2026-12-26T23:44:07.063225+09:00",
   "source": "Wikidata SPARQL + wbgetentities + Elite Network + Medical DB",
-  "total_indexed_people": 120311,
-  "with_photo_count": 9978,
+  "total_indexed_people": 120312,
+  "with_photo_count": 9979,
   "domain_breakdown": {
-    "writers_screenplay": 1431,
-    "showrunners_pds": 1935,
-    "culture": 14671,
-    "broadcasters_mcs": 1439,
-    "politics_policy": 18515,
-    "science_nobel": 680,
-    "corporate": 3342,
-    "medical_professionals": 1474,
-    "public": 47559,
+    "writers_screenplay": 1447,
+    "showrunners_pds": 1949,
+    "culture": 14760,
+    "broadcasters_mcs": 1425,
+    "politics_policy": 18582,
+    "science_nobel": 675,
+    "corporate": 2891,
+    "medical_professionals": 1475,
+    "public": 47838,
     "political": 20120,
     "sports": 2982,
     "science": 2631,
-    "legal": 2156,
+    "legal": 2161,
     "business": 1031,
     "academic": 189,
     "medical": 156
@@ -5804,11 +5804,11 @@
     {
       "id": "wd-Q1253",
       "name": "반기문",
-      "category": "corporate",
-      "category_kr": "글로벌 인물",
+      "category": "politics_policy",
+      "category_kr": "정계·관료",
       "entity_type": "개인",
       "primary_org": "유엔",
-      "primary_role": "외교관",
+      "primary_role": "정치인, 외교관",
       "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Ban_Ki-moon_1-2.jpg?width=320",
       "profile_summary": "제 8대 유엔 사무총장, 대한민국 전 외교부 장관",
       "birth_date": "1944-06-13",
@@ -5817,7 +5817,12 @@
       "sitelinks": 153,
       "source_url": "https://ko.wikipedia.org/wiki/%EB%B0%98%EA%B8%B0%EB%AC%B8",
       "wikiquote_url": "https://en.wikiquote.org/wiki/Ban_Ki-moon",
-      "educations": [],
+      "educations": [
+        "서울대학교",
+        "하버드 케네디 스쿨",
+        "충주고등학교",
+        "하버드 대학교"
+      ],
       "birth_places": [
         "음성군"
       ],
@@ -5827,7 +5832,8 @@
         "Emblem of Unity",
         "우애 훈장",
         "Collar of the Spanish Order of the Civil Merit",
-        "Grand Cross 1st class of the Order of Merit of the Federal Republic of Germany"
+        "Grand Cross 1st class of the Order of Merit of the Federal Republic of Germany",
+        "Grand Star of the Decoration for Services to the Republic of Austria"
       ]
     },
     {
@@ -15987,11 +15993,11 @@
     {
       "id": "wd-Q138048",
       "name": "박근혜",
-      "category": "corporate",
-      "category_kr": "글로벌 인물",
+      "category": "politics_policy",
+      "category_kr": "정계·관료",
       "entity_type": "개인",
       "primary_org": "새누리당",
-      "primary_role": "글로벌 인물",
+      "primary_role": "정치인, 기술자",
       "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Geun-hye_presidential_portrait.png?width=320",
       "profile_summary": "대한민국의 제18대 대통령",
       "birth_date": "1952-02-02",
@@ -16003,18 +16009,27 @@
       "educations": [
         "서강대학교",
         "그르노블 알프스 대학교",
-        "서울장충초등학교"
+        "서울장충초등학교",
+        "성심여자중학교",
+        "성심여자고등학교",
+        "Joseph Fourier University"
       ],
       "birth_places": [
-        "대구광역시"
+        "대구광역시",
+        "중구"
       ],
       "family": {
+        "father": [
+          "박정희"
+        ],
         "mother": [
           "육영수"
         ]
       },
       "awards": [
+        "명예 학위",
         "Grand Cross with Collar of the Order of the Sun of Peru",
+        "무궁화대훈장",
         "Honorary Knight Grand Cross of the Order of the Bath"
       ]
     },
@@ -16681,11 +16696,11 @@
     {
       "id": "wd-Q21001",
       "name": "문재인",
-      "category": "corporate",
-      "category_kr": "글로벌 인물",
+      "category": "politics_policy",
+      "category_kr": "정계·관료",
       "entity_type": "개인",
       "primary_org": "육군특수전사령부",
-      "primary_role": "변호사",
+      "primary_role": "정치인, 변호사",
       "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/President_Moon_Jae_In.jpg?width=320",
       "profile_summary": "대한민국의 제19대 대통령",
       "birth_date": "1953-01-24",
@@ -16695,9 +16710,14 @@
       "source_url": "https://ko.wikipedia.org/wiki/%EB%AC%B8%EC%9E%AC%EC%9D%B8",
       "wikiquote_url": "https://en.wikiquote.org/wiki/Moon_Jae-in",
       "educations": [
+        "경희대학교",
+        "남항초등학교",
+        "경남중학교",
         "경남고등학교"
       ],
-      "birth_places": [],
+      "birth_places": [
+        "거제시"
+      ],
       "family": {
         "father": [
           "문용형"
@@ -16712,7 +16732,9 @@
       "awards": [
         "타임 100",
         "세계시민상",
-        "Gold Olympic Order"
+        "Decoration for Exceptional Merits",
+        "Gold Olympic Order",
+        "Knight Grand Cross of the Order of St. Olav‎"
       ]
     },
     {
@@ -17795,6 +17817,43 @@
       ]
     },
     {
+      "id": "wd-Q5646626",
+      "name": "한강",
+      "category": "writers_screenplay",
+      "category_kr": "작가·저술가",
+      "entity_type": "개인",
+      "primary_org": "서울예술대학교",
+      "primary_role": "작가, 소설가",
+      "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Han_Kang%2C_2024_Nobel_Prize_Laureate_in_Literature_%28cropped%29.jpg?width=320",
+      "profile_summary": "대한민국의 소설가, 수필가, 시인",
+      "birth_date": "1970-11-27",
+      "death_date": "",
+      "country": "대한민국",
+      "sitelinks": 102,
+      "source_url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B0%95_%28%EC%9E%91%EA%B0%80%29",
+      "wikiquote_url": "https://en.wikiquote.org/wiki/Han_Kang",
+      "educations": [
+        "연세대학교"
+      ],
+      "birth_places": [
+        "광주광역시"
+      ],
+      "family": {
+        "father": [
+          "한승원"
+        ],
+        "spouse": [
+          "홍용희"
+        ]
+      },
+      "awards": [
+        "이상문학상",
+        "국제 부커상",
+        "Premio Malaparte",
+        "Prix Médicis étranger"
+      ]
+    },
+    {
       "id": "wd-Q57311",
       "name": "후안 마누엘 산토스",
       "category": "broadcasters_mcs",
@@ -18222,11 +18281,11 @@
     {
       "id": "wd-Q14356",
       "name": "박정희",
-      "category": "corporate",
-      "category_kr": "글로벌 인물",
+      "category": "politics_policy",
+      "category_kr": "정계·관료",
       "entity_type": "개인",
       "primary_org": "더불어민주당",
-      "primary_role": "글로벌 인물",
+      "primary_role": "정치인, army officer",
       "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Chung_Hee_%28%EB%B0%95%EC%A0%95%ED%9D%AC%29_Presidential_Portrait.jpg?width=320",
       "profile_summary": "대한민국의 제5–9대 대통령 (1917–1979)",
       "birth_date": "1917-11-14",
@@ -18237,7 +18296,8 @@
       "wikiquote_url": "https://en.wikiquote.org/wiki/Park_Chung-hee",
       "educations": [
         "일본 육군사관학교",
-        "만주국 육군군관학교"
+        "만주국 육군군관학교",
+        "대한민국 육군사관학교"
       ],
       "birth_places": [
         "구미시"
@@ -18246,13 +18306,21 @@
         "father": [
           "박성빈"
         ],
+        "mother": [
+          "백남의"
+        ],
         "spouse": [
+          "김호남",
           "육영수"
         ]
       },
       "awards": [
+        "Order of the Rajamitrabhorn",
         "Order of the Crown of the Realm",
-        "Grand Star of the Decoration for Services to the Republic of Austria"
+        "Grand Cross of the Order of the Aztec Eagle",
+        "Order of Propitious Clouds",
+        "Grand Star of the Decoration for Services to the Republic of Austria",
+        "건국훈장"
       ]
     },
     {
@@ -18475,31 +18543,6 @@
         "아카데미 명예상",
         "Kennedy Center Honors",
         "아카데미상"
-      ]
-    },
-    {
-      "id": "wd-Q5646626",
-      "name": "한강",
-      "category": "writers_screenplay",
-      "category_kr": "작가·저술가",
-      "entity_type": "개인",
-      "primary_org": "대한민국",
-      "primary_role": "단편 소설가, 시인",
-      "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Han_Kang%2C_2024_Nobel_Prize_Laureate_in_Literature_%28cropped%29.jpg?width=320",
-      "profile_summary": "대한민국의 소설가, 수필가, 시인",
-      "birth_date": "1970-11-27",
-      "death_date": "",
-      "country": "대한민국",
-      "sitelinks": 100,
-      "source_url": "https://ko.wikipedia.org/wiki/%ED%95%9C%EA%B0%95_%28%EC%9E%91%EA%B0%80%29",
-      "wikiquote_url": "https://en.wikiquote.org/wiki/Han_Kang",
-      "educations": [],
-      "birth_places": [
-        "광주광역시"
-      ],
-      "family": {},
-      "awards": [
-        "국제 부커상"
       ]
     },
     {
@@ -18937,11 +18980,11 @@
     {
       "id": "wd-Q20150",
       "name": "싸이",
-      "category": "corporate",
-      "category_kr": "글로벌 인물",
+      "category": "showrunners_pds",
+      "category_kr": "연출·PD·감독",
       "entity_type": "개인",
       "primary_org": "대한민국",
-      "primary_role": "글로벌 인물",
+      "primary_role": "가수, 작곡가 겸 작사가",
       "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/PSY%28%EC%8B%B8%EC%9D%B4%29_at_2015_Summer_K-POP_Festival.jpg?width=320",
       "profile_summary": "대한민국의 래퍼, 싱어송라이터, 음악 프로듀서",
       "birth_date": "1977-12-31",
@@ -18950,13 +18993,20 @@
       "sitelinks": 99,
       "source_url": "https://ko.wikipedia.org/wiki/%EC%8B%B8%EC%9D%B4",
       "wikiquote_url": "https://en.wikiquote.org/wiki/Psy",
-      "educations": [],
+      "educations": [
+        "보스턴 대학교",
+        "버클리 음악 대학"
+      ],
       "birth_places": [
         "강남구"
       ],
       "family": {},
       "awards": [
-        "실버 재생 버튼"
+        "실버 재생 버튼",
+        "금 재생 버튼",
+        "Diamond Play Button",
+        "QQ Music Awards",
+        "NRJ Music Award for International Song of the Year"
       ]
     },
     {
@@ -20331,11 +20381,11 @@
     {
       "id": "wd-Q45785",
       "name": "김대중",
-      "category": "broadcasters_mcs",
-      "category_kr": "언론·방송인",
+      "category": "politics_policy",
+      "category_kr": "정계·관료",
       "entity_type": "개인",
       "primary_org": "케임브리지 대학교",
-      "primary_role": "언론인",
+      "primary_role": "정치인, 언론인",
       "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Dae-jung_presidential_portrait.jpg?width=320",
       "profile_summary": "대한민국의 제15대 대통령 (1924–2009)",
       "birth_date": "1924-01-06",
@@ -20345,22 +20395,28 @@
       "source_url": "https://ko.wikipedia.org/wiki/%EA%B9%80%EB%8C%80%EC%A4%91",
       "wikiquote_url": "https://en.wikiquote.org/wiki/Kim_Dae-jung",
       "educations": [
+        "하의초등학교",
         "목포북교초등학교"
       ],
-      "birth_places": [],
+      "birth_places": [
+        "하의도"
+      ],
       "family": {
         "father": [
           "김운식"
         ],
         "spouse": [
-          "차용애"
+          "차용애",
+          "이희호"
         ]
       },
       "awards": [
+        "노벨 평화상",
         "Knight Grand Cross of the Order of the Bath",
         "Knight Grand Cross of the Order of St Michael and St George",
         "라프토 기념상",
-        "Bruno Kreisky Award for Services to Human Rights"
+        "Bruno Kreisky Award for Services to Human Rights",
+        "필라델피아 자유의 메달"
       ]
     },
     {
@@ -25132,20 +25188,22 @@
     {
       "id": "wd-Q171684",
       "name": "이승만",
-      "category": "broadcasters_mcs",
-      "category_kr": "언론·방송인",
+      "category": "politics_policy",
+      "category_kr": "정계·관료",
       "entity_type": "개인",
-      "primary_org": "대한민국",
-      "primary_role": "언론인",
+      "primary_org": "조선, 대한제국, 대한민국 임시정부",
+      "primary_role": "정치인, 언론인",
       "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Rhee_Syng-Man_in_1948.jpg?width=320",
       "profile_summary": "대한민국의 제1·2·3대 대통령, 독립운동가, 교육가 (1875–1965)",
       "birth_date": "1875-03-26",
       "death_date": "1965-07-19",
-      "country": "대한민국",
+      "country": "조선, 대한제국, 대한민국 임시정부",
       "sitelinks": 88,
       "source_url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EC%8A%B9%EB%A7%8C",
       "wikiquote_url": "https://en.wikiquote.org/wiki/Syngman_Rhee",
       "educations": [
+        "조지 워싱턴 대학교",
+        "하버드 대학교",
         "프린스턴 대학교"
       ],
       "birth_places": [
@@ -25153,11 +25211,21 @@
         "평산군"
       ],
       "family": {
+        "father": [
+          "이경선"
+        ],
         "spouse": [
+          "박승선",
           "프란체스카 도너"
         ]
       },
-      "awards": []
+      "awards": [
+        "무궁화대훈장",
+        "건국훈장",
+        "국민훈장",
+        "독일연방공화국 공로장",
+        "Order of Sikatuna"
+      ]
     },
     {
       "id": "wd-Q7177",
@@ -26152,23 +26220,28 @@
     {
       "id": "wd-Q14345",
       "name": "노무현",
-      "category": "corporate",
-      "category_kr": "글로벌 인물",
+      "category": "politics_policy",
+      "category_kr": "정계·관료",
       "entity_type": "개인",
       "primary_org": "새정치국민회의",
-      "primary_role": "판사, 변호사",
+      "primary_role": "판사, 정치인",
       "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Roh_Moo-hyun_presidential_portrait.jpg?width=320",
       "profile_summary": "대한민국의 제16대 대통령 (1946–2009)",
       "birth_date": "1946-09-01",
       "death_date": "2009-05-23",
-      "country": "대한민국 제3공화국",
+      "country": "대한민국 제1공화국, 대한민국 제2공화국, 대한민국 제3공화국",
       "sitelinks": 86,
       "source_url": "https://ko.wikipedia.org/wiki/%EB%85%B8%EB%AC%B4%ED%98%84",
       "wikiquote_url": "https://en.wikiquote.org/wiki/Roh_Moo-hyun",
       "educations": [
-        "진영대창초등학교"
+        "진영대창초등학교",
+        "진영중학교",
+        "개성고등학교"
       ],
-      "birth_places": [],
+      "birth_places": [
+        "봉하마을",
+        "부산광역시"
+      ],
       "family": {
         "father": [
           "노판석"
@@ -26180,8 +26253,10 @@
       "awards": [
         "Knight Grand Cross of the Order of the Bath",
         "Order of the White Eagle (Third Polish Republic)",
+        "무궁화대훈장",
         "Knight of the Order of the Elephant",
-        "Collar of the Spanish Order of the Civil Merit"
+        "Collar of the Spanish Order of the Civil Merit",
+        "백수리 훈장 (폴란드)"
       ]
     },
     {
@@ -30299,6 +30374,35 @@
       ]
     },
     {
+      "id": "wd-Q439722",
+      "name": "손흥민",
+      "category": "public",
+      "category_kr": "사회·공공",
+      "entity_type": "개인",
+      "primary_org": "대한민국",
+      "primary_role": "축구 선수",
+      "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Son_Heung-min_NYCFC_v_LAFC_17_October_2026-057.jpg?width=320",
+      "profile_summary": "대한민국의 남자 축구 선수",
+      "birth_date": "1992-07-08",
+      "death_date": "",
+      "country": "대한민국",
+      "sitelinks": 80,
+      "source_url": "https://ko.wikipedia.org/wiki/%EC%86%90%ED%9D%A5%EB%AF%BC",
+      "wikiquote_url": "https://en.wikiquote.org/wiki/Son_Heung-min",
+      "educations": [
+        "동북고등학교"
+      ],
+      "birth_places": [
+        "춘천시"
+      ],
+      "family": {
+        "father": [
+          "손웅정"
+        ]
+      },
+      "awards": []
+    },
+    {
       "id": "wd-Q159347",
       "name": "스티브 매퀸",
       "category": "culture",
@@ -31250,29 +31354,6 @@
         "MTV Movie Award for Best Comedic Performance",
         "Toronto Film Critics Association Award for Best Actor"
       ]
-    },
-    {
-      "id": "wd-Q439722",
-      "name": "손흥민",
-      "category": "corporate",
-      "category_kr": "글로벌 인물",
-      "entity_type": "개인",
-      "primary_org": "글로벌",
-      "primary_role": "축구 선수",
-      "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/BFA_2023_-2_Heung-Min_Son_%28cropped%29.jpg?width=320",
-      "profile_summary": "대한민국의 남자 축구 선수",
-      "birth_date": "1992-07-08",
-      "death_date": "",
-      "country": "",
-      "sitelinks": 79,
-      "source_url": "https://ko.wikipedia.org/wiki/%EC%86%90%ED%9D%A5%EB%AF%BC",
-      "wikiquote_url": "https://en.wikiquote.org/wiki/Son_Heung-min",
-      "educations": [],
-      "birth_places": [
-        "춘천시"
-      ],
-      "family": {},
-      "awards": []
     },
     {
       "id": "wd-Q166635",
@@ -32646,11 +32727,11 @@
     {
       "id": "wd-Q14342",
       "name": "이명박",
-      "category": "corporate",
-      "category_kr": "글로벌 인물",
+      "category": "politics_policy",
+      "category_kr": "정계·관료",
       "entity_type": "개인",
       "primary_org": "신한국당",
-      "primary_role": "사업가",
+      "primary_role": "정치인, 사업가",
       "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Myung-bak_presidential_portrait.jpg?width=320",
       "profile_summary": "대한민국의 제17대 대통령",
       "birth_date": "1941-12-19",
@@ -32659,19 +32740,28 @@
       "sitelinks": 78,
       "source_url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%AA%85%EB%B0%95",
       "wikiquote_url": "https://en.wikiquote.org/wiki/Lee_Myung-bak",
-      "educations": [],
+      "educations": [
+        "고려대학교",
+        "조지 워싱턴 대학교"
+      ],
       "birth_places": [
-        "가미촌",
-        "오사카부"
+        "가미촌"
       ],
       "family": {
+        "father": [
+          "이충우"
+        ],
         "spouse": [
           "김윤옥"
         ]
       },
       "awards": [
         "Royal Order of the Seraphim",
-        "Knight of the Order of the Elephant"
+        "무궁화대훈장",
+        "Order of the Golden Eagle",
+        "Knight Grand Cross with Collar of the Order of Merit of the Italian Republic",
+        "Knight of the Order of the Elephant",
+        "Order of Zayed"
       ]
     },
     {
@@ -32681,7 +32771,7 @@
       "category_kr": "문화·예술",
       "entity_type": "개인",
       "primary_org": "대한민국",
-      "primary_role": "영화 배우, recording artist",
+      "primary_role": "모델, 영화 배우",
       "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/TIFF-2026-THE-ASSASSINS-LEE-MIN-HO-02.png?width=320",
       "profile_summary": "한국의 배우, 가수이자 모델",
       "birth_date": "1987-06-22",
@@ -32691,7 +32781,10 @@
       "source_url": "https://ko.wikipedia.org/wiki/%EC%9D%B4%EB%AF%BC%ED%98%B8_%281987%EB%85%84%29",
       "wikiquote_url": "",
       "educations": [
-        "건국대학교"
+        "건국대학교",
+        "당곡고등학교",
+        "반포중학교",
+        "서울남성초등학교"
       ],
       "birth_places": [
         "서울특별시",
