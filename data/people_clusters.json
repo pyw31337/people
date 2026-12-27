@@ -1,6 +1,6 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-27T08:22:17.979442+09:00",
+  "generated_at": "2026-12-28T00:08:23.482559+09:00",
   "total_people": 120313,
   "with_photo_count": 9979,
   "with_wikiquote_count": 1548,
@@ -14,11 +14,11 @@
     "science_nobel": 675,
     "corporate": 2887,
     "medical_professionals": 1475,
-    "public": 47844,
+    "public": 47846,
     "political": 20120,
     "sports": 2983,
     "science": 2631,
-    "legal": 2158,
+    "legal": 2156,
     "business": 1031,
     "academic": 189,
     "medical": 156
@@ -31258,7 +31258,7 @@
           "id": "wd-Q486028",
           "name": "이상",
           "category": "writers_screenplay",
-          "role": "작가",
+          "role": "작가, 시인",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Leesang.jpg?width=320"
         },
