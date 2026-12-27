@@ -858,5 +858,54 @@
       "cross_checked_work_credits": 0,
       "profile_filmography_entries": 207
     }
+  },
+  "2026-12-27": {
+    "measured_at": "2026-12-27T19:47:57.959237+09:00",
+    "input_commit": "de8c8f077f8a992d06260cccacd3abb4940819ec",
+    "counts": {
+      "profiles": 65418,
+      "works": 5667,
+      "timeline_people": 6454,
+      "timeline_records": 25579,
+      "median_records": 1.0,
+      "people_with_ten_records": 535,
+      "cross_checked": 11,
+      "newsboard_profiles_checked": 2003,
+      "newsboard_profiles_with_reports": 508,
+      "newsboard_archive_reports": 4270,
+      "newsboard_profiles_pending_review": 0,
+      "films": 4528,
+      "works_with_imdb_id": 2219,
+      "works_with_wikidata_id": 3085,
+      "filmographies": 506,
+      "executive_records": 1782,
+      "linked_executive_records": 373,
+      "linked_work_credits": 8792,
+      "cross_checked_work_credits": 6,
+      "profile_filmography_entries": 8791
+    },
+    "previous_date": "2026-12-26",
+    "change": {
+      "profiles": 2,
+      "works": 167,
+      "timeline_people": 176,
+      "timeline_records": 1059,
+      "median_records": 0.0,
+      "people_with_ten_records": 23,
+      "cross_checked": 0,
+      "newsboard_profiles_checked": 0,
+      "newsboard_profiles_with_reports": 0,
+      "newsboard_archive_reports": 0,
+      "newsboard_profiles_pending_review": 0,
+      "films": 582,
+      "works_with_imdb_id": 0,
+      "works_with_wikidata_id": 0,
+      "filmographies": 14,
+      "executive_records": 0,
+      "linked_executive_records": 0,
+      "linked_work_credits": 325,
+      "cross_checked_work_credits": 0,
+      "profile_filmography_entries": 325
+    }
   }
 }
