@@ -83,6 +83,14 @@ async function audit(env, email, action, target) {
 /* ── Sign-in ─────────────────────────────────────────── */
 
 const allowed = (env, email) => String(env.ALLOWED_EMAILS || '').toLowerCase().split(',').map((s) => s.trim()).filter(Boolean).includes(email);
+/* 공개 저장소에 이메일을 적지 않고 허용 계정을 더할 때 쓴다. ALLOWED_EMAIL_SHA256 에 소문자 이메일의 SHA-256 해시를 쉼표로 이어 적는다. */
+async function allowedByHash(env, email) {
+  const hashes = String(env.ALLOWED_EMAIL_SHA256 || '').toLowerCase().split(',').map((s) => s.trim()).filter(Boolean);
+  if (!hashes.length || !email) return false;
+  const digest = await crypto.subtle.digest('SHA-256', enc.encode(email));
+  const hex = [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  return hashes.includes(hex);
+}
 
 async function authStart(env, url) {
   if (!env.GOOGLE_CLIENT_ID) return J(env, new Request(url), { error: 'unavailable' }, 503);
@@ -158,8 +166,8 @@ async function accountEmail(env, token) {
       for (const provider of PROVEN_PROVIDERS) {
         if (!providers.includes(provider)) continue;
         const proven = String(body?.provider_emails?.[provider] || '').toLowerCase();
-        if (proven && allowed(env, proven)) { email = proven; break; }
-        if (mail && allowed(env, mail)) { email = mail; break; }
+        if (proven && (allowed(env, proven) || await allowedByHash(env, proven))) { email = proven; break; }
+        if (mail && (allowed(env, mail) || await allowedByHash(env, mail))) { email = mail; break; }
       }
     }
   } catch { /* 계정 서비스 장애 시 비공개 기록은 열지 않는다 */ }

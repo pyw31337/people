@@ -109,6 +109,7 @@ git push --force --mirror
 ## 접근 관리
 
 - **허용 계정 추가·삭제**: `ALLOWED_EMAILS`를 다시 넣습니다. 목록에서 빠진 계정은 기존 세션도 즉시 막힙니다.
+  비밀값을 바꾸지 않고 허용 계정을 더하려면 `worker/wrangler.toml` 의 `[vars] ALLOWED_EMAIL_SHA256` 에 소문자 이메일의 SHA-256 해시를 쉼표로 이어 적습니다(공개 저장소에 이메일을 적지 않기 위함 · 간편 로그인으로 이메일이 확인된 계정에만 적용).
 - **감사 기록**: 로그인, 거부된 로그인, 비공개 프로필 열람은 D1 `audit` 테이블에 남습니다.
   `npx wrangler@4.20.0 d1 execute lets-people-private --remote --command "SELECT * FROM audit ORDER BY at DESC LIMIT 50"`
 - **세션**: 30일 동안 유효하고, 이 브라우저의 localStorage에만 저장됩니다. 로그아웃하면 서버에서도 지웁니다.
