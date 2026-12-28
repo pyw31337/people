@@ -1,4 +1,4 @@
-// Let's People private API — Let's People-only accounts (Google sign-in + allowlist) and
+// Let's People private API — Let's People-only accounts (Google/Naver sign-in + allowlist) and
 // private-tier facts (assets, crime, tax, non-public family, personal notes).
 // Facts and notes are AES-256-GCM encrypted at rest with DATA_KEY; nothing here is public.
 
@@ -138,8 +138,9 @@ async function authCallback(env, url) {
 }
 
 const accountCache = new Map();
-/* 통합 계정(렛츠 계정) 토큰: 구글로 연결·확인된 계정의 이메일이 허용 목록에 있을 때만 인정한다.
-   이메일·비밀번호만으로 만든 계정은 이메일 소유가 확인되지 않아 제외한다. */
+/* 통합 계정(렛츠 계정) 토큰: 구글·네이버처럼 이메일 소유가 확인된 간편 로그인으로 연결된 계정의 이메일이
+   허용 목록에 있을 때만 인정한다. 이메일·비밀번호만으로 만든 계정은 이메일 소유가 확인되지 않아 제외한다. */
+const PROVEN_PROVIDERS = ['google', 'naver'];
 async function accountEmail(env, token) {
   const hit = accountCache.get(token);
   if (hit && hit.exp > now()) return hit.email;
@@ -150,12 +151,15 @@ async function accountEmail(env, token) {
     if (res.ok) {
       const body = await res.json();
       const mail = String(body?.user?.email || '').toLowerCase();
-      /* 네이버 등으로 만든 계정에 구글을 연결한 경우 계정 이메일은 그대로이고 구글 이메일은 따로 있다(provider_emails.google).
-         허용 여부는 ‘구글이 확인한 이메일’ 기준으로 본다. */
-      const google = String(body?.provider_emails?.google || '').toLowerCase();
-      if ((body.providers || []).includes('google')) {
-        if (google && allowed(env, google)) email = google;
-        else if (mail && allowed(env, mail)) email = mail;
+      const providers = body?.providers || [];
+      /* 네이버로 만든 계정에 구글을 연결한 경우처럼 계정 이메일과 연결한 간편 로그인 이메일이 다를 수 있다(provider_emails).
+         허용 여부는 연결된 간편 로그인이 확인한 이메일을 먼저 보고, 없으면 계정 이메일을 본다.
+         이메일·비밀번호만으로 만든 계정(providers 가 비어 있음)은 소유가 확인되지 않아 열지 않는다. */
+      for (const provider of PROVEN_PROVIDERS) {
+        if (!providers.includes(provider)) continue;
+        const proven = String(body?.provider_emails?.[provider] || '').toLowerCase();
+        if (proven && allowed(env, proven)) { email = proven; break; }
+        if (mail && allowed(env, mail)) { email = mail; break; }
       }
     }
   } catch { /* 계정 서비스 장애 시 비공개 기록은 열지 않는다 */ }
