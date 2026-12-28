@@ -302,7 +302,7 @@ html[data-lets-theme="dark"] { --hs-band: #1a1e29; }
 @media (max-width: 540px) { .ef-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 
 /* ── 작품 페이지(work.html) ── */
-.work-page.wv { max-width: none; word-break: keep-all; letter-spacing: -.01em; color: var(--c-ink-1); }
+.work-page.wv { max-width: var(--max, 1320px); word-break: keep-all; letter-spacing: -.01em; color: var(--c-ink-1); }
 .wv-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 20px; }
 .wv-head.bare { grid-template-columns: minmax(0, 1fr); }
 .wv-poster { display: block; width: 300px; overflow: hidden; border-radius: 10px; background: var(--c-sunken-2); }
