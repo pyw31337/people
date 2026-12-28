@@ -24,7 +24,7 @@
     if (!window.NB_BUNDLE && canonicalPeopleId && B?.id === id) try {
       const PL = (await loadOwner(`https://pyw31337.github.io/people/data/p/x/${String(await shard(id, 256)).padStart(3, '0')}.json`))[id];
       if (PL?.id === canonicalPeopleId) {
-        for (const k of ['n', 'k', 'o', 'd', 'b', 'dd', 'bp', 'src', 'ph', 'L', 'rel', 'car', 'wk']) {
+        for (const k of ['n', 'k', 'o', 'd', 'b', 'dd', 'bp', 'bps', 'nat', 'aka', 'ag', 'memof', 'sportPos', 'src', 'ph', 'L', 'rel', 'car', 'wk']) {
           const v = PL[k];
           if (v == null || v === '') continue;
           if (k === 'src') B.src = { ...(B.src || {}), ...v };
@@ -701,7 +701,7 @@
   const line = [B.k ? gl('kind:' + B.k, B.k) : '', ...((B.rt || []).map((tag) => '<b class="role-tag">' + tag + '</b>')), party ? (Pj ? gl('g:party:' + Pj.party, Pj.party) : gl(party[3], party[0])) : '', occ.length ? glist(occ) : ''].filter(Boolean).join('<i class="sep">·</i>');
   const birth = B.bd ? NB.ymd(B.bd) : B.b ? B.b + '년' : '';
   const facts = [
-    birth && ['출생', `${birth}${B.bp ? `<small>${gl('g:region:' + B.bp, B.bp)}</small>` : ''}`, 'calendar'],
+    birth && ['출생', birth, 'calendar'],     (B.bps?.length || B.bp) && ['출생지', [...new Set(B.bps?.length ? B.bps : [B.bp])].map((place) => gl('g:region:' + place, place)).join(' · '), 'map-pin'],     B.nat?.length && ['국적', B.nat.map((name) => esc(name)).join(' · '), 'world'],     B.aka?.length && ['별칭', B.aka.map((name) => esc(name)).join(' · '), 'id-badge'],     B.ag?.length && ['소속사', B.ag.map((name) => esc(name)).join(' · '), 'building'],     B.memof?.length && ['소속 단체', B.memof.map((name) => esc(name)).join(' · '), 'building'],     B.sportPos?.length && ['포지션', B.sportPos.map((name) => esc(name)).join(' · '), 'award'],
     B.dd && ['사망', B.dd + '년', 'calendar'],
     car.edu?.length && ['학력', glist(car.edu, 3), 'school'],
     (car.team || car.emp || car.mem || car.label) && ['소속', glist((car.team || car.emp || car.mem || car.label).slice(-3)), 'building'],
@@ -709,7 +709,7 @@
     Pj && ['국회', `제${Pj.ages.join('·')}대 · ${gl('g:region:' + Pj.district, Pj.district)}`, 'building-bank'],
   ].filter(Boolean);
   const S = B.src || {};
-  const chips = [peopleSource && [peopleSource, 'user', '렛츠피플'], S.wiki && [S.wiki, 'brand-wikipedia', '위키백과'], S.wd && [S.wd, 'world', '위키데이터'], S.pol && [S.pol, 'building-bank', '열린국회정보'], S.site && [S.site, 'link', '공식 사이트']].filter(Boolean);
+  const chips = [peopleSource && [peopleSource, 'user', '렛츠피플'], S.wiki && [S.wiki, 'brand-wikipedia', '위키백과'], S.wd && [S.wd, 'world', '위키데이터'], S.pol && [S.pol, 'building-bank', '열린국회정보'], S.site && [S.site, 'link', '공식 사이트'], S.quote && [S.quote, 'link', '위키인용집']].filter(Boolean);
   const phW = ph ? Math.min(300, Math.round((ph.w || 300) / 2)) : 0;
   const head = `<section class="hero">
     <div>
@@ -942,7 +942,7 @@
     const name = `<b>${esc(x.label)}</b>`;
     return `<li class="reg-i"${tip}><span class="reg-d">${esc(x.d ? x.period : '기간 미상')}${x.note ? ` <small>${esc(x.note)}</small>` : ''}</span>${x.href ? `<a class="lk" href="${esc(x.href)}">${name}</a>` : name}<span class="reg-g">${esc(x.sources.map(shortSrc).join('·'))}</span></li>`;
   };
-  const careerBlock = (title, icon, list, first = 12) => list.length && `<div class="reg"><h3 class="sub-t">${ic(icon)}${title} <small>${list.length}건</small></h3><ul class="reg-l">${list.slice(0, first).map(careerRow).join('')}</ul>${
+  const careerBlock = (title, icon, list, first = 30) => list.length && `<div class="reg"><h3 class="sub-t">${ic(icon)}${title} <small>${list.length}건</small></h3><ul class="reg-l">${list.slice(0, first).map(careerRow).join('')}</ul>${
     list.length > first ? NB.exp(title + ' 더 보기', (list.length - first) + '건', `<ul class="reg-l">${list.slice(first).map(careerRow).join('')}</ul>`) : ''}</div>`;
   const x0 = label => (String(label).match(/《([^》(]+)/) || [])[1] || label;
   const kinds = { edu: ['학력'], org: ['소속사', '소속 단체', '소속 팀', '음반사', '레이블'] };
@@ -951,7 +951,7 @@
     careerBlock('직책·경력', 'briefcase', mergedCareers.filter(x => !kinds.edu.includes(x.kind) && !kinds.org.includes(x.kind))),
     careerBlock('학력', 'school', mergedCareers.filter(x => kinds.edu.includes(x.kind))),
     careerBlock('소속', 'building', mergedCareers.filter(x => kinds.org.includes(x.kind))),
-    careerBlock('저서·그 밖의 작품', 'book', books, 6),
+    careerBlock('저서·그 밖의 작품', 'book', books, 30),
     awardList.length && `<div class="reg"><h3 class="sub-t">${ic('trophy')}수상 <small>${awardList.length}건</small></h3><ul class="reg-l">${awardList.map(x => `<li class="reg-i"${x.tip ? ` data-tip="${esc(x.tip)}"` : ''}><span class="reg-d">${x.year || '연도 미상'}</span>${x.href ? `<a class="lk" href="${href.g(x.href)}"><b>${esc(x.label)}</b></a>` : `<b>${esc(x.label)}</b>`}</li>`).join('')}</ul></div>`,
   ].filter(Boolean).join('');
   if (rows.length || regBlock || timeline.length || book.intro) {
@@ -1322,7 +1322,7 @@
       return /^https?:$/.test(link.protocol) ? link.href : '';
     } catch (e) { return ''; }
   };
-  const renderWorks = posters => works.map(work => {
+  const renderWorks = (list, posters) => list.map(work => {
     const match = posters.get(workKey(work.t, work.y)) || (work.y ? null : posters.get('t:' + titleKey(work.t)));
     const link = workURL(work.u) || workURL(match?.link, cultureBase);
     const poster = workURL(match?.poster, cultureBase) || workURL(match?.poster_remote, cultureBase);
@@ -1334,7 +1334,7 @@
     return link ? `<a class="wk-card" href="${esc(link)}"${new URL(link).host === location.host ? '' : ' target="_blank" rel="noopener"'}>${body}</a>` : `<div class="wk-card">${body}</div>`;
   }).join('');
   if (works.length) {
-    add('s-works', '작품·크레딧', 'movie', works.length + '건', `<div class="wk-grid" id="work-credits">${renderWorks(new Map())}</div><p class="wk-src">ⓘ ${esc([...new Set(['영화진흥위원회 KOBIS', ...(B.wkSrc || [])])].join(' · '))} · 포스터 컬처플로우</p>`);
+    add('s-works', '작품·크레딧', 'movie', works.length + '건', `<div class="wk-grid" id="work-credits">${renderWorks(works.slice(0, 30), new Map())}</div>${works.length > 30 ? NB.exp('작품·크레딧 더 보기', (works.length - 30) + '건', `<div class="wk-grid" id="work-credits-more">${renderWorks(works.slice(30), new Map())}</div>`) : ''}<p class="wk-src">ⓘ ${esc([...new Set(['영화진흥위원회 KOBIS', ...(B.wkSrc || [])])].join(' · '))} · 포스터 컬처플로우</p>`);
   }
   if (news.length) add('s-news', '기록 타임라인', 'history', pool.length ? num(pool.length) + '건' : '', '<span id="s-timeline"></span>' + news.join(''));
 
@@ -1450,7 +1450,7 @@
         const tk = titleKey(work.title);
         if (yearless.has(tk)) put('t:' + tk, work);   // 연도 없는 크레딧은 제목이 하나로 정해질 때만 연결
       }
-      if ([...posters.values()].some(Boolean)) { workCards.innerHTML = renderWorks(posters); if (window.PeopleMotion) window.PeopleMotion.refreshBlur(workCards); }
+      if ([...posters.values()].some(Boolean)) { workCards.innerHTML = renderWorks(works.slice(0, 30), posters); const moreCards = document.getElementById('work-credits-more'); if (moreCards) moreCards.innerHTML = renderWorks(works.slice(30), posters); if (window.PeopleMotion) window.PeopleMotion.refreshBlur(workCards); }
     }).catch(() => { /* 확인된 인물 크레딧은 포스터 없이 유지한다. */ });
   }
   /* 장기 기록이 없는 인물은 모아 둔 보도를 바로 불러와 타임라인을 채운다 */
