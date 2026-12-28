@@ -1809,7 +1809,7 @@ def merge_assembly_members(profiles, aliases, editorial, official_history):
     return redirects
 
 
-def apply_identity_corrections(profiles); print(f"future/invalid profile dates cleared: {dv.sanitize_profile_dates(profiles):,}", flush=True):
+def apply_identity_corrections(profiles):
     """data/identity_corrections.json의 QID 단위 필드 바로잡기를 적용한다.
 
     모든 수집·병합 단계가 끝난 뒤에 적용하므로 원장·사실 파일이 다시 잘못된
