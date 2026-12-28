@@ -911,8 +911,8 @@ def apply_tmdb(profiles):
             have = {w.get("title") for w in profile.get("notable_works", [])}
             extra = [{"title": c[0], **({"year": c[1]} if c[1] else {}), "role": c[2]} for c in rec.get("c", []) if c[0] not in have]
             if extra:
-                profile["notable_works"] = (profile.get("notable_works") or []) + extra[:12]
-            profile["tmdb_id"] = rec["id"]
+                profile["notable_works"] = (profile.get("notable_works") or []) + extra[:30]
+            profile["birth_places"] = profile.get("birth_places") or ([str(rec["p"])[:60]] if rec.get("p") else []); profile["tmdb_id"] = rec["id"]  # TMDB 출생지(p) 복원: 기존 출생지가 없을 때만 채운다
     return merged
 
 
