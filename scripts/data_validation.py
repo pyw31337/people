@@ -142,3 +142,58 @@ def plan_cleanup(rows, keep=(), protected=(), today=None):
                 if pid != target and pid not in keep:
                     merges[pid] = target
     return {"merges": merges, "blocked": blocked, "date_fixes": date_fixes, "residual": residual}
+
+
+def sanitize_profile_dates(profiles, today=None):
+    """공개 프로필의 미래·형식 오류 생년/사망 날짜를 비운다(추정 금지)."""
+    cleared = 0
+    for profile in profiles.values():
+        for field in ("birth_date", "death_date"):
+            if profile.get(field) and not valid_date(profile[field], today):
+                profile.pop(field, None)
+                cleared += 1
+        birth, death = date_year(profile.get("birth_date")), date_year(profile.get("death_date"))
+        if birth and death and death < birth:
+            profile.pop("death_date", None)
+            cleared += 1
+    return cleared
+
+
+def merge_canonical_duplicates(profiles, raw_profiles, editorial, official_history=None):
+    """빌드 단계 canonical 병합: 원장의 전체 생년월일로 같은 사람을 합친다.
+
+    원장 압축 뒤에도 다른 원천(국회·공식 명부)에서 새로 생긴 중복이 남을 수
+    있어, 공개 직전에도 같은 규칙(plan_cleanup)으로 한 번 더 합친다.
+    """
+    rows = {}
+    for pid, profile in profiles.items():
+        raw = raw_profiles.get(pid) or {}
+        rows[pid] = {"name": profile.get("name"), "description": profile.get("description"),
+                     "birth_date": raw.get("birth_date") or profile.get("birth_date"),
+                     "death_date": raw.get("death_date") or profile.get("death_date")}
+    plan = plan_cleanup(rows, keep=set(editorial))
+    redirects = {}
+    for pid, target in plan["merges"].items():
+        if pid not in profiles or target not in profiles:
+            continue
+        base, other = profiles[target], profiles.pop(pid)
+        for key, value in other.items():
+            if key in ("id", "name", "category", "category_kr") or value in (None, "", [], {}):
+                continue
+            if isinstance(value, list):
+                seen = {str(item) for item in base.get(key) or []}
+                merged = [*(base.get(key) or []), *[item for item in value if str(item) not in seen]]
+                base[key] = merged[:8] if key in ("educations", "birth_places", "awards", "occupations", "aliases") else merged
+            elif key == "family" and isinstance(value, dict):
+                family = dict(base.get("family") or {})
+                for relation, names in value.items():
+                    if isinstance(names, list):
+                        family[relation] = list(dict.fromkeys([*(family.get(relation) or []), *names]))
+                if family:
+                    base["family"] = family
+            elif not base.get(key):
+                base[key] = value
+        if official_history is not None and pid in official_history:
+            official_history[target].extend(official_history.pop(pid))
+        redirects[pid] = target
+    return redirects
