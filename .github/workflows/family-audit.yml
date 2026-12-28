@@ -2,8 +2,6 @@ name: family-audit
 
 on:
   workflow_dispatch:
-  push:
-    branches: ["fix/family-spouse-fragments"]
 
 permissions:
   contents: read
