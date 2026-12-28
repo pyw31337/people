@@ -19,3 +19,5 @@ data/nec_criminal_records.json
 data/crime_disclosures.json
 data/_portrait_store/
 data/_comment_backfill/
+data/private_coverage.json
+data/official_private_rows.json
