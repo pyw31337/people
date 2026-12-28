@@ -2257,12 +2257,12 @@ def person_bundle(person, photos=None):
         "id": person["id"], "n": person.get("name"), "k": person.get("category_kr"), "rt": person.get("role_tags") or None,
         "o": person.get("primary_role") or person.get("primary_org") or "", "d": person.get("description") or "",
         "b": bundle_year(person.get("birth_date")), "dd": bundle_year(person.get("death_date")),
-        "bp": (person.get("birth_places") or [None])[0],
+        "bp": (person.get("birth_places") or [None])[0], "bps": person.get("birth_places") or [], "nat": person.get("nationalities") or ([person["country"]] if person.get("country") else []), "aka": [name for name in person.get("aliases") or [] if name and name != person.get("name")], "ag": [v for row in person.get("agencies") or [] if (v := row if isinstance(row, str) else row.get('name') if isinstance(row, dict) else None)], "memof": [v for row in person.get("member_of") or [] if (v := row if isinstance(row, str) else row.get('name') if isinstance(row, dict) else None)], "sportPos": (person.get("sport") or {}).get("position") or [] if isinstance(person.get("sport"), dict) else [],
         "ph": {"u": photo, "s": photo, "src": person.get("source_url") or "", "lic": credit.get("license") or "",
                "by": credit.get("author") or "", "o": "wm"} if photo else None,
         "src": {k: v for k, v in {
             "wd": "https://www.wikidata.org/wiki/" + person["id"][3:] if person["id"].startswith("wd-") else None,
-            "wiki": person.get("wikipedia_url") or None, "site": person.get("source_url") or None}.items() if v},
+            "wiki": person.get("wikipedia_url") or None, "site": person.get("website") or person.get("source_url") or None, "quote": person.get("wikiquote_url") or None}.items() if v},
         "car": car, "wk": work_rows(person), "rel": rel, "L": labels}
     return {k: v for k, v in out.items() if v not in (None, "", [], {})}
 
