@@ -139,7 +139,7 @@ def plan_cleanup(rows, keep=(), protected=(), today=None):
                                                         not pid.startswith("wd-Q"),
                                                         -filled_fields(rows[pid]), pid))[0]
             for pid in subgroup:
-                if pid != target and pid not in keep:
+                if pid != target and pid not in keep and not (target.startswith("wd-Q") and not pid.startswith("wd-Q") and clean(rows[pid].get("description")) != clean(rows[target].get("description"))):  # 설명이 다른 레거시 행은 동명이인 위키데이터 항목에 합치지 않는다
                     merges[pid] = target
     return {"merges": merges, "blocked": blocked, "date_fixes": date_fixes, "residual": residual}
 
