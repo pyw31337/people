@@ -20,11 +20,11 @@ jobs:
         with:
           python-version: '3.11'
       - name: Audit ledger before
-        run: python3 scripts/audit_data_validation.py && grep -rho "연종석[^}]*" data/profiles | head -5; grep -o "[^,]*wd-Q31177144[^,]*" data/profile-redirects.json | head -5
+        run: python3 scripts/audit_data_validation.py
       - name: Compact ledger shards
         run: python3 scripts/compact_people_shards.py
       - name: Audit ledger after
-        run: python3 scripts/audit_data_validation.py && grep -rho "연종석[^}]*" data/profiles | head -5; grep -o "[^,]*wd-Q31177144[^,]*" data/profile-redirects.json | head -5
+        run: python3 scripts/audit_data_validation.py
       - name: Build, validate and guard public site
         run: |
           python3 scripts/build_public_site.py --output _site --commit "$(git rev-parse HEAD)"
