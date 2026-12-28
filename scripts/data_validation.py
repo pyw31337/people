@@ -87,7 +87,7 @@ def plan_cleanup(rows, keep=(), protected=(), today=None):
         if pid in protected:
             continue
         fields = [f for f in ("birth_date", "death_date")
-                  if clean(row.get(f)) and not valid_date(row.get(f), today)]
+                  if (date_year(row.get(f)) or 0) > today.year]  # 미래 날짜만 비운다; 다른 형식은 원천 표기를 보존
         if fields:
             date_fixes[pid] = fields
     # 코드명·헤더명: 생년월일과 설명이 정확히 같은 정상 행이 하나면 그쪽으로
