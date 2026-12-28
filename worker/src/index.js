@@ -7,7 +7,7 @@ const dec = new TextDecoder();
 const now = () => Date.now();
 const SESSION_DAYS = 30;
 const MAX_INGEST = 2_000_000; // bytes per ingest request
-const KINDS = new Set(['asset', 'crime', 'tax', 'family']);
+const KINDS = new Set(['asset', 'crime', 'tax', 'family', 'coverage']);
 const OIDC_AUDIENCE = 'lets-people-private';
 // Collectors allowed to write private-tier facts: Let's People and NewsBoard, main branch only.
 const OIDC_REPOSITORIES = new Set(['pyw31337/people', 'pyw31337/news']);
