@@ -87,7 +87,7 @@ jobs:
           PEOPLE_PRIVATE_API: ${{ vars.PEOPLE_PRIVATE_API }}
         run: |
           python3 scripts/build_public_site.py --output _site --commit "$(git rev-parse HEAD)"
-          python3 scripts/validate_public_site.py _site
+          python3 scripts/validate_public_site.py _site && python3 scripts/audit_data_validation.py --site _site --check && python3 tests/test_data_validation_p0.py
           python3 tests/test_statement_evidence.py
           python3 tests/test_wikidata_facts.py
           python3 tests/test_profile_info.py

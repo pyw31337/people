@@ -34,7 +34,7 @@ import sqlite3
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from textclip import clip
+from textclip import clip; import data_validation as dv
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -67,7 +67,7 @@ def load_json(value, default):
 
 def valid_date(value) -> str:
     text = clean(value)
-    return text if DATE.match(text) else ""
+    return dv.valid_date(text)
 
 
 def valid_place(value) -> str:
@@ -188,7 +188,7 @@ def main() -> None:
     if not args.dry_run:
         conn.execute("PRAGMA cache_size=-131072")
     rows = {row["id"]: dict(row) for row in conn.execute("SELECT * FROM people")}
-    total_before = len(rows)
+    total_before = len(rows); _policy = json.loads((ROOT / "policy/tiers.json").read_text(encoding="utf-8")); _editorial = json.loads((DATA / "editorial_people.json").read_text(encoding="utf-8")); _protected = {pid for pid, row in rows.items() if row.get("source") in _policy["private_sources"] or row.get("category") in _policy["private_categories"] or pid.startswith(tuple(_policy["private_id_prefixes"]))}; redirects.update(dv.cleanup_db_rows(conn, rows, merge_twin, update_row, args.dry_run, keep=set(_editorial), protected=_protected))
 
     page = conn.execute("PRAGMA page_size").fetchone()[0]
     free_before = conn.execute("PRAGMA freelist_count").fetchone()[0] * page

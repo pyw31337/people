@@ -1,0 +1,38 @@
+name: Data validation audit
+on:
+  pull_request:
+    paths:
+      - 'data/profiles/**'
+      - 'data/profile-redirects.json'
+      - 'scripts/data_validation.py'
+      - 'scripts/audit_data_validation.py'
+      - 'scripts/compact_people_shards.py'
+      - 'scripts/compact_people_db.py'
+      - 'scripts/build_public_site.py'
+      - 'scripts/validate_public_site.py'
+      - 'tests/test_data_validation_p0.py'
+      - '.github/workflows/data-validation-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Audit ledger
+        run: python3 scripts/audit_data_validation.py
+      - name: Compact ledger shards (idempotence check)
+        run: |
+          python3 scripts/compact_people_shards.py
+          git diff --exit-code -- data/profiles data/profile-redirects.json
+      - name: Build, validate and guard public site
+        run: |
+          python3 scripts/build_public_site.py --output _site --commit "$(git rev-parse HEAD)"
+          python3 scripts/validate_public_site.py _site
+          python3 scripts/audit_data_validation.py --site _site --check
+          python3 tests/test_data_validation_p0.py
