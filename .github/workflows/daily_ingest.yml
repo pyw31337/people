@@ -204,6 +204,9 @@ jobs:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
         run: python3 scripts/enrich_openalex_identifiers.py --limit 100
 
+      - name: Private coverage collect (counts only in log)
+        if: vars.PEOPLE_PRIVATE_API != '' && github.ref == 'refs/heads/main'
+        run: python3 scripts/collect_private_coverage.py
       - name: Private-tier facts to the private API (not git)
         if: vars.PEOPLE_PRIVATE_API != '' && github.ref == 'refs/heads/main'
         env:
