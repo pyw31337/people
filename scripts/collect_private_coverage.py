@@ -158,7 +158,7 @@ def asset_items(name: str, role: str, *, detail: bool) -> tuple[list[dict], str]
         payload = json.loads(fetch(url))
     except Exception:
         return [], "error"
-    rows = [r for r in payload.get("data") or [] if isinstance(r, dict)
+    rows = [r for r in payload.get("results") or [] if isinstance(r, dict)
             and r.get("name") == name and role in str(r.get("position") or "")]
     if not rows:
         return [], "none"
@@ -168,7 +168,7 @@ def asset_items(name: str, role: str, *, detail: bool) -> tuple[list[dict], str]
     amount = format_manwon(row.get("price_total_last"))
     if not amount or not row.get("peopleId"):
         return [], "none"
-    person_url = JAESAN + "/people/" + str(row["peopleId"])
+    person_url = JAESAN + "/people/" + str(row.get("uniqueId") or row["peopleId"])
     years = "~" .join(str(row.get(k)) for k in ("open_year_first", "open_year_last") if row.get(k))
     item = {"rel": "본인", "year": str(row.get("open_year_last") or ""),
             "assets": ["신고 총액 " + amount,
