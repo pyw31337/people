@@ -103,8 +103,8 @@ def plan_cleanup(rows, keep=(), protected=(), today=None):
         if pid in protected or pid in keep or not is_blocked_name(row.get("name")):
             continue
         candidates = twins.get((clean(row.get("birth_date")), clean(row.get("description"))), [])
-        if len(candidates) == 1:
-            merges[pid] = candidates[0]
+        if len(candidates) == 1 or len([c for c in candidates if c.startswith("wd-Q") or c in keep]) == 1:  #         if len(candidates) == 1:
+            merges[pid] = candidates[0] if len(candidates) == 1 else [c for c in candidates if c.startswith("wd-Q") or c in keep][0]
         else:
             blocked.append(pid)
     # canonical 중복: 이름 + 전체 생년월일.
