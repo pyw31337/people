@@ -10,6 +10,8 @@ workers_dev = true
 # Pages origin(s) allowed to call the API and to receive the login redirect.
 ORIGINS = "https://pyw31337.github.io,http://127.0.0.1:8000"
 SITE = "https://pyw31337.github.io/people/"
+# 공개 저장소에 이메일을 적지 않고 허용 계정을 더한다: 소문자 이메일의 SHA-256 해시(쉼표 구분). ALLOWED_EMAILS 비밀값은 그대로 둔다.
+ALLOWED_EMAIL_SHA256 = "ce765de419010d756c5439cbaffc8f46eba2f9acbf4bed4eae764f189d69e4d4"
 
 [[d1_databases]]
 binding = "DB"

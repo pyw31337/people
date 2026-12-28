@@ -20,10 +20,11 @@ function d1() {
 
 const SITE = 'https://pyw31337.github.io/people/';
 const key = Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64');
-const ALLOWED = 'owner@example.com, Spouse@example.com, pyw213@naver.com';
+const ALLOWED = 'owner@example.com, Spouse@example.com';
 const env = {
   DB: d1(), SITE, ORIGINS: 'https://pyw31337.github.io', GOOGLE_CLIENT_ID: 'cid', GOOGLE_CLIENT_SECRET: 'sec',
-  ALLOWED_EMAILS: ALLOWED, DATA_KEY: key, INGEST_KEY: 'k'.repeat(40)
+  ALLOWED_EMAILS: ALLOWED, ALLOWED_EMAIL_SHA256: 'ce765de419010d756c5439cbaffc8f46eba2f9acbf4bed4eae764f189d69e4d4',
+  DATA_KEY: key, INGEST_KEY: 'k'.repeat(40)
 };
 const API = 'https://lets-people-private.example.workers.dev';
 const call = (path, init = {}) => worker.fetch(new Request(API + path, init), env);
@@ -160,7 +161,7 @@ test('only the main ingestion workflow can read the private ledger', async () =>
   }
 });
 
-test('통합 계정 토큰: 구글로 확인된 허용 계정만 열린다', async () => {
+test('통합 계정 토큰: 구글·네이버로 확인된 허용 계정만 열린다', async () => {
   const me = (t) => call('/me', { headers: { Authorization: 'Bearer ' + t } });
   assert.equal((await me('goodgoodgoodgoodgoodgoodgoodgoodgoodgood')).status, 200);
   assert.equal((await me('passpasspasspasspasspasspasspasspasspasspass')).status, 401);
@@ -173,7 +174,7 @@ test('통합 계정 토큰: 구글로 확인된 허용 계정만 열린다', asy
 
 test('통합 계정 토큰: 네이버로 확인된 허용 계정도 열린다(이메일·비밀번호만은 막힌다)', async () => {
   const me = (t) => call('/me', { headers: { Authorization: 'Bearer ' + t } });
-  // 네이버로 가입한 계정: 연결된 네이버 이메일이 허용 목록에 있다.
+  // 네이버로 가입한 계정: 연결된 네이버 이메일이 해시 허용 목록(ALLOWED_EMAIL_SHA256)에 있다.
   assert.equal((await me('navernavernavernavernavernavernavernavernaver')).status, 200);
   // provider_emails.naver 가 없어도 계정 이메일이 허용 목록에 있으면 열린다.
   assert.equal((await me('navermailnavermailnavermailnavermailnaver')).status, 200);
