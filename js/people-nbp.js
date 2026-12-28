@@ -359,17 +359,17 @@ async function privateSection(person) {
     return { id: 's-private', title: '비공개 원장', icon: 'spy', count: held ? '원장 전체 ' + Number(held).toLocaleString('ko-KR') + '건' : '', html:
       `<p class="src">${lock}<b>비공개</b> · 재산 · 범죄 · 체납 · 가족 원장은 로그인하면 볼 수 있는 정보입니다. 머리말의 [로그인]으로 들어오시면 같은 자리에 표시됩니다.</p>` };
   }
-  const facts = data.facts || {};
+  const facts = data.facts || {}; wirePrivateRows(); privateDetails.length = 0;
   const parts = [];
   if ((facts.asset || []).length) {
-    parts.push('<h3>재산 · 가족별 신고 내역</h3><div class="rows">' + facts.asset.map((r) => `<div class="arow"><time>${esc(r.rel || '본인')}</time><span class="arow-t">${esc([r.year ? r.year + '년 신고' : '', ...(r.assets || [])].filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>');
+    parts.push('<h3>재산 · 가족별 신고 내역</h3><div class="rows">' + facts.asset.map((r) => privateRow('asset', '재산 · 가족별 신고 내역 · ' + (r.rel || '본인'), r, facts, r.rel || '본인', [r.year ? r.year + '년 신고' : '', ...(r.assets || [])].filter(Boolean).join(' · '))).join('') + '</div>');
   }
   for (const [key, title, fields] of PRIVATE_FIELDS) {
     const rows = facts[key] || [];
     if (!rows.length) continue;
-    parts.push(`<h3>${title}</h3><div class="rows">` + rows.map((r) => `<div class="arow"><time>${esc(r[fields[0][0]] || '')}</time><span class="arow-t">${esc(fields.slice(1).map(([k, l]) => (r[k] ? l + ' ' + r[k] : '')).filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>');
+    parts.push('<h3>' + title + '</h3><div class="rows">' + rows.map((r) => privateRow(key, title, r, facts, r[fields[0][0]] || '', fields.slice(1).map(([k, l]) => (r[k] ? l + ' ' + r[k] : '')).filter(Boolean).join(' · '))).join('') + '</div>');
   }
-  if (!parts.length) parts.push('<p class="src">이 인물은 아직 비공개 원장 수집 범위(현직·최근 국회의원 재산공개 등)에 들어 있지 않아 재산·범죄·체납 기록이 수집되지 않았습니다. 기록이 없다는 뜻이 아니라 미조사 상태입니다.</p>');
+  if ((facts.coverage || []).length) { parts.push('<h3>조사 상태</h3><div class="rows">' + facts.coverage.map((r) => privateRow('coverage', '조사 상태', r, facts, r.status || '미조사', [r.result, r.surveyed_at ? '조사일 ' + r.surveyed_at : '', r.note].filter(Boolean).join(' · '))).join('') + '</div>'); }   if (!parts.length) parts.push('<p class="src">이 인물은 아직 비공개 원장 수집 범위(현직·최근 국회의원 재산공개 등)에 들어 있지 않아 재산·범죄·체납 기록이 수집되지 않았습니다. 기록이 없다는 뜻이 아니라 미조사 상태입니다.</p>');
   const privateTotal = Object.values(facts).reduce((s, v) => s + (Array.isArray(v) ? v.length : 0), 0);
   return { id: 's-private', title: '비공개 원장', icon: 'spy', count: privateTotal ? privateTotal.toLocaleString('ko-KR') + '건' : '미조사', html: parts.join('') };
 }
@@ -396,8 +396,116 @@ async function portraitSection(person) {
     `<p class="src">ⓘ 위키미디어 공용 · 자유 이용 사진만 담고, 촬영 연도를 알 수 없는 사진은 넣지 않습니다. 수집 ${esc(String(doc.checked || '').replace(/-/g, '.'))}</p>` };
 }
 
-/* 사망 당시 보도(왜·언제·어떻게): data/news_history/<id>.json. 사인은 제목에 실제로 쓰인 표현만 센다. 화제가 컸던 보도는 '기록 타임라인'에 섞는다. */
-function newsHistorySection(doc) {
+
+/* 비공개 원장 행 상세 팝업: 행을 누르면 원장이 실제로 가진 필드만 모아 보여 준다.
+   데이터에 없는 필드는 만들지 않는다. 닫기는 닫기 버튼·Escape·바깥 클릭 모두 된다. */
+const PRIVATE_LABELS = { rel: '구성원', year: '신고 연도', assets: '신고 내역', refused: '신고 거부', refuse_reason: '거부 사유',
+  url: '출처 링크', official_url: '공식 출처', sources: '조사 출처', src: '출처 원장', match: '연결 방식', updated: '원장 갱신',
+  status: '조사 상태', result: '조사 결과', surveyed_at: '조사일', note: '메모', crime: '죄명', sentence: '형량', date: '선고일',
+  birth: '출생', death: '사망', id: '원장 ID' };
+for (const [, , fields] of PRIVATE_FIELDS) for (const [k, l] of fields) if (!(k in PRIVATE_LABELS)) PRIVATE_LABELS[k] = l;
+const privateDetails = [];
+let privateDialog = null;
+function privateValue(key, value) {
+  if (value == null || value === '' || value === false) return '';
+  if (key === 'refused') return value ? '거부' : '';
+  if (key === 'match') return value === 'name' ? '이름으로 연결 (동명이인 확인 필요)' : value === 'id' ? 'ID로 연결' : esc(value);
+  if (key === 'year') return esc(value) + '년';
+  if (Array.isArray(value)) {
+    const items = value.filter((v) => v != null && v !== '');
+    if (!items.length) return '';
+    return '<ul class="priv-list">' + items.map((v) => '<li>' + (typeof v === 'object' ? esc(JSON.stringify(v))
+      : safe(v) && String(v).startsWith('http') ? anchor(String(v), v) : esc(v)) + '</li>').join('') + '</ul>';
+  }
+  if (typeof value === 'object') return esc(JSON.stringify(value));
+  if (key.endsWith('url') && safe(value)) return anchor(String(value), value);
+  return esc(value);
+}
+function privateDl(row) {
+  const rows = Object.entries(row || {}).map(([k, v]) => [k, privateValue(k, v)]).filter(([, v]) => v);
+  if (!rows.length) return '';
+  return '<dl class="priv-dl">' + rows.map(([k, v]) => '<dt>' + esc(PRIVATE_LABELS[k] || k) + '</dt><dd>' + v + '</dd>').join('') + '</dl>';
+}
+function privateGroup(title, rows, keyOf, lineOf) {
+  const groups = new Map();
+  for (const r of rows) { const k = keyOf(r); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+  if (groups.size < 2) return '';
+  return '<h4>' + esc(title) + '</h4><dl class="priv-dl">' + [...groups].map(([k, rs]) =>
+    '<dt>' + esc(k) + '</dt><dd>' + rs.map(lineOf).filter(Boolean).map(esc).join('<br>') + '</dd>').join('') + '</dl>';
+}
+function privateDetailHtml(kind, row, facts) {
+  const parts = [privateDl(row)];
+  if (kind === 'asset') {
+    const assets = facts.asset || [];
+    parts.push(privateGroup('신고 연도별 내역', assets, (r) => (r.year ? r.year + '년 신고' : '연도 미상'),
+      (r) => [r.rel || '본인', ...(r.assets || [])].join(' · ')));
+    parts.push(privateGroup('가족 구성원별 신고 내역', assets, (r) => r.rel || '본인',
+      (r) => [r.year ? r.year + '년 신고' : '', ...(r.assets || [])].filter(Boolean).join(' · ')));
+  }
+  const coverage = facts.coverage || [];
+  if (kind !== 'coverage' && coverage.length) parts.push('<h4>조사 상태</h4>' + coverage.map((r) => privateDl(r)).join(''));
+  return parts.filter(Boolean).join('') || '<p class="src">원장에 적힌 상세 필드가 없습니다.</p>';
+}
+function openPrivateDetail(index, trigger) {
+  const detail = privateDetails[index];
+  if (!detail) return;
+  if (!privateDialog) {
+    privateDialog = document.createElement('dialog');
+    privateDialog.className = 'priv-dialog';
+    privateDialog.setAttribute('aria-labelledby', 'priv-dialog-title');
+    privateDialog.innerHTML = '<div class="priv-head"><h3 id="priv-dialog-title"></h3>'
+      + '<button type="button" class="priv-close" aria-label="닫기">✕</button></div><div class="priv-body"></div>';
+    document.body.append(privateDialog);
+    privateDialog.querySelector('.priv-close').addEventListener('click', () => privateDialog.close());
+    privateDialog.addEventListener('click', (e) => { if (e.target === privateDialog) privateDialog.close(); });
+    privateDialog.addEventListener('close', () => { if (privateDialog._trigger) privateDialog._trigger.focus(); });
+  }
+  privateDialog._trigger = trigger;
+  privateDialog.querySelector('#priv-dialog-title').textContent = detail.title;
+  privateDialog.querySelector('.priv-body').innerHTML = detail.html;
+  if (!privateDialog.open) privateDialog.showModal();
+  privateDialog.querySelector('.priv-close').focus();
+}
+let privateWired = false;
+function wirePrivateRows() {
+  if (privateWired) return;
+  privateWired = true;
+  const style = document.createElement('style');
+  style.textContent = '.priv-row{cursor:pointer}'
+    + '.priv-row:focus-visible{outline:2px solid var(--c-accent,#2563eb);outline-offset:2px}'
+    + '.priv-more{white-space:nowrap;color:var(--c-accent,#2563eb);font-weight:700;margin-left:8px}'
+    + '.priv-dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 32px));max-height:min(85vh,720px);color:inherit;background:var(--c-surface,#fff);box-shadow:0 24px 64px rgba(15,23,42,.28)}'
+    + '.priv-dialog::backdrop{background:rgba(15,23,42,.45)}'
+    + '.priv-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line,#e5e7eb)}'
+    + '.priv-head h3{margin:0;font-size:18px;overflow-wrap:anywhere}'
+    + '.priv-close{flex:none;width:40px;height:40px;border:1px solid var(--line,#e5e7eb);border-radius:999px;background:none;color:inherit;font-size:16px;cursor:pointer}'
+    + '.priv-body{padding:16px 20px 20px;overflow:auto;max-height:calc(min(85vh,720px) - 73px);overflow-wrap:anywhere}'
+    + '.priv-body h4{margin:18px 0 8px}'
+    + '.priv-dl{display:grid;grid-template-columns:minmax(84px,max-content) minmax(0,1fr);gap:8px 16px;margin:0}'
+    + '.priv-dl dt{font-weight:700;color:var(--c-muted,#64748b)}'
+    + '.priv-dl dd{margin:0;min-width:0}'
+    + '.priv-list{margin:0;padding-left:18px}'
+    + '@media (max-width:560px){.priv-dialog{width:calc(100vw - 20px);max-height:90vh;border-radius:14px}'
+    + '.priv-head{padding:14px 16px}.priv-body{padding:14px 16px 18px;max-height:calc(90vh - 69px)}'
+    + '.priv-dl{grid-template-columns:minmax(72px,max-content) minmax(0,1fr);gap:8px 12px}}';
+  document.head.append(style);
+  document.addEventListener('click', (e) => {
+    const row = e.target.closest ? e.target.closest('[data-private-detail]') : null;
+    if (row) openPrivateDetail(Number(row.dataset.privateDetail), row);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const row = e.target.closest ? e.target.closest('[data-private-detail]') : null;
+    if (row) { e.preventDefault(); openPrivateDetail(Number(row.dataset.privateDetail), row); }
+  });
+}
+function privateRow(kind, title, row, facts, when, text) {
+  const index = privateDetails.push({ title, html: privateDetailHtml(kind, row, facts) }) - 1;
+  return '<div class="arow priv-row" role="button" tabindex="0" data-private-detail="' + index
+    + '" aria-haspopup="dialog" aria-label="' + esc(title + ' 상세 보기') + '"><time>' + esc(when || '')
+    + '</time><span class="arow-t">' + esc(text) + '<span class="priv-more" aria-hidden="true">상세 ›</span></span></div>';
+}
+/* 사망 당시 보도(왜·언제·어떻게): data/news_history/<id>.json. 사인은 제목에 실제로 쓰인 표현만 센다. 화제가 컸던 보도는 '기록 타임라인'에 섞는다. */ function newsHistorySection(doc) {
   if (!doc?.death?.items?.length) return null;
   const date = (d) => String(d || '').replace(/-/g, '.');
   const row = (r, extra) => `<div class="arow"><time>${esc(date(r.d))}</time><span class="arow-t">${anchor(r.title, r.url)}</span><span class="arow-p">${esc([r.press, extra].filter(Boolean).join(' · '))}</span></div>`;
