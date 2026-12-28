@@ -352,9 +352,9 @@ async function privateSection(person) {
     const held = stats?.facts;
     const signedIn = Boolean(window.LetsAuth && window.LetsAuth.token);
     if (signedIn) {
-      /* 로그인은 되어 있는데 비공개 API가 거절한 경우: 허용 목록에 없거나, 구글이 연결되지 않은 계정이다. 잠금 문구로 오해하게 두지 않는다. */
+      /* 로그인은 되어 있는데 비공개 API가 거절한 경우: 허용 목록에 없거나, 구글·네이버 로그인이 확인되지 않은 계정이다. 잠금 문구로 오해하게 두지 않는다. */
       return { id: 's-private', title: '비공개 원장', icon: 'spy', count: held ? '원장 전체 ' + Number(held).toLocaleString('ko-KR') + '건' : '', html:
-        `<p class="src">${lock}<b>로그인은 되어 있지만 이 계정으로는 비공개 원장을 열 수 없습니다.</b> 구글로 연결된 허용 계정만 볼 수 있습니다. 마이페이지에서 구글 계정을 연결했는지, 그 이메일이 허용 목록에 있는지 확인해 주세요.</p>` };
+        `<p class="src">${lock}<b>로그인은 되어 있지만 이 계정으로는 비공개 원장을 열 수 없습니다.</b> 구글 또는 네이버로 연결된 허용 계정만 볼 수 있습니다. 마이페이지에서 구글·네이버 계정을 연결했는지, 그 이메일이 허용 목록에 있는지 확인해 주세요.</p>` };
     }
     return { id: 's-private', title: '비공개 원장', icon: 'spy', count: held ? '원장 전체 ' + Number(held).toLocaleString('ko-KR') + '건' : '', html:
       `<p class="src">${lock}<b>비공개</b> · 재산 · 범죄 · 체납 · 가족 원장은 로그인하면 볼 수 있는 정보입니다. 머리말의 [로그인]으로 들어오시면 같은 자리에 표시됩니다.</p>` };

@@ -20,9 +20,10 @@ function d1() {
 
 const SITE = 'https://pyw31337.github.io/people/';
 const key = Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString('base64');
+const ALLOWED = 'owner@example.com, Spouse@example.com, pyw213@naver.com';
 const env = {
   DB: d1(), SITE, ORIGINS: 'https://pyw31337.github.io', GOOGLE_CLIENT_ID: 'cid', GOOGLE_CLIENT_SECRET: 'sec',
-  ALLOWED_EMAILS: 'owner@example.com, Spouse@example.com', DATA_KEY: key, INGEST_KEY: 'k'.repeat(40)
+  ALLOWED_EMAILS: ALLOWED, DATA_KEY: key, INGEST_KEY: 'k'.repeat(40)
 };
 const API = 'https://lets-people-private.example.workers.dev';
 const call = (path, init = {}) => worker.fetch(new Request(API + path, init), env);
@@ -40,7 +41,13 @@ globalThis.fetch = async (url, init) => {
       strangerstrangerstrangerstrangerstrangerstr: { email: 'x@example.com', providers: ['google'] },
       // 네이버 이메일 계정에 허용된 구글 계정을 연결한 경우 / 허용되지 않은 구글을 연결한 경우
       linkedlinkedlinkedlinkedlinkedlinkedlinkedli: { email: 'me@naver.example', providers: ['naver', 'google'], pe: { google: 'owner@example.com' } },
-      otherotherotherotherotherotherotherotherothe: { email: 'owner@example.com', providers: ['google'], pe: { google: 'x@example.com' } } }[t];
+      otherotherotherotherotherotherotherotherothe: { email: 'owner@example.com', providers: ['google'], pe: { google: 'x@example.com' } },
+      // 네이버로 확인된 허용 계정 / 네이버 이메일은 허용 목록 밖이지만 연결된 네이버 이메일이 허용 / 네이버 비허용 / 이메일·비밀번호만으로 만든 허용 이메일 계정
+      navernavernavernavernavernavernavernavernaver: { email: 'pyw213@naver.com', providers: ['naver'], pe: { naver: 'pyw213@naver.com' } },
+      navermailnavermailnavermailnavermailnaver: { email: 'pyw213@naver.com', providers: ['naver'], pe: {} },
+      naverlinkedlinkedlinkedlinkedlinkedlinkedli: { email: 'me2@naver.example', providers: ['naver'], pe: { naver: 'pyw213@naver.com' } },
+      naverstrangenaverstrangenaverstrangenaverstrang: { email: 'other@naver.com', providers: ['naver'], pe: { naver: 'other@naver.com' } },
+      naverpasswordnaverpasswordnaverpasswordnaver: { email: 'pyw213@naver.com', providers: [], pe: {} } }[t];
     return who ? new Response(JSON.stringify({ user: { email: who.email }, providers: who.providers, provider_emails: who.pe })) : new Response('{}', { status: 401 });
   }
   return realFetch(url, init);
@@ -93,7 +100,7 @@ test('collectors ingest encrypted facts; readers need an allowed session', async
 
   env.ALLOWED_EMAILS = 'spouse@example.com';
   assert.equal((await call('/me', { headers: auth })).status, 401, 'removing an address revokes its session');
-  env.ALLOWED_EMAILS = 'owner@example.com, Spouse@example.com';
+  env.ALLOWED_EMAILS = ALLOWED;
 });
 
 test('accounts outside the allowlist cannot sign in', async () => {
@@ -162,6 +169,20 @@ test('통합 계정 토큰: 구글로 확인된 허용 계정만 열린다', asy
   assert.equal((await me('linkedlinkedlinkedlinkedlinkedlinkedlinkedli')).status, 200);
   // 연결된 구글 이메일이 허용 목록에 없으면 계정 이메일이 허용이어도 계정 이메일 기준으로 판단한다(기존 동작).
   assert.equal((await me('otherotherotherotherotherotherotherotherothe')).status, 200);
+});
+
+test('통합 계정 토큰: 네이버로 확인된 허용 계정도 열린다(이메일·비밀번호만은 막힌다)', async () => {
+  const me = (t) => call('/me', { headers: { Authorization: 'Bearer ' + t } });
+  // 네이버로 가입한 계정: 연결된 네이버 이메일이 허용 목록에 있다.
+  assert.equal((await me('navernavernavernavernavernavernavernavernaver')).status, 200);
+  // provider_emails.naver 가 없어도 계정 이메일이 허용 목록에 있으면 열린다.
+  assert.equal((await me('navermailnavermailnavermailnavermailnaver')).status, 200);
+  // 네이버 계정 이메일은 허용 목록 밖이어도, 연결된 네이버 이메일이 허용 목록에 있으면 열린다.
+  assert.equal((await me('naverlinkedlinkedlinkedlinkedlinkedlinkedli')).status, 200);
+  // 네이버 이메일이 허용 목록에 없으면 거절한다.
+  assert.equal((await me('naverstrangenaverstrangenaverstrangenaverstrang')).status, 401);
+  // 이메일·비밀번호만으로 만든 계정은 이메일이 허용 목록에 있어도 소유가 확인되지 않아 거절한다.
+  assert.equal((await me('naverpasswordnaverpasswordnaverpasswordnaver')).status, 401);
 });
 
 test('public stats: 원장 전체 규모만, 사람별 정보 없음', async () => {
