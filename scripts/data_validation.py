@@ -61,9 +61,9 @@ def valid_date(value, today=None):
     year = int(match.group(1))
     if year > (today or date.today()).year:
         return ""
-    if match.group(2) and not 1 <= int(match.group(2)) <= 12:
+    if match.group(2) and not 0 <= int(match.group(2)) <= 12:  # 00월은 연도만 아는 위키데이터 표기
         return ""
-    if match.group(3) and not 1 <= int(match.group(3)) <= 31:
+    if match.group(3) and not 0 <= int(match.group(3)) <= 31:
         return ""
     return text
 
