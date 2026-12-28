@@ -12,7 +12,7 @@ KNOWN_NAMESAKES = [("wd-Q28699707", "wd-Q20444960"),  # 김민재: 축구 선수
                     ("wd-Q19162064", "wd-Q112021557")]  # 조희철: 정치인(1928–2014) / 래퍼
 from build_public_site import CANONICAL_QID, EXACT_BUCKETS, PARTY_ORGS, SITE_URL, bucket, exact_bucket, external, is_private, search_text
 
-import home_stories
+import data_validation as dv; import home_stories
 from build_trending_people import names_person  # noqa: E402
 import identity_events as identity
 from person_history import valid_date
@@ -37,7 +37,7 @@ def verify(root):
             check("photo_url" not in profile or not any(host in profile["photo_url"] for host in ("placehold.co", "unsplash.com")), f"Unverified photo: {key}")
             check(not ({"assets", "tax", "tax_delinquency", "crime", "criminal_record"} & profile.keys()), f"Sensitive unverified fields: {key}")
             check(not is_private(key, profile), f"Private-tier profile published: {key}")
-            check(bool(profile.get("name")) and not QID_NAME.match(profile["name"]), f"Unresolved name published: {key}")
+            check(bool(profile.get("name")) and not dv.is_blocked_name(profile["name"]), f"Code/header name published: {key} {profile.get(chr(39)+chr(39))}"); check(all(not profile.get(f) or dv.valid_date(profile[f]) for f in ("birth_date", "death_date")), f"Future/invalid date published: {key}")
             # 정당은 가수의 소속사가 될 수 없다 — 동명이인 정치인의 사실이
             # 문화 프로필에 섞인 흔적(래퍼 조희철 wd-Q112021557에 붙었던
             # 정치인 조희철의 1928년생·평화민주당)이면 빌드가 막았어야 한다.
