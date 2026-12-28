@@ -559,8 +559,7 @@
         "checked_at": "2026-12-03"
       }
     ]
-  }
-},
+  },
   "wd-Q1339": {"name": "요한 제바스티안 바흐", "category": "culture", "aliases": ["Johann Sebastian Bach"], "description": "독일의 작곡가 (1685~1750)", "wikipedia_url": "https://ko.wikipedia.org/wiki/요한_제바스티안_바흐", "occupations": ["작곡가"], "references": [{"title": "위키데이터 · 요한 제바스티안 바흐", "url": "https://www.wikidata.org/wiki/Q1339"}]},
   "wd-Q7312": {"name": "프란츠 슈베르트", "category": "culture", "aliases": ["Franz Schubert"], "description": "오스트리아의 작곡가 (1797-1828)", "wikipedia_url": "https://ko.wikipedia.org/wiki/프란츠_슈베르트", "occupations": ["작곡가"], "references": [{"title": "위키데이터 · 프란츠 슈베르트", "url": "https://www.wikidata.org/wiki/Q7312"}]},
   "wd-Q7349": {"name": "요제프 하이든", "category": "culture", "aliases": ["Joseph Haydn", "Franz Joseph Haydn"], "description": "오스트리아의 작곡가 (1732–1809)", "wikipedia_url": "https://ko.wikipedia.org/wiki/요제프_하이든", "occupations": ["작곡가"], "references": [{"title": "위키데이터 · 요제프 하이든", "url": "https://www.wikidata.org/wiki/Q7349"}]},
