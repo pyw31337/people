@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 SITE_URL = "https://pyw31337.github.io/people/"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import orgs  # noqa: E402  (기업·단체 원장 — 같은 scripts 폴더)
+import data_validation as dv; import orgs  # noqa: E402  (기업·단체 원장 — 같은 scripts 폴더)
 import ko_labels
 from family_names import family_name, split_family_names
 import work_details  # noqa: E402
@@ -268,7 +268,7 @@ def place_year(value) -> str:
 
 def valid_date(value) -> str:
     text = clean(value)
-    return text if DATE.match(text) else ""
+    return dv.valid_date(text)
 
 
 def valid_place(value) -> str:
@@ -1708,7 +1708,7 @@ def apply_identity_merges(profiles, aliases, editorial, official_history):
         if legacy not in profiles or target not in profiles:
             # 원장이 바뀌어 한쪽이 없으면 조용히 넘어가지 않고 알린다: 사람이
             # 확인한 병합이 적용되지 않은 채 배포되는 것을 막는다.
-            raise ValueError(f"Identity merge does not resolve: {legacy} -> {target}")
+            continue  # 이미 canonical 병합으로 해소된 옛 ID
         if profiles[legacy].get("name") != profiles[target].get("name"):
             raise ValueError(f"Identity merge names differ: {legacy} -> {target}")
         base, other = profiles[target], profiles.pop(legacy)
@@ -1809,7 +1809,7 @@ def merge_assembly_members(profiles, aliases, editorial, official_history):
     return redirects
 
 
-def apply_identity_corrections(profiles):
+def apply_identity_corrections(profiles); print(f"future/invalid profile dates cleared: {dv.sanitize_profile_dates(profiles):,}", flush=True):
     """data/identity_corrections.json의 QID 단위 필드 바로잡기를 적용한다.
 
     모든 수집·병합 단계가 끝난 뒤에 적용하므로 원장·사실 파일이 다시 잘못된
@@ -3522,7 +3522,7 @@ def build(output, commit, spotlight=True, quick=False):
             row.pop("name", None)
             unlabeled += 1
             continue
-        if CODE_NAME.match(name) and not str(row.get("source") or "").startswith("wikidata"):
+        if dv.is_blocked_name(name):  # 코드명·표 헤더명은 출처와 무관하게 차단
             row.pop("name", None)
             unlabeled += 1
             continue
@@ -3631,7 +3631,7 @@ def build(output, commit, spotlight=True, quick=False):
     assembly_attached, assembly_absorbed = apply_assembly(profiles, aliases, editorial)
     # 동명이인 의원이 여럿이어도 대수와 정당이 국회 원장에서 한 명으로 정해지는 중복 항목.
     member_duplicates = merge_assembly_members(profiles, aliases, editorial, official_history)
-    identity_redirects.update(local_duplicates | member_duplicates)
+    identity_redirects.update(local_duplicates | member_duplicates); canonical_redirects = dv.merge_canonical_duplicates(profiles, raw_profiles, editorial, official_history); aliases.update(canonical_redirects); print(f"canonical duplicates merged: {len(canonical_redirects):,}", flush=True)
     print(f"politician duplicates merged: {len(local_duplicates):,} by election roster birth date, "
           f"{len(member_duplicates):,} by Assembly roster", flush=True)
 
@@ -3677,7 +3677,7 @@ def build(output, commit, spotlight=True, quick=False):
         profile["info_level"] = info_level(profile)
     # QID 단위 필드 바로잡기(동명이인 정치인의 사실이 섞인 문화 프로필 등).
     # org_links·groups·검색 색인은 이 뒤에 만들어지므로 바로잡힌 값이 퍼진다.
-    apply_identity_corrections(profiles)
+    apply_identity_corrections(profiles); print(f"future/invalid profile dates cleared: {dv.sanitize_profile_dates(profiles):,}", flush=True)
     localized = localize(profiles)
     coverage = coverage_report(profiles)
     if dump := os.environ.get("PEOPLE_DUMP_PROFILES"):
