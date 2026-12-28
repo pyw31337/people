@@ -1,41 +1,38 @@
 name: Data validation audit
 on:
-  push:
-    branches: [fix/data-validation-p0]
+  pull_request:
+    paths:
+      - 'data/profiles/**'
+      - 'data/profile-redirects.json'
+      - 'scripts/data_validation.py'
+      - 'scripts/audit_data_validation.py'
+      - 'scripts/compact_people_shards.py'
+      - 'scripts/compact_people_db.py'
+      - 'scripts/build_public_site.py'
+      - 'scripts/validate_public_site.py'
+      - 'tests/test_data_validation_p0.py'
+      - '.github/workflows/data-validation-audit.yml'
   workflow_dispatch:
 permissions:
-  contents: write
-concurrency:
-  group: data-validation-audit
-  cancel-in-progress: false
+  contents: read
 jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
-        with:
-          ref: fix/data-validation-p0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - name: Audit ledger before
+      - name: Audit ledger
         run: python3 scripts/audit_data_validation.py
-      - name: Compact ledger shards
-        run: python3 scripts/compact_people_shards.py
-      - name: Audit ledger after
-        run: python3 scripts/audit_data_validation.py
+      - name: Compact ledger shards (idempotence check)
+        run: |
+          python3 scripts/compact_people_shards.py
+          git diff --exit-code -- data/profiles data/profile-redirects.json
       - name: Build, validate and guard public site
         run: |
           python3 scripts/build_public_site.py --output _site --commit "$(git rev-parse HEAD)"
           python3 scripts/validate_public_site.py _site
           python3 scripts/audit_data_validation.py --site _site --check
           python3 tests/test_data_validation_p0.py
-      - name: Commit compacted shards
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/profiles data/profile-redirects.json
-          if git diff --cached --quiet; then echo "no shard changes"; exit 0; fi
-          git commit -m "chore(data): canonical 병합·코드명/헤더명 차단·미래 날짜 정리"
-          git push origin HEAD:fix/data-validation-p0
