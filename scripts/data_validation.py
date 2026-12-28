@@ -197,3 +197,33 @@ def merge_canonical_duplicates(profiles, raw_profiles, editorial, official_histo
             official_history[target].extend(official_history.pop(pid))
         redirects[pid] = target
     return redirects
+
+
+def cleanup_db_rows(conn, rows, merge_twin, update_row, dry_run=False, keep=(), protected=()):
+    """compact_people_db용: 수집 때마다 같은 규칙으로 DB 원장을 정리한다.
+
+    반환값은 옛 ID -> canonical ID 리다이렉트다. rows도 제자리에서 갱신한다.
+    """
+    plan = plan_cleanup(rows, keep=keep, protected=protected)
+    for pid, fields in plan["date_fixes"].items():
+        for field in fields:
+            rows[pid][field] = None
+        if not dry_run:
+            update_row(conn, rows[pid])
+    for pid, target in plan["merges"].items():
+        merged, changed = merge_twin(rows[target], rows[pid])
+        rows[target] = merged
+        if not dry_run:
+            if changed:
+                update_row(conn, merged)
+            conn.execute("DELETE FROM people WHERE id = ?", (pid,))
+        rows.pop(pid, None)
+    for pid in plan["blocked"]:
+        if not dry_run:
+            conn.execute("DELETE FROM people WHERE id = ?", (pid,))
+        rows.pop(pid, None)
+    print(f"data validation cleanup: canonical merges {len(plan['merges']):,}; "
+          f"code/header blocked {len(plan['blocked']):,}; "
+          f"future/invalid dates cleared {sum(len(v) for v in plan['date_fixes'].values()):,}; "
+          f"residual namesake excess {plan['residual']:,}", flush=True)
+    return plan["merges"]
