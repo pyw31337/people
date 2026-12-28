@@ -8,9 +8,10 @@ on:
         type: boolean
         default: false
   push:
-    branches: ["feat/private-coverage-1"]
+    branches: ["feat/private-coverage-2"]
     paths:
       - "scripts/collect_private_coverage.py"
+      - "scripts/collect_private_coverage2.py"
       - "scripts/sync_private_store.py"
       - ".github/workflows/private-coverage.yml"
 
@@ -27,8 +28,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Collect private coverage (counts only in log)
-        run: python3 scripts/collect_private_coverage.py
+      - name: Collect private coverage 2 (counts only in log)
+        run: python3 scripts/collect_private_coverage2.py
       - name: Sync dry-run
         run: python3 scripts/sync_private_store.py --dry-run
       - name: Upload to private store (main only)
