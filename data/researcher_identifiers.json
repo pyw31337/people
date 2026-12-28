@@ -55,6 +55,7 @@
     "wd-Q105642208": "2026-12-14",
     "wd-Q105705055": "2026-12-19",
     "wd-Q105706204": "2026-12-13",
+    "wd-Q1058703": "2026-12-29",
     "wd-Q106399": "2026-12-04",
     "wd-Q106746": "2026-12-04",
     "wd-Q107420": "2026-12-04",
@@ -64,6 +65,7 @@
     "wd-Q108444663": "2026-12-13",
     "wd-Q10855840": "2026-12-25",
     "wd-Q10855883": "2026-12-25",
+    "wd-Q10855896": "2026-12-29",
     "wd-Q10856200": "2026-12-25",
     "wd-Q108602": "2026-12-04",
     "wd-Q108886": "2026-12-08",
@@ -120,7 +122,9 @@
     "wd-Q116045067": "2026-12-17",
     "wd-Q116227718": "2026-12-25",
     "wd-Q11628": "2026-12-04",
+    "wd-Q11631224": "2026-12-29",
     "wd-Q116440429": "2026-12-25",
+    "wd-Q11646916": "2026-12-29",
     "wd-Q11646918": "2026-12-20",
     "wd-Q11647110": "2026-12-25",
     "wd-Q116485843": "2026-12-20",
@@ -177,18 +181,25 @@
     "wd-Q12584502": "2026-12-20",
     "wd-Q12586076": "2026-12-25",
     "wd-Q12586864": "2026-12-25",
+    "wd-Q12587345": "2026-12-29",
     "wd-Q12587360": "2026-12-14",
     "wd-Q12587474": "2026-12-18",
     "wd-Q12587647": "2026-12-20",
     "wd-Q12587840": "2026-12-26",
+    "wd-Q12587951": "2026-12-29",
+    "wd-Q12587956": "2026-12-29",
     "wd-Q12588184": "2026-12-20",
     "wd-Q12588485": "2026-12-26",
     "wd-Q12588512": "2026-12-20",
     "wd-Q12588651": "2026-12-15",
+    "wd-Q12588687": "2026-12-29",
     "wd-Q12588788": "2026-12-26",
     "wd-Q12588868": "2026-12-26",
+    "wd-Q12589203": "2026-12-29",
     "wd-Q12589263": "2026-12-20",
     "wd-Q1259": "2026-12-04",
+    "wd-Q12590113": "2026-12-29",
+    "wd-Q12590440": "2026-12-29",
     "wd-Q12594301": "2026-12-17",
     "wd-Q12594707": "2026-12-17",
     "wd-Q12595696": "2026-12-14",
@@ -197,31 +208,40 @@
     "wd-Q12597014": "2026-12-26",
     "wd-Q12597033": "2026-12-20",
     "wd-Q12597600": "2026-12-17",
+    "wd-Q12597650": "2026-12-29",
     "wd-Q12597735": "2026-12-20",
     "wd-Q125985329": "2026-12-26",
     "wd-Q1260": "2026-12-04",
     "wd-Q12601620": "2026-12-26",
     "wd-Q12602697": "2026-12-20",
+    "wd-Q12602897": "2026-12-29",
     "wd-Q12604324": "2026-12-18",
     "wd-Q12604368": "2026-12-26",
+    "wd-Q12604464": "2026-12-29",
     "wd-Q12605590": "2026-12-17",
     "wd-Q12605658": "2026-12-20",
     "wd-Q12606402": "2026-12-22",
+    "wd-Q12606472": "2026-12-29",
     "wd-Q12607906": "2026-12-18",
     "wd-Q12607975": "2026-12-22",
     "wd-Q12610512": "2026-12-18",
     "wd-Q12610592": "2026-12-22",
     "wd-Q12611089": "2026-12-17",
+    "wd-Q12611293": "2026-12-29",
     "wd-Q12611323": "2026-12-17",
     "wd-Q12611647": "2026-12-15",
     "wd-Q12611670": "2026-12-15",
+    "wd-Q12612209": "2026-12-29",
     "wd-Q12612484": "2026-12-14",
     "wd-Q12612709": "2026-12-15",
     "wd-Q12612865": "2026-12-22",
+    "wd-Q12613065": "2026-12-29",
     "wd-Q12613080": "2026-12-13",
     "wd-Q12613092": "2026-12-22",
     "wd-Q12613410": "2026-12-14",
     "wd-Q12613751": "2026-12-22",
+    "wd-Q12613793": "2026-12-29",
+    "wd-Q12614625": "2026-12-29",
     "wd-Q12614976": "2026-12-17",
     "wd-Q12615050": "2026-12-17",
     "wd-Q12615381": "2026-12-18",
@@ -231,11 +251,14 @@
     "wd-Q12616590": "2026-12-14",
     "wd-Q12616983": "2026-12-18",
     "wd-Q12617126": "2026-12-26",
+    "wd-Q12617992": "2026-12-29",
     "wd-Q12619631": "2026-12-17",
+    "wd-Q12619765": "2026-12-29",
     "wd-Q12619846": "2026-12-17",
     "wd-Q12622026": "2026-12-22",
     "wd-Q12625419": "2026-12-14",
     "wd-Q12625844": "2026-12-13",
+    "wd-Q12625846": "2026-12-29",
     "wd-Q12628": "2026-12-11",
     "wd-Q126462": "2026-12-04",
     "wd-Q126684342": "2026-12-12",
@@ -288,6 +311,7 @@
     "wd-Q138611585": "2026-12-22",
     "wd-Q138719264": "2026-12-22",
     "wd-Q138912245": "2026-12-22",
+    "wd-Q1392389": "2026-12-29",
     "wd-Q1399": "2026-12-04",
     "wd-Q139907536": "2026-12-22",
     "wd-Q141147": "2026-12-05",
@@ -347,7 +371,9 @@
     "wd-Q159840": "2026-12-05",
     "wd-Q159917": "2026-12-08",
     "wd-Q15994146": "2026-12-26",
+    "wd-Q15994148": "2026-12-29",
     "wd-Q15995240": "2026-12-17",
+    "wd-Q16012884": "2026-12-29",
     "wd-Q16013140": "2026-12-22",
     "wd-Q16013352": "2026-12-26",
     "wd-Q160196": "2026-12-07",
@@ -418,6 +444,7 @@
     "wd-Q167852": "2026-12-04",
     "wd-Q168041": "2026-12-04",
     "wd-Q16880404": "2026-12-26",
+    "wd-Q1688936": "2026-12-29",
     "wd-Q169234": "2026-12-04",
     "wd-Q169352": "2026-12-04",
     "wd-Q1701279": "2026-12-05",
@@ -433,6 +460,7 @@
     "wd-Q17280087": "2026-12-04",
     "wd-Q172916": "2026-12-04",
     "wd-Q173007": "2026-12-11",
+    "wd-Q1737415": "2026-12-29",
     "wd-Q1741504": "2026-12-17",
     "wd-Q17425388": "2026-12-19",
     "wd-Q17447700": "2026-12-26",
@@ -1096,6 +1124,7 @@
     "wd-Q61975": "2026-12-11",
     "wd-Q61987": "2026-12-12",
     "wd-Q623495": "2026-12-14",
+    "wd-Q623832": "2026-12-29",
     "wd-Q62397035": "2026-12-14",
     "wd-Q624279": "2026-12-14",
     "wd-Q624486": "2026-12-14",
@@ -1111,6 +1140,7 @@
     "wd-Q6294": "2026-12-04",
     "wd-Q6311493": "2026-12-19",
     "wd-Q63436666": "2026-12-14",
+    "wd-Q6362166": "2026-12-29",
     "wd-Q6362320": "2026-12-24",
     "wd-Q63704": "2026-12-11",
     "wd-Q63758645": "2026-12-28",
@@ -1121,6 +1151,7 @@
     "wd-Q64163902": "2026-12-25",
     "wd-Q64268": "2026-12-11",
     "wd-Q6450012": "2026-12-28",
+    "wd-Q6452239": "2026-12-29",
     "wd-Q64681744": "2026-12-28",
     "wd-Q64707941": "2026-12-28",
     "wd-Q64859899": "2026-12-17",
@@ -1260,10 +1291,12 @@
     "wd-Q79833550": "2026-12-14",
     "wd-Q79904577": "2026-12-25",
     "wd-Q799712": "2026-12-15",
+    "wd-Q799728": "2026-12-29",
     "wd-Q8011": "2026-12-04",
     "wd-Q80160798": "2026-12-28",
     "wd-Q80323": "2026-12-04",
     "wd-Q8055205": "2026-12-28",
+    "wd-Q8057843": "2026-12-29",
     "wd-Q8066154": "2026-12-28",
     "wd-Q80907": "2026-12-04",
     "wd-Q80910": "2026-12-04",
@@ -1416,7 +1449,7 @@
     "wd-Q98391467": "2026-12-19",
     "wd-Q997": "2026-12-04"
   },
-  "generated_at": "2026-12-28",
+  "generated_at": "2026-12-29",
   "items": [
     {
       "id": "wd-Q100499624",
@@ -2691,6 +2724,45 @@
       }
     },
     {
+      "id": "wd-Q12613793",
+      "name_ko": "임기병",
+      "observed_at": "2026-12-29",
+      "openalex": {
+        "display_name": "Ki‐Byung Lim",
+        "openalex_id": "https://openalex.org/A5021617025",
+        "orcid": "https://orcid.org/0000-0003-2342-4052",
+        "publications": [
+          {
+            "date": "2026-12-14",
+            "title": "Chilling and Forcing Temperature Requirements for Early Flowering of Dwarf Rose-of-Sharon ‘Samilhong’",
+            "url": "https://doi.org/10.67238/jpsb.2026.v1.19"
+          },
+          {
+            "date": "2026-05-26",
+            "title": "Agro-Morphological and Cytogenetic Characterization of Hibiscus Genetic Resources: Implications for Germplasm Conservation and Interspecific Breeding",
+            "url": "https://doi.org/10.3390/plants15111633"
+          },
+          {
+            "date": "2026-01-01",
+            "title": "Tissue-Specific Transcriptomic Responses and Viral Accumulation in Lily Cultivars Infected with Cucumber Mosaic Virus",
+            "url": "https://doi.org/10.32604/phyton.2026.073138"
+          },
+          {
+            "date": "2026-01-01",
+            "title": "Aneuploidy-Induced Floral and Fertility Defects in Hibiscus syriacus Revealed by Cytogenetics and Integrative Trait Analysis: Implications for Chromosome Engineering in Ornamental Breeding",
+            "url": "https://doi.org/10.32604/phyton.2026.078884"
+          },
+          {
+            "date": "2025-12-31",
+            "title": "Assessment of Morphological and Cytological Traits in Commercial Triploid Lilium Hybrids",
+            "url": "https://doi.org/10.11623/frj.2025.33.4.01"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 315
+      }
+    },
+    {
       "id": "wd-Q130857765",
       "name_ko": "김성곤",
       "observed_at": "2026-12-17",
@@ -3198,6 +3270,45 @@
       }
     },
     {
+      "id": "wd-Q15994148",
+      "name_ko": "최양도",
+      "observed_at": "2026-12-29",
+      "openalex": {
+        "display_name": "Yang Do Choi",
+        "openalex_id": "https://openalex.org/A5090190500",
+        "orcid": "https://orcid.org/0000-0003-4706-5154",
+        "publications": [
+          {
+            "date": "2023-10-11",
+            "title": "PEP-ASSOCIATED PROTEIN 3 regulates rice tiller formation and grain yield by controlling chloroplast biogenesis",
+            "url": "https://doi.org/10.1093/plphys/kiad536"
+          },
+          {
+            "date": "2022-01-11",
+            "title": "Targeted gene suppression through double-stranded RNA application using easy-to-use methods in Arabidopsis thaliana",
+            "url": "https://doi.org/10.1186/s13765-022-00675-0"
+          },
+          {
+            "date": "2021-07-22",
+            "title": "Auxin controls the division of root endodermal cells",
+            "url": "https://doi.org/10.1093/plphys/kiab341"
+          },
+          {
+            "date": "2020-03-06",
+            "title": "Root Development and Stress Tolerance in rice: The Key to Improving Stress Tolerance without Yield Penalties",
+            "url": "https://doi.org/10.3390/ijms21051807"
+          },
+          {
+            "date": "2020-01-02",
+            "title": "Crosstalk with Jasmonic Acid Integrates Multiple Responses in Plant Development",
+            "url": "https://doi.org/10.3390/ijms21010305"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 179
+      }
+    },
+    {
       "id": "wd-Q15995240",
       "name_ko": "김성호",
       "observed_at": "2026-12-17",
@@ -3234,6 +3345,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 490
+      }
+    },
+    {
+      "id": "wd-Q16012884",
+      "name_ko": "최진호",
+      "observed_at": "2026-12-29",
+      "openalex": {
+        "display_name": "Jin‐Ho Choy",
+        "openalex_id": "https://openalex.org/A5011102304",
+        "orcid": "https://orcid.org/0000-0002-4149-7100",
+        "publications": [
+          {
+            "date": "2027-01-01",
+            "title": "Nano-amorphous dispersions with microenvironmental stabilization enable sustained niclosamide solubilization",
+            "url": "https://doi.org/10.1039/d6nh00231e"
+          },
+          {
+            "date": "2027-01-01",
+            "title": "Composite nanofiber–hydrogel constructs for biomimetic intervertebral disc reconstruction",
+            "url": "https://doi.org/10.1039/d6tb01900e"
+          },
+          {
+            "date": "2026-12-02",
+            "title": "A Randomized, Double-Blind, Placebo-Controlled Phase 2/3 Trial of CP-COV03, a Host-Directed Antiviral for Dengue and Dengue-like Illnesses",
+            "url": "https://doi.org/10.1093/ofid/ofag633.1710"
+          },
+          {
+            "date": "2026-11-01",
+            "title": "Advanced Functional Powder by Chemical Design: Coordination-Driven Symmetry Breaking Enables Intrinsic Piezoelectricity in Centrosymmetric 2D Hybrids",
+            "url": "https://doi.org/10.1016/j.apmate.2026.100486"
+          },
+          {
+            "date": "2026-10-22",
+            "title": "Spatial mechanopriming of multicellular interfaces drives cytoskeletal-to-nuclear remodeling to boost therapeutic efficacy of stem cells",
+            "url": "https://doi.org/10.1016/j.bioactmat.2026.09.042"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 665
       }
     },
     {
@@ -7975,6 +8125,45 @@
       }
     },
     {
+      "id": "wd-Q6452239",
+      "name_ko": "이경전",
+      "observed_at": "2026-12-29",
+      "openalex": {
+        "display_name": "Kyoung Jun Lee",
+        "openalex_id": "https://openalex.org/A5000034409",
+        "orcid": "https://orcid.org/0000-0002-7774-6551",
+        "publications": [
+          {
+            "date": "2025-09-30",
+            "title": "Balancing Privacy and Accuracy in Healthcare AI: Federated Learning with AutoML for Blood Pressure Prediction",
+            "url": "https://doi.org/10.3390/app151910624"
+          },
+          {
+            "date": "2025-09-30",
+            "title": "Development of a Deep Learning-Based AI Model for Automating National Public Policy Classification",
+            "url": "https://doi.org/10.14329/apjis.2025.35.3.650"
+          },
+          {
+            "date": "2025-06-28",
+            "title": "Examining Deep Learning Techniques for Ethical Artificial Intelligence: Cleansing Malicious Comments from Users",
+            "url": "https://doi.org/10.3897/jucs.128450"
+          },
+          {
+            "date": "2025-01-01",
+            "title": "Towards Minimally Domain-Dependent and Privacy-Preserving Architecture and Algorithms for Digital Me Services: EdNet and MIMIC-III Experiments",
+            "url": "https://doi.org/10.24251/hicss.2025.162"
+          },
+          {
+            "date": "2024-03-24",
+            "title": "General Commerce Intelligence: Glocally Federated NLP-Based Engine for Privacy-Preserving and Sustainable Personalized Services of Multi-Merchants",
+            "url": "https://doi.org/10.1609/aaai.v38i21.30309"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 79
+      }
+    },
+    {
       "id": "wd-Q64681744",
       "name_ko": "이진우",
       "observed_at": "2026-12-28",
@@ -8635,6 +8824,45 @@
         ],
         "verify_method": "wikidata_orcid",
         "works_count": 56
+      }
+    },
+    {
+      "id": "wd-Q8057843",
+      "name_ko": "장영태",
+      "observed_at": "2026-12-29",
+      "openalex": {
+        "display_name": "Young‐Tae Chang",
+        "openalex_id": "https://openalex.org/A5001055290",
+        "orcid": "https://orcid.org/0000-0002-1927-3688",
+        "publications": [
+          {
+            "date": "2026-12-22",
+            "title": "Structure‐dependent optical responses of 2‐bromophenol‐based gamma‐hydroxybutyric acid (GHB) sensors",
+            "url": "https://doi.org/10.1002/bkcs.70296"
+          },
+          {
+            "date": "2026-09-23",
+            "title": "Characterization of Ionizable Lipid Membranes for Designing Bioactive Interface of Inorganic Particles",
+            "url": "https://doi.org/10.1021/acs.langmuir.6c04968"
+          },
+          {
+            "date": "2026-08-27",
+            "title": "From Binding to Biology: Mechanistic Origins of Cell-Selective Fluorescent Probes",
+            "url": "https://doi.org/10.1021/acs.accounts.6c00565"
+          },
+          {
+            "date": "2026-08-10",
+            "title": "Iminophosphorane–naphthalimide derivatives as multi-responsive fluorescent sensors for Sn(II) ion detection and intracellular pH imaging",
+            "url": "https://doi.org/10.1016/j.bioorg.2026.110357"
+          },
+          {
+            "date": "2026-07-20",
+            "title": "Volumetric photoacoustic imaging of elastin and age-related remodeling using near-infrared probe ElaNIR",
+            "url": "https://doi.org/10.1016/j.pacs.2026.100857"
+          }
+        ],
+        "verify_method": "wikidata_orcid",
+        "works_count": 553
       }
     },
     {

@@ -1,26 +1,26 @@
 {
   "schema": "lets_people_global_catalog_v1",
-  "last_updated": "2026-12-28T08:27:39.120767+09:00",
+  "last_updated": "2026-12-29T03:41:27.406789+09:00",
   "source": "Wikidata SPARQL + wbgetentities + Elite Network + Medical DB",
-  "total_indexed_people": 120313,
+  "total_indexed_people": 100624,
   "with_photo_count": 9979,
   "domain_breakdown": {
-    "writers_screenplay": 1447,
-    "showrunners_pds": 1950,
-    "culture": 14760,
-    "broadcasters_mcs": 1425,
-    "politics_policy": 18582,
-    "science_nobel": 675,
-    "corporate": 2887,
-    "medical_professionals": 1475,
-    "public": 47846,
-    "political": 20120,
+    "writers_screenplay": 1449,
+    "showrunners_pds": 1951,
+    "culture": 14703,
+    "broadcasters_mcs": 1426,
+    "politics_policy": 14815,
+    "science_nobel": 676,
+    "corporate": 2881,
+    "medical_professionals": 1474,
+    "public": 44103,
+    "political": 8223,
     "sports": 2983,
-    "science": 2631,
-    "legal": 2156,
+    "science": 2632,
+    "legal": 2026,
     "business": 1031,
-    "academic": 189,
-    "medical": 156
+    "academic": 96,
+    "medical": 155
   },
   "featured_profiles": [
     {
@@ -24071,69 +24071,6 @@
       "awards": []
     },
     {
-      "id": "p-0220492c29e1",
-      "name": "4T026790",
-      "category": "political",
-      "category_kr": "정치·행정",
-      "entity_type": "개인",
-      "primary_org": "더불어민주당",
-      "primary_role": "제22대 국회의원",
-      "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원",
-      "birth_date": "1971-12-11",
-      "death_date": "",
-      "country": "대한민국",
-      "sitelinks": 89,
-      "source_url": "https://ko.wikipedia.org/wiki/4T026790",
-      "wikiquote_url": "",
-      "educations": [],
-      "birth_places": [],
-      "family": {},
-      "awards": []
-    },
-    {
-      "id": "p-baa1219b612d",
-      "name": "pol:4T026790",
-      "category": "political",
-      "category_kr": "정치·행정",
-      "entity_type": "개인",
-      "primary_org": "더불어민주당",
-      "primary_role": "제22대 국회의원",
-      "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원",
-      "birth_date": "1971-12-11",
-      "death_date": "",
-      "country": "대한민국",
-      "sitelinks": 89,
-      "source_url": "https://ko.wikipedia.org/wiki/pol:4T026790",
-      "wikiquote_url": "",
-      "educations": [],
-      "birth_places": [],
-      "family": {},
-      "awards": []
-    },
-    {
-      "id": "p-ae33b5ff4c93",
-      "name": "wd:a4T026790",
-      "category": "political",
-      "category_kr": "정치·행정",
-      "entity_type": "개인",
-      "primary_org": "더불어민주당",
-      "primary_role": "제22대 국회의원",
-      "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원",
-      "birth_date": "1971-12-11",
-      "death_date": "",
-      "country": "대한민국",
-      "sitelinks": 89,
-      "source_url": "https://ko.wikipedia.org/wiki/wd:a4T026790",
-      "wikiquote_url": "",
-      "educations": [],
-      "birth_places": [],
-      "family": {},
-      "awards": []
-    },
-    {
       "id": "wd-Q122366",
       "name": "다니엘 베르누이",
       "category": "medical_professionals",
@@ -30080,69 +30017,6 @@
           "Crystal Harris"
         ]
       },
-      "awards": []
-    },
-    {
-      "id": "p-a03ef49e1a10",
-      "name": "8FB1535Y",
-      "category": "political",
-      "category_kr": "정치·행정",
-      "entity_type": "개인",
-      "primary_org": "더불어민주당",
-      "primary_role": "제22대 국회의원",
-      "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원",
-      "birth_date": "1963-01-10",
-      "death_date": "",
-      "country": "대한민국",
-      "sitelinks": 80,
-      "source_url": "https://ko.wikipedia.org/wiki/8FB1535Y",
-      "wikiquote_url": "",
-      "educations": [],
-      "birth_places": [],
-      "family": {},
-      "awards": []
-    },
-    {
-      "id": "p-e26154b6a775",
-      "name": "pol:8FB1535Y",
-      "category": "political",
-      "category_kr": "정치·행정",
-      "entity_type": "개인",
-      "primary_org": "더불어민주당",
-      "primary_role": "제22대 국회의원",
-      "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원",
-      "birth_date": "1963-01-10",
-      "death_date": "",
-      "country": "대한민국",
-      "sitelinks": 80,
-      "source_url": "https://ko.wikipedia.org/wiki/pol:8FB1535Y",
-      "wikiquote_url": "",
-      "educations": [],
-      "birth_places": [],
-      "family": {},
-      "awards": []
-    },
-    {
-      "id": "p-d4418a2312f2",
-      "name": "wd:a8FB1535Y",
-      "category": "political",
-      "category_kr": "정치·행정",
-      "entity_type": "개인",
-      "primary_org": "더불어민주당",
-      "primary_role": "제22대 국회의원",
-      "photo_webp": "",
-      "profile_summary": "더불어민주당 제22대 국회의원",
-      "birth_date": "1963-01-10",
-      "death_date": "",
-      "country": "대한민국",
-      "sitelinks": 80,
-      "source_url": "https://ko.wikipedia.org/wiki/wd:a8FB1535Y",
-      "wikiquote_url": "",
-      "educations": [],
-      "birth_places": [],
-      "family": {},
       "awards": []
     },
     {
@@ -36637,6 +36511,195 @@
       "birth_places": [],
       "family": {},
       "awards": []
+    },
+    {
+      "id": "wd-Q55637",
+      "name": "호세 마리아 아스나르",
+      "category": "politics_policy",
+      "category_kr": "정계·관료",
+      "entity_type": "개인",
+      "primary_org": "조지타운 대학교, 뉴스 코프",
+      "primary_role": "정치인, 사업가",
+      "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Jos%C3%A9_Mar%C3%ADa_Aznar_impone_al_diputado_Enrique_M%C3%BAgica_la_Gran_Cruz_de_la_Orden_de_Isabel_la_Cat%C3%B3lica._Pool_Moncloa._12_de_mayo_de_1999_%28cropped%29.jpeg?width=320",
+      "profile_summary": "Prime Minister of Spain from 1996 to 2004",
+      "birth_date": "1953-02-25",
+      "death_date": "",
+      "country": "스페인",
+      "sitelinks": 74,
+      "source_url": "https://ko.wikipedia.org/wiki/%ED%98%B8%EC%84%B8_%EB%A7%88%EB%A6%AC%EC%95%84_%EC%95%84%EC%8A%A4%EB%82%98%EB%A5%B4",
+      "wikiquote_url": "https://en.wikiquote.org/wiki/Jos%C3%A9_Mar%C3%ADa_Aznar",
+      "educations": [
+        "마드리드 콤플루텐세 대학교"
+      ],
+      "birth_places": [
+        "마드리드"
+      ],
+      "family": {
+        "father": [
+          "Manuel Aznar Acedo"
+        ],
+        "mother": [
+          "Elvira López"
+        ],
+        "spouse": [
+          "Ana Botella"
+        ]
+      },
+      "awards": [
+        "Collar of the Order of Isabella the Catholic‎",
+        "Robert Schuman Medal",
+        "Grand Cross of the Order of Charles III",
+        "Grand Cross of the Order of Merit of the Republic of Poland",
+        "Great Silver Medal of Honour for Services to the Republic of Austria"
+      ]
+    },
+    {
+      "id": "wd-Q180272",
+      "name": "게리 시니스",
+      "category": "showrunners_pds",
+      "category_kr": "연출·PD·감독",
+      "entity_type": "개인",
+      "primary_org": "미국",
+      "primary_role": "영화 배우, 텔레비전 배우",
+      "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Gary_Sinise_2011_%28cropped%29.jpg?width=320",
+      "profile_summary": "American actor",
+      "birth_date": "1955-03-17",
+      "death_date": "",
+      "country": "미국",
+      "sitelinks": 73,
+      "source_url": "https://ko.wikipedia.org/wiki/%EA%B2%8C%EB%A6%AC_%EC%8B%9C%EB%8B%88%EC%8A%A4",
+      "wikiquote_url": "",
+      "educations": [
+        "일리노이 주립 대학교"
+      ],
+      "birth_places": [
+        "블루아일랜드"
+      ],
+      "family": {
+        "spouse": [
+          "Moira Harris"
+        ]
+      },
+      "awards": [
+        "Presidential Citizens Medal",
+        "Primetime Emmy Award for Outstanding Lead Actor in a Miniseries or a Movie",
+        "할리우드 명예의 거리 스타",
+        "Drama League Award"
+      ]
+    },
+    {
+      "id": "wd-Q57321",
+      "name": "라우라 친치야",
+      "category": "politics_policy",
+      "category_kr": "글로벌 인물",
+      "entity_type": "개인",
+      "primary_org": "조지타운 대학교",
+      "primary_role": "변호사, 정치학자",
+      "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Laura_4_%28cropped%29.jpg?width=320",
+      "profile_summary": "46th President of Costa Rica",
+      "birth_date": "1959-03-28",
+      "death_date": "",
+      "country": "코스타리카",
+      "sitelinks": 73,
+      "source_url": "https://ko.wikipedia.org/wiki/%EB%9D%BC%EC%9A%B0%EB%9D%BC_%EC%B9%9C%EC%B9%98%EC%95%BC",
+      "wikiquote_url": "",
+      "educations": [
+        "Walsh School of Foreign Service"
+      ],
+      "birth_places": [],
+      "family": {},
+      "awards": [
+        "Grand Cross with Collar of the Order of the Aztec Eagle"
+      ]
+    },
+    {
+      "id": "wd-Q2563",
+      "name": "로만 헤어초크",
+      "category": "science_nobel",
+      "category_kr": "과학·학술",
+      "entity_type": "개인",
+      "primary_org": "베를린 자유 대학교, 뮌헨 루트비히 막시밀리안 대학교",
+      "primary_role": "대학 교수, 판사",
+      "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Roman_Herzog.jpg?width=320",
+      "profile_summary": "former President of the Federal Republic of Germany (1934–2017)",
+      "birth_date": "1934-04-05",
+      "death_date": "2017-01-10",
+      "country": "독일",
+      "sitelinks": 73,
+      "source_url": "https://ko.wikipedia.org/wiki/%EB%A1%9C%EB%A7%8C_%ED%97%A4%EC%96%B4%EC%B4%88%ED%81%AC",
+      "wikiquote_url": "",
+      "educations": [
+        "뮌헨 루트비히 막시밀리안 대학교"
+      ],
+      "birth_places": [],
+      "family": {},
+      "awards": [
+        "German Leo Baeck Award",
+        "Collar of the Order of Isabella the Catholic‎"
+      ]
+    },
+    {
+      "id": "wd-Q233619",
+      "name": "리틱 로샨",
+      "category": "culture",
+      "category_kr": "문화·예술",
+      "entity_type": "개인",
+      "primary_org": "글로벌",
+      "primary_role": "영화 배우",
+      "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Hrithik_at_Rado_launch.jpg?width=320",
+      "profile_summary": "인도의 배우",
+      "birth_date": "1974-01-10",
+      "death_date": "",
+      "country": "",
+      "sitelinks": 73,
+      "source_url": "https://ko.wikipedia.org/wiki/%EB%A6%AC%ED%8B%B1_%EB%A1%9C%EC%83%A8",
+      "wikiquote_url": "",
+      "educations": [],
+      "birth_places": [
+        "뭄바이",
+        "Juhu"
+      ],
+      "family": {
+        "father": [
+          "라케쉬 로샨"
+        ],
+        "mother": [
+          "Pinky Roshan"
+        ]
+      },
+      "awards": [
+        "Filmfare Award for Best Actor"
+      ]
+    },
+    {
+      "id": "wd-Q57147",
+      "name": "마이클 패스벤더",
+      "category": "showrunners_pds",
+      "category_kr": "연출·PD·감독",
+      "entity_type": "개인",
+      "primary_org": "아일랜드, 독일, 서독",
+      "primary_role": "영화 배우, 영화 프로듀서",
+      "photo_webp": "https://commons.wikimedia.org/wiki/Special:FilePath/Michael_Fassbender_at_the_83rd_Venice_International_Film_Festival_%283%29.jpg?width=320",
+      "profile_summary": "아일랜드 배우",
+      "birth_date": "1977-04-02",
+      "death_date": "",
+      "country": "아일랜드, 독일, 서독",
+      "sitelinks": 73,
+      "source_url": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9D%B4%ED%81%B4_%ED%8C%A8%EC%8A%A4%EB%B2%A4%EB%8D%94",
+      "wikiquote_url": "",
+      "educations": [
+        "Drama Centre London",
+        "St. Brendan's College, Killarney"
+      ],
+      "birth_places": [
+        "하이델베르크"
+      ],
+      "family": {},
+      "awards": [
+        "Volpi Cup for Best Actor",
+        "Alliance of Women Film Journalists Award for Best Actor",
+        "Order of Innisfallen"
+      ]
     }
   ]
 }

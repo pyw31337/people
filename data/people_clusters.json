@@ -1,30 +1,30 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-28T08:27:39.120767+09:00",
-  "total_people": 120313,
+  "generated_at": "2026-12-29T03:41:27.406789+09:00",
+  "total_people": 100624,
   "with_photo_count": 9979,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2831,
   "domain_breakdown": {
-    "writers_screenplay": 1447,
-    "showrunners_pds": 1950,
-    "culture": 14760,
-    "broadcasters_mcs": 1425,
-    "politics_policy": 18582,
-    "science_nobel": 675,
-    "corporate": 2887,
-    "medical_professionals": 1475,
-    "public": 47846,
-    "political": 20120,
+    "writers_screenplay": 1449,
+    "showrunners_pds": 1951,
+    "culture": 14703,
+    "broadcasters_mcs": 1426,
+    "politics_policy": 14815,
+    "science_nobel": 676,
+    "corporate": 2881,
+    "medical_professionals": 1474,
+    "public": 44103,
+    "political": 8223,
     "sports": 2983,
-    "science": 2631,
-    "legal": 2156,
+    "science": 2632,
+    "legal": 2026,
     "business": 1031,
-    "academic": 189,
-    "medical": 156
+    "academic": 96,
+    "medical": 155
   },
   "alumni_clusters_total": 4778,
-  "regional_clusters_total": 2326,
+  "regional_clusters_total": 2322,
   "alumni_clusters": [
     {
       "cluster": "서울대학교",
@@ -2877,6 +2877,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/150919_%ED%95%9C%ED%99%94%EC%A0%84_%EC%98%A4%ED%98%84%EB%AF%BC.jpg?width=320"
         },
         {
+          "id": "wd-Q6452239",
+          "name": "이경전",
+          "category": "science",
+          "role": "학자, 연구원",
+          "org": "경희대학교",
+          "photo": ""
+        },
+        {
           "id": "wd-Q101235682",
           "name": "이영주",
           "category": "science",
@@ -2898,14 +2906,6 @@
           "category": "science",
           "role": "수학자",
           "org": "단국대학교 천안캠퍼스",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q102415302",
-          "name": "박윤경",
-          "category": "science",
-          "role": "수학자",
-          "org": "서울과학기술대학교",
           "photo": ""
         }
       ]
@@ -3736,7 +3736,7 @@
     },
     {
       "cluster": "경북대학교",
-      "count": 140,
+      "count": 141,
       "members": [
         {
           "id": "wd-Q16080124",
@@ -3915,6 +3915,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12613793",
+          "name": "임기병",
+          "category": "science",
+          "role": "농학자, 연구원",
+          "org": "경북대학교, 대한민국 농촌진흥청",
+          "photo": ""
+        },
+        {
           "id": "wd-Q6409400",
           "name": "김순형",
           "category": "sports",
@@ -3928,14 +3936,6 @@
           "category": "business",
           "role": "사업가",
           "org": "국민의당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q79404485",
-          "name": "이승민",
-          "category": "medical_professionals",
-          "role": "의사, 정신과의사",
-          "org": "더불어민주당",
           "photo": ""
         }
       ]
@@ -6181,6 +6181,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12604914",
+          "name": "심재륜",
+          "category": "legal",
+          "role": "변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q28699308",
           "name": "이병석",
           "category": "medical_professionals",
@@ -6195,14 +6203,6 @@
           "role": "야구 선수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9E%84%EC%A0%95%EC%9A%B0.jpg?width=320"
-        },
-        {
-          "id": "wd-Q63151728",
-          "name": "정우영",
-          "category": "public",
-          "role": "야구 선수",
-          "org": "인천지법",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A0%95%EC%9A%B0%EC%98%81_%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98_20200504.jpg?width=320"
         }
       ]
     },
@@ -6759,6 +6759,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12604585",
+          "name": "신직수",
+          "category": "legal",
+          "role": "군인, 변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q12619714",
           "name": "최용덕 (1898년)",
           "category": "public",
@@ -6812,14 +6820,6 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "민주공화당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16745727",
-          "name": "민기식",
-          "category": "politics_policy",
-          "role": "정치인, 군인",
-          "org": "동국대학교",
           "photo": ""
         }
       ]
@@ -7219,20 +7219,20 @@
           "photo": ""
         },
         {
-          "id": "wd-Q16080266",
-          "name": "김선미",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "열린우리당",
-          "photo": ""
+          "id": "wd-Q5646715",
+          "name": "한영실",
+          "category": "science_nobel",
+          "role": "영양사, 대학 교수",
+          "org": "숙명여자대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Han_Young_Sil_in_Graduation_Ceremony_Cropped.JPG?width=320"
         },
         {
-          "id": "wd-Q16233464",
-          "name": "박솔희",
-          "category": "writers_screenplay",
-          "role": "작가",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Best_THY7524_%EB%B3%B5%EC%82%AC.jpg?width=320"
+          "id": "wd-Q12625846",
+          "name": "황선혜",
+          "category": "science_nobel",
+          "role": "대학 교수, 문학자",
+          "org": "숙명여자대학교",
+          "photo": ""
         }
       ]
     },
@@ -7963,6 +7963,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12584415",
+          "name": "고종주",
+          "category": "legal",
+          "role": "판사, 변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q118143775",
           "name": "오준석",
           "category": "politics_policy",
@@ -8049,14 +8057,6 @@
           "role": "사업가",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%9C%A0%EC%98%81%EB%AF%BC20160401.225px.jpg?width=320"
-        },
-        {
-          "id": "wd-Q85983956",
-          "name": "이서이",
-          "category": "culture",
-          "role": "영화 배우, 텔레비전 배우",
-          "org": "",
-          "photo": ""
         }
       ]
     },
@@ -8193,6 +8193,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12597330",
+          "name": "박형상",
+          "category": "legal",
+          "role": "변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q7497189",
           "name": "신기하",
           "category": "politics_policy",
@@ -8254,14 +8262,6 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "민주자유당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12587114",
-          "name": "김남주 (시인)",
-          "category": "writers_screenplay",
-          "role": "사회 운동가, 시인",
-          "org": "",
           "photo": ""
         }
       ]
@@ -8905,6 +8905,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q8057843",
+          "name": "장영태",
+          "category": "science",
+          "role": "화학자, 연구원",
+          "org": "싱가포르 국립 대학, National University of Singapore Faculty of Science",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Young-Tae_Chang_%EC%9E%A5%EC%98%81%ED%83%9C.jpg?width=320"
+        },
+        {
           "id": "wd-Q86828173",
           "name": "김경옥",
           "category": "science",
@@ -9031,14 +9039,6 @@
           "role": "화학자",
           "org": "울산과학기술원, 포항공과대학교",
           "photo": ""
-        },
-        {
-          "id": "wd-Q8057843",
-          "name": "장영태",
-          "category": "science",
-          "role": "화학자, 연구원",
-          "org": "싱가포르 국립 대학, National University of Singapore Faculty of Science",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Young-Tae_Chang_%EC%9E%A5%EC%98%81%ED%83%9C.jpg?width=320"
         },
         {
           "id": "wd-Q42843849",
@@ -9421,6 +9421,30 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12586975",
+          "name": "김광일 (1939년)",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "통일민주당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12587073",
+          "name": "김기춘",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "숭실대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EA%B8%B0%EC%B6%98.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12588201",
+          "name": "김용원 (1955년)",
+          "category": "legal",
+          "role": "변호사",
+          "org": "자유한국당",
+          "photo": ""
+        },
+        {
           "id": "wd-Q12604936",
           "name": "심창민",
           "category": "public",
@@ -9461,14 +9485,6 @@
           "photo": ""
         },
         {
-          "id": "wd-Q12587073",
-          "name": "김기춘",
-          "category": "politics_policy",
-          "role": "정치인, 변호사",
-          "org": "숭실대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EA%B8%B0%EC%B6%98.jpg?width=320"
-        },
-        {
           "id": "wd-Q12589591",
           "name": "나오연",
           "category": "politics_policy",
@@ -9483,22 +9499,6 @@
           "role": "정치인, 학자",
           "org": "새누리당",
           "photo": ""
-        },
-        {
-          "id": "wd-Q16095945",
-          "name": "서진용",
-          "category": "public",
-          "role": "야구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%84%9C%EC%A7%84%EC%9A%A9_%EC%84%A0%EC%88%98.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12603866",
-          "name": "승효상",
-          "category": "public",
-          "role": "건축가",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Shs-s.JPG?width=320"
         }
       ]
     },
@@ -11029,6 +11029,22 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12608110",
+          "name": "오탄",
+          "category": "politics_policy",
+          "role": "정치인, 판사",
+          "org": "민주당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12611712",
+          "name": "이석연",
+          "category": "legal",
+          "role": "변호사",
+          "org": "동국대학교",
+          "photo": ""
+        },
+        {
           "id": "wd-Q18815665",
           "name": "윤철상",
           "category": "politics_policy",
@@ -11066,14 +11082,6 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "국민의힘",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12608110",
-          "name": "오탄",
-          "category": "politics_policy",
-          "role": "정치인, 판사",
-          "org": "민주당",
           "photo": ""
         },
         {
@@ -11138,14 +11146,6 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "무소속",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12610978",
-          "name": "이광철",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "열린우리당",
           "photo": ""
         }
       ]
@@ -11259,6 +11259,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12611615",
+          "name": "이상경 (1964년)",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "대한독립촉성국민회",
+          "photo": ""
+        },
+        {
           "id": "wd-Q107109570",
           "name": "이의리",
           "category": "public",
@@ -11344,14 +11352,6 @@
           "category": "legal",
           "role": "변호사",
           "org": "더불어민주당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q63252685",
-          "name": "김영규 (야구 선수)",
-          "category": "sports",
-          "role": "야구 선수",
-          "org": "",
           "photo": ""
         }
       ]
@@ -11465,6 +11465,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Neung-hoo%2C_MInister_of_Health_and_Welfare.jpg?width=320"
         },
         {
+          "id": "wd-Q12602897",
+          "name": "송복",
+          "category": "broadcasters_mcs",
+          "role": "사회학자, 대학 교수",
+          "org": "연세대학교",
+          "photo": ""
+        },
+        {
           "id": "wd-Q12587649",
           "name": "김석준 (1957년)",
           "category": "politics_policy",
@@ -11550,14 +11558,6 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "한양대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q28700409",
-          "name": "박진구",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주정의당",
           "photo": ""
         }
       ]
@@ -11719,6 +11719,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12601766",
+          "name": "선하",
+          "category": "culture",
+          "role": "가수, 연구원",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q13439144",
           "name": "송채윤",
           "category": "culture",
@@ -11756,14 +11764,6 @@
           "category": "medical_professionals",
           "role": "의사",
           "org": "가톨릭대학교 의과대학",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q137771773",
-          "name": "김무연",
-          "category": "medical_professionals",
-          "role": "의사, 안과 의사",
-          "org": "",
           "photo": ""
         }
       ]
@@ -11851,6 +11851,14 @@
           "role": "정치인",
           "org": "민주자유당",
           "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/%EB%B0%95%EB%AA%85%EA%B7%BC_%EC%9D%98%EC%9B%90.jpg/500px-%EB%B0%95%EB%AA%85%EA%B7%BC_%EC%9D%98%EC%9B%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "id": "wd-Q12604585",
+          "name": "신직수",
+          "category": "legal",
+          "role": "군인, 변호사",
+          "org": "",
+          "photo": ""
         },
         {
           "id": "wd-Q19940403",
@@ -11963,14 +11971,6 @@
           "role": "정치인",
           "org": "새천년민주당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Chun_Yong-taek.jpg?width=320"
-        },
-        {
-          "id": "wd-Q16082653",
-          "name": "박희도",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "",
-          "photo": ""
         }
       ]
     },
@@ -12123,6 +12123,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/2024_Korea_Grand_Sale_01_%28cropped%29.jpg?width=320"
         },
         {
+          "id": "wd-Q12597650",
+          "name": "배순훈",
+          "category": "science_nobel",
+          "role": "과학자",
+          "org": "한국과학기술원",
+          "photo": ""
+        },
+        {
           "id": "wd-Q7635171",
           "name": "서남표",
           "category": "writers_screenplay",
@@ -12169,14 +12177,6 @@
           "role": "물리학자, 정치인",
           "org": "광주과학기술원, 기초과학연구원",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Noh_Do_Young_-_%EB%85%B8%EB%8F%84%EC%98%81_-_physicist_-_GIST.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12610329",
-          "name": "윤송이",
-          "category": "business",
-          "role": "사업가",
-          "org": "SK텔레콤, 엔씨",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Songyee_Yoon_1_%28cropped%29.png?width=320"
         }
       ]
     },
@@ -12669,6 +12669,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Juju_Chang.jpg?width=320"
         },
         {
+          "id": "wd-Q12590443",
+          "name": "노재헌",
+          "category": "legal",
+          "role": "변호사",
+          "org": "강남대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ro_Jae-Hun%2C_at_the_anniversary_of_The_Roh_Tae_Woo_Foundation%2C_22_March_2023_%28cropped%29.jpg?width=320"
+        },
+        {
           "id": "wd-Q59918112",
           "name": "이상봉",
           "category": "science",
@@ -12731,14 +12739,6 @@
           "role": "연구원",
           "org": "서울대학교",
           "photo": ""
-        },
-        {
-          "id": "wd-Q12590443",
-          "name": "노재헌",
-          "category": "legal",
-          "role": "변호사",
-          "org": "강남대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ro_Jae-Hun%2C_at_the_anniversary_of_The_Roh_Tae_Woo_Foundation%2C_22_March_2023_%28cropped%29.jpg?width=320"
         },
         {
           "id": "wd-Q21263395",
@@ -13065,6 +13065,22 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%B0%95%EB%82%A8%EC%88%98_%EC%8B%9C%EC%9D%B8.jpg?width=320"
         },
         {
+          "id": "wd-Q12607940",
+          "name": "오승근 (1908년)",
+          "category": "legal",
+          "role": "판사",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12611068",
+          "name": "이근창 (1913년)",
+          "category": "legal",
+          "role": "판사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q12612693",
           "name": "이종현 (정치인)",
           "category": "politics_policy",
@@ -13187,22 +13203,6 @@
         {
           "id": "wd-Q124962292",
           "name": "조일재",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q11271837",
-          "name": "주동식",
-          "category": "sports",
-          "role": "야구 선수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12619748",
-          "name": "최원호 (1898년)",
           "category": "politics_policy",
           "role": "정치인",
           "org": "민주당",
@@ -13913,6 +13913,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12612391",
+          "name": "이인복 (법조인)",
+          "category": "legal",
+          "role": "판사, 변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q11270001",
           "name": "정민철",
           "category": "public",
@@ -14022,14 +14030,6 @@
           "category": "legal",
           "role": "판사",
           "org": "건양대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16079900",
-          "name": "박성효",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "한남대학교",
           "photo": ""
         }
       ]
@@ -14697,6 +14697,14 @@
           "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/%EC%B5%9C%ED%98%95%EC%9A%B0_%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98.jpg/500px-%EC%B5%9C%ED%98%95%EC%9A%B0_%EC%95%BC%EA%B5%AC_%EC%84%A0%EC%88%98.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
+          "id": "wd-Q12610835",
+          "name": "이강국",
+          "category": "legal",
+          "role": "판사, 변호사",
+          "org": "대한민국 대법원 / 헌법재판소",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Kang-kook_official_CCK_portrait.png?width=320"
+        },
+        {
           "id": "wd-Q16091460",
           "name": "장영달",
           "category": "politics_policy",
@@ -14735,14 +14743,6 @@
           "role": "정치인",
           "org": "평화민주당",
           "photo": ""
-        },
-        {
-          "id": "wd-Q12610835",
-          "name": "이강국",
-          "category": "legal",
-          "role": "판사, 변호사",
-          "org": "대한민국 대법원 / 헌법재판소",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Kang-kook_official_CCK_portrait.png?width=320"
         },
         {
           "id": "wd-Q11255131",
@@ -14967,6 +14967,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12602551",
+          "name": "소완규",
+          "category": "legal",
+          "role": "변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q12616868",
           "name": "조소앙",
           "category": "politics_policy",
@@ -15053,14 +15061,6 @@
           "role": "사업가",
           "org": "인하대학교",
           "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Korean_War_-_60th_Anniversary_Photo_Archive_-_ROK_17th_Regiment_commander_Col._Paik%2C_Inyup_conveying_an_order_on_a_warship_%28Flickr_id_14714990316%29.jpg/500px-Korean_War_-_60th_Anniversary_Photo_Archive_-_ROK_17th_Regiment_commander_Col._Paik%2C_Inyup_conveying_an_order_on_a_warship_%28Flickr_id_14714990316%29.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "id": "wd-Q16179183",
-          "name": "이인",
-          "category": "politics_policy",
-          "role": "정치인, 운동가",
-          "org": "국민당",
-          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Lee_In.png/500px-Lee_In.png?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         }
       ]
     },
@@ -15957,6 +15957,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Haku_Shinkun.jpg?width=320"
         },
         {
+          "id": "wd-Q12587282",
+          "name": "김두일 (1898년)",
+          "category": "legal",
+          "role": "변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q16177950",
           "name": "김익기",
           "category": "politics_policy",
@@ -16081,14 +16089,6 @@
           "name": "서순영",
           "category": "politics_policy",
           "role": "정치인",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16179069",
-          "name": "신용우",
-          "category": "legal",
-          "role": "변호사",
           "org": "",
           "photo": ""
         }
@@ -17257,11 +17257,27 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12588003",
+          "name": "김영무 (법조인)",
+          "category": "legal",
+          "role": "변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q95981395",
           "name": "이선영",
           "category": "science",
           "role": "연구원",
           "org": "유니버시티 칼리지 런던",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12619765",
+          "name": "최윤식",
+          "category": "science",
+          "role": "수학자",
+          "org": "서울대학교",
           "photo": ""
         },
         {
@@ -17310,22 +17326,6 @@
           "category": "business",
           "role": "사업가",
           "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q87521884",
-          "name": "이창준",
-          "category": "science_nobel",
-          "role": "신경과학자, 연구원",
-          "org": "기초과학연구원, 한국과학기술연구원",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Changjoon_Justin_Lee_-_%EC%9D%B4%EC%B0%BD%EC%A4%80_-_glioscience_neuroscientist.jpg?width=320"
-        },
-        {
-          "id": "wd-Q102309467",
-          "name": "전미경",
-          "category": "science",
-          "role": "연구원",
-          "org": "텍사스 A&M 대학교",
           "photo": ""
         }
       ]
@@ -18009,6 +18009,14 @@
           "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/%EC%A0%95%EC%83%81%EA%B5%AC_%EC%9D%98%EC%9B%90.jpg/500px-%EC%A0%95%EC%83%81%EA%B5%AC_%EC%9D%98%EC%9B%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
+          "id": "wd-Q12582848",
+          "name": "강명옥 (1910년)",
+          "category": "legal",
+          "role": "변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q10855142",
           "name": "강창일",
           "category": "politics_policy",
@@ -18047,6 +18055,14 @@
           "role": "정치학자, 역사가",
           "org": "도호쿠 대학, 릿쿄 대학",
           "photo": ""
+        },
+        {
+          "id": "wd-Q12617992",
+          "name": "지상욱",
+          "category": "politics_policy",
+          "role": "정치인, 대학 교수",
+          "org": "연세대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A7%80%EC%83%81%EC%9A%B1.jpg?width=320"
         },
         {
           "id": "wd-Q5285889",
@@ -18134,22 +18150,6 @@
           "category": "science",
           "role": "연구원",
           "org": "Junshin Gakuen University",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16174814",
-          "name": "김범부",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "동국대학교",
-          "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b9/%EA%B9%80%EB%B2%94%EB%B6%80.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "id": "wd-Q12596559",
-          "name": "박기출",
-          "category": "politics_policy",
-          "role": "정치인, 정치학",
-          "org": "서울대학교",
           "photo": ""
         }
       ]
@@ -18905,6 +18905,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EC%9B%90%EB%A3%A1_%EB%B0%95%EC%82%AC.jpg?width=320"
         },
         {
+          "id": "wd-Q12589203",
+          "name": "김향정",
+          "category": "science",
+          "role": "수학자",
+          "org": "서강대학교",
+          "photo": ""
+        },
+        {
           "id": "wd-Q28700798",
           "name": "김택수",
           "category": "culture",
@@ -18935,14 +18943,6 @@
           "role": "화학자",
           "org": "연세대학교, 한국과학기술연구원",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Professor_YoungSoo_Kim.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12589203",
-          "name": "김향정",
-          "category": "science",
-          "role": "수학자",
-          "org": "서강대학교",
-          "photo": ""
         },
         {
           "id": "wd-Q11243318",
@@ -19855,6 +19855,22 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12590113",
+          "name": "남흥우",
+          "category": "culture",
+          "role": "화가, 법학자",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12602703",
+          "name": "손석도",
+          "category": "legal",
+          "role": "변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q12586866",
           "name": "김갑수 (법조인)",
           "category": "politics_policy",
@@ -19983,27 +19999,11 @@
           "photo": ""
         },
         {
-          "id": "wd-Q12590113",
-          "name": "남흥우",
-          "category": "culture",
-          "role": "화가, 법학자",
-          "org": "",
-          "photo": ""
-        },
-        {
           "id": "wd-Q55729956",
           "name": "박경훈 (1900년)",
           "category": "broadcasters_mcs",
           "role": "언론인",
           "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12597730",
-          "name": "백낙환",
-          "category": "medical_professionals",
-          "role": "의사",
-          "org": "인제대학교",
           "photo": ""
         }
       ]
@@ -20719,6 +20719,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12587175",
+          "name": "김도언",
+          "category": "politics_policy",
+          "role": "정치인, 검사",
+          "org": "신한국당",
+          "photo": ""
+        },
+        {
           "id": "wd-Q16235520",
           "name": "김지민",
           "category": "public",
@@ -20812,14 +20820,6 @@
           "category": "sports",
           "role": "축구 선수",
           "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12587175",
-          "name": "김도언",
-          "category": "politics_policy",
-          "role": "정치인, 검사",
-          "org": "신한국당",
           "photo": ""
         },
         {
@@ -22327,6 +22327,22 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Choong-Soo_-_World_Economic_Forum_Annual_Meeting_2012.jpg?width=320"
         },
         {
+          "id": "wd-Q7632850",
+          "name": "채수찬",
+          "category": "politics_policy",
+          "role": "경제학자, 정치인",
+          "org": "라이스 대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12625846",
+          "name": "황선혜",
+          "category": "science_nobel",
+          "role": "대학 교수, 문학자",
+          "org": "숙명여자대학교",
+          "photo": ""
+        },
+        {
           "id": "wd-Q102344573",
           "name": "이용훈",
           "category": "science_nobel",
@@ -22367,27 +22383,11 @@
           "photo": ""
         },
         {
-          "id": "wd-Q7632850",
-          "name": "채수찬",
-          "category": "politics_policy",
-          "role": "경제학자, 정치인",
-          "org": "라이스 대학교",
-          "photo": ""
-        },
-        {
           "id": "wd-Q16081942",
           "name": "박영아",
           "category": "politics_policy",
           "role": "정치인, 물리학자",
           "org": "한나라당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12625846",
-          "name": "황선혜",
-          "category": "science_nobel",
-          "role": "대학 교수, 문학자",
-          "org": "숙명여자대학교",
           "photo": ""
         },
         {
@@ -25655,6 +25655,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12604585",
+          "name": "신직수",
+          "category": "legal",
+          "role": "군인, 변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q63997686",
           "name": "한지성",
           "category": "culture",
@@ -25667,14 +25675,6 @@
           "name": "남경민",
           "category": "culture",
           "role": "영화 배우, 배우",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12604585",
-          "name": "신직수",
-          "category": "legal",
-          "role": "군인, 변호사",
           "org": "",
           "photo": ""
         },
@@ -26225,6 +26225,22 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Choi_Kyo-jin_20250918.jpg?width=320"
         },
         {
+          "id": "wd-Q12589285",
+          "name": "김형태 (법조인)",
+          "category": "legal",
+          "role": "변호사",
+          "org": "새누리당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12612386",
+          "name": "이인규 (법조인)",
+          "category": "legal",
+          "role": "변호사",
+          "org": "더불어민주당",
+          "photo": ""
+        },
+        {
           "id": "wd-Q55728164",
           "name": "김성일 (법조인)",
           "category": "legal",
@@ -26265,14 +26281,6 @@
           "photo": ""
         },
         {
-          "id": "wd-Q12589285",
-          "name": "김형태 (법조인)",
-          "category": "legal",
-          "role": "변호사",
-          "org": "새누리당",
-          "photo": ""
-        },
-        {
           "id": "wd-Q19000044",
           "name": "배길랑",
           "category": "politics_policy",
@@ -26286,14 +26294,6 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12612386",
-          "name": "이인규 (법조인)",
-          "category": "legal",
-          "role": "변호사",
-          "org": "더불어민주당",
           "photo": ""
         },
         {
@@ -26661,6 +26661,22 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12606339",
+          "name": "양원용",
+          "category": "legal",
+          "role": "변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12614021",
+          "name": "임헌평",
+          "category": "legal",
+          "role": "사업가, 변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q12589086",
           "name": "김판술",
           "category": "politics_policy",
@@ -26786,22 +26802,6 @@
           "category": "science",
           "role": "화학자",
           "org": "경북대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12606339",
-          "name": "양원용",
-          "category": "legal",
-          "role": "변호사",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16090702",
-          "name": "이계순",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "서울대학교",
           "photo": ""
         }
       ]
@@ -28547,20 +28547,20 @@
           "photo": ""
         },
         {
-          "id": "wd-Q16094998",
-          "name": "백낙준",
-          "category": "politics_policy",
-          "role": "역사가, 정치인",
-          "org": "서울대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Baek_nak_jun.JPG?width=320"
-        },
-        {
           "id": "wd-Q6864935",
           "name": "김민형",
           "category": "science_nobel",
           "role": "수학자, 대학 교수",
           "org": "매사추세츠 공과대학교, 유니버시티 칼리지 런던",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EB%AF%BC%ED%98%95_%EA%B5%90%EC%88%98.jpg?width=320"
+        },
+        {
+          "id": "wd-Q16094998",
+          "name": "백낙준",
+          "category": "politics_policy",
+          "role": "역사가, 정치인",
+          "org": "서울대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Baek_nak_jun.JPG?width=320"
         },
         {
           "id": "wd-Q19939280",
@@ -28697,6 +28697,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12609690",
+          "name": "유기준",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "통일민주당",
+          "photo": ""
+        },
+        {
           "id": "wd-Q16081058",
           "name": "문병호",
           "category": "politics_policy",
@@ -28734,14 +28742,6 @@
           "category": "legal",
           "role": "판사, 변호사",
           "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12609690",
-          "name": "유기준",
-          "category": "politics_policy",
-          "role": "정치인, 변호사",
-          "org": "통일민주당",
           "photo": ""
         },
         {
@@ -28943,6 +28943,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12587345",
+          "name": "김명자",
+          "category": "politics_policy",
+          "role": "정치인, 과학자",
+          "org": "서울대학교, 숙명여자대학교",
+          "photo": ""
+        },
+        {
           "id": "wd-Q12584502",
           "name": "고황경",
           "category": "public",
@@ -28988,14 +28996,6 @@
           "category": "politics_policy",
           "role": "정치인, 변호사",
           "org": "중앙대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12587345",
-          "name": "김명자",
-          "category": "politics_policy",
-          "role": "정치인, 과학자",
-          "org": "서울대학교, 숙명여자대학교",
           "photo": ""
         },
         {
@@ -32909,6 +32909,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12596992",
+          "name": "박은수 (1956년)",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "통합민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Eunsoo.jpg?width=320"
+        },
+        {
           "id": "wd-Q12587647",
           "name": "김석준 (1952년)",
           "category": "politics_policy",
@@ -32971,14 +32979,6 @@
           "role": "판사",
           "org": "대한민국 대법원 / 헌법재판소",
           "photo": "https://upload.wikimedia.org/wikipedia/commons/b/be/Rho_Tae-ak%27s_portrait.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
-        },
-        {
-          "id": "wd-Q12596992",
-          "name": "박은수 (1956년)",
-          "category": "politics_policy",
-          "role": "정치인, 변호사",
-          "org": "통합민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Eunsoo.jpg?width=320"
         },
         {
           "id": "wd-Q16261897",
@@ -34735,6 +34735,22 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12596662",
+          "name": "박병대",
+          "category": "legal",
+          "role": "판사, 변호사",
+          "org": "고려대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q6362166",
+          "name": "신강근",
+          "category": "science_nobel",
+          "role": "과학자, 대학 교수",
+          "org": "미시간 대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KangShinImg.gif?width=320"
+        },
+        {
           "id": "wd-Q51363202",
           "name": "최예진",
           "category": "science_nobel",
@@ -34767,14 +34783,6 @@
           "photo": ""
         },
         {
-          "id": "wd-Q6362166",
-          "name": "신강근",
-          "category": "science_nobel",
-          "role": "과학자, 대학 교수",
-          "org": "미시간 대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KangShinImg.gif?width=320"
-        },
-        {
           "id": "wd-Q16145755",
           "name": "신희섭",
           "category": "science_nobel",
@@ -34788,14 +34796,6 @@
           "category": "science",
           "role": "연구원",
           "org": "차의과학대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12596662",
-          "name": "박병대",
-          "category": "legal",
-          "role": "판사, 변호사",
-          "org": "고려대학교",
           "photo": ""
         },
         {
@@ -39455,28 +39455,20 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kang_Yong-suk.png?width=320"
         },
         {
-          "id": "wd-Q7072011",
-          "name": "권오곤",
-          "category": "legal",
-          "role": "판사",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/O-Gon_Kwon%2C_2014.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12587611",
-          "name": "김상헌 (기업인)",
-          "category": "business",
-          "role": "사업가",
-          "org": "더불어민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Sang-Hun_%28CEO_of_NHN%29_from_acrofan.jpg?width=320"
-        },
-        {
           "id": "wd-Q12584306",
           "name": "고승덕",
           "category": "politics_policy",
           "role": "정치인, 변호사",
           "org": "동국대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B3%A0%EC%8A%B9%EB%8D%95.jpg?width=320"
+        },
+        {
+          "id": "wd-Q7072011",
+          "name": "권오곤",
+          "category": "legal",
+          "role": "판사",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/O-Gon_Kwon%2C_2014.jpg?width=320"
         },
         {
           "id": "wd-Q12610866",
@@ -39493,6 +39485,14 @@
           "role": "외교관, legal counselor",
           "org": "연세대학교",
           "photo": ""
+        },
+        {
+          "id": "wd-Q12587611",
+          "name": "김상헌 (기업인)",
+          "category": "business",
+          "role": "사업가",
+          "org": "더불어민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Sang-Hun_%28CEO_of_NHN%29_from_acrofan.jpg?width=320"
         },
         {
           "id": "wd-Q17504204",
@@ -40187,12 +40187,28 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/JUNGDOOEUN2009.jpg?width=320"
         },
         {
+          "id": "wd-Q12590443",
+          "name": "노재헌",
+          "category": "legal",
+          "role": "변호사",
+          "org": "강남대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ro_Jae-Hun%2C_at_the_anniversary_of_The_Roh_Tae_Woo_Foundation%2C_22_March_2023_%28cropped%29.jpg?width=320"
+        },
+        {
           "id": "wd-Q7821144",
           "name": "박동선",
           "category": "business",
           "role": "사교계 명사, 사업가",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Tongsun_Park%2C_The_Miami_Herald_1977_12_31_pg2.jpg?width=320"
+        },
+        {
+          "id": "wd-Q12604464",
+          "name": "신영철 (1954년)",
+          "category": "legal",
+          "role": "학자, 변호사",
+          "org": "대한민국 대법원 / 헌법재판소",
+          "photo": ""
         },
         {
           "id": "wd-Q12619741",
@@ -40219,28 +40235,12 @@
           "photo": ""
         },
         {
-          "id": "wd-Q12590443",
-          "name": "노재헌",
-          "category": "legal",
-          "role": "변호사",
-          "org": "강남대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ro_Jae-Hun%2C_at_the_anniversary_of_The_Roh_Tae_Woo_Foundation%2C_22_March_2023_%28cropped%29.jpg?width=320"
-        },
-        {
           "id": "wd-Q6847513",
           "name": "Mike Kim",
           "category": "broadcasters_mcs",
           "role": "언론인",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/MikeKimGeorgetown.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12604464",
-          "name": "신영철 (1954년)",
-          "category": "legal",
-          "role": "학자, 변호사",
-          "org": "대한민국 대법원 / 헌법재판소",
-          "photo": ""
         },
         {
           "id": "wd-Q12612933",
@@ -43719,6 +43719,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%B0%95%EC%A7%80%ED%98%84%EC%84%A0%EC%88%98.jpg?width=320"
         },
         {
+          "id": "wd-Q12601620",
+          "name": "석주선",
+          "category": "science_nobel",
+          "role": "folklorist, 대학 교수",
+          "org": "동덕여자대학교, 단국대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%84%9D%EC%A3%BC%EC%84%A0_%EC%84%A0%EC%83%9D.jpg?width=320"
+        },
+        {
           "id": "wd-Q31179718",
           "name": "이선애",
           "category": "legal",
@@ -43749,14 +43757,6 @@
           "role": "농구 선수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/160110_%EC%97%AC%EC%9E%90%EB%86%8D%EA%B5%AC_%EC%8B%A0%ED%95%9C%EC%9D%80%ED%96%89_vs_%EC%82%BC%EC%84%B1%EC%83%9D%EB%AA%85_%EC%A7%81%EC%B0%8D_1_%288%29.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12601620",
-          "name": "석주선",
-          "category": "science_nobel",
-          "role": "folklorist, 대학 교수",
-          "org": "동덕여자대학교, 단국대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%84%9D%EC%A3%BC%EC%84%A0_%EC%84%A0%EC%83%9D.jpg?width=320"
         },
         {
           "id": "wd-Q626724",
@@ -44013,6 +44013,116 @@
       ]
     },
     {
+      "cluster": "규슈 대학",
+      "count": 13,
+      "members": [
+        {
+          "id": "wd-Q12604843",
+          "name": "심동구 (1917년)",
+          "category": "legal",
+          "role": "판사",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12610926",
+          "name": "이경호 (1917년)",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "서울대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16171892",
+          "name": "민병주",
+          "category": "politics_policy",
+          "role": "정치인, 물리학자",
+          "org": "이화여자대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q11287855",
+          "name": "황종률",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "동국대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16177539",
+          "name": "김유택",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "민주공화당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16168972",
+          "name": "안동혁",
+          "category": "science",
+          "role": "화학자",
+          "org": "한양대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q16179181",
+          "name": "이익흥",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "자유당",
+          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/%EC%9D%B4%EC%9D%B5%ED%9D%A5.jpg/500px-%EC%9D%B4%EC%9D%B5%ED%9D%A5.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "id": "wd-Q12612657",
+          "name": "이종순 (1908년)",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "민주공화당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12616688",
+          "name": "조백현",
+          "category": "science",
+          "role": "화학자",
+          "org": "서울대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A1%B0%EB%B0%B1%ED%98%84.jpg?width=320"
+        },
+        {
+          "id": "wd-Q89465364",
+          "name": "송준명",
+          "category": "science",
+          "role": "연구원",
+          "org": "서울대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q89294464",
+          "name": "공영윤",
+          "category": "science",
+          "role": "연구원",
+          "org": "서울대학교, 포항공과대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q58225933",
+          "name": "기용호",
+          "category": "science",
+          "role": "연구원",
+          "org": "IMEC, 루뱅 카톨릭대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q140776087",
+          "name": "유천성",
+          "category": "science",
+          "role": "수학자",
+          "org": "한남대학교",
+          "photo": ""
+        }
+      ]
+    },
+    {
       "cluster": "광주과학기술원",
       "count": 13,
       "members": [
@@ -44118,116 +44228,6 @@
           "category": "science",
           "role": "연구원",
           "org": "국립재생에너지연구소, 아곤 국립 연구소",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "규슈 대학",
-      "count": 13,
-      "members": [
-        {
-          "id": "wd-Q12610926",
-          "name": "이경호 (1917년)",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "서울대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16171892",
-          "name": "민병주",
-          "category": "politics_policy",
-          "role": "정치인, 물리학자",
-          "org": "이화여자대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q11287855",
-          "name": "황종률",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "동국대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16177539",
-          "name": "김유택",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주공화당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16168972",
-          "name": "안동혁",
-          "category": "science",
-          "role": "화학자",
-          "org": "한양대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16179181",
-          "name": "이익흥",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "자유당",
-          "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/%EC%9D%B4%EC%9D%B5%ED%9D%A5.jpg/500px-%EC%9D%B4%EC%9D%B5%ED%9D%A5.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
-        },
-        {
-          "id": "wd-Q12612657",
-          "name": "이종순 (1908년)",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "민주공화당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12616688",
-          "name": "조백현",
-          "category": "science",
-          "role": "화학자",
-          "org": "서울대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A1%B0%EB%B0%B1%ED%98%84.jpg?width=320"
-        },
-        {
-          "id": "wd-Q89465364",
-          "name": "송준명",
-          "category": "science",
-          "role": "연구원",
-          "org": "서울대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12604843",
-          "name": "심동구 (1917년)",
-          "category": "legal",
-          "role": "판사",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q89294464",
-          "name": "공영윤",
-          "category": "science",
-          "role": "연구원",
-          "org": "서울대학교, 포항공과대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q58225933",
-          "name": "기용호",
-          "category": "science",
-          "role": "연구원",
-          "org": "IMEC, 루뱅 카톨릭대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q140776087",
-          "name": "유천성",
-          "category": "science",
-          "role": "수학자",
-          "org": "한남대학교",
           "photo": ""
         }
       ]
@@ -45831,6 +45831,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12589779",
+          "name": "남기춘",
+          "category": "legal",
+          "role": "변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q12614774",
           "name": "장항선",
           "category": "culture",
@@ -45852,14 +45860,6 @@
           "category": "culture",
           "role": "영화 배우, 텔레비전 배우",
           "org": "더불어민주당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12589779",
-          "name": "남기춘",
-          "category": "legal",
-          "role": "변호사",
-          "org": "",
           "photo": ""
         },
         {
@@ -49521,6 +49521,14 @@
       "count": 11,
       "members": [
         {
+          "id": "wd-Q12604585",
+          "name": "신직수",
+          "category": "legal",
+          "role": "군인, 변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q11637314",
           "name": "차지철",
           "category": "politics_policy",
@@ -49559,14 +49567,6 @@
           "role": "언론인, 병사",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Chang-ahm_1961-may-16.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12604585",
-          "name": "신직수",
-          "category": "legal",
-          "role": "군인, 변호사",
-          "org": "",
-          "photo": ""
         },
         {
           "id": "wd-Q17278284",
@@ -52292,7 +52292,7 @@
     },
     {
       "cluster": "경주시",
-      "count": 90,
+      "count": 91,
       "members": [
         {
           "id": "wd-Q16080263",
@@ -55125,6 +55125,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A0%95%EB%AA%85%ED%99%94_%EC%B2%BC%EB%A6%AC%EC%8A%A4%ED%8A%B8.jpg?width=320"
         },
         {
+          "id": "wd-Q12587595",
+          "name": "김상원",
+          "category": "legal",
+          "role": "판사, 변호사",
+          "org": "자유한국당",
+          "photo": ""
+        },
+        {
           "id": "wd-Q12602886",
           "name": "송방용",
           "category": "politics_policy",
@@ -55163,14 +55171,6 @@
           "role": "성우, 영화 배우",
           "org": "바른미래당",
           "photo": ""
-        },
-        {
-          "id": "wd-Q2165189",
-          "name": "김화집",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%ED%99%94%EC%A7%91_%EC%98%B9_%281928%29.jpg?width=320"
         }
       ]
     },
@@ -56618,7 +56618,7 @@
     },
     {
       "cluster": "안동시",
-      "count": 47,
+      "count": 48,
       "members": [
         {
           "id": "wd-Q12612463",
@@ -57945,11 +57945,27 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12587073",
+          "name": "김기춘",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "숭실대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EA%B8%B0%EC%B6%98.jpg?width=320"
+        },
+        {
           "id": "wd-Q12588885",
           "name": "김진태 (배우)",
           "category": "culture",
           "role": "영화 배우, 배우",
           "org": "국민의힘",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q10856200",
+          "name": "노성일",
+          "category": "medical_professionals",
+          "role": "과학자, 산부인과 의사",
+          "org": "미즈메디 병원",
           "photo": ""
         },
         {
@@ -57959,14 +57975,6 @@
           "role": "선수",
           "org": "자유한국당",
           "photo": ""
-        },
-        {
-          "id": "wd-Q12587073",
-          "name": "김기춘",
-          "category": "politics_policy",
-          "role": "정치인, 변호사",
-          "org": "숭실대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%EA%B8%B0%EC%B6%98.jpg?width=320"
         },
         {
           "id": "wd-Q19940188",
@@ -58014,14 +58022,6 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "숭실대학교",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q10856200",
-          "name": "노성일",
-          "category": "medical_professionals",
-          "role": "과학자, 산부인과 의사",
-          "org": "미즈메디 병원",
           "photo": ""
         },
         {
@@ -58317,6 +58317,14 @@
           "photo": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/%EA%B9%80%EC%B2%AD%EA%B8%B0_%EC%9E%91%EA%B0%80.jpg/500px-%EA%B9%80%EC%B2%AD%EA%B8%B0_%EC%9E%91%EA%B0%80.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
         },
         {
+          "id": "wd-Q12587345",
+          "name": "김명자",
+          "category": "politics_policy",
+          "role": "정치인, 과학자",
+          "org": "서울대학교, 숙명여자대학교",
+          "photo": ""
+        },
+        {
           "id": "wd-Q4886819",
           "name": "김정렴",
           "category": "politics_policy",
@@ -58394,14 +58402,6 @@
           "category": "politics_policy",
           "role": "언론인, 정치인",
           "org": "민주정의당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12587345",
-          "name": "김명자",
-          "category": "politics_policy",
-          "role": "정치인, 과학자",
-          "org": "서울대학교, 숙명여자대학교",
           "photo": ""
         },
         {
@@ -59189,6 +59189,22 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12604464",
+          "name": "신영철 (1954년)",
+          "category": "legal",
+          "role": "학자, 변호사",
+          "org": "대한민국 대법원 / 헌법재판소",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12604928",
+          "name": "심종석",
+          "category": "legal",
+          "role": "판사, 변호사",
+          "org": "민주당",
+          "photo": ""
+        },
+        {
           "id": "wd-Q105706105",
           "name": "이강희",
           "category": "public",
@@ -59275,22 +59291,6 @@
           "role": "배우",
           "org": "",
           "photo": ""
-        },
-        {
-          "id": "wd-Q133259706",
-          "name": "강명주 (배우)",
-          "category": "culture",
-          "role": "배우, 영화 배우",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q16174295",
-          "name": "김명동",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "무소속",
-          "photo": "https://upload.wikimedia.org/wikipedia/commons/b/b5/%EA%B9%80%EB%AA%85%EB%8F%99%EC%A0%9C1-2%EB%8C%80%EA%B5%AD%ED%9A%8C%EC%9D%98%EC%9B%90.jpg?utm_source=ko.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
         }
       ]
     },
@@ -59641,6 +59641,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EB%82%98%ED%9D%AC%EB%8D%95_2025.jpg?width=320"
         },
         {
+          "id": "wd-Q12597159",
+          "name": "박준선",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "한나라당",
+          "photo": ""
+        },
+        {
           "id": "wd-Q31178644",
           "name": "장윤창",
           "category": "public",
@@ -59695,14 +59703,6 @@
           "role": "정치인, 노동운동가",
           "org": "자유당",
           "photo": ""
-        },
-        {
-          "id": "wd-Q17503255",
-          "name": "김용익",
-          "category": "medical_professionals",
-          "role": "정치인, 의사",
-          "org": "서울대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yong_Ik_Kim.jpg?width=320"
         }
       ]
     },
@@ -61487,6 +61487,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q11631224",
+          "name": "허만원",
+          "category": "science_nobel",
+          "role": "철학자, 대학 교수",
+          "org": "리쓰메이칸 대학, 도쿄 도립 대학",
+          "photo": ""
+        },
+        {
           "id": "wd-Q24082607",
           "name": "홍준호",
           "category": "public",
@@ -61547,14 +61555,6 @@
           "name": "신계행",
           "category": "culture",
           "role": "가수",
-          "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q18567207",
-          "name": "이하얀",
-          "category": "culture",
-          "role": "배우, 영화 배우",
           "org": "",
           "photo": ""
         }
@@ -63301,6 +63301,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/160527_%EA%B9%80%EB%B3%B4%EA%B2%BD_01.jpg?width=320"
         },
         {
+          "id": "wd-Q12613065",
+          "name": "이항녕",
+          "category": "science_nobel",
+          "role": "대학 교수, 법학자",
+          "org": "동아대학교, 고려대학교",
+          "photo": ""
+        },
+        {
           "id": "wd-Q16171251",
           "name": "장필준",
           "category": "public",
@@ -63387,14 +63395,6 @@
           "role": "코미디언, 배우",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%95%88%EC%83%81%ED%83%9C_-%28%EC%B0%A9%ED%95%9C_%EC%A0%80%EC%9E%91%EA%B6%8C_%EA%B5%BF%E2%93%92_%EC%BA%A0%ED%8E%98%EC%9D%B8%29_%EC%A0%80%EC%9E%91%EA%B6%8C_%EC%A1%B4%EC%A4%91%EA%B3%BC_%EB%82%98%EB%88%94%2C_%EB%AA%A8%EB%91%90%EA%B0%80_%ED%96%89%EB%B3%B5%ED%95%B4%EC%A7%91%EB%8B%88%EB%8B%A4..jpg?width=320"
-        },
-        {
-          "id": "wd-Q12613065",
-          "name": "이항녕",
-          "category": "science_nobel",
-          "role": "대학 교수, 법학자",
-          "org": "동아대학교, 고려대학교",
-          "photo": ""
         },
         {
           "id": "wd-Q110116160",
@@ -63879,6 +63879,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Ahn_Sook-sun.jpg?width=320"
         },
         {
+          "id": "wd-Q1710185",
+          "name": "박춘호",
+          "category": "science_nobel",
+          "role": "법학자, 대학 교수",
+          "org": "더불어민주당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Choon-ho.jpg?width=320"
+        },
+        {
           "id": "wd-Q8055228",
           "name": "윤영관",
           "category": "politics_policy",
@@ -63901,14 +63909,6 @@
           "role": "작가, 극작가",
           "org": "",
           "photo": ""
-        },
-        {
-          "id": "wd-Q1710185",
-          "name": "박춘호",
-          "category": "science_nobel",
-          "role": "법학자, 대학 교수",
-          "org": "더불어민주당",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Park_Choon-ho.jpg?width=320"
         },
         {
           "id": "wd-Q16091098",
@@ -69295,6 +69295,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_En_Joong_Portrait.jpg?width=320"
         },
         {
+          "id": "wd-Q12609690",
+          "name": "유기준",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "통일민주당",
+          "photo": ""
+        },
+        {
           "id": "wd-Q26459692",
           "name": "조광희",
           "category": "public",
@@ -69316,14 +69324,6 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12609690",
-          "name": "유기준",
-          "category": "politics_policy",
-          "role": "정치인, 변호사",
-          "org": "통일민주당",
           "photo": ""
         },
         {
@@ -71557,19 +71557,19 @@
           "photo": ""
         },
         {
-          "id": "wd-Q6408616",
-          "name": "김재현",
-          "category": "sports",
-          "role": "축구 선수",
-          "org": "자유한국당",
-          "photo": ""
-        },
-        {
           "id": "wd-Q6409366",
           "name": "김승규 (1944년)",
           "category": "politics_policy",
           "role": "정치인, 변호사",
           "org": "숭실대학교",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q6408616",
+          "name": "김재현",
+          "category": "sports",
+          "role": "축구 선수",
+          "org": "자유한국당",
           "photo": ""
         },
         {
@@ -71825,6 +71825,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Baseball_TeamKorea_IncheonAsianGames_06.jpg?width=320"
         },
         {
+          "id": "wd-Q12608110",
+          "name": "오탄",
+          "category": "politics_policy",
+          "role": "정치인, 판사",
+          "org": "민주당",
+          "photo": ""
+        },
+        {
           "id": "wd-Q28699887",
           "name": "김종규",
           "category": "politics_policy",
@@ -71847,14 +71855,6 @@
           "role": "가수",
           "org": "자유한국당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B9%80%ED%83%9C%EC%97%B0_2022.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12608110",
-          "name": "오탄",
-          "category": "politics_policy",
-          "role": "정치인, 판사",
-          "org": "민주당",
-          "photo": ""
         },
         {
           "id": "wd-Q12596873",
@@ -76441,6 +76441,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yeon-ho_Oh_%284619844530%29.jpg?width=320"
         },
         {
+          "id": "wd-Q12617126",
+          "name": "조태일",
+          "category": "writers_screenplay",
+          "role": "시인, 대학 교수",
+          "org": "광주대학교",
+          "photo": ""
+        },
+        {
           "id": "wd-Q7137838",
           "name": "박종진",
           "category": "sports",
@@ -76470,14 +76478,6 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "자유당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12617126",
-          "name": "조태일",
-          "category": "writers_screenplay",
-          "role": "시인, 대학 교수",
-          "org": "광주대학교",
           "photo": ""
         },
         {
@@ -79407,6 +79407,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q10855896",
+          "name": "김진의",
+          "category": "science_nobel",
+          "role": "물리학자, 이론물리학자",
+          "org": "서울대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KimJE.JPG?width=320"
+        },
+        {
           "id": "wd-Q12611954",
           "name": "이시영",
           "category": "writers_screenplay",
@@ -79429,14 +79437,6 @@
           "role": "가수",
           "org": "더불어민주당",
           "photo": ""
-        },
-        {
-          "id": "wd-Q10855896",
-          "name": "김진의",
-          "category": "science_nobel",
-          "role": "물리학자, 이론물리학자",
-          "org": "서울대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KimJE.JPG?width=320"
         },
         {
           "id": "wd-Q142345791",
@@ -79514,76 +79514,6 @@
           "category": "corporate",
           "role": "최고경영자, 의장",
           "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "경상북도 안동군 예안면 도촌리 지통마을 출생",
-      "count": 8,
-      "members": [
-        {
-          "id": "p-296f0123af37",
-          "name": "이재명",
-          "category": "political",
-          "role": "대한민국 제21대 대통령 (국가원수 및 행정부 수반)",
-          "org": "대한민국 정부",
-          "photo": ""
-        },
-        {
-          "id": "p-1b2dd57223f9",
-          "name": "IUD9392R",
-          "category": "political",
-          "role": "대한민국 제21대 대통령 (국가원수 및 행정부 수반)",
-          "org": "대한민국 정부",
-          "photo": ""
-        },
-        {
-          "id": "p-b7d55adbdaf4",
-          "name": "MB17923Y",
-          "category": "political",
-          "role": "대한민국 제21대 대통령 (국가원수 및 행정부 수반)",
-          "org": "대한민국 정부",
-          "photo": ""
-        },
-        {
-          "id": "p-9bfddc56c0d7",
-          "name": "pol:IUD9392R",
-          "category": "political",
-          "role": "대한민국 제21대 대통령 (국가원수 및 행정부 수반)",
-          "org": "대한민국 정부",
-          "photo": ""
-        },
-        {
-          "id": "p-29356b05c4bf",
-          "name": "pol:MB17923Y",
-          "category": "political",
-          "role": "대한민국 제21대 대통령 (국가원수 및 행정부 수반)",
-          "org": "대한민국 정부",
-          "photo": ""
-        },
-        {
-          "id": "p-d6bf082c919e",
-          "name": "wd:aIUD9392R",
-          "category": "political",
-          "role": "대한민국 제21대 대통령 (국가원수 및 행정부 수반)",
-          "org": "대한민국 정부",
-          "photo": ""
-        },
-        {
-          "id": "p-fdc7fb2a0a9a",
-          "name": "wd:aMB17923Y",
-          "category": "political",
-          "role": "대한민국 제21대 대통령 (국가원수 및 행정부 수반)",
-          "org": "대한민국 정부",
-          "photo": ""
-        },
-        {
-          "id": "p-d399ca4c99a8",
-          "name": "이재명",
-          "category": "political",
-          "role": "대한민국 제21대 대통령 (국가원수 및 행정부 수반)",
-          "org": "대한민국 정부",
           "photo": ""
         }
       ]
@@ -79827,6 +79757,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12611489",
+          "name": "이범관 (1943년)",
+          "category": "politics_policy",
+          "role": "정치인, 변호사",
+          "org": "한나라당",
+          "photo": ""
+        },
+        {
           "id": "wd-Q15619218",
           "name": "이남석",
           "category": "culture",
@@ -79849,14 +79787,6 @@
           "role": "가수",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%ED%81%B4%EB%9D%BC%EC%94%A8%28CLASS%2Cy%29.png?width=320"
-        },
-        {
-          "id": "wd-Q12611489",
-          "name": "이범관 (1943년)",
-          "category": "politics_policy",
-          "role": "정치인, 변호사",
-          "org": "한나라당",
-          "photo": ""
         },
         {
           "id": "wd-Q16174709",
@@ -80603,19 +80533,27 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Yoo_Chang-soon.jpg?width=320"
         },
         {
-          "id": "wd-Q17172378",
-          "name": "최훈",
-          "category": "showrunners_pds",
-          "role": "영화 감독, 영화 배우",
-          "org": "평화민주당",
-          "photo": ""
-        },
-        {
           "id": "wd-Q4991776",
           "name": "김동진",
           "category": "science_nobel",
           "role": "작곡가, 지휘자",
           "org": "국민의힘",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12608053",
+          "name": "오제도",
+          "category": "legal",
+          "role": "검사, 변호사",
+          "org": "민주정의당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q17172378",
+          "name": "최훈",
+          "category": "showrunners_pds",
+          "role": "영화 감독, 영화 배우",
+          "org": "평화민주당",
           "photo": ""
         },
         {
@@ -80633,14 +80571,6 @@
           "role": "정치인, 장교",
           "org": "",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/General_Lee_Eung-jun_1948.jpg?width=320"
-        },
-        {
-          "id": "wd-Q12608053",
-          "name": "오제도",
-          "category": "legal",
-          "role": "검사, 변호사",
-          "org": "민주정의당",
-          "photo": ""
         }
       ]
     },
@@ -82627,52 +82557,6 @@
       ]
     },
     {
-      "cluster": "부산광역시 서구 대신동 출생 (창녕 조씨)",
-      "count": 5,
-      "members": [
-        {
-          "id": "p-8d0ed00a3761",
-          "name": "조국",
-          "category": "political",
-          "role": "제22대 국회의원 · 조국혁신당 비상대책위원장",
-          "org": "조국혁신당",
-          "photo": ""
-        },
-        {
-          "id": "p-b64e65d68a24",
-          "name": "T3E4932G",
-          "category": "political",
-          "role": "제22대 국회의원 · 조국혁신당 비상대책위원장",
-          "org": "조국혁신당",
-          "photo": ""
-        },
-        {
-          "id": "p-250b37e20e3d",
-          "name": "pol:T3E4932G",
-          "category": "political",
-          "role": "제22대 국회의원 · 조국혁신당 비상대책위원장",
-          "org": "조국혁신당",
-          "photo": ""
-        },
-        {
-          "id": "p-2dab8d844611",
-          "name": "wd:aT3E4932G",
-          "category": "political",
-          "role": "제22대 국회의원 · 조국혁신당 비상대책위원장",
-          "org": "조국혁신당",
-          "photo": ""
-        },
-        {
-          "id": "p-651fdd05ba23",
-          "name": "조국",
-          "category": "political",
-          "role": "제22대 국회의원 · 조국혁신당 비상대책위원장",
-          "org": "조국혁신당",
-          "photo": ""
-        }
-      ]
-    },
-    {
       "cluster": "평안북도",
       "count": 5,
       "members": [
@@ -82990,52 +82874,6 @@
           "category": "culture",
           "role": "배우, 영화 배우",
           "org": "",
-          "photo": ""
-        }
-      ]
-    },
-    {
-      "cluster": "강원도 춘천시 출생 후 서울 서초구에서 성장",
-      "count": 5,
-      "members": [
-        {
-          "id": "p-c815c1c503ce",
-          "name": "한동훈",
-          "category": "political",
-          "role": "국민의힘 대표 (전임) · 제69대 법무부 장관",
-          "org": "국민의힘",
-          "photo": ""
-        },
-        {
-          "id": "p-c51c9a8a7072",
-          "name": "5DC8083A",
-          "category": "political",
-          "role": "국민의힘 대표 (전임) · 제69대 법무부 장관",
-          "org": "국민의힘",
-          "photo": ""
-        },
-        {
-          "id": "p-5a1ddbbb6761",
-          "name": "pol:5DC8083A",
-          "category": "political",
-          "role": "국민의힘 대표 (전임) · 제69대 법무부 장관",
-          "org": "국민의힘",
-          "photo": ""
-        },
-        {
-          "id": "p-29b8bb09299e",
-          "name": "wd:a5DC8083A",
-          "category": "political",
-          "role": "국민의힘 대표 (전임) · 제69대 법무부 장관",
-          "org": "국민의힘",
-          "photo": ""
-        },
-        {
-          "id": "p-a6bcf4fbb042",
-          "name": "한동훈",
-          "category": "political",
-          "role": "국민의힘 대표 (전임) · 제69대 법무부 장관",
-          "org": "국민의힘",
           "photo": ""
         }
       ]
@@ -83567,20 +83405,20 @@
           "photo": ""
         },
         {
-          "id": "wd-Q60993166",
-          "name": "하루",
-          "category": "culture",
-          "role": "가수",
-          "org": "",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/180907_music_bank_HARU.png?width=320"
-        },
-        {
           "id": "wd-Q1737415",
           "name": "Kaya Han",
           "category": "science_nobel",
           "role": "피아노 연주자, 대학 교수",
           "org": "Hochschule für Musik Karlsruhe",
           "photo": ""
+        },
+        {
+          "id": "wd-Q60993166",
+          "name": "하루",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/180907_music_bank_HARU.png?width=320"
         },
         {
           "id": "wd-Q16261777",
@@ -84465,6 +84303,120 @@
           "role": "사회·공공",
           "org": "더불어민주당",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Lee_Soon-Ja_01.jpg?width=320"
+        }
+      ]
+    },
+    {
+      "cluster": "신림동",
+      "count": 4,
+      "members": [
+        {
+          "id": "wd-Q6820954",
+          "name": "송재림",
+          "category": "culture",
+          "role": "배우, 영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%28Marie_Claire_Korea%29_%EB%B3%80%ED%99%94%ED%95%98%EB%8A%94_%EC%86%A1%EC%9E%AC%EB%A6%BC.jpg?width=320"
+        },
+        {
+          "id": "wd-Q16080415",
+          "name": "김종인",
+          "category": "politics_policy",
+          "role": "교수, 정치인",
+          "org": "가천대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Kim_Jongin%27s_press_conference_in_2016_%28cropped_to_Kim%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q19940527",
+          "name": "오신환",
+          "category": "politics_policy",
+          "role": "정치인",
+          "org": "새누리당",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Oh_Shin-wan%2C_Member_of_the_National_Assembly%2C_in_press_conference.png?width=320"
+        },
+        {
+          "id": "wd-Q107109419",
+          "name": "엡실론",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "cluster": "광진구",
+      "count": 4,
+      "members": [
+        {
+          "id": "wd-Q16162831",
+          "name": "신혜선",
+          "category": "culture",
+          "role": "배우, 영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/190521_%EC%8B%A0%ED%98%9C%EC%84%A0.jpg?width=320"
+        },
+        {
+          "id": "wd-Q18605727",
+          "name": "전석호",
+          "category": "culture",
+          "role": "배우, 영화 배우",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jeon_Seok-ho_in_October_2022.png?width=320"
+        },
+        {
+          "id": "wd-Q123528880",
+          "name": "은석",
+          "category": "culture",
+          "role": "가수, 무용가",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/20231124_Song_Eun-seok_%28Riize%29.jpg?width=320"
+        },
+        {
+          "id": "wd-Q18648499",
+          "name": "조정민",
+          "category": "culture",
+          "role": "가수",
+          "org": "",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%A1%B0%EC%A0%95%EB%AF%BC_2018_%EA%B0%80%EC%9A%94tv%EC%97%B0%EC%98%88_%EB%AE%A4%EC%A7%81%EC%96%B4%EC%9B%8C%EB%93%9C_%285%29.jpg?width=320"
+        }
+      ]
+    },
+    {
+      "cluster": "경상도",
+      "count": 4,
+      "members": [
+        {
+          "id": "wd-Q379662",
+          "name": "장택상",
+          "category": "politics_policy",
+          "role": "경찰관, 정치인",
+          "org": "무소속",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Jang_Taek.jpg?width=320"
+        },
+        {
+          "id": "wd-Q20190608",
+          "name": "박계훈",
+          "category": "public",
+          "role": "아이스하키 선수",
+          "org": "",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12611725",
+          "name": "이선 (성우)",
+          "category": "culture",
+          "role": "성우",
+          "org": "더불어민주당",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q1263430",
+          "name": "Kwan Gaya",
+          "category": "writers_screenplay",
+          "role": "작가, 한국 만화가",
+          "org": "",
+          "photo": ""
         }
       ]
     }

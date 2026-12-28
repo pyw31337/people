@@ -1,6 +1,6 @@
 {
-  "sha256": "9771bac932bd36e877773ad9b46e633f742e94b0159bedb315cd60d2b5d77de5",
+  "sha256": "cbaaa26fcada46ed9da78d922c70800ea92e6a00e75b470946b53606c8785daf",
   "bytes": 50458624,
-  "records": 120313,
-  "evidence_sha256": "d3d844e30cfd5dcf93362751f1fcf9e8bf2eed642bb33bb8847fc2a29b728f31"
+  "records": 100624,
+  "evidence_sha256": "9ed7a996b00d338948d0eecd1e3d510dbdddf321bc62d0779c84c0e98e88ac8f"
 }
