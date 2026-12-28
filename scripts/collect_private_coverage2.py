@@ -42,8 +42,8 @@ def score(m, row):
     ages = member_ages(m)
     first, last = row.get("open_year_first"), row.get("open_year_last")
     overlap = False
-    if isinstance(first, int) and isinstance(last, int):
-        overlap = any(first <= term_window(a)[1] and last >= term_window(a)[0] for a in ages)
+if str(first).isdigit() and str(last).isdigit():
+        overlap = any(int(first) <= term_window(a)[1] and int(last) >= term_window(a)[0] for a in ages)
     s = 3 if overlap else 0
     if any(f"제{a}대" in text for a in ages):
         s += 4
