@@ -136,37 +136,46 @@ def detail_years(page: str) -> list[dict]:
     return rows[:30]
 
 
-def asset_items(name: str, role: str, *, detail: bool) -> tuple[list[dict], str]:
-    """(재산 행, 상태) 상태: found / none / ambiguous / error"""
-    url = JAESAN + "/result?search=" + urllib.parse.quote(name)
+def format_manwon(value) -> str:
     try:
-        cards = parse_cards(fetch(url), name, role)
+        man = int(value)
+    except (TypeError, ValueError):
+        return ""
+    sign = "-" if man < 0 else ""
+    man = abs(man)
+    eok, rest = divmod(man, 10000)
+    if eok and rest:
+        return f"{sign}{eok:,}억 {rest:,}만 원"
+    if eok:
+        return f"{sign}{eok:,}억 원"
+    return f"{sign}{rest:,}만 원"
+
+
+def asset_items(name: str, role: str, *, detail: bool) -> tuple[list[dict], str]:
+    # 공직자 재산공개(관보) 정리본의 공개 검색 API. 이름+직책이 정확히 1건일 때만 채택한다.
+    url = JAESAN + "/api/search?q=" + urllib.parse.quote(name)
+    try:
+        payload = json.loads(fetch(url))
     except Exception:
         return [], "error"
-    if not cards:
+    rows = [r for r in payload.get("data") or [] if isinstance(r, dict)
+            and r.get("name") == name and role in str(r.get("position") or "")]
+    if not rows:
         return [], "none"
-    if len(cards) > 1:
+    if len(rows) > 1:
         return [], "ambiguous"
-    card = cards[0]
-    person_url = JAESAN + card["path"]
-    items = []
-    if detail:
-        try:
-            for row in detail_years(fetch(person_url)):
-                items.append({
-                    "rel": "본인", "year": row["year"],
-                    "assets": ["신고 총액 " + row["amount"], role + " 재산공개"],
-                    "date": row["date"], "url": person_url, "official_url": GWANBO,
-                })
-        except Exception:
-            items = []
-    if not items and card["amount"]:
-        items = [{
-            "rel": "본인", "year": card["date"][:4],
-            "assets": ["신고 총액 " + card["amount"], role + " 재산공개"],
-            "date": card["date"], "url": person_url, "official_url": GWANBO,
-        }]
-    return items, "found" if items else "none"
+    row = rows[0]
+    amount = format_manwon(row.get("price_total_last"))
+    if not amount or not row.get("peopleId"):
+        return [], "none"
+    person_url = JAESAN + "/people/" + str(row["peopleId"])
+    years = "~" .join(str(row.get(k)) for k in ("open_year_first", "open_year_last") if row.get(k))
+    item = {"rel": "본인", "year": str(row.get("open_year_last") or ""),
+            "assets": ["신고 총액 " + amount,
+                       str(row.get("position") or role) + " · " + str(row.get("belong") or ""),
+                       "재산공개 " + years] if years else ["신고 총액 " + amount, role + " 재산공개"],
+            "url": person_url, "official_url": GWANBO}
+    return [item], "found"
 
 
 def load_json(path: Path):
@@ -180,7 +189,8 @@ def assembly_members() -> list[dict]:
     members = {}
     for path in sorted((DATA / "assembly").glob("*.json")):
         payload = load_json(path) or {}
-        for row in payload.get("members") or []:
+        rows = payload.get("members") or {}
+        for row in (rows.values() if isinstance(rows, dict) else rows):
             if isinstance(row, dict) and row.get("id") and row.get("name"):
                 members[str(row["id"])] = row
     return list(members.values())
