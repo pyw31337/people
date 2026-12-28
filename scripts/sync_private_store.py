@@ -114,6 +114,21 @@ def records() -> list[dict]:
         if rows:
             out.append({"key": f"id:crime-{name}", "kind": "crime", "src": label, "items": rows[:200]})
 
+    # 커버리지 1차 수집기 산출물. 체납·범죄·재산 행은 출처 URL이 없으면 거부한다.
+    coverage = load("private_coverage.json") or {}
+    for row in coverage.get("records") or []:
+        if not isinstance(row, dict) or not row.get("key"):
+            continue
+        kind = row.get("kind")
+        if kind not in ("asset", "crime", "tax", "family", "coverage"):
+            continue
+        items = [it for it in row.get("items") or [] if isinstance(it, dict)]
+        if kind in ("tax", "crime", "asset"):
+            items = [it for it in items if str(it.get("url") or "").startswith("https://")]
+        if items:
+            out.append({"key": str(row["key"]), "kind": kind,
+                        "src": str(row.get("src") or "비공개 커버리지 수집"), "items": items})
+
     # One record per (key, kind): merge duplicates so a replace never drops half of them.
     merged: dict[tuple[str, str], dict] = {}
     for r in out:
