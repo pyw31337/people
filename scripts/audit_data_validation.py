@@ -1,89 +1,145 @@
 #!/usr/bin/env python3
-"""데이터 검증 P0 감사: 원장 샤드의 중복·코드명·헤더명·미래 생년을 센다."""
-import collections, glob, json, re
+"""데이터 검증 P0 감사·가드.
+
+원장(data/profiles)과 공개본(_site/data/profiles)의 중복 초과·코드명·표 헤더명·
+미래 생년을 같은 정의로 센다. --check 를 주면 공개본에 코드명/헤더명/미래
+생년이 있거나, 이름+전체 생년월일이 같아 canonical ID로 합칠 수 있는 행이
+공개본에 남아 있을 때 실패한다(재발 가드). 원장 수치는 보고만 한다 — 원천
+행은 빌드 단계에서 차단·병합되는 것이 이 저장소의 메커니즘이다.
+"""
+import argparse
+import collections
+import glob
+import json
+import re
+import sys
 from datetime import date
+from pathlib import Path
 
 CODE = re.compile(r"^(?=.*\d)(?=.*[A-Z])[A-Z0-9]{6,12}$")
-QID = re.compile(r"^(?:wd:)?(Q\d+)$")
+QID = re.compile(r"^(?:wd:)?Q\d+$")
 IDENT = re.compile(r"^[A-Za-z]{2,6}:\S+$")
-HEADER = {"성명","이름","직위","직책","소속","기관","부서","정당","지역구","생년월일","출생","사망","학력","경력","비고","번호","연번","구분","분야","종목","단체","회사","학교","전공","자격","수상","작품","역할","직업","국적","성별","주소","연락처","홈페이지","출처","기준일","명단","목록","합계","소계","총계","name","Name","NAME"}
-rows = {}
-for path in sorted(glob.glob("data/profiles/*.json")):
-    rows.update(json.load(open(path, encoding="utf-8"))["profiles"])
-print("TOTAL", len(rows))
-print("ID_PREFIX", collections.Counter(re.split(r"[-_]", k)[0] for k in rows).most_common(20))
-print("SOURCE", collections.Counter(str(v.get("source") or "") for v in rows.values()).most_common(25))
-fields = collections.Counter()
-for v in rows.values():
-    fields.update(k for k, val in v.items() if val not in (None, "", [], {}))
-print("FIELDS", fields.most_common(60))
+HEADER = {
+    "성명", "임원성명", "이름", "직위", "직책", "소속", "기관", "부서", "정당", "지역구",
+    "생년월일", "출생", "사망", "학력", "경력", "비고", "번호", "연번", "구분", "분야",
+    "종목", "단체", "회사", "학교", "전공", "자격", "수상", "작품", "역할", "직업", "국적",
+    "성별", "주소", "연락처", "홈페이지", "출처", "기준일", "명단", "목록", "합계", "소계",
+    "총계", "name", "Name", "NAME",
+}
+LIST_NAME = re.compile(r"\s(목록|명단)$")
+FULL_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+YEAR = re.compile(r"^(\d{4})")
 
-def canon(pid, v):
-    if pid.startswith("wd-Q"):
-        return pid[3:]
-    for key in ("wikidata_id","qid","source_name","canonical_id","wikidata"):
-        m = QID.match(str(v.get(key) or "").strip())
-        if m:
-            return m.group(1)
-    for key in ("source_url","wikidata_url","url"):
-        m = re.search(r"wikidata\.org/wiki/(Q\d+)", str(v.get(key) or ""))
-        if m:
-            return m.group(1)
-    return ""
 
-def excess(groups):
+def load_rows(pattern):
+    rows = {}
+    for path in sorted(glob.glob(pattern)):
+        rows.update(json.load(open(path, encoding="utf-8"))["profiles"])
+    return rows
+
+
+def is_code_name(name):
+    return bool(CODE.match(name) or QID.match(name) or IDENT.match(name))
+
+
+def is_header_name(name):
+    return name in HEADER or bool(LIST_NAME.search(name))
+
+
+def excess(rows, keyfn):
+    groups = collections.defaultdict(list)
+    for pid, row in rows.items():
+        key = keyfn(pid, row)
+        if key:
+            groups[key].append(pid)
     dup = {k: v for k, v in groups.items() if len(v) > 1}
     return len(dup), sum(len(v) - 1 for v in dup.values()), dup
 
-for label, keyfn in [
-    ("CANONICAL_QID", lambda pid, v: canon(pid, v)),
-    ("NAME_BIRTH", lambda pid, v: (str(v.get("name") or "").strip(), str(v.get("birth_date") or "")[:4]) if v.get("name") and v.get("birth_date") else None),
-    ("NAME_DESC", lambda pid, v: (str(v.get("name") or "").strip(), str(v.get("description") or "").strip()) if v.get("name") and v.get("description") else None),
-    ("NAME_ONLY", lambda pid, v: str(v.get("name") or "").strip() or None),
-    ("NAME_BIRTH_OR_DESC", lambda pid, v: (str(v.get("name") or "").strip(), str(v.get("birth_date") or "")[:4] or str(v.get("description") or "").strip()) if v.get("name") and (v.get("birth_date") or v.get("description")) else None),
-]:
+
+def audit(label, rows, ledger_total=None):
+    total = len(rows)
+    denom = ledger_total or total
+    print(f"{label} TOTAL {total}")
+    print(f"{label} ID_PREFIX", collections.Counter(re.split(r'[-_]', k)[0] for k in rows).most_common(10))
+    for name, keyfn in [
+        ("NAME_FULL_BIRTH", lambda pid, v: (str(v.get('name') or '').strip(), str(v.get('birth_date') or ''))
+         if v.get('name') and FULL_DATE.match(str(v.get('birth_date') or '')) else None),
+        ("NAME_BIRTH_YEAR", lambda pid, v: (str(v.get('name') or '').strip(), str(v.get('birth_date') or '')[:4])
+         if v.get('name') and YEAR.match(str(v.get('birth_date') or '')) else None),
+        ("NAME_DESC", lambda pid, v: (str(v.get('name') or '').strip(), str(v.get('description') or '').strip())
+         if v.get('name') and v.get('description') else None),
+    ]:
+        groups, over, _ = excess(rows, keyfn)
+        print(f"{label} {name} groups {groups} excess {over} pct_of_ledger {round(100 * over / denom, 2)}")
+    code = [(pid, v) for pid, v in rows.items() if is_code_name(str(v.get('name') or '').strip())]
+    print(f"{label} CODE_NAME rows {len(code)} distinct {len({str(v.get('name')) for _, v in code})}",
+          collections.Counter(str(v.get('source') or '') for _, v in code).most_common(5))
+    header = [(pid, v) for pid, v in rows.items() if is_header_name(str(v.get('name') or '').strip())]
+    print(f"{label} HEADER_NAME rows {len(header)}",
+          collections.Counter(str(v.get('name')) for _, v in header).most_common(10))
+    year_now = date.today().year
+    for field in ("birth_date", "death_date"):
+        future = [(pid, v) for pid, v in rows.items()
+                  if YEAR.match(str(v.get(field) or '')) and int(str(v[field])[:4]) > year_now]
+        print(f"{label} FUTURE_{field.upper()} rows {len(future)}",
+              collections.Counter(str(v.get(field))[:4] for _, v in future).most_common(5),
+              [(pid, v.get('name'), v.get(field)) for pid, v in future[:5]])
+    return {"total": total, "code": len(code), "header": len(header)}
+
+
+def mergeable_excess(site_rows, ledger_rows):
+    """공개본에 남은, 이름+전체 생년월일(canonical 키)로 합칠 수 있는 초과 행.
+
+    서로 다른 wd-Q가 둘 이상인 그룹은 동명이인일 수 있어 세지 않고,
+    설명이 서로 모순되는 행도 세지 않는다 — 빌드의 병합 규칙과 같다.
+    """
     groups = collections.defaultdict(list)
-    for pid, v in rows.items():
-        k = keyfn(pid, v)
-        if k:
-            groups[k].append(pid)
-    ng, ex, dup = excess(groups)
-    print(label, "groups", ng, "excess", ex, "pct", round(100 * ex / len(rows), 2))
-    for k, ids in list(dup.items())[:5]:
-        print("  EX", k, ids[:6], [(rows[i].get("name"), rows[i].get("source"), rows[i].get("birth_date")) for i in ids[:3]])
+    for pid, profile in site_rows.items():
+        raw = ledger_rows.get(pid) or {}
+        birth = str(raw.get("birth_date") or "")
+        name = str(profile.get("name") or "").strip()
+        if name and FULL_DATE.match(birth) and int(birth[:4]) <= date.today().year:
+            groups[(name, birth)].append(pid)
+    over = 0
+    examples = []
+    for key, ids in groups.items():
+        if len(ids) < 2 or sum(1 for i in ids if i.startswith("wd-Q")) > 1:
+            continue
+        descs = {str(site_rows[i].get("description") or "").strip() for i in ids} - {""}
+        if len(descs) > 1:
+            # 설명이 갈리면 같은 설명끼리만 초과로 센다.
+            by_desc = collections.Counter(str(site_rows[i].get("description") or "").strip() for i in ids)
+            over += sum(n - 1 for d, n in by_desc.items() if d and n > 1)
+            continue
+        over += len(ids) - 1
+        if len(examples) < 5:
+            examples.append((key, ids[:6]))
+    print(f"SITE MERGEABLE_CANONICAL_EXCESS {over}", examples)
+    return over
 
-# canonical 중복의 형태: 어떤 id 접두 조합인가
-cg = collections.defaultdict(list)
-for pid, v in rows.items():
-    c = canon(pid, v)
-    if c:
-        cg[c].append(pid)
-combo = collections.Counter()
-for ids in cg.values():
-    if len(ids) > 1:
-        combo[tuple(sorted(re.split(r"[-_]", i)[0] for i in ids))] += len(ids) - 1
-print("CANONICAL_COMBO_EXCESS", combo.most_common(20))
-print("ROWS_WITH_CANONICAL", sum(1 for pid, v in rows.items() if canon(pid, v)))
-print("NONWD_WITH_CANONICAL", sum(1 for pid, v in rows.items() if canon(pid, v) and not pid.startswith("wd-")))
 
-for label, pat in [("CODE_NAME", CODE), ("QID_NAME", QID), ("IDENT_NAME", IDENT)]:
-    hit = [(pid, v) for pid, v in rows.items() if pat.match(str(v.get("name") or "").strip())]
-    print(label, len(hit), collections.Counter(str(v.get("source") or "") for _, v in hit).most_common(15))
-    print("  EX", [(pid, v.get("name"), v.get("source")) for pid, v in hit[:8]])
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--site", help="공개본 루트(예: _site)")
+    parser.add_argument("--check", action="store_true", help="공개본 가드 실패 시 종료 코드 1")
+    args = parser.parse_args()
+    ledger = load_rows("data/profiles/*.json")
+    audit("LEDGER", ledger)
+    if not args.site:
+        return 0
+    site = load_rows(str(Path(args.site) / "data/profiles/*.json"))
+    stats = audit("SITE", site, ledger_total=len(ledger))
+    over = mergeable_excess(site, ledger)
+    year_now = date.today().year
+    future = sum(1 for v in site.values() for f in ("birth_date", "death_date")
+                 if YEAR.match(str(v.get(f) or '')) and int(str(v[f])[:4]) > year_now)
+    print(f"SITE FUTURE_DATE_ROWS {future}")
+    if args.check and (stats["code"] or stats["header"] or future or over):
+        print("DATA VALIDATION GUARD FAILED", stats, "future", future, "mergeable_excess", over)
+        return 1
+    print("DATA VALIDATION GUARD OK" if args.check else "audit only")
+    return 0
 
-head = [(pid, v) for pid, v in rows.items() if str(v.get("name") or "").strip() in HEADER]
-print("HEADER_NAME", len(head), collections.Counter(str(v.get("name")) for _, v in head).most_common())
-print("  EX", [(pid, v.get("name"), v.get("source"), v.get("description")) for pid, v in head[:20]])
-susp = collections.Counter(str(v.get("name") or "").strip() for v in rows.values() if re.search(r"(명단|목록|헤더|header|성명|직위)$", str(v.get("name") or "").strip(), re.I))
-print("HEADER_SUSPECT", susp.most_common(30))
 
-year_now = date.today().year
-future = [(pid, v) for pid, v in rows.items() if re.match(r"\d{4}", str(v.get("birth_date") or "")) and int(str(v["birth_date"])[:4]) > year_now]
-print("FUTURE_BIRTH", len(future), collections.Counter(str(v.get("birth_date"))[:4] for _, v in future).most_common())
-print("  SRC", collections.Counter(str(v.get("source") or "") for _, v in future).most_common())
-print("  EX", [(pid, v.get("name"), v.get("birth_date"), v.get("death_date"), v.get("source"), v.get("description")) for pid, v in future[:20]])
-for field in ("death_date",):
-    fut = [(pid, v) for pid, v in rows.items() if re.match(r"\d{4}", str(v.get(field) or "")) and int(str(v[field])[:4]) > year_now]
-    print("FUTURE_" + field.upper(), len(fut), [(pid, v.get("name"), v.get(field)) for pid, v in fut[:10]])
-bad = [(pid, v) for pid, v in rows.items() if v.get("birth_date") and v.get("death_date") and str(v["death_date"])[:4] < str(v["birth_date"])[:4]]
-print("DEATH_BEFORE_BIRTH", len(bad))
+if __name__ == "__main__":
+    sys.exit(main())
