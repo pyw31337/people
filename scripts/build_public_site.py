@@ -41,6 +41,7 @@ SITE_URL = "https://pyw31337.github.io/people/"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import orgs  # noqa: E402  (기업·단체 원장 — 같은 scripts 폴더)
 import ko_labels
+from family_names import family_name, split_family_names
 import work_details  # noqa: E402
 from public_catalog import catalog_works, dart_history, dedupe_work_rows, verified_dart_rows, work_catalog_rows
 from person_history import evidence_key, timeline
@@ -414,7 +415,7 @@ def project(person_id, raw, stats=None):
                 if out:
                     p[key] = out[:8]
     if wikidata and isinstance(family := raw.get("family"), dict):
-        p["family"] = {key: [item for i in family[key] if (item := clean(i))]
+        p["family"] = {key: list(dict.fromkeys(item for i in family[key] if (item := family_name(i))))
                        for key in ("father", "mother", "spouse")
                        if isinstance(family.get(key), list) and any(family[key])}
         if not p["family"]:
@@ -667,10 +668,11 @@ def apply_wikipedia_facts(profiles):
                     profile["primary_org"] = org
             if info.get("spouse"):
                 family = profile.get("family") if isinstance(profile.get("family"), dict) else {}
-                names = [clean(re.sub(r"\s*\([^)]*\)", "", part))[:40] for part in re.split(r"[,;/]", info["spouse"])]
+                current = [n for x in family.get("spouse") or [] if (n := family_name(x))]
+                names = [n for n in split_family_names(info["spouse"]) if n not in current]
                 names = [name for name in names if 1 < len(name) <= 40 and name not in (family.get("spouse") or [])]
                 if names:
-                    family["spouse"] = list(dict.fromkeys([*(family.get("spouse") or []), *names]))[:3]
+                    family["spouse"] = list(dict.fromkeys([*current, *names]))[:3]
                     profile["family"] = family
             wiki = {key: rec[key] for key in ("s", "x") if rec.get(key)}
             if info.get("org") or info.get("debut"):
@@ -2208,15 +2210,19 @@ def family_rel(person, photos=None):
     행은 [대상 키, "family", 관계, 1, 출처, 1], L은 대상 키->[이름, "family", 관계명, 사진, 페이지 여부].
     출처가 본인 위키데이터 주소인 것은 관계 문장의 주어가 본인이라는 뜻이라 방향을 뒤집지 않는다.
     """
-    rel, labels, seen = [], {}, set()
+    rel, labels, seen, seen_ids = [], {}, set(), set()
 
     def add(kind, name, target_id, source):
-        name = clean(name)
+        name = family_name(name)
+        if target_id and target_id in seen_ids:
+            return
         if not name or name == person.get("name") or name in seen:
             return
         if target_id and target_id == person.get("id"):
             return
         seen.add(name)
+        if target_id:
+            seen_ids.add(target_id)
         key = "wd:" + target_id[3:] if target_id and target_id.startswith("wd-") else target_id or "fam:" + name
         kind = kind if kind in FAMILY_KIND_LABEL else "relative"
         rel.append([key, "family", kind, 1, source, 1])

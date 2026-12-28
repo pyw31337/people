@@ -231,14 +231,17 @@
       elder_brother: 3, elder_sister: 3, younger_brother: 3, younger_sister: 3,
       father_in_law: 3, mother_in_law: 3, brother_in_law: 2, sister_in_law: 2, brother: 2, sister: 2,
       stepparent: 2, parent: 1, child: 1, sibling: 1, cousin: 1, relative: 0 };
+    /* 이름 없는 가족 행(결혼/이혼 이벤트 조각)은 표시하지 않고, 같은 사람은 정규화한 이름으로 합친다 */
+    const famName = (v) => { let t = String(v || '').replace(/\s+/g, ' ').trim(); let prev; do { prev = t; t = t.replace(/\s*\([^()]*\)/g, '').trim(); } while (t !== prev); t = t.split('(')[0].replace(/[ ,;/)]+$/, '').trim(); if (!t || /^\d{4}\s*년/.test(t) || /^\(?\s*(결혼|이혼|재혼|사별|별거|사망)\s*\)?$/.test(t) || !/[가-힣A-Za-z]/.test(t)) return ''; return t; };
     const byName = new Map();
     const normalized = [];
     for (const r of B.rel || []) {
-      if (!r || r[1] !== 'family' || String(r[0]).startsWith('g:')) { normalized.push(r); continue; }
+      if (!r || (r[1] !== 'family' && !String(r[1]).startsWith('family_')) || String(r[0]).startsWith('g:')) { normalized.push(r); continue; }
       const srcQid = typeof r[4] === 'string' ? ((r[4].match(/wikidata\.org\/wiki\/(Q[1-9]\d*)/) || [])[1] || null) : null;
       const sub = (srcQid && viewerQid && srcQid !== viewerQid) ? (INVERSE[r[2]] || r[2]) : r[2];
-      const name = (L[r[0]] || [])[0] || r[0];
-      if (name === nm) continue;
+      const name = famName((L[r[0]] || [])[0] || '');
+      if (!name || name === nm) continue;
+      if (L[r[0]]) L[r[0]][0] = name;
       const row = [...r]; row[2] = sub;
       const idScore = (srcQid ? 4 : 0) + ((L[r[0]] || [])[4] ? 2 : 0) + (String(r[0]).startsWith('wd:') ? 1 : 0);
       const photo = (L[r[0]] || [])[3] || null;
@@ -248,7 +251,7 @@
         byName.set(name, entry); normalized.push(entry);
         continue;
       }
-      if (idScore > prev.idScore) { prev.row[0] = r[0]; prev.row[4] = r[4]; prev.row[5] = r[5]; prev.idScore = idScore; }
+      if (idScore > prev.idScore) { prev.row[0] = r[0]; if (L[prev.row[0]]) L[prev.row[0]][0] = name; prev.row[4] = r[4]; prev.row[5] = r[5]; prev.idScore = idScore; }
       if ((SPECIFIC[sub] ?? 1) > prev.subScore) { prev.row[2] = sub; prev.subScore = SPECIFIC[sub] ?? 1; }
       if ((r[3] || 0) > (prev.row[3] || 0)) prev.row[3] = r[3];
       if (!prev.photo && photo) prev.photo = photo;
