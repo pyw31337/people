@@ -410,7 +410,7 @@ function privateValue(key, value) {
   if (value == null || value === '' || value === false) return '';
   if (key === 'refused') return value ? '거부' : '';
   if (key === 'match') return value === 'name' ? '이름으로 연결 (동명이인 확인 필요)' : value === 'id' ? 'ID로 연결' : esc(value);
-  if (key === 'year') return esc(value) + '년';
+  if (key === 'year') return esc(value) + '년'; if (key === 'updated' && Number(value) > 1e11) return esc(new Date(Number(value)).toLocaleDateString('ko-KR'));
   if (Array.isArray(value)) {
     const items = value.filter((v) => v != null && v !== '');
     if (!items.length) return '';
