@@ -244,11 +244,11 @@ async function toBundle(person) {
   const own = {
     id: person.id, n: person.name, k: person.category_kr, rt: person.role_tags, o: person.primary_role || person.primary_org || '',
     d: person.description || '', b: year(person.birth_date) ? Number(year(person.birth_date)) : undefined,
-    dd: year(person.death_date) ? Number(year(person.death_date)) : undefined, bp: (person.birth_places || [])[0],
+    dd: year(person.death_date) ? Number(year(person.death_date)) : undefined, bp: (person.birth_places || [])[0], bps: person.birth_places || [], nat: person.nationalities?.length ? person.nationalities : (person.country ? [person.country] : []), aka: (person.aliases || []).filter((name) => name && name !== person.name), ag: (person.agencies || []).map((row) => typeof row === 'string' ? row : row?.name).filter(Boolean), memof: (person.member_of || []).map((row) => typeof row === 'string' ? row : row?.name).filter(Boolean), sportPos: person.sport?.position || [],
     ph: person.photo_url ? { u: absolute(person.photo_url), s: absolute(person.photo_url), src: person.source_url || '',
       lic: person.photo_credit?.license || '', by: person.photo_credit?.author || '', o: 'wm' } : undefined,
     src: { wd: person.id.startsWith('wd-') ? 'https://www.wikidata.org/wiki/' + person.id.slice(3) : undefined,
-      wiki: person.wikipedia_url || undefined, site: person.source_url || undefined },
+      wiki: person.wikipedia_url || undefined, site: person.website || person.source_url || undefined, quote: person.wikiquote_url || undefined },
     car: career(person, knownKeys(news.car)), ev: (() => { const all = mergeEvents(mergeEvents(Array.isArray(news.ev) ? news.ev : [], ev), bio); return all.length ? all : undefined; })(), wk: films.map((w) => [w.year, w.title, w.role, w.url]), wkSrc: [...new Set(films.flatMap((w) => w.source))],
     book: careerBook(person), mates: (person.collaborators || []).map((row) => row.name),
     rel: relMerge.rel, L: relMerge.labels
@@ -283,7 +283,7 @@ function officialSections(person) {
     rows.push(arow(a.current ? '현직' : '역대', esc(terms), [a.district, a.party, a.reelect].filter(Boolean).join(' · ')));
     const e = a.election_22;
     if (e) rows.push(arow('2024', '제22대 총선 ' + esc(e.kind || '') + ' 당선', [e.district, e.party, e.share != null ? '득표율 ' + Number(e.share).toFixed(2) + '%' : '', e.votes ? Number(e.votes).toLocaleString('ko-KR') + '표' : ''].filter(Boolean).join(' · ')));
-    for (const r of (a.committee_careers || []).slice(0, 12)) rows.push(arow((r.start || '').slice(0, 7), esc(r.title), r.end ? '~ ' + r.end.slice(0, 7) : '현재'));
+    for (const r of (a.committee_careers || []).slice(0, 30)) rows.push(arow((r.start || '').slice(0, 7), esc(r.title), r.end ? '~ ' + r.end.slice(0, 7) : '현재'));
     for (const r of (a.concurrent_posts || []).slice(0, 10)) rows.push(arow(r.date, esc([r.org, r.position].filter(Boolean).join(' · ')), '겸직 · ' + (r.decision || '')));
     for (const r of (a.overseas_trips || []).slice(-6).reverse()) rows.push(arow(r.period, esc([r.destination, r.purpose].filter(Boolean).join(' · ')), '직무상 국외활동' + (r.funded_by ? ' · 경비 ' + r.funded_by : '')));
     const sns = Object.entries({ youtube: '유튜브', blog: '블로그', facebook: '페이스북', x: 'X' }).filter(([k]) => a.sns?.[k]).map(([k, label]) => anchor(label, a.sns[k]));
@@ -317,7 +317,7 @@ async function careerSection(person) {
   if (career.firms?.length) {
     parts.push('<div class="rows">' + career.firms.map((firm) => `<div class="arow"><time>${esc(firm.year || '')}</time><span class="arow-t">법무법인 ${esc(firm.name)}${firm.role ? ' · ' + esc(firm.role) : ''}</span><span class="arow-p">${esc(firm.evidence || '')}</span></div>`).join('') + '</div>');
   }
-  const timeline = (career.timeline || []).slice(0, 12);
+  const timeline = (career.timeline || []).slice(0, 30);
   if (timeline.length) {
     parts.push('<div class="rows">' + timeline.map((row) => {
       const m = String(row.label).match(PERIOD), parsed = m && parsePeriodText(m[1]), view = parsed ? periodView(parsed) : null;
@@ -596,7 +596,7 @@ async function extraSections(B) {
   }
   if (person.elections?.length) {
     const types = { 1: '대통령', 2: '국회의원', 3: '시·도지사', 4: '구·시·군의 장', 5: '시·도의원', 6: '구·시·군의원', 7: '국회의원 비례', 8: '광역 비례', 9: '기초 비례' };
-    const rows = person.elections.slice(0, 12).map((r) => `<div class="arow"><time>${esc((r.sg || '').slice(0, 4))}</time><span class="arow-t">${esc(types[r.t] || '선거')}${r.w ? ' · ' + esc(r.w) : ''}</span><span class="arow-p">${esc([r.j, r.g ? '기호 ' + r.g : '', r.st].filter(Boolean).join(' · '))}</span></div>`).join('');
+    const rows = person.elections.slice(0, 30).map((r) => `<div class="arow"><time>${esc((r.sg || '').slice(0, 4))}</time><span class="arow-t">${esc(types[r.t] || '선거')}${r.w ? ' · ' + esc(r.w) : ''}</span><span class="arow-p">${esc([r.j, r.g ? '기호 ' + r.g : '', r.st].filter(Boolean).join(' · '))}</span></div>`).join('');
     out.push({ id: 's-election', title: '출마 이력', icon: 'building-bank', count: person.elections.length + '건', html:
       '<div class="rows">' + rows + '</div><p class="src">ⓘ 중앙선거관리위원회 후보자 정보(공공데이터포털)</p>' });
   }
