@@ -369,9 +369,9 @@ async function privateSection(person) {
     if (!rows.length) continue;
     parts.push(`<h3>${title}</h3><div class="rows">` + rows.map((r) => `<div class="arow"><time>${esc(r[fields[0][0]] || '')}</time><span class="arow-t">${esc(fields.slice(1).map(([k, l]) => (r[k] ? l + ' ' + r[k] : '')).filter(Boolean).join(' · '))}</span></div>`).join('') + '</div>');
   }
-  if (!parts.length) parts.push('<p class="src">이 인물의 재산·범죄·체납 기록은 비공개 원장에도 없습니다.</p>');
+  if (!parts.length) parts.push('<p class="src">이 인물은 아직 비공개 원장 수집 범위(현직·최근 국회의원 재산공개 등)에 들어 있지 않아 재산·범죄·체납 기록이 수집되지 않았습니다. 기록이 없다는 뜻이 아니라 미조사 상태입니다.</p>');
   const privateTotal = Object.values(facts).reduce((s, v) => s + (Array.isArray(v) ? v.length : 0), 0);
-  return { id: 's-private', title: '비공개 원장', icon: 'spy', count: privateTotal ? privateTotal.toLocaleString('ko-KR') + '건' : '0건', html: parts.join('') };
+  return { id: 's-private', title: '비공개 원장', icon: 'spy', count: privateTotal ? privateTotal.toLocaleString('ko-KR') + '건' : '미조사', html: parts.join('') };
 }
 
 const PRESIDENTS = new Set(['노태우', '김영삼', '김대중', '노무현', '이명박', '박근혜', '문재인', '윤석열', '이재명']);
