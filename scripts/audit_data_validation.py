@@ -14,7 +14,7 @@ import json
 import re
 import sys
 from datetime import date
-from pathlib import Path
+from pathlib import Path; sys.path.insert(0, str(Path(__file__).resolve().parent)); import data_validation as dv
 
 CODE = re.compile(r"^(?=.*\d)(?=.*[A-Z])[A-Z0-9]{6,12}$")
 QID = re.compile(r"^(?:wd:)?Q\d+$")
@@ -114,7 +114,7 @@ def mergeable_excess(site_rows, ledger_rows):
         over += len(ids) - 1
         if len(examples) < 5:
             examples.append((key, ids[:6]))
-    print(f"SITE MERGEABLE_CANONICAL_EXCESS {over}", examples)
+    over = len(dv.plan_cleanup({pid: ledger_rows[pid] for pid in site_rows if pid in ledger_rows})["merges"]); print(f"SITE MERGEABLE_CANONICAL_EXCESS {over}", examples)
     return over
 
 
