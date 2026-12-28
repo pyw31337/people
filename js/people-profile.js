@@ -794,10 +794,19 @@ function privateSection(person) {
     block.append(element('h3', '가족 원장'));
     for (const row of family) block.append(plainRow([['name', '이름'], ['sub', '관계'], ['role', '설명'], ['birth', '출생'], ['summary', '요약']])(row));
   }
-  if (!asset.length && !crime.length && !tax.length && !family.length) {
-    block.append(element('p', '비공개 원장에도 이 인물의 재산·범죄·체납 기록이 없습니다.', 'quiet'));
+  const coverage = facts.coverage || [];
+  for (const row of coverage) {
+    const label = row.status === '조사완료'
+      ? (row.result === '기록 있음' ? '조사완료 · 기록 있음' : '조사했으나 기록 없음')
+      : (row.status || '미조사');
+    block.append(element('p', '조사 상태 · ' + label
+      + (row.surveyed_at ? ' · 조사일 ' + row.surveyed_at : '')
+      + (row.note ? ' · ' + row.note : ''), 'quiet'));
   }
-  const srcNames = [...new Set([...asset, ...crime, ...tax, ...family].map((row) => row.src).filter(Boolean))].join(' · ');
+  if (!asset.length && !crime.length && !tax.length && !family.length && !coverage.length) {
+    block.append(element('p', '미조사 · 비공개 원장 수집 범위에서 아직 조사하지 않았습니다.', 'quiet'));
+  }
+  const srcNames = [...new Set([...asset, ...crime, ...tax, ...family, ...coverage].map((row) => row.src).filter(Boolean))].join(' · ');
   if (srcNames) block.querySelector('h2').append(' ', infoTip('출처 · ' + srcNames, '출처'));
   return block;
 }
