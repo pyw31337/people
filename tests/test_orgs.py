@@ -11,6 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import build_public_site as B  # noqa: E402
 import orgs  # noqa: E402
+import sync_asset_symbols as asset_symbols  # noqa: E402
 
 fails = 0
 
@@ -33,6 +34,16 @@ check(orgs.classify("삼성전자", {"삼성전자"}) == "company", "DART 상장
 check(orgs.classify("서울대학교", set()) == "school", "대학교는 학교")
 check(orgs.org_id("카카오") == orgs.org_id("카카오"), "조직 ID는 같은 이름에 늘 같다")
 check(len(orgs.org_id("카카오")) == 16, "조직 ID는 org- + 12자리")
+
+# ── 렛츠에셋 종목 키 ──
+universe = {"items": [["005930", "삼성전자", "KOSPI", "stock"], ["032800", "판타지오", "KOSDAQ", "stock"],
+                      ["0017J0", "세미티에스", "KOSDAQ", "stock"], ["069500", "KODEX 200", "KOSPI", "etf"],
+                      ["AAPL", "Apple", "NASDAQ", "stock"]]}
+check(asset_symbols.symbols_from_universe(universe) == {"005930": "005930.KS", "032800": "032800.KQ", "0017J0": "0017J0.KQ"},
+      "국내 상장 주식만 종목 키(시장 .KS/.KQ)로 바꾼다")
+stock_symbols = asset_symbols.load()
+check(stock_symbols.get("005930") == "005930.KS" and stock_symbols.get("032800") == "032800.KQ",
+      "저장한 렛츠에셋 종목 표에 대표 종목이 있다")
 
 # ── 소속 인물 다듬기 ──
 members = [{"id": f"wd-Q{i}", "name": f"사람{i}", "role": "소속", "start": str(2000 + i), "end": "",
@@ -65,6 +76,8 @@ with tempfile.TemporaryDirectory() as tmp:
     (data / "evidence").mkdir(parents=True)
     (data / "evidence" / "dart_corp_codes.json").write_text(
         json.dumps({"corps": [{"corp_code": "00126380", "name": "삼성전자", "stock_code": "005930"}]}), encoding="utf-8")
+    (data / "evidence" / "asset_stock_symbols.json").write_text(
+        json.dumps({"schema": 1, "symbols": {"005930": "005930.KS"}}), encoding="utf-8")
     profiles = {
         "wd-Q1": {"id": "wd-Q1", "name": "이재용", "photo_url": "", "sitelinks": 30,
                   "affiliations": [{"org": "삼성전자", "start": 1991}], "primary_org": "삼성전자"},
@@ -79,6 +92,11 @@ with tempfile.TemporaryDirectory() as tmp:
     detail = json.loads((out / "data" / "orgs" / f"{samsung['id']}.json").read_text(encoding="utf-8"))
     check(detail["dart"]["stock_code"] == "005930" and detail["members"][0]["id"] == "wd-Q1",
           "DART 상장법인 연결과 소속 인물")
+    check(detail.get("asset_symbol") == "005930.KS" and stats.get("asset_links") == 1,
+          "종목코드가 같은 기업에 렛츠에셋 종목 키를 붙인다")
+    other = next(row for row in index["orgs"] if row["name"] == "블러썸 엔터테인먼트")
+    other_detail = json.loads((out / "data" / "orgs" / f"{other['id']}.json").read_text(encoding="utf-8"))
+    check("asset_symbol" not in other_detail, "종목코드가 없으면 렛츠에셋 링크를 만들지 않는다")
     check(profiles["wd-Q2"]["org_links"]["블러썸 엔터테인먼트"] == orgs.org_id("블러썸 엔터테인먼트"),
           "인물에 조직 링크를 붙인다")
     check((out / "data" / "orgs" / "hits.json").exists(), "검색용 가벼운 색인도 쓴다")
