@@ -584,9 +584,9 @@ a.hrow:hover,a.hrow:focus-visible{background:var(--c-sunken)}
 @media (max-width:1023px){ .inc{grid-template-columns:1fr} }
 
 /* ── v2 실사이트: 링크·빈 사진·구분점 ── */
-.lk{color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .15s,color .15s}
+.lk{display:inline-flex;align-items:center;gap:.35em;max-width:100%;vertical-align:baseline;color:inherit;text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-size:0 1px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .15s,color .15s} .lk .lg,.lk .ic{flex:none} .lk>span{min-width:0}
 .lk:hover,.lk:focus-visible{color:var(--c-accent);background-size:100% 1px}
-.sep{font-style:normal;color:var(--c-ink-4);margin:0 .4em}
+.sep{font-style:normal;color:var(--c-ink-4);margin:0 .4em} a.stat--link{border-radius:var(--r-md);transition:color .15s,background-color .15s} a.stat--link:hover,a.stat--link:focus-visible{color:var(--c-accent)} a.stat--link:hover .stat-l,a.stat--link:focus-visible .stat-l{color:var(--c-accent);text-decoration:underline;text-underline-offset:3px} .sh-lk{gap:var(--s-2)} .facts dd .lk{overflow-wrap:anywhere}
 .hero-ph{justify-self:end;width:100%;max-width:var(--ph-max,300px)}
 .hero-ph--none{aspect-ratio:3/4;border-radius:var(--r-lg);background:var(--c-sunken);display:grid;place-items:center;color:var(--c-ink-4)}
 .hero-ph--none .ic{width:40%;height:40%;stroke-width:1}
