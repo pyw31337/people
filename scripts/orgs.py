@@ -8,8 +8,14 @@
   스포츠단체·법무법인·단체로 분류한다.
 * DART 상장법인 명단(`data/evidence/dart_corp_codes.json`)과 이름이 맞으면 종목코드·고유번호를 붙인다.
   (DART 정보는 '연계'이고, 없는 이력은 만들지 않는다.)
+* 인물 소속 기록에 한 번도 나오지 않은 국내 상장법인은 DART 상장법인 명단을 씨앗으로 삼아 기업 org로
+  올린다(렛츠에셋 국내 상장 종목 `asset_stock_symbols.json`에 있는 종목코드만). 같은 종목코드에 옛
+  상장 코드가 함께 남아 있으면 현재 종목을 고른다.
 * 종목코드가 렛츠에셋 국내 상장 종목 표(`data/evidence/asset_stock_symbols.json`)에 있으면
   `asset_symbol`(예 `005930.KS`)을 붙인다 — org.html이 렛츠에셋 종목 화면으로 되돌아가는 링크를 만든다.
+  종목 이름(`names`)이 DART 공식 사명과 다르면 다른 표기로, 우선주는 대표 보통주 org의 다른 표기로 붙인다.
+* OpenDART 기업개황으로 모은 공식 홈페이지(`data/logos/sites.json`)가 있으면 기업 정보에 넣고,
+  위키백과 로고가 없으면 그 사이트 파비콘을 로고로 쓴다.
 
 저장
   data/orgs/candidates.json  {"schema":1,"orgs":[{id,name,type,type_kr,count}]}  ← 위키백과 조직 문서 수집 대상
@@ -24,6 +30,7 @@ import hashlib
 import heapq
 import json
 import re
+import urllib.parse
 from pathlib import Path
 
 import sync_asset_symbols as asset_symbols
@@ -41,7 +48,8 @@ ORG_STOP = {
 ORG_STOP_SUFFIX = ("계", "측", "편", "외", "등")
 CORP_PREFIX = re.compile(r"^(?:주식회사|유한회사|합자회사|사단법인|재단법인|학교법인|의료법인)\s*")
 CORP_MARK = re.compile(r"^(?:\(주\)|㈜|\(유\)|\(사\)|\(재\))\s*")
-PARTIES = ("당",)
+PARTY_NAMES = {"국민의힘", "더불어민주당", "정의당", "국민의당", "진보당"}
+FAVICON_URL = ("https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&url={}&size=64")
 
 TYPE_LABELS = {
     "agency": "소속사·제작사", "broadcast": "방송·언론", "company": "기업", "public": "공공·기관",
@@ -85,10 +93,11 @@ def usable(name: str) -> bool:
 
 
 def classify(name: str, dart: set[str]) -> str:
-    if name in {"국민의힘", "더불어민주당", "정의당", "국민의당", "진보당"} or name.endswith("당") or name.endswith("정당"):
-        return "party"
+    # ‘당’으로 끝나는 이름이려도 DART 상장법인이면 기업이다 — CJ제일제당이 ‘당’ 때문에 정당이 됐다.
     if name in dart:
         return "company"
+    if name in PARTY_NAMES or name.endswith("당") or name.endswith("정당"):
+        return "party"
     if name.endswith(("대학교", "대학", "전문대학", "초등학교", "중학교", "고등학교", "고등공민학교")):
         return "school"
     if name.startswith("법무법인") or name.startswith("법률사무소"):
@@ -110,6 +119,96 @@ def classify(name: str, dart: set[str]) -> str:
 
 def org_id(name: str) -> str:
     return "org-" + hashlib.sha1(name.casefold().encode("utf-8")).hexdigest()[:12]
+
+
+def dart_index(corps: list[dict], symbols: dict[str, str]) -> dict[str, dict]:
+    """DART 상장법인을 정리된 이름으로 색인한다.
+
+    같은 이름에 옛 종목코드가 함께 남아 있으면(개명·합병 전 상장) 렛츠에셋 국내 상장 종목 표
+    (`symbols`)에 있는 현재 종목을 고른다.
+    """
+    by_name: dict[str, dict] = {}
+    for corp in corps or []:
+        name = clean_name(corp.get("name") or "")
+        if not name:
+            continue
+        row = {"corp_code": str(corp.get("corp_code") or ""), "name": name,
+               "stock_code": str(corp.get("stock_code") or "")}
+        prev = by_name.get(name)
+        if prev is None or (row["stock_code"] in symbols and prev["stock_code"] not in symbols):
+            by_name[name] = row
+    return by_name
+
+
+def seed_listed_companies(orgs: dict[str, dict], dart_by_name: dict[str, dict],
+                          symbols: dict[str, str]) -> int:
+    """렛츠에셋 국내 상장 종목이 있는 DART 상장법인을 기업 org로 원장에 올린다.
+
+    인물 소속 기록에서 이미 만든 org는 그대로 두고(소속 인물 유지) 새 법인만 members가 빈
+    org로 더한다. 같은 종목코드의 org가 이미 있으면 새로 만들지 않는다. 반환값은 새로 더한 수.
+    """
+    by_code: dict[str, dict] = {}
+    for row in orgs.values():
+        corp = dart_by_name.get(row["name"])
+        if corp and corp.get("stock_code"):
+            by_code.setdefault(corp["stock_code"], row)
+    added = 0
+    for name, corp in dart_by_name.items():
+        code = corp.get("stock_code") or ""
+        if code not in symbols or code in by_code:
+            continue
+        oid = org_id(name)
+        if oid in orgs:
+            by_code[code] = orgs[oid]
+            continue
+        row = {"id": oid, "name": name, "aliases": [], "members": [], "sources": []}
+        orgs[oid] = row
+        by_code[code] = row
+        added += 1
+    return added
+
+
+def listed_aliases(dart_by_name: dict[str, dict], symbols: dict[str, str],
+                   asset_names: dict[str, str]) -> dict[str, list[str]]:
+    """상장 종목 이름(렛츠에셋) → org ID별 다른 표기 목록.
+
+    * DART 공식 사명과 렛츠에셋 종목 이름이 다르면(예 유진증권 ↔ 유진투자증권) 둘 다 찾도록
+      종목 이름을 다른 표기로 붙인다.
+    * DART 상장 명단에 없는 우선주(예 005935 삼성전자우)는 종목코드 앞 5자리 + 0인 대표 보통주
+      org의 다른 표기로 붙인다.
+    """
+    out: dict[str, list[str]] = {}
+    name_by_code = {c["stock_code"]: name for name, c in dart_by_name.items() if c.get("stock_code")}
+    for code, display in (asset_names or {}).items():
+        if code not in symbols:
+            continue
+        display = (display or "").strip()
+        if not display:
+            continue
+        if code in name_by_code:
+            if display != name_by_code[code]:
+                out.setdefault(org_id(name_by_code[code]), []).append(display)
+        else:
+            parent = code[:5] + "0"
+            if parent != code and parent in name_by_code and parent in symbols:
+                out.setdefault(org_id(name_by_code[parent]), []).append(display)
+    return {oid: list(dict.fromkeys(names)) for oid, names in out.items()}
+
+
+def _host_sites(data_dir: Path) -> dict[str, str]:
+    """OpenDART 기업개황에서 모은 회사 이름 → 공식 홈페이지 호스트(`data/logos/sites.json`)."""
+    path = data_dir / "logos" / "sites.json"
+    if not path.exists():
+        return {}
+    try:
+        sites = json.loads(path.read_text(encoding="utf-8")).get("sites")
+    except (OSError, ValueError):
+        return {}
+    return {str(name): str(host) for name, host in (sites or {}).items() if name and host}
+
+
+def _favicon(host: str) -> str:
+    return FAVICON_URL.format(urllib.parse.quote("https://" + host, safe="")) if host else ""
 
 
 def _row(person, name, role="", start=None, end=None, source="", current=False):
@@ -228,10 +327,22 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
     """조직 색인·상세를 쓰고 인물에 `org_links`를 붙인다. 반환값은 빌드 보고용 집계."""
     dart_path = data_dir / "evidence" / "dart_corp_codes.json"
     dart = json.loads(dart_path.read_text(encoding="utf-8")).get("corps", []) if dart_path.exists() else []
-    dart_by_name = {clean_name(c.get("name", "")): c for c in dart if c.get("name")}
-    orgs, links = collect(profiles, set(dart_by_name))
     # 렛츠에셋 국내 상장 종목 키(005930 → 005930.KS / KOSDAQ → .KQ) — 같은 종목코드일 때만 org → 종목 링크
     symbols = asset_symbols.load(data_dir / "evidence" / "asset_stock_symbols.json")
+    asset_names = asset_symbols.load_names(data_dir / "evidence" / "asset_stock_symbols.json")
+    dart_by_name = dart_index(dart, symbols)
+    dart_names = set(dart_by_name)
+    orgs, links = collect(profiles, dart_names)
+    # 소속 기록에 없는 국내 상장법인은 DART 상장법인 명단을 씨앗으로 기업 org에 더한다.
+    by_id = {org["id"]: org for org in orgs}
+    seeded = seed_listed_companies(by_id, dart_by_name, symbols)
+    orgs = sorted(by_id.values(), key=lambda r: (-len(r["members"]), r["name"]))
+    for row in orgs:
+        row["type"] = classify(row["name"], dart_names)
+        row["type_kr"] = TYPE_LABELS[row["type"]]
+        links.setdefault(row["name"], row["id"])
+    extra_aliases = listed_aliases(dart_by_name, symbols, asset_names)
+    sites = _host_sites(data_dir)
     asset_links = 0
 
     index = []
@@ -240,20 +351,26 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
         page = existing_pages.get(org["id"]) or {}
         detail = prepare(org)
         corp = dart_by_name.get(org["name"])
+        host = sites.get(org["name"], "")
+        info = {key: value for key, value in (page.get("info") or {}).items()}
+        if host and not info.get("website"):
+            info["website"] = "https://" + host
         record = {
             "schema": 1,
             "id": org["id"],
             "name": org["name"],
-            "aliases": [a for a in dict.fromkeys([*org.get("aliases", []), *((page.get("info") or {}).get("former") or [])]) if a and a != org["name"]],
+            "aliases": [a for a in dict.fromkeys([*org.get("aliases", []),
+                                                  *((page.get("info") or {}).get("former") or []),
+                                                  *extra_aliases.get(org["id"], [])]) if a and a != org["name"]],
             "type": org["type"],
             "type_kr": org["type_kr"],
             "member_count": detail["member_count"],
             "members": detail["members"],
             "truncated": detail["truncated"],
             "summary": "" if "다음을 가리킨다" in (page.get("summary") or "") else (page.get("summary") or "")[:400],
-            "logo": page.get("logo") or "",
+            "logo": page.get("logo") or _favicon(host),
             "url": page.get("url") or "",
-            "info": {key: value for key, value in (page.get("info") or {}).items()},
+            "info": info,
             "history": [row for row in (page.get("history") or [])
                         if row.get("text") and not row["text"].startswith("|") and "= " not in row["text"][:18]][:30],
             "events": [row for row in (page.get("events") or [])
@@ -274,7 +391,8 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
         (output_dir / "data" / "orgs" / f"{org['id']}.json").write_text(emit + "\n", encoding="utf-8")
         index.append({"id": org["id"], "name": org["name"], "type": org["type"], "type_kr": org["type_kr"],
                       "count": detail["member_count"], "logo": record["logo"], "summary": record["summary"][:120],
-                      "stock_code": record.get("stock_code", "")})
+                      "stock_code": record.get("stock_code", ""),
+                      **({"aka": " · ".join(extra_aliases[org["id"]][:4])} if extra_aliases.get(org["id"]) else {})})
         counts[org["type"]] = counts.get(org["type"], 0) + 1
 
     index.sort(key=lambda r: (-r["count"], r["name"]))
@@ -310,7 +428,7 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
             person["org_links"] = own
             attached += 1
     return {"orgs": len(index), "types": counts, "people_linked": attached,
-            "asset_links": asset_links,
+            "asset_links": asset_links, "seeded_companies": seeded,
             "with_wiki": sum(1 for o in orgs if o["id"] in existing_pages)}
 
 

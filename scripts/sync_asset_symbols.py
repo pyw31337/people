@@ -12,7 +12,10 @@
 
 저장: data/evidence/asset_stock_symbols.json
   {"schema": 1, "updated": "YYYY-MM-DD", "asof": "<유니버스 기준 시각>", "source": "…",
-   "count": N, "symbols": {"005930": "005930.KS", …}}
+   "count": N, "symbols": {"005930": "005930.KS", …}, "names": {"005930": "삼성전자", …}}
+
+`names`는 렛츠에셋이 보여 주는 종목 이름이다. DART 공식 사명과 다르면(예 유진증권 → 유진투자증권)
+조직의 다른 표기로 붙이고, 우선주(예 005935 삼성전자우)는 대표 보통주 조직의 다른 표기로 붙인다.
 """
 from __future__ import annotations
 
@@ -40,12 +43,34 @@ def symbols_from_universe(payload: dict) -> dict:
     return out
 
 
+def names_from_universe(payload: dict) -> dict:
+    """유니버스 items([코드, 이름, 시장, 종류, …]) → 국내 상장 주식만 {코드: 종목명}."""
+    out = {}
+    for row in (payload or {}).get("items") or []:
+        if not isinstance(row, (list, tuple)) or len(row) < 4:
+            continue
+        code, name, market, kind = str(row[0]), str(row[1] or "").strip(), str(row[2]), str(row[3])
+        if market in ("KOSPI", "KOSDAQ") and kind == "stock" and name:
+            out[code] = name
+    return out
+
+
 def load(path: Path = OUT) -> dict:
     """저장본의 symbols 표. 파일이 없거나 깨지면 빈 표(링크를 만들지 않는다)."""
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
         symbols = data.get("symbols") if isinstance(data, dict) else None
         return symbols if isinstance(symbols, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def load_names(path: Path = OUT) -> dict:
+    """저장본의 names 표. 없으면 빈 표(다른 표기를 붙이지 않는다)."""
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        names = data.get("names") if isinstance(data, dict) else None
+        return names if isinstance(names, dict) else {}
     except (OSError, ValueError):
         return {}
 
@@ -70,9 +95,10 @@ def main() -> int:
     if not symbols:
         print("렛츠에셋 유니버스에서 국내 상장 주식을 찾지 못했습니다 — 저장본을 그대로 둡니다.")
         return 1
+    names = names_from_universe(universe)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps({"schema": 1, "updated": date.today().isoformat(), "asof": universe.get("updated_at"),
-                               "source": args.url, "count": len(symbols), "symbols": symbols},
+                               "source": args.url, "count": len(symbols), "symbols": symbols, "names": names},
                               ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"asset_stock_symbols: {len(symbols)}종목 → {OUT.relative_to(ROOT)}")
     return 0
