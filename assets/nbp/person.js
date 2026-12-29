@@ -1243,11 +1243,22 @@
   const CAT = { 법적: ['사건·사고', 'tag--danger'], 논란: ['의혹·논란', 'tag--warn'], 수상: ['수상', 'tag--pos'], 활동: [politician ? '정책·의정' : '활동', 'tag--info'],
     정책: ['정책·의정', 'tag--info'], 발언: ['발언', 'tag--neutral'], 보도: ['보도', 'tag--neutral'] };
   const catOf = x => CAT[x.cat] || CAT.보도;
+  /* 원문은 http(s) 주소만 새 창으로 연다(javascript: 등 차단). 주소가 없으면 누를 수 없는 글자로 둔다. */
+  const safeLink = u => { try { const url = new URL(String(u || '')); return /^https?:$/.test(url.protocol) ? url.href : ''; } catch (e) { return ''; } };
+  const recordTitle = (title, linked) => {
+    const t = NB.titleClean(title);
+    if (!linked) return esc(t);
+    const ext = `<span class="yr-ext" aria-hidden="true">${ic('external-link')}</span><span class="sr-only">(새 창에서 기사 원문 열기)</span>`;
+    /* 좁은 화면에서 제목이 줄을 바꿀 때 원문 표식만 홀로 떨어지지 않게 마지막 낱말에 붙인다 */
+    const cut = t.lastIndexOf(' ');
+    return cut > 0 ? `${esc(t.slice(0, cut + 1))}<span class="yr-keep">${esc(t.slice(cut + 1))}${ext}</span>` : `${esc(t)}${ext}`;
+  };
   const recordRow = a => {
-    const tag = a.url ? 'a' : 'div';
+    const link = safeLink(a.url);
+    const tag = link ? 'a' : 'div';
     const more = a.outlets > 1 ? `<small>${num(a.outlets)}개 매체</small>` : '';
-    return `<${tag} class="yr-i"${a.url ? ` href="${esc(a.url)}" target="_blank" rel="noopener"` : ''}><time>${esc(a.d.slice(5).replace('-', '.'))}</time>
-      <span class="tag ${catOf(a)[1]}">${catOf(a)[0]}</span><span class="yr-t">${esc(NB.titleClean(a.title))}</span><span class="yr-p">${esc(a.press || '')}${more}</span></${tag}>`;
+    return `<${tag} class="yr-i"${link ? ` href="${esc(link)}" target="_blank" rel="noopener noreferrer"` : ''}><time>${esc(a.d.slice(5).replace('-', '.'))}</time>
+      <span class="tag ${catOf(a)[1]}">${catOf(a)[0]}</span><span class="yr-t">${recordTitle(a.title, link)}</span><span class="yr-p">${esc(a.press || '')}${more}</span></${tag}>`;
   };
 
   const YRS = [...new Set(HI.map(x => x.d.slice(0, 4)))].sort();
@@ -1269,12 +1280,15 @@
     });
   };
   const lastA = dedupeArticles((AR?.last || []).map(toA));
-  /* 같은 기사가 여러 자료에 있으면 한 번만 센다 */
-  const pool = [], poolKeys = new Set();
+  /* 같은 기사가 여러 자료에 있으면 한 번만 세고, 앞 자료에 없던 원문 URL은 뒤 자료에서 채운다 */
+  const pool = [], poolBy = new Map();
   const pour = list => { for (const a of list) {
     const d = String(a.d || a.t || '').slice(0, 10), k = articleKey(a) + d.slice(0, 7);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !articleKey(a) || poolKeys.has(k)) continue;
-    poolKeys.add(k); pool.push({ ...a, d, cat: a.cat || inferCat(a.title) });
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !articleKey(a)) continue;
+    const seen = poolBy.get(k);
+    if (seen) { if (!safeLink(seen.url) && safeLink(a.url)) seen.url = a.url; continue; }
+    const row = { ...a, d, cat: a.cat || inferCat(a.title) };
+    poolBy.set(k, row); pool.push(row);
   } };
   pour(HI); pour(lastA);
   pour((B._history?.records || []).filter(r => ['report', 'quote', 'speech', 'activity'].includes(r.kind) && r.sources?.[0]).map(r => ({

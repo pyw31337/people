@@ -796,7 +796,12 @@ a.wk-card:hover .wk-t{text-decoration:underline}
 .yr-i time{font-size:var(--fs-sm);color:var(--c-ink-3);font-variant-numeric:tabular-nums}
 .yr-i .tag{font-size:12px;padding:1px 6px;line-height:1.4}
 .yr-t{font-size:var(--fs-md);font-weight:var(--fw-medium);line-height:var(--lh-snug);color:var(--c-ink-1)}
-a.yr-i:hover .yr-t{color:var(--c-accent)}
+a.yr-i{cursor:pointer}
+a.yr-i:hover .yr-t{color:var(--c-accent);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+a.yr-i:focus-visible{outline:2px solid var(--c-accent);outline-offset:2px;border-radius:4px}
+.yr-keep{white-space:nowrap}
+.yr-ext{display:inline-block;margin-left:4px;font-size:12px;line-height:1;color:var(--c-ink-4);vertical-align:-.12em}
+a.yr-i:hover .yr-ext{color:var(--c-accent)}
 .yr-p{font-size:var(--fs-sm);color:var(--c-ink-3);white-space:nowrap;text-align:right}
 .yr-p small{margin-left:8px;font-size:var(--fs-xs);color:var(--c-ink-4)}
 .yr-m,.yr-all{min-height:44px;padding:0;border:0;background:none;font:inherit;font-size:var(--fs-sm);font-weight:700;color:var(--c-accent);cursor:pointer}

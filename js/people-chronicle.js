@@ -45,7 +45,9 @@ export function stories(items, name = '') {
     }
   }
   return groups.map(({ rows: list }) => {
-    const lead = list.slice().sort((a, b) => quality(b, name) - quality(a, name) || a.at - b.at)[0];
+    /* 같은 사건 기사 중 원문 주소가 있는 기사를 대표로 고른다 — 제목과 원문 언론사가 어긋나지 않게 */
+    const linked = list.filter((row) => /^https?:\/\//i.test(String(row.url || '')));
+    const lead = (linked.length ? linked : list).slice().sort((a, b) => quality(b, name) - quality(a, name) || a.at - b.at)[0];
     const outlets = new Set(list.map((row) => row.press).filter(Boolean)).size;
     return { ...lead, count: list.length, outlets: Math.max(outlets, ...list.map((row) => row.heat || 0)), cat: lead.cat || '보도' };
   });

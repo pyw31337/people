@@ -19,6 +19,10 @@ const day = [row('2026-12-02', '홍길동, 뉴욕비평가협회 여우주연상
   row('2026-12-03', '홍길동 광고 모델 발탁', '마'), row('2026-12-03', '홍길동 기부 소식 전해져', '바')];
 check(stories(day, '홍길동').length === 4, '같은 사건을 다룬 기사는 하나로 묶는다');
 check(stories(day, '홍길동').find((s) => s.count === 3)?.outlets === 3, '묶은 기사의 매체 수를 실제로 센다');
+const linked = [row('2026-05-02', '홍길동 신작 영화 개봉 확정', '가'), { ...row('2026-05-02', '홍길동 신작 영화 개봉 "설레는 마음"', '나'), url: 'https://example.com/a' },
+  { ...row('2026-05-03', '홍길동 신작 영화 개봉 기대감', '다'), url: 'javascript:alert(1)' }];
+const grouped = stories(linked, '홍길동');
+check(grouped.length === 1 && grouped[0].url === 'https://example.com/a' && grouped[0].press === '나', '묶은 사건은 원문 주소가 있는 기사를 대표로 고른다');
 const [year] = chronicle(day, { name: '홍길동' });
 const shown = [...year.picked, ...year.rest];
 const perDay = shown.reduce((o, r) => ({ ...o, [r.d]: (o[r.d] || 0) + 1 }), {});
