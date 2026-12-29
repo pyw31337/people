@@ -21,10 +21,13 @@ import time
 import urllib.parse
 import urllib.request
 from collections import defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "data" / "people_master.db"
+STATE = ROOT / "data" / "photo_backfill_state.json"
+RECHECK_DAYS = 90
 UA = "LetsPeopleBot/1.0 (https://github.com/pyw31337/people; photo backfill)"
 BATCH = 50
 MIN_WIDTH = 120
@@ -72,6 +75,18 @@ def page_images(site: str, titles: list[str]) -> dict[str, str]:
     return out
 
 
+def load_checked() -> dict:
+    try:
+        return json.loads(STATE.read_text(encoding="utf-8")).get("checked") or {}
+    except (OSError, ValueError):
+        return {}
+
+
+def save_checked(checked: dict) -> None:
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps({"checked": checked}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--limit", type=int, default=2000, help="candidates to look up in this run")
@@ -80,10 +95,18 @@ def main() -> None:
 
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
-    rows = conn.execute(
+    candidates = conn.execute(
         "SELECT id, name, wikipedia_url, sitelinks FROM people "
         "WHERE id LIKE 'wd-Q%' AND (photo_url IS NULL OR photo_url = '') AND wikipedia_url != '' "
-        "ORDER BY sitelinks DESC LIMIT ?", (args.limit,)).fetchall()
+        "ORDER BY sitelinks DESC").fetchall()
+    # 2026-12-29: LIMIT 만 걸면 매 회차 같은 상위 800명만 다시 조회해 나머지 후보가 영원히 차례를 못 받았다.
+    # 확인한 사람은 data/photo_backfill_state.json 에 적어 RECHECK_DAYS 동안 건너뛰고 다음 후보로 넘어간다.
+    checked = load_checked()
+    fresh = (date.today() - timedelta(days=RECHECK_DAYS)).isoformat()
+    due = [row for row in candidates if (checked.get(row["id"]) or "") < fresh]
+    rows = due[: args.limit]
+    print(f"{len(candidates):,} candidates without a photo · {len(due):,} due · {len(rows):,} this run "
+          f"({len(candidates) - len(due):,} checked in the last {RECHECK_DAYS} days)", flush=True)
 
     by_site: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
     for row in rows:
@@ -112,6 +135,12 @@ def main() -> None:
                   f"{len(found)} portraits", flush=True)
 
     print(f"{len(rows):,} candidates with an article, {len(found):,} lead-image portraits found")
+    if args.apply:
+        today = date.today().isoformat()
+        for row in rows:
+            checked[row["id"]] = today
+        save_checked(checked)
+        print(f"recorded {len(rows):,} checked ids in {STATE.name}")
     if not args.apply and found:
         print("dry run: nothing written (pass --apply)")
     conn.close()
