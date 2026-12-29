@@ -943,7 +943,7 @@
   const careerRow = x => {
     const tip = x.sources.length > 1 ? ` data-tip="${esc('등록 출처: ' + x.sources.map(shortSrc).join(' · '))}"` : '';
     const name = `<b>${esc(x.label)}</b>`;
-    return `<li class="reg-i"${tip}><span class="reg-d">${esc(x.d ? x.period : '기간 미상')}${x.note ? ` <small>${esc(x.note)}</small>` : ''}</span>${x.href ? `<a class="lk" href="${esc(x.href)}">${name}</a>` : name}<span class="reg-g">${esc(x.sources.map(shortSrc).join('·'))}</span></li>`;
+    return `<li class="reg-i"${tip}><span class="reg-d">${esc(x.d ? x.period : '기간 미상')}${x.note ? ` <small>${esc(x.note)}</small>` : ''}</span>${x.href ? `<a class="lk" href="${esc(x.href)}">${name}</a>` : `<a class="lk" href="people.html?q=${encodeURIComponent(x.label)}">${name}</a>`}<span class="reg-g">${esc(x.sources.map(shortSrc).join('·'))}</span></li>`;
   };
   const careerBlock = (title, icon, list, first = 30) => list.length && `<div class="reg"><h3 class="sub-t">${ic(icon)}${title} <small>${list.length}건</small></h3><ul class="reg-l">${list.slice(0, first).map(careerRow).join('')}</ul>${
     list.length > first ? NB.exp(title + ' 더 보기', (list.length - first) + '건', `<ul class="reg-l">${list.slice(first).map(careerRow).join('')}</ul>`) : ''}</div>`;
@@ -955,7 +955,7 @@
     careerBlock('학력', 'school', mergedCareers.filter(x => kinds.edu.includes(x.kind))),
     careerBlock('소속', 'building', mergedCareers.filter(x => kinds.org.includes(x.kind))),
     careerBlock('저서·그 밖의 작품', 'book', books, 30),
-    awardList.length && `<div class="reg"><h3 class="sub-t">${ic('trophy')}수상 <small>${awardList.length}건</small></h3><ul class="reg-l">${awardList.map(x => `<li class="reg-i"${x.tip ? ` data-tip="${esc(x.tip)}"` : ''}><span class="reg-d">${x.year || '연도 미상'}</span>${x.href ? `<a class="lk" href="${href.g(x.href)}"><b>${esc(x.label)}</b></a>` : `<b>${esc(x.label)}</b>`}</li>`).join('')}</ul></div>`,
+    awardList.length && `<div class="reg"><h3 class="sub-t">${ic('trophy')}수상 <small>${awardList.length}건</small></h3><ul class="reg-l">${awardList.map(x => `<li class="reg-i"${x.tip ? ` data-tip="${esc(x.tip)}"` : ''}><span class="reg-d">${x.year || '연도 미상'}</span>${x.href ? `<a class="lk" href="${href.g(x.href)}"><b>${esc(x.label)}</b></a>` : `<a class="lk" href="people.html?q=${encodeURIComponent(x.label)}"><b>${esc(x.label)}</b></a>`}</li>`).join('')}</ul></div>`,
   ].filter(Boolean).join('');
   if (rows.length || regBlock || timeline.length || book.intro) {
     const cnt = NB.FILTERS.map(([n, f]) => [n, timeline.filter(f).length]);
@@ -1348,7 +1348,7 @@
       ? `<img src="${esc(poster)}" ${fallback ? `data-alt="${esc(fallback)}" ` : ''}alt="${esc(work.t)} 포스터" loading="lazy" decoding="async" data-lds-blur data-ph="${esc(ic('movie'))}" onerror="if(this.dataset.alt&&this.src!==this.dataset.alt){this.src=this.dataset.alt}else{this.replaceWith(Object.assign(document.createElement('span'),{className:'wk-ph',innerHTML:this.dataset.ph||''}))}">`
       : `<span class="wk-ph">${ic('movie')}</span>`;
     const body = `<div class="wk-art">${art}</div><div class="wk-t">${esc(work.t)}</div><div class="wk-m">${esc([work.y, work.r].filter(Boolean).join(' · '))}</div>`;
-    return link ? `<a class="wk-card" href="${esc(link)}"${new URL(link).host === location.host ? '' : ' target="_blank" rel="noopener"'}>${body}</a>` : `<div class="wk-card">${body}</div>`;
+    return link ? `<a class="wk-card" href="${esc(link)}"${new URL(link).host === location.host ? '' : ' target="_blank" rel="noopener"'}>${body}</a>` : `<a class="wk-card" href="people.html?q=${encodeURIComponent(work.t)}">${body}</a>`;
   }).join('');
   if (works.length) {
     add('s-works', '작품·크레딧', 'movie', works.length + '건', `<div class="wk-grid" id="work-credits">${renderWorks(works.slice(0, 30), new Map())}</div>${works.length > 30 ? NB.exp('작품·크레딧 더 보기', (works.length - 30) + '건', `<div class="wk-grid" id="work-credits-more">${renderWorks(works.slice(30), new Map())}</div>`) : ''}<p class="wk-src">ⓘ ${esc([...new Set(['영화진흥위원회 KOBIS', ...(B.wkSrc || [])])].join(' · '))} · 포스터 컬처플로우</p>`);
@@ -1405,7 +1405,7 @@
     host.innerHTML = years.map(y => {
       const facts = [...awardsIn(y.year).map(x => ['수상', x.label]), ...worksIn(y.year).map(w => ['작품', w.t])];
       return `<section class="yr"><h4>${y.year}</h4><div>
-        ${facts.length && !yrCat ? `<p class="yr-x">${facts.map(([k, v]) => `<span><small>${k}</small>${esc(v)}</span>`).join('')}</p>` : ''}
+        ${facts.length && !yrCat ? `<p class="yr-x">${facts.map(([k, v]) => `<span><small>${k}</small>${ql(v)}</span>`).join('')}</p>` : ''}
         <div class="yr-l">${y.picked.map(recordRow).join('')}</div>
         ${y.rest.length ? `<button type="button" class="yr-m" data-yr="${y.year}">${y.year}년 기록 ${num(y.rest.length)}건 더 보기</button>` : ''}</div></section>`;
     }).join('');
