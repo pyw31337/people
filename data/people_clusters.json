@@ -1,26 +1,26 @@
 {
   "schema": "lets_people_clusters_v1",
-  "generated_at": "2026-12-29T03:41:27.406789+09:00",
-  "total_people": 100624,
+  "generated_at": "2026-12-29T11:45:52.399561+09:00",
+  "total_people": 100599,
   "with_photo_count": 9979,
   "with_wikiquote_count": 1548,
   "family_linked_count": 2831,
   "domain_breakdown": {
     "writers_screenplay": 1449,
     "showrunners_pds": 1951,
-    "culture": 14703,
+    "culture": 14686,
     "broadcasters_mcs": 1426,
     "politics_policy": 14815,
     "science_nobel": 676,
     "corporate": 2881,
     "medical_professionals": 1474,
-    "public": 44103,
+    "public": 44105,
     "political": 8223,
     "sports": 2983,
-    "science": 2632,
-    "legal": 2026,
+    "science": 2630,
+    "legal": 2021,
     "business": 1031,
-    "academic": 96,
+    "academic": 93,
     "medical": 155
   },
   "alumni_clusters_total": 4778,
@@ -2880,7 +2880,7 @@
           "id": "wd-Q6452239",
           "name": "이경전",
           "category": "science",
-          "role": "학자, 연구원",
+          "role": "연구원",
           "org": "경희대학교",
           "photo": ""
         },
@@ -3918,8 +3918,8 @@
           "id": "wd-Q12613793",
           "name": "임기병",
           "category": "science",
-          "role": "농학자, 연구원",
-          "org": "경북대학교, 대한민국 농촌진흥청",
+          "role": "연구원",
+          "org": "대한민국 농촌진흥청",
           "photo": ""
         },
         {
@@ -7187,6 +7187,14 @@
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Um_Aing-ran_in_the_1962_film_Prince_Hodong.jpg?width=320"
         },
         {
+          "id": "wd-Q16080034",
+          "name": "강인숙",
+          "category": "science_nobel",
+          "role": "대학 교수",
+          "org": "건국대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B0%95%EC%9D%B8%EC%88%99_%EC%9E%91%EA%B0%80.jpg?width=320"
+        },
+        {
           "id": "wd-Q16091037",
           "name": "이우정",
           "category": "culture",
@@ -7222,17 +7230,9 @@
           "id": "wd-Q5646715",
           "name": "한영실",
           "category": "science_nobel",
-          "role": "영양사, 대학 교수",
+          "role": "대학 교수",
           "org": "숙명여자대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Han_Young_Sil_in_Graduation_Ceremony_Cropped.JPG?width=320"
-        },
-        {
-          "id": "wd-Q12625846",
-          "name": "황선혜",
-          "category": "science_nobel",
-          "role": "대학 교수, 문학자",
-          "org": "숙명여자대학교",
-          "photo": ""
         }
       ]
     },
@@ -8908,8 +8908,8 @@
           "id": "wd-Q8057843",
           "name": "장영태",
           "category": "science",
-          "role": "화학자, 연구원",
-          "org": "싱가포르 국립 대학, National University of Singapore Faculty of Science",
+          "role": "연구원",
+          "org": "National University of Singapore Faculty of Science",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/Young-Tae_Chang_%EC%9E%A5%EC%98%81%ED%83%9C.jpg?width=320"
         },
         {
@@ -11473,6 +11473,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q12613985",
+          "name": "임채진",
+          "category": "legal",
+          "role": "변호사",
+          "org": "",
+          "photo": ""
+        },
+        {
           "id": "wd-Q12587649",
           "name": "김석준 (1957년)",
           "category": "politics_policy",
@@ -11550,14 +11558,6 @@
           "category": "legal",
           "role": "변호사",
           "org": "유신정우회",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q12589580",
-          "name": "나성린",
-          "category": "politics_policy",
-          "role": "정치인",
-          "org": "한양대학교",
           "photo": ""
         }
       ]
@@ -18052,8 +18052,16 @@
           "id": "wd-Q11266650",
           "name": "이종원",
           "category": "science_nobel",
-          "role": "정치학자, 역사가",
-          "org": "도호쿠 대학, 릿쿄 대학",
+          "role": "대학 교수",
+          "org": "릿쿄 대학",
+          "photo": ""
+        },
+        {
+          "id": "wd-Q12612944",
+          "name": "이충영",
+          "category": "legal",
+          "role": "변호사",
+          "org": "",
           "photo": ""
         },
         {
@@ -18142,14 +18150,6 @@
           "category": "politics_policy",
           "role": "정치인",
           "org": "자유당",
-          "photo": ""
-        },
-        {
-          "id": "wd-Q24898125",
-          "name": "구연화",
-          "category": "science",
-          "role": "연구원",
-          "org": "Junshin Gakuen University",
           "photo": ""
         }
       ]
@@ -18282,8 +18282,8 @@
           "id": "wd-Q6450012",
           "name": "곽경섭",
           "category": "science_nobel",
-          "role": "학자, 전기공학자",
-          "org": "Hughes Communications, 인하대학교",
+          "role": "대학 교수",
+          "org": "인하대학교",
           "photo": ""
         },
         {
@@ -22338,7 +22338,7 @@
           "id": "wd-Q12625846",
           "name": "황선혜",
           "category": "science_nobel",
-          "role": "대학 교수, 문학자",
+          "role": "대학 교수",
           "org": "숙명여자대학교",
           "photo": ""
         },
@@ -28943,6 +28943,14 @@
           "photo": ""
         },
         {
+          "id": "wd-Q16080034",
+          "name": "강인숙",
+          "category": "science_nobel",
+          "role": "대학 교수",
+          "org": "건국대학교",
+          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B0%95%EC%9D%B8%EC%88%99_%EC%9E%91%EA%B0%80.jpg?width=320"
+        },
+        {
           "id": "wd-Q12587345",
           "name": "김명자",
           "category": "politics_policy",
@@ -29021,14 +29029,6 @@
           "role": "시인, 작가",
           "org": "성신여자대학교",
           "photo": ""
-        },
-        {
-          "id": "wd-Q16080034",
-          "name": "강인숙",
-          "category": "science_nobel",
-          "role": "문학 평론가, 대학 교수",
-          "org": "건국대학교",
-          "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EA%B0%95%EC%9D%B8%EC%88%99_%EC%9E%91%EA%B0%80.jpg?width=320"
         },
         {
           "id": "wd-Q17157525",
@@ -34296,8 +34296,8 @@
           "id": "wd-Q11487592",
           "name": "장용철",
           "category": "science",
-          "role": "학자, 연구원",
-          "org": "무로란 공업대학, 센트럴 플로리다 대학교",
+          "role": "연구원",
+          "org": "무로란 공업대학",
           "photo": ""
         },
         {
@@ -34746,7 +34746,7 @@
           "id": "wd-Q6362166",
           "name": "신강근",
           "category": "science_nobel",
-          "role": "과학자, 대학 교수",
+          "role": "대학 교수",
           "org": "미시간 대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KangShinImg.gif?width=320"
         },
@@ -41811,7 +41811,7 @@
         {
           "id": "wd-Q10559428",
           "name": "김정한",
-          "category": "science",
+          "category": "public",
           "role": "수학자",
           "org": "연세대학교",
           "photo": ""
@@ -42850,8 +42850,8 @@
           "id": "wd-Q6450012",
           "name": "곽경섭",
           "category": "science_nobel",
-          "role": "학자, 전기공학자",
-          "org": "Hughes Communications, 인하대학교",
+          "role": "대학 교수",
+          "org": "인하대학교",
           "photo": ""
         },
         {
@@ -43722,8 +43722,8 @@
           "id": "wd-Q12601620",
           "name": "석주선",
           "category": "science_nobel",
-          "role": "folklorist, 대학 교수",
-          "org": "동덕여자대학교, 단국대학교",
+          "role": "대학 교수",
+          "org": "세종대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/%EC%84%9D%EC%A3%BC%EC%84%A0_%EC%84%A0%EC%83%9D.jpg?width=320"
         },
         {
@@ -61490,8 +61490,8 @@
           "id": "wd-Q11631224",
           "name": "허만원",
           "category": "science_nobel",
-          "role": "철학자, 대학 교수",
-          "org": "리쓰메이칸 대학, 도쿄 도립 대학",
+          "role": "대학 교수",
+          "org": "도쿄 도립 대학",
           "photo": ""
         },
         {
@@ -63304,8 +63304,8 @@
           "id": "wd-Q12613065",
           "name": "이항녕",
           "category": "science_nobel",
-          "role": "대학 교수, 법학자",
-          "org": "동아대학교, 고려대학교",
+          "role": "대학 교수",
+          "org": "동아대학교",
           "photo": ""
         },
         {
@@ -79410,7 +79410,7 @@
           "id": "wd-Q10855896",
           "name": "김진의",
           "category": "science_nobel",
-          "role": "물리학자, 이론물리학자",
+          "role": "대학 교수",
           "org": "서울대학교",
           "photo": "https://commons.wikimedia.org/wiki/Special:FilePath/KimJE.JPG?width=320"
         },
