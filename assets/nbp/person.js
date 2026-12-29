@@ -127,7 +127,7 @@
     }
     return icon;
   };
-  const gl = (k, label) => `<a class="lk" href="${href.g(k)}">${lgi(k)}${esc(label)}</a>`;
+  const ql = (label) => `<a class="lk" href="people.html?q=${encodeURIComponent(label)}">${esc(label)}</a>`;   const orgLink = (name) => { const row = (B.book?.rows || []).find((x) => x.org && x.label === name); const to = row ? 'org.html?id=' + encodeURIComponent(row.org) : 'people.html?q=' + encodeURIComponent(name); return `<a class="lk" href="${to}" title="${esc(name)} 소속 인물 보기">${esc(name)}</a>`; };   const gl = (k, label) => k ? `<a class="lk" href="${href.g(k)}">${lgi(k)}<span>${esc(label)}</span></a>` : ql(label);
   const glist = (items, max = 99) => items.slice(0, max).map(([label, , , k]) => gl(k, label)).join('<i class="sep">·</i>');
   const yr = (a, b) => a ? `${a}${b ? '–' + b : '–'}` : '';
 
@@ -701,14 +701,14 @@
   const ph = B.ph;
   const party = Pj?.party || (car.party || []).slice(-1)[0];
   const occ = (car.occ || []).slice(0, 3);
-  const line = [B.k ? gl('kind:' + B.k, B.k) : '', ...((B.rt || []).map((tag) => '<b class="role-tag">' + tag + '</b>')), party ? (Pj ? gl('g:party:' + Pj.party, Pj.party) : gl(party[3], party[0])) : '', occ.length ? glist(occ) : ''].filter(Boolean).join('<i class="sep">·</i>');
+  const line = [B.k ? gl('kind:' + B.k, B.k) : '', ...((B.rt || []).map((tag) => '<a class="role-tag lk" href="people.html?q=' + encodeURIComponent(tag) + '">' + esc(tag) + '</a>')), party ? (Pj ? gl('g:party:' + Pj.party, Pj.party) : gl(party[3], party[0])) : '', occ.length ? glist(occ) : ''].filter(Boolean).join('<i class="sep">·</i>');
   const birth = B.bd ? NB.ymd(B.bd) : B.b ? B.b + '년' : '';
   const facts = [
-    birth && ['출생', birth, 'calendar'],     (B.bps?.length || B.bp) && ['출생지', [...new Set(B.bps?.length ? B.bps : [B.bp])].map((place) => gl('g:region:' + place, place)).join(' · '), 'map-pin'],     B.nat?.length && ['국적', B.nat.map((name) => esc(name)).join(' · '), 'world'],     B.aka?.length && ['별칭', B.aka.map((name) => esc(name)).join(' · '), 'id-badge'],     B.ag?.length && ['소속사', B.ag.map((name) => esc(name)).join(' · '), 'building'],     B.memof?.length && ['소속 단체', B.memof.map((name) => esc(name)).join(' · '), 'building'],     B.sportPos?.length && ['포지션', B.sportPos.map((name) => esc(name)).join(' · '), 'award'],
-    B.dd && ['사망', B.dd + '년', 'calendar'],
+    birth && ['출생', `<a class="lk" href="#s-career">${esc(birth)}</a>`, 'calendar'],     (B.bps?.length || B.bp) && ['출생지', [...new Set(B.bps?.length ? B.bps : [B.bp])].map((place) => gl('g:region:' + place, place)).join(' · '), 'map-pin'],     B.nat?.length && ['국적', B.nat.map((name) => ql(name)).join(' · '), 'world'],     B.aka?.length && ['별칭', B.aka.map((name) => ql(name)).join(' · '), 'id-badge'],     B.ag?.length && ['소속사', B.ag.map((name) => orgLink(name)).join(' · '), 'building'],     B.memof?.length && ['소속 단체', B.memof.map((name) => orgLink(name)).join(' · '), 'building'],     B.sportPos?.length && ['포지션', B.sportPos.map((name) => ql(name)).join(' · '), 'award'],
+    B.dd && ['사망', `<a class="lk" href="#s-career">${esc(B.dd + '년')}</a>`, 'calendar'],
     car.edu?.length && ['학력', glist(car.edu, 3), 'school'],
     (car.team || car.emp || car.mem || car.label) && ['소속', glist((car.team || car.emp || car.mem || car.label).slice(-3)), 'building'],
-    B.x?.military && ['병역', esc(B.x.military), 'shield'],
+    B.x?.military && ['병역', ql(B.x.military), 'shield'],
     Pj && ['국회', `제${Pj.ages.join('·')}대 · ${gl('g:region:' + Pj.district, Pj.district)}`, 'building-bank'],
   ].filter(Boolean);
   const S = B.src || {};
@@ -716,7 +716,7 @@
   const phW = ph ? Math.min(300, Math.round((ph.w || 300) / 2)) : 0;
   const head = `<section class="hero">
     <div>
-      ${B.d ? `<span class="hero-role">${ic('id-badge')}${esc(B.d)}</span>` : ''}
+      ${B.d ? `<a class="hero-role lk" href="people.html?q=${encodeURIComponent(B.d)}">${ic('id-badge')}<span>${esc(B.d)}</span></a>` : ''}
       <h1>${esc(nm)}${B.hz || B.en ? `<small>${[B.hz, B.en].filter(Boolean).map(esc).join(' · ')}</small>` : ''}</h1>
       ${line ? `<p class="hero-line">${line}</p>` : ''}
       ${facts.length ? NB.facts(facts) : ''}
@@ -751,18 +751,18 @@
   const AR = B.ar;
   const relN = new Set((B.rel || []).flatMap(r => r[0].startsWith('g:') ? (B.gp?.[r[0]] || []) : [r[0]])).size;
   const kp = [
-    AR && NB.stat('수집 보도', num(AR.c), '건', `${num(AR.pc)}개 언론사`),
-    HI.length && NB.stat('장기 기록', num(HI.length), '건', `${HI[HI.length - 1].d.slice(0, 4)}년부터`),
-    Q.length && NB.stat('본인 발언', Q.length, '건', `최근 ${NB.ymd(Q[0].d)}`),
-    (B.ev || []).length && NB.stat('생애 기록', B.ev.length, '건'),
-    relN && NB.stat('관계 인물', relN, '명'),
-    Pj?.bills?.lead_count != null && NB.stat('대표 발의', Pj.bills.lead_count, '건', `공동 발의 ${Pj.bills.co_count}건`),
+    AR && NB.stat('수집 보도', num(AR.c), '건', `${num(AR.pc)}개 언론사`, '', '#s-news'),
+    HI.length && NB.stat('장기 기록', num(HI.length), '건', `${HI[HI.length - 1].d.slice(0, 4)}년부터`, '', '#s-news'),
+    Q.length && NB.stat('본인 발언', Q.length, '건', `최근 ${NB.ymd(Q[0].d)}`, '', '#s-q'),
+    (B.ev || []).length && NB.stat('생애 기록', B.ev.length, '건', '', '', '#s-career'),
+    relN && NB.stat('관계 인물', relN, '명', '', '', '#s-rel'),
+    Pj?.bills?.lead_count != null && NB.stat('대표 발의', Pj.bills.lead_count, '건', `공동 발의 ${Pj.bills.co_count}건`, '', '#s-pol'),
     Pj?.assets?.records?.length && (() => { const A = Pj.assets.records, l = A[A.length - 1], p = A[A.length - 2]; return NB.stat('신고 재산', NB.eok1(l.total), '원', p ? `전년 대비 <span class="${l.total < p.total ? 'neg' : 'pos'}">${NB.eok1(l.total - p.total)}</span>` : `${l.year}년`); })(),
   ].filter(Boolean).slice(0, 6);
   const top = head + (eras.length >= 2 ? `<section class="eras">${NB.era(eras)}</section>` : '') + (kp.length > 1 ? `<section class="sec"><div class="kpis" style="--kpi-n:${kp.length}">${kp.join('')}</div></section>` : '');
 
   const SEC = [];
-  const add = (sid, title, icon, count, body, opt = {}) => SEC.push({ id: sid, title, icon, count, html: `<section class="sec ${opt.cls || ''}" id="${sid}">${NB.sh(title, { icon, count, aside: opt.aside })}${body}</section>` });
+  const add = (sid, title, icon, count, body, opt = {}) => SEC.push({ id: sid, title, icon, count, html: `<section class="sec ${opt.cls || ''}" id="${sid}">${NB.sh(title, { icon, count, aside: opt.aside, href: '#' + sid })}${body}</section>` });
 
   /* ── 사진으로 본 변화(연도가 있는 사진 2장 이상) ── */
   if ((B.pt || []).length >= 2) add('s-ph', '사진으로 본 변화', 'photo', B.pt.length + '장', NB.ptl(B.pt.map(([y, u, w, h, src, lic, by]) => ({ y, u, w, h, src, cap: [by, lic].filter(Boolean).join(' · ') }))));
