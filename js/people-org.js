@@ -9,6 +9,8 @@ const TYPE_LABEL = {
   school: '학교', sports: '스포츠단체', law: '법무법인', hospital: '병원', group: '단체'
 };
 const EVENT_LABEL = { name: '사명·상호 변경', ceo: '대표 변경', logo: '로고 변경' };
+const ASSET_BASE = 'https://pyw31337.github.io/asset/';
+const ASSET_SYMBOL = /^[0-9A-Z]{6}\.(KS|KQ)$/;  // 국내 상장 종목 키 (예 005930.KS · 032800.KQ)
 
 function period(row) {
   const years = [row.start, row.end].filter(Boolean);
@@ -16,11 +18,14 @@ function period(row) {
   return years[0] + (row.end ? '–' + row.end : row.current ? '–현재' : '–');
 }
 
-function addFact(dl, label, value, href) {
+function addFact(dl, label, value, href, blank) {
   if (!value) return;
   const dd = element('dd');
-  if (href) dd.append(link(value, href, 'inline-link'));
-  else dd.textContent = value;
+  if (href) {
+    const a = link(value, href, 'inline-link');
+    if (blank) { a.target = '_blank'; a.rel = 'noopener'; }
+    dd.append(a);
+  } else dd.textContent = value;
   dl.append(element('dt', label), dd);
 }
 
@@ -36,6 +41,9 @@ function facts(org) {
   addFact(dl, '모기업', parents.join(', '));
   addFact(dl, '상장', [org.stock_code && `종목코드 ${org.stock_code}`, info.stock, info.listed].filter(Boolean).join(' · '),
     org.stock_code ? 'https://dart.fss.or.kr/dsae001/main.do?autoSearch=true&textCrpNm=' + encodeURIComponent(org.name) : '');
+  if (ASSET_SYMBOL.test(org.asset_symbol || '')) {
+    addFact(dl, '주가·시세', '렛츠에셋에서 시세 보기 ↗', ASSET_BASE + '#/s/' + encodeURIComponent(org.asset_symbol), true);
+  }
   if (info.website && /^https?:\/\//.test(info.website)) addFact(dl, '웹사이트', info.website.replace(/^https?:\/\//, '').replace(/\/$/, ''), info.website);
   return dl.children.length ? dl : null;
 }

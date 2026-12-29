@@ -8,6 +8,8 @@
   스포츠단체·법무법인·단체로 분류한다.
 * DART 상장법인 명단(`data/evidence/dart_corp_codes.json`)과 이름이 맞으면 종목코드·고유번호를 붙인다.
   (DART 정보는 '연계'이고, 없는 이력은 만들지 않는다.)
+* 종목코드가 렛츠에셋 국내 상장 종목 표(`data/evidence/asset_stock_symbols.json`)에 있으면
+  `asset_symbol`(예 `005930.KS`)을 붙인다 — org.html이 렛츠에셋 종목 화면으로 되돌아가는 링크를 만든다.
 
 저장
   data/orgs/candidates.json  {"schema":1,"orgs":[{id,name,type,type_kr,count}]}  ← 위키백과 조직 문서 수집 대상
@@ -23,6 +25,8 @@ import heapq
 import json
 import re
 from pathlib import Path
+
+import sync_asset_symbols as asset_symbols
 
 ORG_STOP = {
     "무소속", "없음", "미상", "기타", "기타 소속", "개인", "프리랜서", "해당 없음", "전국",
@@ -226,6 +230,9 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
     dart = json.loads(dart_path.read_text(encoding="utf-8")).get("corps", []) if dart_path.exists() else []
     dart_by_name = {clean_name(c.get("name", "")): c for c in dart if c.get("name")}
     orgs, links = collect(profiles, set(dart_by_name))
+    # 렛츠에셋 국내 상장 종목 키(005930 → 005930.KS / KOSDAQ → .KQ) — 같은 종목코드일 때만 org → 종목 링크
+    symbols = asset_symbols.load(data_dir / "evidence" / "asset_stock_symbols.json")
+    asset_links = 0
 
     index = []
     counts = {}
@@ -258,6 +265,10 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
         }
         if corp:
             record["stock_code"] = corp.get("stock_code", "")
+        symbol = symbols.get(record.get("stock_code") or "")
+        if symbol:
+            record["asset_symbol"] = symbol
+            asset_links += 1
         emit = json.dumps(record, ensure_ascii=False, separators=(",", ":"))
         (output_dir / "data" / "orgs" / f"{org['id']}.json").parent.mkdir(parents=True, exist_ok=True)
         (output_dir / "data" / "orgs" / f"{org['id']}.json").write_text(emit + "\n", encoding="utf-8")
@@ -299,6 +310,7 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
             person["org_links"] = own
             attached += 1
     return {"orgs": len(index), "types": counts, "people_linked": attached,
+            "asset_links": asset_links,
             "with_wiki": sum(1 for o in orgs if o["id"] in existing_pages)}
 
 
