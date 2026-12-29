@@ -579,11 +579,14 @@ def verify(root):
     for row in org_index["orgs"]:
         path = f"data/orgs/{row['id']}.json"
         expected.add(path)
-        check(row["id"] not in seen_orgs and row["count"] >= 1, f"Duplicate or empty org: {row['id']}")
-        seen_orgs.add(row["id"])
         org = read(path)
         check(org["id"] == row["id"] and org["name"] == row["name"], f"Org index/detail mismatch: {row['id']}")
-        check(org["member_count"] >= len(org["members"]) > 0, f"Org has no members: {row['id']}")
+        # DART 상장법인 씨앗 조직은 소속 인물 없이 종목코드로만 선다 — 나머지 조직은 인물이 있어야 한다.
+        listed = org.get("type") == "company" and bool(org.get("stock_code")) and bool((org.get("dart") or {}).get("stock_code"))
+        check(row["id"] not in seen_orgs and (row["count"] >= 1 or listed), f"Duplicate or empty org: {row['id']}")
+        seen_orgs.add(row["id"])
+        check(org["member_count"] >= len(org["members"]) and (len(org["members"]) > 0 or listed),
+              f"Org has no members: {row['id']}")
         for member in org["members"]:
             check(member["id"] in profiles, f"Org member is not published: {row['id']} -> {member.get('id')}")
 

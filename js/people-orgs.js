@@ -21,7 +21,8 @@ function matches(org) {
   if (state.type && org.type !== state.type) return false;
   if (!state.q) return true;
   const needle = squash(state.q);
-  return squash(org.name).includes(needle) || squash(org.summary || '').includes(needle)
+  return squash(org.name).includes(needle) || squash(org.aka || '').includes(needle)
+    || squash(org.summary || '').includes(needle)
     || String(org.stock_code || '').includes(needle);
 }
 
@@ -97,7 +98,7 @@ function renderList() {
   rollTo(byId('org-count'), (data.total || 0).toLocaleString('ko-KR'));
   byId('org-note').textContent = state.q || state.type
     ? `${rows.length.toLocaleString('ko-KR')}곳이 조건에 맞습니다 · 전체 ${(data.total || 0).toLocaleString('ko-KR')}곳`
-    : `소속 인물 기록이 있는 ${(data.total || 0).toLocaleString('ko-KR')}곳 · 인물 수가 많은 순`;
+    : `전체 ${(data.total || 0).toLocaleString('ko-KR')}곳 · 소속 인물 수가 많은 순`;
   const more = byId('org-more');
   more.hidden = rows.length <= shown.length;
   more.textContent = `더 보기 (${Math.min(PAGE, rows.length - shown.length)}곳)`;
