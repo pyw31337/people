@@ -239,7 +239,7 @@ def verify(root):
                 "favicon.ico", "favicon.svg", "apple-touch-icon-180.png",
                 "assets/curie.webp", "assets/einstein.webp", "assets/shakespeare.webp",
                 "css/lets-design-system.css", "css/people.css", "css/mobile-320-p1p2.css", "js/people-common.js", "js/people-atlas.js",
-                "js/people-home.js", "js/people-search.js", "js/people-profile.js",
+                "js/people-format.js", "js/people-home.js", "js/people-search.js", "js/people-profile.js",
                 "css/people-mnav.css", "js/people-mnav.js", "js/people-me-ext.js",
                 "data/site.json", "data/facets.json", "data/browse.json", "data/taste_pool.json", "data/search/meta.json",
                 "data/observability/latest.json", "data/people_clusters.json", "data/people_groups.json",

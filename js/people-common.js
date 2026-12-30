@@ -1,3 +1,5 @@
+import { UNKNOWN_NAME, displayName, personRole } from './people-format.js';
+
 export function element(tag, value, className) {
   const node = document.createElement(tag);
   if (value != null) node.textContent = value;
@@ -419,7 +421,8 @@ export function toggleWatch(person) {
   const index = rows.findIndex((row) => row.id === person.id);
   if (index >= 0) rows.splice(index, 1);
   else rows.unshift({
-    id: person.id, name: person.name, note: person.description || person.category_kr || '',
+    id: person.id, name: displayName(person.name, person.aliases) || UNKNOWN_NAME,
+    note: personRole(person.description, person.primary_role, person.occupations) || person.category_kr || '',
     photo: person.photo || person.photo_url || ''
   });
   try {

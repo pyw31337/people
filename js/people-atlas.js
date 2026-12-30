@@ -1,6 +1,7 @@
 import {
   element, directoryURL, evidenceBlock, evidenceFor, heartFor, icon, link, monogram, openWorkDialog, readWatch, searchURL, toggleWatch
 } from './people-common.js';
+import { UNKNOWN_NAME, displayName, formatList } from './people-format.js';
 
 /* Relation types follow the LDS people ontology words. */
 export const TYPES = {
@@ -53,7 +54,7 @@ export function relationsOf(person) {
       nodes.push({ key: type + ':' + label, type, label, sub, ...extra });
     }
   };
-  if (person.primary_org) add('career', person.primary_org, person.primary_role || '소속', { field: 'primary_org' });
+  if (person.primary_org) add('career', person.primary_org, formatList(person.primary_role) || '소속', { field: 'primary_org' });
   const grouped = new Set((person.groups || []).filter(([kind]) => kind === 'award').map(([, label]) => label));
   for (const award of (person.awards || []).slice(0, 4)) if (!grouped.has(award)) add('career', award, '수상', { field: 'awards' });
   for (const school of (person.educations || []).slice(0, 6)) add(schoolLevel(school), school, '같은 학교 기록', { field: 'educations' });
@@ -139,9 +140,10 @@ export function renderAtlas(root, person, state, onSelect) {
   };
 
   const center = element('button', null, 'center-node');
+  const pnm = displayName(person.name, person.aliases) || UNKNOWN_NAME;
   center.type = 'button';
   center.setAttribute('aria-pressed', String(!state.selected));
-  center.setAttribute('aria-label', person.name + ' 중심으로');
+  center.setAttribute('aria-label', pnm + ' 중심으로');
   const ring = element('span', null, 'ring');
   if (person.photo_url) {
     const img = element('img');
@@ -154,7 +156,7 @@ export function renderAtlas(root, person, state, onSelect) {
   } else {
     ring.append(element('span', monogram(person.name)));
   }
-  center.append(ring, element('b', person.name), element('span', [person.category_kr, (person.birth_places || [])[0]].filter(Boolean).join(' · ')));
+  center.append(ring, element('b', pnm), element('span', [person.category_kr, (person.birth_places || [])[0]].filter(Boolean).join(' · ')));
   center.addEventListener('click', () => onSelect(''));
   canvas.append(center);
 
@@ -176,7 +178,8 @@ export function renderDetail(container, person, node, onWatch) {
     const mark = element('span', null, 'k');
     mark.append(monogram(person.name));
     const copy = element('span', null, 'txtb');
-    copy.append(element('b', person.name), element('span', [person.category_kr, relationSummary(person)].filter(Boolean).join(' · ')));
+    const pnm = displayName(person.name, person.aliases) || UNKNOWN_NAME;
+    copy.append(element('b', pnm), element('span', [person.category_kr, relationSummary(person)].filter(Boolean).join(' · ')));
     head.append(mark, copy);
     const watched = readWatch().some((row) => row.id === person.id);
     const watch = element('button', null, 'go');

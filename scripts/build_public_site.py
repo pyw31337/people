@@ -1989,11 +1989,81 @@ def write_exact_search(output, shards):
     for rows in shards.values():
         for row in rows:
             names = {search_text(name) for name in [row[1], *row[3]]}
-            compact = [*row[:13], [], "", row[15]]
+            # 직업·역할(JOBS·POSITION)은 남긴다: 영문 위키 설명 인물의 한국어 역할 대체 표시에 쓴다.
+            compact = [*row[:13], row[13], row[14], row[15]]
             for name in names:
                 tables[int(exact_bucket(name), 16)][name].append(compact)
     for number, table in enumerate(tables):
         emit(output, f"data/search/exact/{number:02x}.json", table)
+
+
+# ── 표시 계층 정제 (pyw31337/lets docs/DATA_DISPLAY_STANDARD.md — js/people-format.js 와 같은 규칙) ──
+# 헤더 검색(search-index.json)은 lets SDK 가 그대로 그리므로, 이름·설명을 여기서 정제한다.
+# 원본 프로필 행은 바꾸지 않는다.
+DISPLAY_UNKNOWN_NAME = "이름 미확인"
+DISPLAY_ID_COLON = re.compile(r"^[A-Za-z]{2,6}:\S+$")
+DISPLAY_ID_CODE = re.compile(r"^(?=.*\d)(?=.*[A-Z])[A-Z0-9]{6,12}$")
+DISPLAY_ID_DIGITS = re.compile(r"^\d{5,}$")
+DISPLAY_ID_QID = re.compile(r"^(?:wd:)?Q\d+$")
+DISPLAY_NAME_ALIAS = re.compile(r"^(?:[가-힣]{2,5}|[가-힣]{1,5}(?:[ ·][가-힣]{1,5}){1,2})$")
+DISPLAY_NAME_HINT = re.compile(
+    r"(?:의원|대표|교수|박사|작가|배우|가수|감독|선수|변호사|판사|검사|기자|연구원|활동가|정치인|공무원|장관|시장|군수|구청장|도지사|"
+    r"회장|사장|이사|위원|총리|대통령|프로듀서|작곡가|성우|모델|화가|디자이너|건축가|교사|목사|신부|의사|약사|간호사|학자|과학자|"
+    r"코치|연출가|기획자|개발자|엔지니어|성악가|무용가|사진작가|요리사|작사가|편곡가|아나운서|리포터|해설위원|번역가|통역사|"
+    r"변리사|회계사|세무사|정당인|사무총장|원내대표)$")
+DISPLAY_LIST_SEP = re.compile(r"\s*[,;|]\s*|\s*[\r\n]+\s*|\s+[\/·]\s+")
+DISPLAY_MISSING = {"", "-", "–", "—", "−", ".", "/", "없음", "미상", "미확인", "정보없음", "정보 없음",
+                   "n/a", "na", "null", "undefined", "none", "알수없음", "알 수 없음", "?", "??", "unknown", "확인 불가", "확인 필요"}
+
+
+def display_is_id_name(value) -> bool:
+    text = clean(value)
+    if not text:
+        return False
+    return bool(DISPLAY_ID_COLON.match(text) or DISPLAY_ID_CODE.match(text) or DISPLAY_ID_DIGITS.match(text)
+                or DISPLAY_ID_QID.match(text) or text.endswith((":", "/")))
+
+
+def display_person_name(name, aliases=(), exclude=()) -> str:
+    """이름 자리 표시값. 내부 ID 면 대체 한국어 이름(별칭)이 있을 때만 쓰고, 없으면 빈 값."""
+    text = clean(name)
+    if text and not display_is_id_name(text) and not dv.is_blocked_name(text) and text.lower() not in DISPLAY_MISSING:
+        return text
+    excluded = {clean(word).lower() for word in (exclude or ()) if clean(word)}
+    for raw in aliases or ():
+        alias = clean(raw)
+        if not alias or alias == text or display_is_id_name(alias) or dv.is_blocked_name(alias):
+            continue
+        if DISPLAY_NAME_ALIAS.match(alias) and not DISPLAY_NAME_HINT.search(alias) and alias.lower() not in excluded:
+            return alias
+    return ""
+
+
+def display_format_list(value, korean_only=False, max_items=0) -> str:
+    """목록 구분자 `,` `;` `|` 와 공백 낀 `/` `·` 를 ` · ` 하나로 (낱말 안 · 와 / 는 보존)."""
+    source = value if isinstance(value, list) else [value]
+    items, seen = [], set()
+    for item in source:
+        for part in DISPLAY_LIST_SEP.split(str(item or "")):
+            text = clean(part)
+            if not text or text.lower() in DISPLAY_MISSING or text in seen:
+                continue
+            if korean_only and not re.search(r"[가-힣]", text):
+                continue
+            seen.add(text)
+            items.append(text)
+    if max_items and len(items) > max_items:
+        items = items[:max_items] + [f"외 {len(items) - max_items}개"]
+    return " · ".join(items)
+
+
+def display_role(description, primary_role="", occupations=()) -> str:
+    """한국어 소개 우선, 영문 설명이면 한국어 직업·역할로 대체, 그것도 없으면 빈 값."""
+    desc = clean(description)
+    if desc and re.search(r"[가-힣]", desc):
+        return desc
+    return display_format_list(primary_role, korean_only=True, max_items=3) or display_format_list(
+        list(occupations or ()), korean_only=True, max_items=3)
 
 
 def write_header_search_index(output, shards):
@@ -2007,10 +2077,11 @@ def write_header_search_index(output, shards):
     items = []
     for rows in shards.values():
         for row in rows:
-            description = " · ".join(part for part in (row[4], row[6]) if part)
+            role = display_role(row[4], row[14], row[13])
+            description = " · ".join(part for part in (role, row[6]) if part)
             keywords = " ".join(part for part in [row[2], *row[3]] if part)
             items.append({
-                "t": row[1],
+                "t": display_person_name(row[1], row[3], row[13]) or DISPLAY_UNKNOWN_NAME,
                 "u": "person.html?id=" + row[0],
                 "d": description,
                 "k": keywords,
@@ -3857,7 +3928,7 @@ def build(output, commit, spotlight=True, quick=False):
     for name in ("lets-design-system.css", "people.css", "mobile-320-p1p2.css", "people-crime.css", "people-explore.css", "people-mnav.css", "people-home-v3.css", "people-menus.css"):
         shutil.copyfile(ROOT / "css" / name, output / "css" / name)
     (output / "js").mkdir(exist_ok=True)
-    for name in ("people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-work.js",
+    for name in ("people-format.js", "people-common.js", "people-atlas.js", "people-home.js", "people-search.js", "people-profile.js", "people-work.js",
                  "people-today.js", "people-relations.js", "people-capital.js", "people-news.js", "people-nbp.js", "people-orgs.js", "people-org.js", "people-taste.js", "mobile-320-p1p2.js", "people-mnav.js", "people-politics.js", "people-crime.js", "people-case.js", "people-explore.js", "people-weave.js", "people-stories.js", "people-lead.js", "people-hero-wall.js", "people-film.js", "people-chronicle.js", "people-me-ext.js"):
         text = (ROOT / "js" / name).read_text(encoding="utf-8")
         text = re.sub(r"(from |import\()'(\./[\w.-]+\.js)'", lambda m: f"{m.group(1)}'{m.group(2)}?v={version}'", text)

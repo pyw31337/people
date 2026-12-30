@@ -1,6 +1,7 @@
 /* 홈 상단 인물 벽: 최근 28일 뉴스보드 보도에 이름이 오른 사람(data/hero_wall.json, scripts/build_trending_people.py가 센 값) 가운데
    방문마다 무작위로 골라 masonry로 깐다. 숫자 타일은 사이트에 실제로 있는 값만 쓴다(RULE #75). 사진은 프로필의 photo_url 그대로. */
 import { getJSON, loadSite, profileURL, rollNumbers } from './people-common.js';
+import { UNKNOWN_NAME, displayName, personRole } from './people-format.js';
 
 const SHAPES = ['tall', 'sq', 'short', 'tall', 'arch', 'sq', 'tall', 'short'];
 const CAT = { politics: '정치·행정', business: '기업·경제', legal: '법조·사법', culture: '문화·예술', sports: '스포츠', science: '학술·연구', medical: '의료·보건', public: '사회·공공' };
@@ -20,7 +21,9 @@ function personCard(p, shape) {
   const a = document.createElement('a');
   a.className = 'hw-card hw-' + shape;
   a.href = profileURL(p.id);
-  a.setAttribute('aria-label', `${p.name} ${p.role || ''}`.trim());
+  const nm = displayName(p.name, p.aliases) || UNKNOWN_NAME;
+  const roleText = personRole(p.role, p.primary_role, p.occ, { max: 3 }) || p.category_kr || '';
+  a.setAttribute('aria-label', `${nm} ${roleText}`.trim());
   const img = new Image();
   img.alt = '';
   img.loading = 'lazy';
@@ -33,9 +36,9 @@ function personCard(p, shape) {
   const cap = document.createElement('span');
   cap.className = 'hw-cap';
   const name = document.createElement('b');
-  name.textContent = p.name;
+  name.textContent = nm;
   const role = document.createElement('span');
-  role.textContent = p.role || p.category_kr || '';
+  role.textContent = roleText;
   const why = document.createElement('i');
   why.textContent = p.why ? '“' + p.why + '”' : '';
   const chip = document.createElement('em');
