@@ -1,7 +1,7 @@
 /* 메뉴 화면의 첫머리 — 화면마다 다른 모양으로 사람과 관계를 먼저 보여 준다.
    자료는 data/menus.json 하나(scripts/menu_pages.py). 숫자와 문장은 받은 그대로 쓴다.
    얼굴이 여럿인 묶음은 열 때마다 다른 사람이 앞에 나온다. */
-import { element, getJSON, link } from './people-common.js';
+import { element, getJSON, link, monogram } from './people-common.js';
 import { exploreURL, num } from './people-weave.js';
 import { group, person, photo, rotate } from './people-stories.js';
 
@@ -23,6 +23,26 @@ const titled = (text, href, count) => {
   const h = element('h3');
   h.append(href ? link(text, href) : text);
   if (count) h.append(element('span', count, 'num'));
+  return h;
+};
+/* 기업·단체 머리 — 조직은 항상 심볼 + 이름(LDS §18) */
+const orgTitled = (org, href) => {
+  const h = element('h3');
+  const a = link(null, href);
+  const mark = element('span', null, 'org-sym org-sym--lg');
+  mark.setAttribute('aria-hidden', 'true');
+  mark.append(element('span', monogram(org.name), 'ini'));
+  if (org.logo) {
+    const img = element('img');
+    img.src = org.logo;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.addEventListener('error', () => img.remove(), { once: true });
+    mark.append(img);
+  }
+  a.append(mark, document.createTextNode(org.name));
+  h.append(a, element('span', num(org.count) + '명', 'num'));
   return h;
 };
 function quote(row) {
@@ -99,7 +119,7 @@ export const LEAD = {
     rows.forEach((org, i) => {
       const box = element('article', null, 'mn-org');
       const [lead, ...rest] = turn(org.people, i);
-      box.append(titled(org.name, 'org.html?' + new URLSearchParams({ id: org.id }), num(org.count) + '명'),
+      box.append(orgTitled(org, 'org.html?' + new URLSearchParams({ id: org.id })),
         group('mn-row', person(lead, i % 2 ? 'z3' : 'z2', i < 2), ...rest.slice(0, i % 2 ? 3 : 2).map((p) => person(p, 'z4'))));
       grid.append(box);
     });

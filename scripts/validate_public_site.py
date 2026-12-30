@@ -571,6 +571,12 @@ def verify(root):
     check(org_index["schema"] == 1 and org_index["total"] == len(org_index["orgs"]), "Invalid org index")
     expected.add("data/orgs/index.json")
     expected.add("data/orgs/hits.json")
+    expected.add("data/orgs/logos.json")
+    org_logo_files = {path for path in public if path.startswith("assets/org-logos/")}
+    check(all(re.fullmatch(r"assets/org-logos/[0-9a-f]{12}\.(webp|svg)", path) for path in org_logo_files),
+          "Unexpected org logo files")
+    expected.update(org_logo_files)
+    collected_logos = read("data/orgs/logos.json").get("logos") or {}
     hits = read("data/orgs/hits.json")
     check(len(hits["orgs"]) == org_index["total"], "Org search index and directory differ")
     index_ids = {row["id"] for row in org_index["orgs"]}
@@ -589,6 +595,12 @@ def verify(root):
               f"Org has no members: {row['id']}")
         for member in org["members"]:
             check(member["id"] in profiles, f"Org member is not published: {row['id']} -> {member.get('id')}")
+        # 조직 로고는 수집해 저장한 파일이거나 위키백과 문서 그림이어야 한다(빈 파일·없는 파일 0건).
+        logo = org.get("logo") or ""
+        if logo.startswith("assets/org-logos/"):
+            check(logo in public, f"Org logo file is missing: {row['id']} -> {logo}")
+        check((collected_logos.get(row["id"]) or "") == logo or not logo or logo.startswith("http"),
+              f"Org index logo disagrees with detail: {row['id']}")
 
     # 뉴스보드 인물 묶음의 자체 사본(scripts/collect_newsboard_bundle.py): 조각 번호 규칙을 지킨 파일만 허용한다.
     nbp = {path for path in public if path.startswith("data/nbp/")}

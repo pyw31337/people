@@ -1327,9 +1327,11 @@ body { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-
 .org-empty { padding: 24px 0 8px; }
 .org-back { display: inline-block; margin-bottom: 18px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .org-back:hover { color: var(--ink); }
-.org-hero { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 24px; align-items: start; padding: 8px 0 28px; border-bottom: 1px solid var(--rule); }
+.org-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; padding: 8px 0 28px; border-bottom: 1px solid var(--rule); }
 .org-mark { position: relative; width: 96px; height: 96px; border-radius: var(--lds-r-lg, 16px); background: var(--paper); display: grid; place-items: center; overflow: hidden; }
+.org-mark--wide { width: min(260px, 42vw); }
 .org-mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background:var(--lds-surface-1); padding: 12px; }
+.org-mark--wide img { padding: 10px 12px; }
 .org-mark .ini { font-size: 30px; font-weight: 800; color: var(--ink-2); }
 .org-title { font-size: clamp(32px, 5vw, 58px); font-weight: 800; letter-spacing: -.045em; line-height: 1.02; margin: 2px 0 8px; overflow-wrap: anywhere; }
 .org-alias { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
@@ -1350,11 +1352,24 @@ body { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-
 .org-tag { display: inline-block; font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 2px; }
 .org-event p { margin: 0; font-size: var(--lds-fs-sm, 13px); line-height: 1.65; color: var(--ink-2); overflow-wrap: anywhere; }
 .org-people { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
-.org-person { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-top: 1px solid var(--line-2); align-items: baseline; }
+.org-person { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid var(--line-2); align-items: center; }
+.org-who { min-width: 0; }
+.org-who-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.org-avatar { --av: 40px; }
 .org-period { font-size: 12px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
-.org-person-name { font-size: var(--lds-fs-body, 15px); font-weight: 800; color: var(--ink); }
+.org-person-name { min-width: 0; font-size: var(--lds-fs-body, 15px); font-weight: 800; color: var(--ink); }
 .org-person-name:hover { color: var(--accent); }
-.org-role { display: block; font-size: 12px; color: var(--muted); margin-top: 1px; }
+.org-role { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; padding-left: 50px; }
+/* 조직 심볼 + 이름(LDS §18) — 말 속 조직 링크·메뉴 머리에 쓰는 작은 심볼 */
+.org-sym { position: relative; flex: none; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; overflow: hidden; background: var(--lds-surface-1, #f2f4f7); color: var(--ink-2); vertical-align: -3px; }
+.org-sym img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 1px; }
+.org-sym .ini { font-size: 12px; font-weight: 800; line-height: 1; }
+.org-sym--lg { width: 34px; height: 34px; border-radius: 7px; vertical-align: middle; }
+.org-sym--lg img { padding: 3px; }
+.org-sym--lg .ini { font-size: 16px; }
+.org-hit-mark { position: relative; flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 5px; overflow: hidden; background: var(--lds-surface-1); }
+.org-hit-mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: #fff; padding: 1px; }
+.org-hit-mark .ini { font-size: 12px; font-weight: 800; line-height: 1; color: var(--ink-2); }
 .org-sources { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .org-sources a { font-size: var(--lds-fs-sm, 13px); }
 .src-note { margin-top: 16px; font-size: 12px; line-height: 1.6; color: var(--faint); }
@@ -1367,8 +1382,9 @@ body { padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-
 @media (max-width: 760px) {
   .org-row { grid-template-columns: 48px minmax(0, 1fr); gap: 12px; }
   .org-logo { width: 48px; height: 48px; }
-  .org-hero { grid-template-columns: 72px minmax(0, 1fr); gap: 16px; }
+  .org-hero { grid-template-columns: auto minmax(0, 1fr); gap: 16px; }
   .org-mark { width: 72px; height: 72px; }
+  .org-mark--wide { width: min(168px, 40vw); }
   .org-people { grid-template-columns: minmax(0, 1fr); }
   .org-facts { grid-template-columns: 88px minmax(0, 1fr); }
 }

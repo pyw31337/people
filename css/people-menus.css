@@ -6,6 +6,9 @@
 .mn-hd p { margin: 0; font-size: 15px; color: var(--c-ink-3); }
 .mn h3 { display: flex; gap: 10px; align-items: baseline; margin: 0 0 16px; font-size: 22px; font-weight: 800; line-height: 1.3; letter-spacing: -.04em; }
 .mn h3 a { min-width: 0; color: inherit; text-decoration: none; } .mn h3 a:hover { color: var(--c-accent); }
+/* 기업·단체 머리: 심볼 + 이름을 한 덩어리로 */
+.mn-org h3 a { display: inline-flex; align-items: center; gap: 10px; }
+.mn-org h3 a .org-sym { line-height: 1; }
 .mn h3 span { flex: none; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--c-ink-3); }
 .mn-q { display: block; margin-bottom: 4px; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--c-ink-1); text-decoration: none; } .mn-q:hover { color: var(--c-accent); }
 .mn-fs { display: grid; gap: 14px; align-content: start; min-width: 0; }
