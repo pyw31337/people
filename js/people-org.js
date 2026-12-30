@@ -1,5 +1,5 @@
 /* 기업·단체 상세 — 소속 인물 타임라인과 사명·대표 변천(위키백과·DART 연계). */
-import { bindPullDoc, element, getJSON, link, monogram, profileURL, skel } from './people-common.js';
+import { avatar, bindPullDoc, element, getJSON, hydrateAvatars, link, monogram, profileURL, skel } from './people-common.js';
 
 const app = document.getElementById('org-app');
 const params = new URLSearchParams(location.search);
@@ -50,13 +50,14 @@ function facts(org) {
 
 function hero(org) {
   const box = element('header', null, 'org-hero');
-  const mark = element('div', null, 'org-mark');
+  const mark = element('div', null, 'org-mark' + (org.logo_wide ? ' org-mark--wide' : ''));
   mark.append(element('span', monogram(org.name), 'ini'));
   if (org.logo) {
     const img = element('img');
     img.src = org.logo;
-    img.alt = org.name + ' 로고';
+    img.alt = '';                       // LDS §18 — 심볼은 장식, 이름은 제목이 전달한다
     img.loading = 'eager';
+    img.decoding = 'async';
     img.addEventListener('error', () => img.remove(), { once: true });
     mark.append(img);
   }
@@ -125,12 +126,17 @@ function people(org) {
     const li = element('li', null, 'org-person');
     li.append(element('span', period(row), 'org-period num'));
     const who = element('div', null, 'org-who');
-    who.append(link(row.name, profileURL(row.id), 'org-person-name'));
+    const head = element('div', null, 'org-who-head');
+    /* 소속 인물은 항상 사진 + 이름(사진이 없으면 이름 첫 글자 배지) — 사진 색인으로 빈 사진도 채운다 */
+    head.append(avatar(row.name, row.photo || '', 'avatar org-avatar', row.id));
+    head.append(link(row.name, profileURL(row.id), 'org-person-name'));
+    who.append(head);
     if (row.role) who.append(element('span', row.role, 'org-role'));
     li.append(who);
     list.append(li);
   }
   section.append(list);
+  hydrateAvatars(list);
   if (org.truncated) {
     section.append(element('p', `지명도 순으로 ${org.members.length}명을 먼저 보여 줍니다. 전체 ${org.member_count.toLocaleString('ko-KR')}명이 기록되어 있습니다.`, 'quiet'));
   }

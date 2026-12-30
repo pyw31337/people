@@ -552,7 +552,19 @@ async function renderOrgHits() {
   fragment.append(element('p', '기업·단체', 'org-hits-head'));
   for (const org of hits) {
     const a = link(null, 'org.html?' + new URLSearchParams({ id: org[0] }), 'org-hit');
-    a.append(document.createTextNode(org[1]),
+    const mark = element('span', null, 'org-hit-mark');
+    mark.setAttribute('aria-hidden', 'true');
+    mark.append(element('span', monogram(org[1]), 'ini'));
+    if (org[4]) {
+      const img = element('img');
+      img.src = org[4];
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.addEventListener('error', () => img.remove(), { once: true });
+      mark.append(img);
+    }
+    a.append(mark, document.createTextNode(org[1]),
       element('small', [org[2], org[3] ? org[3] + '명' : ''].filter(Boolean).join(' · ')));
     fragment.append(a);
   }

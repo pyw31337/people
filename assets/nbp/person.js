@@ -141,7 +141,7 @@
     }
     return icon;
   };
-  const ql = (label) => `<a class="lk" href="people.html?q=${encodeURIComponent(label)}">${esc(label)}</a>`;   const orgLink = (name) => { const row = (B.book?.rows || []).find((x) => x.org && x.label === name); const to = row ? 'org.html?id=' + encodeURIComponent(row.org) : 'people.html?q=' + encodeURIComponent(name); return `<a class="lk" href="${to}" title="${esc(name)} 소속 인물 보기">${esc(name)}</a>`; };   const gl = (k, label) => k ? `<a class="lk" href="${href.g(k)}">${lgi(k)}<span>${esc(label)}</span></a>` : ql(label);
+  const ql = (label) => `<a class="lk" href="people.html?q=${encodeURIComponent(label)}">${esc(label)}</a>`;   const orgLink = (name) => { const row = (B.book?.rows || []).find((x) => x.org && x.label === name); const to = row ? 'org.html?id=' + encodeURIComponent(row.org) : 'people.html?q=' + encodeURIComponent(name); const sym = row ? `<span class="org-sym" data-org-sym="${esc(row.org)}" aria-hidden="true">${esc(name.charAt(0))}</span>` : ''; return `<a class="lk" href="${to}" title="${esc(name)} 소속 인물 보기">${sym}${esc(name)}</a>`; };   const gl = (k, label) => k ? `<a class="lk" href="${href.g(k)}">${lgi(k)}<span>${esc(label)}</span></a>` : ql(label);
   const glist = (items, max = 99) => items.slice(0, max).map(([label, , , k]) => gl(k, label)).join('<i class="sep">·</i>');
   const yr = (a, b) => a ? `${a}${b ? '–' + b : '–'}` : '';
 
@@ -1506,6 +1506,45 @@
         }
       }));
     } catch (e) { /* 색인이 없으면 기본 아이콘 유지 */ }
+  })();
+  /* 조직 이름 옆 심볼 — data/orgs/logos.json(수집한 로고 경로)을 한 번만 읽어 채운다(LDS §18) */
+  (async () => {
+    try {
+      const scan = (root) => root.querySelectorAll('a[href^="org.html?id="]:not([data-org-sym-done])').forEach((a) => {
+        a.dataset.orgSymDone = '1';
+        if (a.querySelector('.org-sym')) return;   // orgLink 이 이미 심볼 자리를 넣은 링크
+        const m = (a.getAttribute('href') || '').match(/[?&]id=([^&]+)/);
+        if (!m) return;
+        const id = decodeURIComponent(m[1]);
+        const sp = document.createElement('span');
+        sp.className = 'org-sym'; sp.dataset.orgSym = id; sp.setAttribute('aria-hidden', 'true');
+        sp.textContent = (a.textContent || '').trim().charAt(0) || '·';
+        a.insertBefore(sp, a.firstChild);
+      });
+      scan(document);
+      if (!document.querySelector('.org-sym[data-org-sym]')) return;
+      const data = await NB.load(new URL('data/orgs/logos.json', document.baseURI).href).catch(() => null);
+      const logos = (data && data.logos) || {};
+      const paint = (root) => root.querySelectorAll('.org-sym[data-org-sym]:not([data-org-done])').forEach((sp) => {
+        const file = logos[sp.dataset.orgSym];
+        sp.dataset.orgDone = '1';
+        if (!file || sp.querySelector('img')) return;
+        const img = new Image();
+        img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
+        img.src = new URL(file, document.baseURI).href;
+        img.onerror = () => img.remove();
+        sp.appendChild(img);
+      });
+      paint(document);
+      if (app && window.MutationObserver) {
+        let queued = false;
+        new MutationObserver(() => {
+          if (queued) return;
+          queued = true;
+          Promise.resolve().then(() => { queued = false; scan(app); paint(app); });
+        }).observe(app, { childList: true, subtree: true });
+      }
+    } catch (e) { /* 로고 표가 없으면 첫 글자 배지만 남는다 */ }
   })();
   document.body.dataset.ready = '1';
 })();

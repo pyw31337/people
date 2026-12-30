@@ -3015,6 +3015,13 @@ def company_logo_urls():
             if rec.get("f"):
                 out[name] = {"logo": "https://commons.wikimedia.org/wiki/Special:FilePath/"
                                      + urllib.parse.quote(rec["f"].replace(" ", "_")) + "?width=96"}
+    # 조직 원장에서 모은 로고(collect_org_logos.py)를 같은 이름의 회사에 우선한다 — 외부 핫링크 대신 저장소 안 파일
+    org_logos = load(DATA / "logos" / "org_logos.json").get("orgs") or {}
+    cand = load(DATA / "orgs" / "candidates.json").get("orgs") or []
+    for org in cand:
+        rec = org_logos.get(org.get("id"))
+        if rec and rec.get("file"):
+            out[org["name"]] = {"logo": rec["file"]}
     return out
 
 
@@ -3867,6 +3874,10 @@ def build(output, commit, spotlight=True, quick=False):
     # 브라우저·외부 파비콘 수집기가 기본으로 찾는 /favicon.ico — 루트에도 둔다(2026-12-08)
     for name in ("favicon.ico", "favicon.svg", "apple-touch-icon-180.png"):
         shutil.copyfile(ROOT / "assets" / name, output / name)
+    # 기업·단체 로고 썸네일(collect_org_logos.py → assets/org-logos/‥) — 조직 원장이 가리키는 작은 파일들
+    org_logo_dir = ROOT / "assets" / "org-logos"
+    if org_logo_dir.is_dir():
+        shutil.copytree(org_logo_dir, output / "assets" / "org-logos", dirs_exist_ok=True)
 
     editorial_ids = set(editorial)
     _mark("search")

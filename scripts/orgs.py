@@ -211,6 +211,23 @@ def _favicon(host: str) -> str:
     return FAVICON_URL.format(urllib.parse.quote("https://" + host, safe="")) if host else ""
 
 
+def _collected_logos(data_dir: Path) -> dict[str, dict]:
+    """조직별로 모아 둔 로고 파일(`data/logos/org_logos.json`, `assets/org-logos/…`).
+
+    `scripts/collect_org_logos.py` 가 위키백과·위키데이터·공식 홈페이지에서 찾아 128px 썸네일로
+    저장한 것만 쓴다. 없으면 문서 대표 그림(page logo)으로 떨어지고, 그것도 없으면 화면이 첫 글자
+    모노그램을 그린다. 외부 파비콘 서버 핫링크는 쓰지 않는다.
+    """
+    path = data_dir / "logos" / "org_logos.json"
+    if not path.exists():
+        return {}
+    try:
+        rows = json.loads(path.read_text(encoding="utf-8")).get("orgs") or {}
+    except (OSError, ValueError):
+        return {}
+    return {str(oid): row for oid, row in rows.items() if isinstance(row, dict) and row.get("file")}
+
+
 def _row(person, name, role="", start=None, end=None, source="", current=False):
     return {"id": person["id"], "name": person.get("name", ""), "role": role or "",
             "start": start, "end": end, "source": source,
@@ -343,6 +360,7 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
         links.setdefault(row["name"], row["id"])
     extra_aliases = listed_aliases(dart_by_name, symbols, asset_names)
     sites = _host_sites(data_dir)
+    collected_logos = _collected_logos(data_dir)
     asset_links = 0
 
     index = []
@@ -352,6 +370,8 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
         detail = prepare(org)
         corp = dart_by_name.get(org["name"])
         host = sites.get(org["name"], "")
+        collected_logo = collected_logos.get(org["id"]) or {}
+        logo = collected_logo.get("file") or page.get("logo") or ""
         info = {key: value for key, value in (page.get("info") or {}).items()}
         if host and not info.get("website"):
             info["website"] = "https://" + host
@@ -368,7 +388,8 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
             "members": detail["members"],
             "truncated": detail["truncated"],
             "summary": "" if "다음을 가리킨다" in (page.get("summary") or "") else (page.get("summary") or "")[:400],
-            "logo": page.get("logo") or _favicon(host),
+            "logo": logo,
+            **({"logo_wide": True} if collected_logo and float(collected_logo.get("aspect") or 1) >= 1.5 else {}),
             "url": page.get("url") or "",
             "info": info,
             "history": [row for row in (page.get("history") or [])
@@ -401,7 +422,11 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
         json.dumps({"schema": 1, "updated": updated, "total": len(index), "types": counts, "orgs": index},
                    ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     (output_dir / "data" / "orgs" / "hits.json").write_text(
-        json.dumps({"schema": 1, "orgs": [[row["id"], row["name"], row["type_kr"], row["count"]] for row in index]},
+        json.dumps({"schema": 1, "orgs": [[row["id"], row["name"], row["type_kr"], row["count"], row["logo"]] for row in index]},
+                   ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    # 인물 상세의 소속·경력 속 조직 이름 옆에 16px 심볼을 붙일 때 쓰는 가벼운 해석표(로고 있는 조직만)
+    (output_dir / "data" / "orgs" / "logos.json").write_text(
+        json.dumps({"schema": 1, "logos": {row["id"]: row["logo"] for row in index if row["logo"]}},
                    ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     (data_dir / "orgs").mkdir(parents=True, exist_ok=True)
     (data_dir / "orgs" / "candidates.json").write_text(
@@ -429,7 +454,10 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
             attached += 1
     return {"orgs": len(index), "types": counts, "people_linked": attached,
             "asset_links": asset_links, "seeded_companies": seeded,
-            "with_wiki": sum(1 for o in orgs if o["id"] in existing_pages)}
+            "with_wiki": sum(1 for o in orgs if o["id"] in existing_pages),
+            "with_logo": sum(1 for row in index if row["logo"]),
+            "with_collected_logo": sum(1 for row in index if collected_logos.get(row["id"])),
+            "collected_logos": len(collected_logos)}
 
 
 def load_pages(data_dir: Path) -> dict:

@@ -97,7 +97,8 @@ def orgs(desk, index):
         if len(ids) < 5 or sum(o["type"] == org["type"] for o in out) >= 3:
             continue
         used.update(ids)
-        out.append({"id": org["id"], "name": org["name"], "type": org["type"], "type_kr": org["type_kr"], "count": org["count"], "people": [desk.card(x) for x in ids]})
+        out.append({"id": org["id"], "name": org["name"], "type": org["type"], "type_kr": org["type_kr"], "count": org["count"],
+                    "logo": org.get("logo") or "", "people": [desk.card(x) for x in ids]})
     return {"orgs": out}
 
 
