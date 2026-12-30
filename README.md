@@ -63,7 +63,7 @@ node scripts/smoke_people.cjs
 
 외장 볼트를 연결한 Mac에서는 기존 수집기의 `--direct-vault` 실행이 최신 운영 원장과 증빙을 검증해 복제합니다. 수동 복제에는 `python3 scripts/people_ledger.py mirror --latest`를 사용합니다.
 
-공개 프로필은 `data/profiles/{00..3f}.json`, 별칭 연결은 `data/profile-aliases.json`, 작품 상세는 `data/works/{id}.json`으로 제공합니다. 이미지 파일·권리 정보는 각 인물 프로필에서 원문과 함께 확인할 수 있습니다.
+공개 프로필은 빌드가 `data/profiles/{000..fff}.json`(4096조각, FNV-1a 해시)으로 내보내고 인물 페이지는 방문한 사람의 조각 하나만 읽습니다(원장 입력 샤드는 `data/profiles/{00..3f}.json` 64조각 그대로). 별칭 연결은 `data/profile-aliases/{00..3f}.json`, 작품 상세는 `data/works/{id}.json`으로 제공합니다. 이미지 파일·권리 정보는 각 인물 프로필에서 원문과 함께 확인할 수 있습니다.
 
 ## 로그인 전용 정보
 

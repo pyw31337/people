@@ -234,13 +234,18 @@ const mergeEvents = (rows, extra) => {
 };
 
 async function toBundle(person) {
-  const news = (await newsBundle(person.id)) || {};
-  const bio = await bioEvents(person.id);
-  const history = await getJSON('data/history/' + encodeURIComponent(person.id) + '.json').catch(() => null);
+  /* 네 파일은 서로 상관이 없으니 한 줄로 기다리지 않고 함께 받는다(느린 회선에서 왕복 4번 → 1번). */
+  const [news, bio, history, newshist] = await Promise.all([
+    newsBundle(person.id).catch(() => null),
+    bioEvents(person.id),
+    /* 이 두 파일은 해당 사람에게만 있다(빌드가 표시해 둔 사람만 받는다 — 없는 사람은 404 왕복을 줄인다). */
+    person.history ? getJSON('data/history/' + encodeURIComponent(person.id) + '.json').catch(() => null) : null,
+    person.has_news_history ? getJSON('data/news_history/' + encodeURIComponent(String(person.id).replace(/^wd:/, 'wd-')) + '.json').catch(() => null) : null
+  ]);
+  const newsData = news || {};
   const ev = events(history);
-  const relMerge = mergeRel(person, news);
+  const relMerge = mergeRel(person, newsData);
   const films = workBook(person);
-  const newshist = await getJSON('data/news_history/' + encodeURIComponent(String(person.id).replace(/^wd:/, 'wd-')) + '.json').catch(() => null);
   const own = {
     id: person.id, n: person.name, k: person.category_kr, rt: person.role_tags, o: person.primary_role || person.primary_org || '',
     d: person.description || '', b: year(person.birth_date) ? Number(year(person.birth_date)) : undefined,
@@ -249,15 +254,15 @@ async function toBundle(person) {
       lic: person.photo_credit?.license || '', by: person.photo_credit?.author || '', o: 'wm' } : undefined,
     src: { wd: person.id.startsWith('wd-') ? 'https://www.wikidata.org/wiki/' + person.id.slice(3) : undefined,
       wiki: person.wikipedia_url || undefined, site: person.website || person.source_url || undefined, quote: person.wikiquote_url || undefined },
-    car: career(person, knownKeys(news.car)), ev: (() => { const all = mergeEvents(mergeEvents(Array.isArray(news.ev) ? news.ev : [], ev), bio); return all.length ? all : undefined; })(), wk: films.map((w) => [w.year, w.title, w.role, w.url]), wkSrc: [...new Set(films.flatMap((w) => w.source))],
+    car: career(person, knownKeys(newsData.car)), ev: (() => { const all = mergeEvents(mergeEvents(Array.isArray(newsData.ev) ? newsData.ev : [], ev), bio); return all.length ? all : undefined; })(), wk: films.map((w) => [w.year, w.title, w.role, w.url]), wkSrc: [...new Set(films.flatMap((w) => w.source))],
     book: careerBook(person), mates: (person.collaborators || []).map((row) => row.name),
     rel: relMerge.rel, L: relMerge.labels
   };
-  const merged = { ...news };
+  const merged = { ...newsData };
   for (const [key, value] of Object.entries(own)) {
     if (value === undefined || value === '' || (Array.isArray(value) && !value.length)) continue;
     if (value && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 0) continue;
-    merged[key] = key === 'src' ? { ...(news.src || {}), ...Object.fromEntries(Object.entries(value).filter(([, v]) => v)) } : value;
+    merged[key] = key === 'src' ? { ...(newsData.src || {}), ...Object.fromEntries(Object.entries(value).filter(([, v]) => v)) } : value;
   }
   merged.id = person.id;
   merged.t = 1;
@@ -379,6 +384,7 @@ const PRESIDENTS = new Set(['노태우', '김영삼', '김대중', '노무현', 
 /* 연도별 사진: data/portrait_archive/<id>.json(scripts/collect_portrait_archive.py). 위키미디어 공용의 자유 이용 사진 가운데 촬영 연도가 확인된 것만, 연도당 1장.
    고해상도 WebP 원본은 R2(letspeople-portraits)에 보관하고 이 화면은 공용 원본 쪽 크기 조절 주소로 보여 준다. 출처·이용 허락을 사진마다 적는다. */
 async function portraitSection(person) {
+  if (!person.has_portraits) return null;  /* 없는 사람은 요청하지 않는다 */
   const doc = await getJSON('data/portrait_archive/' + encodeURIComponent(String(person.id).replace(/^wd:/, 'wd-')) + '.json').catch(() => null);
   const photos = (doc?.photos || []).slice().sort((a, b) => a.year - b.year);
   if (photos.length < 2) return null;
@@ -523,6 +529,7 @@ function privateRow(kind, title, row, facts, when, text) {
 /* 댓글 반응: data/comments/<id>.json(scripts/collect_person_comments.py)을 모아 성별·연령·어조·베스트 댓글로 보여 준다.
    성별·연령은 네이버가 공개한 댓글 참여자 통계, 어조는 단어 기반 추정이며 인물에 대한 찬반이 아니다. 순위·평균 점수를 매기지 않는다. */
 async function commentsSection(person) {
+  if (!person.has_comments) return null;  /* 없는 사람은 요청하지 않는다 */
   const doc = await getJSON('data/comments/' + encodeURIComponent(String(person.id).replace(/^wd:/, 'wd-')) + '.json').catch(() => null);
   if (!doc?.days) return null;
   const latest = new Map();
@@ -583,11 +590,15 @@ async function extraSections(B) {
   if (career) out.push(career);
   const official = officialSections(person);
   out.push(...official);
-  const portraits = await portraitSection(person);
+  /* 연도별 사진·댓글 반응·비공개 원장은 각자 다른 파일이다 — 한 줄로 기다리지 않고 함께 받는다. */
+  const [portraits, comments, priv] = await Promise.all([
+    portraitSection(person),
+    commentsSection(person),
+    privateSection(person)
+  ]);
   if (portraits) out.push(portraits);
   const newsHist = newsHistorySection(B._newshist);
   if (newsHist) out.push(newsHist);
-  const comments = await commentsSection(person);
   if (comments) out.push(comments);
   if (person.activities?.length) {
     const rows = [...person.activities].sort((a, b) => String(b.date).localeCompare(String(a.date)));
@@ -609,7 +620,7 @@ async function extraSections(B) {
     out.push({ id: 's-politics', title: '정치·여론', icon: 'chart', count: '', html:
       '<p class="src"><a class="lnk" href="politics.html#pol-asm-heading">정치·여론</a>에서 의원별 대표발의·가결·표결과 재산을 다른 의원과 나란히 볼 수 있고, 대선 후보 적합도 조사에 이름이 오른 경우 기관별 수치도 함께 나옵니다.</p>' });
   }
-  out.push(await privateSection(person));
+  if (priv) out.push(priv);
   return out;
 }
 
@@ -620,13 +631,28 @@ window.NB_FAIL_TEXT = '인물을 찾을 수 없습니다';
 window.NB_EXTRA = extraSections;
 fillWorkPosters();
 window.NB_HOME = 'people.html';
-window.NB_BUNDLE = async (rawId) => {
-  const id = rawId || document.body.dataset.profileId;
+/* 프로필 묶음은 person.js가 부르지만, 이 모듈이 실행되는 즉시 같은 주소로 시작해 둔다.
+   person.js(42KB)를 받는 동안 프로필 조각과 수반 파일이 먼저 도착하고, 나중에 person.js가
+   부르면 이미 만든 약속을 그대로 돌려준다. */
+let bundleId = null, bundlePromise = null;
+async function buildBundle(id) {
   const loaded = await loadProfile(id);
   if (!loaded?.profile) return null;
   if (loaded.id !== id) history.replaceState(null, '', 'person.html?' + new URLSearchParams({ id: loaded.id }) + location.hash);
   return toBundle({ ...loaded.profile, id: loaded.id });
+}
+window.NB_BUNDLE = (rawId) => {
+  const id = rawId || document.body.dataset.profileId;
+  if (bundlePromise && bundleId === id) return bundlePromise;
+  bundleId = id;
+  bundlePromise = buildBundle(id);
+  bundlePromise.catch(() => {});  /* person.js가 붙기 전 실패해도 미처리 거절로 시끄럽지 않게 */
+  return bundlePromise;
 };
+{
+  const earlyId = document.body.dataset.profileId || new URLSearchParams(location.search).get('id');
+  if (earlyId) window.NB_BUNDLE(earlyId);
+}
 
 const peopleId = (id) => String(id).replace(/^wd:/, 'wd-');
 const start = () => {

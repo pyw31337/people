@@ -10,7 +10,7 @@ from xml.etree import ElementTree
 # (이름, 출생연도)가 같아도 서로 다른 인물 — 다시 합쳐지면 배포를 멈춘다.
 KNOWN_NAMESAKES = [("wd-Q28699707", "wd-Q20444960"),  # 김민재: 축구 선수 / 배우
                     ("wd-Q19162064", "wd-Q112021557")]  # 조희철: 정치인(1928–2014) / 래퍼
-from build_public_site import CANONICAL_QID, EXACT_BUCKETS, PARTY_ORGS, SITE_URL, bucket, exact_bucket, external, is_private, search_text
+from build_public_site import CANONICAL_QID, EXACT_BUCKETS, PARTY_ORGS, PROFILE_SHARDS, SITE_URL, bucket, exact_bucket, external, is_private, profile_shard, search_text
 
 import data_validation as dv; import home_stories
 from build_trending_people import names_person  # noqa: E402
@@ -33,7 +33,7 @@ def verify(root):
     profiles = {}
     for path in (root / "data/profiles").glob("*.json"):
         for key, profile in read(path.relative_to(root))["profiles"].items():
-            check(key not in profiles and bucket(key) == path.stem and key == profile["id"], f"Misplaced or duplicate ID: {key}")
+            check(key not in profiles and profile_shard(key) == path.stem and key == profile["id"], f"Misplaced or duplicate ID: {key}")
             check("photo_url" not in profile or not any(host in profile["photo_url"] for host in ("placehold.co", "unsplash.com")), f"Unverified photo: {key}")
             check(not ({"assets", "tax", "tax_delinquency", "crime", "criminal_record"} & profile.keys()), f"Sensitive unverified fields: {key}")
             check(not is_private(key, profile), f"Private-tier profile published: {key}")
@@ -229,7 +229,7 @@ def verify(root):
 
 
     public = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
-    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "case.html", "js/people-case.js", "css/people-crime.css", "explore.html", "js/people-explore.js", "js/people-weave.js", "js/people-stories.js", "js/people-lead.js", "js/people-hero-wall.js", "js/people-film.js", "js/people-chronicle.js", "css/people-explore.css", "css/people-home-v3.css", "css/people-menus.css", "data/home.json", "data/menus.json", "data/explore.json",
+    expected = {"index.html", "404.html", "person.html", "work.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "affiliations.html", "js/people-politics.js", "crime.html", "js/people-crime.js", "case.html", "js/people-case.js", "css/people-crime.css", "explore.html", "js/people-explore.js", "js/people-weave.js", "js/people-stories.js", "js/people-lead.js", "js/people-hero-wall.js", "js/people-film.js", "js/people-chronicle.js", "css/people-explore.css", "css/people-home-v3.css", "css/people-menus.css", "data/home.json", "data/menus.json", "data/explore.json",
                 "js/people-orgs.js", "js/people-org.js", "js/people-work.js", "js/people-taste.js", "js/mobile-320-p1p2.js", "js/people-today.js", "js/people-relations.js", "js/people-capital.js", "js/people-news.js", "js/people-nbp.js",
                 "assets/nbp/tokens.css", "assets/nbp/components.css", "assets/nbp/icons.js", "assets/nbp/lib.js", "assets/nbp/person.js",
                 "manifest.webmanifest", "sw.js", "search-index.json", "sitemap.xml", "assets/people.svg",
@@ -268,7 +268,7 @@ def verify(root):
     admin_html = (root / "admin" / "index.html").read_text(encoding="utf-8")
     check('name="robots" content="noindex' in admin_html, "Admin page must not be indexable")
     check(all(p.get("date") for p in read("data/admin/history.json")["points"]), "Invalid admin history")
-    expected.update(f"data/profiles/{i:02x}.json" for i in range(64))
+    expected.update(f"data/profiles/{i:03x}.json" for i in range(PROFILE_SHARDS))
     expected.update(f"data/search/{shard['key']}.json" for shard in shards["shards"])
     for kind, buckets in shards["routes"].items():
         check(kind in {"name", "detail"}, f"Unexpected search route type: {kind}")
@@ -288,7 +288,7 @@ def verify(root):
                       f"Invalid exact name result: {row[0]}")
                 exact_people.add(row[0])
     check(exact_people == indexed, "Exact index and profile index differ")
-    canonical_urls = {SITE_URL, *work_urls, *(SITE_URL + name for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html", "crime.html", "explore.html", "case.html"))}
+    canonical_urls = {SITE_URL, *work_urls, *(SITE_URL + name for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html", "crime.html", "explore.html", "case.html", "affiliations.html"))}
     for pid, profile in profiles.items():
         if not profile.get("static_profile"):
             continue

@@ -6,6 +6,57 @@
 <script defer src="https://pyw31337.github.io/news/assets/v6/corp.js?v=20261222b"></script><!-- 회사명 앞 로고(LDS §18.8) -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- 오류 기록은 스타일시트보다 먼저: 아래 인라인 스크립트가 CSS를 기다리느라 본문 파싱을 늦추지 않는다 -->
+  <script>
+    window.__errors = [];
+    addEventListener('error', (event) => window.__errors.push(String(event.message)));
+    addEventListener('unhandledrejection', (event) => window.__errors.push('rejection: ' + String(event.reason)));
+  </script>
+  <!-- 프로필 조각(data/profiles/NNN.json)을 모듈이 준비되기 전에 먼저 받아 둔다.
+       해시는 js/people-common.js::profileShard · scripts/build_public_site.py::profile_shard 와 같다(FNV-1a 32비트 % 4096). -->
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get('id');
+      if (!id) return;
+      var h = 0x811c9dc5;
+      for (var i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 0x01000193) >>> 0;
+      var link = document.createElement('link');
+      link.rel = 'preload';
+      link.as = 'fetch';
+      link.setAttribute('crossorigin', 'anonymous');
+      link.href = 'data/profiles/' + (h % 4096).toString(16).padStart(3, '0') + '.json';
+      document.head.appendChild(link);
+    })();
+  </script>
+  <!-- 8초가 지나도 '불러오는 중' 화면이면 느린 연결이라고 알리고 다시 시도할 수 있게 한다.
+       빠른 연결에서는 프로필이 먼저 그려져 이 안내가 보이지 않는다. -->
+  <script>
+    setTimeout(function () {
+      var heading = document.querySelector('#app h1.status-heading');
+      if (!heading || !heading.isConnected || document.body.dataset.ready === '1') return;
+      if (heading.textContent.indexOf('불러오는 중') < 0) return;  /* 이미 이름이 그려진 정적 페이지 */
+      heading.textContent = '네트워크가 느려 프로필을 불러오는 중입니다';
+      if (document.getElementById('person-slow-retry')) return;
+      var line = document.createElement('p');
+      line.className = 'hero-line';
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.id = 'person-slow-retry';
+      button.className = 'lnk';
+      button.textContent = '다시 시도';
+      button.addEventListener('click', function () { location.reload(); });
+      line.appendChild(button);
+      heading.insertAdjacentElement('afterend', line);
+    }, 8000);
+  </script>
+  <!-- 모듈 그래프와 person.js를 HTML이 읽히는 즉시 받기 시작한다(사람 페이지는 이 스크립트들로 시작한다). -->
+  <link rel="modulepreload" href="js/people-nbp.js?v=__BUILD__">
+  <link rel="modulepreload" href="js/people-common.js?v=__BUILD__">
+  <link rel="modulepreload" href="js/people-chronicle.js?v=__BUILD__">
+  <link rel="modulepreload" href="js/people-film.js?v=__BUILD__">
+  <link rel="preload" as="script" href="assets/nbp/person.js?v=__BUILD__">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="렛츠피플 인물 기록: 경력·학연·지연·인척·작품 관계를 근거와 원문으로 확인합니다.">
   <meta name="robots" content="noindex,follow">
@@ -20,11 +71,6 @@
   <link rel="stylesheet" href="assets/nbp/components.css?v=__BUILD__">
   <title>인물 프로필 · 렛츠피플</title>
   <style>.rows .arow{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0}.rows .arow time{font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}.rows .arow-t,.rows .arow-p{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}.rows .arow>.arow-p{grid-column:auto;text-align:left}.rows .arow>.arow-t,.rows .arow>.arow-p{grid-column:auto}p.arow-p{white-space:normal;overflow-wrap:anywhere;text-align:left;word-break:keep-all}@media(min-width:700px){.rows .arow{grid-template-columns:minmax(90px,max-content) minmax(0,1fr) minmax(0,.6fr);gap:var(--s-4,16px)}}</style>
-  <script>
-    window.__errors = [];
-    addEventListener('error', (event) => window.__errors.push(String(event.message)));
-    addEventListener('unhandledrejection', (event) => window.__errors.push('rejection: ' + String(event.reason)));
-  </script>
 <!-- brand:brand-2026-12-07 -->
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">

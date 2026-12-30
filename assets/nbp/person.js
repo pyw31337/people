@@ -11,7 +11,18 @@
     try { return await NB.load(url, { signal: controller.signal }); }
     finally { clearTimeout(timeout); }
   };
-  const fail = () => { app.innerHTML = `<section class="hero hero--empty"><div><h1>${window.NB_FAIL_TEXT || '인물을 찾지 못했어요'}</h1><p class="hero-line"><a class="lnk" href="${window.NB_HOME || B0 + 'people'}">${window.NB_HOME ? '인물 찾기' : '화제 인물 보기'}${ic('arrow-right')}</a></p></div></section>`; document.body.dataset.ready = '1'; };
+  /* 없는 인물(!B)과 연결이 끊겨 못 불러온 경우(failed)를 나눠 안내한다.
+     느린 회선에서 조각 받기가 시간을 넘겼다고 '인물을 찾을 수 없습니다'라고 하면
+     있는 사람이 없는 것처럼 보인다. */
+  const fail = (failed) => {
+    const heading = failed ? '프로필을 불러오지 못했습니다' : (window.NB_FAIL_TEXT || '인물을 찾지 못했어요');
+    const action = failed
+      ? '<button type="button" class="lnk" id="person-retry">다시 시도</button>'
+      : `<a class="lnk" href="${window.NB_HOME || B0 + 'people'}">${window.NB_HOME ? '인물 찾기' : '화제 인물 보기'}${ic('arrow-right')}</a>`;
+    app.innerHTML = `<section class="hero hero--empty"><div><h1>${heading}</h1>${failed ? '<p class="hero-line">연결이 느리거나 끊겨 프로필을 받지 못했습니다. 잠시 뒤 다시 시도해 주세요.</p>' : ''}<p class="hero-line">${action}</p></div></section>`;
+    if (failed) document.getElementById('person-retry')?.addEventListener('click', () => location.reload());
+    document.body.dataset.ready = '1';
+  };
   try {
     if (window.NB_BUNDLE) { var B = await window.NB_BUNDLE(id, qs); }
     else {
@@ -66,7 +77,7 @@
         peopleSource = `https://pyw31337.github.io/people/person.html?id=${canonicalPeopleId}`;
       }
     } catch (e) { /* 렛츠피플 묶음이 없으면 렛츠뉴스 값을 그대로 쓴다 */ }
-  } catch (e) { return fail(); }
+  } catch (e) { return fail(true); }
   if (!B) return fail();
   const nm = B.n, car = B.car || {}, L = B.L || {};
   const roles = B.hr || [];
@@ -83,10 +94,13 @@
   };
   document.title = `${nm} · ${window.NB_SITE || '렛츠뉴스'}`;
   const officialSpeechId = 'wd-Q12612463';
+  /* '영상·공개 반응'은 오늘의 이슈(B.iss)가 붙은 인물에만 쓴다 — 385KB(압축)짜리
+     voice.json을 이슈 없는 대부분의 프로필에서도 받던 것을 막는다. */
+  const needsVoice = (B.iss || []).length > 0;
   const [Pj, H, Voice, SpeechBoard] = await Promise.all([
     B.pol ? NB.load(`${B0}data/pol/people/${B.pol}.json`).catch(() => null) : null,
     B.h && (B.ns === false || roles.length) ? gz(`${RAW}history/h/p/${B.h}.json.gz`).catch(() => null) : null,
-    NB.load(B0 + 'data/voice.json').catch(() => null),
+    needsVoice ? NB.load(B0 + 'data/voice.json').catch(() => null) : null,
     id === 'wd:Q12612463'
       ? NB.load(`/people/data/history/${officialSpeechId}.json`).catch(() => null) : null,
   ]);
