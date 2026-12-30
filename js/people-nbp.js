@@ -5,6 +5,10 @@
 import { fillWorkPosters } from './people-film.js';
 import { agendas, careerBook, chronicle, field, mergeWorks } from './people-chronicle.js';
 import { getJSON, ldsDate, loadProfile, privateFetch, privateStats, renderAccount, skel } from './people-common.js';
+import { birthLabel, birthYear, displayName, formatList, foreignText, koreanText, personName, splitList } from './people-format.js';
+
+/* person.js(클래식 스크립트)도 같은 표시 정제 규칙을 쓰도록 모듈을 전역에 둡니다. */
+window.PeopleFormat = { birthLabel, birthYear, displayName, formatList, foreignText, koreanText, personName, splitList };
 
 /* 비공개 원장 아이콘: Tabler spy(MIT) + lock. 스프라이트에 없는 심볼은 여기서 보탠다. */
 const LOCK_PATHS = '<path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2l0 -6" /><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /><path d="M8 11v-4a4 4 0 1 1 8 0v4" />';
@@ -119,6 +123,8 @@ function career(person, known = {}) {
   const rows = (field, keys) => (person[field] || []).map((row) => typeof row === 'string'
     ? [row, null, null, known[row] || '']
     : [titled(row, keys), year(row.start), year(row.end), known[label(row, keys)] || (row.detail && known[row.detail]) || '']).filter((row) => row[0]);
+  /* 직업 목록은 구분자 혼재(`가수, 배우` · `정치인/변호사` · `배우 · 감독`)를 하나로 펴서 항목별 태그로 보여 준다. */
+  const occ = splitList(rows('occupations', ['name']).map((row) => row[0])).map((name) => [name, null, null, known[name] || '']);
   const out = {
     pos: rows('positions', ['role']), party: rows('party', ['name']), emp: rows('affiliations', ['org']),
     team: rows('teams', ['name']),
@@ -131,7 +137,7 @@ function career(person, known = {}) {
       const known = person.award_years?.[row[0]] || (String(row[0]).match(/(?<!\d)((?:19[5-9]|20[0-4])\d)(?!\d)/) || [])[1] || row[1];
       return [row[0], known ? Number(known) : null, row[2], row[3]];
     }),
-    occ: rows('occupations', ['name'])
+    occ
   };
   return Object.fromEntries(Object.entries(out).filter(([, value]) => value.length));
 }
@@ -246,10 +252,11 @@ async function toBundle(person) {
   const ev = events(history);
   const relMerge = mergeRel(person, newsData);
   const films = workBook(person);
+  const born = birthYear(person.birth_date), died = birthYear(person.death_date);
   const own = {
-    id: person.id, n: person.name, k: person.category_kr, rt: person.role_tags, o: person.primary_role || person.primary_org || '',
-    d: person.description || '', b: year(person.birth_date) ? Number(year(person.birth_date)) : undefined,
-    dd: year(person.death_date) ? Number(year(person.death_date)) : undefined, bp: (person.birth_places || [])[0], bps: person.birth_places || [], nat: person.nationalities?.length ? person.nationalities : (person.country ? [person.country] : []), aka: (person.aliases || []).filter((name) => name && name !== person.name), ag: (person.agencies || []).map((row) => typeof row === 'string' ? row : row?.name).filter(Boolean), memof: (person.member_of || []).map((row) => typeof row === 'string' ? row : row?.name).filter(Boolean), sportPos: person.sport?.position || [],
+    id: person.id, n: person.name, k: person.category_kr, rt: person.role_tags, o: formatList(person.primary_role) || formatList(person.primary_org) || '',
+    d: person.description || '', b: born ? Number(born) : undefined,
+    dd: died ? Number(died) : undefined, bp: (person.birth_places || [])[0], bps: person.birth_places || [], nat: person.nationalities?.length ? person.nationalities : (person.country ? [person.country] : []), aka: (person.aliases || []).filter((name) => name && name !== person.name), ag: (person.agencies || []).map((row) => typeof row === 'string' ? row : row?.name).filter(Boolean), memof: (person.member_of || []).map((row) => typeof row === 'string' ? row : row?.name).filter(Boolean), sportPos: person.sport?.position || [],
     ph: person.photo_url ? { u: absolute(person.photo_url), s: absolute(person.photo_url), src: person.source_url || '',
       lic: person.photo_credit?.license || '', by: person.photo_credit?.author || '', o: 'wm' } : undefined,
     src: { wd: person.id.startsWith('wd-') ? 'https://www.wikidata.org/wiki/' + person.id.slice(3) : undefined,

@@ -3,6 +3,7 @@
 // 왜 추천하는지 이유를 붙여 인물을 골라 준다. ♥ 좋아요는 마이페이지에 모으는 목록으로 따로 둔다.
 // 계산은 브라우저에서 한다.
 import { bindPullDoc, infoTip, readWatch, refreshBlur, rollNumbers, skel, toggleWatch, mergeAccountWatch, profileURL, monogram, validId } from './people-common.js';
+import { UNKNOWN_NAME, birthYear, displayName, formatList, hasHangul, personRole, splitList } from './people-format.js';
 
 const KIND_W = { 직군: 1.0, 소속: 0.6, 역할: 0.55, 시대: 0.5, 학력: 0.45, 국가: 0.4 };
 const DOWN_W = 1.5;   // 별로예요는 같은 축에서 1.5배로 덜어낸다
@@ -33,16 +34,17 @@ function decade(year) {
   return Math.floor(y / 10) * 10 + '년대';
 }
 function roleWords(role) {
-  return String(role || '').split(/[,，·/|·\s]+/).map((x) => x.trim()).filter((x) => x.length >= 2 && x.length <= 12).slice(0, 4);
+  /* 영문 위키 설명은 한국어 역할 축에 넣지 않는다(한국어 낱말만). */
+  return String(role || '').split(/[,，·/|·\s]+/).map((x) => x.trim()).filter((x) => x.length >= 2 && x.length <= 12 && hasHangul(x)).slice(0, 4);
 }
 function facetsOf(p) {
   const f = [];
   if (p.catKr) f.push('직군:' + p.catKr);
   if (p.country) f.push('국가:' + p.country);
   if (p.year) f.push('시대:' + decade(p.year));
-  if (p.org) f.push('소속:' + p.org);
+  if (p.org) f.push('소속:' + formatList(p.org));
   (p.edu || []).forEach((x) => { if (x) f.push('학력:' + x); });
-  (p.occ || []).forEach((x) => { if (x) f.push('역할:' + x); });
+  splitList(p.occ, { koreanOnly: true }).forEach((x) => f.push('역할:' + x));
   roleWords(p.role).forEach((x) => f.push('역할:' + x));
   return [...new Set(f)];
 }
@@ -122,7 +124,7 @@ function sentence(t) {
 
 function photoHTML(p) {
   if (p.photo) return `<img src="${esc(p.photo)}" alt="" loading="lazy" referrerpolicy="no-referrer" data-lds-blur onerror="this.remove()">`;
-  return `<span class="mono">${esc(monogram(p.name || '?'))}</span>`;
+  return `<span class="mono">${esc(monogram(displayName(p.name) || '?'))}</span>`;
 }
 
 function reasonsHTML(rs) {
@@ -136,23 +138,27 @@ function reasonsHTML(rs) {
 /* 취향 표시(추천해요·별로예요) — 좋아요(♥)와 다른 버튼. 누른 기록만 추천을 배운다. */
 function prefBar(p) {
   const tags = facetsOf(p);
-  return `<span class="t-pref" data-re="p:${esc(p.id)}" data-lets-title="${esc(p.name)}" data-lets-tags="${esc(tags.join(','))}" data-lets-url="${esc('https://pyw31337.github.io' + profileURL(p.id))}" role="group" aria-label="취향 표시 — 추천해요·별로예요">`
+  return `<span class="t-pref" data-re="p:${esc(p.id)}" data-lets-title="${esc(displayName(p.name) || UNKNOWN_NAME)}" data-lets-tags="${esc(tags.join(','))}" data-lets-url="${esc('https://pyw31337.github.io' + profileURL(p.id))}" role="group" aria-label="취향 표시 — 추천해요·별로예요">`
     + `<button type="button" class="t-pref-b up" data-re-val="1" aria-pressed="false" aria-label="추천해요" title="추천해요 — 내 취향으로 배워 맞춤 추천에 씁니다">${TUP}</button>`
     + `<button type="button" class="t-pref-b down" data-re-val="-1" aria-pressed="false" aria-label="별로예요" title="별로예요 — 맞춤 추천에서 줄입니다">${TDN}</button></span>`;
 }
 
 function cardHTML(p, x) {
   const fav = readWatch().some((row) => row.id === p.id);
+  const name = displayName(p.name, p.aliases) || UNKNOWN_NAME;
+  const role = personRole(p.role, p.primary_role, p.occ);
+  const org = formatList(p.org);
+  const born = birthYear(p.year);
   return `<article class="t-person">
     <a class="t-photo" href="${esc(profileURL(p.id))}" aria-hidden="true" tabindex="-1">${photoHTML(p)}</a>
     <div class="t-body">
-      <a class="t-name" href="${esc(profileURL(p.id))}">${esc(p.name)}</a>
-      <p class="t-role">${esc([p.role, p.org].filter(Boolean).join(' · '))}</p>
-      <p class="t-meta">${esc([p.catKr, p.year ? p.year + '년생' : '', p.country].filter(Boolean).join(' · '))}</p>
+      <a class="t-name" href="${esc(profileURL(p.id))}">${esc(name)}</a>
+      <p class="t-role">${esc([role, org].filter(Boolean).join(' · '))}</p>
+      <p class="t-meta">${esc([p.catKr, born ? born + '년생' : '', p.country].filter(Boolean).join(' · '))}</p>
       ${x ? reasonsHTML(x.reasons) : ''}
     </div>
     <div class="t-acts">
-      <button type="button" class="t-like${fav ? ' on' : ''}" data-lets-like="p:${esc(p.id)}" data-lds-heart="true" data-lets-title="${esc(p.name)}" data-lets-url="${esc('https://pyw31337.github.io' + profileURL(p.id))}" data-lets-image="${esc(p.photo || '')}" aria-pressed="${fav}" aria-label="${esc(p.name)} 좋아요" title="좋아요 — 마이페이지에 모읍니다">${HEART}</button>
+      <button type="button" class="t-like${fav ? ' on' : ''}" data-lets-like="p:${esc(p.id)}" data-lds-heart="true" data-lets-title="${esc(name)}" data-lets-url="${esc('https://pyw31337.github.io' + profileURL(p.id))}" data-lets-image="${esc(p.photo || '')}" aria-pressed="${fav}" aria-label="${esc(name)} 좋아요" title="좋아요 — 마이페이지에 모읍니다">${HEART}</button>
       ${prefBar(p)}
     </div>
   </article>`;
@@ -229,7 +235,7 @@ function render() {
       ${recs.length ? `<div class="t-grid">${recs.map((x) => cardHTML(x.p, x)).join('')}</div>` : '<p class="t-quiet">추천할 인물이 아직 없습니다. 취향 표시를 조금 더 남겨 보세요.</p>'}
     </section>
     ${watched.length ? `<section class="t-sec"><div class="t-sec-h"><h2>좋아요로 모은 인물</h2><span><a href="https://pyw31337.github.io/lets/me.html">마이페이지에서 전체 보기</a></span></div>
-      <div class="t-liked">${watched.slice(0, 16).map((p) => `<a class="t-lrow" href="${esc(profileURL(p.id))}"><b>${esc(p.name)}</b><span>${esc([p.role, p.org].filter(Boolean).join(' · '))}</span></a>`).join('')}</div></section>` : ''}`;
+      <div class="t-liked">${watched.slice(0, 16).map((p) => { const nm = displayName(p.name) || UNKNOWN_NAME; const rl = personRole(p.role, p.primary_role, p.occ); return `<a class="t-lrow" href="${esc(profileURL(p.id))}"><b>${esc(nm)}</b><span>${esc([rl, formatList(p.org)].filter(Boolean).join(' · '))}</span></a>`; }).join('')}</div></section>` : ''}`;
   // 추천 카드의 좋아요/추천해요·별로예요는 SDK가 토글한다 — 바뀌면 목록과 취향을 다시 읽어 화면을 갱신한다.
   refreshBlur(root);
 }

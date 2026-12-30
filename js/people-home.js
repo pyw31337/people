@@ -3,6 +3,7 @@ import {
   monogram, profileURL, readWatch, refreshBlur, removeWatch, renderAccount, rollNumbers, rollTo, shakeEl, skelList, sourceLink, toggleWatch, ldsDate
 } from './people-common.js';
 import { ROW, SearchIndex } from './people-search.js';
+import { UNKNOWN_NAME, birthYear, displayName, formatList, personRole } from './people-format.js';
 
 const byId = (id) => document.getElementById(id);
 const PAGE = 48;
@@ -486,8 +487,10 @@ function renderPicks() {
     const li = element('li');
     const a = link(null, atlasURL(person.id), 'pick');
     const copy = element('span', null, 't');
-    copy.append(element('b', person.name), element('span', [person.category_kr, person.role].filter(Boolean).join(' · ')));
-    a.append(avatar(person.name, person.photo_url, 'ph'), copy);
+    const nm = displayName(person.name, person.aliases) || UNKNOWN_NAME;
+    const role = personRole(person.role, person.primary_role, person.occ);
+    copy.append(element('b', nm), element('span', [person.category_kr, role].filter(Boolean).join(' · ')));
+    a.append(avatar(nm, person.photo_url, 'ph'), copy);
     li.append(a);
     holder.append(li);
   }
@@ -497,15 +500,19 @@ function renderPicks() {
 
 function rowFromBrowse(item) {
   return {
-    id: item.id, name: item.name, category: item.category, category_kr: item.category_kr,
-    role: item.role, edu: item.edu, birth: item.birth, photo: item.photo_url, rank: item.rank, year: item.year, org: item.org
+    id: item.id, name: displayName(item.name, item.aliases), category: item.category, category_kr: item.category_kr,
+    role: personRole(item.role, item.primary_role, item.occ, { max: 3 }), edu: item.edu, birth: item.birth,
+    photo: item.photo_url, rank: item.rank, year: birthYear(item.year), org: formatList(item.org)
   };
 }
 
 function rowFromIndex(row) {
   return {
-    id: row[ROW.ID], name: row[ROW.NAME], category: row[ROW.CATEGORY], category_kr: site?.categories?.[row[ROW.CATEGORY]] || '',
-    role: row[ROW.ROLE], edu: row[ROW.EDU], birth: row[ROW.BIRTH], photo: row[ROW.PHOTO], rank: row[ROW.RANK], year: row[ROW.YEAR], org: row[ROW.ORG]
+    id: row[ROW.ID], name: displayName(row[ROW.NAME], row[ROW.ALIASES], row[ROW.JOBS]),
+    category: row[ROW.CATEGORY], category_kr: site?.categories?.[row[ROW.CATEGORY]] || '',
+    role: personRole(row[ROW.ROLE], row[ROW.POSITION], row[ROW.JOBS], { max: 3 }),
+    edu: row[ROW.EDU], birth: row[ROW.BIRTH], photo: row[ROW.PHOTO], rank: row[ROW.RANK],
+    year: birthYear(row[ROW.YEAR]), org: formatList(row[ROW.ORG])
   };
 }
 
@@ -728,6 +735,8 @@ function stripBirthYear(role, year) {
 
 function renderRow(item, watched) {
   const li = element('li', null, 'row ' + categoryClass(item.category));
+  /* 이름 자리에 내부 ID가 오면(displayName 이 걸러 빈 값) 이름 미확인으로 보이고 코드는 노출하지 않는다. */
+  const label = item.name || UNKNOWN_NAME;
   const photo = link(null, profileURL(item.id), 'photo');
   photo.setAttribute('aria-hidden', 'true');
   photo.tabIndex = -1;
@@ -741,31 +750,32 @@ function renderRow(item, watched) {
   }
   const who = element('div', null, 'who');
   const nameLine = element('span', null, 'nm-line');
-  const name = link(item.name, profileURL(item.id), 'nm');
+  const name = link(label, profileURL(item.id), 'nm');
+  if (!item.name) name.classList.add('is-unknown');
   nameLine.append(name);
   const birthYear = String(item.year || '').trim();
   if (/^\d{3,4}$/.test(birthYear)) nameLine.append(element('span', birthYear + '년생', 'born'));
   who.append(nameLine);
-  const identity = [stripBirthYear(item.role, birthYear), item.org].map((v) => String(v || '').trim()).filter(Boolean);
+  const identity = [stripBirthYear(item.role, birthYear), item.org].filter(Boolean);
   if (identity.length) who.append(element('span', [...new Set(identity)].join(' · '), 'role'));
   const category = element('span', item.category_kr || '인물', 'cat');
   const edu = element('span', item.edu || '학력 미등록', 'meta edu' + (item.edu ? '' : ' na'));
   const birth = element('span', item.birth || '출생지 미등록', 'meta birth' + (item.birth ? '' : ' na'));
   const act = element('div', null, 'act');
   const atlas = link(null, atlasURL(item.id), 'go');
-  atlas.setAttribute('aria-label', item.name + ' 관계 지도 보기');
+  atlas.setAttribute('aria-label', label + ' 관계 지도 보기');
   atlas.append(document.createTextNode('관계 '), element('span', '지도', 'lbl'), icon('chevron', 12));
   const star = element('button', null, 'star');
   star.type = 'button';
   star.dataset.watch = item.id;
   const on = watched.has(item.id);
   star.setAttribute('aria-pressed', String(on));
-  star.setAttribute('aria-label', item.name + (on ? ' 좋아요 해제' : ' 좋아요'));
+  star.setAttribute('aria-label', label + (on ? ' 좋아요 해제' : ' 좋아요'));
   star.append(icon('star', 17));
   star.addEventListener('click', () => {
-    const now = toggleWatch({ id: item.id, name: item.name, description: item.role, photo: item.photo });
+    const now = toggleWatch({ id: item.id, name: label, description: item.role, photo: item.photo });
     star.setAttribute('aria-pressed', String(now));
-    star.setAttribute('aria-label', item.name + (now ? ' 좋아요 해제' : ' 좋아요'));
+    star.setAttribute('aria-label', label + (now ? ' 좋아요 해제' : ' 좋아요'));
     if (now) heartFor(star, { size: 64 }); // §32-1 하트 터부리기 — 켤 때만
     renderFilters();
   });

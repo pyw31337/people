@@ -6,6 +6,7 @@ import {
 } from './people-common.js';
 import { GROUP_KINDS, SCHOOL_KINDS, TYPES, relationSummary, relationsOf, renderAtlas, renderDetail } from './people-atlas.js';
 import { ROW, SearchIndex } from './people-search.js';
+import { UNKNOWN_NAME, birthYear, displayName, formatList, splitList } from './people-format.js';
 
 const byId = (id) => document.getElementById(id);
 const TYPE_ORDER = ['career', 'elementary', 'middle', 'high', 'school', 'dept', 'cohort', 'training', 'parent_school', 'assembly', 'party', 'born', 'award', 'team', 'member', 'office', 'org', 'role', 'career_path', 'region', 'family', 'collab', 'work', 'capital'];
@@ -138,9 +139,10 @@ async function explainNamesakes(nodes, token) {
       const found = await loadProfile(row.id);
       const person = found?.profile;
       if (!person) return;
-      const roles = String(person.primary_role || person.category_kr || '').split(/[,/·]/).map((part) => part.trim()).filter(Boolean);
-      const role = roles.length > 1 && person.occupations?.length ? person.occupations[person.occupations.length - 1] : (roles[0] || person.category_kr || '');
-      const year = (person.birth_date || '').slice(0, 4);
+      const roles = splitList(person.primary_role || person.category_kr || '');
+      const jobs = splitList(person.occupations);
+      const role = roles.length > 1 && jobs.length ? jobs[jobs.length - 1] : (roles[0] || formatList(person.category_kr) || '');
+      const year = birthYear(person.birth_date);
       const label = [role, year ? year + '년생' : ''].filter(Boolean).join(' · ');
       if (!label) return;
       namesakeLabels.set(row.id, label);
@@ -172,10 +174,11 @@ function nodeRows(rows, emptyText) {
     const copy = element('span', null, 'rel-next-copy');
     const note = element('span', row.note || '', 'quiet rel-next-sub');
     note.hidden = !row.note;
-    copy.append(element('span', row.name, 'nm'), note);
+    const nm = displayName(row.name, row.aliases) || UNKNOWN_NAME;
+    copy.append(element('span', nm, 'nm'), note);
     const twin = counts.get(row.name) > 1;
     if (twin) anchor.dataset.twin = '1';
-    anchor.append(avatar(row.name, row.photo, 'avatar', row.id), copy);
+    anchor.append(avatar(nm, row.photo, 'avatar', row.id), copy);
     li.append(anchor);
     list.append(li);
     nodes.push({ row: { ...row, twin }, anchor, note });

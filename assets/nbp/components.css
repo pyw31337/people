@@ -487,6 +487,11 @@ a.hrow:hover,a.hrow:focus-visible{background:var(--c-sunken)}
 .hero h1{font-size:var(--fs-display);font-weight:var(--fw-heavy);letter-spacing:var(--ls-display);line-height:1.05;margin:var(--s-3) 0 var(--s-2)}
 .hero h1 small{font-size:var(--fs-xl);font-weight:var(--fw-medium);letter-spacing:var(--ls-head);color:var(--c-ink-3);margin-left:var(--s-3)}
 .hero-line{font-size:var(--fs-lg);font-weight:var(--fw-medium);color:var(--c-ink-2)}
+/* 영문 위키 설명 원문 — 한국어 소개 자리에서 격리한 접기 영역 */
+.hero-orig{margin-top:var(--s-4);font-size:var(--fs-sm);color:var(--c-ink-3)}
+.hero-orig summary{cursor:pointer;display:inline-block;font-weight:var(--fw-semibold);color:var(--c-ink-4)}
+.hero-orig summary:hover,.hero-orig summary:focus-visible{color:var(--c-accent)}
+.hero-orig p{margin-top:var(--s-2);line-height:var(--lh-body);color:var(--c-ink-3)}
 .hero .facts{margin-top:var(--s-7);grid-template-columns:repeat(2,minmax(0,1fr));padding-top:var(--s-6);border-top:1px solid var(--c-line)}
 .hero-ph{position:relative}
 .hero-ph img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r-lg)}

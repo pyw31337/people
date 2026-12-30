@@ -79,7 +79,12 @@
     } catch (e) { /* 렛츠피플 묶음이 없으면 렛츠뉴스 값을 그대로 쓴다 */ }
   } catch (e) { return fail(true); }
   if (!B) return fail();
-  const nm = B.n, car = B.car || {}, L = B.L || {};
+  /* 표시 정제(js/people-format.js): 이름·설명·직업·생년월일을 화면 직전에만 다듬는다. 원본 B는 그대로 둔다. */
+  const PF = window.PeopleFormat || {};
+  const rawName = String(B.n ?? '');
+  const occExclude = ((B.car && B.car.occ) || []).map((row) => row[0]);
+  const nm = PF.personName ? PF.personName(B.n, B.aka, occExclude) : rawName;
+  const car = B.car || {}, L = B.L || {};
   const roles = B.hr || [];
   const historySubject = (day, title, link) => {
     if (B.ns === false) return true;
@@ -87,7 +92,7 @@
     try { original = new URL(link); } catch { return false; }
     if (original.protocol !== 'https:' || ['news.google.com', 'search.naver.com'].includes(original.hostname)) return false;
     return roles.some(([role, start, end]) => {
-      const subject = `${nm} ${role}`;
+      const subject = `${rawName} ${role}`;
       return day >= start && (!end || day <= end) && title.startsWith(subject)
         && /^(?:[이가은는]\s|\s*[,，:：·“"])/.test(title.slice(subject.length));
     });
@@ -210,10 +215,10 @@
 
   /* 가족 관계 보강 (직계존비속, 형제자매, 처가 등 공적 인적사항 기반) */
   B.rel = B.rel || [];
-  if (FAMILY_REGISTRY[nm]) {
+  if (FAMILY_REGISTRY[rawName]) {
     const existingIds = new Set(B.rel.map(r => r[0]));
     const existingNames = new Set(B.rel.map(r => (L[r[0]] || [])[0]).filter(Boolean));
-    for (const f of FAMILY_REGISTRY[nm]) {
+    for (const f of FAMILY_REGISTRY[rawName]) {
       const prev = L[f.id];
       const photo = f.photo || (prev && prev[3]) || null;
       const hasPage = (prev && prev[4] != null) ? prev[4] : (f.id.startsWith('wd:') ? 1 : 0);
@@ -254,7 +259,7 @@
       const srcQid = typeof r[4] === 'string' ? ((r[4].match(/wikidata\.org\/wiki\/(Q[1-9]\d*)/) || [])[1] || null) : null;
       const sub = (srcQid && viewerQid && srcQid !== viewerQid) ? (INVERSE[r[2]] || r[2]) : r[2];
       const name = famName((L[r[0]] || [])[0] || '');
-      if (!name || name === nm) continue;
+      if (!name || name === rawName || name === nm) continue;
       if (L[r[0]]) L[r[0]][0] = name;
       const row = [...r]; row[2] = sub;
       const idScore = (srcQid ? 4 : 0) + ((L[r[0]] || [])[4] ? 2 : 0) + (String(r[0]).startsWith('wd:') ? 1 : 0);
@@ -704,8 +709,8 @@
   const pcard = (o, defaultSub, groupKey = null) => {
     const c = L[o] || [o];
     const peerName = c[0];
-    const subLabel = getChipSub(nm, peerName, groupKey, defaultSub, o, c);
-    const tipHtml = buildRelationTooltip(nm, peerName, groupKey, subLabel, o, c);
+    const subLabel = getChipSub(rawName, peerName, groupKey, defaultSub, o, c);
+    const tipHtml = buildRelationTooltip(rawName, peerName, groupKey, subLabel, o, c);
     const chip = NB.pchip({ name: peerName, photo: c[3] ? (/^https?:/.test(c[3]) ? c[3] : B0 + c[3]) : null }, subLabel, c[4] ? href.p(o) : null, tipHtml);
     return !c[3] && /^wd:Q\d+$/.test(o) ? chip.replace('class="pchip"', `class="pchip" data-ph-id="${o}"`) : chip;
   };
@@ -714,12 +719,21 @@
   /* ── 첫 화면 ── */
   const ph = B.ph;
   const party = Pj?.party || (car.party || []).slice(-1)[0];
-  const occ = (car.occ || []).slice(0, 3);
+  /* 직업 목록은 구분자 혼재(`가수, 배우`)를 펴서 항목별 태그로 — ` · ` 하나로 보이게 한다. */
+  const occNames = PF.splitList ? PF.splitList((car.occ || []).map((row) => row[0])) : (car.occ || []).map((row) => row[0]);
+  const occ = occNames.slice(0, 3).map((name) => [name]);
+  /* 한국어 소개 자리에는 한국어만. 영문 위키 설명은 접기 영역(hero-orig)으로 격리하고,
+     영문 설명뿐이면 한국어 직업·역할(B.o)로 대체한다. */
+  const descKo = PF.koreanText ? PF.koreanText(B.d) : (B.d || '');
+  const descOrig = PF.foreignText ? PF.foreignText(B.d) : '';
+  const heroRole = descKo || (PF.formatList ? PF.formatList(B.o, { koreanOnly: true, max: 3 }) : '');
+  const aka = (B.aka || []).filter((name) => name && name !== rawName && name !== nm);
   const line = [B.k ? gl('kind:' + B.k, B.k) : '', ...((B.rt || []).map((tag) => '<a class="role-tag lk" href="people.html?q=' + encodeURIComponent(tag) + '">' + esc(tag) + '</a>')), party ? (Pj ? gl('g:party:' + Pj.party, Pj.party) : gl(party[3], party[0])) : '', occ.length ? glist(occ) : ''].filter(Boolean).join('<i class="sep">·</i>');
-  const birth = B.bd ? NB.ymd(B.bd) : B.b ? B.b + '년' : '';
+  const birth = PF.birthLabel ? (PF.birthLabel(B.bd) || PF.birthLabel(B.b)) : (B.bd ? NB.ymd(B.bd) : B.b ? B.b + '년' : '');
+  const deathLabel = PF.birthLabel ? PF.birthLabel(B.dd) : (B.dd ? B.dd + '년' : '');
   const facts = [
-    birth && ['출생', `<a class="lk" href="#s-career">${esc(birth)}</a>`, 'calendar'],     (B.bps?.length || B.bp) && ['출생지', [...new Set(B.bps?.length ? B.bps : [B.bp])].map((place) => gl('g:region:' + place, place)).join(' · '), 'map-pin'],     B.nat?.length && ['국적', B.nat.map((name) => ql(name)).join(' · '), 'world'],     B.aka?.length && ['별칭', B.aka.map((name) => ql(name)).join(' · '), 'id-badge'],     B.ag?.length && ['소속사', B.ag.map((name) => orgLink(name)).join(' · '), 'building'],     B.memof?.length && ['소속 단체', B.memof.map((name) => orgLink(name)).join(' · '), 'building'],     B.sportPos?.length && ['포지션', B.sportPos.map((name) => ql(name)).join(' · '), 'award'],
-    B.dd && ['사망', `<a class="lk" href="#s-career">${esc(B.dd + '년')}</a>`, 'calendar'],
+    birth && ['출생', `<a class="lk" href="#s-career">${esc(birth)}</a>`, 'calendar'],     (B.bps?.length || B.bp) && ['출생지', [...new Set(B.bps?.length ? B.bps : [B.bp])].map((place) => gl('g:region:' + place, place)).join(' · '), 'map-pin'],     B.nat?.length && ['국적', B.nat.map((name) => ql(name)).join(' · '), 'world'],     aka.length && ['별칭', aka.map((name) => ql(name)).join(' · '), 'id-badge'],     B.ag?.length && ['소속사', B.ag.map((name) => orgLink(name)).join(' · '), 'building'],     B.memof?.length && ['소속 단체', B.memof.map((name) => orgLink(name)).join(' · '), 'building'],     B.sportPos?.length && ['포지션', B.sportPos.map((name) => ql(name)).join(' · '), 'award'],
+    deathLabel && ['사망', `<a class="lk" href="#s-career">${esc(deathLabel)}</a>`, 'calendar'],
     car.edu?.length && ['학력', glist(car.edu, 3), 'school'],
     (car.team || car.emp || car.mem || car.label) && ['소속', glist((car.team || car.emp || car.mem || car.label).slice(-3)), 'building'],
     B.x?.military && ['병역', ql(B.x.military), 'shield'],
@@ -730,9 +744,10 @@
   const phW = ph ? Math.min(300, Math.round((ph.w || 300) / 2)) : 0;
   const head = `<section class="hero">
     <div>
-      ${B.d ? `<a class="hero-role lk" href="people.html?q=${encodeURIComponent(B.d)}">${ic('id-badge')}<span>${esc(B.d)}</span></a>` : ''}
+      ${heroRole ? `<a class="hero-role lk" href="people.html?q=${encodeURIComponent(heroRole)}">${ic('id-badge')}<span>${esc(heroRole)}</span></a>` : ''}
       <h1>${esc(nm)}${B.hz || B.en ? `<small>${[B.hz, B.en].filter(Boolean).map(esc).join(' · ')}</small>` : ''}</h1>
       ${line ? `<p class="hero-line">${line}</p>` : ''}
+      ${descOrig ? `<details class="hero-orig"><summary>영문 위키 설명</summary><p lang="en">${esc(descOrig)}</p></details>` : ''}
       ${facts.length ? NB.facts(facts) : ''}
       ${chips.length ? `<div class="hero-src">${chips.map(([u, i, t]) => `<a class="src-chip" href="${esc(u)}" target="_blank" rel="noopener">${ic(i)}${t}</a>`).join('')}</div>` : ''}
     </div>
@@ -754,12 +769,12 @@
   const eras = pos.slice(-7).map((x, i, a) => ({ y: yr(x[1], x[2]), name: positionLabel(x[0], x[1]), href: href.g(x[3]), now: !x[2] && i === a.length - 1 }));
   /* 장기 기록 */
   const HP = H?.o || [], HI = (H?.it || []).filter(x => typeof x[0] === 'string' && typeof x[1] === 'string' && historySubject(x[0], x[1], x[5])).map(x => ({ d: x[0], title: x[1], press: HP[x[2]] || '', cat: x[3], quote: x[4], url: x[5] || '', desc: x[6] || '' })).sort((a, b) => b.d.localeCompare(a.d));
-  const own = x => { const i = x.title.indexOf(nm), q = x.title.search(/["“'‘]/); return i >= 0 && (q < 0 || i < q); };
+  const own = x => { const i = x.title.indexOf(rawName), q = x.title.search(/["“'‘]/); return i >= 0 && (q < 0 || i < q); };
   const Q = HI.filter(x => x.cat === '발언' && x.quote && own(x));
   /* 발언 비교 주제: 흔한 낱말이 아니라 분야별 주제와 실제로 함께한 작품·사람만 묶는다(js/people-chronicle.js). */
   const CH = window.NB_CHRONICLE;
   const politician = CH.field(B.k) === 'politics';
-  const speechAgendas = CH.agendas(Q, { kind: B.k, name: nm, works: (B.wk || []).map(w => w[1]),
+  const speechAgendas = CH.agendas(Q, { kind: B.k, name: rawName, works: (B.wk || []).map(w => w[1]),
     people: (B.rel || []).map(r => B.L?.[r[0]]?.[0]).concat((B.mates || [])).filter(Boolean) });
   const INC = HI.filter(x => x.cat === '논란' || x.cat === '법적');
   const AR = B.ar;
@@ -1051,10 +1066,10 @@
   };
 
   /* 테마 멤버 주입 */
-  if (THEME_MEMBERS[nm]) {
+  if (THEME_MEMBERS[rawName]) {
     const existingIds = new Set(B.rel.map(r => r[0]));
     const existingNames = new Set(B.rel.map(r => (L[r[0]] || [])[0]).filter(Boolean));
-    for (const tm of THEME_MEMBERS[nm]) {
+    for (const tm of THEME_MEMBERS[rawName]) {
       const prev = L[tm.id];
       const photo = (prev && prev[3]) || null;
       L[tm.id] = [tm.name, tm.cat, tm.role, photo, tm.page === false ? 0 : 1];
@@ -1411,7 +1426,7 @@
   let yrCat = '';
   const drawYears = () => {
     const host = document.getElementById('yrs'); if (!host) return;
-    const years = CH.chronicle(yrCat ? pool.filter(a => catOf(a)[0] === yrCat) : pool, { name: nm, works: works.map(w => w.t) });
+    const years = CH.chronicle(yrCat ? pool.filter(a => catOf(a)[0] === yrCat) : pool, { name: rawName, works: works.map(w => w.t) });
     const count = {}; pool.forEach(a => { const c = catOf(a)[0]; count[c] = (count[c] || 0) + 1; });
     const tabs = [['전체', pool.length], ...Object.entries(count).sort((a, b) => b[1] - a[1])];
     document.getElementById('yr-n').textContent = years.length > 1 ? `${years[years.length - 1].year}년부터 ${years[0].year}년까지` : '';
@@ -1436,7 +1451,7 @@
     if (artsOn || !AR) return; artsOn = true;
     const button = document.getElementById('yr-all'); if (button) { button.disabled = true; button.textContent = '불러오는 중입니다'; }
     let all = [];
-    if (B.ea && AR.c < 200) { try { all = (await NB.load(`${RAW}data/db/entities/${B.ea}.json`)).timeline.filter(a => a.title.includes(nm)).map(toA); } catch (e) { } }
+    if (B.ea && AR.c < 200) { try { all = (await NB.load(`${RAW}data/db/entities/${B.ea}.json`)).timeline.filter(a => a.title.includes(rawName)).map(toA); } catch (e) { } }
     if (!all.length) {
       const mons = [...new Set((AR.m || []).map(m => m[0]))];
       const parts = await Promise.all(mons.flatMap(m => (AR.f || []).map(f => gz(`${RAW}data/db/people/${f}/${m}.json.gz`).catch(() => []))));
