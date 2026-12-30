@@ -2,7 +2,7 @@
 (function(){
   var SDK='https://pyw31337.github.io/lets/sdk/lets-entity.js?v=20261230';
   function mark(){
-    document.querySelectorAll('a[href*="/news/entity.html"][title^="career:"]').forEach(function(el){
+    document.querySelectorAll('a[href*="/news/e/"][href*="career"],a[href*="/news/entity.html"]').forEach(function(el){
       if(el.dataset.letsEntity) return;
       var name=(el.textContent||'').trim(); if(!name) return;
       el.dataset.letsEntity='org'; el.dataset.name=name;
