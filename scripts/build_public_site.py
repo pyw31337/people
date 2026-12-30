@@ -223,6 +223,19 @@ def bucket(person_id: str) -> str:
     return f"{sum(map(ord, person_id)) % 64:02x}"
 
 
+# 공개 프로필 조각 수. 64조각이면 한 조각이 1.4MB(압축 330KB)라 느린 회선에서 프로필 한 건을
+# 그리려고 수백 KB를 받아야 했다. 4096조각이면 한 조각이 20KB 안팎(압축 6~10KB)이다.
+# 주소는 js/people-common.js::profileShard 와 같은 FNV-1a 32비트 해시로 고른다(양쪽 같아야 한다).
+PROFILE_SHARDS = 4096
+
+
+def profile_shard(person_id: str) -> str:
+    h = 0x811C9DC5
+    for char in person_id:
+        h = ((h ^ ord(char)) * 0x01000193) & 0xFFFFFFFF
+    return f"{h % PROFILE_SHARDS:03x}"
+
+
 def external(url, hosts=None):
     if not isinstance(url, str):
         return ""
@@ -3880,11 +3893,21 @@ def build(output, commit, spotlight=True, quick=False):
         return
 
     _mark("profiles")
+    # 없는 부가 파일(댓글 반응·연도별 사진·사망 당시 보도)을 화면이 404로 찔러 보지 않게
+    # 있는 사람의 프로필에만 표시한다. data/history 는 프로필의 history 요약이 같은 역할을 한다.
+    for field, folder, pattern in (("has_comments", "comments", "wd-Q*.json"),
+                                   ("has_portraits", "portrait_archive", "wd-Q*.json"),
+                                   ("has_news_history", "news_history", "wd-*.json")):
+        folder_path = DATA / folder
+        present = {path.stem for path in folder_path.glob(pattern)} if folder_path.is_dir() else set()
+        for person_id in present & profiles.keys():
+            profiles[person_id][field] = True
     grouped = collections.defaultdict(dict)
     for person_id, p in sorted(profiles.items()):
-        grouped[bucket(person_id)][person_id] = p
-    for shard, rows in sorted(grouped.items()):
-        emit(output, f"data/profiles/{shard}.json", {"profiles": rows})
+        grouped[profile_shard(person_id)][person_id] = p
+    for number in range(PROFILE_SHARDS):
+        shard = f"{number:03x}"
+        emit(output, f"data/profiles/{shard}.json", {"profiles": grouped.get(shard, {})})
     if os.environ.get("PEOPLE_BUILD_STOP") == "profiles":
         print("stopped after profiles", flush=True)
         return

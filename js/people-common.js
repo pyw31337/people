@@ -150,8 +150,18 @@ export function sourceLink(label, url, className) {
 
 export const validId = (id) => /^[a-zA-Z0-9_-]{1,90}$/.test(id || '');
 
+/* 예전 64조각 별칭 지도(data/profile-aliases/NN.json)의 버킷 — 빌드의 bucket()과 같다. */
 export function bucket(id) {
   return (Array.from(id).reduce((acc, char) => acc + char.codePointAt(0), 0) % 64).toString(16).padStart(2, '0');
+}
+
+/* 공개 프로필 조각 4096개(data/profiles/NNN.json): scripts/build_public_site.py::profile_shard 와
+   같은 FNV-1a 32비트 해시를 쓴다. 64조각이면 한 조각이 1.4MB(압축 330KB)라 프로필 한 명을
+   위해 수백 KB를 받았지만 4096조각은 20KB 안팎(압축 6~10KB)이라 느린 회선에서도 금방 받는다. */
+export function profileShard(id) {
+  let hash = 0x811c9dc5;
+  for (const char of String(id)) hash = Math.imul(hash ^ char.codePointAt(0), 0x01000193) >>> 0;
+  return (hash % 4096).toString(16).padStart(3, '0');
 }
 
 export const categoryClass = (code) => 'c-' + (code || 'public');
@@ -271,17 +281,33 @@ export function portrait(profile, className = 'portrait') {
   return avatar(profile.name, profile.photo_url, className);
 }
 
-export async function getJSON(path) {
+export async function getJSON(path, options = {}) {
   // 12초 제한 — 응답이 없으면 끝나지 않는 '불러오는 중' 대신 오류 안내로 넘어간다.
-  const controller = typeof AbortController === 'function' ? new AbortController() : null;
-  const timer = controller ? setTimeout(() => controller.abort(), 12000) : 0;
-  try {
-    const response = await fetch(path, controller ? { signal: controller.signal } : undefined);
-    if (!response.ok) throw new Error('Request failed: ' + response.status);
-    return await response.json();
-  } finally {
-    clearTimeout(timer);
+  // options.timeout(ms) · options.retries(연결 오류·5xx만 같은 주소로 다시 시도) · options.retryDelay(ms)
+  const timeout = options.timeout ?? 12000;
+  const retries = options.retries ?? 0;
+  const retryDelay = options.retryDelay ?? 400;
+  let lastError;
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), timeout) : 0;
+    try {
+      const response = await fetch(path, controller ? { signal: controller.signal } : undefined);
+      if (!response.ok) {
+        const error = new Error('Request failed: ' + response.status);
+        error.status = response.status;
+        throw error;
+      }
+      return await response.json();
+    } catch (error) {
+      lastError = error;
+      if (error?.status && error.status < 500) break;  // 없는 주소(404)는 다시 시도하지 않는다
+      if (attempt < retries) await new Promise((resolve) => setTimeout(resolve, retryDelay * (attempt + 1)));
+    } finally {
+      clearTimeout(timer);
+    }
   }
+  throw lastError;
 }
 
 const shards = new Map();
@@ -291,9 +317,10 @@ const aliasShards = new Map();
 export async function loadProfile(lookup) {
   if (!validId(lookup)) return null;
   const shard = async (id) => {
-    const key = bucket(id);
+    const key = profileShard(id);
     if (!shards.has(key)) {
-      shards.set(key, getJSON('data/profiles/' + key + '.json').catch((error) => {
+      // 느린 회선에서 조각 하나가 늦어도 '없는 인물'로 끝나지 않게 15초를 두고 한 번 더 시도한다.
+      shards.set(key, getJSON('data/profiles/' + key + '.json', { timeout: 15000, retries: 1 }).catch((error) => {
         shards.delete(key);
         throw error;
       }));
