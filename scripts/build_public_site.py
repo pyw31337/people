@@ -3795,7 +3795,7 @@ def build(output, commit, spotlight=True, quick=False):
     # the commit keeps a fresh HTML document from pairing with stale scripts.
     _mark("pages")
     version = commit[:12]
-    for name in ("index.html", "person.html", "work.html", "404.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "crime.html", "explore.html", "case.html"):
+    for name in ("index.html", "person.html", "work.html", "404.html", "people.html", "orgs.html", "org.html", "relations.html", "capital.html", "taste.html", "me.html", "politics.html", "crime.html", "explore.html", "case.html", "affiliations.html"):
         text = (ROOT / name).read_text(encoding="utf-8").replace("__BUILD__", version)
         (output / name).write_text(text, encoding="utf-8")
     template = (output / "person.html").read_text(encoding="utf-8")
@@ -3814,7 +3814,7 @@ def build(output, commit, spotlight=True, quick=False):
         path.write_text(html, encoding="utf-8")
         static_urls.append(canonical)
     static_urls.append(SITE_URL + "work.html")
-    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html", "crime.html", "explore.html", "case.html"):
+    for name in ("people.html", "orgs.html", "relations.html", "capital.html", "taste.html", "politics.html", "crime.html", "explore.html", "case.html", "affiliations.html"):
         static_urls.append(SITE_URL + name)
     name_count = collections.Counter(person.get("name") for person in profiles.values())
     for pid, person in sorted(profiles.items()):
