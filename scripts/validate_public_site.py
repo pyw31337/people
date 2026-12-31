@@ -571,6 +571,15 @@ def verify(root):
                 final = any("확정" in (st.get("result") or "") for st in fig.get("stages", []))
                 check(not fig.get("name") or final, f"Named person without a final verdict: {issue.get('id')}")
                 check(not any(k in fig for k in ("victim", "photo", "address")), f"Crime issue carries a private field: {issue.get('id')}")
+            law_refs = issue.get("law_refs") or {}
+            for st in law_refs.get("statutes") or []:
+                check(bool(re.fullmatch(r"\d{6}", str(st.get("id") or ""))) and bool(st.get("name")),
+                      f"Invalid law statute ref on issue {issue.get('id')}: {st}")
+            for pr in law_refs.get("precedents") or []:
+                check(str(pr.get("t") or "") in ("prec", "detc", "expc", "decc")
+                      and bool(re.fullmatch(r"\d+", str(pr.get("id") or "")))
+                      and bool(re.fullmatch(r"\d{4}", str(pr.get("y") or ""))),
+                      f"Invalid law precedent ref on issue {issue.get('id')}: {pr}")
 
     # 기업·단체 원장: 색인의 모든 조직에 상세 파일이 있고, 소속 인물은 공개 프로필 ID만 가리킨다.
     org_index = read("data/orgs/index.json")
@@ -632,6 +641,37 @@ def verify(root):
               for path in photo_index), "Unexpected files under data/ph or data/photos")
     check({f"data/ph/{i:03d}.json" for i in range(256)} <= photo_index, "Photo index shards missing")
     expected.update(photo_index)
+
+    # 서비스 간 원장 메타 인덱스 + org/case 256-버킷 이름 해석 샤드
+    ledger_index = read("ledger/index.json")
+    expected.add("ledger/index.json")
+    check(ledger_index.get("schema") == "lets.ledger_index.v1" and ledger_index.get("owner") == "people",
+          "Invalid ledger/index.json header")
+    kinds = ledger_index.get("kinds") or {}
+    check(set(kinds) >= {"person", "org", "case"}, "Missing kinds in ledger/index.json")
+    check(kinds["person"]["count"] == len(profiles) and kinds["person"]["buckets"] == 256,
+          "Ledger person count mismatch")
+    check(kinds["org"]["count"] == org_index["total"] and kinds["org"]["buckets"] == 256,
+          "Ledger org count mismatch")
+    issue_ids = {row["id"] for row in read("data/crime/issues.json").get("issues", [])} if (root / "data" / "crime" / "issues.json").exists() else set()
+    check(kinds["case"]["count"] == len(issue_ids) and kinds["case"]["buckets"] == 256,
+          "Ledger case count mismatch")
+    for kind_name, valid_ids, id_pat in (
+        ("org", index_ids, r"^org-[0-9a-f]{12}$"),
+        ("case", issue_ids, r"^[a-z0-9][a-z0-9-]*$"),
+    ):
+        for number in range(256):
+            shard_hex = f"{number:02x}"
+            rel = f"ledger/name-shards/{kind_name}/{shard_hex}.json"
+            expected.add(rel)
+            table = read(rel)
+            check(isinstance(table, dict), f"Shard is not a JSON object: {rel}")
+            for key, rows in table.items():
+                check(exact_bucket(key) == shard_hex, f"Ledger shard key in wrong bucket: {rel} {key}")
+                check(isinstance(rows, list) and len(rows) >= 1, f"Empty shard entry: {rel} {key}")
+                for rec in rows:
+                    check(bool(re.fullmatch(id_pat, str(rec.get("id") or ""))) and rec["id"] in valid_ids,
+                          f"Ledger shard points to unknown {kind_name}: {rel} {rec}")
 
     check(public == expected, f"Unexpected publication files: {public ^ expected}")
     print(f"Verified {len(indexed):,} search links in {len(shards['shards'])} shards, {len(aliases):,} aliases "

@@ -95,3 +95,15 @@ a.trial-tile:hover { border-color: var(--accent); }
 .case-party-items { display: grid; gap: 6px; }
 .case-chip { display: grid; gap: 2px; }
 .case-figures { display: grid; gap: 18px; }
+
+.case-law-wrap { display: grid; gap: 16px; }
+.case-law-group { display: grid; gap: 6px; }
+.case-law-sub { font-size: 13px; font-weight: 700; color: var(--muted); margin: 0; }
+.case-law-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.case-law-item { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+.case-law-link { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-2, rgba(17, 24, 39, .28)); overflow-wrap: anywhere; font-weight: 600; font-size: 14px; line-height: 1.5; }
+.case-law-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.case-law-note { overflow-wrap: anywhere; }
+@media (hover: none) {
+  .case-law-link:hover { color: var(--ink); border-bottom-color: var(--line-2, rgba(17, 24, 39, .28)); background: transparent; }
+}
