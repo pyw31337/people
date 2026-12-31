@@ -234,7 +234,7 @@ function render() {
     <section class="t-sec"><div class="t-sec-h"><h2>오늘의 맞춤 인물</h2></div>
       ${recs.length ? `<div class="t-grid">${recs.map((x) => cardHTML(x.p, x)).join('')}</div>` : '<p class="t-quiet">추천할 인물이 아직 없습니다. 취향 표시를 조금 더 남겨 보세요.</p>'}
     </section>
-    ${watched.length ? `<section class="t-sec"><div class="t-sec-h"><h2>좋아요로 모은 인물</h2><span><a href="https://pyw31337.github.io/lets/me.html">마이페이지에서 전체 보기</a></span></div>
+    ${watched.length ? `<section class="t-sec"><div class="t-sec-h"><h2>좋아요로 모은 인물</h2><span><a href="https://pyw31337.github.io/lets-sdk/me.html">마이페이지에서 전체 보기</a></span></div>
       <div class="t-liked">${watched.slice(0, 16).map((p) => { const nm = displayName(p.name) || UNKNOWN_NAME; const rl = personRole(p.role, p.primary_role, p.occ); return `<a class="t-lrow" href="${esc(profileURL(p.id))}"><b>${esc(nm)}</b><span>${esc([rl, formatList(p.org)].filter(Boolean).join(' · '))}</span></a>`; }).join('')}</div></section>` : ''}`;
   // 추천 카드의 좋아요/추천해요·별로예요는 SDK가 토글한다 — 바뀌면 목록과 취향을 다시 읽어 화면을 갱신한다.
   refreshBlur(root);

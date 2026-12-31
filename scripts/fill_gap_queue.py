@@ -2,7 +2,7 @@
 """렛츠피플 일일 갭 큐(미해결 인물·기관) 자동 보강기.
 
 규격: pyw31337/all docs/ledger-link-contract.md §5
-- 입력: https://raw.githubusercontent.com/pyw31337/lets/main/data/gap-queue/by-owner/people.json
+- 입력: https://pyw31337.github.io/lets-sdk/data/gap-queue/by-owner/people.json
   (파일이 아직 없거나(404) 비어 있으면 오류 없이 정상 종료(exit 0)한다.)
 - 우선순위:
   1) 뉴스(news)에서 온 기업·기관(org)
@@ -38,7 +38,7 @@ import ledger_publish as lp  # noqa: E402
 import orgs as orgs_mod  # noqa: E402
 
 KST = timezone(timedelta(hours=9))
-DEFAULT_QUEUE_URL = "https://raw.githubusercontent.com/pyw31337/lets/main/data/gap-queue/by-owner/people.json"
+DEFAULT_QUEUE_URL = "https://pyw31337.github.io/lets-sdk/data/gap-queue/by-owner/people.json"
 UA = "LetsPeopleGapFiller/1.0 (https://pyw31337.github.io/people/)"
 WIKIDATA_API = "https://www.wikidata.org/w/api.php"
 ASSEMBLY_API = "https://open.assembly.go.kr/portal/openapi/ALLNAMEMBER"

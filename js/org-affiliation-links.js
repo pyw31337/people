@@ -1,6 +1,6 @@
 // 조직 색인(orgs.html)·소속 링크: 정확히 1건이면 조직 상세, 동명이면 조직 검색, 모호하면 평문 유지(SDK 규칙).
 (function(){
-  var SDK='https://pyw31337.github.io/lets/sdk/lets-entity.js?v=20261230';
+  var SDK='https://pyw31337.github.io/lets-sdk/sdk/lets-entity.js?v=20261230';
   function mark(){
     document.querySelectorAll('a[href*="/news/e/"][href*="career"],a[href*="/news/entity.html"]').forEach(function(el){
       if(el.dataset.letsEntity) return;
