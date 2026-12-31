@@ -4,6 +4,10 @@ on:
   schedule:
     - cron: '20 3 * * *'
   workflow_dispatch:
+    inputs:
+      budget_seconds:
+        description: 'KOBIS·OpenDART 수집 시간 예산(초). 기본 2100초(35분)'
+        default: '2100'
 
 permissions:
   contents: write
@@ -25,9 +29,14 @@ jobs:
       - name: Collect KOBIS films and OpenDART disclosures
         id: catalog
         continue-on-error: true
+        # 작업 제한 75분 안에 뒤 단계(검증·커밋)가 끝나도록 이 단계는 40분에 멈춘다.
+        # 스크립트는 35분 예산이 끝나면 받은 만큼 저장하고 정상 종료하며, 그래도 멈추지 않으면 이 단계 제한이
+        # 종료 신호를 보내고 스크립트가 저장한 뒤 끝난다. 다음 실행이 체크포인트(checked·cursor)에서 이어받는다.
+        timeout-minutes: 40
         env:
           KOBIS_API_KEY: ${{ secrets.KOBIS_API_KEY }}
           OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+          CATALOG_TIME_BUDGET_SECONDS: ${{ inputs.budget_seconds || '2100' }}
         run: python3 scripts/collect_people_catalog.py
       - name: Verify external work IDs
         continue-on-error: true
@@ -36,7 +45,7 @@ jobs:
       - name: Refresh film facts matched by KOBIS code
         # 위키데이터·한국어 위키백과. 6일이 지났을 때만 새로 받고, 실패하면 직전 결과를 유지한다.
         continue-on-error: true
-        timeout-minutes: 30
+        timeout-minutes: 15
         run: python3 scripts/collect_work_facts.py
       - name: Discover reports and verify institutional originals
         continue-on-error: true

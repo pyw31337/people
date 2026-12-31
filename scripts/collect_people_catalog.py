@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import signal
 import os
 import re
 import time
@@ -31,6 +32,47 @@ def save(store):
     temp.replace(OUT)
 
 
+# 시간 예산과 연속 통신 실패 차단.
+# 2026-12-25·28·30 실행은 KOBIS 가 느리거나 끊긴 날(요청마다 약 22초씩 대기) 이 단계에서 75분 작업 제한까지
+# 돌다가 취소됐고, 취소되면 그동안 받아 둔 내용도 커밋되지 않았다. 예산이 끝나면 받은 만큼 저장하고 정상 종료해
+# 뒤 단계(검증·커밋)가 이어지게 하고, 통신 실패가 잇따르면 그 출처는 이번 실행에서 그만 부른다.
+BUDGET_SECONDS = float(os.environ.get("CATALOG_TIME_BUDGET_SECONDS") or 35 * 60)
+MAX_NETWORK_FAILURES = 6          # 연속 통신 실패(시간 초과·연결 실패·5xx)가 이만큼이면 출처를 멈춘다
+STARTED = time.monotonic()
+STATE = {"store": None, "network_failures": 0, "stopped": ""}
+
+
+class BudgetReached(Exception):
+    """이번 실행의 시간 예산이 끝났다."""
+
+
+class SourceUnavailable(Exception):
+    """출처가 잇따라 응답하지 않아 이번 실행에서는 더 부르지 않는다."""
+
+
+def remaining() -> float:
+    return BUDGET_SECONDS - (time.monotonic() - STARTED)
+
+
+def check_budget() -> None:
+    if remaining() <= 0:
+        raise BudgetReached()
+
+
+def note_network_failure() -> None:
+    STATE["network_failures"] += 1
+    if STATE["network_failures"] >= MAX_NETWORK_FAILURES:
+        raise SourceUnavailable()
+
+
+def save_on_signal(signum, frame):
+    # 단계 제한(timeout-minutes)으로 멈출 때도 받아 둔 내용을 남긴다.
+    if STATE["store"] is not None:
+        save(STATE["store"])
+    print(f"catalog: signal {signum}; saved progress", flush=True)
+    raise SystemExit(128 + signum)
+
+
 def date_text(value):
     match = re.fullmatch(r"([0-9]{4})([0-9]{2})([0-9]{2})", value or "")
     value = "-".join(match.groups()) if match else value
@@ -49,21 +91,31 @@ def request(base, path, credential, params):
     name, secret = credential
     req = Request(base + path + "?" + urlencode({**params, name: secret}),
                   headers={"User-Agent": USER_AGENT, "Accept": "application/json"})
+    check_budget()
     time.sleep(0.35)
     for attempt in range(2):
         try:
-            with urlopen(req, timeout=22) as response:
+            with urlopen(req, timeout=max(1.0, min(22.0, remaining()))) as response:
                 raw = response.read(4_000_001)
             if len(raw) > 4_000_000:
                 raise ValueError("Response too large")
-            return json.loads(raw)
+            doc = json.loads(raw)
+            STATE["network_failures"] = 0
+            return doc
         except HTTPError as error:
             retry = error.headers.get("Retry-After", "")
             if attempt or error.code not in {429, 500, 502, 503, 504} or (retry and not retry.isdecimal()):
+                if error.code >= 500:
+                    note_network_failure()
                 raise
             if retry and int(retry) > 20:
                 raise
             time.sleep(max(int(retry or "0"), 3))
+        except OSError:
+            # URLError·TimeoutError·연결 끊김. 예산이 끝나 짧게 끊긴 요청은 예산 종료로 본다.
+            check_budget()
+            note_network_failure()
+            raise
 
 
 def kobis(path, key, params):
@@ -125,7 +177,8 @@ def discover_people(store, bridge):
     req = Request("https://query.wikidata.org/sparql?" + urlencode({"query": query}),
                   headers={"User-Agent": USER_AGENT, "Accept": "application/sparql-results+json"})
     try:
-        with urlopen(req, timeout=18) as response:
+        check_budget()
+        with urlopen(req, timeout=max(1.0, min(18.0, remaining()))) as response:
             rows = json.loads(response.read(500_000))["results"]["bindings"]
     except (OSError, ValueError, KeyError) as error:
         print(f"KOBIS identity discovery: {type(error).__name__}", flush=True)
@@ -165,6 +218,7 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
                                    people.get(code, {}).get("checked", ""), code))
     for code in pending[:person_limit]:
         try:
+            check_budget()
             doc = kobis("people/searchPeopleInfo", key, {"peopleCd": code})["peopleInfoResult"]["peopleInfo"]
             person = filmography(code, doc)
             if all_identities[code]["name"] != person["name"]:
@@ -176,6 +230,8 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
                 continue
             people[code] = {**person, "checked": day.isoformat()}
             save(store)
+        except (BudgetReached, SourceUnavailable):
+            raise
         except (OSError, ValueError, KeyError) as error:
             print(f"KOBIS person {code}: {type(error).__name__}", flush=True)
             failed = True
@@ -186,6 +242,7 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
     queue = list(bridge["works"])
     discovered = None
     try:
+        check_budget()
         target = (day - timedelta(days=1)).strftime("%Y%m%d")
         box = kobis("boxoffice/searchDailyBoxOfficeList", key, {"targetDt": target})
         queue.extend(row["movieCd"] for row in box["boxOfficeResult"]["dailyBoxOfficeList"])
@@ -197,6 +254,8 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
                        "openStartDt": release_year, "openEndDt": release_year})["movieListResult"]
         discovered = [row["movieCd"] for row in result["movieList"] if DIGITS.fullmatch(row.get("movieCd") or "")]
         queue.extend(discovered)
+    except (BudgetReached, SourceUnavailable):
+        raise
     except (OSError, ValueError, KeyError) as error:
         print(f"KOBIS film discovery: {type(error).__name__}", flush=True)
         failed = True
@@ -212,10 +271,13 @@ def collect_films(store, bridge, key, day, person_limit, film_limit):
     due.sort(key=lambda code: (code in movies, code not in first, first.get(code, 0), -int(code[:4])))
     for code in due[:film_limit]:
         try:
+            check_budget()
             doc = kobis("movie/searchMovieInfo", key, {"movieCd": code})["movieInfoResult"]["movieInfo"]
             movies[code] = {**film(code, doc), "checked": day.isoformat()}
             if not len(movies) % 10:
                 save(store)
+        except (BudgetReached, SourceUnavailable):
+            raise
         except (OSError, ValueError, KeyError) as error:
             print(f"KOBIS film {code}: {type(error).__name__}", flush=True)
             failed = True
@@ -262,6 +324,7 @@ def collect_dart(store, key, day, limit):
                                    if reports.get(":".join(row), {}).get("checked", "") < stale][:limit]:
         key_id = ":".join((code, year, report_code))
         items = []
+        check_budget()
         for row in dart("exctvSttus", key, {"corp_code": code, "bsns_year": year, "reprt_code": report_code}).get("list", []):
             receipt = row.get("rcept_no") or ""
             name, company = text(row.get("nm")), text(row.get("corp_name"))
@@ -286,6 +349,11 @@ def main():
         parser.error("Limits must be positive")
     bridge = json.loads((DATA / "catalog_identities.json").read_text(encoding="utf-8"))
     store = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
+    STATE["store"] = store
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(sig, save_on_signal)
+    for sig in (signal.SIGTERM, signal.SIGINT):
+        signal.signal(sig, save_on_signal)
     day = datetime.now(KST).date()
     failed = False
     for provider, env in (("KOBIS", "KOBIS_API_KEY"), ("OpenDART", "OPENDART_API_KEY")):
@@ -294,14 +362,29 @@ def main():
             print(f"{provider}: credentials unavailable", flush=True)
             failed = True
             continue
+        STATE["network_failures"] = 0
         try:
             if provider == "KOBIS":
                 failed |= not collect_films(store, bridge, key, day, opt.person_limit, opt.film_limit)
             else:
                 collect_dart(store, key, day, opt.dart_limit)
+        except BudgetReached:
+            STATE["stopped"] = "budget"
+            print(f"{provider}: 시간 예산 {BUDGET_SECONDS:.0f}초를 다 써서 받은 만큼 저장하고 멈춤 — 다음 실행이 이어받음",
+                  flush=True)
+            break
+        except SourceUnavailable:
+            STATE["stopped"] = "source"
+            print(f"{provider}: 통신 실패가 {MAX_NETWORK_FAILURES}번 잇따라 이번 실행에서는 그만 부름 — 다음 실행이 이어받음",
+                  flush=True)
+            failed = True
         except (OSError, ValueError, KeyError) as error:
             print(f"{provider}: {type(error).__name__}", flush=True)
             failed = True
+    save(store)
+    if STATE["stopped"] == "budget":
+        # 예산 종료는 실패가 아니다: 뒤 단계가 저장된 부분 결과를 검증·커밋한다.
+        return 0
     return int(failed)
 
 
