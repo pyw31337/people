@@ -129,7 +129,12 @@ def main():
         return 0
     site = load_rows(str(Path(args.site) / "data/profiles/*.json"))
     stats = audit("SITE", site, ledger_total=len(ledger))
-    over = mergeable_excess(site, ledger)
+    # 빌드는 동명이인 공직자에게서 옮겨 온 생년월일을 걷어낸 뒤(return_borrowed_births) 생년으로 합친다.
+    # 그래서 공개본에서 생년월일이 비워진 행은 원장의 (남의) 생년월일로 합칠 수 있다고 세지 않는다
+    # (배우 안치용·이종상과 같은 이름의 구·시·군의원, PR #154).
+    judged = {pid: ({**row, "birth_date": ""} if pid in site and not site[pid].get("birth_date") else row)
+              for pid, row in ledger.items()}
+    over = mergeable_excess(site, judged)
     year_now = date.today().year
     future = sum(1 for v in site.values() for f in ("birth_date", "death_date")
                  if YEAR.match(str(v.get(f) or '')) and int(str(v[f])[:4]) > year_now)
