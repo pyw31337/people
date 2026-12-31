@@ -145,8 +145,8 @@ with tempfile.TemporaryDirectory() as tmp:
     check(kyobo["dart"] == {"corp_code": "00113359", "stock_code": "030610"}
           and kyobo.get("stock_code") == "030610" and kyobo.get("asset_symbol") == "030610.KS",
           "씨앗 기업에 DART 고유번호·종목코드와 렛츠에셋 종목 키를 붙인다")
-    check(kyobo["info"].get("website") == "https://kyobo.com" and "favicon" in kyobo.get("logo", ""),
-          "공식 홈페이지로 모은 도메인을 기업 정보와 파비콘 로고에 쓴다")
+    check(kyobo["info"].get("website") == "https://kyobo.com" and kyobo.get("logo", "") == "",
+          "공식 홈페이지로 모은 도메인은 기업 정보에 쓰고 외부 파비콘 핫링크는 쓰지 않는다")
     future = json.loads((out / "data" / "orgs" / f"{rows['미래에셋증권']['id']}.json").read_text(encoding="utf-8"))
     check(future["stock_code"] == "006800", "같은 이름에 옛 종목코드가 있으면 현재 상장 종목코드를 고른다")
     samsung = json.loads((out / "data" / "orgs" / f"{rows['삼성전자']['id']}.json").read_text(encoding="utf-8"))

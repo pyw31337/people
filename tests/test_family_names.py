@@ -41,7 +41,7 @@ class FamilyNamesTest(unittest.TestCase):
     def test_person_js_hides_nameless_family_rows(self):
         person_js = (ROOT / "assets" / "nbp" / "person.js").read_text(encoding="utf-8")
         self.assertIn("const name = famName((L[r[0]] || [])[0] || '');", person_js)
-        self.assertIn("if (!name || name === nm) continue;", person_js)
+        self.assertIn("if (!name || name === rawName || name === nm) continue;", person_js)
 
 
 if __name__ == "__main__":

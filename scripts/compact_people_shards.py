@@ -74,8 +74,10 @@ def main():
         merge_row(rows[target], rows[pid])
     removed = set(merges) | set(blocked)
     for path, payload in shards.items():
-        payload["profiles"] = {pid: row for pid, row in payload["profiles"].items()
+        payload["profiles"] = {pid: row for pid, row in sorted(payload["profiles"].items())
                                 if pid not in removed}
+        if "count" in payload:
+            payload["count"] = len(payload["profiles"])
         path.write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n",
                         encoding="utf-8")
     redirects_path = DATA / "profile-redirects.json"
@@ -87,11 +89,11 @@ def main():
         while target in redirects and target not in seen:
             seen.add(target)
             target = redirects[target]
-        if target in rows and legacy not in rows:
+        if target in rows and target not in removed and (legacy not in rows or legacy in removed):
             redirects[legacy] = target
         else:
             redirects.pop(legacy, None)
-    redirects_path.write_text(json.dumps(dict(sorted(redirects.items())), ensure_ascii=False) + "\n",
+    redirects_path.write_text(json.dumps(dict(sorted(redirects.items())), ensure_ascii=False, separators=(",", ":")) + "\n",
                               encoding="utf-8")
     print(f"redirects now {len(redirects):,}")
 

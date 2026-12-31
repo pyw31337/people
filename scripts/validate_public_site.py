@@ -588,6 +588,7 @@ def verify(root):
     expected.add("data/orgs/index.json")
     expected.add("data/orgs/hits.json")
     expected.add("data/orgs/logos.json")
+    expected.add("data/orgs/redirects.json")
     org_logo_files = {path for path in public if path.startswith("assets/org-logos/")}
     check(all(re.fullmatch(r"assets/org-logos/[0-9a-f]{12}\.(webp|svg)", path) for path in org_logo_files),
           "Unexpected org logo files")
@@ -654,6 +655,13 @@ def verify(root):
     check(set(kinds) >= {"person", "org", "case"}, "Missing kinds in ledger/index.json")
     check(kinds["person"]["count"] == len(profiles) and kinds["person"]["buckets"] == 256,
           "Ledger person count mismatch")
+    person_id_pat = re.compile(kinds["person"]["id_pattern"])
+    for pid in profiles:
+        check(bool(person_id_pat.fullmatch(pid)), f"Published person ID violates ledger id_pattern: {pid}")
+    org_redirects = read("data/orgs/redirects.json")
+    check(isinstance(org_redirects, dict), "Invalid org redirects")
+    for retired_oid, target_oid in org_redirects.items():
+        check(retired_oid not in index_ids and target_oid in index_ids, f"Invalid org redirect: {retired_oid} -> {target_oid}")
     check(kinds["org"]["count"] == org_index["total"] and kinds["org"]["buckets"] == 256,
           "Ledger org count mismatch")
     issue_ids = {row["id"] for row in read("data/crime/issues.json").get("issues", [])} if (root / "data" / "crime" / "issues.json").exists() else set()
