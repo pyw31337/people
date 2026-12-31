@@ -340,6 +340,49 @@ def prepare(org: dict, limit: int = 160) -> dict:
     return {"member_count": total, "members": top, "truncated": total > limit}
 
 
+def apply_org_redirects(by_id: dict[str, dict], seeds: dict, links: dict[str, str]) -> dict[str, str]:
+    """중복 조직 ID를 canonical 조직으로 통합하고 리다이렉트 표를 반환한다."""
+    redirects: dict[str, str] = {}
+    for retired, canonical in sorted((seeds.get("org_redirects") or {}).items()):
+        if not retired or not canonical or retired == canonical:
+            continue
+        if canonical not in by_id:
+            continue
+        redirects[retired] = canonical
+        if retired in by_id:
+            old = by_id.pop(retired)
+            target = by_id[canonical]
+            if old.get("name") and old["name"] != target["name"] and old["name"] not in target["aliases"]:
+                target["aliases"].append(old["name"])
+            for alias in old.get("aliases") or []:
+                if alias and alias != target["name"] and alias not in target["aliases"]:
+                    target["aliases"].append(alias)
+            target["members"].extend(old.get("members") or [])
+            for src in old.get("sources") or []:
+                if src and src not in target["sources"]:
+                    target["sources"].append(src)
+        for name, oid in list(links.items()):
+            if oid == retired:
+                links[name] = canonical
+    return redirects
+
+
+def apply_insurer_aliases(by_id: dict[str, dict], seeds: dict,
+                          insurer_ids: dict[str, str], links: dict[str, str]) -> None:
+    """33개 보험사(기존 상장사·신규 씨앗 모두)의 정식 법인명·(주)/주식회사 별칭을 org에 붙인다."""
+    for row in seeds.get("insurers") or []:
+        oid = insurer_ids.get(row.get("insurer_id") or "") or row.get("people_org_id") or ""
+        if not oid or oid not in by_id:
+            continue
+        target = by_id[oid]
+        for alias in [row.get("name") or "", row.get("dart_corp_name") or "", *(row.get("aliases") or [])]:
+            alias = str(alias or "").strip()
+            if alias and alias != target["name"] and alias not in target["aliases"]:
+                target["aliases"].append(alias)
+            if alias:
+                links.setdefault(alias, oid)
+
+
 def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict, updated: str) -> dict:
     """조직 색인·상세를 쓰고 인물에 `org_links`를 붙인다. 반환값은 빌드 보고용 집계."""
     dart_path = data_dir / "evidence" / "dart_corp_codes.json"
@@ -355,7 +398,9 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
     seeded = seed_listed_companies(by_id, dart_by_name, symbols)
     # 렛츠인슈 보험사 가운데 원장에 없던 비상장·상장폐지 보험사(data/orgs/insurer_seeds.json)
     insurer_seeds = load_insurer_seeds(data_dir)
+    org_redirects = apply_org_redirects(by_id, insurer_seeds, links)
     insurer_ids, seeded_insurers = seed_insurers(by_id, insurer_seeds, links)
+    apply_insurer_aliases(by_id, insurer_seeds, insurer_ids, links)
     insurer_rels = insurer_relations(insurer_seeds, insurer_ids, by_id)
     orgs = sorted(by_id.values(), key=lambda r: (-len(r["members"]), r["name"]))
     for row in orgs:
@@ -449,6 +494,8 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
     (output_dir / "data" / "orgs" / "logos.json").write_text(
         json.dumps({"schema": 1, "logos": {row["id"]: row["logo"] for row in index if row["logo"]}},
                    ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    (output_dir / "data" / "orgs" / "redirects.json").write_text(
+        json.dumps(dict(sorted(org_redirects.items())), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     (data_dir / "orgs").mkdir(parents=True, exist_ok=True)
     (data_dir / "orgs" / "candidates.json").write_text(
         json.dumps({"schema": 1, "orgs": [{"id": o["id"], "name": o["name"], "type": o["type"],

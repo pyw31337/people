@@ -1,0 +1,4249 @@
+{
+ "schema": 1,
+ "about": "보수적 중복 탐지기에서 자동 병합하지 않고 검토 대상으로 남긴 동명이인·모호 후보 요약",
+ "counts": {
+  "high_confidence_merged": 23681,
+  "merged_into_wd_q": 2268,
+  "merged_non_wd": 21413,
+  "ambiguous_groups": 10411
+ },
+ "sample_wd_merges": [
+  {
+   "name": "G.NA",
+   "retired": "p-b2abf1c24eaf",
+   "canonical": "wd-Q292717"
+  },
+  {
+   "name": "J. C. R. 리클라이더",
+   "retired": "p-1c42c8549bc6",
+   "canonical": "wd-Q92778"
+  },
+  {
+   "name": "J. 브루스 이스메이",
+   "retired": "elite-735b5b35ef77",
+   "canonical": "wd-Q347381"
+  },
+  {
+   "name": "J. 브루스 이스메이",
+   "retired": "p-324fa05e703c",
+   "canonical": "wd-Q347381"
+  },
+  {
+   "name": "J. 앨런 하이넥",
+   "retired": "p-fcd0c2478013",
+   "canonical": "wd-Q350468"
+  },
+  {
+   "name": "JAY B",
+   "retired": "p-2f9ea80a8577",
+   "canonical": "wd-Q491048"
+  },
+  {
+   "name": "JOO",
+   "retired": "p-cb8f9eb90dcd",
+   "canonical": "wd-Q484027"
+  },
+  {
+   "name": "Kei",
+   "retired": "p-ade2df784daf",
+   "canonical": "wd-Q12588803"
+  },
+  {
+   "name": "Key",
+   "retired": "p-8512d1d6dc41",
+   "canonical": "wd-Q483980"
+  },
+  {
+   "name": "가기산",
+   "retired": "p-d167e9d19748",
+   "canonical": "wd-Q12582290"
+  },
+  {
+   "name": "가리 카스파로프",
+   "retired": "p-05d16dc7a42b",
+   "canonical": "wd-Q28614"
+  },
+  {
+   "name": "가재환",
+   "retired": "elite-32dc4341a92b",
+   "canonical": "wd-Q55726950"
+  },
+  {
+   "name": "가재환",
+   "retired": "p-9dbc94826530",
+   "canonical": "wd-Q55726950"
+  },
+  {
+   "name": "강감창",
+   "retired": "p-350e839e746a",
+   "canonical": "wd-Q21824767"
+  },
+  {
+   "name": "강경화",
+   "retired": "p-d5790b6926ba",
+   "canonical": "wd-Q6362240"
+  },
+  {
+   "name": "강경희",
+   "retired": "p-f0cebbae63e6",
+   "canonical": "wd-Q86939740"
+  },
+  {
+   "name": "강구",
+   "retired": "p-f013601460cf",
+   "canonical": "wd-Q55736535"
+  },
+  {
+   "name": "강깊은",
+   "retired": "p-58a6dd0cb7b7",
+   "canonical": "wd-Q119819755"
+  },
+  {
+   "name": "강대기",
+   "retired": "p-65ad70c9fd39",
+   "canonical": "wd-Q92991717"
+  },
+  {
+   "name": "강동연",
+   "retired": "p-2250e5e3872a",
+   "canonical": "wd-Q97477938"
+  },
+  {
+   "name": "강동연",
+   "retired": "p-f6e832f654f8",
+   "canonical": "wd-Q97477938"
+  },
+  {
+   "name": "강명민",
+   "retired": "p-0fcf6a0e0d97",
+   "canonical": "wd-Q137187433"
+  },
+  {
+   "name": "강명석",
+   "retired": "elite-5c0f69ca8cb7",
+   "canonical": "wd-Q121774524"
+  },
+  {
+   "name": "강명석",
+   "retired": "p-bc85fcfcde05",
+   "canonical": "wd-Q121774524"
+  },
+  {
+   "name": "강병기",
+   "retired": "p-5701154e2fd8",
+   "canonical": "wd-Q16080002"
+  },
+  {
+   "name": "강병수",
+   "retired": "p-ad282f24d739",
+   "canonical": "wd-Q31175354"
+  },
+  {
+   "name": "강병수",
+   "retired": "p-ee914274f6e8",
+   "canonical": "wd-Q31175354"
+  },
+  {
+   "name": "강사임",
+   "retired": "p-fe1772ca962d",
+   "canonical": "wd-Q115803858"
+  },
+  {
+   "name": "강서룡",
+   "retired": "elite-b88ce4ed5101",
+   "canonical": "wd-Q30609491"
+  },
+  {
+   "name": "강서룡",
+   "retired": "p-45432e71121b",
+   "canonical": "wd-Q30609491"
+  },
+  {
+   "name": "강석구",
+   "retired": "p-2570b4a84538",
+   "canonical": "wd-Q112022118"
+  },
+  {
+   "name": "강석구",
+   "retired": "p-f1fff17d108d",
+   "canonical": "wd-Q112022118"
+  },
+  {
+   "name": "강선명",
+   "retired": "p-d5073a108778",
+   "canonical": "wd-Q16177616"
+  },
+  {
+   "name": "강성위",
+   "retired": "p-878ee8f6b1ae",
+   "canonical": "wd-Q136449376"
+  },
+  {
+   "name": "강순주",
+   "retired": "p-a1aad3890cf1",
+   "canonical": "wd-Q59818313"
+  },
+  {
+   "name": "강신민",
+   "retired": "p-a2051a2dbfdf",
+   "canonical": "wd-Q90261498"
+  },
+  {
+   "name": "강신업",
+   "retired": "elite-77fbf6a07bac",
+   "canonical": "wd-Q60058047"
+  },
+  {
+   "name": "강신업",
+   "retired": "elite-7f62166d56bd",
+   "canonical": "wd-Q60058047"
+  },
+  {
+   "name": "강신업",
+   "retired": "p-09862c6593e2",
+   "canonical": "wd-Q60058047"
+  },
+  {
+   "name": "강신업",
+   "retired": "p-86900abd8ef3",
+   "canonical": "wd-Q60058047"
+  },
+  {
+   "name": "강신호",
+   "retired": "elite-71830061307d",
+   "canonical": "wd-Q12582966"
+  },
+  {
+   "name": "강신호",
+   "retired": "p-9f389da60359",
+   "canonical": "wd-Q12582966"
+  },
+  {
+   "name": "강영광",
+   "retired": "p-53bd8ca99006",
+   "canonical": "wd-Q115773794"
+  },
+  {
+   "name": "강요식",
+   "retired": "p-4345221ff14b",
+   "canonical": "wd-Q134098545"
+  },
+  {
+   "name": "강요식",
+   "retired": "p-d98ec2299b4f",
+   "canonical": "wd-Q134098545"
+  },
+  {
+   "name": "강유",
+   "retired": "p-7b6c13fdffe3",
+   "canonical": "wd-Q90427302"
+  },
+  {
+   "name": "강윤식",
+   "retired": "p-a40e7f4b210e",
+   "canonical": "wd-Q138847504"
+  },
+  {
+   "name": "강윤한",
+   "retired": "p-39165a2a5688",
+   "canonical": "wd-Q93354314"
+  },
+  {
+   "name": "강윤형",
+   "retired": "p-557d0149248e",
+   "canonical": "wd-Q117454264"
+  },
+  {
+   "name": "강인",
+   "retired": "p-49edafe5e88b",
+   "canonical": "wd-Q483175"
+  },
+  {
+   "name": "강일원",
+   "retired": "elite-6c7fb0d8e2d3",
+   "canonical": "wd-Q18683558"
+  },
+  {
+   "name": "강일원",
+   "retired": "p-e5b9ad185499",
+   "canonical": "wd-Q18683558"
+  },
+  {
+   "name": "강재우",
+   "retired": "p-05fba2747a11",
+   "canonical": "wd-Q59696328"
+  },
+  {
+   "name": "강준만",
+   "retired": "p-646f022b3359",
+   "canonical": "wd-Q12583099"
+  },
+  {
+   "name": "강타",
+   "retired": "p-7f1be410949b",
+   "canonical": "wd-Q482847"
+  },
+  {
+   "name": "강태섭",
+   "retired": "p-95c50e8652c0",
+   "canonical": "wd-Q57416049"
+  },
+  {
+   "name": "강헌",
+   "retired": "elite-a4f21cc29097",
+   "canonical": "wd-Q16630679"
+  },
+  {
+   "name": "강헌",
+   "retired": "p-9fb19ac42f45",
+   "canonical": "wd-Q16630679"
+  },
+  {
+   "name": "강희락",
+   "retired": "elite-5715cbcd3e61",
+   "canonical": "wd-Q16080051"
+  },
+  {
+   "name": "강희락",
+   "retired": "elite-aeca20bb39fc",
+   "canonical": "wd-Q16080051"
+  },
+  {
+   "name": "강희락",
+   "retired": "p-52bcef66054a",
+   "canonical": "wd-Q16080051"
+  },
+  {
+   "name": "강희락",
+   "retired": "p-98377360fade",
+   "canonical": "wd-Q16080051"
+  },
+  {
+   "name": "강희영",
+   "retired": "p-1029aed6fd4f",
+   "canonical": "wd-Q88869561"
+  },
+  {
+   "name": "개브리엘 기퍼즈",
+   "retired": "p-f0b0dc333a57",
+   "canonical": "wd-Q193703"
+  },
+  {
+   "name": "거미",
+   "retired": "p-f64cb04b6b85",
+   "canonical": "wd-Q446878"
+  },
+  {
+   "name": "거티 코리",
+   "retired": "p-b0efcc734afb",
+   "canonical": "wd-Q204733"
+  },
+  {
+   "name": "게르만 티토프",
+   "retired": "p-cefe2bc37e35",
+   "canonical": "wd-Q152298"
+  },
+  {
+   "name": "게르하르 아르메우에르 한센",
+   "retired": "p-843369e5f819",
+   "canonical": "wd-Q217344"
+  },
+  {
+   "name": "게르하르트 슈뢰더",
+   "retired": "p-60e8b9a9aeab",
+   "canonical": "wd-Q2530"
+  },
+  {
+   "name": "게이브 뉴웰",
+   "retired": "elite-678cf4a95533",
+   "canonical": "wd-Q347418"
+  },
+  {
+   "name": "게이브 뉴웰",
+   "retired": "p-416a6f34f6bd",
+   "canonical": "wd-Q347418"
+  },
+  {
+   "name": "경상현",
+   "retired": "p-487f9b4ad6bc",
+   "canonical": "wd-Q23950431"
+  },
+  {
+   "name": "계명찬",
+   "retired": "p-966fc08e0911",
+   "canonical": "wd-Q42789009"
+  },
+  {
+   "name": "계봉혁",
+   "retired": "elite-cb468f867d0e",
+   "canonical": "wd-Q102629374"
+  },
+  {
+   "name": "계봉혁",
+   "retired": "p-0d237cd7a438",
+   "canonical": "wd-Q102629374"
+  },
+  {
+   "name": "계승혁",
+   "retired": "p-e58ce0336a37",
+   "canonical": "wd-Q116169559"
+  },
+  {
+   "name": "고경신",
+   "retired": "p-5cfc22a98372",
+   "canonical": "wd-Q117827017"
+  },
+  {
+   "name": "고경철",
+   "retired": "p-12b3ce382671",
+   "canonical": "wd-Q47178202"
+  },
+  {
+   "name": "고도일",
+   "retired": "p-482b785bb8ad",
+   "canonical": "wd-Q130382578"
+  },
+  {
+   "name": "고든 무어",
+   "retired": "elite-afcfc6dab9de",
+   "canonical": "wd-Q243969"
+  },
+  {
+   "name": "고든 무어",
+   "retired": "p-1946fab61bba",
+   "canonical": "wd-Q243969"
+  },
+  {
+   "name": "고든 브라운",
+   "retired": "p-d68a2eeacd5d",
+   "canonical": "wd-Q10648"
+  },
+  {
+   "name": "고민환",
+   "retired": "p-d3bf317f71ca",
+   "canonical": "wd-Q21575632"
+  },
+  {
+   "name": "고병균",
+   "retired": "p-9cc8737a9dda",
+   "canonical": "wd-Q134725691"
+  },
+  {
+   "name": "고석오",
+   "retired": "p-5bb753faa015",
+   "canonical": "wd-Q57562394"
+  },
+  {
+   "name": "고어 비달",
+   "retired": "p-1eff08fac94f",
+   "canonical": "wd-Q167821"
+  },
+  {
+   "name": "고영기",
+   "retired": "elite-f6baddf70eac",
+   "canonical": "wd-Q11672757"
+  },
+  {
+   "name": "고영기",
+   "retired": "p-b743289e78c5",
+   "canonical": "wd-Q11672757"
+  },
+  {
+   "name": "고원중",
+   "retired": "p-ed1e976e5bd3",
+   "canonical": "wd-Q60960471"
+  },
+  {
+   "name": "고원훈",
+   "retired": "elite-0f4ba349b7e4",
+   "canonical": "wd-Q16178477"
+  },
+  {
+   "name": "고원훈",
+   "retired": "p-9268fa429cd9",
+   "canonical": "wd-Q16178477"
+  },
+  {
+   "name": "고윤석",
+   "retired": "p-730102e61a1b",
+   "canonical": "wd-Q71732139"
+  },
+  {
+   "name": "고은",
+   "retired": "p-9a02d8194c79",
+   "canonical": "wd-Q494036"
+  },
+  {
+   "name": "고은",
+   "retired": "p-b93363d2f357",
+   "canonical": "wd-Q494036"
+  },
+  {
+   "name": "고일욱",
+   "retired": "elite-8c4dff63046a",
+   "canonical": "wd-Q79903747"
+  },
+  {
+   "name": "고일욱",
+   "retired": "p-5b23ebc9236e",
+   "canonical": "wd-Q79903747"
+  },
+  {
+   "name": "고중석",
+   "retired": "elite-3a8186d015e3",
+   "canonical": "wd-Q55727438"
+  },
+  {
+   "name": "고중석",
+   "retired": "p-b40f1f2d33e1",
+   "canonical": "wd-Q55727438"
+  },
+  {
+   "name": "고프 휘틀럼",
+   "retired": "p-93009ad13f14",
+   "canonical": "wd-Q23333"
+  },
+  {
+   "name": "고황경",
+   "retired": "p-6ec83068cf48",
+   "canonical": "wd-Q12584502"
+  }
+ ],
+ "ambiguous_sample": [
+  {
+   "name": "A. J. 크로닌",
+   "ids": [
+    "wd-Q179059",
+    "p-3dcfffef70b0"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q179059:1896:Scottish novelist (1896–1981)",
+    "p-3dcfffef70b0::공인 인물"
+   ]
+  },
+  {
+   "name": "A. R. 라만",
+   "ids": [
+    "wd-Q108560",
+    "p-21fea17fa443"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q108560:1966:Indian composer and musician",
+    "p-21fea17fa443::공인 인물"
+   ]
+  },
+  {
+   "name": "Choi Soon-hwa",
+   "ids": [
+    "med-nurses-83727849",
+    "med_990063"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "med-nurses-83727849::Choi Soon-hwa (Korean: 최순화; born Oc",
+    "med_990063::Choi Soon-hwa 대한민국 공공 의료인 프로필"
+   ]
+  },
+  {
+   "name": "Eazy-E",
+   "ids": [
+    "wd-Q36804",
+    "p-21dfcba3b731"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q36804:1964:American rapper (1964–1995)",
+    "p-21dfcba3b731::공인 인물"
+   ]
+  },
+  {
+   "name": "Eunyoung Kim",
+   "ids": [
+    "wd-Q111497168",
+    "wd-Q56948203"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q111497168:1973:South Korean composer (1973-)",
+    "wd-Q56948203::연구원"
+   ]
+  },
+  {
+   "name": "Hyung Jun Kim",
+   "ids": [
+    "wd-Q77598869",
+    "wd-Q90765118",
+    "wd-Q92140344"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q77598869::연구원",
+    "wd-Q90765118::연구원",
+    "wd-Q92140344::연구원"
+   ]
+  },
+  {
+   "name": "J. K. 시먼스",
+   "ids": [
+    "wd-Q150482",
+    "p-1dc8dc2a6cbc"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q150482:1955:American actor (born 1955)",
+    "p-1dc8dc2a6cbc::공인 인물"
+   ]
+  },
+  {
+   "name": "J. R. D. 타타",
+   "ids": [
+    "wd-Q468334",
+    "p-963ee1dba246"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q468334:1904:French‑born Indian industrialist (1904–1",
+    "p-963ee1dba246::공인 인물"
+   ]
+  },
+  {
+   "name": "Ji Yeon Kim",
+   "ids": [
+    "wd-Q40659010",
+    "wd-Q90804515"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q40659010::연구원",
+    "wd-Q90804515::연구원"
+   ]
+  },
+  {
+   "name": "Juhyung Lee",
+   "ids": [
+    "wd-Q113472026",
+    "wd-Q94556382"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q113472026::Author of 2020 Thesis (Ph.D.) at St",
+    "wd-Q94556382::researcher (ORCID 0000-0003-1444-92"
+   ]
+  },
+  {
+   "name": "Jun. K",
+   "ids": [
+    "wd-Q484815",
+    "p-3d207881ed2e"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q484815:1988:2PM의 메인 보컬이자 리더",
+    "p-3d207881ed2e::가수"
+   ]
+  },
+  {
+   "name": "Kim Yong-won",
+   "ids": [
+    "wd-Q11646916",
+    "p-2d32b6fdfb3a"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q11646916:스루가다이대학",
+    "p-2d32b6fdfb3a:이화여자대학교"
+   ]
+  },
+  {
+   "name": "Kim Yong-won",
+   "ids": [
+    "wd-Q11646916",
+    "p-6c470d1625e8"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q11646916:스루가다이대학",
+    "p-6c470d1625e8:게이오기주쿠 대학"
+   ]
+  },
+  {
+   "name": "Lee Soo-jin (politician, born May 1969)",
+   "ids": [
+    "med-nurses-64273317",
+    "med_893322"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "med-nurses-64273317::Lee Soo-jin (Korean: 이수진; born 14 M",
+    "med_893322::Lee Soo-jin (politician, born May 1"
+   ]
+  },
+  {
+   "name": "LØREN",
+   "ids": [
+    "wd-Q110116012",
+    "wd-Q99734537"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q110116012:1995:",
+    "wd-Q99734537::대한민국 작사가, 작곡가, 음악가"
+   ]
+  },
+  {
+   "name": "M. 나이트 샤말란",
+   "ids": [
+    "wd-Q51489",
+    "p-bbb3d806ae4e"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q51489:1970:American filmmaker (born 1970)",
+    "p-bbb3d806ae4e::공인 인물"
+   ]
+  },
+  {
+   "name": "MC몽",
+   "ids": [
+    "wd-Q489888",
+    "p-4e52181fdaee"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q489888:1979:대한민국의 래퍼, 음악 프로듀서",
+    "p-4e52181fdaee:1979:가수"
+   ]
+  },
+  {
+   "name": "Seung Woo Kim",
+   "ids": [
+    "wd-Q61195429",
+    "wd-Q88237768"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q61195429::연구원",
+    "wd-Q88237768::researcher (ORCID 0000-0002-2102-65"
+   ]
+  },
+  {
+   "name": "SunB",
+   "ids": [
+    "med-doctors-3975499",
+    "med_881039"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "med-doctors-3975499::선비는 대한민국의 의사 & DJ, 프로듀서 & 모델이다. 본명은",
+    "med_881039::SunB 대한민국 공공 의료인 프로필"
+   ]
+  },
+  {
+   "name": "가브리엘 바티스투타",
+   "ids": [
+    "wd-Q170376",
+    "p-56001c204896"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q170376:1969:Argentine association football player",
+    "p-56001c204896::공인 인물"
+   ]
+  },
+  {
+   "name": "가세로",
+   "ids": [
+    "wd-Q55726937",
+    "p-a977a7459e44"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q55726937:경찰대학",
+    "p-a977a7459e44:더불어민주당"
+   ]
+  },
+  {
+   "name": "가을",
+   "ids": [
+    "wd-Q109420011",
+    "wd-Q134704078"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q109420011:2002:대한민국의 가수 (2002년 출생)",
+    "wd-Q134704078:1992:대한민국의 가수 (1992년 출생)"
+   ]
+  },
+  {
+   "name": "가인",
+   "ids": [
+    "wd-Q485672",
+    "p-ac37a1e60fd4"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q485672:1987:걸 그룹 브라운 아이드 걸스의 리드보컬, 리드댄서",
+    "p-ac37a1e60fd4:1987:가수"
+   ]
+  },
+  {
+   "name": "간정태",
+   "ids": [
+    "wd-Q97237259",
+    "p-69a919b5bdb7"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q97237259:1959:대한민국의 정치인, 울주군의원",
+    "p-69a919b5bdb7:1959:더불어민주당 울산광역시 울주군다선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "갈봉근",
+   "ids": [
+    "wd-Q16079986",
+    "p-61aaf6969c2c"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q16079986:중앙대학교",
+    "p-61aaf6969c2c:유신정우회"
+   ]
+  },
+  {
+   "name": "강건우",
+   "ids": [
+    "wd-Q112022594",
+    "p-86cb54233774"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q112022594:2001:대한민국의 가수, 배우",
+    "p-86cb54233774:1973:더불어민주당 부산광역시 남구라선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강건욱",
+   "ids": [
+    "wd-Q38642147",
+    "wd-Q6362227",
+    "p-29b05d33660d"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q38642147:1966:의사",
+    "wd-Q6362227:1971:South Korean Olympic field hockey p",
+    "p-29b05d33660d::약학자"
+   ]
+  },
+  {
+   "name": "강경숙",
+   "ids": [
+    "wd-Q126684391",
+    "elite-5d5bb9ab6867"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q126684391:1967:대한민국의 정치인",
+    "elite-5d5bb9ab6867::국회의원"
+   ]
+  },
+  {
+   "name": "강경숙",
+   "ids": [
+    "wd-Q126684391",
+    "p-45758780da60"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q126684391:원광대학교",
+    "p-45758780da60:조국혁신당"
+   ]
+  },
+  {
+   "name": "강경식",
+   "ids": [
+    "wd-Q10855113",
+    "wd-Q28699266",
+    "wd-Q31175351",
+    "p-5440b6eb2a41"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q10855113:1936:South Korean politician",
+    "wd-Q28699266:1940:South Korean politician",
+    "wd-Q31175351:1966:South Korean politician (1966-)",
+    "p-5440b6eb2a41:1940:한국국민당 제12대 국회의원"
+   ]
+  },
+  {
+   "name": "강경옥",
+   "ids": [
+    "wd-Q16176874",
+    "p-91600536b73f"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16176874:1907:대한민국의 정치인",
+    "p-91600536b73f:1907:무소속 제5대 국회의원"
+   ]
+  },
+  {
+   "name": "강경진",
+   "ids": [
+    "wd-Q1723709",
+    "wd-Q49252726"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q1723709:1973:대한민국의 배드민턴 선수",
+    "wd-Q49252726:1893:대한민국의 독립운동가"
+   ]
+  },
+  {
+   "name": "강경호",
+   "ids": [
+    "wd-Q12582720",
+    "wd-Q12582721",
+    "wd-Q16176909",
+    "p-aeef96c59453"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q12582720:1987:대한민국의 종합 격투기 선수",
+    "wd-Q12582721:1950:대한민국의 소설가",
+    "wd-Q16176909:1946:대한민국의 기업인",
+    "p-aeef96c59453::대한민국의 기업인"
+   ]
+  },
+  {
+   "name": "강경흠",
+   "ids": [
+    "wd-Q117434853",
+    "p-5c523603f30f"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q117434853:1993:South Korean politician",
+    "p-5c523603f30f:1993:더불어민주당 제주특별자치도 제주특별자치도 제주시 아라동을선거구 시·도의원"
+   ]
+  },
+  {
+   "name": "강구",
+   "ids": [
+    "wd-Q55736535",
+    "med-doctors-1808623"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q55736535:강원대학교",
+    "med-doctors-1808623:대한민국 보건의료계"
+   ]
+  },
+  {
+   "name": "강구",
+   "ids": [
+    "wd-Q55736535",
+    "med_689711"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q55736535:강원대학교",
+    "med_689711:대한민국 의료계"
+   ]
+  },
+  {
+   "name": "강근식",
+   "ids": [
+    "wd-Q109460579",
+    "p-3740cc339c09"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q109460579:1960:South Korean politician",
+    "p-3740cc339c09:1960:자유한국당 경상남도 통영시제2선거구 시·도의원"
+   ]
+  },
+  {
+   "name": "강근호",
+   "ids": [
+    "wd-Q16176990",
+    "p-0aecad219143"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16176990:1934:대한민국의 정치인 (1934–2008)",
+    "p-0aecad219143:1934:신민당 제8대 국회의원"
+   ]
+  },
+  {
+   "name": "강금식",
+   "ids": [
+    "wd-Q12582738",
+    "p-726092486226"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q12582738:성균관대학교",
+    "p-726092486226:평화민주당"
+   ]
+  },
+  {
+   "name": "강금실",
+   "ids": [
+    "wd-Q3565116",
+    "p-98791a910a27"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q3565116:1957:대한민국의 법조인",
+    "p-98791a910a27::대한민국의 법조인"
+   ]
+  },
+  {
+   "name": "강기갑",
+   "ids": [
+    "wd-Q1392184",
+    "p-51bc0ee7da49"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q1392184:1953:대한민국의 농민 운동가 출신 정치인",
+    "p-51bc0ee7da49:1953:민주노동당 제18대 국회의원"
+   ]
+  },
+  {
+   "name": "강기문",
+   "ids": [
+    "wd-Q12582740",
+    "p-1cbf811a335b"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q12582740:1899:한국의 정치인 (1908–?)",
+    "p-1cbf811a335b:1999:정치인"
+   ]
+  },
+  {
+   "name": "강기석",
+   "ids": [
+    "wd-Q18380673",
+    "p-c8c889ef58fc"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q18380673:1954:South Korean journalist",
+    "p-c8c889ef58fc:1954:더불어민주당 광주광역시 서구라선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강기영",
+   "ids": [
+    "wd-Q12582742",
+    "wd-Q19349195"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q12582742:1966:South Korean composer",
+    "wd-Q19349195:1983:대한민국의 배우"
+   ]
+  },
+  {
+   "name": "강기윤",
+   "ids": [
+    "wd-Q16079990",
+    "elite-348d30b1c7a4"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16079990:1960:국민의힘 국회의원",
+    "elite-348d30b1c7a4::국회의원"
+   ]
+  },
+  {
+   "name": "강기윤",
+   "ids": [
+    "wd-Q16079990",
+    "p-15d7cc935f29"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16079990:1960:국민의힘 국회의원",
+    "p-15d7cc935f29:1960:미래통합당 제21대 국회의원"
+   ]
+  },
+  {
+   "name": "강기정",
+   "ids": [
+    "wd-Q12582747",
+    "elite-af2bc264c1d2"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12582747:1964:대한민국의 정치인",
+    "elite-af2bc264c1d2::(전)국회의원"
+   ]
+  },
+  {
+   "name": "강기정",
+   "ids": [
+    "wd-Q12582747",
+    "p-165b60123c02"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12582747:1964:대한민국의 정치인",
+    "p-165b60123c02:1964:더불어민주당 제제8대 광주광역시특별시장/도지사"
+   ]
+  },
+  {
+   "name": "강기천",
+   "ids": [
+    "wd-Q24856189",
+    "p-99ba1893d740"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q24856189:한양대학교",
+    "p-99ba1893d740:민주공화당"
+   ]
+  },
+  {
+   "name": "강기필",
+   "ids": [
+    "wd-Q18998214",
+    "p-9601e099e8b5"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q18998214:1934:South Korean politician",
+    "p-9601e099e8b5:1934:한국국민당 제11대 국회의원"
+   ]
+  },
+  {
+   "name": "강기훈",
+   "ids": [
+    "elite-46ffb7bf1c5a",
+    "p-044d82c37508"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "elite-46ffb7bf1c5a::디지털데일리 디지털데일리 경제 기자",
+    "p-044d82c37508::대한민국의 통계학자"
+   ]
+  },
+  {
+   "name": "강길만",
+   "ids": [
+    "wd-Q18998220",
+    "p-1543954d2e75"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q18998220:1928:대한민국의 정치인 (1928–2022)",
+    "p-1543954d2e75:1928:무소속 제9대 국회의원"
+   ]
+  },
+  {
+   "name": "강길부",
+   "ids": [
+    "wd-Q12582750",
+    "elite-d754b8bfa687"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12582750:1942:South Korean politician",
+    "elite-d754b8bfa687::(전)국회의원"
+   ]
+  },
+  {
+   "name": "강길부",
+   "ids": [
+    "wd-Q12582750",
+    "p-e309b0deca24"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q12582750:성균관대학교",
+    "p-e309b0deca24:무소속"
+   ]
+  },
+  {
+   "name": "강남구",
+   "ids": [
+    "wd-Q21080558",
+    "p-67783f864356"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q21080558:1990:대한민국의 기업인",
+    "p-67783f864356:1979:더불어민주당 부산광역시 사하구나선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강남영",
+   "ids": [
+    "wd-Q16177005",
+    "wd-Q99363760"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q16177005:1972:대한민국 여배우",
+    "wd-Q99363760::researcher"
+   ]
+  },
+  {
+   "name": "강다은",
+   "ids": [
+    "wd-Q108821707",
+    "wd-Q118373599"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q108821707::South Korean actor",
+    "wd-Q118373599::South Korean singer"
+   ]
+  },
+  {
+   "name": "강달수",
+   "ids": [
+    "wd-Q123157400",
+    "wd-Q12582772",
+    "wd-Q97228994",
+    "p-1bb9d20b3c2f"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q123157400:1962:South Korean politician (1962-)",
+    "wd-Q12582772:1904:대한민국의 정치인 (1905–1981)",
+    "wd-Q97228994:1927:South Korean lawyer and politician ",
+    "p-1bb9d20b3c2f:1905:정치인"
+   ]
+  },
+  {
+   "name": "강대규",
+   "ids": [
+    "wd-Q101421724",
+    "p-e67d7aca9a37"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q101421724:1974:대한민국의 영화 감독",
+    "p-e67d7aca9a37:1964:더불어민주당 경상남도 김해시다선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강대길",
+   "ids": [
+    "wd-Q50809504",
+    "p-fc951efc371a"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q50809504:1966:South Korean politician",
+    "p-fc951efc371a:1966:국민의힘 울산광역시 동구제3선거구 시·도의원"
+   ]
+  },
+  {
+   "name": "강대성",
+   "ids": [
+    "wd-Q16177058",
+    "p-45e8f3ea4b84"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q16177058:1977:대한민국의 배우 (1977–2010)",
+    "p-45e8f3ea4b84:1976:더불어민주당 전라남도 신안군라선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강대식",
+   "ids": [
+    "wd-Q28699742",
+    "elite-bf01c2862718"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q28699742:1959:국민의힘 국회의원",
+    "elite-bf01c2862718::국회의원"
+   ]
+  },
+  {
+   "name": "강대식",
+   "ids": [
+    "wd-Q28699742",
+    "p-7712a610960b"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q28699742:계명대학교",
+    "p-7712a610960b:국민의힘"
+   ]
+  },
+  {
+   "name": "강대원",
+   "ids": [
+    "wd-Q249228",
+    "wd-Q97888999",
+    "p-eee86baf4eaf"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q249228:1931:대한민국의 반도체 물리학자 (1931–1992)",
+    "wd-Q97888999::연구원",
+    "p-eee86baf4eaf::대한민국의 반도체 물리학자 (1931–1992)"
+   ]
+  },
+  {
+   "name": "강대희",
+   "ids": [
+    "wd-Q17682928",
+    "med-doctors-1144039"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q17682928:서울대학교",
+    "med-doctors-1144039:대한민국 보건의료계"
+   ]
+  },
+  {
+   "name": "강대희",
+   "ids": [
+    "wd-Q17682928",
+    "med_752091"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q17682928:서울대학교",
+    "med_752091:대한민국 의료계"
+   ]
+  },
+  {
+   "name": "강대희",
+   "ids": [
+    "wd-Q17682928",
+    "p-15eb50bd1b05"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q17682928:1962:대한민국의 의사",
+    "p-15eb50bd1b05::대한민국의 의사"
+   ]
+  },
+  {
+   "name": "강동석",
+   "ids": [
+    "wd-Q16079996",
+    "wd-Q39086582",
+    "wd-Q48645210",
+    "wd-Q492816"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q16079996:1938:South Korean businessperson",
+    "wd-Q39086582:1969:South Korean yachtsman",
+    "wd-Q48645210:1928:대한민국의 독립운동가 (1928–2004)",
+    "wd-Q492816:1954:South Korean violinist"
+   ]
+  },
+  {
+   "name": "강동수",
+   "ids": [
+    "wd-Q132431782",
+    "wd-Q59787508"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q132431782:1994:South Korean table tennis player",
+    "wd-Q59787508:1961:South Korean novelist"
+   ]
+  },
+  {
+   "name": "강동엽",
+   "ids": [
+    "wd-Q102105394",
+    "wd-Q12965736"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q102105394::Ph.D. Korea Advanced Institute of S",
+    "wd-Q12965736:1979:South Korean actor"
+   ]
+  },
+  {
+   "name": "강동우",
+   "ids": [
+    "wd-Q114055319",
+    "wd-Q115676819",
+    "wd-Q116213434",
+    "p-095ef54cbe0f"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q114055319:1956:대한민국의 성의학자",
+    "wd-Q115676819::대한민국 배우",
+    "wd-Q116213434:1992:South Korean actor (1992-)",
+    "p-095ef54cbe0f:1956:더불어민주당 제주특별자치도 제주특별자치도 제주시 구좌읍·우도면선"
+   ]
+  },
+  {
+   "name": "강동우 (의사)",
+   "ids": [
+    "med-doctors-4181507",
+    "med_170205"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "med-doctors-4181507::강동우(한국어: 姜東佑, Kang Dong-woo)는 대한민국의",
+    "med_170205::강동우 (의사) 대한민국 공공 의료인 프로필"
+   ]
+  },
+  {
+   "name": "강동원",
+   "ids": [
+    "wd-Q20444368",
+    "wd-Q488031",
+    "wd-Q54914105",
+    "elite-037f1cf0828c",
+    "p-9f1042b05ed4"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q20444368:1975:South Korean journalist",
+    "wd-Q488031:1981:대한민국의 배우",
+    "wd-Q54914105:1953:대한민국의 정치인",
+    "elite-037f1cf0828c::(전)국회의원"
+   ]
+  },
+  {
+   "name": "강동원 (1953년)",
+   "ids": [
+    "wd-Q15981015",
+    "p-4ab49ddbbfc5"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q15981015:1953:South Korean politician (1953-)",
+    "p-4ab49ddbbfc5:1953:통합진보당 제19대 국회의원"
+   ]
+  },
+  {
+   "name": "강동윤",
+   "ids": [
+    "wd-Q492821",
+    "p-9c73e9c812df"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q492821:1989:대한민국의 바둑 기사",
+    "p-9c73e9c812df::조선민주주의인민공화국의 정치인"
+   ]
+  },
+  {
+   "name": "강동한",
+   "ids": [
+    "elite-4f80bcc297b6",
+    "p-460f814e80b9"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "elite-4f80bcc297b6:1981:플리토 플리토 사내이사",
+    "p-460f814e80b9::플리토 플리토 사내이사"
+   ]
+  },
+  {
+   "name": "강동호",
+   "ids": [
+    "wd-Q2908776",
+    "wd-Q30014972"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q2908776:1985:대한민국의 배우",
+    "wd-Q30014972:1995:뉴이스트의 메인보컬"
+   ]
+  },
+  {
+   "name": "강득구",
+   "ids": [
+    "wd-Q20651589",
+    "elite-7af6d4cd4d9f"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q20651589:1963:South Korean politician",
+    "elite-7af6d4cd4d9f::국회의원"
+   ]
+  },
+  {
+   "name": "강득구",
+   "ids": [
+    "wd-Q20651589",
+    "p-250cf26098ec"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q20651589:1963:South Korean politician",
+    "p-250cf26098ec:1963:더불어민주당 제22대 국회의원"
+   ]
+  },
+  {
+   "name": "강만수",
+   "ids": [
+    "wd-Q126684132",
+    "wd-Q6362244",
+    "p-3af1069f24ee"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q126684132:1968:South Korean politician",
+    "wd-Q6362244:1955:South Korean Olympic volleyball pla",
+    "p-3af1069f24ee:1968:국민의힘 경상북도 성주군선거구 시·도의원"
+   ]
+  },
+  {
+   "name": "강명구",
+   "ids": [
+    "wd-Q126684302",
+    "elite-541f1a9592b1"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q126684302:1977:대한민국의 정치인",
+    "elite-541f1a9592b1::국회의원"
+   ]
+  },
+  {
+   "name": "강명구",
+   "ids": [
+    "wd-Q126684302",
+    "p-340cf0ed63fe"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q126684302:1977:대한민국의 정치인",
+    "p-340cf0ed63fe:1977:국민의힘 제22대 국회의원"
+   ]
+  },
+  {
+   "name": "강명순",
+   "ids": [
+    "wd-Q12582849",
+    "p-7175d6816d1a"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12582849:1952:대한민국의 정치인 (1952-2021)",
+    "p-7175d6816d1a:1952:한나라당 제18대 국회의원"
+   ]
+  },
+  {
+   "name": "강명자",
+   "ids": [
+    "med-oriental_doctors-1405728",
+    "med_936455"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "med-oriental_doctors-1405728::강명자(姜明孜, 1948년 8월 28일 ~ )는 대한민국의 여성",
+    "med_936455::강명자 대한민국 공공 의료인 프로필"
+   ]
+  },
+  {
+   "name": "강명주",
+   "ids": [
+    "wd-Q102192015",
+    "p-1e7783856c09"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q102192015:1964:Ph.D. University of California, Los Ange",
+    "p-1e7783856c09::사회복지학자"
+   ]
+  },
+  {
+   "name": "강무경",
+   "ids": [
+    "elite-cdad24ba1836",
+    "p-f20e8f0537a0"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "elite-cdad24ba1836:1958:크레버스 크레버스 감사",
+    "p-f20e8f0537a0::크레버스 크레버스 감사"
+   ]
+  },
+  {
+   "name": "강문봉",
+   "ids": [
+    "wd-Q12582855",
+    "p-53e9cf16097d"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q12582855:연세대학교",
+    "p-53e9cf16097d:유신정우회"
+   ]
+  },
+  {
+   "name": "강문용",
+   "ids": [
+    "wd-Q16219432",
+    "p-b45ebdb662fe"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16219432:1922:South Korean politician",
+    "p-b45ebdb662fe:1922:유신정우회 제9대 국회의원"
+   ]
+  },
+  {
+   "name": "강미숙",
+   "ids": [
+    "wd-Q17099308",
+    "p-a2eaac296cfc"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q17099308:1968:South Korean wheelchair curler",
+    "p-a2eaac296cfc:1951:더불어민주당 충청북도 단양군 기초의원(비례)"
+   ]
+  },
+  {
+   "name": "강민",
+   "ids": [
+    "wd-Q105704753",
+    "wd-Q112022592",
+    "wd-Q119710511",
+    "wd-Q12582859",
+    "wd-Q21575566",
+    "wd-Q68480484"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q105704753:2007:South Korean actor",
+    "wd-Q112022592:2001:South Korean singer",
+    "wd-Q119710511::",
+    "wd-Q12582859:1982:대한민국의 전직 스타크래프트 프로게이머이자 현직 인터넷 방송인"
+   ]
+  },
+  {
+   "name": "강민경",
+   "ids": [
+    "wd-Q20779743",
+    "wd-Q6823994",
+    "elite-29a31366f1f7",
+    "p-2067424677b2"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q20779743:1973:South Korean model",
+    "wd-Q6823994:1990:South Korean singer and actress",
+    "elite-29a31366f1f7::비즈워치 비즈워치 기자",
+    "p-2067424677b2::공인 인물"
+   ]
+  },
+  {
+   "name": "강민구",
+   "ids": [
+    "wd-Q97195970",
+    "p-1c0f7b466518"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q97195970:1964:South Korean politician",
+    "p-1c0f7b466518:1964:더불어민주당 대구광역시 수성구제1선거구 시·도의원"
+   ]
+  },
+  {
+   "name": "강민국",
+   "ids": [
+    "wd-Q93878757",
+    "elite-b5ef55a136c4"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q93878757:1971:국민의힘 국회의원",
+    "elite-b5ef55a136c4::국회의원"
+   ]
+  },
+  {
+   "name": "강민국",
+   "ids": [
+    "wd-Q93878757",
+    "p-8b6befa3f48f"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q93878757:1971:국민의힘 국회의원",
+    "p-8b6befa3f48f:1971:국민의힘 제22대 국회의원"
+   ]
+  },
+  {
+   "name": "강민서",
+   "ids": [
+    "wd-Q126683794",
+    "wd-Q131547763"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q126683794:2004:South Korean singer (2004-)",
+    "wd-Q131547763:2001:South Korean singer"
+   ]
+  },
+  {
+   "name": "강민석",
+   "ids": [
+    "elite-216aec7650c1",
+    "p-1c9c2519ea2c"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "elite-216aec7650c1:1978:바로팜 바로팜 이사",
+    "p-1c9c2519ea2c::바로팜 바로팜 이사"
+   ]
+  },
+  {
+   "name": "강민수",
+   "ids": [
+    "wd-Q124961339",
+    "wd-Q19794500",
+    "wd-Q462545"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q124961339:1993:South Korean singer",
+    "wd-Q19794500:1974:South Korean journalist",
+    "wd-Q462545:1986:대한민국의 전 축구 선수"
+   ]
+  },
+  {
+   "name": "강민우",
+   "ids": [
+    "wd-Q126684311",
+    "wd-Q16079999",
+    "elite-6e38855b8788"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q126684311:2006:South Korean footballer",
+    "wd-Q16079999:1987:대한민국의 축구 선수",
+    "elite-6e38855b8788::SBS SBS 정치 기자"
+   ]
+  },
+  {
+   "name": "강민정",
+   "ids": [
+    "wd-Q16080000",
+    "wd-Q93076104",
+    "elite-e71490c7c7b7",
+    "p-314cd5dfa94b"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q16080000:1984:South Korean actress",
+    "wd-Q93076104:1961:대한민국의 제21대 국회의원",
+    "elite-e71490c7c7b7::국회의원",
+    "p-314cd5dfa94b:1961:열린민주당 제21대 국회의원"
+   ]
+  },
+  {
+   "name": "강민주",
+   "ids": [
+    "wd-Q124039208",
+    "wd-Q20651590",
+    "wd-Q64177288"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q124039208:1992:South Korean singer (1992-)",
+    "wd-Q20651590:1965:South Korean singer; b. 1965",
+    "wd-Q64177288:2001:대한민국의 가수"
+   ]
+  },
+  {
+   "name": "강민혁",
+   "ids": [
+    "wd-Q36111889",
+    "wd-Q485966",
+    "wd-Q51218564"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q36111889:1999:대한민국의 남자 배드민턴 선수",
+    "wd-Q485966:1991:대한민국의 드러머, 배우",
+    "wd-Q51218564:1981:South Korean alpine skier"
+   ]
+  },
+  {
+   "name": "강민희",
+   "ids": [
+    "wd-Q55767435",
+    "wd-Q66377043"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q55767435:1991:South Korean singer",
+    "wd-Q66377043:2002:대한민국의 가수"
+   ]
+  },
+  {
+   "name": "강범석",
+   "ids": [
+    "wd-Q28699574",
+    "p-82daeba8261e"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q28699574:1966:South Korean politician",
+    "p-82daeba8261e:1966:국민의힘 인천광역시 서구 구·시·군의 장"
+   ]
+  },
+  {
+   "name": "강병규",
+   "ids": [
+    "wd-Q16080001",
+    "p-8994971d6d39"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q16080001:1954:South Korean politician",
+    "p-8994971d6d39:1931:민주공화당 제10대 국회의원"
+   ]
+  },
+  {
+   "name": "강병원",
+   "ids": [
+    "wd-Q22972717",
+    "elite-126a7b80348f"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q22972717:1971:대한민국의 정치인",
+    "elite-126a7b80348f::국회의원"
+   ]
+  },
+  {
+   "name": "강병원",
+   "ids": [
+    "wd-Q22972717",
+    "p-3763f0054d10"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q22972717:1971:대한민국의 정치인",
+    "p-3763f0054d10:1971:더불어민주당 제21대 국회의원"
+   ]
+  },
+  {
+   "name": "강병조",
+   "ids": [
+    "med-doctors-1717310",
+    "med_241094"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "med-doctors-1717310::강병조는 정신의학자로, 전 경북대학교 대학 교수이다. 1973년",
+    "med_241094::강병조 대한민국 공공 의료인 프로필"
+   ]
+  },
+  {
+   "name": "강병준",
+   "ids": [
+    "wd-Q16080003",
+    "p-17fb0073ce4f"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q16080003:1893:South Korean lawyer",
+    "p-17fb0073ce4f:1974:국민의힘 대구광역시 남구가선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강병찬",
+   "ids": [
+    "wd-Q16080004",
+    "p-0185d9746bf6"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q16080004:1951:대한민국의 축구인 (1951-2002)",
+    "p-0185d9746bf6:1982:진보당 서울특별시 성동구다선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강병택",
+   "ids": [
+    "wd-Q92735261",
+    "p-16c5a3d4822f"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q92735261::수의학자",
+    "p-16c5a3d4822f::수의학자"
+   ]
+  },
+  {
+   "name": "강보라",
+   "ids": [
+    "wd-Q16067479",
+    "wd-Q55727040"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q16067479:1985:South Korean voice actress",
+    "wd-Q55727040:1978:배우"
+   ]
+  },
+  {
+   "name": "강보라미",
+   "ids": [
+    "wd-Q89310998",
+    "p-1917197bace0"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q89310998::의사",
+    "p-1917197bace0::의사"
+   ]
+  },
+  {
+   "name": "강보성",
+   "ids": [
+    "wd-Q12582884",
+    "p-6594512d397b"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12582884:1930:대한민국의 정치인 (1930–2021)",
+    "p-6594512d397b:1930:통일민주당 제13대 국회의원"
+   ]
+  },
+  {
+   "name": "강봉균",
+   "ids": [
+    "wd-Q16080006",
+    "p-0629c4bf9c7f"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16080006:1943:South Korean politician",
+    "p-0629c4bf9c7f:1943:통합민주당 제18대 국회의원"
+   ]
+  },
+  {
+   "name": "강봉옥",
+   "ids": [
+    "wd-Q16177498",
+    "p-cc3afd3eb592"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q16177498:1903:South Korean politician",
+    "p-cc3afd3eb592:1902:자유당 제3대 국회의원"
+   ]
+  },
+  {
+   "name": "강봉용",
+   "ids": [
+    "wd-Q18998238",
+    "p-39e3af969060"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q18998238:1915:South Korean politician",
+    "p-39e3af969060:1915:민주당 제5대 국회의원"
+   ]
+  },
+  {
+   "name": "강부자",
+   "ids": [
+    "wd-Q6824264",
+    "p-bb5d990099fd"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q6824264:1941:대한민국의 배우",
+    "p-bb5d990099fd:1941:통일국민당 제14대 국회의원"
+   ]
+  },
+  {
+   "name": "강삼재",
+   "ids": [
+    "wd-Q16177542",
+    "p-1e9c0aa60c66"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q16177542:경남대학교",
+    "p-1e9c0aa60c66:한나라당"
+   ]
+  },
+  {
+   "name": "강상욱",
+   "ids": [
+    "wd-Q18998245",
+    "wd-Q87873445",
+    "p-37242dc0bfc9"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q18998245:1929:South Korean politician",
+    "wd-Q87873445:1958:무기화학자",
+    "p-37242dc0bfc9:1927:민주공화당 제9대 국회의원"
+   ]
+  },
+  {
+   "name": "강상원 (배우)",
+   "ids": [
+    "wd-Q55727044",
+    "p-7aa962f32689"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q55727044:1988:South Korean actor",
+    "p-7aa962f32689:1960:더불어민주당 전북특별자치도 고창군다선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강서경",
+   "ids": [
+    "wd-Q18044351",
+    "wd-Q81226414"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q18044351:1989:대한민국의 여자 테니스 선수",
+    "wd-Q81226414:1977:South Korean artist"
+   ]
+  },
+  {
+   "name": "강서하",
+   "ids": [
+    "wd-Q135319448",
+    "wd-Q27953783"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q135319448:1998:대한민국의 배우 (1998년 출생)",
+    "wd-Q27953783:1994:대한민국의 배우 (1994–2025)"
+   ]
+  },
+  {
+   "name": "강석범",
+   "ids": [
+    "wd-Q113502479",
+    "wd-Q39274267"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q113502479:1972:South Korean director and screenwri",
+    "wd-Q39274267::연구원"
+   ]
+  },
+  {
+   "name": "강석진",
+   "ids": [
+    "wd-Q19939280",
+    "elite-e60383bd0f6c"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q19939280:1961:대한민국의 수학자·성추행범 (1961〜)",
+    "elite-e60383bd0f6c::(전)국회의원"
+   ]
+  },
+  {
+   "name": "강석진",
+   "ids": [
+    "wd-Q19939280",
+    "p-a2f0fcdc3208"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q19939280:1961:대한민국의 수학자·성추행범 (1961〜)",
+    "p-a2f0fcdc3208:1959:새누리당 제20대 국회의원"
+   ]
+  },
+  {
+   "name": "강석호",
+   "ids": [
+    "wd-Q16080013",
+    "elite-c1057a8a3725"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16080013:1955:South Korean politician",
+    "elite-c1057a8a3725::(전)국회의원"
+   ]
+  },
+  {
+   "name": "강석호",
+   "ids": [
+    "wd-Q16080013",
+    "p-436a8d69531c"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16080013:1955:South Korean politician",
+    "p-436a8d69531c:1955:새누리당 제20대 국회의원"
+   ]
+  },
+  {
+   "name": "강석화",
+   "ids": [
+    "wd-Q78116330",
+    "p-071dec9964a3"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q78116330:2000:South Korean singer",
+    "p-071dec9964a3::한국의 역사학자"
+   ]
+  },
+  {
+   "name": "강석훈",
+   "ids": [
+    "wd-Q12582926",
+    "elite-6bf07d344e53"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12582926:1964:South Korean politician",
+    "elite-6bf07d344e53::국회의원"
+   ]
+  },
+  {
+   "name": "강석훈",
+   "ids": [
+    "wd-Q12582926",
+    "p-1ae4c6ee6b6f"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q12582926:성신여자대학교, 대우경제연구소",
+    "p-1ae4c6ee6b6f:새누리당"
+   ]
+  },
+  {
+   "name": "강석희",
+   "ids": [
+    "wd-Q10855124",
+    "p-2bd0857bd82a"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q10855124:1934:대한민국의 작곡가 (1934–2020)",
+    "p-2bd0857bd82a::대한민국의 외교관으로, 2020년부터 2024년까지 제19대 주에티오피아"
+   ]
+  },
+  {
+   "name": "강선규",
+   "ids": [
+    "wd-Q16177641",
+    "wd-Q3087614",
+    "p-9874680ab8aa"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q16177641:1925:South Korean politician",
+    "wd-Q3087614:1986:대한민국의 축구 지도자",
+    "p-9874680ab8aa:1925:민정당 제6대 국회의원"
+   ]
+  },
+  {
+   "name": "강선영",
+   "ids": [
+    "wd-Q16177629",
+    "elite-8323bcf76d3e"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16177629:1925:대한민국의 무용가 (1925–2016)",
+    "elite-8323bcf76d3e::국회의원"
+   ]
+  },
+  {
+   "name": "강선영",
+   "ids": [
+    "wd-Q16177629",
+    "p-35ce7ebc9271"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q16177629:1925:대한민국의 무용가 (1925–2016)",
+    "p-35ce7ebc9271:1966:국민의미래 제22대 국회의원"
+   ]
+  },
+  {
+   "name": "강선우",
+   "ids": [
+    "wd-Q90819592",
+    "elite-14ca394d588a"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q90819592:1978:대한민국의 정치인",
+    "elite-14ca394d588a::국회의원"
+   ]
+  },
+  {
+   "name": "강선우",
+   "ids": [
+    "wd-Q90819592",
+    "p-a49eb9d51886"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q90819592:사우스다코타 주립 대학교",
+    "p-a49eb9d51886:더불어민주당"
+   ]
+  },
+  {
+   "name": "강성구",
+   "ids": [
+    "wd-Q12582928",
+    "p-23afa4cb7d86"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q12582928:수원대학교",
+    "p-23afa4cb7d86:새천년민주당"
+   ]
+  },
+  {
+   "name": "강성모",
+   "ids": [
+    "wd-Q16177638",
+    "p-215e9adf0823"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16177638:1933:대한민국의 기업인 출신 정치가 (1933–2023)",
+    "p-215e9adf0823:1933:민주정의당 제13대 국회의원"
+   ]
+  },
+  {
+   "name": "강성민",
+   "ids": [
+    "wd-Q102054870",
+    "wd-Q6824112",
+    "p-2dd462341bdd"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q102054870::인하대학교 박사 출신 교수",
+    "wd-Q6824112:1979:대한민국의 배우",
+    "p-2dd462341bdd:1971:더불어민주당 제주특별자치도 제주특별자치도 제주시 이도2동을선거구"
+   ]
+  },
+  {
+   "name": "강성욱",
+   "ids": [
+    "wd-Q12582930",
+    "wd-Q16067482"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q12582930:1961:South Korean businessperson",
+    "wd-Q16067482::대한민국의 성우, 배우"
+   ]
+  },
+  {
+   "name": "강성원",
+   "ids": [
+    "wd-Q18998252",
+    "wd-Q30606876",
+    "p-54cc910e6afd"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q18998252:1928:대한민국의 축산업 겸 정치인 (1928-2019)",
+    "wd-Q30606876:1948:South Korean politician",
+    "p-54cc910e6afd:1928:민주공화당 제8대 국회의원"
+   ]
+  },
+  {
+   "name": "강성재",
+   "ids": [
+    "wd-Q18998258",
+    "p-6ca75974b96f"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q18998258:1939:대한민국의 국회의원",
+    "p-6ca75974b96f:1939:신한국당 제15대 국회의원"
+   ]
+  },
+  {
+   "name": "강성진",
+   "ids": [
+    "wd-Q105856564",
+    "wd-Q12582937",
+    "p-0721b0ea22ab"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q105856564:2003:대한민국의 축구 선수 (2003년 출생)",
+    "wd-Q12582937:1971:대한민국의 배우",
+    "p-0721b0ea22ab::기업인"
+   ]
+  },
+  {
+   "name": "강성찬",
+   "ids": [
+    "wd-Q86345430",
+    "p-a8b634317157"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q86345430:서울대학교 의과대학",
+    "p-a8b634317157:더불어민주당"
+   ]
+  },
+  {
+   "name": "강성천",
+   "ids": [
+    "wd-Q16177654",
+    "p-0d1b20f60bc0"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16177654:1940:South Korean trade unionist",
+    "p-0d1b20f60bc0:1940:한나라당 제18대 국회의원"
+   ]
+  },
+  {
+   "name": "강성태",
+   "ids": [
+    "wd-Q12582941",
+    "wd-Q50809772",
+    "wd-Q69696831",
+    "p-9e3a9a627216"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q12582941:1903:South Korean politician (1903-1976)",
+    "wd-Q50809772:1960:South Korean politician",
+    "wd-Q69696831:1983:South Korean businessperson",
+    "p-9e3a9a627216:1903:자유당 제4대 국회의원"
+   ]
+  },
+  {
+   "name": "강성훈",
+   "ids": [
+    "wd-Q498905",
+    "wd-Q57566974",
+    "wd-Q6362311",
+    "wd-Q97195977",
+    "p-1cf403009e6e"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q498905:1980:대한민국의 가수",
+    "wd-Q57566974:1963:재료과학자",
+    "wd-Q6362311:1987:대한민국의 남자 골프 선수",
+    "wd-Q97195977:1979:South Korean actor"
+   ]
+  },
+  {
+   "name": "강성희",
+   "ids": [
+    "wd-Q118117027",
+    "wd-Q70301687",
+    "elite-a32dcd02e92e",
+    "p-2bc984eb09cf"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q118117027:1972:대한민국의 정치인",
+    "wd-Q70301687:1921:South Korean playwright",
+    "elite-a32dcd02e92e::국회의원",
+    "p-2bc984eb09cf:1972:진보당 제21대 국회의원 | · · :"
+   ]
+  },
+  {
+   "name": "강세종",
+   "ids": [
+    "wd-Q89324233",
+    "p-c0f0eaf37cd3"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q89324233::물리학자",
+    "p-c0f0eaf37cd3::물리학자"
+   ]
+  },
+  {
+   "name": "강세형",
+   "ids": [
+    "wd-Q16177672",
+    "wd-Q63975266",
+    "p-147b3a779172"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q16177672:1899:대한민국의 정치인 (1899–1960)",
+    "wd-Q63975266:1998:가수",
+    "p-147b3a779172:1899:무소속 제3대 국회의원"
+   ]
+  },
+  {
+   "name": "강수림",
+   "ids": [
+    "wd-Q18998265",
+    "p-6d80e3773faf"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q18998265:1947:South Korean politician",
+    "p-6d80e3773faf:1947:민주당 제14대 국회의원"
+   ]
+  },
+  {
+   "name": "강수연",
+   "ids": [
+    "wd-Q449147",
+    "wd-Q6362297"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q449147:1966:대한민국의 배우 (1966–2022)",
+    "wd-Q6362297:1976:대한민국의 여자 골프 선수"
+   ]
+  },
+  {
+   "name": "강수정",
+   "ids": [
+    "wd-Q12582953",
+    "p-5c9a0735dd41"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12582953:1977:대한민국의 방송인",
+    "p-5c9a0735dd41:1977:더불어민주당 서울특별시 금천구 기초의원(비례)"
+   ]
+  },
+  {
+   "name": "강수진",
+   "ids": [
+    "wd-Q10855126",
+    "wd-Q16067485",
+    "wd-Q16080015",
+    "wd-Q28700827",
+    "wd-Q6362300",
+    "p-39cd35eb6223"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q10855126:1967:South Korean ballet dancer",
+    "wd-Q16067485:1965:대한민국의 성우",
+    "wd-Q16080015:1977:South Korean television presenter a",
+    "wd-Q28700827:1990:South Korean actress"
+   ]
+  },
+  {
+   "name": "강수현",
+   "ids": [
+    "wd-Q136449098",
+    "p-15e169e00df8"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q136449098:1995:South Korean actress",
+    "p-15e169e00df8:1962:국민의힘 경기도 양주시 구·시·군의 장"
+   ]
+  },
+  {
+   "name": "강숙자",
+   "ids": [
+    "wd-Q18998270",
+    "p-7defe851cb44"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q18998270:울산대학교",
+    "p-7defe851cb44:민주국민당"
+   ]
+  },
+  {
+   "name": "강승구",
+   "ids": [
+    "wd-Q19939283",
+    "p-06fe0ac8ea19"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q19939283:1903:South Korean politician",
+    "p-06fe0ac8ea19:1903:민정당 제6대 국회의원"
+   ]
+  },
+  {
+   "name": "강승규",
+   "ids": [
+    "wd-Q16080016",
+    "elite-df86795f48ed"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16080016:1963:대한민국의 정치인",
+    "elite-df86795f48ed::국회의원"
+   ]
+  },
+  {
+   "name": "강승규",
+   "ids": [
+    "wd-Q16080016",
+    "p-416e016a3b32"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16080016:1963:대한민국의 정치인",
+    "p-416e016a3b32:1963:국민의힘 제22대 국회의원"
+   ]
+  },
+  {
+   "name": "강승연",
+   "ids": [
+    "wd-Q105704770",
+    "wd-Q135011797"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q105704770:1997:South Korean singer",
+    "wd-Q135011797:1977:South Korean actress"
+   ]
+  },
+  {
+   "name": "강승원",
+   "ids": [
+    "wd-Q112022825",
+    "wd-Q12582959",
+    "p-0735719d0741"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q112022825:1960:South Korean singer",
+    "wd-Q12582959:1957:South Korean film actor",
+    "p-0735719d0741:1967:더불어민주당 전라북도 전주시자선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강승호",
+   "ids": [
+    "wd-Q123157414",
+    "wd-Q12582961"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q123157414:1993:South Korean actor",
+    "wd-Q12582961:1994:South Korean baseball player (born "
+   ]
+  },
+  {
+   "name": "강시현",
+   "ids": [
+    "wd-Q16067489",
+    "wd-Q80126988"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q16067489:1981:South Korean voice actress",
+    "wd-Q80126988:1998:가수"
+   ]
+  },
+  {
+   "name": "강신성일",
+   "ids": [
+    "wd-Q7497224",
+    "p-e4fccf54eb7c"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q7497224:동아방송예술대학교",
+    "p-e4fccf54eb7c:한나라당"
+   ]
+  },
+  {
+   "name": "강신옥",
+   "ids": [
+    "wd-Q16080018",
+    "p-d602b30d1ac0"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16080018:1936:대한민국의 법조인이자 정치인 (1936–2021)",
+    "p-d602b30d1ac0:1936:민주자유당 제14대 국회의원"
+   ]
+  },
+  {
+   "name": "강신일",
+   "ids": [
+    "wd-Q113001490",
+    "wd-Q6824331",
+    "p-b5fb4c2d6e76"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q113001490::대한민국의 기업인",
+    "wd-Q6824331:1960:대한민국의 배우, 가수",
+    "p-b5fb4c2d6e76::대한민국의 기업인"
+   ]
+  },
+  {
+   "name": "강신조",
+   "ids": [
+    "wd-Q18998271",
+    "p-0834a20b638d"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q18998271:중앙대학교",
+    "p-0834a20b638d:민주자유당"
+   ]
+  },
+  {
+   "name": "강신철",
+   "ids": [
+    "wd-Q18550172",
+    "p-0b69d8cfc28b"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q18550172:1978:배우",
+    "p-0b69d8cfc28b:1962:자유한국당 경기도 성남시라선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강신효",
+   "ids": [
+    "wd-Q16869351",
+    "wd-Q17006381"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q16869351:1989:South Korean actor",
+    "wd-Q17006381::대한민국의 영화 감독"
+   ]
+  },
+  {
+   "name": "강연숙",
+   "ids": [
+    "wd-Q16067491",
+    "p-03809af8b4e3"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q16067491:1951:South Korean voice actress",
+    "p-03809af8b4e3:1960:국민의힘 인천광역시 부평구 기초의원(비례)"
+   ]
+  },
+  {
+   "name": "강연호",
+   "ids": [
+    "wd-Q16080020",
+    "wd-Q50809280",
+    "wd-Q97195996",
+    "p-be5e016e1be4"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q16080020:1962:대한민국의 시인",
+    "wd-Q50809280:1955:South Korean politician (1955-)",
+    "wd-Q97195996:1955:South Korean politician (1955-)",
+    "p-be5e016e1be4:1955:무소속 제주특별자치도 제주특별자치도 서귀포시 표선면선거구 시·도"
+   ]
+  },
+  {
+   "name": "강영구",
+   "ids": [
+    "wd-Q55727060",
+    "p-b9283c73baa1"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q55727060:1974:South Korean actor",
+    "p-b9283c73baa1:1976:자유한국당 경상북도 예천군나선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강영석",
+   "ids": [
+    "wd-Q55727063",
+    "wd-Q97339279",
+    "p-62e1f678f0c2"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q55727063:1991:대한민국의 배우",
+    "wd-Q97339279:1966:대한민국의 정치인",
+    "p-62e1f678f0c2:1966:국민의힘 경상북도 상주시 구·시·군의 장"
+   ]
+  },
+  {
+   "name": "강영아",
+   "ids": [
+    "wd-Q133826474",
+    "p-153f198fa8af"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q133826474:1965:South Korean actress",
+    "p-153f198fa8af:1974:더불어민주당 제주특별자치도 광역의원(비례)"
+   ]
+  },
+  {
+   "name": "강영철",
+   "ids": [
+    "wd-Q10855129",
+    "wd-Q16177794"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q10855129:1923:일본의 가수 (1923-1979)",
+    "wd-Q16177794:1957:South Korean singer"
+   ]
+  },
+  {
+   "name": "강영호",
+   "ids": [
+    "wd-Q37392197",
+    "p-968d2c110b4d"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q37392197:1967:연구원",
+    "p-968d2c110b4d::조선민주주의인민공화국의 정치인"
+   ]
+  },
+  {
+   "name": "강영훈",
+   "ids": [
+    "wd-Q25842475",
+    "wd-Q482794",
+    "p-7ead90e9963e"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q25842475:1927:South Korean politician",
+    "wd-Q482794:1922:대한민국의 군인, 외교, 정치가 (1922–2016)",
+    "p-7ead90e9963e:1927:민주당 제5대 국회의원"
+   ]
+  },
+  {
+   "name": "강예빈",
+   "ids": [
+    "wd-Q133574069",
+    "wd-Q27953986"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q133574069:1999:South Korean actress (1999-)",
+    "wd-Q27953986:1998:가수"
+   ]
+  },
+  {
+   "name": "강용범",
+   "ids": [
+    "wd-Q113490203",
+    "p-5b4437e56d58"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q113490203:1958:South Korean politician",
+    "p-5b4437e56d58:1958:국민의힘 경상남도 창원시제8선거구 시·도의원"
+   ]
+  },
+  {
+   "name": "강용석",
+   "ids": [
+    "wd-Q6362340",
+    "p-64b1333b0e3f"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q6362340:건국대학교",
+    "p-64b1333b0e3f:한나라당"
+   ]
+  },
+  {
+   "name": "강용식",
+   "ids": [
+    "wd-Q16080023",
+    "p-963943939c0e"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q16080023:숭실대학교",
+    "p-963943939c0e:신한국당"
+   ]
+  },
+  {
+   "name": "강용주",
+   "ids": [
+    "wd-Q12582991",
+    "med-doctors-857140"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12582991::대한민국의 의사",
+    "med-doctors-857140::강용주는 대한민국의 의사이다. 광주트라우마센터 초대 센터장이다."
+   ]
+  },
+  {
+   "name": "강용주",
+   "ids": [
+    "wd-Q12582991",
+    "med_599996"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12582991::대한민국의 의사",
+    "med_599996::강용주 대한민국 공공 의료인 프로필"
+   ]
+  },
+  {
+   "name": "강용주",
+   "ids": [
+    "wd-Q12582991",
+    "p-d79783e9d6c1"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12582991::대한민국의 의사",
+    "p-d79783e9d6c1::대한민국의 의사"
+   ]
+  },
+  {
+   "name": "강우혁",
+   "ids": [
+    "wd-Q18998272",
+    "p-016712c44de6"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q18998272:1938:South Korean politician",
+    "p-016712c44de6:1938:민주자유당 제14대 국회의원"
+   ]
+  },
+  {
+   "name": "강욱중",
+   "ids": [
+    "wd-Q16177838",
+    "p-a981cb5c13c2"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q16177838:1908:한국의 정치인 (1908–1969)",
+    "p-a981cb5c13c2:1909:정치인"
+   ]
+  },
+  {
+   "name": "강운태",
+   "ids": [
+    "wd-Q12582996",
+    "p-93b13f691bd8"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12582996:1948:South Korean politician",
+    "p-93b13f691bd8:1948:무소속 제18대 국회의원"
+   ]
+  },
+  {
+   "name": "강원국",
+   "ids": [
+    "wd-Q16177683",
+    "p-019f296136aa"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16177683:1962:South Korean journalist",
+    "p-019f296136aa::원광대학교 교수"
+   ]
+  },
+  {
+   "name": "강원모",
+   "ids": [
+    "wd-Q97196006",
+    "p-73afed6a7f33"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q97196006:1964:South Korean politician",
+    "p-73afed6a7f33:1964:더불어민주당 인천광역시 남동구제4선거구 시·도의원"
+   ]
+  },
+  {
+   "name": "강원채",
+   "ids": [
+    "wd-Q18998273",
+    "p-6beee861866e"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q18998273:1942:South Korean politician (1942-1998)",
+    "p-6beee861866e:1942:민주한국당 제11대 국회의원"
+   ]
+  },
+  {
+   "name": "강유미",
+   "ids": [
+    "wd-Q12583042",
+    "wd-Q18730678"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q12583042:1983:South Korean comedian and actress",
+    "wd-Q18730678:1991:대한민국의 여자 축구 선수"
+   ]
+  },
+  {
+   "name": "강유정",
+   "ids": [
+    "wd-Q112021362",
+    "wd-Q29835728",
+    "elite-3d018356702c",
+    "p-cf5d6d47dcee"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q112021362:1930:South Korean actress",
+    "wd-Q29835728:1996:유도 선수",
+    "elite-3d018356702c::국회의원",
+    "p-cf5d6d47dcee:1975:더불어민주연합 제22대 국회의원"
+   ]
+  },
+  {
+   "name": "강유진",
+   "ids": [
+    "wd-Q105704794",
+    "p-384678bca245"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q105704794:1981:South Korean trot singer",
+    "p-384678bca245:1978:국민의힘 서울특별시 강동구 기초의원(비례)"
+   ]
+  },
+  {
+   "name": "강유형",
+   "ids": [
+    "elite-967a218ffc62",
+    "p-4a1ca729a29d"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "elite-967a218ffc62:1975:예스티 예스티 상무",
+    "p-4a1ca729a29d::예스티 예스티 상무"
+   ]
+  },
+  {
+   "name": "강윤",
+   "ids": [
+    "wd-Q136449211",
+    "wd-Q31178562"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q136449211:1992:South Korean actress",
+    "wd-Q31178562:1989:South Korean actor"
+   ]
+  },
+  {
+   "name": "강윤구",
+   "ids": [
+    "wd-Q10855137",
+    "wd-Q11447334"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q10855137:1990:South Korean baseball player",
+    "wd-Q11447334:1993:대한민국의 축구 선수 (1993년 출생)"
+   ]
+  },
+  {
+   "name": "강윤미",
+   "ids": [
+    "wd-Q491175",
+    "p-0b706926ff01"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q491175:1988:South Korean short track speed skater",
+    "p-0b706926ff01::공인 인물"
+   ]
+  },
+  {
+   "name": "강윤서",
+   "ids": [
+    "wd-Q21710226",
+    "elite-68780972ff01"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q21710226:1990:대한민국의 배우",
+    "elite-68780972ff01::시사저널 시사저널 기자"
+   ]
+  },
+  {
+   "name": "강윤성",
+   "ids": [
+    "wd-Q116843682",
+    "wd-Q22972724",
+    "wd-Q64918626"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q116843682::South Korean film producer",
+    "wd-Q22972724:1997:대한민국의 축구 선수",
+    "wd-Q64918626:1971:대한민국의 영화 감독"
+   ]
+  },
+  {
+   "name": "강은교",
+   "ids": [
+    "wd-Q12583052",
+    "wd-Q83288812"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q12583052:1945:대한민국의 시인",
+    "wd-Q83288812::연구원"
+   ]
+  },
+  {
+   "name": "강은미",
+   "ids": [
+    "wd-Q19939285",
+    "elite-965d6ae7bb7b"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q19939285:1970:대한민국의 제21대 국회의원",
+    "elite-965d6ae7bb7b::국회의원"
+   ]
+  },
+  {
+   "name": "강은미",
+   "ids": [
+    "wd-Q19939285",
+    "p-0060f8f7d95b"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q19939285:1970:대한민국의 제21대 국회의원",
+    "p-0060f8f7d95b:1970:정의당 제21대 국회의원"
+   ]
+  },
+  {
+   "name": "강은택",
+   "ids": [
+    "wd-Q140360237",
+    "p-567fe2cbc919"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q140360237::성형외과 의사",
+    "p-567fe2cbc919::전 서남대학교 교수"
+   ]
+  },
+  {
+   "name": "강은희",
+   "ids": [
+    "wd-Q16177689",
+    "elite-b11920042450"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16177689:1964:South Korean politician",
+    "elite-b11920042450::국회의원"
+   ]
+  },
+  {
+   "name": "강은희",
+   "ids": [
+    "wd-Q16177689",
+    "p-d293ae6fad10"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16177689:1964:South Korean politician",
+    "p-d293ae6fad10:1964:새누리당 제19대 국회의원"
+   ]
+  },
+  {
+   "name": "강의석",
+   "ids": [
+    "wd-Q10855140",
+    "wd-Q16080030"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q10855140:1986:한국의 영화 감독이자 무신론자",
+    "wd-Q16080030:1917:"
+   ]
+  },
+  {
+   "name": "강인섭",
+   "ids": [
+    "wd-Q18998274",
+    "p-eab605975221"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q18998274:1936:South Korean politician",
+    "p-eab605975221:1936:한나라당 제16대 국회의원"
+   ]
+  },
+  {
+   "name": "강인수",
+   "ids": [
+    "elite-31ece6d6803a",
+    "p-2d7023b60a72"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "elite-31ece6d6803a:1973:넥슨게임즈 넥슨게임즈 사내이사",
+    "p-2d7023b60a72::넥슨게임즈 넥슨게임즈 사내이사"
+   ]
+  },
+  {
+   "name": "강인숙",
+   "ids": [
+    "wd-Q16080034",
+    "p-9170ae036f53"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16080034:1933:건국대학교 대학 교수",
+    "p-9170ae036f53::대한민국의 문학평론가"
+   ]
+  },
+  {
+   "name": "강인철",
+   "ids": [
+    "elite-5cc0fb19f0a6",
+    "p-c48cb9b4094b"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "elite-5cc0fb19f0a6:1966:INVENI INVENI 독립이사",
+    "p-c48cb9b4094b::INVENI INVENI 독립이사"
+   ]
+  },
+  {
+   "name": "강일",
+   "ids": [
+    "wd-Q107108933",
+    "p-f4c5201359f6"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q107108933:1985:South Korean singer",
+    "p-f4c5201359f6:1981:더불어민주당 서울특별시 광진구가선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강임수",
+   "ids": [
+    "elite-75890f561e41",
+    "p-30750b6adec6"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "elite-75890f561e41:1963:예스티 예스티 대표이사",
+    "p-30750b6adec6::예스티 예스티 대표이사"
+   ]
+  },
+  {
+   "name": "강임준",
+   "ids": [
+    "wd-Q55727104",
+    "p-650f8da5708c"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q55727104:1955:South Korean politician",
+    "p-650f8da5708c:1955:더불어민주당 전라북도 군산시 구·시·군의 장"
+   ]
+  },
+  {
+   "name": "강재구",
+   "ids": [
+    "wd-Q130540104",
+    "p-327b9e436e51"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q130540104:1927:대한민국의 정치인 (1927~1989)",
+    "p-327b9e436e51:1928:민주공화당 제8대 국회의원"
+   ]
+  },
+  {
+   "name": "강재량",
+   "ids": [
+    "wd-Q18880544",
+    "p-00c1bce7d2b7"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q18880544:1917:South Korean politician",
+    "p-00c1bce7d2b7:1917:민주당 제5대 국회의원"
+   ]
+  },
+  {
+   "name": "강재섭",
+   "ids": [
+    "wd-Q112076838",
+    "wd-Q488894",
+    "p-4b89122dab52"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q112076838:1976:대한민국 배우",
+    "wd-Q488894:1948:South Korean politician",
+    "p-4b89122dab52:1948:한나라당 제17대 국회의원"
+   ]
+  },
+  {
+   "name": "강정수",
+   "ids": [
+    "wd-Q16080037",
+    "p-3b2c1592cf69"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16080037:1984:South Korean film director and screenwri",
+    "p-3b2c1592cf69:1984:더불어민주당 대전광역시 서구다선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강정호",
+   "ids": [
+    "wd-Q624024",
+    "p-5d8b44eec845"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q624024:1987:대한민국의 야구인",
+    "p-5d8b44eec845:1973:자유한국당 강원도 속초시가선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강정희",
+   "ids": [
+    "wd-Q109537227",
+    "p-4931e1171203"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q109537227:1962:South Korean politician",
+    "p-4931e1171203:1963:더불어민주당 전라남도 여수시제6선거구 시·도의원"
+   ]
+  },
+  {
+   "name": "강종만",
+   "ids": [
+    "wd-Q31178081",
+    "p-61e42895e88d"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q31178081:1954:South Korean politician",
+    "p-61e42895e88d:1954:무소속 전라남도 영광군 구·시·군의 장"
+   ]
+  },
+  {
+   "name": "강종무",
+   "ids": [
+    "wd-Q18998275",
+    "p-642fc379bb3c"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q18998275:1901:South Korean politician",
+    "p-642fc379bb3c:1906:자유당 제4대 국회의원"
+   ]
+  },
+  {
+   "name": "강주희",
+   "ids": [
+    "wd-Q16178340",
+    "wd-Q20779771",
+    "p-38ecff5a37f8"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q16178340:1961:South Korean actress",
+    "wd-Q20779771:1983:South Korean singer",
+    "p-38ecff5a37f8:1968:국민의힘 부산광역시 중구나선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강준현",
+   "ids": [
+    "wd-Q93072826",
+    "elite-123c6b6f80ec"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q93072826:1964:대한민국의 정치인",
+    "elite-123c6b6f80ec::국회의원"
+   ]
+  },
+  {
+   "name": "강준현",
+   "ids": [
+    "wd-Q93072826",
+    "p-c7d011b1f665"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q93072826:1964:대한민국의 정치인",
+    "p-c7d011b1f665:1964:더불어민주당 제22대 국회의원"
+   ]
+  },
+  {
+   "name": "강준호",
+   "ids": [
+    "wd-Q155739",
+    "wd-Q6362144"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q155739:1928:대한민국의 권투 선수",
+    "wd-Q6362144:1971:대한민국의 축구 지도자"
+   ]
+  },
+  {
+   "name": "강지광",
+   "ids": [
+    "wd-Q16092613",
+    "elite-fbafc27988be"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q16092613:1990:South Korean baseball player (born 1990)",
+    "elite-fbafc27988be:2016:에이치케이 에이치케이 신주교부 자기주식교부"
+   ]
+  },
+  {
+   "name": "강지광",
+   "ids": [
+    "wd-Q16092613",
+    "p-ce1e07bb0c63"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16092613:1990:South Korean baseball player (born 1990)",
+    "p-ce1e07bb0c63::에이치케이 에이치케이 신주교부 자기주식교부"
+   ]
+  },
+  {
+   "name": "강지영",
+   "ids": [
+    "wd-Q115449432",
+    "wd-Q12583102",
+    "wd-Q495009",
+    "p-024256f254c2"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q115449432:1978:대한민국의 소설가",
+    "wd-Q12583102:1989:대한민국의 아나운서",
+    "wd-Q495009:1994:대한민국의 가수 겸 배우, 걸 그룹 카라의 구성원이다.",
+    "p-024256f254c2::북한의 정치인"
+   ]
+  },
+  {
+   "name": "강지용",
+   "ids": [
+    "wd-Q105704809",
+    "wd-Q16232672",
+    "p-eb3af6547ce3"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q105704809:1952:대한민국의 교육자, 정치인",
+    "wd-Q16232672:1989:대한민국의 축구 선수 (1989–2025)",
+    "p-eb3af6547ce3::대한민국의 교육자, 정치인"
+   ]
+  },
+  {
+   "name": "강지우",
+   "ids": [
+    "wd-Q16218575",
+    "wd-Q17486890",
+    "wd-Q17564354"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q16218575:1979:대한민국의 농구 선수",
+    "wd-Q17486890:1979:South Korean actor",
+    "wd-Q17564354:2008:South Korean actress"
+   ]
+  },
+  {
+   "name": "강지욱",
+   "ids": [
+    "wd-Q140185451",
+    "wd-Q254910"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q140185451:1990:대한민국의 가수",
+    "wd-Q254910:1992:대한민국의 배드민턴 선수"
+   ]
+  },
+  {
+   "name": "강지원",
+   "ids": [
+    "wd-Q112021121",
+    "wd-Q892045",
+    "elite-6bd712d95a4d"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q112021121:2000:South Korean actress",
+    "wd-Q892045:1949:South Korean politician",
+    "elite-6bd712d95a4d::국제신문 국제신문 사회 기자"
+   ]
+  },
+  {
+   "name": "강지은",
+   "ids": [
+    "wd-Q12583107",
+    "wd-Q30942258",
+    "wd-Q6362168",
+    "wd-Q73372302"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q12583107:1983:대한민국의 리포터",
+    "wd-Q30942258:1993:가수",
+    "wd-Q6362168:1990:South Korean Olympic trap and doubl",
+    "wd-Q73372302::한국 영화 감독"
+   ]
+  },
+  {
+   "name": "강진아",
+   "ids": [
+    "wd-Q105687131",
+    "wd-Q21480951"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q105687131:1986:대한민국의 배우, 1986년",
+    "wd-Q21480951:1981:대한민국의 영화감독, 1981년"
+   ]
+  },
+  {
+   "name": "강진철",
+   "ids": [
+    "wd-Q117433176",
+    "p-54d1e2c34da9"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q117433176:1996:South Korean actor (1996 -)",
+    "p-54d1e2c34da9:1961:국민의힘 경상남도 진주시아선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강진희",
+   "ids": [
+    "wd-Q31178425",
+    "p-06819402ba8a"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q31178425:1970:South Korean politician (1970-)",
+    "p-06819402ba8a:1970:진보당 울산광역시 북구다선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강찬우",
+   "ids": [
+    "wd-Q12583126",
+    "p-81614894eed8"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12583126:1962:South Korean lawyer",
+    "p-81614894eed8:1962:변호사"
+   ]
+  },
+  {
+   "name": "강창성",
+   "ids": [
+    "wd-Q16080039",
+    "p-2403daa07e41"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q16080039:명지대학교",
+    "p-2403daa07e41:한나라당"
+   ]
+  },
+  {
+   "name": "강창수",
+   "ids": [
+    "wd-Q110114084",
+    "p-0dfa411477f9"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q110114084:1919:국민의힘 경기도 평택시마선거구 구·시·군의원",
+    "p-0dfa411477f9:1971:국민의힘 경기도 평택시마선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강창용",
+   "ids": [
+    "wd-Q12583130",
+    "p-93b3f5789e25"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12583130:1914:South Korean politician (1914-2000)",
+    "p-93b3f5789e25:1914:무소속 제2대 국회의원"
+   ]
+  },
+  {
+   "name": "강창일",
+   "ids": [
+    "wd-Q10855142",
+    "elite-b90f3d5faf91"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q10855142:1952:대한민국의 정치인",
+    "elite-b90f3d5faf91::(전)국회의원"
+   ]
+  },
+  {
+   "name": "강창일",
+   "ids": [
+    "wd-Q10855142",
+    "p-255bb39d8758"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q10855142:배재대학교",
+    "p-255bb39d8758:더불어민주당"
+   ]
+  },
+  {
+   "name": "강창현",
+   "ids": [
+    "wd-Q120340927",
+    "wd-Q87193091",
+    "p-56f0a2bdfdda"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q120340927::단국대학교 교수",
+    "wd-Q87193091::연구원",
+    "p-56f0a2bdfdda::단국대학교 교수"
+   ]
+  },
+  {
+   "name": "강창희",
+   "ids": [
+    "wd-Q16178461",
+    "elite-c04112aba4f5"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16178461:1894:South Korean businessperson",
+    "elite-c04112aba4f5::(전)국회의원"
+   ]
+  },
+  {
+   "name": "강창희",
+   "ids": [
+    "wd-Q16178461",
+    "p-2647a9c000d2"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q16178461:1894:South Korean businessperson",
+    "p-2647a9c000d2:1946:새누리당 제19대 국회의원"
+   ]
+  },
+  {
+   "name": "강철",
+   "ids": [
+    "wd-Q21057605",
+    "wd-Q485203",
+    "p-02413c7ffe46"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q21057605:1980:South Korean singer",
+    "wd-Q485203:1971:대한민국의 축구 지도자",
+    "p-02413c7ffe46::조선민주주의인민공화국의 외교관"
+   ]
+  },
+  {
+   "name": "강철구",
+   "ids": [
+    "wd-Q55727132",
+    "p-5e2b19449dc6"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q55727132:1942:South Korean lawyer (1942",
+    "p-5e2b19449dc6::조선민주주의인민공화국의 정치인"
+   ]
+  },
+  {
+   "name": "강철선",
+   "ids": [
+    "wd-Q18998277",
+    "p-10e268142817"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q18998277:1934:대한민국의 정치인 (1934-2021)",
+    "p-10e268142817:1934:민주당 제14대 국회의원"
+   ]
+  },
+  {
+   "name": "강철환",
+   "ids": [
+    "wd-Q483097",
+    "p-4492892c2647"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q483097:1968:defector from North Korea",
+    "p-4492892c2647::작가"
+   ]
+  },
+  {
+   "name": "강청희",
+   "ids": [
+    "wd-Q124512550",
+    "med-doctors-3931457"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q124512550:한국공공조직은행",
+    "med-doctors-3931457:대한민국 보건의료계"
+   ]
+  },
+  {
+   "name": "강청희",
+   "ids": [
+    "wd-Q124512550",
+    "med_886385"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q124512550:한국공공조직은행",
+    "med_886385:대한민국 의료계"
+   ]
+  },
+  {
+   "name": "강청희",
+   "ids": [
+    "wd-Q124512550",
+    "p-e8b660b27913"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q124512550:1964:대한민국의 의사",
+    "p-e8b660b27913::대한민국의 의사"
+   ]
+  },
+  {
+   "name": "강충룡",
+   "ids": [
+    "wd-Q66578433",
+    "p-2354eb4e6df2"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q66578433:1974:South Korean politician",
+    "p-2354eb4e6df2:1974:바른미래당 제주특별자치도 제주특별자치도 서귀포시 송산동·효돈동·영천동선거"
+   ]
+  },
+  {
+   "name": "강태봉",
+   "ids": [
+    "wd-Q79404382",
+    "p-28c76e78909c"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q79404382:1946:South Korean politician",
+    "p-28c76e78909c::대한민국의 군인 출신 정치인 (1926–2016)"
+   ]
+  },
+  {
+   "name": "강태영",
+   "ids": [
+    "wd-Q20779774",
+    "elite-12c81d55a1ae"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q20779774:1982:대한민국의 배우, 1982년",
+    "elite-12c81d55a1ae::디지털타임스 디지털타임스 경제 기자"
+   ]
+  },
+  {
+   "name": "강태영",
+   "ids": [
+    "wd-Q20779774",
+    "p-4d84590aa52f"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q20779774:1982:대한민국의 배우, 1982년",
+    "p-4d84590aa52f:1980:더불어민주당 경상남도 양산시바선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강태우",
+   "ids": [
+    "wd-Q105704816",
+    "wd-Q105704819",
+    "wd-Q113490033"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q105704816:1989:South Korean actor",
+    "wd-Q105704819:1999:South Korean singer",
+    "wd-Q113490033:1990:South Korean singer (1990-)"
+   ]
+  },
+  {
+   "name": "강태형",
+   "ids": [
+    "wd-Q109460547",
+    "p-8dc4a262d0ce"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q109460547:1969:South Korean politician",
+    "p-8dc4a262d0ce:1969:더불어민주당 경기도 안산시제6선거구 시·도의원"
+   ]
+  },
+  {
+   "name": "강필선(배우)",
+   "ids": [
+    "wd-Q20944036",
+    "p-e414ef717453"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q20944036:1985:South Korean actor",
+    "p-e414ef717453:1918:신민당 제8대 국회의원"
+   ]
+  },
+  {
+   "name": "강필순",
+   "ids": [
+    "wd-Q115111739",
+    "p-c2b6496d5584"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q115111739:1957:South Korean politician",
+    "p-c2b6496d5584:1957:자유한국당 경상북도 포항시나선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강하옥",
+   "ids": [
+    "elite-5a92ad6f451e",
+    "p-213ec35a9b7c"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "elite-5a92ad6f451e:1966:씨케이솔루션 씨케이솔루션 상무",
+    "p-213ec35a9b7c::씨케이솔루션 씨케이솔루션 상무"
+   ]
+  },
+  {
+   "name": "강한별",
+   "ids": [
+    "wd-Q123157388",
+    "wd-Q16178594"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q123157388:1988:South Korean actor",
+    "wd-Q16178594:2002:South Korean actor"
+   ]
+  },
+  {
+   "name": "강현구",
+   "ids": [
+    "wd-Q55727140",
+    "elite-aa015bd503bb"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q55727140:2006:South Korean film actor",
+    "elite-aa015bd503bb:1960:크레버스 크레버스 독립이사"
+   ]
+  },
+  {
+   "name": "강현구",
+   "ids": [
+    "wd-Q55727140",
+    "p-d5e50c511db3"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q55727140:2006:South Korean film actor",
+    "p-d5e50c511db3::크레버스 크레버스 독립이사"
+   ]
+  },
+  {
+   "name": "강현석",
+   "ids": [
+    "wd-Q139493180",
+    "elite-fb851e2ac043"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q139493180:기쁨병원",
+    "elite-fb851e2ac043:현대공업"
+   ]
+  },
+  {
+   "name": "강현석",
+   "ids": [
+    "wd-Q139493180",
+    "p-379df3c0b2d4"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q139493180:기쁨병원",
+    "p-379df3c0b2d4:현대공업"
+   ]
+  },
+  {
+   "name": "강현수",
+   "ids": [
+    "wd-Q12583162",
+    "wd-Q67933442"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q12583162:1979:South Korean singer",
+    "wd-Q67933442:1996:South Korean singer"
+   ]
+  },
+  {
+   "name": "강현욱",
+   "ids": [
+    "wd-Q112021126",
+    "wd-Q16080047",
+    "wd-Q6362189",
+    "elite-584313805984",
+    "p-3ae212279e86"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q112021126:2001:South Korean actor",
+    "wd-Q16080047:1938:대한민국의 정치인",
+    "wd-Q6362189:1985:대한민국의 축구 선수",
+    "elite-584313805984:1961:현대공업 현대공업 사장"
+   ]
+  },
+  {
+   "name": "강현중",
+   "ids": [
+    "wd-Q112022046",
+    "wd-Q16178634",
+    "p-19dc559f9661"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q112022046:1934:대한민국의 정치인 (1934–2023)",
+    "wd-Q16178634:1972:대한민국의 배우",
+    "p-19dc559f9661::대한민국의 정치인 (1934–2023)"
+   ]
+  },
+  {
+   "name": "강혜숙",
+   "ids": [
+    "wd-Q12583165",
+    "p-6ca153777d12"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12583165:1947:South Korean politician",
+    "p-6ca153777d12:1947:열린우리당 제17대 국회의원"
+   ]
+  },
+  {
+   "name": "강혜원",
+   "ids": [
+    "wd-Q56506824",
+    "p-37e69ac11776"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q56506824:1999:대한민국의 가수",
+    "p-37e69ac11776:1957:자유한국당 경상남도 통영시다선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "강혜정",
+   "ids": [
+    "wd-Q104542739",
+    "wd-Q485387"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q104542739:1970:대한민국의 영화 제작자로, 영화 관련 종사자 (1970년)",
+    "wd-Q485387:1982:대한민국의 배우"
+   ]
+  },
+  {
+   "name": "강호정",
+   "ids": [
+    "wd-Q124157325",
+    "wd-Q19939291"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q124157325::researcher",
+    "wd-Q19939291:1964:South Korean composer"
+   ]
+  },
+  {
+   "name": "강효상",
+   "ids": [
+    "wd-Q24000767",
+    "elite-60caecf5cbd8"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q24000767:1961:South Korean politician",
+    "elite-60caecf5cbd8::(전)국회의원"
+   ]
+  },
+  {
+   "name": "강효상",
+   "ids": [
+    "wd-Q24000767",
+    "p-55a127a204af"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q24000767:1961:South Korean politician",
+    "p-55a127a204af:1961:새누리당 제20대 국회의원"
+   ]
+  },
+  {
+   "name": "강훈",
+   "ids": [
+    "wd-Q114712378",
+    "wd-Q39040478"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q114712378:1992:",
+    "wd-Q39040478:1968:"
+   ]
+  },
+  {
+   "name": "강훈식",
+   "ids": [
+    "wd-Q24000592",
+    "elite-ea9c4b452f37"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q24000592:1973:대한민국의 정치인 (1973년~)",
+    "elite-ea9c4b452f37::국회의원"
+   ]
+  },
+  {
+   "name": "강훈식",
+   "ids": [
+    "wd-Q24000592",
+    "p-5ec1687ededa"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q24000592:1973:대한민국의 정치인 (1973년~)",
+    "p-5ec1687ededa:1973:더불어민주당 제22대 국회의원"
+   ]
+  },
+  {
+   "name": "강희",
+   "ids": [
+    "wd-Q96385311",
+    "wd-Q97203970"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q96385311:1991:대한민국의 배우",
+    "wd-Q97203970:1954:South Korean actress"
+   ]
+  },
+  {
+   "name": "강희용",
+   "ids": [
+    "wd-Q85972775",
+    "p-6b6b47a90fc6"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q85972775:1971:대한민국의 정치인",
+    "p-6b6b47a90fc6::대한민국의 정치인"
+   ]
+  },
+  {
+   "name": "강희찬",
+   "ids": [
+    "wd-Q562497",
+    "p-0859f7b9674f"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q562497:1970:South Korean table tennis player, bronze",
+    "p-0859f7b9674f:1938:민주당 제14대 국회의원"
+   ]
+  },
+  {
+   "name": "게르하르트 도마크",
+   "ids": [
+    "wd-Q57192",
+    "p-4251259d9d3b"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q57192:1895:연구원",
+    "p-4251259d9d3b::연구원"
+   ]
+  },
+  {
+   "name": "게리 시니스",
+   "ids": [
+    "wd-Q180272",
+    "p-0efd70be03ab"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q180272:1955:American actor",
+    "p-0efd70be03ab::공인 인물"
+   ]
+  },
+  {
+   "name": "겜브링",
+   "ids": [
+    "med-nurses-2795650",
+    "med_766538"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "med-nurses-2795650::겜브링(GGAMBRING, 본명: 송영규, 1985년 4월 21",
+    "med_766538::겜브링 대한민국 공공 의료인 프로필"
+   ]
+  },
+  {
+   "name": "경대수",
+   "ids": [
+    "wd-Q16080052",
+    "elite-78687258a7de"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16080052:1958:대한민국의 검사 출신 법조인이자 정치인",
+    "elite-78687258a7de::(전)국회의원"
+   ]
+  },
+  {
+   "name": "경대수",
+   "ids": [
+    "wd-Q16080052",
+    "p-dad2868f69af"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q16080052:1958:대한민국의 검사 출신 법조인이자 정치인",
+    "p-dad2868f69af:1958:새누리당 제20대 국회의원"
+   ]
+  },
+  {
+   "name": "경만호",
+   "ids": [
+    "wd-Q112021912",
+    "med-doctors-3129112"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q112021912:1953:대한민국의 의사",
+    "med-doctors-3129112::경만호는 대한민국의 의사로 전 대한의사협회 회장이자 제29대 대한결핵협회"
+   ]
+  },
+  {
+   "name": "경만호",
+   "ids": [
+    "wd-Q112021912",
+    "med_721818"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q112021912:1953:대한민국의 의사",
+    "med_721818::경만호 대한민국 공공 의료인 프로필"
+   ]
+  },
+  {
+   "name": "경만호",
+   "ids": [
+    "wd-Q112021912",
+    "p-fc81790ffcd5"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q112021912:1953:대한민국의 의사",
+    "p-fc81790ffcd5::대한민국의 의사"
+   ]
+  },
+  {
+   "name": "경서",
+   "ids": [
+    "wd-Q104866633",
+    "wd-Q112021326"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q104866633::대한민국의 가수",
+    "wd-Q112021326:1999:South Korean singer (born 1999)"
+   ]
+  },
+  {
+   "name": "계광순",
+   "ids": [
+    "wd-Q12583952",
+    "p-dd13470d828a"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q12583952:1909:일제강점기의 관료, 대한민국의 정치인",
+    "p-dd13470d828a:1909:민중당 제6대 국회의원"
+   ]
+  },
+  {
+   "name": "계명재",
+   "ids": [
+    "elite-7eb06ae61ee9",
+    "p-6a302ce5b03e"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "elite-7eb06ae61ee9:1958:에이치케이 에이치케이 회장",
+    "p-6a302ce5b03e::에이치케이 에이치케이 회장"
+   ]
+  },
+  {
+   "name": "고건",
+   "ids": [
+    "wd-Q380681",
+    "p-68e41a61fc9b"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q380681:명지대학교",
+    "p-68e41a61fc9b:민주정의당"
+   ]
+  },
+  {
+   "name": "고경민",
+   "ids": [
+    "wd-Q131340920",
+    "wd-Q16231756"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q131340920::South Korean director and screenwri",
+    "wd-Q16231756:1987:대한민국의 축구 선수"
+   ]
+  },
+  {
+   "name": "고경태",
+   "ids": [
+    "wd-Q18336891",
+    "wd-Q50743620"
+   ],
+   "reason": "multiple_wd_or_distinct_non_wd",
+   "details": [
+    "wd-Q18336891:1995:대한민국의 축구 선수",
+    "wd-Q50743620::연구원"
+   ]
+  },
+  {
+   "name": "고경표",
+   "ids": [
+    "wd-Q2908769",
+    "p-562cf8ec69ba"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q2908769:1990:대한민국의 배우",
+    "p-562cf8ec69ba::제주대학교 무역학과 교수"
+   ]
+  },
+  {
+   "name": "고경화",
+   "ids": [
+    "wd-Q18998311",
+    "p-623ed25a8a8b"
+   ],
+   "reason": "org_conflict",
+   "details": [
+    "wd-Q18998311:숭실대학교",
+    "p-623ed25a8a8b:한나라당"
+   ]
+  },
+  {
+   "name": "고광민",
+   "ids": [
+    "wd-Q6424149",
+    "p-2c962630e63a"
+   ],
+   "reason": "birth_year_conflict",
+   "details": [
+    "wd-Q6424149:1988:대한민국의 전 축구 선수",
+    "p-2c962630e63a:1973:바른미래당 서울특별시 서초구마선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "고교연",
+   "ids": [
+    "wd-Q126684181",
+    "p-9b7dcf40464d"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q126684181:1962:South Korean politician",
+    "p-9b7dcf40464d:1962:국민의힘 강원특별자치도 양양군나선거구 구·시·군의원"
+   ]
+  },
+  {
+   "name": "고귀남",
+   "ids": [
+    "wd-Q18998317",
+    "p-0a70ab2ef12d"
+   ],
+   "reason": "insufficient_evidence",
+   "details": [
+    "wd-Q18998317:1933:대한민국의 정치인 (1933–2022)",
+    "p-0a70ab2ef12d:1933:민주정의당 제12대 국회의원"
+   ]
+  }
+ ]
+}

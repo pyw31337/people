@@ -133,5 +133,24 @@ class TestLedgerContract(unittest.TestCase):
         self.assertGreaterEqual(precedent_count, 4)
 
 
+    def test_person_id_pattern_covers_live_prefixes(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td)
+            (out / "data" / "search" / "exact").mkdir(parents=True)
+            for i in range(256):
+                (out / "data" / "search" / "exact" / f"{i:02x}.json").write_text("{}", encoding="utf-8")
+            (out / "data" / "orgs").mkdir(parents=True)
+            (out / "data" / "orgs" / "index.json").write_text(json.dumps({"orgs": []}), encoding="utf-8")
+            lp.publish_ledger(out, person_count=9, now=datetime(2026, 12, 31, tzinfo=timezone.utc))
+            idx = json.loads((out / "ledger" / "index.json").read_text(encoding="utf-8"))
+            pat = re.compile(idx["kinds"]["person"]["id_pattern"])
+            for valid in ("wd-Q494036", "p-131a9c8b718e", "elite-9e02f749d06d", "dart-976f37ce0d",
+                          "na-HWI1479R", "hr-ZZ21032", "exec-00126380-jaihyuk-song",
+                          "med-doctors-4181507", "med_172102"):
+                self.assertIsNotNone(pat.fullmatch(valid), f"Should match {valid}")
+            for invalid in ("wd-Q0", "org-7ba1691e2d7a", "bad id", ""):
+                self.assertIsNone(pat.fullmatch(invalid), f"Should not match {invalid}")
+
+
 if __name__ == "__main__":
     unittest.main()

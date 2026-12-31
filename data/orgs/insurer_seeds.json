@@ -8,199 +8,489 @@
    "insurer_id": "insurer-001",
    "name": "삼성화재해상보험",
    "dart_corp_code": "00139214",
-   "people_org_id": "org-7ba1691e2d7a"
+   "people_org_id": "org-7ba1691e2d7a",
+   "dart_corp_name": "삼성화재해상보험(주)",
+   "aliases": [
+    "삼성화재",
+    "삼성화재해상보험",
+    "삼성화재해상보험(주)",
+    "주식회사 삼성화재해상보험",
+    "삼성화재해상보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-002",
    "name": "현대해상화재보험",
    "dart_corp_code": "00164973",
-   "people_org_id": "org-4f424406dc8b"
+   "people_org_id": "org-4f424406dc8b",
+   "dart_corp_name": "현대해상화재보험(주)",
+   "aliases": [
+    "현대해상",
+    "현대해상화재보험",
+    "현대해상화재보험(주)",
+    "주식회사 현대해상화재보험",
+    "현대해상화재보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-003",
    "name": "DB손해보험",
    "dart_corp_code": "00159102",
-   "people_org_id": "org-f1abd64ce029"
+   "people_org_id": "org-f1abd64ce029",
+   "dart_corp_name": "DB손해보험(주)",
+   "aliases": [
+    "DB손해보험",
+    "디비손해보험",
+    "동부화재",
+    "DB손해보험(주)",
+    "주식회사 DB손해보험",
+    "DB손해보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-004",
    "name": "KB손해보험",
    "dart_corp_code": "00120216",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "(주)KB손해보험",
+   "aliases": [
+    "KB손해보험",
+    "케이비손해보험",
+    "LIG손해보험",
+    "(주)KB손해보험",
+    "KB손해보험(주)",
+    "주식회사 KB손해보험",
+    "KB손해보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-005",
    "name": "메리츠화재해상보험",
    "dart_corp_code": "00117744",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "메리츠화재해상보험(주)",
+   "aliases": [
+    "메리츠화재",
+    "메리츠화재해상보험",
+    "메리츠화재해상보험(주)",
+    "주식회사 메리츠화재해상보험",
+    "메리츠화재해상보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-006",
    "name": "한화손해보험",
    "dart_corp_code": "00135917",
-   "people_org_id": "org-55f61bbbd7da"
+   "people_org_id": "org-55f61bbbd7da",
+   "dart_corp_name": "한화손해보험(주)",
+   "aliases": [
+    "한화손해보험",
+    "한화손해보험(주)",
+    "주식회사 한화손해보험",
+    "한화손해보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-007",
    "name": "롯데손해보험",
    "dart_corp_code": "00113562",
-   "people_org_id": "org-211a7e42944f"
+   "people_org_id": "org-211a7e42944f",
+   "dart_corp_name": "롯데손해보험(주)",
+   "aliases": [
+    "롯데손해보험",
+    "롯데손해보험(주)",
+    "주식회사 롯데손해보험",
+    "롯데손해보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-008",
    "name": "흥국화재해상보험",
    "dart_corp_code": "00103176",
-   "people_org_id": "org-5c4e0164a400"
+   "people_org_id": "org-5c4e0164a400",
+   "dart_corp_name": "흥국화재해상보험(주)",
+   "aliases": [
+    "흥국화재",
+    "흥국화재해상보험",
+    "흥국화재해상보험(주)",
+    "주식회사 흥국화재해상보험",
+    "흥국화재해상보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-009",
    "name": "엠지손해보험",
    "dart_corp_code": "00962861",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "엠지손해보험 주식회사",
+   "aliases": [
+    "MG손해보험",
+    "엠지손해보험",
+    "엠지손해보험 주식회사",
+    "엠지손해보험(주)",
+    "주식회사 엠지손해보험",
+    "엠지손해보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-010",
    "name": "NH농협손해보험",
    "dart_corp_code": "00908155",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "NH농협손해보험",
+   "aliases": [
+    "NH손해보험",
+    "NH농협손해보험",
+    "농협손해보험",
+    "NH농협손해보험(주)",
+    "주식회사 NH농협손해보험",
+    "NH농협손해보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-011",
    "name": "에이아이지손해보험",
    "dart_corp_code": "00983606",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "에이아이지손해보험 주식회사",
+   "aliases": [
+    "AIG손해보험",
+    "에이아이지손해보험",
+    "에이아이지손해보험 주식회사",
+    "에이아이지손해보험(주)",
+    "주식회사 에이아이지손해보험",
+    "에이아이지손해보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-012",
    "name": "하나손해보험",
    "dart_corp_code": "00471891",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "하나손해보험 주식회사",
+   "aliases": [
+    "하나손해보험",
+    "하나손해보험(주)",
+    "더케이손해보험",
+    "하나손해보험 주식회사",
+    "주식회사 하나손해보험",
+    "하나손해보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-013",
    "name": "삼성생명보험",
    "dart_corp_code": "00126256",
-   "people_org_id": "org-390f2b3e6dce"
+   "people_org_id": "org-390f2b3e6dce",
+   "dart_corp_name": "삼성생명보험(주)",
+   "aliases": [
+    "삼성생명",
+    "삼성생명보험",
+    "삼성생명보험(주)",
+    "주식회사 삼성생명보험",
+    "삼성생명보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-014",
    "name": "한화생명보험",
    "dart_corp_code": "00113058",
-   "people_org_id": "org-62a809a107d6"
+   "people_org_id": "org-62a809a107d6",
+   "dart_corp_name": "한화생명보험(주)",
+   "aliases": [
+    "한화생명",
+    "한화생명보험",
+    "한화생명보험(주)",
+    "대한생명",
+    "주식회사 한화생명보험",
+    "한화생명보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-015",
    "name": "교보생명보험",
    "dart_corp_code": "00112882",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "교보생명보험주식회사",
+   "aliases": [
+    "교보생명",
+    "교보생명보험",
+    "교보생명보험(주)",
+    "교보생명보험주식회사",
+    "주식회사 교보생명보험"
+   ]
   },
   {
    "insurer_id": "insurer-016",
    "name": "농협생명보험",
    "dart_corp_code": "00909349",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "농협생명보험주식회사",
+   "aliases": [
+    "농협생명",
+    "NH농협생명",
+    "농협생명보험",
+    "농협생명보험주식회사",
+    "농협생명보험(주)",
+    "주식회사 농협생명보험"
+   ]
   },
   {
    "insurer_id": "insurer-017",
    "name": "메트라이프생명보험",
    "dart_corp_code": "00171104",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "메트라이프생명보험(주)",
+   "aliases": [
+    "메트라이프생명",
+    "메트라이프",
+    "메트라이프생명보험",
+    "메트라이프생명보험(주)",
+    "주식회사 메트라이프생명보험",
+    "메트라이프생명보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-018",
    "name": "케이디비생명보험",
    "dart_corp_code": "00104069",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "케이디비생명보험(주)",
+   "aliases": [
+    "KDB생명",
+    "KDB생명보험",
+    "케이디비생명보험",
+    "케이디비생명보험(주)",
+    "주식회사 케이디비생명보험",
+    "케이디비생명보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-019",
    "name": "DB생명보험",
    "dart_corp_code": "00168933",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "DB생명보험(주)",
+   "aliases": [
+    "DB생명",
+    "DB생명보험",
+    "디비생명보험",
+    "동부생명",
+    "DB생명보험(주)",
+    "주식회사 DB생명보험",
+    "DB생명보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-020",
    "name": "흥국생명보험",
    "dart_corp_code": "00167068",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "흥국생명보험주식회사",
+   "aliases": [
+    "흥국생명",
+    "흥국생명보험",
+    "흥국생명보험(주)",
+    "흥국생명보험주식회사",
+    "주식회사 흥국생명보험"
+   ]
   },
   {
    "insurer_id": "insurer-021",
    "name": "동양생명보험",
    "dart_corp_code": "00117267",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "동양생명보험(주)",
+   "aliases": [
+    "동양생명",
+    "동양생명보험",
+    "동양생명보험(주)",
+    "주식회사 동양생명보험",
+    "동양생명보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-022",
    "name": "미래에셋생명보험",
    "dart_corp_code": "00112332",
-   "people_org_id": "org-23ef7d1deae3"
+   "people_org_id": "org-23ef7d1deae3",
+   "dart_corp_name": "미래에셋생명보험(주)",
+   "aliases": [
+    "미래에셋생명",
+    "미래에셋생명보험",
+    "미래에셋생명보험(주)",
+    "주식회사 미래에셋생명보험",
+    "미래에셋생명보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-023",
    "name": "라이나생명보험",
    "dart_corp_code": "00504232",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "라이나생명보험주식회사",
+   "aliases": [
+    "라이나생명",
+    "라이나생명보험",
+    "라이나생명보험주식회사",
+    "라이나생명보험(주)",
+    "주식회사 라이나생명보험"
+   ]
   },
   {
    "insurer_id": "insurer-024",
    "name": "푸본현대생명보험",
    "dart_corp_code": "00459844",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "푸본현대생명보험주식회사",
+   "aliases": [
+    "푸본현대생명",
+    "푸본현대생명보험",
+    "현대라이프",
+    "푸본현대생명보험주식회사",
+    "푸본현대생명보험(주)",
+    "주식회사 푸본현대생명보험"
+   ]
   },
   {
    "insurer_id": "insurer-025",
    "name": "신한라이프생명보험",
    "dart_corp_code": "00137517",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "신한라이프생명보험 주식회사",
+   "aliases": [
+    "신한라이프",
+    "신한라이프생명보험",
+    "신한생명",
+    "신한라이프생명보험 주식회사",
+    "신한라이프생명보험(주)",
+    "주식회사 신한라이프생명보험",
+    "신한라이프생명보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-026",
    "name": "에이비엘생명보험",
    "dart_corp_code": "00148391",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "에이비엘생명보험주식회사",
+   "aliases": [
+    "ABL생명",
+    "ABL생명보험",
+    "에이비엘생명보험",
+    "알리안츠생명",
+    "에이비엘생명보험주식회사",
+    "에이비엘생명보험(주)",
+    "주식회사 에이비엘생명보험"
+   ]
   },
   {
    "insurer_id": "insurer-027",
    "name": "아이엠라이프생명보험",
    "dart_corp_code": "00124063",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "(주)아이엠라이프생명보험",
+   "aliases": [
+    "iM라이프생명",
+    "iM라이프",
+    "IM라이프",
+    "아이엠라이프생명보험",
+    "DGB생명",
+    "(주)아이엠라이프생명보험",
+    "아이엠라이프생명보험(주)",
+    "주식회사 아이엠라이프생명보험",
+    "아이엠라이프생명보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-028",
    "name": "케이비라이프생명보험",
    "dart_corp_code": "00160393",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "케이비라이프생명보험",
+   "aliases": [
+    "KB라이프생명",
+    "KB라이프",
+    "케이비라이프생명보험",
+    "KB생명",
+    "푸르덴셜생명",
+    "케이비라이프생명보험(주)",
+    "주식회사 케이비라이프생명보험",
+    "케이비라이프생명보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-029",
    "name": "아이비케이연금보험",
    "dart_corp_code": "00844635",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "아이비케이연금보험(주)",
+   "aliases": [
+    "IBK연금보험",
+    "아이비케이연금보험",
+    "아이비케이연금보험(주)",
+    "주식회사 아이비케이연금보험",
+    "아이비케이연금보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-030",
    "name": "처브라이프생명보험",
    "dart_corp_code": "00203102",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "처브라이프생명보험주식회사",
+   "aliases": [
+    "처브라이프",
+    "처브라이프생명",
+    "처브라이프생명보험",
+    "처브라이프생명보험주식회사",
+    "처브라이프생명보험(주)",
+    "주식회사 처브라이프생명보험"
+   ]
   },
   {
    "insurer_id": "insurer-031",
    "name": "하나생명보험",
    "dart_corp_code": "00187123",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "하나생명보험(주)",
+   "aliases": [
+    "하나생명",
+    "하나생명보험",
+    "하나생명보험(주)",
+    "주식회사 하나생명보험",
+    "하나생명보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-032",
    "name": "비엔피파리바카디프생명보험",
    "dart_corp_code": "00460798",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "비엔피파리바카디프생명보험(주)",
+   "aliases": [
+    "카디프생명",
+    "BNP파리바카디프생명",
+    "비엔피파리바카디프생명보험",
+    "비엔피파리바카디프생명보험(주)",
+    "주식회사 비엔피파리바카디프생명보험",
+    "비엔피파리바카디프생명보험주식회사"
+   ]
   },
   {
    "insurer_id": "insurer-033",
    "name": "교보라이프플래닛생명보험",
    "dart_corp_code": "00992622",
-   "people_org_id": null
+   "people_org_id": null,
+   "dart_corp_name": "교보라이프플래닛생명보험(주)",
+   "aliases": [
+    "교보라이프플래닛생명",
+    "교보라이프플래닛",
+    "교보라이프플래닛생명보험",
+    "교보라이프플래닛생명보험(주)",
+    "주식회사 교보라이프플래닛생명보험",
+    "교보라이프플래닛생명보험주식회사"
+   ]
   }
  ],
  "orgs": [
@@ -574,7 +864,7 @@
     "name": "KB금융"
    },
    "relation": "subsidiary",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "KB손해보험 2025 사업보고서 최대주주 현황: (주)KB금융지주 100.00% · KB금융 2025 사업보고서 타법인 출자현황: KB손해보험 100% (자회사 편입)",
    "source": "OpenDART"
   },
@@ -585,7 +875,7 @@
     "name": "KB금융"
    },
    "relation": "subsidiary",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "케이비라이프생명보험 2025 사업보고서 최대주주 현황: 주식회사KB금융지주 100.00% · KB금융 2025 사업보고서 타법인 출자현황: KB라이프생명 100% (자회사 편입)",
    "source": "OpenDART"
   },
@@ -596,7 +886,7 @@
     "name": "메리츠금융지주"
    },
    "relation": "subsidiary",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "메리츠화재 2025 사업보고서 최대주주 현황: ㈜메리츠금융지주 100.00% · 메리츠금융지주 2025 사업보고서 타법인 출자현황: 메리츠화재해상보험(주) 100.0%",
    "source": "OpenDART"
   },
@@ -607,7 +897,7 @@
     "name": "하나금융지주"
    },
    "relation": "subsidiary",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "하나손해보험 2025 감사보고서: 하나금융지주가 100% 보유, 지배기업 하나금융지주 · 하나금융지주 2025 사업보고서 타법인 출자현황: 하나손해보험 100.00%",
    "source": "OpenDART"
   },
@@ -618,7 +908,7 @@
     "name": "하나금융지주"
    },
    "relation": "subsidiary",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "하나생명보험 2025 감사보고서: 지배기업 (주)하나금융지주(지분율 100%) · 하나금융지주 2025 사업보고서 타법인 출자현황: 하나생명보험 100.00%",
    "source": "OpenDART"
   },
@@ -629,7 +919,7 @@
     "name": "신한지주"
    },
    "relation": "subsidiary",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "신한라이프생명보험 2025 사업보고서 최대주주 현황: 신한금융지주회사 100.00% · 신한지주 2025 사업보고서 타법인 출자현황: 신한라이프생명보험 100%",
    "source": "OpenDART"
   },
@@ -651,7 +941,7 @@
     "name": "우리금융지주"
    },
    "relation": "subsidiary",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "에이비엘생명보험 2025 사업보고서 최대주주 현황: (주)우리금융지주 100.00% · 우리금융지주 2025 사업보고서 타법인 출자현황: 에이비엘생명보험㈜ 100.00% (자회사 편입)",
    "source": "OpenDART"
   },
@@ -662,7 +952,7 @@
     "name": "iM금융지주"
    },
    "relation": "subsidiary",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "아이엠라이프생명보험 2025 감사보고서: (주)iM금융지주 보통주 100.00%, 지배기업 · iM금융지주 2025 사업보고서 타법인 출자현황: (주)iM라이프생명보험 100%",
    "source": "OpenDART"
   },
@@ -673,7 +963,7 @@
     "name": "기업은행"
    },
    "relation": "subsidiary",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "아이비케이연금보험 2025 감사보고서: 주요 주주 중소기업은행 100.00%, 지배기업 중소기업은행",
    "source": "OpenDART"
   },
@@ -694,7 +984,7 @@
     "insurer_id": "insurer-015"
    },
    "relation": "subsidiary",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "교보라이프플래닛생명보험 2025 감사보고서: 주요 주주 교보생명보험주식회사 100.00%, 지배기업 교보생명보험주식회사(지분율 100%) · 교보생명 2025 사업보고서 타법인 출자현황: 교보라이프플래닛생명보험 100.00%",
    "source": "OpenDART"
   },
@@ -705,7 +995,7 @@
     "name": "NH농협금융지주"
    },
    "relation": "subsidiary",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "NH농협손해보험 2025 사업보고서 최대주주 현황: 농협금융지주(주) 100.00%",
    "source": "OpenDART"
   },
@@ -716,7 +1006,7 @@
     "name": "NH농협금융지주"
    },
    "relation": "subsidiary",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "농협생명보험 2025 사업보고서 최대주주 현황: 농협금융지주 100.00%",
    "source": "OpenDART"
   },
@@ -810,7 +1100,7 @@
     "name": "Chubb Limited"
    },
    "relation": "parent_external",
-   "stake_pct": 100.0,
+   "stake_pct": 100,
    "basis": "라이나생명보험 2025 감사보고서: 당기말 현재 Chubb Limited가 회사의 지분을 100% 소유",
    "source": "OpenDART"
   },
@@ -843,6 +1133,21 @@
    "stake_pct": 92.77,
    "basis": "엠지손해보험 2025 감사보고서: 주요 주주 제이씨어슈어런스제1호 유한회사 92.77%, 새마을금고중앙회 7.23% · 2026-03-13 서울회생법원 파산 선고",
    "source": "OpenDART"
+  },
+  {
+   "child": "insurer-014",
+   "parent": {
+    "id": "org-f67e43512891",
+    "name": "한화"
+   },
+   "relation": "major_shareholder",
+   "stake_pct": 43.24,
+   "basis": "한화생명 2025 사업보고서 최대주주 현황: (주)한화 보통주 43.24% (최대주주)",
+   "source": "OpenDART"
   }
- ]
+ ],
+ "org_redirects": {
+  "org-d771ff882cea": "org-7ba1691e2d7a",
+  "org-25da03e03a04": "org-62a809a107d6"
+ }
 }
