@@ -605,6 +605,8 @@ def verify(root):
         check(org["id"] == row["id"] and org["name"] == row["name"], f"Org index/detail mismatch: {row['id']}")
         # DART 상장법인 씨앗 조직은 소속 인물 없이 종목코드로만 선다 — 나머지 조직은 인물이 있어야 한다.
         listed = org.get("type") == "company" and bool(org.get("stock_code")) and bool((org.get("dart") or {}).get("stock_code"))
+        # OpenDART 기업개황으로 확인한 비상장 보험사 씨앗도 소속 인물 없이 설 수 있다(data/orgs/insurer_seeds.json).
+        listed = listed or (org.get("seed") == "insurer" and bool(re.fullmatch(r"\d{8}", str((org.get("dart") or {}).get("corp_code") or ""))))
         check(row["id"] not in seen_orgs and (row["count"] >= 1 or listed), f"Duplicate or empty org: {row['id']}")
         seen_orgs.add(row["id"])
         check(org["member_count"] >= len(org["members"]) and (len(org["members"]) > 0 or listed),

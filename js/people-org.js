@@ -29,6 +29,41 @@ function addFact(dl, label, value, href, blank) {
   dl.append(element('dt', label), dd);
 }
 
+const REL_LABEL = { subsidiary: '자회사', major_shareholder: '최대주주', major_shareholding: '최대주주로 있는 회사' };
+
+function relNode(r) {
+  const stake = typeof r.stake_pct === 'number' ? ' ' + r.stake_pct.toLocaleString('ko-KR', { maximumFractionDigits: 2 }) + '%' : '';
+  const label = r.name + stake;
+  if (r.id && /^org-[0-9a-f]{12}$/.test(r.id)) return link(label, 'org.html?id=' + encodeURIComponent(r.id), 'inline-link');
+  return element('span', label);
+}
+
+function relationsSection(org) {
+  const rows = (org.org_relations || []).filter((r) => r.kind !== 'parent');
+  if (!rows.length) return null;
+  const sec = element('section', null, 'org-section org-relations');
+  sec.append(element('h2', '공시로 확인한 관계'));
+  const dl = element('dl', null, 'org-facts');
+  for (const kind of ['subsidiary', 'major_shareholder', 'major_shareholding']) {
+    const items = rows.filter((r) => r.kind === kind);
+    if (!items.length) continue;
+    const dd = element('dd', null, 'org-rel-list');
+    items.forEach((r, i) => {
+      if (i) dd.append(document.createTextNode(', '));
+      dd.append(relNode(r));
+    });
+    dl.append(element('dt', REL_LABEL[kind]), dd);
+  }
+  const bases = [...new Set((org.org_relations || []).map((r) => r.basis).filter(Boolean))];
+  sec.append(dl);
+  if (bases.length) {
+    const note = element('ul', null, 'org-rel-basis');
+    for (const b of bases) note.append(element('li', b));
+    sec.append(note);
+  }
+  return sec;
+}
+
 function facts(org) {
   const info = org.info || {};
   const dl = element('dl', null, 'org-facts');
@@ -39,6 +74,16 @@ function facts(org) {
   addFact(dl, '대표', info.ceo);
   const parents = (info.parent || []).filter((name) => name && name !== org.name && !['그룹', '그룹사'].includes(name));
   addFact(dl, '모기업', parents.join(', '));
+  // 공시로 확인한 모회사(data/orgs/insurer_seeds.json → org_relations). 위키백과 모기업 칸이 비었을 때만 채운다.
+  const relParents = (org.org_relations || []).filter((r) => r.kind === 'parent');
+  if (!parents.length && relParents.length) {
+    const dd = element('dd', null, 'org-rel-list');
+    relParents.forEach((r, i) => {
+      if (i) dd.append(document.createTextNode(', '));
+      dd.append(relNode(r));
+    });
+    dl.append(element('dt', '모기업'), dd);
+  }
   addFact(dl, '상장', [org.stock_code && `종목코드 ${org.stock_code}`, info.stock, info.listed].filter(Boolean).join(' · '),
     org.stock_code ? 'https://dart.fss.or.kr/dsae001/main.do?autoSearch=true&textCrpNm=' + encodeURIComponent(org.name) : '');
   if (ASSET_SYMBOL.test(org.asset_symbol || '')) {
@@ -176,6 +221,8 @@ function render(org) {
     section.append(element('h2', '기업 정보', 'org-h2'), info);
     fragment.append(section);
   }
+  const rels = relationsSection(org);
+  if (rels) fragment.append(rels);
   fragment.append(timeline(org), people(org), sources(org));
   app.replaceChildren(fragment);
 }

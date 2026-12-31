@@ -1,0 +1,848 @@
+{
+ "schema": 1,
+ "about": "렛츠인슈 data/insurer_entity_map.json 의 보험사 가운데 렛츠피플 조직 원장에 없던 비상장·상장폐지 보험사를 OpenDART 기업개황으로 확인해 조직 원장에 더한다. 기존 조직은 DART 고유번호·이름으로 먼저 찾아 재사용한다. relations 는 2025 사업보고서(최대주주 현황·타법인 출자현황)와 감사보고서(주요 주주·지배기업)로 확인한 모회사↔자회사·최대주주 관계다.",
+ "source": "OpenDART company.json · hyslrSttus.json · otrCprInvstmntSttus.json · 감사보고서 원문 (2025 사업연도)",
+ "checked": "2026-12-31",
+ "insurers": [
+  {
+   "insurer_id": "insurer-001",
+   "name": "삼성화재해상보험",
+   "dart_corp_code": "00139214",
+   "people_org_id": "org-7ba1691e2d7a"
+  },
+  {
+   "insurer_id": "insurer-002",
+   "name": "현대해상화재보험",
+   "dart_corp_code": "00164973",
+   "people_org_id": "org-4f424406dc8b"
+  },
+  {
+   "insurer_id": "insurer-003",
+   "name": "DB손해보험",
+   "dart_corp_code": "00159102",
+   "people_org_id": "org-f1abd64ce029"
+  },
+  {
+   "insurer_id": "insurer-004",
+   "name": "KB손해보험",
+   "dart_corp_code": "00120216",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-005",
+   "name": "메리츠화재해상보험",
+   "dart_corp_code": "00117744",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-006",
+   "name": "한화손해보험",
+   "dart_corp_code": "00135917",
+   "people_org_id": "org-55f61bbbd7da"
+  },
+  {
+   "insurer_id": "insurer-007",
+   "name": "롯데손해보험",
+   "dart_corp_code": "00113562",
+   "people_org_id": "org-211a7e42944f"
+  },
+  {
+   "insurer_id": "insurer-008",
+   "name": "흥국화재해상보험",
+   "dart_corp_code": "00103176",
+   "people_org_id": "org-5c4e0164a400"
+  },
+  {
+   "insurer_id": "insurer-009",
+   "name": "엠지손해보험",
+   "dart_corp_code": "00962861",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-010",
+   "name": "NH농협손해보험",
+   "dart_corp_code": "00908155",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-011",
+   "name": "에이아이지손해보험",
+   "dart_corp_code": "00983606",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-012",
+   "name": "하나손해보험",
+   "dart_corp_code": "00471891",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-013",
+   "name": "삼성생명보험",
+   "dart_corp_code": "00126256",
+   "people_org_id": "org-390f2b3e6dce"
+  },
+  {
+   "insurer_id": "insurer-014",
+   "name": "한화생명보험",
+   "dart_corp_code": "00113058",
+   "people_org_id": "org-62a809a107d6"
+  },
+  {
+   "insurer_id": "insurer-015",
+   "name": "교보생명보험",
+   "dart_corp_code": "00112882",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-016",
+   "name": "농협생명보험",
+   "dart_corp_code": "00909349",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-017",
+   "name": "메트라이프생명보험",
+   "dart_corp_code": "00171104",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-018",
+   "name": "케이디비생명보험",
+   "dart_corp_code": "00104069",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-019",
+   "name": "DB생명보험",
+   "dart_corp_code": "00168933",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-020",
+   "name": "흥국생명보험",
+   "dart_corp_code": "00167068",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-021",
+   "name": "동양생명보험",
+   "dart_corp_code": "00117267",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-022",
+   "name": "미래에셋생명보험",
+   "dart_corp_code": "00112332",
+   "people_org_id": "org-23ef7d1deae3"
+  },
+  {
+   "insurer_id": "insurer-023",
+   "name": "라이나생명보험",
+   "dart_corp_code": "00504232",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-024",
+   "name": "푸본현대생명보험",
+   "dart_corp_code": "00459844",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-025",
+   "name": "신한라이프생명보험",
+   "dart_corp_code": "00137517",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-026",
+   "name": "에이비엘생명보험",
+   "dart_corp_code": "00148391",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-027",
+   "name": "아이엠라이프생명보험",
+   "dart_corp_code": "00124063",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-028",
+   "name": "케이비라이프생명보험",
+   "dart_corp_code": "00160393",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-029",
+   "name": "아이비케이연금보험",
+   "dart_corp_code": "00844635",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-030",
+   "name": "처브라이프생명보험",
+   "dart_corp_code": "00203102",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-031",
+   "name": "하나생명보험",
+   "dart_corp_code": "00187123",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-032",
+   "name": "비엔피파리바카디프생명보험",
+   "dart_corp_code": "00460798",
+   "people_org_id": null
+  },
+  {
+   "insurer_id": "insurer-033",
+   "name": "교보라이프플래닛생명보험",
+   "dart_corp_code": "00992622",
+   "people_org_id": null
+  }
+ ],
+ "orgs": [
+  {
+   "insurer_id": "insurer-004",
+   "name": "KB손해보험",
+   "aliases": [
+    "LIG손해보험",
+    "케이비손해보험"
+   ],
+   "dart_corp_code": "00120216",
+   "dart_corp_name": "(주)KB손해보험",
+   "corp_cls": "E",
+   "sector": "손해보험",
+   "ceo": "구본욱",
+   "founded": "1958-12-16",
+   "homepage": "https://www.kbinsure.co.kr"
+  },
+  {
+   "insurer_id": "insurer-005",
+   "name": "메리츠화재해상보험",
+   "aliases": [
+    "메리츠화재",
+    "메리츠화재해상보험(주)"
+   ],
+   "dart_corp_code": "00117744",
+   "dart_corp_name": "메리츠화재해상보험(주)",
+   "corp_cls": "E",
+   "sector": "손해보험",
+   "ceo": "김중현",
+   "founded": "1922-10-01",
+   "homepage": "https://www.meritzfire.com"
+  },
+  {
+   "insurer_id": "insurer-009",
+   "name": "엠지손해보험",
+   "aliases": [
+    "MG손해보험"
+   ],
+   "dart_corp_code": "00962861",
+   "dart_corp_name": "엠지손해보험 주식회사",
+   "corp_cls": "E",
+   "sector": "손해보험",
+   "ceo": "김동주",
+   "founded": "2013-02-08",
+   "homepage": "https://www.mggeneralins.com"
+  },
+  {
+   "insurer_id": "insurer-010",
+   "name": "NH농협손해보험",
+   "aliases": [
+    "NH손해보험",
+    "농협손해보험"
+   ],
+   "dart_corp_code": "00908155",
+   "dart_corp_name": "NH농협손해보험",
+   "corp_cls": "E",
+   "sector": "손해보험",
+   "ceo": "송춘수",
+   "founded": "2012-03-02",
+   "homepage": "https://www.nhfire.co.kr"
+  },
+  {
+   "insurer_id": "insurer-011",
+   "name": "에이아이지손해보험",
+   "aliases": [
+    "AIG손해보험"
+   ],
+   "dart_corp_code": "00983606",
+   "dart_corp_name": "에이아이지손해보험 주식회사",
+   "corp_cls": "E",
+   "sector": "손해보험",
+   "ceo": "램지알버트 투바시",
+   "founded": "2011-11-09",
+   "homepage": ""
+  },
+  {
+   "insurer_id": "insurer-012",
+   "name": "하나손해보험",
+   "aliases": [
+    "더케이손해보험",
+    "하나손해보험(주)"
+   ],
+   "dart_corp_code": "00471891",
+   "dart_corp_name": "하나손해보험 주식회사",
+   "corp_cls": "E",
+   "sector": "손해보험",
+   "ceo": "배성완",
+   "founded": "2002-10-11",
+   "homepage": "https://www.educar.co.kr"
+  },
+  {
+   "insurer_id": "insurer-015",
+   "name": "교보생명보험",
+   "aliases": [
+    "교보생명",
+    "교보생명보험(주)"
+   ],
+   "dart_corp_code": "00112882",
+   "dart_corp_name": "교보생명보험주식회사",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "신창재",
+   "founded": "1958-06-30",
+   "homepage": "https://www.kyobo.com"
+  },
+  {
+   "insurer_id": "insurer-016",
+   "name": "농협생명보험",
+   "aliases": [
+    "NH농협생명",
+    "농협생명"
+   ],
+   "dart_corp_code": "00909349",
+   "dart_corp_name": "농협생명보험주식회사",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "박병희",
+   "founded": "2012-03-02",
+   "homepage": "http://www.nhlife.co.kr"
+  },
+  {
+   "insurer_id": "insurer-017",
+   "name": "메트라이프생명보험",
+   "aliases": [
+    "메트라이프",
+    "메트라이프생명"
+   ],
+   "dart_corp_code": "00171104",
+   "dart_corp_name": "메트라이프생명보험(주)",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "송영록",
+   "founded": "1989-06-01",
+   "homepage": "https://www.metlife.co.kr"
+  },
+  {
+   "insurer_id": "insurer-018",
+   "name": "케이디비생명보험",
+   "aliases": [
+    "KDB생명",
+    "KDB생명보험"
+   ],
+   "dart_corp_code": "00104069",
+   "dart_corp_name": "케이디비생명보험(주)",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "김병철",
+   "founded": "1988-04-01",
+   "homepage": "https://www.kdblife.co.kr"
+  },
+  {
+   "insurer_id": "insurer-019",
+   "name": "DB생명보험",
+   "aliases": [
+    "DB생명",
+    "동부생명",
+    "디비생명보험"
+   ],
+   "dart_corp_code": "00168933",
+   "dart_corp_name": "DB생명보험(주)",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "박제광",
+   "founded": "1989-04-14",
+   "homepage": "https://www.idblife.co.kr"
+  },
+  {
+   "insurer_id": "insurer-020",
+   "name": "흥국생명보험",
+   "aliases": [
+    "흥국생명",
+    "흥국생명보험(주)"
+   ],
+   "dart_corp_code": "00167068",
+   "dart_corp_name": "흥국생명보험주식회사",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "김형표",
+   "founded": "1950-01-28",
+   "homepage": "https://www.heungkuklife.co.kr"
+  },
+  {
+   "insurer_id": "insurer-021",
+   "name": "동양생명보험",
+   "aliases": [
+    "동양생명",
+    "동양생명보험(주)"
+   ],
+   "dart_corp_code": "00117267",
+   "dart_corp_name": "동양생명보험(주)",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "성대규",
+   "founded": "1989-07-01",
+   "homepage": "https://www.myangel.co.kr"
+  },
+  {
+   "insurer_id": "insurer-023",
+   "name": "라이나생명보험",
+   "aliases": [
+    "라이나생명"
+   ],
+   "dart_corp_code": "00504232",
+   "dart_corp_name": "라이나생명보험주식회사",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "조지은",
+   "founded": "2004-01-27",
+   "homepage": "https://www.lina.co.kr"
+  },
+  {
+   "insurer_id": "insurer-024",
+   "name": "푸본현대생명보험",
+   "aliases": [
+    "푸본현대생명",
+    "현대라이프"
+   ],
+   "dart_corp_code": "00459844",
+   "dart_corp_name": "푸본현대생명보험주식회사",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "이재원",
+   "founded": "2003-04-17",
+   "homepage": "https://www.fubonhyundai.com"
+  },
+  {
+   "insurer_id": "insurer-025",
+   "name": "신한라이프생명보험",
+   "aliases": [
+    "신한라이프",
+    "신한생명"
+   ],
+   "dart_corp_code": "00137517",
+   "dart_corp_name": "신한라이프생명보험 주식회사",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "천상영",
+   "founded": "1990-03-23",
+   "homepage": "https://www.shinhanlife.co.kr"
+  },
+  {
+   "insurer_id": "insurer-026",
+   "name": "에이비엘생명보험",
+   "aliases": [
+    "ABL생명",
+    "ABL생명보험",
+    "알리안츠생명"
+   ],
+   "dart_corp_code": "00148391",
+   "dart_corp_name": "에이비엘생명보험주식회사",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "곽희필",
+   "founded": "1954-12-02",
+   "homepage": "https://www.abllife.co.kr"
+  },
+  {
+   "insurer_id": "insurer-027",
+   "name": "아이엠라이프생명보험",
+   "aliases": [
+    "DGB생명",
+    "IM라이프",
+    "iM라이프",
+    "iM라이프생명"
+   ],
+   "dart_corp_code": "00124063",
+   "dart_corp_name": "(주)아이엠라이프생명보험",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "박경원",
+   "founded": "1988-02-22",
+   "homepage": "https://www.imlifeins.co.kr"
+  },
+  {
+   "insurer_id": "insurer-028",
+   "name": "케이비라이프생명보험",
+   "aliases": [
+    "KB라이프",
+    "KB라이프생명",
+    "KB생명",
+    "푸르덴셜생명"
+   ],
+   "dart_corp_code": "00160393",
+   "dart_corp_name": "케이비라이프생명보험",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "정문철",
+   "founded": "1989-06-16",
+   "homepage": "https://www.kblife.co.kr"
+  },
+  {
+   "insurer_id": "insurer-029",
+   "name": "아이비케이연금보험",
+   "aliases": [
+    "IBK연금보험"
+   ],
+   "dart_corp_code": "00844635",
+   "dart_corp_name": "아이비케이연금보험(주)",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "서치길",
+   "founded": "2010-09-09",
+   "homepage": "https://www.ibki.co.kr"
+  },
+  {
+   "insurer_id": "insurer-030",
+   "name": "처브라이프생명보험",
+   "aliases": [
+    "처브라이프",
+    "처브라이프생명"
+   ],
+   "dart_corp_code": "00203102",
+   "dart_corp_name": "처브라이프생명보험주식회사",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "알버트김",
+   "founded": "1990-08-01",
+   "homepage": "https://www.chubblife.co.kr"
+  },
+  {
+   "insurer_id": "insurer-031",
+   "name": "하나생명보험",
+   "aliases": [
+    "하나생명"
+   ],
+   "dart_corp_code": "00187123",
+   "dart_corp_name": "하나생명보험(주)",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "김인석",
+   "founded": "1991-11-25",
+   "homepage": "https://www.hanalife.co.kr"
+  },
+  {
+   "insurer_id": "insurer-032",
+   "name": "비엔피파리바카디프생명보험",
+   "aliases": [
+    "BNP파리바카디프생명",
+    "카디프생명"
+   ],
+   "dart_corp_code": "00460798",
+   "dart_corp_name": "비엔피파리바카디프생명보험(주)",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "오준석",
+   "founded": "2002-10-01",
+   "homepage": "https://www.cardif.co.kr"
+  },
+  {
+   "insurer_id": "insurer-033",
+   "name": "교보라이프플래닛생명보험",
+   "aliases": [
+    "교보라이프플래닛",
+    "교보라이프플래닛생명"
+   ],
+   "dart_corp_code": "00992622",
+   "dart_corp_name": "교보라이프플래닛생명보험(주)",
+   "corp_cls": "E",
+   "sector": "생명보험",
+   "ceo": "김영석",
+   "founded": "2013-09-27",
+   "homepage": "https://www.lifeplanet.co.kr"
+  }
+ ],
+ "relations": [
+  {
+   "child": "insurer-004",
+   "parent": {
+    "id": "org-0ce5b550c789",
+    "name": "KB금융"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 100.0,
+   "basis": "KB손해보험 2025 사업보고서 최대주주 현황: (주)KB금융지주 100.00% · KB금융 2025 사업보고서 타법인 출자현황: KB손해보험 100% (자회사 편입)",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-028",
+   "parent": {
+    "id": "org-0ce5b550c789",
+    "name": "KB금융"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 100.0,
+   "basis": "케이비라이프생명보험 2025 사업보고서 최대주주 현황: 주식회사KB금융지주 100.00% · KB금융 2025 사업보고서 타법인 출자현황: KB라이프생명 100% (자회사 편입)",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-005",
+   "parent": {
+    "id": "org-9d04341a1cf7",
+    "name": "메리츠금융지주"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 100.0,
+   "basis": "메리츠화재 2025 사업보고서 최대주주 현황: ㈜메리츠금융지주 100.00% · 메리츠금융지주 2025 사업보고서 타법인 출자현황: 메리츠화재해상보험(주) 100.0%",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-012",
+   "parent": {
+    "id": "org-35076ae97629",
+    "name": "하나금융지주"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 100.0,
+   "basis": "하나손해보험 2025 감사보고서: 하나금융지주가 100% 보유, 지배기업 하나금융지주 · 하나금융지주 2025 사업보고서 타법인 출자현황: 하나손해보험 100.00%",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-031",
+   "parent": {
+    "id": "org-35076ae97629",
+    "name": "하나금융지주"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 100.0,
+   "basis": "하나생명보험 2025 감사보고서: 지배기업 (주)하나금융지주(지분율 100%) · 하나금융지주 2025 사업보고서 타법인 출자현황: 하나생명보험 100.00%",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-025",
+   "parent": {
+    "id": "org-d9cda4f32264",
+    "name": "신한지주"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 100.0,
+   "basis": "신한라이프생명보험 2025 사업보고서 최대주주 현황: 신한금융지주회사 100.00% · 신한지주 2025 사업보고서 타법인 출자현황: 신한라이프생명보험 100%",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-021",
+   "parent": {
+    "id": "org-e004285dec06",
+    "name": "우리금융지주"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 75.34,
+   "basis": "동양생명 2025 사업보고서 최대주주 현황: (주)우리금융지주 75.34% · 우리금융지주 2025 사업보고서 타법인 출자현황: 동양생명보험㈜ 75.34% (자회사 편입)",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-026",
+   "parent": {
+    "id": "org-e004285dec06",
+    "name": "우리금융지주"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 100.0,
+   "basis": "에이비엘생명보험 2025 사업보고서 최대주주 현황: (주)우리금융지주 100.00% · 우리금융지주 2025 사업보고서 타법인 출자현황: 에이비엘생명보험㈜ 100.00% (자회사 편입)",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-027",
+   "parent": {
+    "id": "org-6945200e89d9",
+    "name": "iM금융지주"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 100.0,
+   "basis": "아이엠라이프생명보험 2025 감사보고서: (주)iM금융지주 보통주 100.00%, 지배기업 · iM금융지주 2025 사업보고서 타법인 출자현황: (주)iM라이프생명보험 100%",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-029",
+   "parent": {
+    "id": "org-070f53f82070",
+    "name": "기업은행"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 100.0,
+   "basis": "아이비케이연금보험 2025 감사보고서: 주요 주주 중소기업은행 100.00%, 지배기업 중소기업은행",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-019",
+   "parent": {
+    "id": "org-f1abd64ce029",
+    "name": "DB손해보험"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 99.23,
+   "basis": "DB생명보험 2025 사업보고서 최대주주 현황: DB손해보험㈜ 보통주 99.07% · DB손해보험 2025 사업보고서 타법인 출자현황: DB생명 99.23% (경영참여)",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-033",
+   "parent": {
+    "insurer_id": "insurer-015"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 100.0,
+   "basis": "교보라이프플래닛생명보험 2025 감사보고서: 주요 주주 교보생명보험주식회사 100.00%, 지배기업 교보생명보험주식회사(지분율 100%) · 교보생명 2025 사업보고서 타법인 출자현황: 교보라이프플래닛생명보험 100.00%",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-010",
+   "parent": {
+    "id": "org-2c8583ad700e",
+    "name": "NH농협금융지주"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 100.0,
+   "basis": "NH농협손해보험 2025 사업보고서 최대주주 현황: 농협금융지주(주) 100.00%",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-016",
+   "parent": {
+    "id": "org-2c8583ad700e",
+    "name": "NH농협금융지주"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 100.0,
+   "basis": "농협생명보험 2025 사업보고서 최대주주 현황: 농협금융지주 100.00%",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-018",
+   "parent": {
+    "id": "org-57fdeb544d75",
+    "name": "산업은행"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 99.66,
+   "basis": "케이디비생명보험 2025 사업보고서 최대주주 현황: 한국산업은행 99.66%",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-006",
+   "parent": {
+    "id": "org-62a809a107d6",
+    "name": "한화생명"
+   },
+   "relation": "subsidiary",
+   "stake_pct": 51.36,
+   "basis": "한화손해보험 2025 사업보고서 최대주주 현황: 한화생명(주) 보통주 51.36% · 한화생명 2025 사업보고서 타법인 출자현황: 한화손해보험 51.36% (경영참여)",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-001",
+   "parent": {
+    "id": "org-390f2b3e6dce",
+    "name": "삼성생명"
+   },
+   "relation": "major_shareholder",
+   "stake_pct": 15.43,
+   "basis": "삼성화재 2025 사업보고서 최대주주 현황: 삼성생명 보통주 15.43% (최대주주) · 삼성생명 2025 사업보고서 타법인 출자현황: 삼성화재 15.43% (경영참여)",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-008",
+   "parent": {
+    "insurer_id": "insurer-020"
+   },
+   "relation": "major_shareholder",
+   "stake_pct": 40.06,
+   "basis": "흥국화재 2025 사업보고서 최대주주 현황: 흥국생명보험(주) 보통주 40.06% (최대주주)",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-022",
+   "parent": {
+    "id": "org-450703b4fb41",
+    "name": "미래에셋증권"
+   },
+   "relation": "major_shareholder",
+   "stake_pct": 22.01,
+   "basis": "미래에셋생명 2025 사업보고서 최대주주 현황: 미래에셋증권 22.01% (최대주주)",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-024",
+   "parent": {
+    "name": "푸본생명보험 (Fubon Life Insurance Co., Ltd.)"
+   },
+   "relation": "parent_external",
+   "stake_pct": 88.3,
+   "basis": "푸본현대생명보험 2025 사업보고서 최대주주 현황: Fubon Life Insurance Co., Ltd. 88.30%",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-011",
+   "parent": {
+    "name": "AIG Asia Pacific Insurance Pte. Ltd."
+   },
+   "relation": "parent_external",
+   "stake_pct": null,
+   "basis": "에이아이지손해보험 2025 감사보고서: 지배기업 AIG Asia Pacific Insurance Pte. Ltd., 최상위지배기업 American International Group, Inc.",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-017",
+   "parent": {
+    "name": "MetLife UK Management Company Limited"
+   },
+   "relation": "parent_external",
+   "stake_pct": null,
+   "basis": "메트라이프생명보험 2025 감사보고서: 지배회사 MetLife UK Management Company Limited, 최상위 지배회사 MetLife Inc.",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-023",
+   "parent": {
+    "name": "Chubb Limited"
+   },
+   "relation": "parent_external",
+   "stake_pct": 100.0,
+   "basis": "라이나생명보험 2025 감사보고서: 당기말 현재 Chubb Limited가 회사의 지분을 100% 소유",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-030",
+   "parent": {
+    "name": "CHUBB INA Holdings, Inc."
+   },
+   "relation": "parent_external",
+   "stake_pct": null,
+   "basis": "처브라이프생명보험 2025 감사보고서: 지배기업 CHUBB INA Holdings, Inc., 최상위 지배기업 CHUBB Limited",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-032",
+   "parent": {
+    "name": "BNP Paribas Cardif"
+   },
+   "relation": "parent_external",
+   "stake_pct": null,
+   "basis": "비엔피파리바카디프생명보험 2025 감사보고서: 지배회사 BNP Paribas Cardif, 최상위지배회사 BNP Paribas",
+   "source": "OpenDART"
+  },
+  {
+   "child": "insurer-009",
+   "parent": {
+    "name": "제이씨어슈어런스제1호 유한회사"
+   },
+   "relation": "major_shareholder",
+   "stake_pct": 92.77,
+   "basis": "엠지손해보험 2025 감사보고서: 주요 주주 제이씨어슈어런스제1호 유한회사 92.77%, 새마을금고중앙회 7.23% · 2026-03-13 서울회생법원 파산 선고",
+   "source": "OpenDART"
+  }
+ ]
+}

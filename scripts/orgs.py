@@ -353,9 +353,13 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
     # 소속 기록에 없는 국내 상장법인은 DART 상장법인 명단을 씨앗으로 기업 org에 더한다.
     by_id = {org["id"]: org for org in orgs}
     seeded = seed_listed_companies(by_id, dart_by_name, symbols)
+    # 렛츠인슈 보험사 가운데 원장에 없던 비상장·상장폐지 보험사(data/orgs/insurer_seeds.json)
+    insurer_seeds = load_insurer_seeds(data_dir)
+    insurer_ids, seeded_insurers = seed_insurers(by_id, insurer_seeds, links)
+    insurer_rels = insurer_relations(insurer_seeds, insurer_ids, by_id)
     orgs = sorted(by_id.values(), key=lambda r: (-len(r["members"]), r["name"]))
     for row in orgs:
-        row["type"] = classify(row["name"], dart_names)
+        row["type"] = "company" if row.get("insurer_seed") else classify(row["name"], dart_names)
         row["type_kr"] = TYPE_LABELS[row["type"]]
         links.setdefault(row["name"], row["id"])
     extra_aliases = listed_aliases(dart_by_name, symbols, asset_names)
@@ -375,11 +379,19 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
         info = {key: value for key, value in (page.get("info") or {}).items()}
         if host and not info.get("website"):
             info["website"] = "https://" + host
+        seed = org.get("insurer_seed")
+        if seed:
+            # 비상장 보험사: DART 기업개황의 대표·설립일·홈페이지를 비어 있는 칸에만 채운다.
+            for key, value in (("industry", seed.get("sector")), ("ceo", seed.get("ceo")),
+                               ("founded", seed.get("founded")), ("website", seed.get("homepage"))):
+                if value and not info.get(key):
+                    info[key] = value
         record = {
             "schema": 1,
             "id": org["id"],
             "name": org["name"],
             "aliases": [a for a in dict.fromkeys([*org.get("aliases", []),
+                                                  *((seed or {}).get("aliases") or []),
                                                   *((page.get("info") or {}).get("former") or []),
                                                   *extra_aliases.get(org["id"], [])]) if a and a != org["name"]],
             "type": org["type"],
@@ -403,6 +415,15 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
         }
         if corp:
             record["stock_code"] = corp.get("stock_code", "")
+        if seed:
+            # 상장폐지 보험사(KB손해보험·메리츠화재·동양생명)는 DART 명단에 옛 종목코드가 남아 있어도 상장으로 표시하지 않는다.
+            record.pop("stock_code", None)
+            record["dart"] = {"corp_code": seed["dart_corp_code"], "corp_name": seed.get("dart_corp_name", ""),
+                              "stock_code": "", "corp_cls": seed.get("corp_cls", "")}
+            record["seed"] = "insurer"
+            record["insurer_id"] = seed["insurer_id"]
+        if insurer_rels.get(org["id"]):
+            record["org_relations"] = insurer_rels[org["id"]]
         symbol = symbols.get(record.get("stock_code") or "")
         if symbol:
             record["asset_symbol"] = symbol
@@ -452,12 +473,89 @@ def write(data_dir: Path, output_dir: Path, profiles: dict, existing_pages: dict
         if own:
             person["org_links"] = own
             attached += 1
-    return {"orgs": len(index), "types": counts, "people_linked": attached,
+    return {"orgs": len(index), "types": counts, "people_linked": attached, "seeded_insurers": seeded_insurers,
             "asset_links": asset_links, "seeded_companies": seeded,
             "with_wiki": sum(1 for o in orgs if o["id"] in existing_pages),
             "with_logo": sum(1 for row in index if row["logo"]),
             "with_collected_logo": sum(1 for row in index if collected_logos.get(row["id"])),
             "collected_logos": len(collected_logos)}
+
+
+def load_insurer_seeds(data_dir: Path) -> dict:
+    """data/orgs/insurer_seeds.json — 렛츠인슈 보험사 가운데 원장에 없던 비상장 보험사와 공시로 확인한 모회사 관계."""
+    path = data_dir / "orgs" / "insurer_seeds.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def seed_insurers(orgs: dict[str, dict], seeds: dict, links: dict[str, str]) -> tuple[dict[str, str], int]:
+    """보험사 씨앗을 조직 원장에 올린다.
+
+    같은 회사가 이미 있으면(이름·다른 표기가 씨앗의 이름·다른 표기와 같으면) 새로 만들지 않고 그 조직을 쓴다.
+    반환값은 (insurer_id → org id, 새로 더한 수).
+    """
+    by_name: dict[str, set[str]] = {}
+    for row in orgs.values():
+        for n in [row["name"], *(row.get("aliases") or [])]:
+            key = clean_name(n).casefold()
+            if key:
+                by_name.setdefault(key, set()).add(row["id"])
+    resolved: dict[str, str] = {}
+    added = 0
+    for seed in seeds.get("orgs") or []:
+        names = [seed["name"], *(seed.get("aliases") or [])]
+        hits: set[str] = set()
+        for n in names:
+            hits |= by_name.get(clean_name(n).casefold(), set())
+        if len(hits) == 1:
+            resolved[seed["insurer_id"]] = next(iter(hits))
+            continue
+        if len(hits) > 1:
+            # 이름이 여러 조직에 걸리면 합치지 않고 새로 만들지도 않는다(검토 대상).
+            continue
+        oid = org_id(seed["name"])
+        if oid in orgs:
+            resolved[seed["insurer_id"]] = oid
+            continue
+        orgs[oid] = {"id": oid, "name": seed["name"], "aliases": [], "members": [], "sources": [],
+                     "insurer_seed": seed}
+        for n in names:
+            key = clean_name(n).casefold()
+            if key:
+                by_name.setdefault(key, set()).add(oid)
+        resolved[seed["insurer_id"]] = oid
+        added += 1
+    # 이미 원장에 있던 상장 보험사는 렛츠인슈 매핑의 people_org_id 를 그대로 쓴다.
+    for row in seeds.get("insurers") or []:
+        if row.get("people_org_id") and row["people_org_id"] in orgs:
+            resolved.setdefault(row["insurer_id"], row["people_org_id"])
+    return resolved, added
+
+
+def insurer_relations(seeds: dict, resolved: dict[str, str], orgs: dict[str, dict]) -> dict[str, list[dict]]:
+    """org id → 모회사·자회사·최대주주 관계 목록(양쪽 조직에 서로 반대 방향으로 적는다)."""
+    inverse = {"subsidiary": "parent", "major_shareholder": "major_shareholding", "parent_external": "parent"}
+    child_kind = {"subsidiary": "parent", "major_shareholder": "major_shareholder", "parent_external": "parent"}
+    out: dict[str, list[dict]] = {}
+    for rel in seeds.get("relations") or []:
+        child = resolved.get(rel["child"])
+        if not child or child not in orgs:
+            continue
+        parent_ref = rel.get("parent") or {}
+        parent = parent_ref.get("id") or resolved.get(parent_ref.get("insurer_id") or "")
+        if parent and parent not in orgs:
+            parent = None
+        kind = rel.get("relation") or "subsidiary"
+        base = {"stake_pct": rel.get("stake_pct"), "basis": rel.get("basis", ""), "source": rel.get("source", "")}
+        out.setdefault(child, []).append({
+            "kind": child_kind.get(kind, "parent"), "id": parent or "",
+            "name": (orgs[parent]["name"] if parent else parent_ref.get("name", "")), **base})
+        if parent:
+            out.setdefault(parent, []).append({
+                "kind": "subsidiary" if kind == "subsidiary" else "major_shareholding",
+                "id": child, "name": orgs[child]["name"], **base})
+    return out
 
 
 def load_pages(data_dir: Path) -> dict:
