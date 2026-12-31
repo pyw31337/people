@@ -1,6 +1,6 @@
 // 렛츠피플 서비스 워커 — /people/ 스코프. 화면은 네트워크 우선(최신 데이터), 끊기면 저장본.
 // 정적 자산은 캐시 우선 + 뒤에서 갱신. 캐시 삭제는 자기 접두사(lets-people-)만.
-const CACHE = 'lets-people-shell-v5';
+const CACHE = 'lets-people-shell-v6';
 const PREFIX = 'lets-people-';
 const CORE = ['./', './manifest.webmanifest', './assets/icon-192.png', './assets/icon-512.png', './assets/maskable-512.png', './assets/og-1200x630.png'];
 

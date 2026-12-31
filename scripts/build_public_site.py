@@ -4237,6 +4237,11 @@ def build(output, commit, spotlight=True, quick=False):
         "".join(f"<url><loc>{url}</loc></url>\n" for url in [SITE_URL, *static_urls]) + "</urlset>\n",
         encoding="utf-8")
     # Admin dashboard (read-only, aggregates only): static files plus the measured status and history.
+    import ledger_publish
+    ledger_stats = ledger_publish.publish_ledger(output, person_count=len(profiles))
+    print(f"ledger: person={ledger_stats['person']:,} ({ledger_stats['person_keys']:,} keys), "
+          f"org={ledger_stats['org']:,} ({ledger_stats['org_keys']:,} keys), "
+          f"case={ledger_stats['case']:,} ({ledger_stats['case_keys']:,} keys)", flush=True)
     import admin_status
     admin_status.copy_admin(ROOT, output)
     status, history = admin_status.build(

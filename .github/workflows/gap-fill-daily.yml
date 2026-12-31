@@ -1,0 +1,63 @@
+name: Daily gap-queue fill (04:00 KST)
+
+# 렛츠 허브(lets/data/gap-queue/by-owner/people.json)의 미해결 인물·기관을
+# Wikidata · 열린국회정보 · OpenDART 에서 보수적으로 보강한다.
+# 큐 파일이 아직 없거나(404) 비어 있으면 오류 없이 정상 종료한다.
+on:
+  workflow_dispatch:
+    inputs:
+      max_items:
+        description: '최대 처리 건수'
+        default: '100'
+      dry_run:
+        description: '파일 커밋 없이 시험 실행 (true/false)'
+        default: 'false'
+  schedule:
+    - cron: '0 19 * * *'   # 매일 04:00 KST
+
+permissions:
+  contents: write
+
+concurrency:
+  group: people-gap-fill
+  cancel-in-progress: false
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Run ledger & gap-queue unit tests
+        run: python3 tests/test_ledger_contract.py
+      - name: Fill gap queue
+        env:
+          ASSEMBLY_KEY: ${{ secrets.ASSEMBLY_KEY }}
+          OPENDART_API_KEY: ${{ secrets.OPENDART_API_KEY }}
+        run: |
+          DRY_FLAG=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          python3 scripts/fill_gap_queue.py --max-items "${{ inputs.max_items || '100' }}" --time-budget 1200 $DRY_FLAG
+      - name: Commit data/gap_queue
+        if: ${{ inputs.dry_run != 'true' }}
+        run: |
+          if [ ! -d data/gap_queue ]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A data/gap_queue
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(gap-fill): 일일 갭 큐 인물·기관 보강 $(date -u +'%Y-%m-%d %H:%M')"
+            for attempt in 1 2 3; do
+              git pull --rebase -X ours origin main && git push origin HEAD:main && break
+              git rebase --abort 2>/dev/null || true
+              sleep $((attempt * 5))
+              [ "$attempt" = 3 ] && exit 1
+            done
+          fi

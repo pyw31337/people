@@ -6,6 +6,60 @@ import { element, getJSON, ldsDate, link, sourceLink, icon } from './people-comm
 const byId = (id) => document.getElementById(id);
 const ymd = (d) => (/^\d{4}-\d{2}-\d{2}/.test(d || '') ? ldsDate(String(d).slice(0, 10), { dateOnly: true }) : d || '');
 const TONE = (s) => (/사형/.test(s) ? 'death' : /무기/.test(s) ? 'life' : 'term');
+const LAW_BASE = 'https://pyw31337.github.io/law/';
+
+function lawLink(kind, href, label, note) {
+  const li = element('li', null, 'case-law-item');
+  const a = element('a', label, 'lds-entity case-law-link');
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.dataset.kind = kind;
+  a.title = '렛츠로에서 보기 (새 탭)';
+  li.append(a);
+  if (note) li.append(element('span', note, 'm-sub case-law-note'));
+  return li;
+}
+
+function renderLawRefs(refs) {
+  if (!refs) return null;
+  const statutes = (refs.statutes || []).filter((s) => /^\d{6}$/.test(String(s.id || '')));
+  const precedents = (refs.precedents || []).filter((p) => /^(prec|detc|expc|decc)$/.test(String(p.t || '')) && /^\d+$/.test(String(p.id || '')) && /^\d{4}$/.test(String(p.y || '')));
+  const query = String(refs.precedent_query || '').trim();
+  if (!statutes.length && !precedents.length && !query) return null;
+
+  const wrap = element('div', null, 'case-law-wrap');
+  if (statutes.length) {
+    const g = element('div', null, 'case-law-group');
+    g.append(element('h3', '관련 법령', 'case-law-sub'));
+    const ul = element('ul', null, 'case-law-list');
+    for (const s of statutes) {
+      const href = LAW_BASE + 'statutes.html?law=' + encodeURIComponent(s.id) + '&from=people';
+      ul.append(lawLink('statute', href, s.name, s.article || ''));
+    }
+    g.append(ul);
+    wrap.append(g);
+  }
+  if (precedents.length || query) {
+    const g = element('div', null, 'case-law-group');
+    g.append(element('h3', '관련 판례', 'case-law-sub'));
+    const ul = element('ul', null, 'case-law-list');
+    for (const p of precedents) {
+      const href = LAW_BASE + 'cases.html?t=' + encodeURIComponent(p.t) + '&id=' + encodeURIComponent(p.id) + '&y=' + encodeURIComponent(p.y) + '&from=people';
+      const label = p.label || [p.court, p.case_no].filter(Boolean).join(' ');
+      const note = [p.court, p.case_no, p.y ? p.y + '년' : ''].filter(Boolean).join(' · ');
+      ul.append(lawLink('precedent', href, label, note));
+    }
+    if (query) {
+      const href = LAW_BASE + 'cases.html?q=' + encodeURIComponent(query) + '&from=people';
+      ul.append(lawLink('precedent', href, '렛츠로에서 “' + query + '” 판례 더 찾기', '판례 검색'));
+    }
+    g.append(ul);
+    wrap.append(g);
+  }
+  return wrap;
+}
+
 const ROLES = [['검사', '검사'], ['판사', '재판부(판사)'], ['변호인', '변호인'], ['로펌', '로펌'], ['담당', '사건 담당(수사·대표)']];
 
 function src(label, url) {
@@ -107,6 +161,7 @@ function render(issue) {
   root.replaceChildren(top, element('h1', issue.title, 'hero-title'), element('p', issue.summary, 'cap-note'), facts,
     sec('당사자', parties, element('p', '이름은 확정 판결을 받은 사람만 적습니다. 검사·판사·변호인·로펌은 출처가 확인된 경우에만 보입니다.', 'pol-meta')),
     sec('전체 경과', flow), sec('대상별 재판 경과', per),
+    ...(renderLawRefs(issue.law_refs) ? [sec('관련 법령·판례 (렛츠로)', renderLawRefs(issue.law_refs))] : []),
     ...(issue.note ? [sec('참고', element('p', issue.note, 'crime-note'))] : []), foot);
 }
 
