@@ -1,0 +1,223 @@
+{
+  "schema": "lets.gap_review.v1",
+  "owner": "people",
+  "updated_at": "2027-01-01T09:03:01+09:00",
+  "count": 5,
+  "items": [
+    {
+      "name": "Henry Wolf",
+      "entity_kind": "person",
+      "source_service": "",
+      "count": 69,
+      "last_seen": "2026-12-31",
+      "status": "ambiguous",
+      "reason": "multiple_wikidata_people",
+      "candidates": [
+        {
+          "qid": "Q3133163",
+          "canonical_id": "wd-Q3133163",
+          "label": "Henry Wolf",
+          "description": "French politician, mayor of Meudon from 1983 to 1999",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q102165720",
+          "canonical_id": "wd-Q102165720",
+          "label": "Henry Wolf",
+          "description": "Ph.D. Brown University 1950",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q5730451",
+          "canonical_id": "wd-Q5730451",
+          "label": "Henry Wolf",
+          "description": "American graphic designer and photographer (1925–2005)",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q5730446",
+          "canonical_id": "wd-Q5730446",
+          "label": "Henry Wolf",
+          "description": "American wood engraver (1852–1916)",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q136455337",
+          "canonical_id": "wd-Q136455337",
+          "label": "Henry Wolf",
+          "description": "American Territorial Politician (1835-1909)",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q136699787",
+          "canonical_id": "wd-Q136699787",
+          "label": "Henry Wolf",
+          "description": "American Attorney (1775-1858)",
+          "source": "wikidata",
+          "score": 50
+        }
+      ]
+    },
+    {
+      "name": "James Robertson",
+      "entity_kind": "person",
+      "source_service": "",
+      "count": 66,
+      "last_seen": "2026-12-31",
+      "status": "ambiguous",
+      "reason": "multiple_wikidata_people",
+      "candidates": [
+        {
+          "qid": "Q1348650",
+          "canonical_id": "wd-Q1348650",
+          "label": "James Robertson",
+          "description": "English photographer and gem and coin engraver (1813-1888)",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q56441881",
+          "canonical_id": "wd-Q56441881",
+          "label": "James Robertson",
+          "description": "연구원",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q6142249",
+          "canonical_id": "wd-Q6142249",
+          "label": "James Robertson",
+          "description": "civil governor of the Province of New York from 1779 to 1783",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q6142265",
+          "canonical_id": "wd-Q6142265",
+          "label": "James Robertson",
+          "description": "Scottish writer and publisher (born 1958)",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q6142262",
+          "canonical_id": "wd-Q6142262",
+          "label": "James Robertson",
+          "description": "United States federal judge (1938–2019)",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q6142258",
+          "canonical_id": "wd-Q6142258",
+          "label": "James Robertson",
+          "description": "explorer and pioneer, born 1742",
+          "source": "wikidata",
+          "score": 50
+        }
+      ]
+    },
+    {
+      "name": "Frederic Remington",
+      "entity_kind": "person",
+      "source_service": "",
+      "count": 58,
+      "last_seen": "2026-12-31",
+      "status": "ambiguous",
+      "reason": "multiple_wikidata_people",
+      "candidates": [
+        {
+          "qid": "Q560787",
+          "canonical_id": "wd-Q560787",
+          "label": "Frederic Remington",
+          "description": "American painter and sculptor (1861-1909)",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q19574809",
+          "canonical_id": "wd-Q19574809",
+          "label": "Frederic Remington",
+          "description": "미국 정치인",
+          "source": "wikidata",
+          "score": 50
+        }
+      ]
+    },
+    {
+      "name": "Alexander Gardner",
+      "entity_kind": "person",
+      "source_service": "",
+      "count": 47,
+      "last_seen": "2026-12-31",
+      "status": "ambiguous",
+      "reason": "multiple_wikidata_people",
+      "candidates": [
+        {
+          "qid": "Q661176",
+          "canonical_id": "wd-Q661176",
+          "label": "Alexander Gardner",
+          "description": "Scottish photographer (1821–1882)",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q4718926",
+          "canonical_id": "wd-Q4718926",
+          "label": "Alexander Gardner",
+          "description": "American mercenary in the service of the Sikh Empire",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q87937882",
+          "canonical_id": "wd-Q87937882",
+          "label": "Alexander Gardner",
+          "description": "연구원",
+          "source": "wikidata",
+          "score": 50
+        },
+        {
+          "qid": "Q96198160",
+          "canonical_id": "wd-Q96198160",
+          "label": "Alexander Gardner",
+          "description": "25 Feb 1782 Burnbrae, Renfrewshire, Scotl. - 19 Oct 1862 Dundee, Québec",
+          "source": "wikidata",
+          "score": 50
+        }
+      ]
+    },
+    {
+      "name": "니콜라스 마스",
+      "entity_kind": "person",
+      "source_service": "",
+      "count": 47,
+      "last_seen": "2026-12-31",
+      "status": "ambiguous",
+      "reason": "multiple_wikidata_people",
+      "candidates": [
+        {
+          "qid": "Q505150",
+          "canonical_id": "wd-Q505150",
+          "label": "니콜라스 마스",
+          "description": "네덜란드 화가",
+          "source": "wikidata",
+          "score": 70
+        },
+        {
+          "qid": "Q1991336",
+          "canonical_id": "wd-Q1991336",
+          "label": "니콜라스 마스",
+          "description": "벨기에 자전거 경주 선수",
+          "source": "wikidata",
+          "score": 70
+        }
+      ]
+    }
+  ]
+}
