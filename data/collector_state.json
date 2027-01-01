@@ -1,22 +1,22 @@
 {
   "kr_politicians": {
-    "offset": 0,
-    "last_run": "2027-01-01T10:15:05.990091+09:00",
+    "offset": 4000,
+    "last_run": "2027-01-02T01:31:06.361884+09:00",
     "completed_cycles": 54
   },
   "kr_legal": {
     "offset": 0,
-    "last_run": "2027-01-01T10:15:26.655585+09:00",
-    "completed_cycles": 64
+    "last_run": "2027-01-02T01:31:21.466373+09:00",
+    "completed_cycles": 65
   },
   "kr_business": {
     "offset": 0,
-    "last_run": "2027-01-01T10:15:36.033614+09:00",
-    "completed_cycles": 60
+    "last_run": "2027-01-02T01:31:35.635015+09:00",
+    "completed_cycles": 61
   },
   "kr_actors": {
-    "offset": 0,
-    "last_run": "2027-01-01T10:15:42.768196+09:00",
+    "offset": 5000,
+    "last_run": "2027-01-02T01:32:16.587163+09:00",
     "completed_cycles": 43
   },
   "kr_music": {
@@ -25,56 +25,56 @@
     "completed_cycles": 50
   },
   "_last_run": {
-    "at": "2027-01-01T10:10:23.774880+09:00",
-    "discovered": 1397,
-    "thin_requeued": 7,
-    "written": 1389,
-    "records_before": 100569,
-    "records_after": 100571,
-    "added": 2,
+    "at": "2027-01-02T01:26:47.880963+09:00",
+    "discovered": 4000,
+    "thin_requeued": 1,
+    "written": 3988,
+    "records_before": 100568,
+    "records_after": 100568,
+    "added": 0,
     "rich_before": 35592,
-    "rich_after": 35594,
+    "rich_after": 35592,
     "domains": {
       "kr_film_tv": {
-        "seen": 2031,
-        "queued": 24,
-        "offset": 0,
+        "seen": 2000,
+        "queued": 601,
+        "offset": 2000,
         "status": "ok"
       },
       "kr_writers": {
         "seen": 1621,
-        "queued": 51,
+        "queued": 52,
         "offset": 0,
         "status": "ok"
       },
       "kr_sports": {
-        "seen": 1500,
-        "queued": 656,
-        "offset": 2500,
+        "seen": 1000,
+        "queued": 966,
+        "offset": 3500,
         "status": "ok"
       },
       "kr_science": {
-        "seen": 1417,
-        "queued": 18,
-        "offset": 0,
+        "seen": 2500,
+        "queued": 553,
+        "offset": 2500,
         "status": "ok"
       },
       "kr_medical": {
         "seen": 856,
-        "queued": 5,
+        "queued": 4,
         "offset": 0,
         "status": "ok"
       },
       "kr_media": {
-        "seen": 369,
-        "queued": 189,
+        "seen": 869,
+        "queued": 3,
         "offset": 0,
         "status": "ok"
       },
       "kr_any": {
-        "seen": 4204,
-        "queued": 195,
-        "offset": 0,
+        "seen": 7500,
+        "queued": 521,
+        "offset": 7500,
         "status": "ok"
       },
       "global_notables": {
@@ -84,44 +84,32 @@
         "status": "error: The read operation timed out"
       },
       "kr_politicians": {
-        "seen": 2848,
-        "queued": 57,
-        "offset": 0,
+        "seen": 4000,
+        "queued": 694,
+        "offset": 4000,
         "status": "ok"
       },
       "kr_legal": {
         "seen": 1352,
-        "queued": 121,
+        "queued": 87,
         "offset": 0,
         "status": "ok"
       },
       "kr_business": {
         "seen": 1229,
-        "queued": 5,
+        "queued": 6,
         "offset": 0,
         "status": "ok"
       },
       "kr_actors": {
-        "seen": 213,
-        "queued": 1,
-        "offset": 0,
-        "status": "ok"
-      },
-      "kr_music": {
-        "seen": 6207,
-        "queued": 75,
-        "offset": 0,
+        "seen": 5000,
+        "queued": 513,
+        "offset": 5000,
         "status": "ok"
       }
     }
   },
   "_history": [
-    {
-      "at": "2026-12-06T01:52:13.196081+09:00",
-      "added": 894,
-      "written": 1288,
-      "records_after": 119908
-    },
     {
       "at": "2026-12-06T10:27:00.048141+09:00",
       "added": 340,
@@ -475,45 +463,51 @@
       "added": 2,
       "written": 1389,
       "records_after": 100571
+    },
+    {
+      "at": "2027-01-02T01:26:47.880963+09:00",
+      "added": 0,
+      "written": 3988,
+      "records_after": 100568
     }
   ],
   "kr_film_tv": {
-    "offset": 0,
-    "last_run": "2027-01-01T10:10:48.268276+09:00",
+    "offset": 2000,
+    "last_run": "2027-01-02T01:27:02.681425+09:00",
     "completed_cycles": 61
   },
   "kr_writers": {
     "offset": 0,
-    "last_run": "2027-01-01T10:11:04.473258+09:00",
-    "completed_cycles": 60
+    "last_run": "2027-01-02T01:27:16.204662+09:00",
+    "completed_cycles": 61
   },
   "kr_sports": {
-    "offset": 2500,
-    "last_run": "2027-01-01T10:12:37.064474+09:00",
+    "offset": 3500,
+    "last_run": "2027-01-02T01:28:10.701339+09:00",
     "completed_cycles": 18
   },
   "kr_science": {
-    "offset": 0,
-    "last_run": "2027-01-01T10:12:52.582045+09:00",
+    "offset": 2500,
+    "last_run": "2027-01-02T01:28:38.604607+09:00",
     "completed_cycles": 52
   },
   "kr_medical": {
     "offset": 0,
-    "completed_cycles": 63,
-    "last_run": "2027-01-01T10:13:01.547647+09:00"
+    "completed_cycles": 64,
+    "last_run": "2027-01-02T01:28:45.745888+09:00"
   },
   "kr_media": {
     "offset": 0,
-    "completed_cycles": 64,
-    "last_run": "2027-01-01T10:13:11.478125+09:00"
+    "completed_cycles": 65,
+    "last_run": "2027-01-02T01:28:52.371734+09:00"
   },
   "kr_any": {
-    "offset": 0,
-    "last_run": "2027-01-01T10:13:43.669901+09:00",
+    "offset": 7500,
+    "last_run": "2027-01-02T01:29:39.465637+09:00",
     "completed_cycles": 50
   },
   "global_notables": {
     "offset": 0,
-    "last_run": "2027-01-01T10:14:43.738057+09:00"
+    "last_run": "2027-01-02T01:30:39.532723+09:00"
   }
 }
